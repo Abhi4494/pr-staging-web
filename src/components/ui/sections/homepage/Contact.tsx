@@ -1,0 +1,122 @@
+"use client";
+
+import Counter from "@/components/common/counter";
+import React from "react";
+
+const ContactSection: React.FC = () => {
+  return (
+    <>
+      <section className="contact-us-section">
+        <div className="contact-us-container overflow-hidden">
+          <div className="bg-contact-us text-white px-6 py-12 md:px-[36px] tab-sm:px-4">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              {/* Left Content */}
+              <div className="cu-left-section relative">
+                <div className="left-blur-effect absolute"></div>
+                <div className="relative z-1000">
+                  <h2 className="md:text-[30px] tab-sm:text-[25px] font-medium mb-6 leading-snug mb-4">
+                    Procurement Resource – Gives You Easy Access to Reliable,
+                    Relevant, and Latest Information
+                  </h2>
+                  <p className="mb-8 tab-sm:mb-4 text-gray-5">
+                    We are proud to share some facts and figures with you:
+                  </p>
+
+                  <div className="grid grid-cols-2 gap-6 text-left">
+                    <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      <Counter
+                        target={3133}
+                        duration={4000}
+                        content={"+"}
+                        className={
+                          "lg:text-[43px] md:text-[38px] text-[30px] font-normal"
+                        }
+                      />
+                      <p className="text-md mt-1 ">Our Products</p>
+                    </div>
+                    <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      <Counter
+                        target={79}
+                        duration={4000}
+                        content={"+"}
+                        className={
+                          "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
+                        }
+                      />
+                      <p className="text-md mt-1">Countries We Serve</p>
+                    </div>
+                    <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      <Counter
+                        target={1000}
+                        duration={4000}
+                        content={"+"}
+                        className={
+                          "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
+                        }
+                      />
+                      <p className="text-md mt-1">Happy Customers</p>
+                    </div>
+                    <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      <Counter
+                        target={80}
+                        duration={4000}
+                        content={"+"}
+                        className={
+                          "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
+                        }
+                      />
+                      <p className="text-md mt-1">Subcategories</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Form */}
+              <div className="cu-right-section relative h-full">
+                <div className="absolute right-blur-effect"></div>
+                <div className="p-6 rounded-md shadow-lg h-full">
+                  <h3 className="text-2xl font-medium mb-4">
+                    Our Team will be happy to assist you
+                  </h3>
+                  <p className="text-gray-5 mb-6">We are just a text away</p>
+
+                  <form className="space-y-4">
+                    <label htmlFor="Name">Name</label>
+                    <input
+                      type="text"
+                      id="Name"
+                      placeholder="Name"
+                      className="w-full px-4 py-2 rounded bg-transparent border border-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    />
+                    <label htmlFor="email">E-Mail</label>
+                    <input
+                      type="email"
+                      id="email"
+                      placeholder="E-mail"
+                      className="w-full px-4 py-2 rounded bg-transparent border border-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    />
+                    <label htmlFor="Message">Message</label>
+                    <textarea
+                      rows={4}
+                      id="Message"
+                      placeholder="Message"
+                      className="w-full px-4 py-2 rounded bg-transparent border border-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    />
+                    <button
+                      type="submit"
+                      className="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700 transition duration-200"
+                    >
+                      Send Message
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default ContactSection;

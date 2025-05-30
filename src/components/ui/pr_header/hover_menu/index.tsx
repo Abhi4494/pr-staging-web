@@ -1,0 +1,81 @@
+"use client";
+
+import Link from "next/link";
+import React, { useEffect, useState } from "react";
+
+interface HoverMenuProps {
+  label: string;
+  menuItems: {
+    label: string | React.ReactNode;
+    link: string;
+    onClick: (e: React.MouseEvent<HTMLLIElement, MouseEvent>) => void;
+  }[];
+}
+
+const HoverMenu: React.FC<HoverMenuProps> = ({ label, menuItems }) => {
+  const [open, setOpen] = useState(false);
+
+const [windowSize, setWindowSize] = useState<{ width: number }>({
+    width: typeof window !== "undefined" ? window.innerWidth : 0,
+});
+
+useEffect(() => {
+    function handleResize() {
+        setWindowSize({
+            width: window.innerWidth,
+        });
+    }
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+}, []);
+
+  return (
+    <div
+      className={`nav-item ${open ? "active" : ""}`}
+      //   style={{ position: "relative", display: "inline-block" }}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onClick={() => {if(windowSize.width <= 1199) setOpen(!open)}}
+    >
+      <button className="nav-item-btn">{label}</button>
+      {open && (
+        <ul className="nav-item-menu">
+          {menuItems.map((item, idx) => (
+            <li
+              key={idx}
+              className="nav-sub-item"
+              onClick={(e) => item.onClick(e)}
+              onMouseDown={(e) => e.preventDefault()}
+            >
+              {" "}
+              {label === "Procurement Digital Tools" ? (
+                <Link href={`/${item.link}`}>
+                  <span className="nav-sub-item-1">{item.label}</span>
+                  <span className="nav-sub-item-2">1240</span>
+                </Link>
+              ) : (
+                <Link href={`/${item.link}`}>{item.label}</Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
+export default HoverMenu;
+
+//   style={{
+//     position: "absolute",
+//     top: "100%",
+//     left: 0,
+//     background: "#fff",
+//     boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
+//     margin: 0,
+//     padding: "8px 0",
+//     listStyle: "none",
+//     minWidth: "160px",
+//     zIndex: 1000,
+//   }}

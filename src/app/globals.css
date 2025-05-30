@@ -5,9 +5,41 @@
 @tailwind components;
 @tailwind utilities;
 
+@import "../components/ui/pr_header/style.css";
+@import "../components/ui/pr_footer/style.css";
+@import "../components/ui/sections/style.css";
+
+/* Custom breakpoints */
+@custom-variant desk-lg (@media (max-width: 1440px));
+@custom-variant desk-md (@media (max-width: 1279px));
+@custom-variant desk-sm (@media (max-width: 1199px));
+@custom-variant tab-lg (@media (max-width: 1023px));
+@custom-variant tab-md (@media (max-width: 991px));
+@custom-variant tab-sm (@media (max-width: 767px));
+@custom-variant mob-lg (@media (max-width: 575px));
+@custom-variant mob-md (@media (max-width: 480px));
+@custom-variant mob-sm (@media (max-width: 375px));
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Custom Variables */
+  --purple-1: #7847dc;
+  --purple-2: #5000b8;
+  --purple-3: #6c63ff;
+  --gray-1: #f7f8fc;
+  --gray-4: #eaeefe;
+  --gray-5: #dfdfdf;
+  --gray-6: #64748b;
+  --footer-input: rgba(247, 248, 252, 0.13);
+  --black-1: #141414;
+  --black-2: #545454;
+  --black-3: rgba(255, 255, 255, 0.09);
+  --black-4: rgba(0, 0, 0, 0.4);
+  /* --black-5: #141414; */
+  
+  --contact-us: #0b021e;
 }
 
 @theme inline {
@@ -17,20 +49,40 @@
   --font-mono: var(--font-geist-mono); */
   --font-sans: var(--font-inter);
   --font-mono: var(--font-lora);
+  /* Custom colors */
+  --color-gray-1: var(--gray-1);
+  --color-gray-4: var(--gray-4);
+  --color-gray-5: var(--gray-5);
+  --color-gray-6: var(--gray-6);
+  --color-footer-input: var(--footer-input);
+  --color-purple-1: var(--purple-1);
+  --color-purple-2: var(--purple-2);
+  --color-purple-3: var(--purple-3);
+  --color-black-1: var(--black-1);
+  --color-black-2: var(--black-2);
+  --color-black-3: var(--black-3);
+  --color-black-4: var(--black-4);
+  --color-contact-us: var(--contact-us);
+  /* custom shadows */
+  --shadow-nav-item-menu: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-login-btn: (1px 2px 4px 0px #ebefff);
+  --shadow-footer-form: 0px -1px 7.5px 0px rgba(198, 212, 255, 0.61);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --foreground: #0a0a0a;
     --background: #ededed;
+    /* Custom Varuables */
     --gray-6: #64748b;
   }
 }
 
 body {
-  background: var(--background);
+  background: #fff;
   color: var(--foreground);
   font-family: "Inter", sans-serif;
+  overflow-x: hidden;
   /* font-family: Arial, Helvetica, sans-serif; */
 }
 
@@ -46,14 +98,11 @@ h6 {
 .font-heading {
   font-family: "Lora", serif;
 }
+
 .font-body {
   font-family: "Inter", sans-serif;
 }
 
-.navbar {
-  @apply flex items-center justify-between px-4 py-2;
+.link-btn:hover span {
+  @apply translate-x-[10px];
 }
-.nav-links {
-  @apply flex justify-between gap-4 items-center mx-auto px-4 py-2 color-gray-6 font-sm;
-}
-/* flex justify-between items-center  mx-auto px-4 py-2 */

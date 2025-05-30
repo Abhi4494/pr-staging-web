@@ -1,0 +1,245 @@
+"use client";
+
+import { Minus, Plus } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+// import { useState } from "react";
+
+function PR_Footer() {
+  //   const [display, setDisplay] = useState();
+  const [openAccr, setOpenAccr] = useState(0);
+
+  const footerLinks = [
+    {
+      id: 1,
+      header: "Industries",
+      links: [
+        {
+          linkText: "Agriculture, Farming and Commodity",
+          link: "somelink",
+        },
+        {
+          linkText: "Chemicals",
+          link: "somelink",
+        },
+        {
+          linkText: "Energy, Metals and Minerals",
+          link: "somelink",
+        },
+        {
+          linkText: "Food and Beverages",
+          link: "somelink",
+        },
+      ],
+    },
+    {
+      id: 2,
+      header: "Services",
+      links: [
+        {
+          linkText: "Market Intelligence",
+          link: "somelink",
+        },
+        {
+          linkText: "Supply Chain Intelligence",
+          link: "somelink",
+        },
+        {
+          linkText: "Procurement Analytics",
+          link: "somelink",
+        },
+        {
+          linkText: "Category Insights",
+          link: "somelink",
+        },
+      ],
+    },
+    {
+      id: 3,
+      header: "Useful Links",
+      links: [
+        {
+          linkText: "Testimonial",
+          link: "somelink",
+        },
+        {
+          linkText: "Press Releases",
+          link: "somelink",
+        },
+        {
+          linkText: "About Us",
+          link: "somelink",
+        },
+        {
+          linkText: "Careers",
+          link: "somelink",
+        },
+        {
+          linkText: "Who We Are",
+          link: "somelink",
+        },
+        {
+          linkText: "Term Of Use",
+          link: "somelink",
+        },
+        {
+          linkText: "Contact Us",
+          link: "somelink",
+        },
+      ],
+    },
+    {
+      id: 4,
+      header: "Solutions",
+      links: [
+        {
+          linkText: "How We Work",
+          link: "somelink",
+        },
+        {
+          linkText: "Tail Spend Management",
+          link: "somelink",
+        },
+        {
+          linkText: "Full Time Engagement",
+          link: "somelink",
+        },
+        {
+          linkText: "Custom Research",
+          link: "somelink",
+        },
+        {
+          linkText: "Subscriptions",
+          link: "somelink",
+        },
+
+        {
+          linkText: "Resource Center",
+          link: "somelink",
+        },
+
+        {
+          linkText: "Return/Refund Policy",
+          link: "somelink",
+        },
+      ],
+    },
+  ];
+
+  function mobAccr(e: React.MouseEvent<HTMLButtonElement>, id: number) {
+    e.preventDefault();
+    setOpenAccr((prev) => (prev === id ? 0 : id));
+  }
+
+  return (
+    <footer className="main-footer">
+      <div className="footer-form">
+        <div className="form-wrapper">
+          <div className="content-area">
+            <p className="uppercase">Newsletter</p>
+            <p>
+              Get Latest News About Procurement Resources Subscribe for News
+            </p>
+          </div>
+          <div className="form-area">
+            <div>
+              <div>
+                <input type="email" placeholder="Enter Email Address" />
+                <button>Subscribe</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="footer-links-container">
+        <h4 className="footer-links-header">Procurement</h4>
+        <div className="links-wrapper">
+          {footerLinks.map(({ id, header, links }, idx) => {
+            return (
+              <div className={`${header}-links`} key={idx}>
+                <p className={`link-header link-header-${id} mb-4`}>{header}</p>
+                <button
+                  className="link-accr-btn"
+                  onClick={(e) => mobAccr(e, id)}
+                >
+                  <span
+                    className={` link-btn-${id} ${
+                      openAccr === id ? "mb-2" : ""
+                    }`}
+                  >
+                    {header}
+                  </span>
+                  {openAccr !== id ? <Plus /> : <Minus />}
+                </button>
+                <ul
+                  className={`link-list link-list-${id} ${
+                    openAccr === id ? "open" : "close"
+                  }`}
+                >
+                  {links.map(({ linkText, link }, linkIdx) => (
+                    <li key={linkIdx}>
+                      <Link href={`/${link}`}>{linkText}</Link>
+                    </li>
+                  ))}
+                  <li className="view-all-btn ">
+                    <Link href={"/"}>View All</Link>
+                  </li>
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+      <div className="footer-copyright">
+        <div className="">
+          Copyright © 2025 Procurement Resource. All rights reserved.
+        </div>
+        <ul className="flex gap-3">
+          <li>
+            <Link href={"/"}>
+              <Image
+                src={"/x.svg"}
+                width={25}
+                height={25}
+                alt="Social Media icon Twitter i.e X"
+              />
+            </Link>
+          </li>
+          <li>
+            <Link href={"/"}>
+              <Image
+                src={"/insta.svg"}
+                width={25}
+                height={25}
+                alt="Social Media icon Twitter i.e X"
+              />
+            </Link>
+          </li>
+          <li>
+            <Link href={"/"}>
+              <Image
+                src={"/in.svg"}
+                width={25}
+                height={25}
+                alt="Social Media icon Twitter i.e X"
+              />
+            </Link>
+          </li>
+          <li>
+            <Link href={"/"}>
+              <Image
+                src={"/fb.svg"}
+                width={25}
+                height={25}
+                alt="Social Media icon Twitter i.e X"
+              />
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </footer>
+  );
+}
+
+export default PR_Footer;
