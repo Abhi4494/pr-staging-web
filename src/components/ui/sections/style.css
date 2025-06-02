@@ -80,3 +80,44 @@
   border-radius: 8px;
   border: 1px solid var(--Grey-4, #eaeefe);
 }
+
+.cd-report-container {
+  border-radius: 8px;
+  border: 1px solid var(--Grey-4, #eaeefe);
+}
+
+.bg-os-right {
+  background: linear-gradient(270deg, #eaeefe 42.54%, #f7f8fc 100%);
+}
+
+/* .custom-card {
+  @apply absolute w-full max-w-7xl grid grid-cols-2 transition-all duration-500;
+} */
+
+.top-card {
+  @apply z-10 xl:scale-100 xl:translate-x-[0] opacity-100;
+}
+
+.bottom-card-1 {
+  @apply z-2 xl:scale-80 xl:translate-x-[-20%] opacity-80;
+}
+.bottom-card-2 {
+  @apply z-1 xl:scale-70 xl:translate-x-[-35%] opacity-50;
+}
+.bottom-card-3 {
+  @apply z-0 xl:scale-60 xl:translate-x-[-46%] opacity-20;
+}
+
+/* .top-card {
+  @apply z-10 opacity-100 h-full right-20;
+}
+
+.bottom-card-1 {
+  @apply z-2 scale-80 right-[18%] opacity-80;
+}
+.bottom-card-2 {
+  @apply z-1 scale-70 right-[28%] opacity-50;
+}
+.bottom-card-3 {
+  @apply z-0 scale-60 right-[36%] opacity-20;
+} */

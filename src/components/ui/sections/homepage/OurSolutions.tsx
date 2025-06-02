@@ -1,0 +1,318 @@
+"use client";
+import React from "react";
+import { useState } from "react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight /*ArrowRight */,
+  ChevronUp,
+} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+
+const solutions = [
+  {
+    title: "Category Compass",
+    description:
+      "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive efficient results for your business.",
+    features: [
+      "Competitor Benchmarking",
+      "Category Insights",
+      "Should Cost Model",
+      "Regulatory Landscape",
+      "Supplier Landscape",
+    ],
+    image: "/our-sol-img-1.webp", // Replace with actual image paths
+  },
+  {
+    title: "Market Monitor",
+    description:
+      "Real-time market insights tailored for your procurement and sourcing decisions.",
+    features: [
+      "Price Tracking",
+      "News Analysis",
+      "Forecasting Models",
+      "Benchmark Reports",
+    ],
+    image: "/our-sol-img-2.webp",
+  },
+  {
+    title: "Data Analytics and Automation",
+    description:
+      "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive efficient results for your business.",
+    features: [
+      "Spend Analytics",
+      "Complexity Reduction Program",
+      "Supplier Performance Dashboards",
+    ],
+    image: "/our-sol-img-3.webp",
+  },
+  {
+    title: "Supplier Compass",
+    description:
+      "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive efficient results for your business.",
+    features: [
+      "Supplier Scouting",
+      "Supplier Risk Assessment",
+      "Supplier Benchmarking",
+      "Supplier Chain Disruptions",
+      "Supplier Landscape",
+    ],
+    image: "/our-sol-img-4.webp",
+  },
+  // Add more cards as needed
+];
+
+export default function OurSolutions() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const prev = () =>
+    setActiveIndex((prev) => (prev - 1 + solutions.length) % solutions.length);
+  const next = () => setActiveIndex((prev) => (prev + 1) % solutions.length);
+
+  const toggle = (index: number) => {
+    setActiveIndex((prev) => (prev === index ? Infinity : index));
+  };
+
+  return (
+    <>
+      <section className="our-solutions">
+        <div className="os-container px-[36px] tab-sm:px-4">
+          <div className="heading-area text-center">
+            <h2 className="stn-h2 font-medium text-purple-1 mb-2">
+              Our Solutions
+            </h2>
+          </div>
+          {/* Lg upto 1024px screen */}
+          <div className="tab-lg:hidden relative w-full py-10 bg-white text-black flex flex-col items-center">
+            {/* Left arrow */}
+            <button
+              onClick={prev}
+              className="transition-all absolute left-0 top-1/2 -translate-y-1/2 z-10 text-purple-1 hover:-translate-x-[10px]"
+            >
+              <ChevronLeft size={62} />
+            </button>
+
+            <div className="relative w-full min-h-80 flex items-center justify-center">
+              {solutions.map((item, id) => {
+                const isActive = id === activeIndex;
+                const length = solutions.length;
+                const offset = (length + (id - activeIndex)) % length;
+                return (
+                  <React.Fragment key={id}>
+                    <div
+                      //   className={`custom-card ${
+                      //     isActive ? "top-card" : `bottom-card-${offset}`
+                      //   }`}
+                      className={`absolute w-full xl:max-w-7xl xl:grid grid-cols-2 flex desk-sm:right-15 ${
+                        isActive && "z-10"
+                      }`}
+                    >
+                      {/* Left Section */}
+                      <div
+                        className={`left-section basis-2/5 flex justify-end transition-all duration-500 ${
+                          isActive ? "top-card" : `bottom-card-${offset}`
+                        }`}
+                      >
+                        {/* Image */}
+                        <div
+                          className={`flex-shrink-0 xl:w-1/2 w-[70%] h-60 md:h-auto `}
+                        >
+                          <Image
+                            src={item.image}
+                            alt={item.title}
+                            width={500}
+                            height={500}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        {/* <div className="flex flex-col rounded-xl overflow-hidden">
+                        </div> */}
+                      </div>
+                      {/* Right Section */}
+                      {isActive && (
+                        <div className="right-section basis-3/5 xl:m-2 ml-0 flex items-center bg-os-right p-6 min-h-[272px] ">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                            <div className="content col-span-3/5">
+                              <h3 className="text-lg font-semibold text-purple-1 mb-2">
+                                {item.title}
+                              </h3>
+                              <p className="text-md text-gray-700">
+                                {item.description}
+                              </p>
+                            </div>
+                            <div className="features col-span-2/5 row-span-2 flex flex-col gap-4">
+                              {item.features.map((feature, i) => (
+                                <div
+                                  key={i}
+                                  className="text-md text-purple-1 flex items-center gap-2"
+                                >
+                                  <span className="w-2 h-2 bg-purple-1 rounded-full"></span>
+                                  {feature}
+                                </div>
+                              ))}
+                            </div>
+                            <div className="col-span-1 text-purple-1">
+                              <Link href="#" className="link-btn flex">
+                                <>Find Out More</>
+                                <span className="ml-2 bg-purple-1 transition-all p-1">
+                                  <ChevronRight color={"#fff"} size={18} />
+                                </span>
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </React.Fragment>
+                );
+              })}
+            </div>
+
+            {/* Right arrow */}
+            <button
+              onClick={next}
+              className="transition-all absolute right-0 top-1/2 -translate-y-1/2 z-10 text-purple-1 hover:hover:translate-x-[10px]"
+            >
+              <ChevronRight size={62} />
+            </button>
+          </div>
+          {/* accordian for 1023px and smaller screen */}
+          <div className="lg:hidden w-full divide-y divide-gray-200">
+            {solutions.map((item, index) => (
+              <div key={index}>
+                <button
+                  className="w-full flex justify-between items-center py-4 text-left text-lg font-medium text-gray-800 focus:outline-none"
+                  onClick={() => toggle(index)}
+                >
+                  <h3 className="text-lg font-semibold text-purple-1 mb-2">
+                    {item.title}
+                  </h3>
+                  {activeIndex === index ? (
+                    <ChevronUp className="w-5 h-5 text-gray-500" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-gray-500" />
+                  )}
+                </button>
+                {activeIndex === index && (
+                  <div className="flex mob-lg:flex-col transition-all duration-300 ease-in-out bg-os-right">
+                    {/* img section */}
+                    <div className={`basis-2/5`}>
+                      <Image
+                        src={item.image}
+                        alt={item.title}
+                        width={500}
+                        height={500}
+                        className=" h-full object-cover"
+                      />
+                    </div>
+                    {/* content section */}
+                    <div className="right-section basis-3/5 flex items-center p-4 md:p-6 min-h-[272px] ">
+                      <div className="grid grid-cols-1 md:grid-cols-1 gap-2 items-center">
+                        <div className="content col-span-3/5">
+                          <p className="text-md text-gray-700">
+                            {item.description}
+                          </p>
+                        </div>
+                        <div className="features col-span-2/5 row-span-2 flex flex-col gap-2">
+                          {item.features.map((feature, i) => (
+                            <div
+                              key={i}
+                              className="text-md text-purple-1 flex items-center gap-2 "
+                            >
+                              <span className="w-2 h-2 bg-purple-1 rounded-full"></span>
+                              {feature}
+                            </div>
+                          ))}
+                        </div>
+                        <div className="col-span-1 text-purple-1 mt-4">
+                          <Link href="#" className="link-btn flex">
+                            <>Find Out More</>
+                            <span className="ml-2 bg-purple-1 transition-all p-1">
+                              <ChevronRight color={"#fff"} size={18} />
+                            </span>
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+/* Cards stack */
+//   <div className="relative flex items-center w-full">
+//     {solutions.map((item, index) => {
+//       const isActive = index === activeIndex;
+//       const offset = index - activeIndex;
+
+//       return (
+//         <div
+//           key={index}
+//           className={` transition-all duration-500 ease-in-out rounded-xl shadow-lg overflow-hidden
+//       ${
+//         isActive
+//           ? "z-20 scale-100 opacity-100"
+//           : "z-10 scale-90 opacity-40"
+//       }
+//     `}
+//           style={{
+//             transform: `translateX(${offset * 100}%) scale(${
+//               isActive ? 1 : 0.9
+//             })`,
+//             width: isActive ? "100%" : "90%",
+//             maxWidth: isActive ? "100%" : "480px",
+//           }}
+//         >
+//           <div className="flex flex-col md:flex-row bg-gradient-to-r from-white via-purple-50 to-white rounded-xl overflow-hidden">
+//             {/* Image */}
+//             <div className="flex-shrink-0 w-full md:w-1/2 h-60 md:h-auto">
+//               <Image
+//                 src={item.image}
+//                 alt={item.title}
+//                 width={23}
+//                 height={23}
+//                 className="w-full h-full object-cover"
+//               />
+//             </div>
+
+//             {/* Content */}
+//             <div className="p-6 flex flex-col justify-between w-full md:w-1/2">
+//               <div>
+//                 <h3 className="text-xl font-semibold text-purple-700 mb-2">
+//                   {item.title}
+//                 </h3>
+//                 <p className="text-sm text-gray-700">
+//                   {item.description}
+//                 </p>
+//               </div>
+//               <div className="mt-4 flex flex-col gap-1">
+//                 {item.features.map((feature, i) => (
+//                   <div
+//                     key={i}
+//                     className="text-sm text-purple-600 flex items-center gap-2"
+//                   >
+//                     <span className="w-2 h-2 bg-purple-600 rounded-full"></span>
+//                     {feature}
+//                   </div>
+//                 ))}
+//               </div>
+
+//               <a
+//                 href="#"
+//                 className="mt-4 text-sm text-purple-600 font-semibold flex items-center gap-1"
+//               >
+//                 Find Out More <ArrowRight size={14} />
+//               </a>
+//             </div>
+//           </div>
+//         </div>
+//       );
+//     })}
+//   </div>

@@ -41,7 +41,7 @@ function WorkWithUs() {
                     >
                       Join Us{" "}
                       <span className="ml-2 bg-purple-1 transition-all p-1">
-                        <ChevronRight color="#fff" size={18} />
+                        <ChevronRight color={"#fff"} size={18} />
                       </span>
                     </a>
                   </div>

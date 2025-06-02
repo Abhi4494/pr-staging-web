@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, SquareArrowOutUpRight } from "lucide-react";
+import Link from "next/link";
+import Tooltip from "@/components/common/Tooltip";
 
 const commodityTabs = ["Metal", "Energy", "Chemical", "Sustainability"];
 const reportTabs = [
@@ -29,26 +31,40 @@ export default function CommodityDashboard() {
     <>
       <section className="commodity-dashboard-section">
         <div className="cd-container">
-          <div className="rounded-lg  grid grid-cols-1  md:grid-cols-2 gap-6 px-[36px] tab-sm:p-4">
+          <div className="rounded-lg flex lg:flex-row flex-col gap-6 px-[36px] tab-sm:p-4">
             {/* Commodity Price Database */}
-            <div className="cd-price-container">
+            <div className="cd-price-container lg:w-[45%]">
               <div className="cd-tabs-header px-4 py-2">
-                <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-lg font-medium">
+                <div className="flex justify-between items-center mb-4 mob-sm:">
+                  <h2 className="text-lg font-medium mob-sm:flex-1">
                     Commodity Price Database
                   </h2>
+                  <Link
+                    href={"/"}
+                    className="xl:hidden flex tab-md:hidden tab-sm:flex  relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white"
+                  >
+                    View All
+                  </Link>
+                  <span className="hidden ">
+                    <Tooltip text={"View All"}>
+                      <SquareArrowOutUpRight
+                        size={15}
+                        color={"var(--purple-2)"}
+                      />
+                    </Tooltip>
+                  </span>
                 </div>
 
                 {/* Tabs */}
                 <div className="flex justify-between items-center">
-                  <div className="flex gap-4 mb-2">
+                  <div className="flex gap-4 mb-2 mob-sm:flex-wrap mob-sm:justify-around">
                     {commodityTabs.map((tab) => (
                       <button
                         key={tab}
                         onClick={() => setActiveCommodityTab(tab)}
-                        className={`text-sm px-4 py-1 rounded-[24px] ${
+                        className={`text-sm px-4 desk-sm:px-2 py-1 rounded-[24px]  border border-transparent  ${
                           activeCommodityTab === tab
-                            ? "text-white bg-purple-1 border border-purple-1"
+                            ? "text-white bg-purple-1 border-purple-1"
                             : "text-purple-1"
                         }`}
                       >
@@ -56,21 +72,24 @@ export default function CommodityDashboard() {
                       </button>
                     ))}
                   </div>
-                  <button className="relative bottom-2 text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-3 hover:bg-purple-1 hover:text-white">
+                  <Link
+                    href={"/"}
+                    className="relative bottom-2 text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-3 hover:bg-purple-1 hover:text-white desk-sm:hidden tab-md:flex tab-sm:hidden"
+                  >
                     View All
-                  </button>
+                  </Link>
                 </div>
               </div>
 
               {/* Price List */}
-              <div className="divide-y divide-gray-200  px-4 py-2">
+              <div className="divide-y divide-gray-4  px-4 py-2">
                 {priceData.map((item, idx) => (
                   <div
                     key={idx}
                     className="flex justify-between items-center py-3"
                   >
-                    <span className="w-1/3">{item.name}</span>
-                    <span className="w-1/3">
+                    <span className="w-1/3 text-black-2">{item.name}</span>
+                    <span className="w-1/3 mob-lg:hidden">
                       {/* Placeholder for graph */}
                       <div
                         className={`h-4 w-20 rounded-sm ${
@@ -78,49 +97,72 @@ export default function CommodityDashboard() {
                         }`}
                       />
                     </span>
-                    <span className="w-1/3 text-right">{item.price}</span>
+                    <span className="w-1/3 mob-md:text-sm text-right text-black-1">
+                      {item.price}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Report Section */}
-            <div className="bg-gradient-to-b from-purple-100 to-white rounded-xl shadow-md p-4">
-              <div className="flex justify-between items-center mb-4">
-                <h2 className="text-lg font-medium">Report</h2>
-                <button className="text-sm text-purple-600 font-medium hover:underline">
-                  View All
-                </button>
-              </div>
-
-              {/* Tabs */}
-              <div className="flex gap-4 mb-4">
-                {reportTabs.map((tab) => (
-                  <button
-                    key={tab}
-                    onClick={() => setActiveReportTab(tab)}
-                    className={`text-sm ${
-                      activeReportTab === tab
-                        ? "text-white bg-purple-600 px-3 py-1 rounded-full"
-                        : "text-purple-600"
-                    }`}
+            <div className="cd=report-container lg:w-[55%] border border-gray-4 rounded-lg">
+              <div className="cd-tabs-header px-4 py-2">
+                <div className="flex justify-between items-center mb-4">
+                  <h2 className="text-lg font-medium">Report</h2>
+                  <Link
+                    href={"/"}
+                    className="xl:hidden flex tab-md:hidden tab-sm:flex relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white"
                   >
-                    {tab}
-                  </button>
-                ))}
+                    View All
+                  </Link>
+                </div>
+
+                {/* Tabs */}
+                <div className="flex justify-between items-center">
+                  <div className="flex gap-4 mb-4 mob-sm:flex-wrap mob-md:flex-col mob-md:w-full">
+                    {reportTabs.map((tab) => (
+                      <button
+                        key={tab}
+                        onClick={() => setActiveReportTab(tab)}
+                        className={`text-sm px-4 desk-sm:px-2 mob-md:flex-1 py-1 rounded-[24px] border border-transparent ${
+                          activeReportTab === tab
+                            ? "text-white bg-purple-1 border-purple-1"
+                            : "text-purple-1"
+                        }`}
+                      >
+                        {tab}
+                      </button>
+                    ))}
+                  </div>
+                  <Link
+                    href={"/"}
+                    className="relative bottom-2 text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-3 hover:bg-purple-1 hover:text-white desk-sm:hidden tab-md:flex tab-sm:hidden"
+                  >
+                    View All
+                  </Link>
+                </div>
               </div>
 
               {/* Report List */}
-              <div className="divide-y divide-gray-200">
+              <div className="divide-y divide-gray-4 px-4 py-2">
                 {reportData.map((text, i) => (
                   <div
                     key={i}
                     className="flex justify-between items-center py-3"
                   >
-                    <span className="truncate w-4/5 text-sm">{text}</span>
-                    <button className="text-purple-600 flex items-center gap-1 hover:underline">
-                      View <ArrowUpRight size={16} />
-                    </button>
+                    <span className="truncate w-4/5 mob-md:w-3/5 text-sm text-black-2">
+                      {text}
+                    </span>
+                    <Link
+                      href={"/"}
+                      className="text-purple-2 flex items-center gap-1 hover:underline mob-md:text-sm"
+                    >
+                      <span>View</span>
+                      <span className="bg-purple-1 rounded-full p-[3px_3px]">
+                        <ArrowUpRight size={16} color={"#fff"} />
+                      </span>
+                    </Link>
                   </div>
                 ))}
               </div>
