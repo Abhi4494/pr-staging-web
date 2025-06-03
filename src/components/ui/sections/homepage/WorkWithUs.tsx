@@ -89,7 +89,7 @@ function WorkWithUs() {
                   <h3 className="stn-h3 font-medium mb-2 mob-sm:text-[18px]!">
                     Become A Part Of Our Team!
                   </h3>
-                  <p className="text-sm md:text-base max-w-md">
+                  <p className="text-sm md:text-base ">
                     Collaborate with industry experts, contribute to impactful
                     projects, and grow professionally in an inclusive and
                     supportive environment.

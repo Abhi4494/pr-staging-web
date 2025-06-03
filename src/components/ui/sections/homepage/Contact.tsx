@@ -32,7 +32,7 @@ const ContactSection: React.FC = () => {
                           "lg:text-[43px] md:text-[38px] text-[30px] font-normal"
                         }
                       />
-                      <p className="text-md mt-1 ">Our Products</p>
+                      <p className="text-md mt-1 opacity-60">Our Products</p>
                     </div>
                     <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                       <Counter
@@ -43,7 +43,9 @@ const ContactSection: React.FC = () => {
                           "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
                         }
                       />
-                      <p className="text-md mt-1">Countries We Serve</p>
+                      <p className="text-md mt-1 opacity-60">
+                        Countries We Serve
+                      </p>
                     </div>
                     <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                       <Counter
@@ -54,7 +56,7 @@ const ContactSection: React.FC = () => {
                           "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
                         }
                       />
-                      <p className="text-md mt-1">Happy Customers</p>
+                      <p className="text-md mt-1 opacity-60">Happy Customers</p>
                     </div>
                     <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                       <Counter
@@ -65,7 +67,7 @@ const ContactSection: React.FC = () => {
                           "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
                         }
                       />
-                      <p className="text-md mt-1">Subcategories</p>
+                      <p className="text-md mt-1 opacity-60">Subscriptions</p>
                     </div>
                   </div>
                 </div>
@@ -81,26 +83,32 @@ const ContactSection: React.FC = () => {
                   <p className="text-gray-5 mb-6">We are just a text away</p>
 
                   <form className="space-y-4">
-                    <label htmlFor="Name">Name</label>
+                    <label htmlFor="Name" className="text-gray-5">
+                      Name
+                    </label>
                     <input
                       type="text"
                       id="Name"
                       placeholder="Name"
-                      className="w-full px-4 py-2 rounded bg-transparent border border-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-2 rounded-[2px] backdrop-blur-[2px] opacity-21 bg-transparent border border-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                     />
-                    <label htmlFor="email">E-Mail</label>
+                    <label htmlFor="email" className="text-gray-5">
+                      E-Mail
+                    </label>
                     <input
                       type="email"
                       id="email"
                       placeholder="E-mail"
-                      className="w-full px-4 py-2 rounded bg-transparent border border-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-2 rounded-[2px] backdrop-blur-[2px] opacity-21 bg-transparent border border-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                     />
-                    <label htmlFor="Message">Message</label>
+                    <label htmlFor="Message" className="text-gray-5">
+                      Message
+                    </label>
                     <textarea
                       rows={4}
                       id="Message"
                       placeholder="Message"
-                      className="w-full px-4 py-2 rounded bg-transparent border border-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-2 rounded-[2px] backdrop-blur-[2px] opacity-21 bg-transparent border border-white focus:outline-none focus:ring-2 focus:ring-purple-500"
                     />
                     <button
                       type="submit"
