@@ -157,35 +157,42 @@ function PR_Footer() {
         <div className="links-wrapper">
           {footerLinks.map(({ id, header, links }, idx) => {
             return (
-              <div className={`${header}-links`} key={idx}>
-                <p className={`link-header link-header-${id} mb-4`}>{header}</p>
-                <button
-                  className="link-accr-btn"
-                  onClick={(e) => mobAccr(e, id)}
-                >
-                  <span
-                    className={` link-btn-${id} ${
-                      openAccr === id ? "mb-2" : ""
+              <div
+                key={idx}
+                className={`flex  ${idx !== 0 ? "lg:justify-center" : ""}`}
+              >
+                <div className={`${header}-links lg:w-fit`}>
+                  <p className={`link-header link-header-${id} mb-4`}>
+                    {header}
+                  </p>
+                  <button
+                    className="link-accr-btn"
+                    onClick={(e) => mobAccr(e, id)}
+                  >
+                    <span
+                      className={` link-btn-${id} ${
+                        openAccr === id ? "mb-2" : ""
+                      }`}
+                    >
+                      {header}
+                    </span>
+                    {openAccr !== id ? <Plus /> : <Minus />}
+                  </button>
+                  <ul
+                    className={`link-list link-list-${id} ${
+                      openAccr === id ? "open" : "close"
                     }`}
                   >
-                    {header}
-                  </span>
-                  {openAccr !== id ? <Plus /> : <Minus />}
-                </button>
-                <ul
-                  className={`link-list link-list-${id} ${
-                    openAccr === id ? "open" : "close"
-                  }`}
-                >
-                  {links.map(({ linkText, link }, linkIdx) => (
-                    <li key={linkIdx}>
-                      <Link href={`/${link}`}>{linkText}</Link>
+                    {links.map(({ linkText, link }, linkIdx) => (
+                      <li key={linkIdx}>
+                        <Link href={`/${link}`}>{linkText}</Link>
+                      </li>
+                    ))}
+                    <li className="view-all-btn ">
+                      <Link href={"/"}>View All</Link>
                     </li>
-                  ))}
-                  <li className="view-all-btn ">
-                    <Link href={"/"}>View All</Link>
-                  </li>
-                </ul>
+                  </ul>
+                </div>
               </div>
             );
           })}

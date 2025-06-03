@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import HoverMenu from "../hover_menu";
+import Link from "next/link";
 
 interface HamburgerMenuProps {
   onToggle?: (open: boolean) => void;
@@ -245,9 +246,9 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ onToggle }) => {
         />
       </button>
       {open && (
-        <div className="hamburger-menu-dd absolute w-[100%] top-[100%] left-0 z-100 px-[40px]">
+        <div className="hamburger-menu-dd absolute w-[100%] top-[83px] left-0 z-100 md:px-[40px] py-4">
           {/* <!-- Navigation Links --> */}
-          <ul className="nav-links">
+          <ul className="nav-links divide-y divide-gray-5">
             {navLinks.map(({ label, menuItems }) => {
               return (
                 <li key={label}>
@@ -255,6 +256,12 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ onToggle }) => {
                 </li>
               );
             })}
+            <li className="md:hidden py-2 pb-[16px]">
+              <Link href="/contact-us">Contact Us</Link>
+            </li>
+            <li className="md:hidden py-2 pb-[16px]">
+              <Link href="/login">Login</Link>
+            </li>
           </ul>
         </div>
       )}

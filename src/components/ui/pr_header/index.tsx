@@ -216,7 +216,7 @@ function PR_Header() {
         <nav className="navbar">
           <div className="left-side-container flex items-center gap-10">
             {/* hamburger menu */}
-            <div className="hamburger-menu hidden desk-sm:block">
+            <div className="hamburger-menu hidden desk-sm:block ">
               <HamburgerMenu
                 onToggle={(open: boolean) => {
                   console.log(open);
@@ -225,7 +225,7 @@ function PR_Header() {
             </div>
 
             {/* <!-- Logo --> */}
-            <div className="logo">
+            <div className="logo mob-md:scale-80">
               <Link href="/">
                 <Image
                   src="PR-Logo.svg"
@@ -251,10 +251,10 @@ function PR_Header() {
 
           <div className="right-side-container flex items-center gap-10">
             {/* <!-- Right Side Icons --> */}
-            <div className="nav-icons flex items-center gap-4">
+            <div className="nav-icons flex items-center gap-4 mob-md:gap-2">
               <a
                 href="https://www.linkedin.com"
-                className=" p-1 rounded-sm"
+                className=" p-1 rounded-sm tab-sm:hidden"
                 aria-label="LinkedIn"
               >
                 <Image
@@ -264,14 +264,14 @@ function PR_Header() {
                   alt="Social Media Icon of linkedin"
                 />
               </a>
-              <button aria-label="Call Support">
+              <a className="tab-sm:hidden" aria-label="Call Support">
                 <Image
                   src="call.svg"
                   width={22}
                   height={22}
                   alt="Call Support Icon"
                 />
-              </button>
+              </a>
               <div className="language-selector flex">
                 <label htmlFor="language" className="visually-hidden">
                   <Image
@@ -296,10 +296,10 @@ function PR_Header() {
             </div>
 
             {/* <!-- Login Button --> */}
-            <div className="login-button">
-              <a href="/login" className="btn btn-login">
+            <div className="login-button tab-sm:hidden">
+              <Link href="/login" className="btn btn-login">
                 Login
-              </a>
+              </Link>
             </div>
           </div>
         </nav>

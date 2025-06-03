@@ -15,32 +15,42 @@ interface HoverMenuProps {
 const HoverMenu: React.FC<HoverMenuProps> = ({ label, menuItems }) => {
   const [open, setOpen] = useState(false);
 
-const [windowSize, setWindowSize] = useState<{ width: number }>({
+  const [windowSize, setWindowSize] = useState<{ width: number }>({
     width: typeof window !== "undefined" ? window.innerWidth : 0,
-});
+  });
 
-useEffect(() => {
+  useEffect(() => {
     function handleResize() {
-        setWindowSize({
-            width: window.innerWidth,
-        });
+      setWindowSize({
+        width: window.innerWidth,
+      });
     }
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
-}, []);
+  }, []);
 
   return (
     <div
-      className={`nav-item ${open ? "active" : ""}`}
+      className={`nav-item ${open ? "active py-4" : ""}`}
       //   style={{ position: "relative", display: "inline-block" }}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onClick={() => {if(windowSize.width <= 1199) setOpen(!open)}}
+      onMouseEnter={() => {
+        if (windowSize.width > 1199) setOpen(true);
+      }}
+      onMouseLeave={() => {
+        if (windowSize.width > 1199) setOpen(false);
+      }}
+      onClick={() => {
+        if (windowSize.width <= 1199) setOpen(!open);
+      }}
     >
-      <button className="nav-item-btn">{label}</button>
-      {open && (
-        <ul className="nav-item-menu">
+      <button className="nav-item-btn mb-2">{label}</button>
+      {true && (
+        <ul
+          className={`nav-item-menu transition-all duration-400 ${
+            open ? "desk-sm:h-[100%] py-2" : "h-0 py-0 overflow-hidden"
+          }`}
+        >
           {menuItems.map((item, idx) => (
             <li
               key={idx}

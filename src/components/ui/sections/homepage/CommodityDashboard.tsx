@@ -57,7 +57,7 @@ export default function CommodityDashboard() {
 
                 {/* Tabs */}
                 <div className="flex justify-between items-center">
-                  <div className="flex gap-4 mb-2 mob-sm:flex-wrap mob-sm:justify-around">
+                  <div className="flex gap-4 mob-sm:gap-1 mb-2 mob-sm:flex-wrap mob-sm:justify-around">
                     {commodityTabs.map((tab) => (
                       <button
                         key={tab}
@@ -88,16 +88,49 @@ export default function CommodityDashboard() {
                     key={idx}
                     className="flex justify-between items-center py-3"
                   >
-                    <span className="w-1/3 text-black-2">{item.name}</span>
-                    <span className="w-1/3 mob-lg:hidden">
+                    <span className="w-1/3 mob-sm:w-1/2 text-black-2">
+                      {item.name}
+                    </span>
+                    <span className="w-1/3 mob-sm:hidden">
                       {/* Placeholder for graph */}
-                      <div
+                      {/* <div
                         className={`h-4 w-20 rounded-sm ${
                           item.trend === "up" ? "bg-green-500" : "bg-red-500"
                         }`}
-                      />
+                      /> */}
+                      {item.trend === "up" ? (
+                        <div className="w-[117px] h-[25px]">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="92"
+                            height="20"
+                            viewBox="0 0 92 20"
+                            fill="none"
+                          >
+                            <path
+                              d="M0.5 18.75L11 7.25L19 18.75L26.5 10.25H32.5H37L48.5 7.25L61.5 4.75L71.5 10.25L91 1.25"
+                              stroke="#32C08B"
+                            />
+                          </svg>
+                        </div>
+                      ) : (
+                        <div className="w-[117px] h-[25px]">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="92"
+                            height="20"
+                            viewBox="0 0 92 20"
+                            fill="none"
+                          >
+                            <path
+                              d="M91.5 18.75L81 7.25L73 18.75L65.5 10.25H59.5H55L43.5 7.25L30.5 4.75L20.5 10.25L1 1.25"
+                              stroke="#E40004"
+                            />
+                          </svg>
+                        </div>
+                      )}
                     </span>
-                    <span className="w-1/3 mob-md:text-sm text-right text-black-1">
+                    <span className="w-1/3 mob-md:text-sm mob-sm:w-1/2 text-right text-black-1">
                       {item.price}
                     </span>
                   </div>

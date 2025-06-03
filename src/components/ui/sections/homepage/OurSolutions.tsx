@@ -84,7 +84,7 @@ export default function OurSolutions() {
             </h2>
           </div>
           {/* Lg upto 1024px screen */}
-          <div className="tab-lg:hidden relative w-full py-10 bg-white text-black flex flex-col items-center">
+          <div className="tab-lg:hidden relative w-full py-10 pt-5 bg-white text-black flex flex-col items-center">
             {/* Left arrow */}
             <button
               onClick={prev}
@@ -104,7 +104,7 @@ export default function OurSolutions() {
                       //   className={`custom-card ${
                       //     isActive ? "top-card" : `bottom-card-${offset}`
                       //   }`}
-                      className={`absolute w-full xl:max-w-7xl xl:grid grid-cols-2 flex desk-sm:right-15 ${
+                      className={`absolute w-full xl:max-w-7xl screen-1366 xl:grid grid-cols-2 flex desk-sm:right-15 ${
                         isActive && "z-10"
                       }`}
                     >
@@ -131,10 +131,10 @@ export default function OurSolutions() {
                       </div>
                       {/* Right Section */}
                       {isActive && (
-                        <div className="right-section basis-3/5 xl:m-2 ml-0 flex items-center bg-os-right p-6 min-h-[272px] ">
+                        <div className="right-section basis-3/5 xl:m-2 xl:ml-0 ml-0 flex items-center bg-os-right p-6 min-h-[272px] ">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
                             <div className="content col-span-3/5">
-                              <h3 className="text-lg font-semibold text-purple-1 mb-2">
+                              <h3 className="text-lg font-semibold text-purple-1 mb-2 overflow-auto xl:min-w-xl">
                                 {item.title}
                               </h3>
                               <p className="text-md text-gray-700">

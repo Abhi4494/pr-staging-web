@@ -18,7 +18,7 @@
 } */
 /* flex justify-between items-center  mx-auto px-4 py-2 */
 .login-button {
-  @apply px-4 py-2 text-white rounded-xl hover:bg-blue-600 transition-colors  bg-purple-1 shadow-login-btn;
+  @apply px-4 py-2 xl:px-8 xl:py-3 text-white rounded-xl hover:bg-blue-600 transition-colors  bg-purple-1 shadow-login-btn;
 }
 
 .nav-item {
@@ -32,7 +32,7 @@
 }
 
 .nav-item-menu {
-  @apply absolute min-w-[100%] top-[80px] left-0 bg-white m-0 list-none py-2 z-1 shadow-nav-item-menu;
+  @apply absolute min-w-[100%] top-[80px] left-0 bg-white m-0 list-none z-1 shadow-nav-item-menu;
 }
 
 .nav-item-menu {
@@ -40,7 +40,7 @@
 }
 
 .nav-sub-item {
-  @apply py-2 px-4 cursor-pointer whitespace-nowrap text-black-1;
+  @apply py-2 px-4 cursor-pointer whitespace-nowrap text-black-1 xl:w-1/5 xl:text-left xl:mx-5;
 }
 .nav-sub-item-2 {
   @apply relative inline-block mx-2 px-2 border border-purple-1 text-purple-1;
@@ -53,7 +53,7 @@
 }
 
 .navbar .left-side-container {
-  @apply desk-sm:gap-6;
+  @apply desk-sm:gap-6 mob-md:gap-0;
 }
 
 .nav-links {
@@ -78,6 +78,7 @@
     align-items: flex-start;
     flex-direction: column;
     border: none;
+    justify-content: center;
   }
 
   .hamburger-menu-dd .nav-item.active {
@@ -87,7 +88,7 @@
   .hamburger-menu-dd .nav-item-menu {
     position: unset;
     display: flex;
-    margin: 10px 0;
+    /* margin: 10px 0; */
   }
   .pr-logo {
     width: 123px;

@@ -72,7 +72,7 @@ const ContactSection: React.FC = () => {
               </div>
 
               {/* Right Form */}
-              <div className="cu-right-section relative h-full">
+              <div className="cu-right-section relative h-full xl:mx-10">
                 <div className="absolute right-blur-effect"></div>
                 <div className="p-6 rounded-md shadow-lg h-full">
                   <h3 className="text-2xl font-medium mb-4">
@@ -104,7 +104,7 @@ const ContactSection: React.FC = () => {
                     />
                     <button
                       type="submit"
-                      className="w-full bg-purple-600 text-white py-2 rounded hover:bg-purple-700 transition duration-200"
+                      className="w-full bg-purple-1 text-white py-2 rounded hover:bg-purple-700 transition duration-200"
                     >
                       Send Message
                     </button>

@@ -1,0 +1,209 @@
+"use client";
+
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, File, SquareMenu } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, Grid } from "swiper/modules";
+import "swiper/css/autoplay";
+import { Autoplay } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import "swiper/css/grid";
+import Link from "next/link";
+
+// interface Posts = {}
+
+// type Post = {
+//   type: string;
+//   title: string;
+//   date: string;
+//   desc: string;
+//   image: string;
+// };
+
+const posts = [
+  {
+    type: "News & Articles",
+    title: "Natural gas prices have been Rising Recently...",
+    date: "Mar 07, 2025",
+    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+    image: "/update-center-article-img.webp", // Replace with actual path
+  },
+  {
+    type: "Blogs",
+    title: "Natural gas prices have been Rising Recently...",
+    date: "Mar 07, 2025",
+    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+    image: "/update-center-blog-img.webp", // Replace with actual path
+  },
+  {
+    type: "News & Articles",
+    title: "Natural gas prices have been Rising Recently...",
+    date: "Mar 07, 2025",
+    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+    image: "/update-center-article-img.webp", // Replace with actual path
+  },
+  {
+    type: "Blogs",
+    title: "Natural gas prices have been Rising Recently...",
+    date: "Mar 07, 2025",
+    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+    image: "/update-center-blog-img.webp", // Replace with actual path
+  },
+  {
+    type: "News & Articles",
+    title: "Natural gas prices have been Rising Recently...",
+    date: "Mar 07, 2025",
+    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+    image: "/update-center-article-img.webp", // Replace with actual path
+  },
+  {
+    type: "Blogs",
+    title: "Natural gas prices have been Rising Recently...",
+    date: "Mar 07, 2025",
+    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+    image: "/update-center-blog-img.webp", // Replace with actual path
+  },
+  {
+    type: "News & Articles",
+    title: "Natural gas prices have been Rising Recently...",
+    date: "Mar 07, 2025",
+    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+    image: "/update-center-article-img.webp", // Replace with actual path
+  },
+  {
+    type: "Blogs",
+    title: "Natural gas prices have been Rising Recently...",
+    date: "Mar 07, 2025",
+    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+    image: "/update-center-blog-img.webp", // Replace with actual path
+  },
+];
+
+export default function UpdateCenter() {
+  return (
+    <section className="update-center-section bg-gray-1 py-8 px-[36px] tab-sm:px-4">
+      <div className="uc-container">
+        <div className="heading-area text-center mb-8">
+          <h2 className="stn-h2 font-medium text-purple-1 ">Update Center</h2>
+          <p className="text-center text-gray-600 mx-auto">
+            Automate your workflow through a seamless and robust process and
+            gain both tangible and intangible benefits
+          </p>
+        </div>
+        <div className="">
+          <div className="flex justify-between items-center">
+            {/* Buttons */}
+            <div className="flex flex-wrap md:justify-center tab-sm:items-center gap-4 mb-10">
+              <button className="flex items-center gap-2 border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1">
+                <span>
+                  <SquareMenu />
+                </span>{" "}
+                View All News
+              </button>
+              <button className="flex items-center gap-2 border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1">
+                <span>
+                  <File strokeWidth={1.5} />
+                </span>{" "}
+                View All Blogs
+              </button>
+            </div>
+
+            {/* Carousel Navigation */}
+            <div className="flex justify-end gap-3 mb-4 tab-sm:mb-10">
+              <button className="swiper-button-prev-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer ">
+                <ArrowLeft
+                  className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
+                  strokeWidth={1.5}
+                />
+              </button>
+              <button className="swiper-button-next-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer">
+                <ArrowRight
+                  className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
+                  strokeWidth={1.5}
+                />
+              </button>
+            </div>
+          </div>
+
+          {/* Cards */}
+          <Swiper
+            spaceBetween={30}
+            slidesPerView={2}
+            grid={{
+              rows: 2, // 2 rows
+              fill: "row", // fill rows first
+            }}
+            // slidesPerGroup={1}
+            breakpoints={{
+              0: { slidesPerView: 1, grid: { rows: 1 } },
+              768: { slidesPerView: 2, grid: { rows: 1 } },
+              1024: { slidesPerView: 2, grid: { rows: 2 } },
+              1200: { slidesPerView: 2, grid: { rows: 2 } },
+            }}
+            navigation={{
+              nextEl: ".swiper-button-next-custom",
+              prevEl: ".swiper-button-prev-custom",
+            }}
+            // pagination={{ clickable: true }}
+            pagination={{
+              el: ".custom-pagination",
+              clickable: true,
+              renderBullet: (index, className) => {
+                return `<span class="${className} custom-bullet">${
+                  index + 1
+                }</span>`;
+              },
+            }}
+            // loop={true}
+            autoplay={{ delay: 2500, disableOnInteraction: false }}
+            modules={[Navigation, Pagination, Grid, Autoplay]}
+          >
+            <div className="bg-gray-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-6">
+              {posts.map((p, idx) => {
+                return (
+                  <SwiperSlide key={idx} className="">
+                    <div className="flex gap-2 flex-col lg:flex-row">
+                      <div className="relative lg:w-1/2 w-full lg:h-auto h-60">
+                        <Image
+                          src={p.image}
+                          alt={p.type}
+                          fill
+                          className="object-cover rounded-lg"
+                        />
+                        <span className="absolute top-2 left-2 bg-black/42 text-white text-xs px-4 py-2 rounded">
+                          {p.type}
+                        </span>
+                      </div>
+                      <div className="lg:w-1/2 p-4 rounded-lg bg-white flex flex-col justify-between">
+                        <div>
+                          <h3 className="textlg font-normal text-black-1 line-clamp-2">
+                            {p.title}
+                          </h3>
+                          <p className="text-sm text-black-3-1 mt-1">
+                            {p.date}
+                          </p>
+                          <p className="text-md text-gray-6 mt-2 line-clamp-3">
+                            {p.desc}
+                          </p>
+                        </div>
+                        <Link
+                          href="#"
+                          className="text-purple-1 text-md mt-2 underline underline-offset-4 hover:text-purple-500"
+                        >
+                          Learn More
+                        </Link>
+                      </div>
+                    </div>
+                  </SwiperSlide>
+                );
+              })}
+            </div>
+            <div className="custom-pagination mt-4 md:mt-6 flex justify-center gap-2 mob-sm:hidden"></div>
+          </Swiper>
+        </div>
+      </div>
+    </section>
+  );
+}

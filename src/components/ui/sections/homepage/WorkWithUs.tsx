@@ -1,17 +1,16 @@
 import Image from "next/image";
 import "../style.css";
 import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 function WorkWithUs() {
   return (
     <>
-      <section className="work-with-us-section ">
-        <div className="section-container">
-          <div className="heading-area text-center mob-sm:px-4">
-            <h2 className="stn-h2 font-medium text-purple-1 mb-2">
-              Work With Us
-            </h2>
-            <p className="text-gray-600 mb-8 md:mb-10">
+      <section className="work-with-us-section">
+        <div className="ww-section-container">
+          <div className="heading-area text-center mob-sm:px-4 mb-4">
+            <h2 className="stn-h2 font-medium text-purple-1 ">Work With Us</h2>
+            <p className="text-black-2">
               {" "}
               We are proud to be a Great Place to Work Certified!
             </p>
@@ -35,7 +34,7 @@ function WorkWithUs() {
                       Join our team, which is renowned for its diversity, with
                       over 60% of our members being women.
                     </p>
-                    <a
+                    <Link
                       href="#"
                       className="inline-flex items-center text-purple-1 font-medium link-btn"
                     >
@@ -43,7 +42,7 @@ function WorkWithUs() {
                       <span className="ml-2 bg-purple-1 transition-all p-1">
                         <ChevronRight color={"#fff"} size={18} />
                       </span>
-                    </a>
+                    </Link>
                   </div>
                 </div>
 
@@ -63,7 +62,7 @@ function WorkWithUs() {
                       We prioritize training and offer a supportive environment
                       conducive to everyone&apos;s growth.
                     </p>
-                    <a
+                    <Link
                       href="#"
                       className="inline-flex items-center text-purple-1 font-medium link-btn"
                     >
@@ -71,7 +70,7 @@ function WorkWithUs() {
                       <span className="ml-2 bg-purple-1 p-1  transition-all">
                         <ChevronRight color="#fff" size={18} />
                       </span>
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>

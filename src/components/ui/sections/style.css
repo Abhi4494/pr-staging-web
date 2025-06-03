@@ -108,6 +108,84 @@
   @apply z-0 xl:scale-60 xl:translate-x-[-46%] opacity-20;
 }
 
+.pr-homepage-banner-section {
+  overflow: hidden;
+}
+
+.pr-homepage-banner-section .swiper {
+  overflow: visible;
+}
+
+@media (min-width: 768px) {
+  .pr-homepage-banner-section .caro-nav-cont {
+    transform: translate(160px, 0px);
+    z-index: 10;
+  }
+}
+
+@media (min-width: 991px) {
+  .pr-homepage-banner-section .caro-nav-cont {
+    transform: translate(0px, 0px);
+    z-index: 10;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pr-homepage-banner-section .caro-nav-cont {
+    transform: translate(-40px, 0px);
+    z-index: 10;
+  }
+}
+
+@media (min-width: 1367px) {
+  .pr-homepage-banner-section .caro-nav-cont {
+    transform: translate(-60px, 0px);
+    z-index: 10;
+  }
+}
+
+@media (min-width: 768px) {
+  .pr-homepage-banner-section .swiper-slide {
+    opacity: 0.2;
+    transform: translateY(60px) !important;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .pr-homepage-banner-section .swiper-slide-active {
+    opacity: 1;
+    transform: translateY(-0px) !important;
+  }
+}
+
+.clients-bg {
+  background: var(
+    --Test-theme-3,
+    linear-gradient(90deg, #201732 0%, #440084 100%)
+  );
+}
+
+.our-clients-section .swiper-slide-active {
+  justify-content: flex-start;
+}
+
+.testimonial-section .custom-bullet {
+  @apply w-[70px] h-[6px] rounded-[0px] bg-purple-2  inline-block transition-all duration-300;
+}
+.testimonial-section .swiper-pagination-bullet-active {
+  @apply bg-blue-4;
+}
+
+/* .update-center-section .swiper-wrapper {
+    @apply bg-gray-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-6;
+} */
+
+.update-center-section .custom-bullet {
+  @apply w-[70px] h-[6px] rounded-[0px] bg-purple-2 inline-block transition-all duration-300;
+}
+.update-center-section .swiper-pagination-bullet-active {
+  @apply bg-blue-4;
+}
+
 /* .top-card {
   @apply z-10 opacity-100 h-full right-20;
 }
@@ -121,3 +199,9 @@
 .bottom-card-3 {
   @apply z-0 scale-60 right-[36%] opacity-20;
 } */
+
+@media (max-width: 1366px) {
+  .screen-1366 {
+    @apply max-w-6xl;
+  }
+}
