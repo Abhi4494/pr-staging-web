@@ -68,7 +68,7 @@ const CommodityNewsletter = () => {
               alt={"commodity new letter"}
               className="w-full h-full rounded-r-xl"
             />
-            <div className="absolute bottom-10 left-10 text-white underline text-pos-under">
+            <div className="absolute bottom-10 left-10 text-white underline underline-offset-4">
               <Link href={"/"}>View All Editions</Link>
             </div>
           </div>

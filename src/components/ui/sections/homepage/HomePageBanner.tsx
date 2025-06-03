@@ -91,7 +91,7 @@ function HomePageBanner() {
                 },
               }}
               loop={true}
-              // autoplay={{ delay: 2500, disableOnInteraction: false }}
+              autoplay={{ delay: 2500, disableOnInteraction: false }}
               modules={[Navigation, Pagination, Autoplay]}
               className=""
             >
