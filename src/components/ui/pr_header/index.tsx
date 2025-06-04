@@ -272,7 +272,7 @@ function PR_Header() {
                   alt="Call Support Icon"
                 />
               </a>
-              <div className="language-selector flex">
+              <button className="language-selector flex">
                 <label htmlFor="language" className="visually-hidden">
                   <Image
                     src={"./globe.svg"}
@@ -284,7 +284,7 @@ function PR_Header() {
                 <select id="language" name="language">
                   <option value="en">EN</option>
                 </select>
-              </div>
+              </button>
               <button aria-label="Search">
                 <Image
                   src="search.svg"
