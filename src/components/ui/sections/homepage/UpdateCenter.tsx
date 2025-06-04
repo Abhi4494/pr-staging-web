@@ -157,7 +157,7 @@ export default function UpdateCenter() {
               },
             }}
             // loop={true}
-            autoplay={{ delay: 2500, disableOnInteraction: false }}
+            // autoplay={{ delay: 2500, disableOnInteraction: false }}
             modules={[Navigation, Pagination, Grid, Autoplay]}
           >
             <div className="bg-gray-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-6">
@@ -178,7 +178,7 @@ export default function UpdateCenter() {
                       </div>
                       <div className="lg:w-1/2 p-4 rounded-lg bg-white flex flex-col justify-between">
                         <div>
-                          <h3 className="textlg font-normal text-black-1 line-clamp-2">
+                          <h3 className="text-lg font-normal text-black-1 line-clamp-2">
                             {p.title}
                           </h3>
                           <p className="text-sm text-black-3-1 mt-1">

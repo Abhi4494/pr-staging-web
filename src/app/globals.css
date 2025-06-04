@@ -10,6 +10,7 @@
 @import "../components/ui/sections/style.css";
 
 /* Custom breakpoints */
+@custom-variant desk-xl (@media (min-width: 1536px));
 @custom-variant desk-lg (@media (max-width: 1440px));
 @custom-variant desk-md (@media (max-width: 1279px));
 @custom-variant desk-sm (@media (max-width: 1199px));
@@ -43,10 +44,13 @@
   --black-6: rgba(153, 169, 255, 0.13);
   --blue-4: #05014a;
 
+  --purple-header-span-1: #9f70ff;
+
   --trend-up: #32c08b;
   --trend-down: #e40004;
 
   --contact-us: #0b021e;
+  --contact-form-border: #5D5A6E;
   --test-date: #1f2f46;
 }
 
@@ -75,9 +79,11 @@
   --color-black-5: var(--black-5);
   --color-black-6: var(--black-6);
   --color-blue-4: var(--blue-4);
+  --color-purple-header-span-1: var(--purple-header-span-1);
   --color-trend-up: var(--trend-up);
   --color-trend-down: var(--trend-down);
   --color-contact-us: var(--contact-us);
+  --color-contact-form-border: var(--contact-form-border);
   --color-test-date: var(--test-date);
   /* custom shadows */
   --shadow-banner-caro: 0px -2px 12px 0px rgba(75, 75, 75, 0.25);

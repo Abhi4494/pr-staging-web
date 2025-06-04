@@ -38,7 +38,7 @@
   @apply px-4 py-2 bg-transparent text-white placeholder-white placeholder:text-sm focus:outline-none md:w-64 mob-lg:w-full tab-sm:placeholder:text-xs;
 }
 .form-area > div > div > button {
-  @apply ml-2 bg-purple-2 hover:bg-purple-800 text-white text-xs  px-4 py-1.5 rounded-full mob-lg:ml-0;
+  @apply ml-2 bg-purple-2 hover:bg-purple-800 text-white text-xs  px-4 md:py-3 py-2 rounded-full mob-lg:ml-0;
 }
 
 .footer-links-container {

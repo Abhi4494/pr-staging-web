@@ -226,25 +226,26 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ onToggle }) => {
       <button
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={handleToggle}
-        className="flex flex-col justify-center items-center w-10 h-10 p-0 bg-none border-none cursor-pointer"
+        className="flex flex-col justify-center items-center w-10 h-10 p-0 bg-none border-none cursor-pointer relative"
         type="button"
       >
         <span
-          className={`block w-7 h-[3px] rounded bg-neutral-800 my-1 transition-transform duration-300
-                    ${open ? "rotate-45 " : ""}
-                `}
+          className={`block w-7 h-[3px] rounded bg-neutral-800 transition-all duration-300
+      ${open ? "absolute rotate-45 top-1/2" : "relative rotate-0 my-1"}
+    `}
         />
         <span
-          className={`block w-7 h-[3px] rounded bg-neutral-800 my-1 transition-opacity duration-300
-                    ${open ? "opacity-0" : "opacity-100"}
-                `}
+          className={`block w-7 h-[3px] rounded bg-neutral-800 transition-all duration-300
+      ${open ? "opacity-0" : "opacity-100 my-1"}
+    `}
         />
         <span
-          className={`block w-7 h-[3px] rounded bg-neutral-800 my-1 transition-transform duration-300
-                    ${open ? "-rotate-45" : ""}
-                `}
+          className={`block w-7 h-[3px] rounded bg-neutral-800 absolute transition-all duration-300
+      ${open ? "absolute -rotate-45 top-1/2" : "relative rotate-0 my-1"}
+    `}
         />
       </button>
+
       {open && (
         <div className="hamburger-menu-dd absolute w-[100%] top-[83px] left-0 z-100 md:px-[40px] py-4">
           {/* <!-- Navigation Links --> */}

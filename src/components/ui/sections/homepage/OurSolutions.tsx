@@ -133,8 +133,8 @@ export default function OurSolutions() {
                       {isActive && (
                         <div className="right-section basis-3/5 xl:m-2 xl:ml-0 ml-0 flex items-center bg-os-right p-6 min-h-[272px] ">
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-                            <div className="content col-span-3/5">
-                              <h3 className="text-lg font-semibold text-purple-1 mb-2 overflow-auto xl:min-w-xl">
+                            <div className="content col-span-3/5 xl:min-h-[190px]">
+                              <h3 className="text-lg xl:text-2xl font-semibold text-purple-1 mb-2 overflow-auto xl:min-w-lg">
                                 {item.title}
                               </h3>
                               <p className="text-md text-gray-700">
@@ -155,7 +155,7 @@ export default function OurSolutions() {
                             <div className="col-span-1 text-purple-1">
                               <Link href="#" className="link-btn flex">
                                 <>Find Out More</>
-                                <span className="ml-2 bg-purple-1 transition-all p-1">
+                                <span className="ml-2 bg-purple-2 transition-all p-1">
                                   <ChevronRight color={"#fff"} size={18} />
                                 </span>
                               </Link>
@@ -228,7 +228,7 @@ export default function OurSolutions() {
                         <div className="col-span-1 text-purple-1 mt-4">
                           <Link href="#" className="link-btn flex">
                             <>Find Out More</>
-                            <span className="ml-2 bg-purple-1 transition-all p-1">
+                            <span className="ml-2 bg-purple-2 transition-all p-1">
                               <ChevronRight color={"#fff"} size={18} />
                             </span>
                           </Link>

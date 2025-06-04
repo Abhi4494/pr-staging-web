@@ -189,11 +189,11 @@ export default function CommodityDashboard() {
                     </span>
                     <Link
                       href={"/"}
-                      className="text-purple-2 flex items-center gap-1 hover:underline mob-md:text-sm"
+                      className="text-purple-2 flex items-center gap-1 hover:underline text-sm"
                     >
                       <span>View</span>
-                      <span className="bg-purple-1 rounded-full p-[3px_3px]">
-                        <ArrowUpRight size={16} color={"#fff"} />
+                      <span className="bg-purple-2 rounded-full p-[3px_3px]">
+                        <ArrowUpRight size={18} color={"#fff"} />
                       </span>
                     </Link>
                   </div>

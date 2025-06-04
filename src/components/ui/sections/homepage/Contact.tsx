@@ -76,7 +76,7 @@ const ContactSection: React.FC = () => {
               {/* Right Form */}
               <div className="cu-right-section relative h-full xl:mx-10">
                 <div className="absolute right-blur-effect"></div>
-                <div className="p-6 rounded-md shadow-lg h-full">
+                <div className="p-6 rounded-md shadow-lg h-full relative ">
                   <h3 className="text-2xl font-medium mb-4">
                     Our Team will be happy to assist you
                   </h3>
@@ -90,7 +90,7 @@ const ContactSection: React.FC = () => {
                       type="text"
                       id="Name"
                       placeholder="Name"
-                      className="w-full px-4 py-2 rounded-[2px] backdrop-blur-[2px] opacity-21 bg-transparent border border-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100"
                     />
                     <label htmlFor="email" className="text-gray-5">
                       E-Mail
@@ -99,7 +99,7 @@ const ContactSection: React.FC = () => {
                       type="email"
                       id="email"
                       placeholder="E-mail"
-                      className="w-full px-4 py-2 rounded-[2px] backdrop-blur-[2px] opacity-21 bg-transparent border border-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-2 rounded-[2px] bg-transparent border border-[#5D5A6E] focus:outline-none focus:ring-2 focus:opacity-100"
                     />
                     <label htmlFor="Message" className="text-gray-5">
                       Message
@@ -108,7 +108,7 @@ const ContactSection: React.FC = () => {
                       rows={4}
                       id="Message"
                       placeholder="Message"
-                      className="w-full px-4 py-2 rounded-[2px] backdrop-blur-[2px] opacity-21 bg-transparent border border-white focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      className="w-full px-4 py-2 rounded-[2px] bg-transparent border border-[#5D5A6E] focus:outline-none focus:ring-2 focus:opacity-100"
                     />
                     <button
                       type="submit"

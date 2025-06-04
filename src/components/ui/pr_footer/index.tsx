@@ -161,7 +161,7 @@ function PR_Footer() {
                 key={idx}
                 className={`flex  ${idx !== 0 ? "lg:justify-center" : ""}`}
               >
-                <div className={`${header}-links lg:w-fit`}>
+                <div className={`${header}-links w-full lg:w-fit`}>
                   <p className={`link-header link-header-${id} mb-4`}>
                     {header}
                   </p>

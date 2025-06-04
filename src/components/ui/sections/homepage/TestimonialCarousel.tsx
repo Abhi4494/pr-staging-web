@@ -169,18 +169,18 @@ export default function TestimonialCarousel() {
                 }</span>`;
               },
             }}
-            loop={true}
-            autoplay={{ delay: 2500, disableOnInteraction: false }}
+            // loop={true}
+            // autoplay={{ delay: 2500, disableOnInteraction: false }}
             modules={[Navigation, Pagination, Autoplay]}
             className=""
           >
             {testimonials.map((t, i) => (
               <SwiperSlide
                 key={i}
-                className="h-full flex! items-stretch min-h-[220px]"
+                className="h-full flex! items-stretch min-h-[280px]"
               >
-                <div className="bg-white p-6 mob-sm:p-3 rounded-md border border-gray-200 shadow-sm">
-                  <div className="flex gap-4 mb-4 mob-md:flex-wrap">
+                <div className="bg-white xl:py-10 p-6 mob-sm:p-3 rounded-md border border-gray-200 shadow-sm">
+                  <div className="flex gap-4 mb-4 xl:mb-6 mob-md:flex-wrap">
                     <Image
                       src={t.image}
                       alt={t.name}
@@ -200,7 +200,7 @@ export default function TestimonialCarousel() {
                 </div>
               </SwiperSlide>
             ))}
-          <div className="custom-pagination mt-4 md:mt-6 flex justify-center gap-2 mob-sm:hidden"></div>
+            <div className="custom-pagination mt-4 md:mt-6 flex justify-center gap-2 mob-sm:hidden"></div>
           </Swiper>
         </div>
       </div>
