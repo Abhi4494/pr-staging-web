@@ -110,7 +110,7 @@ function HomePageBanner() {
               className=""
             >
               {bannerServices.map((item, idx) => {
-                const length = bannerServices.length;
+                // const length = bannerServices.length;
                 return (
                   <SwiperSlide key={idx}>
                     {item.img && (
