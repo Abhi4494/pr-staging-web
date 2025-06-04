@@ -275,7 +275,7 @@ function PR_Header() {
               <div className="language-selector flex">
                 <label htmlFor="language" className="visually-hidden">
                   <Image
-                    src="Globe.svg"
+                    src={"./globe.svg"}
                     width={22}
                     height={22}
                     alt="Globe Icon for Language Selection"
