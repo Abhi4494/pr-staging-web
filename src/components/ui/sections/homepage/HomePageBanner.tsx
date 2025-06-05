@@ -10,6 +10,7 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { useState } from "react";
 
 const bannerServices = [
   {
@@ -45,6 +46,9 @@ const bannerServices = [
 ];
 
 function HomePageBanner() {
+  // const [activeIndex, setActiveIndex] = useState(0);
+  const [isBeggining, setIsBeginning] = useState(false);
+  const [isEnd, setIsEnd] = useState(false);
 
   return (
     <section className="pr-homepage-banner-section stn-pad-x mb-5">
@@ -66,7 +70,10 @@ function HomePageBanner() {
           <div className="caro-nav-cont md:absolute w-full flex justify-center items-center gap-3 mb-4 tab-sm:mb-10 mob-md:mb-4">
             <button
               // ref={prevRef}
-              className="swiper-button-prev-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer"
+              // disabled={isBeggining}
+              className={`swiper-button-prev-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer ${
+                isBeggining ? "opacity-20 pointer-events-none" : ""
+              }`}
               // onClick={() => swiperRef.current?.slidePrev()}
             >
               <ArrowLeft
@@ -77,7 +84,10 @@ function HomePageBanner() {
             <span className="text-gray-5">Our Digital Offerings</span>
             <button
               // ref={nextRef}
-              className={`swiper-button-next-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer`}
+              // disabled={isBeggining}
+              className={`swiper-button-next-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer ${
+                isEnd ? "opacity-20 pointer-events-none" : ""
+              }`}
               // onClick={() => swiperRef.current?.slideNext()}
             >
               <ArrowRight
@@ -90,6 +100,17 @@ function HomePageBanner() {
           {/* Carousel */}
           <div className="carousel md:mr-[-36px] mob-sm:pb-4">
             <Swiper
+              onSwiper={(swiper) => {
+                setIsBeginning(swiper.isBeginning);
+                setIsEnd(swiper.isEnd);
+              }}
+              onSlideChange={(swiper) => {
+                setIsBeginning(swiper.isBeginning);
+                const length = swiper.slides.length;
+                console.log(length, swiper.activeIndex);
+                if (length - 3 === swiper.activeIndex) setIsEnd(true);
+                else setIsEnd(false);
+              }}
               spaceBetween={30}
               slidesPerView={1}
               // centeredSlides={false}

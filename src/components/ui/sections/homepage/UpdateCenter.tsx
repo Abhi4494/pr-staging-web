@@ -96,13 +96,13 @@ export default function UpdateCenter() {
           <div className="flex justify-between items-center">
             {/* Buttons */}
             <div className="flex flex-wrap md:justify-center tab-sm:items-center gap-4 mb-10">
-              <button className="flex items-center gap-2 border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1">
+              <button className="flex items-center gap-2 bg-white border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1">
                 <span>
                   <SquareMenu />
                 </span>{" "}
                 View All News
               </button>
-              <button className="flex items-center gap-2 border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1">
+              <button className="flex items-center gap-2 bg-white border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1">
                 <span>
                   <File strokeWidth={1.5} />
                 </span>{" "}

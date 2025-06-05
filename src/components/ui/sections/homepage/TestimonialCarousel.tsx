@@ -179,7 +179,7 @@ export default function TestimonialCarousel() {
                 key={i}
                 className="h-full flex! items-stretch min-h-[280px]"
               >
-                <div className="bg-white xl:py-10 p-6 mob-sm:p-3 rounded-md border border-gray-200 shadow-sm">
+                <div className="bg-white xl:py-10 p-6 mob-sm:p-3 rounded-lg border border-gray-4">
                   <div className="flex gap-4 mb-4 xl:mb-6 mob-md:flex-wrap">
                     <Image
                       src={t.image}
