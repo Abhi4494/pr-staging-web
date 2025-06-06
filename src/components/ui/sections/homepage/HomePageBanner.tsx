@@ -46,7 +46,6 @@ const bannerServices = [
 ];
 
 function HomePageBanner() {
-  // const [activeIndex, setActiveIndex] = useState(0);
   const [isBeggining, setIsBeginning] = useState(false);
   const [isEnd, setIsEnd] = useState(false);
 
@@ -69,12 +68,9 @@ function HomePageBanner() {
           {/* Carousel Navigation */}
           <div className="caro-nav-cont md:absolute w-full flex justify-center items-center gap-3 mb-4 tab-sm:mb-10 mob-md:mb-4">
             <button
-              // ref={prevRef}
-              // disabled={isBeggining}
               className={`swiper-button-prev-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer ${
                 isBeggining ? "opacity-20 pointer-events-none" : ""
               }`}
-              // onClick={() => swiperRef.current?.slidePrev()}
             >
               <ArrowLeft
                 className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
@@ -83,12 +79,9 @@ function HomePageBanner() {
             </button>
             <span className="text-gray-5">Our Digital Offerings</span>
             <button
-              // ref={nextRef}
-              // disabled={isBeggining}
               className={`swiper-button-next-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer ${
                 isEnd ? "opacity-20 pointer-events-none" : ""
               }`}
-              // onClick={() => swiperRef.current?.slideNext()}
             >
               <ArrowRight
                 className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
@@ -113,8 +106,6 @@ function HomePageBanner() {
               }}
               spaceBetween={30}
               slidesPerView={1}
-              // centeredSlides={false}
-              // watchOverflow={true}
               breakpoints={{
                 767: { slidesPerView: 1 },
                 768: { slidesPerView: 2 },
@@ -124,9 +115,6 @@ function HomePageBanner() {
                 prevEl: ".swiper-button-prev-custom-1",
                 nextEl: ".swiper-button-next-custom-1",
               }}
-              // pagination={{ clickable: true }}
-              // loop={true}
-              // autoplay={{ delay: 2500, disableOnInteraction: false }}
               modules={[Navigation, Pagination, Autoplay]}
               className=""
             >

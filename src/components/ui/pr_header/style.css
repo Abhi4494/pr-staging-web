@@ -28,7 +28,7 @@
   @apply border-purple-1;
 }
 .nav-item-btn {
-  @apply border-0;
+  @apply border-0 text-black-2;
 }
 
 .nav-item-menu {
