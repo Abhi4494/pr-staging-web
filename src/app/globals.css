@@ -25,12 +25,13 @@
   --background: #ffffff;
   --foreground: #171717;
 
-  /* Custom Variables */
+  /* Custom color Variables */
   --purple-1: #7847dc;
   --purple-2: #5000b8;
   --purple-3: #6c63ff;
   --purple-4: #5e49ec;
   --gray-1: #f7f8fc;
+  --gray-2: #ebebeb;
   --gray-4: #eaeefe;
   --gray-5: #dfdfdf;
   --gray-6: #64748b;
@@ -43,6 +44,7 @@
   --black-5: #010101;
   --black-6: rgba(153, 169, 255, 0.13);
   --blue-4: #05014a;
+  --blue-5: #30016e;
 
   --purple-header-span-1: #9f70ff;
 
@@ -50,7 +52,7 @@
   --trend-down: #e40004;
 
   --contact-us: #0b021e;
-  --contact-form-border: #5D5A6E;
+  --contact-form-border: #5d5a6e;
   --test-date: #1f2f46;
 }
 
@@ -63,6 +65,7 @@
   --font-mono: var(--font-lora);
   /* Custom colors */
   --color-gray-1: var(--gray-1);
+  --color-gray-2: var(--gray-2);
   --color-gray-4: var(--gray-4);
   --color-gray-5: var(--gray-5);
   --color-gray-6: var(--gray-6);
@@ -79,6 +82,7 @@
   --color-black-5: var(--black-5);
   --color-black-6: var(--black-6);
   --color-blue-4: var(--blue-4);
+  --color-blue-5: var(--blue-5);
   --color-purple-header-span-1: var(--purple-header-span-1);
   --color-trend-up: var(--trend-up);
   --color-trend-down: var(--trend-down);
@@ -128,4 +132,18 @@ h6 {
 
 .link-btn:hover span {
   @apply translate-x-[10px];
+}
+
+.rd-gradient-1 {
+  background: linear-gradient(
+      90deg,
+      rgba(120, 71, 220, 0) -5.62%,
+      #5526b7 126.61%
+    ),
+    #000;
+}
+
+.pcr-banner-img {
+  background-image: url(../../../../../../Downloads/banner-bg.webp);
+  background-size: cover;
 }
