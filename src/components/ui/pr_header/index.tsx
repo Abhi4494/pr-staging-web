@@ -262,6 +262,7 @@ function PR_Header() {
                   width={22}
                   height={22}
                   alt="Social Media Icon of linkedin"
+                  className=""
                 />
               </a>
               <a className="tab-sm:hidden" aria-label="Call Support">
@@ -281,7 +282,7 @@ function PR_Header() {
                     alt="Globe Icon for Language Selection"
                   />
                 </label>
-                <select id="language" name="language">
+                <select id="language" name="language" className="text-black-2">
                   <option value="en">EN</option>
                 </select>
               </button>
