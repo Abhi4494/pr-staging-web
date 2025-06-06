@@ -18,7 +18,7 @@
 } */
 /* flex justify-between items-center  mx-auto px-4 py-2 */
 .login-button {
-  @apply px-4 py-2 xl:px-8 xl:py-3 text-white rounded-xl hover:bg-blue-600 transition-colors  bg-purple-1 shadow-login-btn;
+  @apply px-4 py-2 xl:px-8 xl:py-3 text-white rounded-xl hover:bg-purple-2 transition-colors  bg-purple-1 shadow-login-btn;
 }
 
 .nav-item {
