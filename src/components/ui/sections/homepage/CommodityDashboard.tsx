@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { ArrowUpRight, SquareArrowOutUpRight } from "lucide-react";
 import Link from "next/link";
-import Tooltip from "@/components/common/Tooltip";
+import Tooltip from "@/components/ui/common/Tooltip";
 
 const commodityTabs = ["Metal", "Energy", "Chemical", "Sustainability"];
 const reportTabs = [

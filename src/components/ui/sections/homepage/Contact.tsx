@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Counter from "@/components/common/Counter";
+import Counter from "@/components/ui/common/Counter";
 
 const ContactSection: React.FC = () => {
   return (

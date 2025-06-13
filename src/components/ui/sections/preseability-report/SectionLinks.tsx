@@ -1,0 +1,111 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+type SectionLink = {
+  index: number;
+  secId: string;
+  label: string;
+  isActive?: boolean;
+  // onclick?: () => void;
+};
+
+// interface SectionLinksProps {
+//     seclinks: SectionLink[];
+//     // onSectionClick: (secId: string) => void;
+//     // activeSec: string;
+// }
+
+function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
+  const [activeSec, setActiveSec] = useState("");
+  // console.log("SectionLinks", seclinks);
+
+  function handleSectionClick(secId: string) {
+    setActiveSec(secId);
+  }
+
+  // Observe section visibility
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSec(entry.target.id);
+          }
+        });
+      },
+      { threshold: 0.6 } // Adjust for trigger point
+    );
+
+    seclinks.forEach((link) => {
+      // Ensure the section exists before observing
+      const section = document.getElementById(link.secId);
+      if (section) {
+        observer.observe(section);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [seclinks]);
+
+  return (
+    <>
+      <section className="internal-nav-links mb-4 z-50">
+        <div className="nav-links-group bg-gray-0 px-[36px] tab-sm:px-4">
+          <div className="flex mob-md:flex-col tab-lg:justify-between md:gap-2">
+            {seclinks?.map((link) => (
+              <a
+                key={link.index}
+                href={`#${link.secId}`}
+                className={`lg:flex-1 flex justify-center gradient-border ${
+                  activeSec === link.secId ? "gradient-border-active" : ""
+                }`}
+                onClick={() => handleSectionClick(link.secId)}
+              >
+                <span className="md:py-4 py-2 text-black-1">{link.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default SectionLinks;
+
+{
+  /* <div className="flex">
+  <button
+    id="product-overview-section"
+    className={`flex-1 text-center gradient-border ${activeSec && "gradient-border-active"}`}
+    onClick={(event) => handleSectionClick(event)}
+  >
+    <span>Product Overview</span>
+  </button>
+  <button
+    id="application-section"
+    className={`flex-1 text-center gradient-border ${activeSec && "gradient-border-active"}`}
+  >
+    <span>Application</span>
+  </button>
+  <button
+    id="manufacturing-details-section"
+    className={`flex-1 text-center gradient-border ${activeSec && "gradient-border-active"}`}
+  >
+    <span>Manufacturing Details</span>
+  </button>
+  <button
+    id="reports-section"
+    className={`flex-1 text-center gradient-border ${activeSec && "gradient-border-active"}`}
+  >
+    <span>Reports</span>
+  </button>
+  <button
+    id="pricing-details-section"
+    className={`flex-1 text-center gradient-border ${activeSec && "gradient-border-active"}`}
+  >
+    <span>Pricing Details</span>
+  </button>
+</div> */
+}

@@ -25,15 +25,19 @@
   --background: #ffffff;
   --foreground: #171717;
 
-  /* Custom Variables */
+  /* Custom color Variables */
   --purple-1: #7847dc;
   --purple-2: #5000b8;
   --purple-3: #6c63ff;
   --purple-4: #5e49ec;
+  --dark-purple-1: #2c0065;
+  --gray-0: #f6f6f6;
   --gray-1: #f7f8fc;
+  --gray-2: #ebebeb;
   --gray-4: #eaeefe;
   --gray-5: #dfdfdf;
   --gray-6: #64748b;
+  --green-1: #22C527;
   --footer-input: rgba(247, 248, 252, 0.13);
   --black-1: #141414;
   --black-2: #545454;
@@ -42,7 +46,14 @@
   --black-4: rgba(0, 0, 0, 0.4);
   --black-5: #010101;
   --black-6: rgba(153, 169, 255, 0.13);
+  --neutral-800: #191D23;
+  --black-i: #010006;
+  --blue-1: #0029ff;
   --blue-4: #05014a;
+  --blue-5: #30016e;
+  --indigo-9: #2d2a67;
+  /* --red-1: #E40004; */
+  --yellow-1: #FACC15;
 
   --purple-header-span-1: #9f70ff;
 
@@ -50,7 +61,7 @@
   --trend-down: #e40004;
 
   --contact-us: #0b021e;
-  --contact-form-border: #5D5A6E;
+  --contact-form-border: #5d5a6e;
   --test-date: #1f2f46;
 }
 
@@ -62,11 +73,15 @@
   --font-sans: var(--font-inter);
   --font-mono: var(--font-lora);
   /* Custom colors */
+  --color-gray-0: var(--gray-0);
   --color-gray-1: var(--gray-1);
+  --color-gray-2: var(--gray-2);
   --color-gray-4: var(--gray-4);
   --color-gray-5: var(--gray-5);
   --color-gray-6: var(--gray-6);
+  --color-green-1: var(--green-1);
   --color-footer-input: var(--footer-input);
+  --color-dark-purple-1: var(--dark-purple-1);
   --color-purple-1: var(--purple-1);
   --color-purple-2: var(--purple-2);
   --color-purple-3: var(--purple-3);
@@ -78,7 +93,12 @@
   --color-black-4: var(--black-4);
   --color-black-5: var(--black-5);
   --color-black-6: var(--black-6);
+  --color-neutral-800: var(--neutral-800);
+  --color-blue-1: var(--blue-1);
   --color-blue-4: var(--blue-4);
+  --color-blue-5: var(--blue-5);
+  --color-indigo-9: var(--indigo-9);
+  --color-yellow-1: var(--yellow-1);
   --color-purple-header-span-1: var(--purple-header-span-1);
   --color-trend-up: var(--trend-up);
   --color-trend-down: var(--trend-down);
@@ -90,6 +110,8 @@
   --shadow-nav-item-menu: 0 2px 8px rgba(0, 0, 0, 0.15);
   --shadow-login-btn: (1px 2px 4px 0px #ebefff);
   --shadow-footer-form: 0px -1px 7.5px 0px rgba(198, 212, 255, 0.61);
+  --shadow-prem: (0px 10px 25px 0px #CCD9FF);
+  --shadow-prem-btn: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -129,3 +151,19 @@ h6 {
 .link-btn:hover span {
   @apply translate-x-[10px];
 }
+
+.rd-gradient-1 {
+  background: linear-gradient(
+      90deg,
+      rgba(120, 71, 220, 0) -5.62%,
+      #5526b7 126.61%
+    ),
+    #000;
+}
+
+.pcr-banner-img {
+  background-image: url(../../../../../../Downloads/banner-bg.webp);
+  background-size: cover;
+}
+
+
