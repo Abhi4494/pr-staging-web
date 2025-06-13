@@ -50,7 +50,7 @@ function ProductDetails() {
 
             {/* Scope Section */}
             <div className="bg-blue-4 text-white rounded-lg">
-              <div className="md:pd-back-img p-4">
+              <div className="pd-back-img p-4">
                 <h3 className="text-2xl">Scope</h3>
                 <div className="grid md:grid-cols-2 gap-6 md:p-6 p-4">
                   <div className="">

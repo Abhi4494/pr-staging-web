@@ -376,10 +376,15 @@
   background: linear-gradient(90deg, #eaeefe 0%, #fff 112.03%);
 }
 
-.pd-back-img {
+/* .pd-back-img {
   background-image: url(../../../../public/product-detail-img.webp);
   background-repeat: no-repeat;
   background-position: right;
-}
-/* @media (min-width: 768px) {
 } */
+@media (min-width: 768px) {
+  .pd-back-img {
+    background-image: url(../../../../public/product-detail-img.webp);
+    background-repeat: no-repeat;
+    background-position: right;
+  }
+}
