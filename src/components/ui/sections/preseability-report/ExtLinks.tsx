@@ -68,7 +68,7 @@ function ExtLinks() {
                   icon={link.icon}
                   className={`${
                     idx === 0 && "animated-gradient"
-                  } bg-blue-4 text-white rounded-sm items-center lg:flex-1 justify-center`}
+                  } bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center`}
                 />
               );
             })}
