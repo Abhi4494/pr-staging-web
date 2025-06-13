@@ -58,11 +58,13 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
                 key={link.index}
                 href={`#${link.secId}`}
                 className={`lg:flex-1 flex justify-center gradient-border ${
-                  activeSec === link.secId ? "gradient-border-active" : ""
+                  activeSec === link.secId
+                    ? "gradient-border-active text-purple-2"
+                    : "text-black-1"
                 }`}
                 onClick={() => handleSectionClick(link.secId)}
               >
-                <span className="md:py-4 py-2 text-black-1">{link.label}</span>
+                <span className="md:py-4 py-2 ">{link.label}</span>
               </a>
             ))}
           </div>

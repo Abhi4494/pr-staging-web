@@ -165,8 +165,11 @@ function Report() {
               {report.map((report, id) => {
                 //   console.log(report.imageUrl);
                 return (
-                  <div key={id} className="flex py-4 xl:py-8 report-gradient">
-                    <div className="h-full xl:min-w-[211px] desk-xl:min-w-[250px]">
+                  <div
+                    key={id}
+                    className="flex py-4 xl:pt-8 xl:pb-0 report-gradient"
+                  >
+                    <div className="h-full xl:min-w-[211px]">
                       {report.imageUrl && (
                         <Image
                           src={report.imageUrl}
@@ -181,12 +184,12 @@ function Report() {
                       <h4 className="font-medium text-black-1 text-lg">
                         {report.title}
                       </h4>
-                      <p className="text-black-2 mt-1 line-clamp-3">
+                      <p className="text-black-2 mt-1 line-clamp-3 xl:pr-4">
                         {report.description}
                       </p>
-                      <div className="flex justify-between items-baseline tab-sm:flex-col mt-2 xl:mt-8 pr-4">
+                      <div className="flex justify-between items-baseline flex-col mt-2 xl:mt-8 pr-4">
                         <p className="text-purple-2 mt-1">{report.details}</p>
-                        <div className="flex flex-col mt-2">
+                        <div className="flex flex-col self-end mt-2">
                           <span className="text-purple-1 text-sm">
                             {report.tag}
                           </span>
