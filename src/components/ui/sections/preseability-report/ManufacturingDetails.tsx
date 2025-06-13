@@ -34,7 +34,7 @@ function ManufacturingDetails() {
       >
         <div className="md-container">
           <div>
-            <div className="bg-gray-4 stn-pad-x py-2 leading-14">
+            <div className="bg-gray-4 stn-pad-x py-4 leading-14">
               <h1 className="stn-h2 text-purple-2 pl-4 border-l border-dark-purple-1">
                 Manufacturing Details
               </h1>
@@ -67,13 +67,17 @@ function ManufacturingDetails() {
                     <h4 className="text-black-1 text-lg font-medium mb-1">
                       {process.title}
                     </h4>
-                    <p className="text-black-2">{process.description}</p>
+                    <p className="text-black-2 leading-7">
+                      {process.description}
+                    </p>
                   </div>
                 ))}
 
                 {/* Final Description */}
                 <div>
-                  <p className="text-black-2">{data.productDescription}</p>
+                  <p className="text-black-2 leading-8">
+                    {data.productDescription}
+                  </p>
                 </div>
               </div>
             </div>

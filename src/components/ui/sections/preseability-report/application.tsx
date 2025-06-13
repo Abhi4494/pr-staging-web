@@ -1,16 +1,19 @@
 function Application() {
   return (
     <>
-      <section id="application-section" className="application-section scroll-m-[100px]">
+      <section
+        id="application-section"
+        className="application-section scroll-m-[100px]"
+      >
         <div className="application-container">
           <div className="space-y-6">
-            <div className="bg-gray-4 stn-pad-x py-2 leading-14">
+            <div className="bg-gray-4 stn-pad-x py-4 leading-14">
               <h1 className="stn-h2 text-purple-2 pl-4 border-l border-dark-purple-1">
                 Application
               </h1>
             </div>
-            <div className="stn-pad-x text-black-2 space-y-4">
-              <p>
+            <div className="stn-pad-x text-black-2 space-y-4 leading-8">
+              <p className="">
                 2-propanol or isopropyl alcohol is an organic compound used in
                 the production of acetone and its derivatives and as a solvent.
                 It is mainly used as a solvent for coatings and other industrial

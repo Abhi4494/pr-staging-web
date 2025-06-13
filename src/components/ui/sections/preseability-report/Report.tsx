@@ -152,7 +152,7 @@ function Report() {
       <section id="reports-section" className="report-section scroll-m-[100px]">
         <div className="report-container">
           <div className="space-y-6">
-            <div className="bg-gray-4 stn-pad-x py-2 leading-14">
+            <div className="bg-gray-4 stn-pad-x py-4 leading-14">
               <h1 className="stn-h2 text-purple-2 pl-4 border-l border-dark-purple-1">
                 Reports
               </h1>

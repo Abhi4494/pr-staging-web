@@ -233,6 +233,11 @@
 }
 
 /* Preseability */
+
+.sec-nav-gradient {
+  background: linear-gradient(180deg, #f7f8fc 0%, #fff 100%);
+}
+
 .gradient-border {
   border-bottom: 4px solid transparent;
 }
@@ -260,80 +265,33 @@
 .pricing-side-card-2 {
   border-radius: 8px;
   background: linear-gradient(
-        to bottom right,
-        #22083b 0%,
-        #2f1b58 17%,
-        #ca2a92 24%,
-        #3d286b 34%,
-        #26134b 50%
+        -20deg,
+        #22083b 30%,
+        #2f1b58 47%,
+        #ca2a92 80%,
+        #3d286b 84%,
+        #26134b 100%
       )
-      bottom right / 50% 50% no-repeat,
+      bottom right / 100% 50% no-repeat,
     linear-gradient(
-        to bottom left,
-        #22083b 0%,
-        #2f1b58 17%,
-        #ca2a92 24%,
-        #3d286b 34%,
-        #26134b 50%
+        65deg,
+        #22083b 10%,
+        #2f1b58 24%,
+        #ca2a92 44%,
+        #3d286b 64%,
+        #26134b 80%
       )
-      bottom left / 50% 50% no-repeat,
-    linear-gradient(
-        to top left,
-        #22083b 0%,
-        #2f1b58 17%,
-        #ca2a92 24%,
-        #3d286b 34%,
-        #26134b 50%
-      )
-      top left / 50% 50% no-repeat,
-    linear-gradient(
-        to top right,
-        #22083b 0%,
-        #2f1b58 17%,
-        #ca2a92 24%,
-        #3d286b 34%,
-        #26134b 50%
-      )
-      top right / 50% 50% no-repeat;
+      top right / 100% 50% no-repeat;
 }
 .pricing-side-card-3 {
-  border-radius: 8px;
   background: linear-gradient(
-        to bottom right,
-        #22083b 0%,
-        #2f1b58 17%,
-        #ca2a92 24%,
-        #3d286b 34%,
-        #26134b 50%
-      )
-      bottom right / 50% 50% no-repeat,
-    linear-gradient(
-        to bottom left,
-        #22083b 0%,
-        #2f1b58 17%,
-        #ca2a92 24%,
-        #3d286b 34%,
-        #26134b 50%
-      )
-      bottom left / 50% 50% no-repeat,
-    linear-gradient(
-        to top left,
-        #22083b 0%,
-        #2f1b58 17%,
-        #ca2a92 24%,
-        #3d286b 34%,
-        #26134b 50%
-      )
-      top left / 50% 50% no-repeat,
-    linear-gradient(
-        to top right,
-        #22083b 0%,
-        #2f1b58 17%,
-        #ca2a92 24%,
-        #3d286b 34%,
-        #26134b 50%
-      )
-      top right / 50% 50% no-repeat;
+    45deg,
+    #ca2a92 1%,
+    #3d286b 40%,
+    #26134b 70%,
+    #22083b 80%,
+    #2f1b58 100%
+  );
 }
 
 .pricing-side-card-footer {
@@ -386,5 +344,51 @@
     background-image: url(../../../../public/product-detail-img.webp);
     background-repeat: no-repeat;
     background-position: right;
+  }
+}
+
+/* @media (min-width: 1337px) {
+  .pcr-banner-img {
+    min-height: 400px;
+  }
+} */
+
+@keyframes gradientShift {
+  0% {
+    background: linear-gradient(92deg, #2100ff 1.48%, #ff7039 98.46%);
+  }
+  25% {
+    background: linear-gradient(180deg, #2100ff 0%, #ff7039 100%);
+  }
+  50% {
+    background: linear-gradient(272deg, #2100ff 0.21%, #ff7039 99.81%);
+  }
+  75% {
+    background: linear-gradient(42deg, #2100ff 22.67%, #ff7039 77.32%);
+  }
+  100% {
+    background: linear-gradient(92deg, #2100ff 1.48%, #ff7039 98.46%);
+  }
+}
+
+.animated-gradient {
+  animation: gradientShift 9s ease-in-out infinite;
+  /* background-size: 200% 200%; */
+  transition: background 2s ease-in-out;
+}
+
+@media (max-width: 767px) {
+  .pcr-banner-gradient {
+    background: var(
+      --PR-gradient,
+      linear-gradient(90deg, rgba(120, 71, 220, 0) -5.62%, #5526b7 126.61%),
+      #000
+    );
+  }
+}
+@media (min-width: 768px) {
+  .pcr-banner-img {
+    background-image: url(../../../../public/pcr-banner-bg.webp);
+    background-size: cover;
   }
 }

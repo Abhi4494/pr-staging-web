@@ -49,11 +49,11 @@ function PreseabilityReportDetail() {
     <>
       <PreseabilityReportBanner />
       <ExtLinks />
-      <section className="heading px-[36px] py-4 tab-sm:px-4 mt-[-50px] mb-0">
+      {/* <section className="heading px-[36px] py-4 tab-sm:px-4 mt-[-50px] mb-0">
         <h1 className="stn-h2 text-capitalize text-purple-1">
           What are you looking for
         </h1>
-      </section>
+      </section> */}
       <SectionLinks seclinks={seclinks} />
       <ProductOverview />
       <ProductDetails />

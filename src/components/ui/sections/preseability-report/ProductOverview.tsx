@@ -57,16 +57,18 @@ function ProductOverview() {
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 lg:col-span-8 xl:col-span-9 space-y-8 flex flex-col">
               <div className="space-y-4">
-                <div className="bg-gray-4 stn-pad-x py-2 leading-12">
+                <div className="bg-gray-4 stn-pad-x py-4 leading-12">
                   <h1 className="stn-h2 text-purple-2 pl-4 border-l border-dark-purple-1">
                     Product Overview
                   </h1>
                 </div>
                 <div className="stn-pad-x text-md text-black-1">
-                  <p>1,1-Difluoroethane Production Cost Reports</p>
+                  <p className="font-medium">
+                    1,1-Difluoroethane Production Cost Reports
+                  </p>
                 </div>
                 <div className="stn-pad-x text-black-2">
-                  <p>
+                  <p className="leading-8">
                     The report provides a detailed analysis essential for
                     establishing a 1,1-Difluoroethane manufacturing plant. It
                     encompasses all critical aspects necessary for
@@ -87,7 +89,9 @@ function ProductOverview() {
               <div className="lg:pl-[36px] lg:pr-0! stn-pad-x bg-white h-full">
                 <div className="space-y-4 pt-4 border border-gray-4 h-full flex flex-col">
                   <div className="text-md text-black-1">
-                    <p className="pl-4">2-Propanol Production Cost Report</p>
+                    <p className="pl-4 font-medium">
+                      2-Propanol Production Cost Report
+                    </p>
                   </div>
                   <div className="text-black-2 flex-1">
                     <Image
@@ -165,7 +169,7 @@ function ProductOverview() {
                               width={500}
                               height={500}
                               alt={method.name}
-                              className="w-full h-full h-6"
+                              className={`w-18 h-full `}
                             />
                           ) : (
                             <span className="text-sm font-medium text-blue-700">

@@ -50,8 +50,8 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
 
   return (
     <>
-      <section className="internal-nav-links mb-4 z-50">
-        <div className="nav-links-group bg-gray-0 px-[36px] tab-sm:px-4">
+      <section className="internal-nav-links mb-4 z-50 ">
+        <div className="nav-links-group sec-nav-gradient px-[36px] tab-sm:px-4">
           <div className="flex mob-md:flex-col tab-lg:justify-between md:gap-2">
             {seclinks?.map((link) => (
               <a

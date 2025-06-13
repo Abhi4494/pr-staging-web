@@ -409,7 +409,7 @@ export default function PricingDetails() {
                     </button>
                   </div>
 
-                  <ul className="space-y-2 px-4 py-4 xl:p-6">
+                  <ul className="space-y-2 px-4 py-4 xl:p-6 xl:w-full">
                     {features.map((feature, idx) => (
                       <li
                         key={idx}
