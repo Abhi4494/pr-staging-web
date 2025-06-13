@@ -1,0 +1,189 @@
+import Image from "next/image";
+// import { CreditCard, DollarSign } from "lucide-react";
+
+type Plan = {
+  id: number;
+  name: string;
+  price: number;
+  originalPrice?: number;
+  discount?: string;
+  colorFrom: string;
+  colorTo: string;
+};
+
+const plans: Plan[] = [
+  {
+    id: 1,
+    name: "Basic",
+    price: 2699,
+    colorFrom: "from-purple-500",
+    colorTo: "to-indigo-600",
+  },
+  {
+    id: 2,
+    name: "Premium",
+    price: 2699,
+    originalPrice: 2899,
+    discount: "15% OFF",
+    colorFrom: "from-indigo-600",
+    colorTo: "to-blue-600",
+  },
+  {
+    id: 3,
+    name: "Enterprice",
+    price: 4799,
+    originalPrice: 5999,
+    discount: "20% OFF",
+    colorFrom: "from-red-500",
+    colorTo: "to-blue-500",
+  },
+];
+
+const paymentMethods = [
+  { name: "Mastercard", src: "./mastercard.svg" },
+  { name: "Wire", src: "./wire.svg" },
+  { name: "VISA", src: "./visa.svg" },
+  { name: "Stripe", src: "./stripe.svg" },
+];
+
+function ProductOverview() {
+  return (
+    <>
+      <section
+        id="product-overview-section"
+        className="po-section scroll-m-[100px]"
+      >
+        <div className="po-container ">
+          <div className="grid grid-cols-12 gap-6">
+            <div className="col-span-12 lg:col-span-8 xl:col-span-9 space-y-8 flex flex-col">
+              <div className="space-y-4">
+                <div className="bg-gray-4 stn-pad-x py-2 leading-12">
+                  <h1 className="stn-h2 text-purple-2 pl-4 border-l border-dark-purple-1">
+                    Product Overview
+                  </h1>
+                </div>
+                <div className="stn-pad-x text-md text-black-1">
+                  <p>1,1-Difluoroethane Production Cost Reports</p>
+                </div>
+                <div className="stn-pad-x text-black-2">
+                  <p>
+                    The report provides a detailed analysis essential for
+                    establishing a 1,1-Difluoroethane manufacturing plant. It
+                    encompasses all critical aspects necessary for
+                    1,1-Difluoroethane production, including the cost of
+                    1,1-Difluoroethane production, 1,1-Difluoroethane plant
+                    cost, 1,1-Difluoroethane production costs, and the overall
+                    1,1-Difluoroethane manufacturing plant cost. Additionally,
+                    the study covers specific expenditures associated with
+                    setting up and operating a 1,1-Difluoroethane production
+                    plant. These encompass manufacturing processes, raw material
+                    requirements, utility requirements, infrastructure needs,
+                    machinery and technology requirements, manpower
+                    requirements, packaging requirements, transportation
+                    requirements, and more.
+                  </p>
+                </div>
+              </div>
+              <div className="lg:pl-[36px] lg:pr-0! stn-pad-x bg-white h-full">
+                <div className="space-y-4 pt-4 border border-gray-4 h-full flex flex-col">
+                  <div className="text-md text-black-1">
+                    <p className="pl-4">2-Propanol Production Cost Report</p>
+                  </div>
+                  <div className="text-black-2 flex-1">
+                    <Image
+                      src={"/product-overview-image.webp"}
+                      width={500}
+                      height={500}
+                      alt="Graphs and statistics sheets on table"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-span-12 lg:col-span-4 xl:col-span-3 lg:mx-4 tab-lg:px-[36px] tab-sm:px-4 mt-0 ">
+              <div className="lg:w-fit lg:mx-auto rounded-lg space-y-3">
+                <div className=" bg-gray-4 rounded-lg">
+                  <div className="pricing-side-card-header rounded-t-lg p-4 mb-1">
+                    <h2 className="text-center text-lg text-white">
+                      Choose What&apos;s Right for You
+                    </h2>
+                  </div>
+
+                  <div className="lg:space-y-2 p-2 tab-lg:flex tab-sm:flex-col gap-2">
+                    {plans.map((plan) => (
+                      <div
+                        key={plan.name}
+                        className={`rounded-lg flex-1 text-white pricing-side-card-${plan.id} relative`}
+                      >
+                        <div className="p-4">
+                          <div className="mb-2 font-light">{plan.name}</div>
+                          <div className="flex items-baseline space-x-2">
+                            {plan.originalPrice && (
+                              <span className="line-through text-sm text-gray-5">
+                                ${plan.originalPrice}
+                              </span>
+                            )}
+                            <span className="font-medium">${plan.price}</span>
+                            <span className="text-sm text-gray-5">
+                              Per month
+                            </span>
+                          </div>
+                        </div>
+                        {plan.discount && (
+                          <span className="absolute top-2 right-2 bg-white/20 text-xs text-white px-2 py-0.5 rounded">
+                            {plan.discount}
+                          </span>
+                        )}
+                        <div className="pricing-side-card-footer  rounded-b-lg">
+                          <button className=" w-full text-white py-2 rounded transition">
+                            Buy Now
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="text-center text-blue-1 mt-1 cursor-pointer pb-2">
+                    View Full Comparison
+                  </p>
+                </div>
+
+                <div className="bg-gray-4 rounded-lg p-2">
+                  <div className="">
+                    <h3 className="text-center font-medium text-black-1 mb-2">
+                      Pay Via
+                    </h3>
+                    <div className="grid grid-cols-2 tab-lg:grid-cols-4 tab-sm:grid-cols-2 gap-2">
+                      {paymentMethods.map((method) => (
+                        <div
+                          key={method.name}
+                          className="p-3 rounded flex justify-center items-center h-[65px] bg-white"
+                        >
+                          {method.src ? (
+                            <Image
+                              src={method.src}
+                              width={500}
+                              height={500}
+                              alt={method.name}
+                              className="w-full h-full h-6"
+                            />
+                          ) : (
+                            <span className="text-sm font-medium text-blue-700">
+                              {method.name}
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default ProductOverview;

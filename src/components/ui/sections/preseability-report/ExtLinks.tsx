@@ -9,7 +9,7 @@ const links = [
     href: "/",
     type: "link",
     // icon: <SquareMenu size={16} />,
-    icon: <Icon name="sample" className="w-5 h-5" />,
+    icon: <Icon name="sample" className="w-5 h-5"/>,
     onclick: {},
   },
   {
@@ -17,7 +17,7 @@ const links = [
     label: "Ask an Analysts",
     href: "/",
     type: "link",
-    icon: <Icon name="analytics" className="w-5 h-5" />,
+    icon: <Icon name="analytics" className="w-5 h-5"/>,
     onclick: {},
   },
   {
@@ -25,7 +25,7 @@ const links = [
     label: "Inquiry Before Buying",
     href: "/",
     type: "link",
-    icon: <Icon name="inquiry" className="w-5 h-5" />,
+    icon: <Icon name="inquiry" className="w-5 h-5"/>,
     onclick: {},
   },
   {
@@ -33,7 +33,7 @@ const links = [
     label: "Request Customization",
     href: "/",
     type: "link",
-    icon: <Icon name="customize" className="w-5 h-5" />,
+    icon: <Icon name="customize" className="w-5 h-5"/>,
     onclick: {},
   },
   {
@@ -41,7 +41,7 @@ const links = [
     label: "How to Order Report",
     href: "/",
     type: "link",
-    icon: <ArrowUpRight size={22} />,
+    icon: <ArrowUpRight size={22}/>,
     onclick: {},
   },
 ];
@@ -49,7 +49,7 @@ const links = [
 function ExtLinks() {
   return (
     <>
-      <section className="external-links-section sticky top-[0px] z-50">
+      <section className="external-links-section sticky lg:top-[0px] z-50">
         <div className="extlinks-container bg-gray-1 border-b border-gray-1 px-[36px] tab-sm:px-4">
           <Buttons className={"justify-evenly tab-sm:flex-col"}>
             {/* <ButtonItem
