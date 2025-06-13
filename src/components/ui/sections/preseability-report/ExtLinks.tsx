@@ -66,9 +66,9 @@ function ExtLinks() {
                   label={link.label}
                   href={link.href}
                   icon={link.icon}
-                  className={
-                    "animated-gradient text-white rounded-sm items-center lg:flex-1 justify-center"
-                  }
+                  className={`${
+                    idx === 0 && "animated-gradient"
+                  } bg-blue-4 text-white rounded-sm items-center lg:flex-1 justify-center`}
                 />
               );
             })}

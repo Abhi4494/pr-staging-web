@@ -35,7 +35,7 @@ function ManufacturingDetails() {
         <div className="md-container">
           <div>
             <div className="bg-gray-4 stn-pad-x py-4 leading-14">
-              <h1 className="stn-h2 text-purple-2 pl-4 border-l border-dark-purple-1">
+              <h1 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
                 Manufacturing Details
               </h1>
             </div>

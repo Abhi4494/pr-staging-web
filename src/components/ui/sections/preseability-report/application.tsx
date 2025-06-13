@@ -8,9 +8,9 @@ function Application() {
         <div className="application-container">
           <div className="space-y-6">
             <div className="bg-gray-4 stn-pad-x py-4 leading-14">
-              <h1 className="stn-h2 text-purple-2 pl-4 border-l border-dark-purple-1">
+              <h2 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
                 Application
-              </h1>
+              </h2>
             </div>
             <div className="stn-pad-x text-black-2 space-y-4 leading-8">
               <p className="">

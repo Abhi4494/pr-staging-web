@@ -286,11 +286,11 @@
 .pricing-side-card-3 {
   background: linear-gradient(
     45deg,
-    #ca2a92 1%,
+    #c20606 1%,
     #3d286b 40%,
     #26134b 70%,
-    #22083b 80%,
-    #2f1b58 100%
+    #22083b 90%,
+    #6082e1
   );
 }
 

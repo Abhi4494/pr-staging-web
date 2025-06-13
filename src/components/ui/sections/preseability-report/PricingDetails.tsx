@@ -343,7 +343,7 @@ export default function PricingDetails() {
       >
         <div className="pricing-container">
           <div className="bg-white">
-            <h2 className="stn-h2 text-purple-1 text-center mb-10">
+            <h2 className="stn-h2 font-normal! text-purple-1 text-center mb-10">
               Compare & Choose the Right Report Version for You
             </h2>
 

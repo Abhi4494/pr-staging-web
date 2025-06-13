@@ -35,14 +35,14 @@ function PreseabilityReportBanner() {
             </div>
 
             {/* Right Image */}
-            <div className="md:flex-[1_1_20%] flex flex justify-center lg:justify-end">
-              <div className="w-full">
+            <div className="md:flex-[1_1_20%] flex">
+              <div className="w-full flex justify-center lg:justify-end">
                 <Image
                   src={"/banner-right-img.webp"} // Replace with your actual path
                   alt="Production Cost Report"
                   width={500}
                   height={500}
-                  className="w-full h-auto shadow-lg rounded-md"
+                  className="w-full xl:w-[85%] h-auto shadow-lg rounded-md"
                   priority
                 />
               </div>

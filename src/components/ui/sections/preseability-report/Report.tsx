@@ -153,7 +153,7 @@ function Report() {
         <div className="report-container">
           <div className="space-y-6">
             <div className="bg-gray-4 stn-pad-x py-4 leading-14">
-              <h1 className="stn-h2 text-purple-2 pl-4 border-l border-dark-purple-1">
+              <h1 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
                 Reports
               </h1>
             </div>
@@ -166,7 +166,7 @@ function Report() {
                 //   console.log(report.imageUrl);
                 return (
                   <div key={id} className="flex py-4 xl:py-8 report-gradient">
-                    <div className="h-full">
+                    <div className="h-full xl:min-w-[211px] desk-xl:min-w-[250px]">
                       {report.imageUrl && (
                         <Image
                           src={report.imageUrl}
@@ -212,7 +212,7 @@ function Report() {
                   How does our 1,1-Difluoroethane Production Cost Report Provide
                   Exhaustive Data and Extensive Insights?
                 </h3>
-                <p className="text-black-2">
+                <p className="text-black-2 leading-8">
                   At Procurement Resource, we not only focus on optimizing the
                   should cost of production for 1,1-Difluoroethane but also
                   provide our clients with extensive intel and rigorous
@@ -225,7 +225,7 @@ function Report() {
                   production, such as USD/MT, ensuring that your financial
                   planning is aligned with industry benchmarks.
                 </p>
-                <p className="text-black-2">
+                <p className="text-black-2 leading-8">
                   We offer valuable insights on the top technology providers,
                   in-depth supplier database, and best manufacturers, helping
                   you make informed decisions to improve efficiency.
@@ -243,7 +243,7 @@ function Report() {
             {/* FAQs */}
             <div className="faq-gradient py-6 mb-0">
               <div className="stn-pad-x space-y-6">
-                <h3 className="stn-h3 text-white">
+                <h3 className="stn-h3 font-normal! text-white">
                   Key Questions Answered in This Report
                 </h3>
                 <div className="flex flex-wrap gap-3">

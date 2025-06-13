@@ -37,7 +37,7 @@ function ProductDetails() {
       <section className="product-detail-section bg-gray-1 pt-5 scroll-m-[100px]">
         <div className="pd-container">
           <div className="heading-reg">
-            <h2 className="stn-h2 text-purple-1 text-center">
+            <h2 className="stn-h2 font-normal! text-purple-1 text-center">
               Product Details
             </h2>
           </div>
@@ -77,7 +77,9 @@ function ProductDetails() {
                     <p className="text-lg md:text-2xl font-medium">
                       Fixed Cost :
                     </p>
-                    <p className="text-gray-5">{data.scope.fixedCost}</p>
+                    <p className="text-gray-5 xl:w-[70%]">
+                      {data.scope.fixedCost}
+                    </p>
                   </div>
                   <div className="row-span-2">
                     <p className="text-lg md:text-2xl font-medium">
