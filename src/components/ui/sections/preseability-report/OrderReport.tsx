@@ -55,9 +55,11 @@ function OrderReport() {
   return (
     <>
       <section className="order-report-section scroll-m-[140px]">
-        <div className="or-container bg-gray-1 stn-pad-x py-12">
+        <div className="or-container bg-gray-1 stn-pad-x md:py-12 py-6">
           <div className="or-header mb-4">
-            <h2 className="stn-h2 font-normal! text-purple-1">How to Order Your Report?</h2>
+            <h2 className="stn-h2 font-normal! text-purple-1">
+              How to Order Your Report?
+            </h2>
           </div>
           <div className="space-y-4">
             {steps.map((step, idx) => (

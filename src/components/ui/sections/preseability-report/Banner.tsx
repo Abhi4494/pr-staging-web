@@ -15,9 +15,9 @@ function PreseabilityReportBanner() {
           />
         </div>
         <div className="banner-container pcr-banner-gradient py-[50px] px-[36px] tab-sm:p-4">
-          <div className="flex flex-col-reverse md:flex-row xl:gap-28 md:gap-8 gap-2">
+          <div className="flex flex-col-reverse md:flex-row xl:gap-28 gap-2">
             {/* Left Content */}
-            <div className="md:flex-[1_1_50%] text-left text-white">
+            <div className="text-left text-white">
               <h1 className="stn-h1 font-medium mb-4">
                 1,1-Difluoroethane Production Cost Report
               </h1>
@@ -46,17 +46,15 @@ function PreseabilityReportBanner() {
             </div>
 
             {/* Right Image */}
-            <div className="md:flex-[1_1_20%] flex">
-              <div className="w-full flex justify-center lg:justify-end">
-                <Image
-                  src={"/banner-right-img.webp"} // Replace with your actual path
-                  alt="Production Cost Report"
-                  width={500}
-                  height={500}
-                  className="w-full xl:w-[85%] h-auto shadow-lg rounded-md"
-                  priority
-                />
-              </div>
+            <div className="min-w-[250px] hidden lg:flex">
+              <Image
+                src={"/banner-right-img.webp"} // Replace with your actual path
+                alt="Production Cost Report"
+                width={500}
+                height={500}
+                // className="w-full xl:w-[85%] h-auto shadow-lg rounded-md"
+                priority
+              />
             </div>
           </div>
         </div>

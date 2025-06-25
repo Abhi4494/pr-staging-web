@@ -342,13 +342,13 @@ export default function PricingDetails() {
         className="pricing-details-section scroll-m-[140px]"
       >
         <div className="pricing-container">
-          <div className="bg-white">
-            <h2 className="stn-h2 font-normal! text-purple-1 text-center mb-10 px-4">
+          <div className="bg-white stn-pad-x">
+            <h2 className="stn-h2 font-normal! text-purple-1 text-center mb-10">
               Compare & Choose the Right Report Version for You
             </h2>
 
             {/* Payment Methods */}
-            <div className="flex justify-center gap-2 mt-10 mx-2 md:mb-15">
+            <div className="flex justify-center gap-2 mt-10 md:mb-15">
               <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
                 <Image
                   src="/mastercard.svg"
@@ -387,7 +387,7 @@ export default function PricingDetails() {
               </span>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-2 lg:gap-6 mob-sm:gap-6 xl:max-w-6xl lg:max-w-4xl lg:mx-auto mx-2">
+            <div className="grid md:grid-cols-3 gap-2 lg:gap-6 mob-md:gap-6 xl:max-w-6xl lg:max-w-4xl lg:mx-auto">
               {cardData.map((card, i) => (
                 <div
                   key={i}
@@ -405,7 +405,7 @@ export default function PricingDetails() {
                     }`}
                   >
                     {card.badge && (
-                      <div className="absolute -top-6 left-4 bg-yellow-1 text-black-1 p-1.5 xl:px-3 xl:py-2 rounded-lg">
+                      <div className="absolute -top-3 md:-top-6 left-4 bg-yellow-1 text-black-1 p-1.5 xl:px-3 xl:py-2 rounded-lg">
                         {card.badge}
                       </div>
                     )}

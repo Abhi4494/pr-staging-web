@@ -171,7 +171,7 @@ function Report() {
                     key={id}
                     className="flex py-4 xl:pt-8 xl:pb-0 report-gradient"
                   >
-                    <div className="h-full xl:min-w-[211px]">
+                    <div className="h-full xl:min-w-[190px] ">
                       {report.imageUrl && (
                         <Image
                           src={report.imageUrl}
@@ -189,7 +189,7 @@ function Report() {
                       <p className="text-black-2 mt-1 line-clamp-3 xl:pr-4">
                         {report.description}
                       </p>
-                      <div className="flex flex-col lg:flex-row justify-between gap-4 mt-2 xl:mt-8 pr-4">
+                      <div className="flex flex-col lg:flex-row justify-between gap-4 mt-2 pr-4">
                         {/* <p className="text-purple-2 mt-1">{report.details}</p> */}
                         <div className="flex flex-col mt-2">
                           <span className="text-purple-1 text-sm">
@@ -256,19 +256,20 @@ function Report() {
               </div>
             </div>
             {/* FAQs */}
-            <div className="faq-gradient py-6 mb-0">
+            <div className="bg-white py-6">
               <div className="stn-pad-x space-y-6">
-                <h3 className="stn-h3 font-normal! text-white">
+                <h3 className="stn-h3 font-normal! text-purple-1">
                   Key Questions Answered in This Report
                 </h3>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-col gap-2">
                   {faqList.map((faq) => {
                     return (
                       <div
                         key={faq.id}
-                        className="bg-white/7 border border-white/10 p-4 mb-2 rounded-lg w-full md:w-[48%] lg:w-[24%] xl:min-h-[140px]"
+                        className="bg-white relative faq-box-shadow border border-gray-4 px-4 py-6 rounded-lg w-full"
                       >
-                        <p className="text-gray-5">{faq.question}</p>
+                        <div className="absolute h-full rounded-l-lg w-[8px] bg-purple-1 top-0 left-0"></div>
+                        <p className="text-black-1">{faq.question}</p>
                       </div>
                     );
                   })}

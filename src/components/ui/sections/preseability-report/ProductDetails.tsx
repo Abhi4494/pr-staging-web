@@ -34,14 +34,14 @@ const data: ProductDetailsData = {
 function ProductDetails() {
   return (
     <>
-      <section className="product-detail-section bg-gray-1 pt-5 scroll-m-[140px]">
-        <div className="pd-container">
-          <div className="heading-reg">
-            <h2 className="stn-pad-x stn-h2 font-normal! text-purple-1 text-left">
+      <section className="product-detail-section pt-5 scroll-m-[140px]">
+        <div className="pd-container space-y-4">
+          <div className="heading-reg bg-gray-4 stn-pad-x py-4">
+            <h2 className="stn-pad-x stn-h2 font-normal! text-purple-1 text-left border-l border-dark-purple-1">
               {data.productName} Report Details
             </h2>
           </div>
-          <div className="stn-pad-x py-6 pt-0 space-y-6">
+          <div className="stn-pad-x space-y-6">
             {/* Header */}
             {/* <div className="text-left">
               <span className="text-sm text-blue-4">Product Name</span>
