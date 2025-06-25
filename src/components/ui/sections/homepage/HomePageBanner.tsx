@@ -100,7 +100,7 @@ function HomePageBanner() {
               onSlideChange={(swiper) => {
                 setIsBeginning(swiper.isBeginning);
                 const length = swiper.slides.length;
-                console.log(length, swiper.activeIndex);
+                // console.log(length, swiper.activeIndex);
                 if (length - 3 === swiper.activeIndex) setIsEnd(true);
                 else setIsEnd(false);
               }}

@@ -171,7 +171,7 @@ function Report() {
                     key={id}
                     className="flex py-4 xl:pt-8 xl:pb-0 report-gradient"
                   >
-                    <div className="h-full xl:min-w-[190px] ">
+                    <div className="h-full xl:min-w-[190px] mob-md:min-w-[90px]">
                       {report.imageUrl && (
                         <Image
                           src={report.imageUrl}
