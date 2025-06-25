@@ -5,7 +5,7 @@ function PreseabilityReportBanner() {
   return (
     <>
       <section className="preseability-report-banner-section mb-0 relative overflow-hidden">
-        <div className="absolute w-[60%] desk-xl:bottom-[-350px] bottom-[-300px] xl:left-[-50px] hidden xl:hidden">
+        {/* <div className="absolute w-[60%] desk-xl:bottom-[-350px] bottom-[-300px] xl:left-[-50px] hidden xl:hidden">
           <Image
             src={"/banner-left-img.png"}
             width={500}
@@ -13,7 +13,7 @@ function PreseabilityReportBanner() {
             alt={"white waves"}
             className="w-full h-full object-contain"
           />
-        </div>
+        </div> */}
         <div className="banner-container pcr-banner-gradient py-[50px] px-[36px] tab-sm:p-4">
           <div className="flex flex-col-reverse md:flex-row xl:gap-28 gap-2">
             {/* Left Content */}
