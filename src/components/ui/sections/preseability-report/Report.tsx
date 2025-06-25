@@ -146,16 +146,18 @@ const faqList: { id: number; question: string; answer: string }[] = [
   },
 ];
 
+const ProductName = "1,1-Difluoroethane";
+
 function Report() {
   return (
     <>
-      <section id="reports-section" className="report-section scroll-m-[100px]">
+      <section id="reports-section" className="report-section scroll-m-[140px]">
         <div className="report-container">
           <div className="space-y-6">
             <div className="bg-gray-4 stn-pad-x py-4 leading-14">
-              <h1 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
-                Reports
-              </h1>
+              <h2 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
+                {ProductName} Reports
+              </h2>
             </div>
             {/* Report List */}
             <div className="stn-pad-x text-black-2 space-y-4">
@@ -181,15 +183,15 @@ function Report() {
                       )}
                     </div>
                     <div className="flex-1 space-y-4">
-                      <h4 className="font-medium text-black-1 text-lg">
+                      <h3 className="font-medium text-black-1 text-lg">
                         {report.title}
-                      </h4>
+                      </h3>
                       <p className="text-black-2 mt-1 line-clamp-3 xl:pr-4">
                         {report.description}
                       </p>
-                      <div className="flex justify-between items-baseline flex-col mt-2 xl:mt-8 pr-4">
-                        <p className="text-purple-2 mt-1">{report.details}</p>
-                        <div className="flex flex-col self-end mt-2">
+                      <div className="flex flex-col lg:flex-row justify-between gap-4 mt-2 xl:mt-8 pr-4">
+                        {/* <p className="text-purple-2 mt-1">{report.details}</p> */}
+                        <div className="flex flex-col mt-2">
                           <span className="text-purple-1 text-sm">
                             {report.tag}
                           </span>
@@ -201,6 +203,16 @@ function Report() {
                               {report.price.current}
                             </span>
                           </div>
+                        </div>
+                        <div className="flex md:items-center flex-col md:flex-row gap-2">
+                          <button className="flex justify-center mob-sm:text-xs gap-2 py-3 sm:px-5  bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1">
+                            {" "}
+                            <Icon name="downloadDocument" />{" "}
+                            <span>Download Free Sample</span>
+                          </button>
+                          <button className="py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent">
+                            View More
+                          </button>
                         </div>
                       </div>
                     </div>

@@ -3,7 +3,7 @@ function Application() {
     <>
       <section
         id="application-section"
-        className="application-section scroll-m-[100px]"
+        className="application-section scroll-m-[140px]"
       >
         <div className="application-container">
           <div className="space-y-6">

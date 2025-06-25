@@ -49,15 +49,9 @@ const links = [
 function ExtLinks() {
   return (
     <>
-      <section className="external-links-section sticky lg:top-[0px] z-50  mb-0">
-        <div className="extlinks-container bg-gray-1 border-b border-gray-1 px-[36px] tab-sm:px-4">
-          <Buttons className={"justify-evenly tab-sm:flex-col"}>
-            {/* <ButtonItem
-              type="link"
-              label={"lwnd"}
-              href="/"
-              className={"bg-blue-5 text-white rounded-sm"}
-            /> */}
+      <section className="external-links-section bg-gray-1 border-b border-gray-1 sticky lg:top-[0px] z-50  mb-0">
+        <div className="extlinks-container px-[36px] tab-sm:px-4">
+          <Buttons className={"justify-evenly tab-sm:flex-col py-4"}>
             {links.map((link, idx) => {
               return (
                 <ButtonItem

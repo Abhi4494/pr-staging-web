@@ -339,13 +339,53 @@ export default function PricingDetails() {
     <>
       <section
         id="pricing-details-section"
-        className="pricing-details-section scroll-m-[100px]"
+        className="pricing-details-section scroll-m-[140px]"
       >
         <div className="pricing-container">
           <div className="bg-white">
-            <h2 className="stn-h2 font-normal! text-purple-1 text-center mb-10">
+            <h2 className="stn-h2 font-normal! text-purple-1 text-center mb-10 px-4">
               Compare & Choose the Right Report Version for You
             </h2>
+
+            {/* Payment Methods */}
+            <div className="flex justify-center gap-2 mt-10 mx-2 md:mb-15">
+              <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
+                <Image
+                  src="/mastercard.svg"
+                  width={600}
+                  height={600}
+                  alt="MasterCard"
+                  className="w-12"
+                />
+              </span>
+              <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
+                <Image
+                  src="/wire.svg"
+                  width={600}
+                  height={600}
+                  alt="wire"
+                  className="w-12"
+                />
+              </span>
+              <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
+                <Image
+                  src="/visa.svg"
+                  width={600}
+                  height={600}
+                  alt="Visa"
+                  className="w-12"
+                />
+              </span>
+              <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
+                <Image
+                  src="/stripe.svg"
+                  width={600}
+                  height={600}
+                  alt="stripe"
+                  className="w-12"
+                />
+              </span>
+            </div>
 
             <div className="grid md:grid-cols-3 gap-2 lg:gap-6 mob-sm:gap-6 xl:max-w-6xl lg:max-w-4xl lg:mx-auto mx-2">
               {cardData.map((card, i) => (
@@ -467,46 +507,6 @@ export default function PricingDetails() {
                   </ul>
                 </div>
               ))}
-            </div>
-
-            {/* Payment Methods */}
-            <div className="flex justify-center gap-2 mt-10 mx-2">
-              <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
-                <Image
-                  src="/mastercard.svg"
-                  width={600}
-                  height={600}
-                  alt="MasterCard"
-                  className="w-12"
-                />
-              </span>
-              <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
-                <Image
-                  src="/wire.svg"
-                  width={600}
-                  height={600}
-                  alt="wire"
-                  className="w-12"
-                />
-              </span>
-              <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
-                <Image
-                  src="/visa.svg"
-                  width={600}
-                  height={600}
-                  alt="Visa"
-                  className="w-12"
-                />
-              </span>
-              <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
-                <Image
-                  src="/stripe.svg"
-                  width={600}
-                  height={600}
-                  alt="stripe"
-                  className="w-12"
-                />
-              </span>
             </div>
           </div>
         </div>

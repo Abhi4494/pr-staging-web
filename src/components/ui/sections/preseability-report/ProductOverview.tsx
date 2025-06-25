@@ -51,16 +51,16 @@ function ProductOverview() {
     <>
       <section
         id="product-overview-section"
-        className="po-section scroll-m-[100px]"
+        className="relative po-section scroll-m-[140px]"
       >
-        <div className="po-container ">
+        <div className="po-container relative">
           <div className="grid grid-cols-12 gap-6">
             <div className="col-span-12 lg:col-span-8 xl:col-span-9 space-y-8 flex flex-col">
               <div className="space-y-4">
                 <div className="bg-gray-4 stn-pad-x py-4 leading-12">
-                  <h1 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
+                  <h2 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
                     Product Overview
-                  </h1>
+                  </h2>
                 </div>
                 <div className="stn-pad-x text-md text-black-1">
                   <p className="font-medium">
@@ -106,12 +106,12 @@ function ProductOverview() {
               </div>
             </div>
             <div className="col-span-12 lg:col-span-4 xl:col-span-3 lg:mx-4 tab-lg:px-[36px] tab-sm:px-4 mt-0 ">
-              <div className="lg:w-fit lg:mx-auto rounded-lg space-y-3">
+              <div className="lg:w-fit lg:mx-auto rounded-lg space-y-3 lg:sticky top-[140px]">
                 <div className=" bg-gray-4 rounded-lg">
                   <div className="pricing-side-card-header rounded-t-lg p-4 mb-1">
-                    <h2 className="text-center text-lg text-white">
+                    <p className="text-center text-lg text-white">
                       Choose What&apos;s Right for You
-                    </h2>
+                    </p>
                   </div>
 
                   <div className="lg:space-y-2 p-2 tab-lg:flex tab-sm:flex-col gap-2">
@@ -147,16 +147,19 @@ function ProductOverview() {
                       </div>
                     ))}
                   </div>
-                  <p className="text-center text-blue-1 mt-1 cursor-pointer pb-2">
+                  <a
+                    href="#pricing-details-section"
+                    className="block text-center text-blue-1 mt-1 cursor-pointer pb-2"
+                  >
                     View Full Comparison
-                  </p>
+                  </a>
                 </div>
 
                 <div className="bg-gray-4 rounded-lg p-2">
                   <div className="">
-                    <h3 className="text-center font-medium text-black-1 mb-2">
+                    <p className="text-center font-medium text-black-1 mb-2">
                       Pay Via
-                    </h3>
+                    </p>
                     <div className="grid grid-cols-2 tab-lg:grid-cols-4 tab-sm:grid-cols-2 gap-2">
                       {paymentMethods.map((method) => (
                         <div

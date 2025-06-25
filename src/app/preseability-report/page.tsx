@@ -49,11 +49,6 @@ function PreseabilityReportDetail() {
     <>
       <PreseabilityReportBanner />
       <ExtLinks />
-      {/* <section className="heading px-[36px] py-4 tab-sm:px-4 mt-[-50px] mb-0">
-        <h1 className="stn-h2 text-capitalize text-purple-1">
-          What are you looking for
-        </h1>
-      </section> */}
       <SectionLinks seclinks={seclinks} />
       <ProductOverview />
       <ProductDetails />
@@ -62,42 +57,6 @@ function PreseabilityReportDetail() {
       <Report />
       <PricingDetails />
       <OrderReport />
-      {/* <section
-        id="product-overview-section"
-        className="min-h-screen p-10 bg-gray-100 scroll-mt-25"
-      >
-        <h2 className="text-xl font-bold">Overview</h2>
-      </section>
-
-      <section
-        id="application-section"
-        className="min-h-screen p-10 bg-gray-200 scroll-mt-25"
-      >
-        <h2 className="text-xl font-bold">Features</h2>
-      </section>
-
-      <section
-        id="manufacturing-details-section"
-        className="min-h-screen p-10 bg-gray-300 scroll-mt-25"
-      >
-        <h2 className="text-xl font-bold">Pricing</h2>
-      </section>
-
-      <section
-        id="reports-section"
-        className="min-h-screen p-10 bg-gray-400 scroll-mt-25"
-      >
-        <h2 className="text-xl font-bold">FAQ</h2>
-      </section>
-
-      <section
-        id="pricing-details-section"
-        className="min-h-screen p-10 bg-gray-400 scroll-mt-25"
-      >
-        <h2 className="text-xl font-bold">FAQ</h2>
-      </section> */}
-
-      {/* <div style={{ height: "2000px" }}></div> */}
     </>
   );
 }

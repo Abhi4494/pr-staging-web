@@ -34,19 +34,19 @@ const data: ProductDetailsData = {
 function ProductDetails() {
   return (
     <>
-      <section className="product-detail-section bg-gray-1 pt-5 scroll-m-[100px]">
+      <section className="product-detail-section bg-gray-1 pt-5 scroll-m-[140px]">
         <div className="pd-container">
           <div className="heading-reg">
-            <h2 className="stn-h2 font-normal! text-purple-1 text-center">
-              Product Details
+            <h2 className="stn-pad-x stn-h2 font-normal! text-purple-1 text-left">
+              {data.productName} Report Details
             </h2>
           </div>
           <div className="stn-pad-x py-6 pt-0 space-y-6">
             {/* Header */}
-            <div className="text-left">
+            {/* <div className="text-left">
               <span className="text-sm text-blue-4">Product Name</span>
               <h3 className="stn-h3 text-blue-4">{data.productName}</h3>
-            </div>
+            </div> */}
 
             {/* Scope Section */}
             <div className="bg-blue-4 text-white rounded-lg">
@@ -108,29 +108,29 @@ function ProductDetails() {
             {/* Meta Section */}
             <div className="flex md:flex-row gap-4 desk-sm:flex-wrap text-left">
               <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[20%] px-4 py-6 rounded-md bg-blue-4">
-                <h5 className="font-medium text-lg text-white">Currency</h5>
+                <h3 className="font-medium text-lg text-white">Currency</h3>
                 <p className="text-sm text-white">{data.meta.currency}</p>
               </div>
               <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[20%] px-4 py-6 rounded-md bg-blue-4">
-                <h5 className="font-medium text-lg text-white">
+                <h3 className="font-medium text-lg text-white">
                   Customization Scope
-                </h5>
+                </h3>
                 <p className="text-sm text-white">
                   {data.meta.customizationScope}
                 </p>
               </div>
               <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[30%] px-4 py-6 rounded-md bg-blue-4">
-                <h5 className="font-medium text-lg text-white">
+                <h3 className="font-medium text-lg text-white">
                   Post-Sale Analysts Report
-                </h5>
+                </h3>
                 <p className="text-sm text-white">
                   {data.meta.postSaleSupport}
                 </p>
               </div>
               <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[30%] px-4 py-6 rounded-md bg-blue-4">
-                <h5 className="font-medium text-lg text-white">
+                <h3 className="font-medium text-lg text-white">
                   Delivery Format
-                </h5>
+                </h3>
                 <p className="text-sm text-white">{data.meta.deliveryFormat}</p>
               </div>
             </div>

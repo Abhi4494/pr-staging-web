@@ -30,17 +30,17 @@ function ManufacturingDetails() {
     <>
       <section
         id="manufacturing-details-section"
-        className="manufacturing-details-section scroll-m-[100px]"
+        className="manufacturing-details-section scroll-m-[140px]"
       >
         <div className="md-container">
           <div>
             <div className="bg-gray-4 stn-pad-x py-4 leading-14">
-              <h1 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
+              <h2 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
                 Manufacturing Details
-              </h1>
+              </h2>
             </div>
 
-            <div className="bg-gray-1 stn-pad-x py-6 pt-0 space-y-6">
+            <div className="bg-white stn-pad-x">
               <div className="px-1 py-6 space-y-6 text-gray-800">
                 {/* Raw Material Intro */}
                 <div>
@@ -62,7 +62,7 @@ function ManufacturingDetails() {
                 {data.processes.map((process, idx) => (
                   <div
                     key={idx}
-                    className="bg-white p-4 rounded-lg border border-gray-4"
+                    className="bg-gray-1 p-4 rounded-lg border border-gray-4"
                   >
                     <h4 className="text-black-1 text-lg font-medium mb-1">
                       {process.title}

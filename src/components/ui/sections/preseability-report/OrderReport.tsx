@@ -54,7 +54,7 @@ function OrderReport() {
   const [openStep, setOpenStep] = useState<number | null>(0);
   return (
     <>
-      <section className="order-report-section scroll-m-[100px]">
+      <section className="order-report-section scroll-m-[140px]">
         <div className="or-container bg-gray-1 stn-pad-x py-12">
           <div className="or-header mb-4">
             <h2 className="stn-h2 font-normal! text-purple-1">How to Order Your Report?</h2>

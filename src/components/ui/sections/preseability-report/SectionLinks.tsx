@@ -26,31 +26,49 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
 
   // Observe section visibility
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSec(entry.target.id);
-          }
-        });
-      },
-      { threshold: 0.6 } // Adjust for trigger point
-    );
+    const observers: IntersectionObserver[] = [];
 
     seclinks.forEach((link) => {
-      // Ensure the section exists before observing
       const section = document.getElementById(link.secId);
-      if (section) {
-        observer.observe(section);
+      if (!section) return;
+
+      const height = section.getBoundingClientRect().height;
+
+      // Dynamic threshold logic
+      let threshold = 0.6;
+      if (height > 768) {
+        threshold = 0.4;
       }
+      if (height > 1200) {
+        threshold = 0.1;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          console.log(link, threshold);
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveSec(entry.target.id);
+            }
+          });
+        },
+        {
+          threshold,
+        }
+      );
+
+      observer.observe(section);
+      observers.push(observer);
     });
 
-    return () => observer.disconnect();
+    return () => {
+      observers.forEach((observer) => observer.disconnect());
+    };
   }, [seclinks]);
 
   return (
     <>
-      <section className="internal-nav-links mb-4 z-50 ">
+      <section className="internal-nav-links hidden md:block mb-0 pb-4 lg:sticky top-[100px] xl:top-[76px] z-50 ">
         <div className="nav-links-group sec-nav-gradient px-[36px] tab-sm:px-4">
           <div className="flex mob-md:flex-col tab-lg:justify-between md:gap-2">
             {seclinks?.map((link) => (

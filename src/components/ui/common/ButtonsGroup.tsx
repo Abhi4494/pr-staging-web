@@ -42,7 +42,7 @@ export const ButtonItem = ({
 
 export const Buttons = ({ children, className = "" }: ButtonsProps) => {
   return (
-    <div className={`flex flex-wrap gap-3  py-6 ${className}`}>
+    <div className={`flex flex-wrap gap-3 ${className}`}>
       {children}
     </div>
   );
