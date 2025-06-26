@@ -47,14 +47,14 @@ const seclinks = [
 function PreseabilityReportDetail() {
   return (
     <>
-      <PreseabilityReportBanner />
+      <PreseabilityReportBanner productName={"1,1-Difluoroethane"} />
       <ExtLinks />
       <SectionLinks seclinks={seclinks} />
-      <ProductOverview />
-      <ProductDetails />
+      <ProductOverview productName={"1,1-Difluoroethane"} />
+      <ProductDetails productName={"1,1-Difluoroethane"} />
       <Application />
-      <ManufacturingDetails />
-      <Report />
+      <ManufacturingDetails productName={"1,1-Difluoroethane"} />
+      <Report productName={"1,1-Difluoroethane"} />
       <PricingDetails />
       <OrderReport />
     </>

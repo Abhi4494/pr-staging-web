@@ -5,8 +5,6 @@ export type OnChangeValue = (value: string) => void;
 
 
 
-
-
 // types.ts
 export type ProductDetailsData = {
   productName: string;

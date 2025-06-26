@@ -7,6 +7,10 @@ import Image from "next/image";
 //     report: Report;
 // };
 
+type props = {
+  productName: string;
+};
+
 const report: Report[] = [
   {
     id: "1",
@@ -49,106 +53,103 @@ const report: Report[] = [
   },
 ];
 
-const faqList: { id: number; question: string; answer: string }[] = [
-  {
-    id: 1,
-    question:
-      "What are the key requirements for setting up a 1,1-Difluoroethane manufacturing plant?",
-    answer: "coming soon",
-  },
-  {
-    id: 2,
-    question: "How is 1,1-Difluoroethane manufactured?",
-    answer: "coming soon",
-  },
-  {
-    id: 3,
-    question:
-      "What is the process flow involved in producing 1,1-Difluoroethane?",
-    answer: "coming soon",
-  },
-  {
-    id: 4,
-    question:
-      "What are the raw materials used for manufacturing 1,1-Difluoroethane?",
-    answer: "coming soon",
-  },
-  {
-    id: 5,
-    question:
-      "What are the construction requirements of a 1,1-Difluoroethane manufacturing plant?",
-    answer: "coming soon",
-  },
-  {
-    id: 6,
-    question:
-      "What is the land requirement of a 1,1-Difluoroethane manufacturing plant?",
-    answer: "coming soon",
-  },
-  {
-    id: 7,
-    question:
-      "What are the construction requirements of a 1,1-Difluoroethane manufacturing plant?",
-    answer: "coming soon",
-  },
-  {
-    id: 8,
-    question:
-      "What are the machinery requirements for producing 1,1-Difluoroethane?",
-    answer: "coming soon",
-  },
-  {
-    id: 9,
-    question:
-      "What are the raw material requirements for producing 1,1-Difluoroethane?",
-    answer: "coming soon",
-  },
-  {
-    id: 10,
-    question:
-      "What are the utility requirements for producing 1,1-Difluoroethane?",
-    answer: "coming soon",
-  },
-  {
-    id: 11,
-    question:
-      "What are the manpower requirements for a 1,1-Difluoroethane manufacturing plant?",
-    answer: "coming soon",
-  },
-  {
-    id: 12,
-    question: "What are the packaging requirements for 1,1-Difluoroethane?",
-    answer: "coming soon",
-  },
-  {
-    id: 13,
-    question:
-      "What is the capital cost for setting up a 1,1-Difluoroethane manufacturing plant?",
-    answer: "coming soon",
-  },
-  {
-    id: 14,
-    question:
-      "What is the working capital requirement for a 1,1-Difluoroethane manufacturing plant?",
-    answer: "coming soon",
-  },
-  {
-    id: 15,
-    question:
-      "What is the total cost for setting up a 1,1-Difluoroethane manufacturing plant?",
-    answer: "coming soon",
-  },
-  {
-    id: 16,
-    question:
-      "What will be the income and expenditures for a 1,1-Difluoroethane manufacturing plant?",
-    answer: "coming soon",
-  },
-];
-
-const ProductName = "1,1-Difluoroethane";
-
-function Report() {
+function Report({ productName }: props) {
+  const faqList: { id: number; question: string; answer: string }[] = [
+    {
+      id: 1,
+      question:
+        `What are the key requirements for setting up a ${productName} manufacturing plant?`,
+      answer: "coming soon",
+    },
+    {
+      id: 2,
+      question: `How is ${productName} manufactured?`,
+      answer: "coming soon",
+    },
+    {
+      id: 3,
+      question:
+        `What is the process flow involved in producing ${productName}?`,
+      answer: "coming soon",
+    },
+    {
+      id: 4,
+      question:
+        `What are the raw materials used for manufacturing ${productName}?`,
+      answer: "coming soon",
+    },
+    {
+      id: 5,
+      question:
+        `What are the construction requirements of a ${productName} manufacturing plant?`,
+      answer: "coming soon",
+    },
+    {
+      id: 6,
+      question:
+        `What is the land requirement of a ${productName} manufacturing plant?`,
+      answer: "coming soon",
+    },
+    {
+      id: 7,
+      question:
+        `What are the construction requirements of a ${productName} manufacturing plant?`,
+      answer: "coming soon",
+    },
+    {
+      id: 8,
+      question:
+        `What are the machinery requirements for producing ${productName}?`,
+      answer: "coming soon",
+    },
+    {
+      id: 9,
+      question:
+        `What are the raw material requirements for producing ${productName}?`,
+      answer: "coming soon",
+    },
+    {
+      id: 10,
+      question:
+        `What are the utility requirements for producing ${productName}?`,
+      answer: "coming soon",
+    },
+    {
+      id: 11,
+      question:
+        `What are the manpower requirements for a ${productName} manufacturing plant?`,
+      answer: "coming soon",
+    },
+    {
+      id: 12,
+      question: `What are the packaging requirements for ${productName}?`,
+      answer: "coming soon",
+    },
+    {
+      id: 13,
+      question:
+       `What is the capital cost for setting up a ${productName} manufacturing plant?`,
+      answer: "coming soon",
+    },
+    {
+      id: 14,
+      question:
+        `What is the working capital requirement for a ${productName} manufacturing plant?`,
+      answer: "coming soon",
+    },
+    {
+      id: 15,
+      question:
+        `What is the total cost for setting up a ${productName} manufacturing plant?`,
+      answer: "coming soon",
+    },
+    {
+      id: 16,
+      question:
+        `What will be the income and expenditures for a ${productName} manufacturing plant?`,
+      answer: "coming soon",
+    },
+  ];
   return (
     <>
       <section id="reports-section" className="report-section scroll-m-[140px]">
@@ -156,7 +157,7 @@ function Report() {
           <div className="space-y-6">
             <div className="bg-gray-4 stn-pad-x py-4 leading-14">
               <h2 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
-                {ProductName} Reports
+                {productName} Reports
               </h2>
             </div>
             {/* Report List */}
@@ -224,7 +225,7 @@ function Report() {
             <div className="py-6 bg-gray-1">
               <div className="stn-pad-x space-y-6">
                 <h3 className="text-lg lg:text-2xl text-black-1 font-medium ">
-                  How does our 1,1-Difluoroethane Production Cost Report Provide
+                  How does our {productName} Production Cost Report Provide
                   Exhaustive Data and Extensive Insights?
                 </h3>
                 <p className="text-black-2 leading-8">

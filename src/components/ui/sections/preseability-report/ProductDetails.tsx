@@ -6,32 +6,35 @@ import React from "react";
 //   data: ProductDetailsData;
 // }
 
-const data: ProductDetailsData = {
-  productName: "1,1–Difluoroethane",
-  scope: {
-    manufacturingProcess: "Process Flow, Material Flow, Material Balance",
-    variableCost: "Raw Material, Utilities, Other Variable Costs",
-    rawMaterialSpec:
-      "Raw Material Consumption, Product and Co-Product Generation",
-    fixedCost:
-      "Labor Requirements and Wages, Overhead Expenses, Maintenance Charges, Other Fixed Costs",
-    landSiteCost:
-      "Offsite/Civil Works, Equipment Cost, Auxiliary Equipment Costs, Contingency, Engineering and Consulting Charges, Working Capital",
-    financialCost: "Interest on Working Capital, Interest on Loans",
-    otherCost: "Depreciation Charges, General Sales and Admin Cost",
-  },
-  meta: {
-    currency: "USD (Data can also be provided in the local currency)",
-    customizationScope:
-      "The report can be customized as per the requirement of the customer",
-    postSaleSupport:
-      "10-12 weeks of post-purchase analyst support after report delivery for any queries from the deliverable",
-    deliveryFormat:
-      "PDF and Excel format through email (editable version in PPT/Word format of the report can also be provided on special request)",
-  },
+type props = {
+  productName: string;
 };
 
-function ProductDetails() {
+function ProductDetails({ productName }: props) {
+  const data: ProductDetailsData = {
+    productName: productName,
+    scope: {
+      manufacturingProcess: "Process Flow, Material Flow, Material Balance",
+      variableCost: "Raw Material, Utilities, Other Variable Costs",
+      rawMaterialSpec:
+        "Raw Material Consumption, Product and Co-Product Generation",
+      fixedCost:
+        "Labor Requirements and Wages, Overhead Expenses, Maintenance Charges, Other Fixed Costs",
+      landSiteCost:
+        "Offsite/Civil Works, Equipment Cost, Auxiliary Equipment Costs, Contingency, Engineering and Consulting Charges, Working Capital",
+      financialCost: "Interest on Working Capital, Interest on Loans",
+      otherCost: "Depreciation Charges, General Sales and Admin Cost",
+    },
+    meta: {
+      currency: "USD (Data can also be provided in the local currency)",
+      customizationScope:
+        "The report can be customized as per the requirement of the customer",
+      postSaleSupport:
+        "10-12 weeks of post-purchase analyst support after report delivery for any queries from the deliverable",
+      deliveryFormat:
+        "PDF and Excel format through email (editable version in PPT/Word format of the report can also be provided on special request)",
+    },
+  };
   return (
     <>
       <section className="product-detail-section pt-5 scroll-m-[140px]">

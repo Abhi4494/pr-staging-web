@@ -1,7 +1,11 @@
 import Image from "next/image";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 
-function PreseabilityReportBanner() {
+type props = {
+  productName: string;
+};
+
+function PreseabilityReportBanner({ productName }: props) {
   return (
     <>
       <section className="preseability-report-banner-section mb-0 relative overflow-hidden">
@@ -18,8 +22,8 @@ function PreseabilityReportBanner() {
           <div className="flex flex-col-reverse md:flex-row xl:gap-28 gap-2">
             {/* Left Content */}
             <div className="text-left text-white">
-              <h1 className="stn-h1 font-medium mb-4">
-                1,1-Difluoroethane Production Cost Report
+              <h1 className="stn-h1 font-medium mb-4 capitalize">
+                {productName} Cost Report
               </h1>
               <p className="text-md text-gray-5 mb-4 lg:pr-28 leading-8">
                 The report provides a detailed analysis essential for
@@ -41,7 +45,11 @@ function PreseabilityReportBanner() {
                   name="All Product"
                   separator={<span className={`mx-1 text-gray-2`}>/</span>}
                 />
-                <BreadCrumb name="1,1-Difluoroethane" isCurrent={true} />
+                <BreadCrumb
+                  name={productName}
+                  isCurrent={true}
+                  classes="capitalize"
+                />
               </BreadCrumbs>
             </div>
 

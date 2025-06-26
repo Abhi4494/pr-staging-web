@@ -1,6 +1,10 @@
 import Image from "next/image";
 // import { CreditCard, DollarSign } from "lucide-react";
 
+type props = {
+  productName: string;
+};
+
 type Plan = {
   id: number;
   name: string;
@@ -40,13 +44,13 @@ const plans: Plan[] = [
 ];
 
 const paymentMethods = [
-  { name: "Mastercard", src: "./mastercard.svg" },
-  { name: "Wire", src: "./wire.svg" },
-  { name: "VISA", src: "./visa.svg" },
-  { name: "Stripe", src: "./stripe.svg" },
+  { name: "Mastercard", src: "/mastercard.svg" },
+  { name: "Wire", src: "/wire.svg" },
+  { name: "VISA", src: "/visa.svg" },
+  { name: "Stripe", src: "/stripe.svg" },
 ];
 
-function ProductOverview() {
+function ProductOverview({ productName }: props) {
   return (
     <>
       <section
@@ -63,8 +67,8 @@ function ProductOverview() {
                   </h2>
                 </div>
                 <div className="stn-pad-x text-md text-black-1">
-                  <p className="font-medium">
-                    1,1-Difluoroethane Production Cost Reports
+                  <p className="font-medium capitalize">
+                    {productName} Production Cost Reports
                   </p>
                 </div>
                 <div className="stn-pad-x text-black-2">

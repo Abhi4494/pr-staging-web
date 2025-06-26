@@ -228,7 +228,7 @@ function PR_Header() {
             <div className="logo mob-md:scale-80">
               <Link href="/">
                 <Image
-                  src="PR-Logo.svg"
+                  src="/PR-Logo.svg"
                   width={123}
                   height={43}
                   alt="Procurement Resource Logo"
@@ -258,7 +258,7 @@ function PR_Header() {
                 aria-label="LinkedIn"
               >
                 <Image
-                  src="in.svg"
+                  src="/in.svg"
                   width={22}
                   height={22}
                   alt="Social Media Icon of linkedin"
@@ -267,7 +267,7 @@ function PR_Header() {
               </a>
               <a className="tab-sm:hidden" aria-label="Call Support">
                 <Image
-                  src="call.svg"
+                  src="/call.svg"
                   width={22}
                   height={22}
                   alt="Call Support Icon"
@@ -276,7 +276,7 @@ function PR_Header() {
               <button className="language-selector flex">
                 <label htmlFor="language" className="visually-hidden">
                   <Image
-                    src={"./globe.svg"}
+                    src={"/globe.svg"}
                     width={22}
                     height={22}
                     alt="Globe Icon for Language Selection"
@@ -288,7 +288,7 @@ function PR_Header() {
               </button>
               <button aria-label="Search">
                 <Image
-                  src="search.svg"
+                  src="/search.svg"
                   width={22}
                   height={22}
                   alt="Search Icon"
