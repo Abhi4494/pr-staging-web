@@ -1,3 +1,12 @@
+// common types
+export type OnChangeValue = (value: string) => void;
+
+
+
+
+
+
+
 // types.ts
 export type ProductDetailsData = {
   productName: string;
@@ -28,7 +37,6 @@ export type ManufacturingInfo = {
   }[];
   productDescription: string;
 };
-
 
 // types.ts
 export type Report = {
