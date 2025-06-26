@@ -3,8 +3,9 @@
 import BannerSection from "@/components/ui/sections/industrial-products-list/BannerSection";
 import SearchProductSection from "@/components/ui/sections/industrial-products-list/StickySearchSection";
 import ProductListSection from "@/components/ui/sections/industrial-products-list/ProductListSection";
-import { useState } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
 const Products = [
   { id: "1", name: "Acetonitrile", link: "/product/acetonitrile" },
@@ -128,6 +129,9 @@ function IndustrialProductsList() {
   const [displayProducts, setDisplayProducts] = useState(
     groupByChunk(Products, 4)
   );
+  const [applyShadow, setApplyShadow] = useState(false);
+  const belowRef = useRef<HTMLDivElement>(null);
+  const topRef = useRef<HTMLDivElement>(null);
 
   const debouncedSearchResults = useDebounce(async (query: string) => {
     if (query.length === 0) {
@@ -141,6 +145,25 @@ function IndustrialProductsList() {
     setDisplayProducts(groupByChunk(results, 4));
   }, 1000);
 
+  useEffect(() => {
+    function handleScroll() {
+      const topRect = topRef.current?.getBoundingClientRect();
+      const belowRect = belowRef.current?.getBoundingClientRect();
+
+      if (!topRect || !belowRect) return;
+
+      const isBelowFullyAbove = belowRect.bottom <= topRect.bottom;
+      setApplyShadow(isBelowFullyAbove);
+    }
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Call once to set initial state
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
     <div className="bg-gray-1 space-y-[50px] mb-[50px]">
       <BannerSection />
@@ -148,7 +171,24 @@ function IndustrialProductsList() {
         searchItem={searchItem}
         setSearchItem={setSearchItem}
         debouncedSearchResults={debouncedSearchResults}
+        applyShadow={applyShadow}
+        topRef={topRef}
       />
+      <div
+        ref={belowRef}
+        className={`stn-pad-x bg-white pb-4 ${
+          !applyShadow && "shadow-[1px_2px_8px_0px_rgba(218,218,218,0.25)]"
+        }`}
+      >
+        {" "}
+        <p>
+          Click on a product below to check available reports. In case your
+          desired product is not available in the list.
+          <Link href={"#"} className="pl-2 text-blue-1 font-bold">
+            Contact Us
+          </Link>
+        </p>
+      </div>
       <ProductListSection ProductsGroupBy4={displayProducts} />
     </div>
   );
