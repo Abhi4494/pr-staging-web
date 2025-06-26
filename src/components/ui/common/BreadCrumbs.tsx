@@ -23,11 +23,11 @@ export function BreadCrumb({
 }: BreadCrumbProps) {
   return (
     <>
-      <li className={`flex items-center ${classes}`}>
+      <li className={`flex items-center text-gray-2/70 ${classes}`}>
         {href && !isCurrent ? (
           <Link
             href={href}
-            className={`${isCurrent ? "text-gray-2" : "text-gray-2/70"} `}
+            className={`${isCurrent ? "text-gray-2" : ""} `}
           >
             {name}
           </Link>
