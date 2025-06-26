@@ -165,7 +165,7 @@ function IndustrialProductsList() {
   }, []);
 
   return (
-    <div className="bg-gray-1 space-y-[50px] mb-[50px]">
+    <div className="bg-gray-1 space-y-[20px] mb-[50px]">
       <BannerSection />
       <SearchProductSection
         searchItem={searchItem}
