@@ -27,7 +27,7 @@ function Page() {
     },
   ];
 
-  const [displayPayementMethods, setDisplayMethods] = useState<unknown>();
+  const [displayPayementMethods, setDisplayMethods] = useState<unknown>(true);
 
   return (
     <>
