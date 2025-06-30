@@ -47,7 +47,7 @@ function ReportOverview({ children, tabs, onTabChange }: Props) {
                   key={label}
                   onClick={() => handleClick(id)}
                   className={`capitalize px-4 py-3 ${classNames} ${
-                    activeTab === id ? "bg-purple-1" : "bg-white/20"
+                    activeTab === id ? "bg-purple-1 font-medium" : ""
                   }`}
                 >
                   {label}
