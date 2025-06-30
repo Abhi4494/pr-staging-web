@@ -20,7 +20,7 @@ export const ActiveTabContext = React.createContext<{ activeTab: number }>({
 });
 
 function ReportOverview({ children, tabs, onTabChange }: Props) {
-  const [activeTab, setActiveTab] = useState(2);
+  const [activeTab, setActiveTab] = useState(1);
 
   const navGradient = {
     background: "linear-gradient(90deg, #1E0047 0%, #5837D1 100%)",
