@@ -4,6 +4,7 @@ import { ReactNode } from "react";
 interface BreadCrumbsProps {
   children: ReactNode;
   classes?: string;
+  className?: string;
 }
 
 interface BreadCrumbProps {
@@ -11,6 +12,7 @@ interface BreadCrumbProps {
   href?: string;
   separator?: ReactNode;
   classes?: string;
+  className?: string;
   isCurrent?: boolean;
 }
 
@@ -19,11 +21,12 @@ export function BreadCrumb({
   href,
   separator = <span className={`mx-1 text-gray-2/70`}>/</span>,
   classes = "",
+  className = "",
   isCurrent = false,
 }: BreadCrumbProps) {
   return (
     <>
-      <li className={`flex items-center text-gray-2/70 ${classes}`}>
+      <li className={`flex items-center text-gray-2/70 ${classes} ${className}`}>
         {href && !isCurrent ? (
           <Link
             href={href}
@@ -49,10 +52,10 @@ export function BreadCrumb({
 
 export default BreadCrumb;
 
-export function BreadCrumbs({ children, classes = "" }: BreadCrumbsProps) {
+export function BreadCrumbs({ children, classes = "", className="", }: BreadCrumbsProps) {
   return (
     <>
-      <nav aria-label="Breadcrumb" className={`${classes}`}>
+      <nav aria-label="Breadcrumb" className={`${classes} ${className}`}>
         <ol className="flex flex-wrap items-center text-md gap-x-1 gap-y-2">
           {children}
         </ol>

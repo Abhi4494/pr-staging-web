@@ -1,0 +1,74 @@
+import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
+import Image from "next/image";
+
+function Banner() {
+  return (
+    <>
+      <section>
+        <div className="stn-pad-x py-[25px] space-y pr-gradient-1 text-white">
+          <div>
+            <h1 className="stn-h1">Ammonia Production from Heavy Oils</h1>
+          </div>
+          <div>
+            <BreadCrumbs className="py-2">
+              <BreadCrumb href={"/"} name="Home" />
+              <BreadCrumb href={"/"} name="All Product" />
+              <BreadCrumb name="Production from heavy Oils" isCurrent={true} />
+            </BreadCrumbs>
+          </div>
+          <div className="bg-black/16 min-h-10">
+            <div className="flex gap-2 py-2 pt-5 lg:pt-8 xl:pb-0 xl:min-h-[236px]">
+              <div className="h-full md:min-w-[150px] mob-md:max-w-[90px]">
+                {true && (
+                  <Image
+                    src={"/report-detail-img-without-shadow.webp"}
+                    width={500}
+                    height={500}
+                    alt="Report Cover"
+                    className="w-full h-full object-contain"
+                  />
+                )}
+              </div>
+              <div className="flex-1 flex flex-col space-y-4">
+                <p className="text-lg lg:text-xl">
+                  {/* {report.title} */}
+                  Isopropyl Alchohol Production from Acetone
+                </p>
+                <p className="font-normal mt-1 line-clamp-3 xl:pr-4 lg:mb-5 leading-7">
+                  {/* {report.description} */}
+                  Colloidal Silica Manufacturing Plant Project Report 2025:
+                  Market by Region, Market by Application, Key Players,
+                  Pre-feasibility, Capital Investment Costs, Production Cost
+                  Analysis, Expenditure Projections, Return on Investment (ROI),
+                  Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost
+                </p>
+                <div className="flex flex-col  lg:flex-row justify-between gap-4 lg:mt-2 pr-2">
+                  {/* <p className="text-purple-2 mt-1">{report.details}</p> */}
+                  <div className="flex text-purple-lg lg:p-2 pl-0">
+                    <p>Details : Germany - based plant Q1 2025</p>
+                  </div>
+                  <div className="bg-white/11 sm:self-end p-2 rounded flex flex-col mt-2 md:mt-0">
+                    <span className="text-gray-4">
+                      {/* {report.tag} */}
+                      Basic Report From
+                    </span>
+                    <div className="text-lg  flex gap-3">
+                      <span className="line-through text-purple-lg mr-1 mob-sm:block">
+                        {/* {report.price.old} */}$ 2499.00 USD
+                      </span>
+                      <span className="mob-sm:block">
+                        {/* {report.price.current} */}$ 2499.00 USD
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default Banner;

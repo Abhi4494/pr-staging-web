@@ -1,6 +1,12 @@
+"use client";
+
 import Icon from "@/components/svgs";
 import Image from "next/image";
 import React, { useState } from "react";
+
+type Props = {
+  className?: string;
+};
 
 const features = [
   "Key Process Information",
@@ -332,14 +338,14 @@ const cardData = [
   },
 ];
 
-export default function PricingDetails() {
+export default function PricingDetails({ className }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <>
       <section
         id="pricing-details-section"
-        className="pricing-details-section scroll-m-[140px]"
+        className={`pricing-details-section scroll-m-[140px] ${className}`}
       >
         <div className="pricing-container">
           <div className="bg-white stn-pad-x">
