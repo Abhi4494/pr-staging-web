@@ -2,6 +2,7 @@ import PaymentCards from "./PaymentCards";
 
 type Props = {
   className?: string;
+  displayPayementMethods?: boolean;
 };
 
 type Plan = {
@@ -88,7 +89,7 @@ function PlanCard({
   );
 }
 
-function PricingCard({ className }: Props) {
+function PricingCard({ className, displayPayementMethods = true }: Props) {
   return (
     <>
       <div
@@ -121,11 +122,14 @@ function PricingCard({ className }: Props) {
           </a>
         </div>
 
-        <div className="bg-gray-4 rounded-lg p-2">
-          <div className="">
-            <p className="text-center font-medium text-black-1 mb-2">Pay Via</p>
-            <div className="grid grid-cols-2 tab-lg:grid-cols-4 tab-sm:grid-cols-2 gap-2">
-              {/* {paymentMethods.map((method) => (
+        {displayPayementMethods && (
+          <div className="bg-gray-4 rounded-lg p-2">
+            <div className="">
+              <p className="text-center font-medium text-black-1 mb-2">
+                Pay Via
+              </p>
+              <div className="grid grid-cols-2 tab-lg:grid-cols-4 tab-sm:grid-cols-2 gap-2">
+                {/* {paymentMethods.map((method) => (
                   <div
                     key={method.name}
                     className="p-3 rounded flex justify-center items-center h-[65px] bg-white"
@@ -145,10 +149,11 @@ function PricingCard({ className }: Props) {
                     )}
                   </div>
                 ))} */}
-              <PaymentCards />
+                <PaymentCards />
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </>
   );

@@ -12,18 +12,26 @@ type Props = {
   tabs: tab[];
   children: ReactNode;
   className?: string;
+  onTabChange?: (value: unknown) => void;
 };
 
 export const ActiveTabContext = React.createContext<{ activeTab: number }>({
   activeTab: 0,
 });
 
-function ReportOverview({ children, tabs }: Props) {
+function ReportOverview({ children, tabs, onTabChange }: Props) {
   const [activeTab, setActiveTab] = useState(2);
 
   const navGradient = {
     background: "linear-gradient(90deg, #1E0047 0%, #5837D1 100%)",
   };
+
+  function handleClick(id: number) {
+    setActiveTab(id);
+    if (onTabChange) {
+      onTabChange(id === 1 ? true : false);
+    }
+  }
 
   return (
     <>
@@ -37,7 +45,7 @@ function ReportOverview({ children, tabs }: Props) {
               return (
                 <button
                   key={label}
-                  onClick={() => setActiveTab(id)}
+                  onClick={() => handleClick(id)}
                   className={`capitalize px-4 py-3 ${classNames} ${
                     activeTab === id ? "bg-purple-1" : "bg-white/20"
                   }`}

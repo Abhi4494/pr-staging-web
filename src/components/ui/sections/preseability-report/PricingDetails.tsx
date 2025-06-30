@@ -479,8 +479,14 @@ export default function PricingDetails({ className }: Props) {
                             )}
                             <span className="text-blue-1">{feature}</span>
                           </div>
-                          <span className="text-gray-500 lg:text-xl hidden">
-                            {openIndex === idx ? "-" : "+"}
+                          <span className="text-gray-500 lg:text-xl flex self-start">
+                            {/* {openIndex === idx ? "-" : "+"} */}
+                            <Icon
+                              name="circularChevronDown"
+                              className={`transition-all scale-[0.8] ${
+                                openIndex === idx ? "rotate-180" : "rotate-0"
+                              }`}
+                            />
                           </span>
                         </div>
 
