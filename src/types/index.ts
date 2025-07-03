@@ -25,7 +25,6 @@ export type ProductDetailsData = {
   };
 };
 
-
 export type ManufacturingInfo = {
   rawMaterialIntro: string;
   processIntro: string;
