@@ -32,6 +32,7 @@ function SearchSection({ isLoading }: Props) {
               btnClassNames="bg-purple-3 lg:px-6 lg:py-2.5 text-sm"
             />
             <Button
+            link="/industrial-products-list"
               classNames="flex ml-auto col-span-12 md:col-span-4 xl:col-span-2 w-fit h-fit items-center justify-center rounded-xl md:col-start-9 xl:col-start-11 gap-2 px-4 py-3 text-white bg-white/35"
               label="View All Products"
               Icon={ArrowRight}

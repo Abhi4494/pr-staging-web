@@ -58,7 +58,7 @@ export default function ProductList({ products, style }: Props) {
                     {product.title}
                   </p>
                   <Link
-                    href="#"
+                    href={`/product/${product.title}`}
                     className="text-purple-1 rounded-lg border border-purple-1 bg-white hover:bg-white/37 px-3 py-1"
                   >
                     View All

@@ -211,7 +211,7 @@ export default function IndustrialProductsCovered() {
                 }}
               />
               <Link
-                href="#"
+                href="/industrial-products-list"
                 className="text-purple-1 hover:underline font-semibold text-base leading-5"
               >
                 View All Products
