@@ -1,16 +1,23 @@
 "use client";
 
+import React, { useEffect, useState, CSSProperties } from "react";
+import Link from "next/link";
+
 import Banner from "@/components/ui/sections/industrial-products-covered/Bannner";
 import BrowseIndustry from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import Coverage from "@/components/ui/sections/industrial-products-covered/Coverage";
 import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
 import ProductDBBenefits from "@/components/ui/sections/industrial-products-covered/ProductDBBenefits";
 import ProductList from "@/components/ui/sections/industrial-products-covered/ProductList";
-import SearchSection from "@/components/ui/sections/industrial-products-covered/SearchSection";
 import { SearchTermContext } from "@/contexts";
-import React, { CSSProperties, useState } from "react";
+import SearchSection from "@/components/ui/sections/industrial-products-covered/SearchSection";
+import CustomPagination from "@/components/ui/common/CustomPagination";
+import { useDebounce } from "@/hooks/useDebounce";
 
-const industries = [
+// Constants
+const DEFAULT_PAGE_SIZE = 12;
+
+const INDUSTRIES = [
   {
     id: 1,
     name: "Agriculture",
@@ -85,44 +92,143 @@ const industries = [
   },
 ];
 
-const industryBgStyle: CSSProperties = {
-  // border: "1px solid #000",
+const INDUSTRY_BG: CSSProperties = {
   background:
     "linear-gradient(258deg, #FFF 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%)",
-  // filter: "blur(48.95000076293945px)",
 };
 
-const productBgStyle: CSSProperties = {
-  // border: 1px solid #000;
+const PRODUCT_BG: CSSProperties = {
   background: "linear-gradient(34deg, #EDF2FF 20.02%, #D3DDF8 79.98%)",
-  // filter: "blur(48.95000076293945px)",
 };
 
-function IndustrialProductsCovered() {
+export default function IndustrialProductsCovered() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [industryList, setIndustryList] = useState(INDUSTRIES);
+  const [activeIndustry, setActiveIndustry] = useState(
+    INDUSTRIES.find((i) => i.isActive)?.name || ""
+  );
+
+  const [products, setProducts] = useState([]);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(true);
+
+  const fetchProductList = useDebounce(
+    async (
+      currentPage: number,
+      pageSize: number,
+      industry?: string,
+      search?: string
+    ) => {
+      setLoading(true);
+
+      const params = new URLSearchParams({
+        page: currentPage.toString(),
+        pageSize: pageSize.toString(),
+      });
+
+      if (industry) params.append("industry", industry);
+      if (search) params.append("search", search);
+
+      try {
+        const res = await fetch(
+          `/api/industrial-products-list?${params.toString()}`
+        );
+
+        if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
+
+        const { data, totalPages } = await res.json();
+        setProducts(data);
+        setTotalPages(totalPages);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    },
+    1000
+  );
+
+  const handleIndustryFilter = async (
+    id: number,
+    name: string,
+    isActive: boolean
+  ) => {
+    setLoading(true);
+    setPage(1); // Reset to page 1
+    setIndustryList((prev) =>
+      prev.map((industry) => ({
+        ...industry,
+        isActive: industry.id === id ? isActive : false,
+      }))
+    );
+
+    setActiveIndustry(isActive ? name : "");
+  };
+
+  useEffect(() => {
+    fetchProductList(page, pageSize, activeIndustry, searchTerm);
+  }, [page, pageSize, activeIndustry, searchTerm]);
 
   return (
     <div className="bg-gray-1 space-y-[50px]">
       <SearchTermContext.Provider value={{ searchTerm, setSearchTerm }}>
         <Banner />
         <Coverage />
+
         <div className="mb-0">
-          <BrowseIndustry industryList={industries} style={industryBgStyle} />
-          <SearchSection />
+          <BrowseIndustry
+            industryList={industryList}
+            onIndustrySelect={handleIndustryFilter}
+            style={INDUSTRY_BG}
+          />
+          <SearchSection isLoading={setLoading} />
+
           <div className="pb-[50px]">
-            <ProductList style={productBgStyle} />
+            {loading ? (
+              <div className="bg-gray-300 h-100 flex items-center justify-center">
+                Loading...
+              </div>
+            ) : (
+              <ProductList products={products} style={PRODUCT_BG} />
+            )}
+
+            <div className="mb-[50px] stn-pad-x relative z-1 mt-10 flex items-center justify-center gap-4 text-sm text-gray-700">
+              <CustomPagination
+                page={page}
+                totalPages={totalPages}
+                pageSize={pageSize}
+                pageSizeOptions={[12, 25, 50]}
+                onPageChange={(newPage)=>{
+                  setLoading(true);
+                  setPage(newPage);
+                }}
+                onPageSizeChange={(newSize) => {
+                  setLoading(true);
+                  setPageSize(newSize);
+                  setPage(1); // Reset page when pageSize changes
+                }}
+              />
+              <Link
+                href="#"
+                className="text-purple-1 hover:underline font-semibold text-base leading-5"
+              >
+                View All Products
+              </Link>
+            </div>
+
             <ProductDBBenefits />
           </div>
         </div>
+
         <MethodologySection
           imageUrl="/industrial-products-covered/methodology.webp"
           onClick={() => console.log("clicked")}
           buttonText="View More"
-          description="Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. "
+          description="Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan."
         />
       </SearchTermContext.Provider>
     </div>
   );
 }
-
-export default IndustrialProductsCovered;

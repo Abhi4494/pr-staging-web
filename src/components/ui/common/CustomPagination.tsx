@@ -40,7 +40,10 @@ export default function CustomPagination({
 
     return pages.map((pg, i) =>
       pg === "..." ? (
-        <span key={`ellipsis-${i}`} className="px-2 text-gray-400">
+        <span
+          key={`ellipsis-${i}`}
+          className="px-3 py-1 rounded border border-gray-iv text-black-2"
+        >
           ...
         </span>
       ) : (
@@ -49,8 +52,8 @@ export default function CustomPagination({
           onClick={() => onPageChange(pg)}
           className={`px-3 py-1 rounded ${
             pg === page
-              ? "bg-black text-white font-bold hover:bg-black"
-              : "border border-gray-300 text-gray-700 hover:bg-gray-100"
+              ? "bg-purple-1 text-white font-bold hover:bg-purple-2"
+              : "border border-gray-iv text-black-2 hover:bg-gray-100"
           }`}
         >
           {pg}
@@ -60,7 +63,7 @@ export default function CustomPagination({
   };
 
   return (
-    <div className="pagination flex flex-col md:flex-row justify-between gap-4 items-center mt-6">
+    <div className="pagination flex flex-col md:flex-row justify-between gap-4 items-center">
       {/* Page Controls */}
       <div className="flex gap-2 items-center">
         <button
@@ -85,12 +88,12 @@ export default function CustomPagination({
       </div>
 
       {/* Page Size */}
-      <div className="flex items-center gap-2 text-sm">
+      <div className="flex items-center gap-2 text-sm text-black-2">
         <span>Results per page:</span>
         <select
           value={pageSize}
           onChange={(e) => onPageSizeChange(Number(e.target.value))}
-          className="border border-gray-300 rounded px-2 py-1"
+          className="border border-gray-iv rounded px-2 py-1"
         >
           {pageSizeOptions.map((size) => (
             <option key={size} value={size}>

@@ -4,11 +4,17 @@ import { SearchTermContext } from "@/contexts";
 import ProductListNote from "../../common/ProductListNote";
 import Button from "../../common/Button";
 import { ArrowRight } from "lucide-react";
+import { Dispatch, SetStateAction } from "react";
 
-function SearchSection() {
+type Props = {
+  isLoading: Dispatch<SetStateAction<boolean>>;
+};
+
+function SearchSection({ isLoading }: Props) {
   const { searchTerm, setSearchTerm } = useRequiredContext(SearchTermContext);
 
   function handleInputChange(value: string) {
+    isLoading(true);
     setSearchTerm(value);
   }
 

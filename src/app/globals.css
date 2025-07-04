@@ -36,6 +36,7 @@
   --gray-1: #f7f8fc;
   --gray-2: #ebebeb;
   --gray-4: #eaeefe;
+  --gray-iv: #E9E9E9;
   --gray-5: #dfdfdf;
   --gray-6: #64748b;
   --green-1: #22c527;
@@ -78,6 +79,7 @@
   --color-gray-1: var(--gray-1);
   --color-gray-2: var(--gray-2);
   --color-gray-4: var(--gray-4);
+  --color-gray-iv: var(--gray-iv);
   --color-gray-5: var(--gray-5);
   --color-gray-6: var(--gray-6);
   --color-green-1: var(--green-1);
