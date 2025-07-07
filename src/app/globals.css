@@ -8,6 +8,7 @@
 @import "../components/ui/pr_header/style.css";
 @import "../components/ui/pr_footer/style.css";
 @import "../components/ui/sections/style.css";
+@import "../components/ui/sections/new-style.css";
 
 /* Custom breakpoints */
 @custom-variant desk-xl (@media (min-width: 1536px));
