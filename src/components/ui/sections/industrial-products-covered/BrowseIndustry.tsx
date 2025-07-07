@@ -15,9 +15,15 @@ type Props = {
   industryList: Industry[];
   className?: string;
   style?: CSSProperties;
+  onIndustrySelect: (id: number, name: string, value: boolean) => void;
 };
 
-function BrowseIndustry({ industryList, className, style }: Props) {
+function BrowseIndustry({
+  industryList,
+  className,
+  style,
+  onIndustrySelect,
+}: Props) {
   return (
     <>
       <section className={`relative py-6 ${className ?? ""}`}>
@@ -32,7 +38,7 @@ function BrowseIndustry({ industryList, className, style }: Props) {
             </p>
           </div>
           {industryList.map(
-            ({ name, productCount, icon, alt, isActive }, idx) => {
+            ({ id, name, productCount, icon, alt, isActive }, idx) => {
               return (
                 <div
                   key={name}
@@ -40,7 +46,8 @@ function BrowseIndustry({ industryList, className, style }: Props) {
                     idx === 0 && "xl:col-start-10"
                   } col-span-12 sm:col-span-6 md:col-span-4 xl:col-span-3 flex justify-between ${
                     isActive ? "bg-dark-purple-1" : "bg-white/33"
-                  } border-2 border-white rounded-xl`}
+                  } border-2 border-white rounded-xl cursor-pointer`}
+                  onClick={() => onIndustrySelect(id, name, !isActive)}
                 >
                   <div className="p-2 space-y-2">
                     <p
