@@ -1,5 +1,7 @@
 function Section() {
-    return (  );
+    return ( 
+        <></>
+     );
 }
 
 export default Section;

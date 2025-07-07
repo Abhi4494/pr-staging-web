@@ -1,6 +1,7 @@
 // components/WhyProcurementResources.jsx
 'use client';
 
+import Image from 'next/image';
 import React from 'react';
 const features = [
     {
@@ -35,8 +36,10 @@ const WhyProcurementResources = () => {
             <div className="max-w-7xl mx-auto flex flex-col 2xl:w-full 2xl:max-w-none lg:flex-row gap-10 items-center">
                 {/* Left image */}
                 <div className="w-full lg:w-1/2">
-                    <img
+                    <Image
                         src="/pcr-images/image1.webp"
+                        width={500}
+                        height={500}
                         alt="Procurement Office"
                         className="rounded-lg shadow-md w-full object-cover"
                     />

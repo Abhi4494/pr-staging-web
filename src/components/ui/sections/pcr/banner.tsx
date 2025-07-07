@@ -1,17 +1,20 @@
 "use client";
-import React from 'react';
+import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
-import Image from "next/image";
-import Counter from '../../common/Counter';
+// import Image from "next/image";
+import Counter from "../../common/Counter";
 
 const Banner = () => {
   return (
-
     <section className="mb-0 pcr-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
         <div>
           <h1 className="stn-h1">Prefeasibility Reports</h1>
-          <p className='max-w-2xl leading-7 my-3 md:my-4'>Stay ahead of the competition with our comprehensive press releases. Become our partner to change insightful analysis to actionable strategic decision that drive business growth</p>
+          <p className="max-w-2xl leading-7 my-3 md:my-4">
+            Stay ahead of the competition with our comprehensive press releases.
+            Become our partner to change insightful analysis to actionable
+            strategic decision that drive business growth
+          </p>
         </div>
         <div>
           <BreadCrumbs className="py-2">
@@ -51,10 +54,8 @@ const Banner = () => {
             <p className="text-md mt-1 opacity-60">Industries</p>
           </div>
         </div>
-
       </div>
     </section>
-
   );
 };
 
