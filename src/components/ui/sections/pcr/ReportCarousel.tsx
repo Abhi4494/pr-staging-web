@@ -107,8 +107,8 @@ const ReportCarousel = () => {
           Report Inclusions
         </h2>
         <div className="grid grid-cols-12 gap-3">
-          <div className="hidden md:col-span-5 lg:col-span-3 relative">
-            <div className="bg-white md:absolute h-fit md:w-[125%] xl:w-[110%] z-10 p-6 rounded-xl">
+          <div className="hidden md:block md:col-span-5 lg:col-span-3 relative">
+            <div className="bg-white md:absolute h-fit md:w-[125%] xl:w-[112%] z-10 p-6 rounded-xl">
               <div className="mb-4 flex justify-left">
                 <Image
                   src={activeReport.icon}
