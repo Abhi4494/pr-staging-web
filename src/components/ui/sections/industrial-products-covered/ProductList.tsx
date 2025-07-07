@@ -21,25 +21,6 @@ type Props = {
   products: Product[];
 };
 
-// const products = Array.from({ length: 15 }, (_, i) => ({
-//   id: i,
-//   title: `1,1-Difluoroethane`,
-//   description: `Key Questions Covered: Global Market Demand, Pricing Trends, Cost Breakdown, Market Dynamics`,
-//   reports: [
-//     {
-//       title: `Global Market Demand`,
-//       description: `Key Questions Covered in our Colloidal Silica Manufacturing Plant Report`,
-//     },
-//     {
-//       title: `Pricing Trends`,
-//       description: `Key Questions Covered in our Colloidal Silica Manufacturing Plant Report`,
-//     },
-//     {
-//       title: `Market Dynamics`,
-//       description: `Key Questions Covered in our Colloidal Silica Manufacturing Plant Report`,
-//     },
-//   ],
-// }));
 
 export default function ProductList({ products, style }: Props) {
   return (
@@ -93,3 +74,24 @@ export default function ProductList({ products, style }: Props) {
     </section>
   );
 }
+
+
+// const products = Array.from({ length: 15 }, (_, i) => ({
+//   id: i,
+//   title: `1,1-Difluoroethane`,
+//   description: `Key Questions Covered: Global Market Demand, Pricing Trends, Cost Breakdown, Market Dynamics`,
+//   reports: [
+//     {
+//       title: `Global Market Demand`,
+//       description: `Key Questions Covered in our Colloidal Silica Manufacturing Plant Report`,
+//     },
+//     {
+//       title: `Pricing Trends`,
+//       description: `Key Questions Covered in our Colloidal Silica Manufacturing Plant Report`,
+//     },
+//     {
+//       title: `Market Dynamics`,
+//       description: `Key Questions Covered in our Colloidal Silica Manufacturing Plant Report`,
+//     },
+//   ],
+// }));
