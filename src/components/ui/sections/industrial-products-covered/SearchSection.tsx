@@ -29,7 +29,7 @@ function SearchSection({ isLoading }: Props) {
               searchTerm={searchTerm}
               handleChange={handleInputChange}
               inputClassNames="placeholder:text-black-3-1 p-0"
-              btnClassNames="bg-purple-3 lg:px-6 lg:py-2.5 text-sm"
+              btnClassNames="bg-purple-4 lg:px-6 lg:py-2.5 text-sm"
             />
             <Button
             link="/industrial-products-list"

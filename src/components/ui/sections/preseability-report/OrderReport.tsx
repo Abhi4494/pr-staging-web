@@ -72,7 +72,7 @@ function OrderReport() {
                   onClick={() => setOpenStep(openStep === idx ? null : idx)}
                 >
                   <div className="flex items-center p-4 py-2 order-rep-gradient lg:w-1/2">
-                    <div className="font-extralight flex-shrink-0 text-purple-3 rounded-full flex items-center justify-center text-2xl md:text-7xl mr-4">
+                    <div className="font-extralight flex-shrink-0 text-purple-4 rounded-full flex items-center justify-center text-2xl md:text-7xl mr-4">
                       {idx + 1}
                     </div>
                     <p className="text-lg lg:text-2x text-black-1 basis-full">

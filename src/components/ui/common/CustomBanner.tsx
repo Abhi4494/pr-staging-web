@@ -1,0 +1,38 @@
+import BreadCrumb, { BreadCrumbs } from "./BreadCrumbs";
+import Counter from "./Counter";
+
+function Banner() {
+    return ( 
+        <section className="mb-0 pcr-banner-main bg-top-center bg-cover bg-no-repeat">
+            <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
+                <div>
+                    <h1 className="stn-h1">Prefeasibility Reports</h1>
+                    <p className="max-w-2xl leading-7 my-3 md:my-4">
+                        Stay ahead of the competition with our comprehensive press releases. Become our partner to change insightful analysis to actionable strategic decision that drive business growth
+                    </p>
+                </div>
+                <div>
+                    <BreadCrumbs className="py-2">
+                        <BreadCrumb href={"/"} name="Home" />
+                        <BreadCrumb name="Reports" isCurrent={true} />
+                    </BreadCrumbs>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left text-white max-w-3xl my-4 md:my-8">
+                    {["Reports", "Customers", "Industries"].map((item, index) => (
+                        <div key={index} className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]">
+                            <Counter
+                                target={index === 0 ? 3133 : index === 1 ? 1000 : 79}
+                                duration={4000}
+                                content="+"
+                                className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
+                            />
+                            <p className="text-md mt-1 opacity-60">{item}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+     );
+}
+
+export default Banner;

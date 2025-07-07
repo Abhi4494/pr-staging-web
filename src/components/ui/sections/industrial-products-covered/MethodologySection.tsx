@@ -47,7 +47,7 @@ export default function MethodologySection({
           />
         </div>
       </div>
-      <div className="absolute z-0 bottom-0 bg-purple-4 h-30 md:h-[200px] lg:h-[345px] w-full"></div>
+      <div className="absolute z-0 bottom-0 bg-purple-3 h-30 md:h-[200px] lg:h-[345px] w-full"></div>
     </section>
   );
 }

@@ -31,7 +31,7 @@ const CommodityNewsletter = () => {
                 placeholder="Enter Email Address"
                 className="flex-grow tab-sm:w-full tab-sm:text-xs py-3 focus:outline-none"
               />
-              <button className="bg-purple-4 border border-purple-1 text-white px-4 py-1.5 text-sm rounded-[40px] font-medium hover:bg-purple-1 transition-all">
+              <button className="bg-purple-3 border border-purple-1 text-white px-4 py-1.5 text-sm rounded-[40px] font-medium hover:bg-purple-1 transition-all">
                 Subscribe
               </button>
             </div>

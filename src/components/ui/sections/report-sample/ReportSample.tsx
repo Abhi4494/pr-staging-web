@@ -121,7 +121,7 @@ function ReportSample({ className, tab }: Props) {
 
             <button
               type="submit"
-              className="mt-6 w-full bg-purple-4 text-white py-3 rounded hover:bg-purple-3 transition"
+              className="mt-6 w-full bg-purple-3 text-white py-3 rounded hover:bg-purple-43 transition"
             >
               Send Message
             </button>
