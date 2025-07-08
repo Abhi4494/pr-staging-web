@@ -8,12 +8,11 @@ type ColProps = {
   xl?: number;
   className?: string;
   children?: React.ReactNode;
-  padding?: boolean; // Optional: adds p-4 if true
 };
 
 const getWidthClass = (prefix: string, span: number) => {
-  const fraction = span / 12;
-  return `${prefix}:w-[${fraction * 100}%]`;
+  // const fraction = span / 12;
+  return `${prefix}:w-${span}/12`;
 };
 
 export function Col({
@@ -26,13 +25,15 @@ export function Col({
   children,
 }: ColProps) {
   const classes = [
-    `w-[${(xs / 12) * 100}%]`,
+    `w-${xs}/12`,
     sm && getWidthClass("sm", sm),
     md && getWidthClass("md", md),
     lg && getWidthClass("lg", lg),
     xl && getWidthClass("xl", xl),
     className,
-  ].join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
 
-  return <div className={classes}>{children}</div>;
+  return <div className={`${classes}`}>{children}</div>;
 }

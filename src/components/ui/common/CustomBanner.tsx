@@ -43,7 +43,7 @@ function Banner({
 
   return (
     <Section
-      className={`${sectionClassName ?? ""}`}
+      className={`${sectionClassName ?? "pr-gradient-1 text-white"}`}
       containerClassName={`py-[25px] md:py-[50px] ${containerClassName ?? ""}`}
     >
       <Row
@@ -51,7 +51,10 @@ function Banner({
           rowClassName ?? ""
         }`}
       >
-        <Col className={`${leftColClassName ?? ""}`} {...leftColProps}>
+        <Col
+          className={`space-y-4 ${leftColClassName ?? ""}`}
+          {...leftColProps}
+        >
           {h1text && (
             <h1 className={`stn-h1 ${headClassName ?? ""}`}>{h1text}</h1>
           )}
@@ -65,7 +68,7 @@ function Banner({
                 return (
                   <BreadCrumb
                     key={index}
-                    className={`text-white ${item.classNames ?? ""}`}
+                    className={`${item.classNames ?? ""}`}
                     name={item.name}
                     href={item.href}
                     isCurrent={item.isCurrent}
@@ -88,26 +91,10 @@ function Banner({
         )}
       </Row>
 
-      {children && <div className="">{children}</div>}
+      {children}
     </Section>
   );
 }
 
 export default Banner;
 
-//   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left text-white max-w-3xl my-4 md:my-8">
-//     {["Reports", "Customers", "Industries"].map((item, index) => (
-//       <div
-//         key={index}
-//         className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]"
-//       >
-//         <Counter
-//           target={index === 0 ? 3133 : index === 1 ? 1000 : 79}
-//           duration={4000}
-//           content="+"
-//           className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
-//         />
-//         <p className="text-md mt-1 opacity-60">{item}</p>
-//       </div>
-//     ))}
-//   </div>
