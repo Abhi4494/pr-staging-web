@@ -1,3 +1,4 @@
+// ==============pcr banner -======
 .pcr-banner-main {
   background-image: url(/pcr-images/Banner.webp);
 }
@@ -9,11 +10,44 @@
   font-family: "Lora", serif;
 }
 
-// .pcr-swiper {
-//   .swiper-wrapper {
-//     display: flex;
-//     // justify-content: center;
-//     align-items: center;
-//     height: 422px;
-//   }
-// }
+.pcr-swiper {
+  .swiper-wrapper {
+    display: flex;
+    // justify-content: center;
+    align-items: center;
+    height: 422px;
+  }
+}
+
+
+// ===========complexity-reduction ===
+@mixin gradient-banner {
+  background: linear-gradient(90deg, rgba(120, 71, 220, 0) 2.99%, #804FE3 100%), #000;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top center;
+}
+
+.gradient-md-only {
+  @media (min-width: 200px) and (max-width: 1023px) {
+    @include gradient-banner;
+  }
+}
+
+
+/* styles/globals.css or globals.scss */
+.swiper-pagination-bullet {
+  background-color: #a68eff;
+  opacity: 1;
+}
+.swiper-pagination-bullet-active {
+  background-color: #5E2EDA;
+}
+
+.swiper-custom .swiper-pagination {
+  position: absolute !important;
+  left: 1rem !important;
+  bottom: 0.75rem !important;
+  z-index: 30 !important;
+  text-align: left !important;
+}
