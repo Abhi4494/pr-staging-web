@@ -7,6 +7,7 @@ type Props = {
   Icon?: ElementType;
   iconClassNames?: string;
   link?: string;
+  onClick?: () => void; // Optional onClick handler for button
 };
 
 function Button({ classNames, label, Icon, iconClassNames, link }: Props) {

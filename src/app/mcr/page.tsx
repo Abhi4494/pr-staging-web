@@ -1,5 +1,10 @@
+"use client";
+
 import Counter from "@/components/ui/common/Counter";
 import Banner from "@/components/ui/common/CustomBanner";
+import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
+import SearchSection from "@/components/ui/sections/mcr/SearchSection";
+import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
 
 function MCRHomePage() {
   const breadcrumbs = [
@@ -41,6 +46,14 @@ function MCRHomePage() {
           ))}
         </div>
       </Banner>
+      <SearchSection />
+      <MethodologySection
+        onClick={() => console.log("Methodology Clicked")}
+        description="Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. "
+        buttonText="View More"
+        bottomBgcolor="bg-gray-4"
+      />
+      <OurClientsPcr />
     </div>
   );
 }

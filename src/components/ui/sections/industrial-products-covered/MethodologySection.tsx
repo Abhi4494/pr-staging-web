@@ -2,15 +2,17 @@
 import Image from "next/image";
 
 type Props = {
+  bottomBgcolor?:string;
   title?: string;
   description: string;
   buttonText: string;
-  imageUrl: string;
+  imageUrl?: string;
   onClick?: () => void;
 };
 
 export default function MethodologySection({
   //   title,
+  bottomBgcolor = "bg-purple-3",
   description,
   buttonText,
   imageUrl,
@@ -39,7 +41,7 @@ export default function MethodologySection({
         {/* Image Section */}
         <div className="rounded-lg overflow-hidden shadow-lg">
           <Image
-            src={imageUrl}
+            src={imageUrl ?? "/methodology.webp"}
             alt="Methodology Illustration"
             width={500}
             height={500}
@@ -47,7 +49,7 @@ export default function MethodologySection({
           />
         </div>
       </div>
-      <div className="absolute z-0 bottom-0 bg-purple-3 h-30 md:h-[200px] lg:h-[345px] w-full"></div>
+      <div className={`absolute z-0 bottom-0 ${bottomBgcolor} h-30 md:h-[200px] lg:h-[345px] w-full`}></div>
     </section>
   );
 }
