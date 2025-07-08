@@ -1,6 +1,31 @@
 // common types
 export type OnChangeValue = (value: string) => void;
 
+export type ColPropsType = {
+  xs?: number; // Column width for extra small screens
+  sm?: number; // Column width for small screens
+  md?: number; // Column width for medium screens   
+  lg?: number; // Column width for large screens
+  xl?: number; // Column width for extra large screens
+  className?: string; // Additional class names for the column
+};
+
+export type RowPropsType = {
+  className?: string; // Additional class names for the row
+}
+export type SectionPropsType = {
+  className?: string; // Additional class names for the section 
+  containerClassName?: string; // Additional class names for the container
+}
+
+export type BreadCrumbProps = {
+  name: string; // Name of the breadcrumb
+  href?: string; // Optional link for the breadcrumb
+  isCurrent?: boolean; // Whether this breadcrumb is the current page
+  separator?: React.ReactNode; // Optional separator for the breadcrumb
+  classNames?: string; // Additional class names for the breadcrumb
+};
+
 
 
 
