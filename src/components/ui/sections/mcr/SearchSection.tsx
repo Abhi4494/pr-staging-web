@@ -15,20 +15,26 @@ function SearchSection() {
     >
       <div className="space-y-1">
         <H2>Check Our Reports -Search by Product</H2>
-        <Row className="items-center">
-          <Col md={10} xs={12} className="md:w-10/12">
+        <Row className="items-center gap-3 md:gap-0">
+          <Col
+            xl={10}
+            lg={9}
+            md={8}
+            xs={12}
+            className="w-full md:w-8/12 lg:w-9/12 xl:w-10/12"
+          >
             <Search
               placeHolder={"Search for Products"}
-              searchTerm="" // This should be managed by a state in the parent component
+              // searchTerm="" // This should be managed by a state in the parent component
               handleChange={(value) => console.log(value)} // Replace with actual handler
-              classNames="bg-white"
+              classNames="bg-white focus-within:outline outline-purple-1"
               inputClassNames="w-full py-3"
-              btnClassNames="w-full md:w-auto md:px-8"
+              btnClassNames="w-6/12 md:w-auto md:px-8"
             />
           </Col>
-          <Col md={2} xs={12} className="md:w-2/12 flex justify-end">
+          <Col xl={2} lg={3} md={4} xs={12} className="md:w-4/12 lg:w-3/12 xl:w-2/12 flex md:justify-end">
             <Button
-              classNames="md:px-8 py-4 text-purple-1 rounded-[10px] border border-purple-1 bg-white"
+              classNames="px-4 md:px-8 py-2 md:py-4 text-center text-purple-1 rounded-[10px] border border-purple-1 bg-white"
               label={"View All Reports"}
               link="/industrial-products-list"
             />

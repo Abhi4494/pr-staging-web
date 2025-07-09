@@ -44,11 +44,13 @@ function CaseStudy({ className, content }: Props) {
         </H2>
         <div className="space-y-10">
           <nav className="flex justify-center mt-4">
-            <ul className={`flex gap-2 ${className}`}>
+            <ul
+              className={`flex flex-col w-full md:w-auto md:flex-row gap-2 ${className}`}
+            >
               {navContent?.map((nav) => (
                 <li
                   key={nav.id}
-                  className={`cursor-pointer px-4 py-2 rounded-lg transition-colors text-gray-01 ${
+                  className={`cursor-pointer text-center px-4 py-2 rounded-lg transition-colors text-gray-01 ${
                     nav.isActive
                       ? "bg-nav-active border border-white"
                       : "bg-nav-item border border-white/12"
@@ -56,7 +58,8 @@ function CaseStudy({ className, content }: Props) {
                 >
                   <Button
                     label={nav.label}
-                    classNames="flex items-center"
+                    classNames="w-full flex items-center justify-center"
+                    labelclassName="capitalize"
                     onClick={() => {
                       setNavContent((prev) =>
                         prev.map((tab) => {
@@ -73,10 +76,10 @@ function CaseStudy({ className, content }: Props) {
               ))}
             </ul>
           </nav>
-          <div className="bg-active-tab p-20 rounded-3xl">
+          <div className="bg-active-tab py-4 md:p-10 xl:p-20 rounded-lg md:rounded-3xl">
             {activeTab && (
-              <Row className="justify-between">
-                <Col md={6} className="">
+              <Row className="justify-between space-y-8">
+                <Col lg={6} className="px-4 lg:w-6/12">
                   <H3 color="text-gray-01" className="stn-h3 mb-4">
                     {activeTab?.content.header}
                   </H3>
@@ -86,18 +89,18 @@ function CaseStudy({ className, content }: Props) {
                   <Button
                     label={activeTab?.content.buttonText}
                     link={activeTab?.href}
-                    classNames="mt-4 flex w-fit text-white mt-20 rounded-xl bg-white/13 hover:bg-white/20 border border-white px-6 py-2"
+                    classNames="mt-4 flex w-fit text-white mt-4 md:mt-10 xl:mt-20 rounded-xl bg-white/13 hover:bg-white/20 border border-white px-6 py-2"
                     Icon={ArrowRight}
                     iconClassNames="origin-center -rotate-45 ml-2"
                   />
                 </Col>
-                <Col md={6} className="flex justify-end">
+                <Col lg={6} className="lg:w-6/12 flex justify-end px-4 ">
                   <Image
                     src={activeTab?.content.image}
                     width={500}
                     height={500}
                     alt={activeTab?.content.header}
-                    className="w-auto rounded-md"
+                    className="w-full lg:w-auto rounded-md"
                   />
                 </Col>
               </Row>

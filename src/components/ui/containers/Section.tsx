@@ -4,16 +4,20 @@ type Props = {
   className?: string; // Applies to the <section>
   containerClassName?: string; // Applies to the container div
   children?: React.ReactNode;
+  secRef?: React.RefObject<HTMLDivElement> | ((node: HTMLDivElement | null) => void); // Optional ref for the section
+  containerRef?: React.RefObject<HTMLDivElement> | ((node: HTMLDivElement | null) => void); // Optional ref for the container div
 };
 
 function Section({
   className,
   containerClassName,
   children,
+  secRef,
+  containerRef,
 }: Props) {
   return (
-    <section className={className ?? ""}>
-      <div className={`stn-pad-x ${containerClassName ?? ""}`}>
+    <section ref={secRef} className={className ?? ""}>
+      <div ref={containerRef} className={`stn-pad-x ${containerClassName ?? ""}`}>
         {children}
       </div>
     </section>

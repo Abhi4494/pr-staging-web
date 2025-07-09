@@ -15,15 +15,14 @@ function MCRBanner({ content, breadCrumbsList, stats }: Props) {
   return (
     <>
       <Banner
-        sectionClassName="bg-[url(/mcr-images/banner.webp)] bg-no-repeat bg-cover text-white"
+        sectionClassName="mcr-banner-gradient lg:bg-[url(/mcr-images/banner.webp)] bg-no-repeat bg-cover text-white"
         h1text={content?.h1}
         paraText={content?.para}
         breadcrumbsList={breadCrumbsList}
         paraclassName="text-gray-5"
-        leftColProps={{ xs: 12, md: 9, xl: 6 }}
-        leftColClassName="xl:w-6/12"
+        leftColProps={{ xs: 12, lg: 9, xl: 6 }}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-left text-white max-w-4xl my-4 md:my-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-left text-white max-w-4xl mt-4 md:mt-8">
           {stats.map((item, index) => (
             <div
               key={index}
