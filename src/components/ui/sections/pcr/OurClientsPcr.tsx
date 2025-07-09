@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import React from 'react';
+import Image from "next/image";
+import React from "react";
 
 const CLIENT_COUNT = 35;
 
@@ -9,8 +9,10 @@ const OurClientsPcr = () => {
   const clients = Array.from({ length: CLIENT_COUNT });
 
   return (
-    <section className="w-full mb-0 pcr-banner  text-white py-[25px] md:py-[50px]  px-[25px] md:px-[50px] lg:px-[100px]">
-      <h2 className="text-xl md:text-2xl stn-h2 text-center font-normal mb-[25px] md:mb-[50px] text-white">Our Clients</h2>
+    <section className="w-full mb-0 pcr-banner text-white py-[25px] md:py-[50px]  px-[25px] md:px-[50px] lg:px-[100px] relative z-1">
+      <h2 className="text-xl md:text-2xl stn-h2 text-center font-normal mb-[25px] md:mb-[50px] text-white">
+        Our Clients
+      </h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 gap-4 max-w-7xl mx-auto mb-[30px] xl:mb-[40px]">
         {clients.map((_, idx) => (
           <div

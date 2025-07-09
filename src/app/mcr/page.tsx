@@ -1,10 +1,10 @@
-import Counter from "@/components/ui/common/Counter";
-import Banner from "@/components/ui/common/CustomBanner";
 import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
 import SearchSection from "@/components/ui/sections/mcr/SearchSection";
 import CaseStudy from "@/components/ui/sections/mcr/CaseStudy";
 import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
 import MCRBanner from "@/components/ui/sections/mcr/Banner";
+import KeyFeatures from "@/components/ui/sections/mcr/KeyFeatures";
+import WhyProcurement from "@/components/ui/sections/mcr/WhyProcurement";
 
 function MCRHomePage() {
   const breadcrumbs = [
@@ -79,6 +79,8 @@ function MCRHomePage() {
         buttonText="View More"
         bottomBgcolor="bg-gray-4"
       />
+      <KeyFeatures />
+      <WhyProcurement />
       <OurClientsPcr />
     </div>
   );

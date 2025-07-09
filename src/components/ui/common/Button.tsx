@@ -2,10 +2,11 @@ import Link from "next/link";
 import { ElementType } from "react";
 
 type Props = {
-  type?:"button" | "submit" | "reset" | undefined;
+  type?: "button" | "submit" | "reset" | undefined;
   classNames?: string;
   className?: string;
   label: string;
+  labelclassName?: string;
   Icon?: ElementType; // Optional icon component, must be a component type
   iconClassNames?: string;
   link?: string;
@@ -13,10 +14,11 @@ type Props = {
 };
 
 function Button({
-  type= "button",
+  type = "button",
   classNames,
   className,
   label,
+  labelclassName,
   Icon,
   iconClassNames,
   link,
@@ -24,12 +26,16 @@ function Button({
 }: Props) {
   return link ? (
     <Link href={link} className={`${classNames ?? ""} ${className ?? ""}`}>
-      <span>{label}</span>
+      <span className={`${labelclassName ?? ""}`}>{label}</span>
       {Icon && <Icon className={`${iconClassNames ?? ""}`} />}
     </Link>
   ) : (
-    <button type={type} className={`${classNames ?? ""} ${className ?? ""}`} onClick={onClick}>
-      <span>{label}</span>
+    <button
+      type={type}
+      className={`${classNames ?? ""} ${className ?? ""}`}
+      onClick={onClick}
+    >
+      <span className={`${labelclassName ?? ""}`}>{label}</span>
       {Icon && <Icon className={`${iconClassNames ?? ""}`} />}
     </button>
   );
