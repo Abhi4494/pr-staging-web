@@ -2,22 +2,33 @@ import Link from "next/link";
 import { ElementType } from "react";
 
 type Props = {
+  type?:"button" | "submit" | "reset" | undefined;
   classNames?: string;
+  className?: string;
   label: string;
-  Icon?: ElementType;
+  Icon?: ElementType; // Optional icon component, must be a component type
   iconClassNames?: string;
   link?: string;
   onClick?: () => void; // Optional onClick handler for button
 };
 
-function Button({ classNames, label, Icon, iconClassNames, link }: Props) {
+function Button({
+  type= "button",
+  classNames,
+  className,
+  label,
+  Icon,
+  iconClassNames,
+  link,
+  onClick,
+}: Props) {
   return link ? (
-    <Link href={link} className={classNames}>
+    <Link href={link} className={`${classNames ?? ""} ${className ?? ""}`}>
       <span>{label}</span>
       {Icon && <Icon className={`${iconClassNames ?? ""}`} />}
     </Link>
   ) : (
-    <button className={classNames}>
+    <button type={type} className={`${classNames ?? ""} ${className ?? ""}`} onClick={onClick}>
       <span>{label}</span>
       {Icon && <Icon className={`${iconClassNames ?? ""}`} />}
     </button>

@@ -14,7 +14,7 @@ export const H1 = ({
   color = "text-purple-1",
   defaultClass = true,
 }: HeadingProps) => (
-  <h1 className={`${defaultClass && "stn-h1"} ${color} ${className && ""}`}>
+  <h1 className={`${defaultClass && "stn-h1"} ${color} ${className}`}>
     {children}
   </h1>
 );
@@ -25,7 +25,7 @@ export const H2 = ({
   color = "text-purple-1",
   defaultClass = true,
 }: HeadingProps) => (
-  <h2 className={`${defaultClass && "stn-h2"} ${color} ${className && ""}`}>
+  <h2 className={`${defaultClass && "stn-h2"} ${color} ${className}`}>
     {children}
   </h2>
 );
@@ -38,7 +38,7 @@ export const H3 = ({
 }: HeadingProps) => (
   <h3
     className={`${defaultClass && "text-lg md:text-2xl"} ${color} ${
-      className && ""
+      className
     }`}
   >
     {children}
@@ -53,7 +53,7 @@ export const H4 = ({
 }: HeadingProps) => (
   <h4
     className={`${defaultClass && "text-lg md:text-2xl"} ${color} ${
-      className && ""
+      className
     }`}
   >
     {children}
@@ -66,7 +66,7 @@ export const H5 = ({
   color = "text-purple-1",
   defaultClass = true,
 }: HeadingProps) => (
-  <h5 className={`${defaultClass && "text-lg"} ${color} ${className && ""}`}>
+  <h5 className={`${defaultClass && "text-lg"} ${color} ${className}`}>
     {children}
   </h5>
 );
@@ -77,7 +77,7 @@ export const H6 = ({
   color = "text-purple-1",
   defaultClass = true,
 }: HeadingProps) => (
-  <h6 className={`${defaultClass && "text-lg"} ${color} ${className && ""}`}>
+  <h6 className={`${defaultClass && "text-lg"} ${color} ${className}`}>
     {children}
   </h6>
 );

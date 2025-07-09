@@ -8,6 +8,7 @@
 @import "../components/ui/pr_header/style.css";
 @import "../components/ui/pr_footer/style.css";
 @import "../components/ui/sections/style.css";
+@import "../components/ui/common/gradients/style.css";
 @import "../components/ui/sections/new-style.css";
 
 /* Custom breakpoints */
@@ -34,10 +35,11 @@
   --purple-4: #6c63ff;
   --dark-purple-1: #2c0065;
   --gray-0: #f6f6f6;
+  --gray-01: #f2f2f2;
   --gray-1: #f7f8fc;
   --gray-2: #ebebeb;
   --gray-4: #eaeefe;
-  --gray-iv: #E9E9E9;
+  --gray-iv: #e9e9e9;
   --gray-5: #dfdfdf;
   --gray-6: #64748b;
   --green-1: #22c527;
@@ -66,6 +68,10 @@
   --contact-us: #0b021e;
   --contact-form-border: #5d5a6e;
   --test-date: #1f2f46;
+
+  --nav-active: #282142;
+  --nav-item: #0F0F0F;
+  --active-tab: #080026
 }
 
 @theme inline {
@@ -77,6 +83,7 @@
   --font-mono: var(--font-lora);
   /* Custom colors */
   --color-gray-0: var(--gray-0);
+  --color-gray-01: var(--gray-01);
   --color-gray-1: var(--gray-1);
   --color-gray-2: var(--gray-2);
   --color-gray-4: var(--gray-4);
@@ -105,6 +112,10 @@
   --color-indigo-9: var(--indigo-9);
   --color-yellow-1: var(--yellow-1);
   --color-purple-header-span-1: var(--purple-header-span-1);
+  --color-nav-active: var(--nav-active);
+  /* --color-nav-hover: var(--nav-hover); */
+  --color-nav-item: var(--nav-item);
+  --color-active-tab: var(--active-tab);
   --color-trend-up: var(--trend-up);
   --color-trend-down: var(--trend-down);
   --color-contact-us: var(--contact-us);
