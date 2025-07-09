@@ -396,3 +396,7 @@
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE 10+ */
 }
+
+.mcr-case-study-gradient {
+  background: var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2C0065 97.83%));
+}
