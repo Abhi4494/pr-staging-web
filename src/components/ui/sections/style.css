@@ -398,5 +398,16 @@
 }
 
 .mcr-case-study-gradient {
-  background: var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2C0065 97.83%));
+  background: var(
+    --grDIENT,
+    linear-gradient(180deg, #000 17.6%, #2c0065 97.83%)
+  );
+}
+
+.mcr-custom-pagination .swiper-pagination-bullet {
+  /* background-color: var(--gray-iv) !important; */
+  @apply w-8 h-1 md:w-12 md:h-1.5 rounded-none;
+}
+.mcr-custom-pagination .swiper-pagination-bullet-active {
+  background-color: var(--blue-4);
 }

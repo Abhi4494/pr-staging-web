@@ -53,10 +53,10 @@ export default function WhyProcurement() {
         {features.map((feature, i) => (
           <div
             key={i}
-            className={`pt-18 p-6 bg-gray-4 transform transition-all duration-700 ease-out  ${
+            className={`pt-18 p-6 bg-gray-4 transform transition-all duration-400 ease-out  ${
               animate
-                ? `opacity-100 translate-y-0 delay-[${i * 500}ms]`
-                : "opacity-100 relative z-0 translate-y-70"
+                ? `translate-y-0 delay-[${i * 500}ms]`
+                : "relative z-0 md:translate-y-70"
             }`}
             style={{ transitionDelay: `${i * 1000}ms` }}
           >

@@ -1,6 +1,6 @@
 :root {
   --border: rgba(0, 0, 0, 0.08);
-  --gradient-complexity: linear-gradient(285deg, #FFF 2.37%, #E7EFFF 99.41%);
+  --gradient-complexity: linear-gradient(285deg, #fff 2.37%, #e7efff 99.41%);
 }
 
 .bg-complexity-reduction {
@@ -33,10 +33,10 @@
   }
 }
 
-
 // ===========complexity-reduction =========================================================
 @mixin gradient-banner {
-  background: linear-gradient(90deg, rgba(120, 71, 220, 0) 2.99%, #804FE3 100%), #000;
+  background: linear-gradient(90deg, rgba(120, 71, 220, 0) 2.99%, #804fe3 100%),
+    #000;
   background-repeat: no-repeat;
   background-size: cover;
   background-position: top center;
@@ -49,21 +49,22 @@
 }
 
 /* styles/globals.css or globals.scss */
+.new-custom-complextity-caro {
+  .swiper-pagination-bullet {
+    background-color: #fff !important;
+    opacity: 1 !important;
+  }
 
-.swiper-pagination-bullet {
-  background-color: #fff !important;
-  opacity: 1 !important;
-}
-
-.swiper-pagination-bullet-active {
-  background-color: #ba99ff !important;
-  width: 13px !important;
-  height: 13px !important;
+  .swiper-pagination-bullet-active {
+    background-color: #ba99ff !important;
+    width: 13px !important;
+    height: 13px !important;
+  }
 }
 
 @mixin complexity-card-style {
   border-radius: 8px;
-  border: 1px solid #E9E9E9;
+  border: 1px solid #e9e9e9;
   background: linear-gradient(
     259deg,
     rgba(255, 255, 255, 0.8) 0.75%,

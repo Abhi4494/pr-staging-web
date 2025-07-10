@@ -63,6 +63,8 @@
 
   --purple-header-span-1: #9f70ff;
 
+  --active-report-caro: #F9F6FF;
+
   --trend-up: #32c08b;
   --trend-down: #e40004;
 
@@ -125,6 +127,7 @@
   --color-contact-us: var(--contact-us);
   --color-contact-form-border: var(--contact-form-border);
   --color-test-date: var(--test-date);
+  --color-active-report-caro: var(--active-report-caro);
   /* custom shadows */
   --shadow-banner-caro: 0px -2px 12px 0px rgba(75, 75, 75, 0.25);
   --shadow-nav-item-menu: 0 2px 8px rgba(0, 0, 0, 0.15);

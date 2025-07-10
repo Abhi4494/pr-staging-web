@@ -3,75 +3,66 @@
 import Image from "next/image";
 import Section from "../../containers/Section";
 import { H2 } from "../../containers/Header";
-import { useInView } from "react-intersection-observer";
-import { useEffect, useRef } from "react";
 
-export default function KeyFeatures() {
-  const sectionRef = useRef<HTMLDivElement | null>(null);
-  const LastCardRef = useRef<HTMLDivElement | null>(null);
-  const [sectionRefFn, sectionInView] = useInView({
-    triggerOnce: true,
-    threshold: 1,
-  });
-  const [LastCardRefFn, lastCardInView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+type Props = {
+  className?: string;
+};
 
-  useEffect(() => {
-    if (sectionInView) {
-      sectionRef.current?.classList.add("sticky", "top-0");
-    }
-    if (lastCardInView) {
-      sectionRef.current?.classList.remove("sticky", "top-0");
-    }
-  }, [sectionInView, lastCardInView]);
+const Data = [
+  {
+    id: 1,
+    title: "cost structure breakdown",
+    description:
+      "Lorem ipsum dolor sit amet consectetur. Congue dolor donec dolor fermentum aliquam eget scelerisque. Nunc viverra ut arcu rhoncus.",
+    imageSrc: "/mcr-images/image-card-1.webp",
+  },
+  {
+    id: 2,
+    title: "Regional Analysis",
+    description:
+      "Lorem ipsum dolor sit amet consectetur. Congue dolor donec dolor fermentum aliquam eget scelerisque. Nunc viverra ut arcu rhoncus.",
+    imageSrc: "/mcr-images/image-card-2.webp",
+  },
+  {
+    id: 3,
+    title: "Investment details",
+    description:
+      "Lorem ipsum dolor sit amet consectetur. Congue dolor donec dolor fermentum aliquam eget scelerisque. Nunc viverra ut arcu rhoncus.",
+    imageSrc: "/mcr-images/image-card-3.webp",
+  },
+];
 
+export default function KeyFeatures({ className }: Props) {
   return (
     <>
       <Section
-        secRef={(node: HTMLDivElement | null) => {
-          sectionRefFn(node);
-          sectionRef.current = node;
-        }}
-        className="mcr-key-feature-gradient"
+        className={`mcr-key-feature-gradient bg-scroll ${className ?? ""}`}
       >
-        <div
-          className={`relative transition-all duration-300 sticky top-0 z-40`}
-        >
-          <div className="bg-white-1 backdrop-blur-[10.25px] pt-12 pb-4">
+        <div className={`relative transition-all duration-300`}>
+          <div className="bg-white-1 backdrop-blur-[10.25px] pt-12 pb-4 sticky top-0 z-40">
             <H2 color="text-white">Key Features</H2>
           </div>
 
           <div className="rounded-xl shadow-xl w-full flex flex-col justify-between items-center gap-8 pt-0 p-4 md:p-8 lg:p-12 text-white h-[80vh] overflow-y-auto scroll-smooth scrollbar-hide">
-            {[1, 2, 3, 1, 2, 3, 1, 2, 3, 1].map(
-              (div: number, index: number) => {
-                const isLastCard = index === 9;
+            {Data &&
+              Data.length > 0 &&
+              Data?.map(({ id, title, description, imageSrc }) => {
                 return (
                   <div
-                    ref={(node: HTMLDivElement | null) => {
-                      if (isLastCard) {
-                        LastCardRefFn(node);
-                        LastCardRef.current = node;
-                      }
-                    }}
-                    // If this is the last card, we want to observe it for sticky behavior
-                    key={index}
+                    key={id}
                     className="bg-key-feature-card backdrop-blur-[36px] border-[0.5px] border-white/10 rounded-[14px] w-full flex flex-col md:flex-row justify-between items-center gap-8 p-4 md:p-8 lg:p-12 text-white"
                   >
                     <div className="">
                       <p className="text-lg lg:text-2xl xl:text-3xl font-medium uppercase tracking-wide mb-2 ">
-                        Cost Structure Breakdown
+                        {title}
                       </p>
                       <p className="text-sm md:text-base leading-relaxed text-gray-300">
-                        Lorem ipsum dolor sit amet consectetur. Congue dolor
-                        donec dolor fermentum aliquam eget scelerisque. Nunc
-                        viverra ut arcu rhoncus.
+                        {description}
                       </p>
                     </div>
                     <div className="relative">
                       <Image
-                        src={`/mcr-images/image-card-${div}.webp`}
+                        src={imageSrc}
                         alt="3D Cube"
                         width={500}
                         height={500}
@@ -81,8 +72,7 @@ export default function KeyFeatures() {
                     </div>
                   </div>
                 );
-              }
-            )}
+              })}
           </div>
         </div>
       </Section>
