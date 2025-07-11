@@ -11,7 +11,7 @@ const ScheduleaDemo = () => {
                 {/* LEFT SIDE */}
                 <div className="relative col-span-12 md:col-span-6 overflow-hidden rounded-xl">
                     <Image
-                        src="/complexity-reduction/demo.webp" // Replace with your actual image path
+                        src="/complexity-reduction/demo.webp"
                         alt="Schedule Demo"
                         width={800}
                         height={600}
