@@ -6,7 +6,7 @@ import Image from 'next/image';
 const ScheduleaDemo = () => {
 
     return (
-        <section className="w-6xl mx-auto 2xl:w-7xl px-4 stn-pad-x py-[25px] md:py-[50px]">
+        <section className="w-6xl mx-auto 2xl:w-7xl px-4 stn-pad-x py-[25px]  md:py-[50px]">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
                 {/* LEFT SIDE */}
                 <div className="relative col-span-12 md:col-span-6 overflow-hidden rounded-xl">
