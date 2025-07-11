@@ -111,10 +111,10 @@ const ComplexityCarousel = () => {
                             nextEl: nextRef.current,
                         }}
                         onBeforeInit={(swiper) => {
-                            // @ts-expect-error
-                            swiper.params.navigation.prevEl = prevRef.current;
-                            // @ts-expect-error
-                            swiper.params.navigation.nextEl = nextRef.current;
+                            if (swiper.params.navigation && typeof swiper.params.navigation !== 'boolean') {
+                                swiper.params.navigation.prevEl = prevRef.current;
+                                swiper.params.navigation.nextEl = nextRef.current;
+                            }
                         }}
                     >
                         {complexityData.map((item, idx) => (
