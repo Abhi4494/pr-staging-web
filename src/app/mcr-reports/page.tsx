@@ -1,9 +1,13 @@
 "use client";
 
+import OurClients from "@/components/ui/sections/pcr/OurClientsPcr";
 import BrowseIndustry from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import MCRReportsBanner from "@/components/ui/sections/mcr-reports/Banner";
 import SearchSection from "@/components/ui/sections/mcr-reports/SearchSection";
 import { CSSProperties, useState } from "react";
+import ProductDBBenefits from "@/components/ui/sections/industrial-products-covered/ProductDBBenefits";
+import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
+import MCRReportsList from "@/components/ui/sections/mcr-reports/ReportsList";
 
 const INDUSTRIES = [
   {
@@ -120,6 +124,16 @@ function MCRReports() {
           industryList={industryList}
           onIndustrySelect={handleIndustryFilter}
           style={INDUSTRY_BG}
+        />
+        <MCRReportsList className={"py-10 bg-gray-1"} />
+        <OurClients />
+        <ProductDBBenefits className="bg-gray-1 py-[50px]" />
+        <MethodologySection
+          bottomBgcolor={"bg-gray-4"}
+          imageUrl="/industrial-products-covered/methodology.webp"
+          onClick={() => console.log("clicked")}
+          buttonText="View More"
+          description="Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan."
         />
       </div>
     </>

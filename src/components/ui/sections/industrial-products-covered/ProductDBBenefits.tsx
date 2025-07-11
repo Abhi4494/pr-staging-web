@@ -1,6 +1,11 @@
+import React from "react";
 import Icon from "@/components/svgs";
 
-function ProductDBBenefits() {
+type Props= {
+  className?:string;
+}
+
+function ProductDBBenefits({className}: Props) {
   const cards = [
     {
       id: 1,
@@ -27,7 +32,7 @@ function ProductDBBenefits() {
 
   return (
     <>
-      <section>
+      <section className={`${className ?? ""} `}>
         <div className="stn-pad-x space-y-4">
           <div>
             <h2 className="stn-h1 text-purple-1 text-center">

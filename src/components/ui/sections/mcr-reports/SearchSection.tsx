@@ -2,7 +2,7 @@
 
 // import { useState } from "react";
 import { SetStateAction } from "react";
-import NoSearchResults from "../../common/defaults/NoSearchResults";
+// import NoSearchResults from "../../common/defaults/NoSearchResults";
 import Search from "../../common/Search";
 import { Col } from "../../containers/Col";
 import { H2 } from "../../containers/Header";
