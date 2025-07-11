@@ -43,7 +43,7 @@ export default function KeyFeatures({ className }: Props) {
             <H2 color="text-white">Key Features</H2>
           </div>
 
-          <div className="rounded-xl shadow-xl w-full flex flex-col justify-between items-center gap-8 pt-0 p-4 md:p-8 lg:p-12 text-white h-[80vh] overflow-y-auto scroll-smooth scrollbar-hide">
+          <div className="rounded-xl shadow-xl w-full flex flex-col justify-between items-center gap-8 pt-0 p-4 md:p-8 lg:p-12 text-white overflow-y-auto scroll-smooth scrollbar-hide">
             {Data &&
               Data.length > 0 &&
               Data?.map(({ id, title, description, imageSrc }) => {

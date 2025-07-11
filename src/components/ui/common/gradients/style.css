@@ -12,6 +12,6 @@
 .mcr-key-feature-gradient {
   background: var(
     --grDIENT,
-    linear-gradient(180deg, #000 17.6%, #2c0065 97.83%)
+    linear-gradient(180deg, #000 1.6%, #2c0065 97.83%)
   );
 }

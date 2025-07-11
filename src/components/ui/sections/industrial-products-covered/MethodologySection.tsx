@@ -23,7 +23,7 @@ export default function MethodologySection({
       <div className="relative z-1 max-w-4xl xl:max-w-5xl stn-pad-x grid gap-8 items-center mx-auto">
         {/* Text Section */}
         <div className="space-y-4 grid md:grid-cols-12 items-center">
-          <h2 className="text-[25px] md:text-5xl lg:text-5xl xl:text-6xl col-span-full lg:col-span-5 text-purple-1 leading-snug w-fit space-x-2 lg:space-x-0">
+          <h2 className="text-[25px] md:text-5xl lg:text-5xl xl:text-6xl col-span-full lg:col-span-5 text-purple-1 leading-snug w-fit space-x-2 lg:space-x-0 leading-15!">
             <span className="lg:block">Our</span>
             <span className="lg:block">Methodology</span>
           </h2>

@@ -53,12 +53,12 @@ export default function WhyProcurement() {
         {features.map((feature, i) => (
           <div
             key={i}
-            className={`pt-18 p-6 bg-gray-4 transform transition-all duration-400 ease-out  ${
+            className={`pt-18 p-6 bg-gray-4 transform transition-all duration-400 ease-in  ${
               animate
-                ? `translate-y-0 delay-[${i * 500}ms]`
+                ? `translate-y-0 delay-[${i * 400}ms]`
                 : "relative z-0 md:translate-y-70"
             }`}
-            style={{ transitionDelay: `${i * 1000}ms` }}
+            style={{ transitionDelay: `${i * 400}ms` }}
           >
             <div className="text-purple-1 mb-4">
               <Icon name="longArrowup" />

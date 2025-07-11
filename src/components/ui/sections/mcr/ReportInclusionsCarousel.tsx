@@ -11,6 +11,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Section from "../../containers/Section";
 import { H2, H3 } from "../../containers/Header";
+import Icon from "@/components/svgs";
 
 // data.ts
 const reportInclusions = [
@@ -19,6 +20,36 @@ const reportInclusions = [
     title: "Detail Process Flow 1",
     description:
       "Evaluation of significant technical parameters along with process descriptions such as...",
+    popOverContent: [
+      {
+        id: 1,
+        item: "Consumption of Raw Material",
+      },
+      {
+        id: 2,
+        item: "Product Creation",
+      },
+      {
+        id: 3,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 4,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 5,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 6,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 7,
+        item: "Description of the Manufacturing Facility",
+      },
+    ],
     image: "/mcr-images/feature.webp",
   },
   {
@@ -26,6 +57,36 @@ const reportInclusions = [
     title: "Detail Process Flow 2",
     description:
       "Evaluation of significant technical parameters along with process descriptions such as...",
+    popOverContent: [
+      {
+        id: 1,
+        item: "Consumption of Raw Material",
+      },
+      {
+        id: 2,
+        item: "Product Creation",
+      },
+      {
+        id: 3,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 4,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 5,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 6,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 7,
+        item: "Description of the Manufacturing Facility",
+      },
+    ],
     image: "/mcr-images/feature.webp",
   },
   {
@@ -33,6 +94,36 @@ const reportInclusions = [
     title: "Detail Process Flow 3",
     description:
       "Evaluation of significant technical parameters along with process descriptions such as...",
+    popOverContent: [
+      {
+        id: 1,
+        item: "Consumption of Raw Material",
+      },
+      {
+        id: 2,
+        item: "Product Creation",
+      },
+      {
+        id: 3,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 4,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 5,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 6,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 7,
+        item: "Description of the Manufacturing Facility",
+      },
+    ],
     image: "/mcr-images/feature.webp",
   },
   {
@@ -40,6 +131,36 @@ const reportInclusions = [
     title: "Detail Process Flow 4",
     description:
       "Evaluation of significant technical parameters along with process descriptions such as...",
+    popOverContent: [
+      {
+        id: 1,
+        item: "Consumption of Raw Material",
+      },
+      {
+        id: 2,
+        item: "Product Creation",
+      },
+      {
+        id: 3,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 4,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 5,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 6,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 7,
+        item: "Description of the Manufacturing Facility",
+      },
+    ],
     image: "/mcr-images/feature.webp",
   },
   {
@@ -47,6 +168,36 @@ const reportInclusions = [
     title: "Detail Process Flow 5",
     description:
       "Evaluation of significant technical parameters along with process descriptions such as...",
+    popOverContent: [
+      {
+        id: 1,
+        item: "Consumption of Raw Material",
+      },
+      {
+        id: 2,
+        item: "Product Creation",
+      },
+      {
+        id: 3,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 4,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 5,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 6,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 7,
+        item: "Description of the Manufacturing Facility",
+      },
+    ],
     image: "/mcr-images/feature.webp",
   },
   {
@@ -54,6 +205,36 @@ const reportInclusions = [
     title: "Detail Process Flow 6",
     description:
       "Evaluation of significant technical parameters along with process descriptions such as...",
+    popOverContent: [
+      {
+        id: 1,
+        item: "Consumption of Raw Material",
+      },
+      {
+        id: 2,
+        item: "Product Creation",
+      },
+      {
+        id: 3,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 4,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 5,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 6,
+        item: "Block Flow Diagram",
+      },
+      {
+        id: 7,
+        item: "Description of the Manufacturing Facility",
+      },
+    ],
     image: "/mcr-images/feature.webp",
   },
   // ... more cards
@@ -61,6 +242,7 @@ const reportInclusions = [
 
 export default function ReportInclusionsCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [reportIsHover, setReportIsHover] = useState(false);
 
   return (
     <Section className="bg-white text-center py-[50px]">
@@ -69,7 +251,7 @@ export default function ReportInclusionsCarousel() {
       <Swiper
         modules={[Navigation, Pagination]}
         loop={true}
-        spaceBetween={0}
+        // spaceBetween={20}
         slidesPerView={1.2}
         // slidesPerView={"auto"}
         centeredSlides={true}
@@ -93,40 +275,67 @@ export default function ReportInclusionsCarousel() {
         }}
         className=""
       >
-        {reportInclusions.map((card, index) => (
-          <SwiperSlide key={card.id} className="">
-            <div>
-              <div className="absolute inset-0 z-0 m-6 bg-black/67 backdrop-blur-sm"></div>
-              <div
-                className={`relative rounded p-6 transition-all duration-300 ${
-                  activeIndex === index
-                    ? "md:px-8 md:py-10 bg-active-report-caro border-2 border-purple-lg scale-100 mx-[10px]"
-                    : "md:p-12 bg-white scale-95"
-                }`}
-              >
-                <Image
-                  src={card.image}
-                  alt={card.title}
-                  width={300}
-                  height={200}
-                  className="rounded-lg mb-5 object-cover w-full "
-                />
-                <H3
-                  defaultClass={false}
-                  className="text-lg lg:text-2xl font-medium text-purple-1"
+        {reportInclusions.map((card, index) => {
+          const isActive = activeIndex === index;
+          return (
+            <SwiperSlide key={card.id} className="">
+              <div>
+                <div className="absolute inset-0 z-0 m-6 bg-black/67 backdrop-blur-sm"></div>
+                <div
+                  className={`relative rounded p-6 transition-all duration-300 ${
+                    isActive
+                      ? "md:px-8 md:py-10 bg-active-report-caro border-2 border-purple-lg scale-100 mx-[10px]"
+                      : "md:p-12 bg-white scale-95"
+                  }`}
+                  onMouseOver={() => {
+                    if (isActive) setReportIsHover(true);
+                  }}
+                  onMouseLeave={() => {
+                    setReportIsHover(false);
+                  }}
                 >
-                  {card.title}
-                </H3>
-                <p className="text-dark-purple-1 mt-2 leading-6">
-                  {card.description}
-                </p>
+                  <div className="relative ">
+                    <Image
+                      src={card.image}
+                      alt={card.title}
+                      width={300}
+                      height={200}
+                      className="rounded-lg mb-5 object-cover w-full "
+                    />
+                    <H3
+                      defaultClass={false}
+                      className="text-lg lg:text-2xl font-medium text-purple-1"
+                    >
+                      {card.title}
+                    </H3>
+                    <p className="text-dark-purple-1 mt-2 leading-6">
+                      {card.description}
+                    </p>
+                  </div>
+                  <ul
+                    className={`text-sm md:text-base absolute bg-popover text-white text-left flex flex-col justify-between gap-4 px-4 py-8 ${
+                      reportIsHover && isActive
+                        ? "inset-0 backdrop-blur-sm"
+                        : "hidden"
+                    } `}
+                  >
+                    {card.popOverContent.map(({ id, item }) => {
+                      return (
+                        <li key={id} className="flex items-center gap-2">
+                          <Icon name="dot" />
+                          <span>{item}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
               </div>
-            </div>
-          </SwiperSlide>
-        ))}
+            </SwiperSlide>
+          );
+        })}
 
         {/* Carousel Navigation */}
-        <div className="w-full flex justify-center items-center gap-3 py-4">
+        <div className="w-full flex justify-center items-center gap-3 py-4 mt-4">
           <button
             className={`mcr-custom-swiper-prev rounded-[40px] bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer`}
           >
