@@ -8,14 +8,14 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 
 const sliderImages = [
-    '/complexity-reduction/about.webp',
-    '/complexity-reduction/about.webp',
-    '/complexity-reduction/about.webp',
+    '/complexity-reduction/about-1.webp',
+    '/complexity-reduction/about-2.webp',
+    '/complexity-reduction/about-3.webp',
 ];
 
 const AboutToolSection = () => {
     return (
-        <section className="relative bg-complexity-reduction md:py-[50px] py-[25px] xl:py-[100px] 2xl:pt-[80px] 2xl:pb-[140px] mb-0  px-4 overflow-hidden">
+        <section className="relative bg-complexity-reduction new-custom-complextity-caro md:py-[50px] py-[25px] xl:py-[100px] 2xl:pt-[80px] 2xl:pb-[140px] mb-0  px-4 overflow-hidden">
             {/* Swiper background blur effect */}
             <div className="relative xl:top-10 z-10 max-w-7xl 2xl:max-w-full mx-auto flex flex-col xl:flex-row items-center justify-between gap-10">
                 {/* Swiper - Left */}
@@ -56,7 +56,7 @@ const AboutToolSection = () => {
                 </div>
 
                 {/* Text - Right */}
-                <div className="w-full xl:w-1/2 xl:absolute xl:right-8 xl:bottom-20 xl:z-20 complexity-card  p-6 md:p-10">
+                <div className="w-full xl:w-1/2 xl:absolute xl:right-8 xl:bottom-16 xl:z-20 complexity-card  p-6 md:p-10">
                     <h2 className="text-xl md:text-2xl stn-h2 text-purple-1  font-normal  mb-4">About our Tool</h2>
                     <p className="text-base 2xl:text-lg leading-relaxed mb-4">
                         Our Complexity Reduction Tool helps organizations uncover hidden inefficiencies across their supply chains by visualizing SKU complexity, material duplication, packaging variation, and supplier fragmentation. By combining automated data integration with advanced scoring models, the tool quantifies the impact of these drivers and supports rationalization strategies that reduce cost, improve process efficiency, and enhance supply resilience.
