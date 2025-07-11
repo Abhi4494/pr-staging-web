@@ -2,6 +2,7 @@
 
 import BrowseIndustry from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import MCRReportsBanner from "@/components/ui/sections/mcr-reports/Banner";
+import SearchSection from "@/components/ui/sections/mcr-reports/SearchSection";
 import { CSSProperties, useState } from "react";
 
 const INDUSTRIES = [
@@ -108,10 +109,13 @@ function MCRReports() {
 
     setActiveIndustry(isActive ? name : "");
   };
+
+  console.log(activeIndustry, loading, "wsdcx");
   return (
     <>
       <div className="">
         <MCRReportsBanner />
+        <SearchSection searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
         <BrowseIndustry
           industryList={industryList}
           onIndustrySelect={handleIndustryFilter}
