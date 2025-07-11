@@ -5,6 +5,7 @@ type Props = {
   searchTerm?: string;
   id?: string;
   classNames?: string;
+  containerClassName?: string;
   inputClassNames?: string;
   btnClassNames?: string;
   handleChange: OnChangeValue;
@@ -18,6 +19,7 @@ function Search({
   searchTerm,
   handleChange,
   classNames,
+  containerClassName,
   inputClassNames,
   btnClassNames,
   results,
@@ -26,10 +28,10 @@ function Search({
 }: Props) {
   return (
     <>
-      <div className="relative">
+      <div className={`relative rounded-xl ${classNames ?? ""}`}>
         <div
           className={`relative z-1 rounded-xl border border-gray-4 px-3 py-2 flex gap-2 ${
-            classNames ?? ""
+            containerClassName ?? ""
           }`}
         >
           {searchTerm !== undefined ? (
