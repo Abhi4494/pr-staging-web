@@ -29,7 +29,7 @@ const caseStudies = [
     reverse: false,
   },
 ];
-
+ 
 type CaseStudyBlockProps = {
   image: string;
   title: string;
