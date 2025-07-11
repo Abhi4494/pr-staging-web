@@ -18,7 +18,7 @@ type ContentType = {
         content: {
             header: string;
             subDescription?: string;
-            description: string;
+            description: string[];
             image: string;
             buttonText: string;
             icon?: React.ElementType;
