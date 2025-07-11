@@ -59,8 +59,8 @@ const complexityData = [
 ];
 
 const ComplexityCarousel = () => {
-    const prevRef = useRef(null);
-    const nextRef = useRef(null);
+    const prevRef = useRef<HTMLButtonElement | null>(null);
+    const nextRef = useRef<HTMLButtonElement | null>(null);
 
     return (
         <section className="relative bg-gray-1 new-custom-complextity-caro pt-14 overflow-hidden">
@@ -72,10 +72,10 @@ const ComplexityCarousel = () => {
 
                 {/* Swiper Controls */}
                 <div className="flex justify-end gap-3 mb-6 pr-2 md:pr-4 text-white">
-                    <button ref={prevRef as any}  aria-label="Previous Slide" className="w-10 h-10 rounded-full bg-purple-1 hover:bg-purple-2 transition-all ease-in-out duration-200 flex items-center justify-center">
+                    <button ref={prevRef}  aria-label="Previous Slide" className="w-10 h-10 rounded-full bg-purple-1 hover:bg-purple-2 transition-all ease-in-out duration-200 flex items-center justify-center">
                         <ArrowLeft size={20} />
                     </button>
-                    <button ref={nextRef as any}   aria-label="Next Slide" className="w-10 h-10 rounded-full bg-purple-1 hover:bg-purple-2 transition-all ease-in-out duration-200 flex items-center justify-center">
+                    <button ref={nextRef}   aria-label="Next Slide" className="w-10 h-10 rounded-full bg-purple-1 hover:bg-purple-2 transition-all ease-in-out duration-200 flex items-center justify-center">
                         <ArrowRight size={20} />
                     </button>
                 </div>

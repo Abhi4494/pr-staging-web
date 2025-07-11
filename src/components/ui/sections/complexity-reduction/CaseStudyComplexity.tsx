@@ -88,7 +88,7 @@ const CaseStudyComplexity = ({ className, content }: Props) => {
 
                                 {Array.isArray(activeTab.content.description) &&
                                     activeTab.content.description.map((para, idx) => (
-                                        <p key={idx} className="leading-8 mb-3">
+                                        <p key={idx} className="leading-8 text-base md:text-[17px] 2xl:text-lg mb-3">
                                             {para}
                                         </p>
                                     ))}
