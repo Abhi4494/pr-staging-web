@@ -12,7 +12,7 @@ function MCRReportsBanner() {
         defaultPadding={false}
         h1text="Reports"
         breadcrumbsList={breadcrumbsList}
-        containerClassName="md:py-[25px]"
+        containerClassName="py-[25px]"
       ></Banner>
     </>
   );
