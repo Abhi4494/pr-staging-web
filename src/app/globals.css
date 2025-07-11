@@ -63,7 +63,7 @@
 
   --purple-header-span-1: #9f70ff;
 
-  --active-report-caro: #F9F6FF;
+  --active-report-caro: #f9f6ff;
 
   --trend-up: #32c08b;
   --trend-down: #e40004;
@@ -75,7 +75,8 @@
   --nav-active: #282142;
   --nav-item: #0f0f0f;
   --active-tab: #080026;
-  --key-feature-card: rgba(62, 56, 56, 0.10);
+  --key-feature-card: rgba(62, 56, 56, 0.1);
+  --popover: rgba(0, 2, 13, 0.74);
 }
 
 @theme inline {
@@ -128,6 +129,7 @@
   --color-contact-form-border: var(--contact-form-border);
   --color-test-date: var(--test-date);
   --color-active-report-caro: var(--active-report-caro);
+  --color-popover: var(--popover);
   /* custom shadows */
   --shadow-banner-caro: 0px -2px 12px 0px rgba(75, 75, 75, 0.25);
   --shadow-nav-item-menu: 0 2px 8px rgba(0, 0, 0, 0.15);

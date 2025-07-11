@@ -8,6 +8,9 @@ type Props = {
   inputClassNames?: string;
   btnClassNames?: string;
   handleChange: OnChangeValue;
+  results?: unknown[]; // or more specific type
+  resultComponent?: React.ReactNode;
+  noResultComponent?: React.ReactNode;
 };
 
 function Search({
@@ -17,42 +20,59 @@ function Search({
   classNames,
   inputClassNames,
   btnClassNames,
+  results,
+  resultComponent,
+  noResultComponent,
 }: Props) {
   return (
-    <div
-      className={`rounded-xl border border-gray-4 px-3 py-2 flex gap-2 ${
-        classNames ?? ""
-      }`}
-    >
-      {searchTerm !== undefined ? (
-        <input
-          id="searchinput"
-          type="search"
-          value={searchTerm}
-          placeholder={`${placeHolder ?? "Search For"}`}
-          className={`w-full focus:outline focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-1 ${
-            inputClassNames ?? "placeholder:text-gray-6 px-4"
+    <>
+      <div className="relative">
+        <div
+          className={`relative z-1 rounded-xl border border-gray-4 px-3 py-2 flex gap-2 ${
+            classNames ?? ""
           }`}
-          onChange={(e) => handleChange(e.target.value)}
-        />
-      ) : (
-        <input
-          id="searchinput"
-          type="search"
-          placeholder={`${placeHolder ?? "Search For"}`}
-          className={`w-full focus:outline focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-1 ${
-            inputClassNames ?? "placeholder:text-gray-6 px-4"
-          }`}
-        />
-      )}
-      <button
-        className={`bg-purple-1 rounded-[10px] px-4 py-1 border border-transparent hover:border-purple-1 transition hover:bg-white text-white  hover:text-purple-1 ${
-          btnClassNames ?? ""
-        }`}
-      >
-        Search
-      </button>
-    </div>
+        >
+          {searchTerm !== undefined ? (
+            <input
+              id="searchinput"
+              type="search"
+              value={searchTerm}
+              placeholder={`${placeHolder ?? "Search For"}`}
+              className={`w-full focus:outline focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-1 ${
+                inputClassNames ?? "placeholder:text-gray-6 px-4"
+              }`}
+              onChange={(e) => handleChange(e.target.value)}
+            />
+          ) : (
+            <input
+              id="searchinput"
+              type="search"
+              placeholder={`${placeHolder ?? "Search For"}`}
+              className={`w-full focus:outline focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-1 ${
+                inputClassNames ?? "placeholder:text-gray-6 px-4"
+              }`}
+            />
+          )}
+          <button
+            className={`bg-purple-1 rounded-[10px] px-4 py-1 border border-transparent hover:border-purple-1 transition hover:bg-white text-white  hover:text-purple-1 ${
+              btnClassNames ?? ""
+            }`}
+          >
+            Search
+          </button>
+        </div>
+        {searchTerm &&
+          searchTerm?.length > 0 && ( // only show if something is typed
+            <div className="absolute w-full -translate-y-2 z-0 bg-white shadow-md rounded-xl">
+              <div className="translate-y-2">
+                {results && results.length > 0
+                  ? resultComponent ?? null
+                  : noResultComponent ?? null}
+              </div>
+            </div>
+          )}
+      </div>
+    </>
   );
 }
 
