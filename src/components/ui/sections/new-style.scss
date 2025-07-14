@@ -83,3 +83,7 @@
 .complexity-card {
   @include complexity-card-style;
 }
+
+.complex-our-method-gradient{
+  background: var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2C0065 97.83%));
+}
