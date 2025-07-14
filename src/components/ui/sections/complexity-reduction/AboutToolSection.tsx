@@ -32,7 +32,7 @@ const AboutToolSection = () => {
                         }}
                         autoplay={{ delay: 4000 }}
                         modules={[Autoplay, Pagination]}
-                        className="w-full rounded-xl shadow-lg swiper-custom relative"
+                        className="w-full rounded-xl  swiper-custom relative"
                     >
                         {sliderImages.map((src, idx) => (
                             <SwiperSlide key={idx}>
@@ -56,12 +56,12 @@ const AboutToolSection = () => {
                 </div>
 
                 {/* Text - Right */}
-                <div className="w-full xl:w-1/2 xl:absolute xl:right-8 xl:bottom-16 xl:z-20 complexity-card  p-6 md:p-10">
+                <div className="w-full xl:w-1/2 xl:absolute xl:right-8 xl:bottom-16  xl:z-20 complexity-card  p-6 md:p-6 2xl:p-12">
                     <h2 className="text-xl md:text-2xl stn-h2 text-purple-1  font-normal  mb-4">About our Tool</h2>
-                    <p className="text-base 2xl:text-lg leading-relaxed mb-4">
+                    <p className="text-base md:text-[17px] 2xl:text-lg leading-relaxed mb-4">
                         Our Complexity Reduction Tool helps organizations uncover hidden inefficiencies across their supply chains by visualizing SKU complexity, material duplication, packaging variation, and supplier fragmentation. By combining automated data integration with advanced scoring models, the tool quantifies the impact of these drivers and supports rationalization strategies that reduce cost, improve process efficiency, and enhance supply resilience.
                     </p>
-                    <p className="text-base 2xl:text-lg leading-relaxed">
+                    <p className="text-base md:text-[17px] 2xl:text-lg leading-relaxed">
                         Whether you&apos;re managing a high-volume product portfolio, sourcing from multiple suppliers, or optimizing procurement processes, our tool transforms complex data into clear, actionable insights — empowering faster, smarter, and more data-driven decisions across team.
                     </p>
                 </div>
