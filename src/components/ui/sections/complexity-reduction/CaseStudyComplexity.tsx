@@ -5,7 +5,6 @@ import Button from '../../common/Button';
 import { H2, H3 } from '../../containers/Header';
 import Section from '../../containers/Section';
 import Row from '../../containers/Row';
-import { Col } from '../../containers/Col';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
