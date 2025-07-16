@@ -24,7 +24,7 @@ const AboutToolSection = () => {
                         spaceBetween={30}
                         loop
                         pagination={{
-                            el: '.custom-pagination',
+                            el: '.custom-pagination-new',
                             clickable: true,
                             renderBullet: (index, className) => {
                                 return `<span class="${className} w-2.5 h-2.5 rounded-full transition-colors duration-300"></span>`;
@@ -51,7 +51,7 @@ const AboutToolSection = () => {
 
                     {/* Custom Pagination */}
                     <div className="w-[20%] sm:w-[20%] md:w-[13%] lg:w-[13%] 2xl:w-[15%] py-2.5">
-                        <div className="custom-pagination flex items-center justify-center space-x-2 bg-border rounded-full px-2 py-2" />
+                        <div className="custom-pagination-new flex items-center justify-center space-x-2 bg-border rounded-full px-2 py-2" />
                     </div>
                 </div>
 
