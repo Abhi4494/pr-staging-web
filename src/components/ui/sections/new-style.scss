@@ -65,11 +65,9 @@
 @mixin complexity-card-style {
   border-radius: 8px;
   border: 1px solid #e9e9e9;
-  background: linear-gradient(
-    23deg,
-    rgba(255, 255, 255, 100) 0.75%,
-    rgba(255, 255, 255, 0.7) 6%
-  );
+  background: linear-gradient(23deg,
+      rgba(255, 255, 255, 100) 0.75%,
+      rgba(255, 255, 255, 0.7) 6%);
   // background: linear-gradient(
   //   259deg,
   //   rgba(255, 255, 255, 0.8) 0.75%,
@@ -84,6 +82,15 @@
   @include complexity-card-style;
 }
 
-.complex-our-method-gradient{
+.complex-our-method-gradient {
   background: var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2C0065 97.83%));
+}
+
+
+.testimonial-section-complex .custom-bullet {
+  @apply w-[70px] h-[6px] rounded-[0px] bg-gray-400 inline-block transition-all duration-300;
+}
+
+.testimonial-section-complex .swiper-pagination-bullet-active {
+  @apply bg-blue-4;
 }

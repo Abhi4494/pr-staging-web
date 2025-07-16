@@ -49,8 +49,8 @@ const CaseStudyComplexity = ({ className, content }: Props) => {
                             <li
                                 key={nav.id}
                                 className={`cursor-pointer text-center px-4 py-2 rounded-lg transition-colors  ${nav.isActive
-                                        ? 'bg-purple-1 border border-transparent text-white'
-                                        : 'bg-gray-1 border-1 border-gray-5 text-black'
+                                    ? 'bg-purple-1 border border-transparent text-white'
+                                    : 'bg-gray-1 border-1 border-gray-5 text-black'
                                     }`}
                             >
                                 <Button
@@ -72,10 +72,11 @@ const CaseStudyComplexity = ({ className, content }: Props) => {
                     </ul>
                 </nav>
 
-                <div className="bg-gray-1 py-4 md:p-10 xl:p-20 rounded-lg md:rounded-3xl">
+                <div className="bg-gray-1 py-4 md:p-10 xl:p-18 rounded-lg md:rounded-3xl">
                     {activeTab && (
-                        <Row className="justify-between space-y-8">
-                            <Col lg={6} className="px-4 lg:w-6/12">
+                        <Row className="flex flex-wrap md:flex-nowrap justify-between w-full gap-8">
+                            {/* Left Content */}
+                            <div className="w-full md:w-1/2 px-4">
                                 <H3 color="text-purple-1" className="stn-h3 mb-4">
                                     {activeTab.content.header}
                                 </H3>
@@ -100,16 +101,18 @@ const CaseStudyComplexity = ({ className, content }: Props) => {
                                     Icon={ArrowRight}
                                     iconClassNames="origin-center -rotate-45 ml-2"
                                 />
-                            </Col>
-                            <Col lg={6} className="lg:w-6/12 flex justify-end px-4">
+                            </div>
+
+                            {/* Right Image */}
+                            <div className="w-full md:w-1/2 flex justify-center md:justify-end px-4">
                                 <Image
                                     src={activeTab.content.image}
-                                    width={500}
-                                    height={500}
+                                    width={300}
+                                    height={300}
                                     alt={activeTab.content.header}
-                                    className="w-full lg:w-auto rounded-md"
+                                    className="w-full max-w-[500px] h-auto rounded-md object-contain"
                                 />
-                            </Col>
+                            </div>
                         </Row>
                     )}
                 </div>
