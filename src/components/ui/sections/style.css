@@ -179,7 +179,7 @@
 .our-clients-section .swiper-slide-active {
   justify-content: flex-start;
 }
-
+ 
 .testimonial-section .custom-bullet {
   @apply w-[70px] h-[6px] rounded-[0px] bg-purple-2  inline-block transition-all duration-300;
 }
