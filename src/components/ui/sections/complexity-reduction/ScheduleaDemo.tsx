@@ -19,7 +19,7 @@ const ScheduleaDemo = () => {
                     />
 
                     <div className="absolute bottom-0 w-full p-3 md:p-4">
-                        <div className="p-3 complexity-card  rounded-md">
+                        <div className="p-3 complexity-demo  rounded-md">
                             <h2 className="stn-h2 text-purple-1 mb-4">
                                 Schedule A Demo
                             </h2>
