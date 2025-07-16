@@ -56,4 +56,16 @@
   box-shadow: 4px 8px 12px 4px rgba(238, 238, 238, 0.57);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+.complex-our-method-gradient {
+  background: var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2C0065 97.83%));
+}
+
+.testimonial-section-complex .custom-bullet {
+  @apply w-[70px] h-[6px] rounded-[0px] bg-gray-400 inline-block transition-all duration-300;
+}
+
+.testimonial-section-complex .swiper-pagination-bullet-active {
+  @apply bg-blue-4;
 }/*# sourceMappingURL=new-style.css.map */

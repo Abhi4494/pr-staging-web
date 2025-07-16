@@ -24,7 +24,7 @@ const AboutToolSection = () => {
                         spaceBetween={30}
                         loop
                         pagination={{
-                            el: '.custom-pagination',
+                            el: '.custom-pagination-new',
                             clickable: true,
                             renderBullet: (index, className) => {
                                 return `<span class="${className} w-2.5 h-2.5 rounded-full transition-colors duration-300"></span>`;
@@ -32,7 +32,7 @@ const AboutToolSection = () => {
                         }}
                         autoplay={{ delay: 4000 }}
                         modules={[Autoplay, Pagination]}
-                        className="w-full rounded-xl shadow-lg swiper-custom relative"
+                        className="w-full rounded-xl  swiper-custom relative"
                     >
                         {sliderImages.map((src, idx) => (
                             <SwiperSlide key={idx}>
@@ -51,17 +51,17 @@ const AboutToolSection = () => {
 
                     {/* Custom Pagination */}
                     <div className="w-[20%] sm:w-[20%] md:w-[13%] lg:w-[13%] 2xl:w-[15%] py-2.5">
-                        <div className="custom-pagination flex items-center justify-center space-x-2 bg-border rounded-full px-2 py-2" />
+                        <div className="custom-pagination-new flex items-center justify-center space-x-2 bg-border rounded-full px-2 py-2" />
                     </div>
                 </div>
 
                 {/* Text - Right */}
-                <div className="w-full xl:w-1/2 xl:absolute xl:right-8 xl:bottom-16 xl:z-20 complexity-card  p-6 md:p-10">
+                <div className="w-full xl:w-1/2 xl:absolute xl:right-8 xl:bottom-16  xl:z-20 complexity-card  p-6 md:p-6 2xl:p-12">
                     <h2 className="text-xl md:text-2xl stn-h2 text-purple-1  font-normal  mb-4">About our Tool</h2>
-                    <p className="text-base 2xl:text-lg leading-relaxed mb-4">
+                    <p className="text-base md:text-[17px] 2xl:text-lg leading-relaxed mb-4">
                         Our Complexity Reduction Tool helps organizations uncover hidden inefficiencies across their supply chains by visualizing SKU complexity, material duplication, packaging variation, and supplier fragmentation. By combining automated data integration with advanced scoring models, the tool quantifies the impact of these drivers and supports rationalization strategies that reduce cost, improve process efficiency, and enhance supply resilience.
                     </p>
-                    <p className="text-base 2xl:text-lg leading-relaxed">
+                    <p className="text-base md:text-[17px] 2xl:text-lg leading-relaxed">
                         Whether you&apos;re managing a high-volume product portfolio, sourcing from multiple suppliers, or optimizing procurement processes, our tool transforms complex data into clear, actionable insights — empowering faster, smarter, and more data-driven decisions across team.
                     </p>
                 </div>

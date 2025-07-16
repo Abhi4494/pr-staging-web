@@ -65,8 +65,8 @@ const ComplexityCarousel = () => {
     return (
         <section className="relative bg-gray-1 new-custom-complextity-caro pt-14 overflow-hidden">
             {/* Heading */}
-            <div className="max-w-7xl mx-auto px-4 relative md:pb-20 gap-2 flex items-center justify-between z-10">
-                <h2 className="text-xl md:text-2xl stn-h2  text-purple-1 font-normal mb-8">
+            <div className="max-w-7xl 2xl:w-full 2xl:px-10 2xl:max-w-none mx-auto px-4 relative md:pb-20 gap-2 flex items-center justify-between z-10">
+                <h2 className="text-xl md:text-2xl stn-h2   text-purple-1 font-normal mb-8">
                     Key Features of Our Complexity Tool
                 </h2>
 
@@ -93,7 +93,7 @@ const ComplexityCarousel = () => {
                     />
                 </div>
 
-                <div className="relative z-10 max-w-7xl py-4 md:py-0 px-4 xl:px-0 mx-auto md:bottom-18">
+                <div className="relative z-10 max-w-7xl 2xl:w-full 2xl:px-10 2xl:max-w-none py-4 md:py-0 px-4 xl:px-3 mx-auto md:bottom-18">
                     <Swiper
                         slidesPerView={1}
                         spaceBetween={10}

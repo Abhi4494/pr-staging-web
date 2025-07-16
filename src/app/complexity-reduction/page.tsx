@@ -6,6 +6,9 @@ import TransformOperation from '@/components/ui/sections/complexity-reduction/Tr
 import ComplexityCarousel from '@/components/ui/sections/complexity-reduction/ComplexityCarousel';
 import CaseStudyComplexity from '@/components/ui/sections/complexity-reduction/CaseStudyComplexity';
 import ScheduleaDemo from '@/components/ui/sections/complexity-reduction/ScheduleaDemo';
+import OurMethodologyComp from '@/components/ui/sections/complexity-reduction/OurMethodologyComp';
+import ComplexityTestimonial from '@/components/ui/sections/complexity-reduction/ComplexityTestimonial';
+import ComplexityFaq from '@/components/ui/sections/complexity-reduction/ComplexityFaq';
 
 const contentData = {
   title: "Case Studies",
@@ -62,6 +65,7 @@ const contentData = {
 };
 
 
+
 const ComplexityReduction = () => {
   return (
     <div>
@@ -69,9 +73,11 @@ const ComplexityReduction = () => {
       <AboutToolSection />
       <TransformOperation />
       <ComplexityCarousel />
-      {/* <CaseStudy content={contentData} outerBg="bg-white" innerBg="bg-gray-1" navClassName="bg-gray-1 border-1 border-gray-5 text-black" activeNavclassName="bg-purple-1 border border-transparent text-white" titleColor="text-purple-1" headingColor="text-purple-3"  extraDescription="Turning Complexity into Competitive Advantage" descriptionClassName="text-base 2xl:text-lg leading-relaxed" newClassName="border border-black" /> */}
       <CaseStudyComplexity content={contentData} />
       <ScheduleaDemo/>
+      <OurMethodologyComp/>
+      <ComplexityTestimonial />
+      <ComplexityFaq />
     </div>
   );
 };
