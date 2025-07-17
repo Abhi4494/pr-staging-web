@@ -1,6 +1,7 @@
 :root {
   --border: rgba(0, 0, 0, 0.08);
   --gradient-complexity: linear-gradient(285deg, #fff 2.37%, #e7efff 99.41%);
+  --back-new: rgba(255, 255, 255, 0.05);
 }
 
 .bg-complexity-reduction {
@@ -9,6 +10,10 @@
 
 .bg-border {
   background-color: var(--border);
+}
+
+.bg-new-bor {
+  background: var(--back-new);
 }
 
 .pcr-banner-main {
@@ -77,4 +82,24 @@
 
 .testimonial-section-complex .swiper-pagination-bullet-active {
   @apply bg-blue-4;
+}
+
+.price-trends-gradient-best-in-market {
+  background: linear-gradient(180deg, #06002F 0%, #4D00B0 52.4%, #8500BF 100%);
+}
+
+.best-in-market {
+  background: linear-gradient(292deg, #E6E6FE 0.51%, #EED9F8 36.22%, #E5CCE2 64.27%, #FFF5F4 86.9%, #FFFAF4 98.74%);
+}
+
+.best-in-market .swiper-pagination-bullet {
+  background-color: #fff !important;
+  opacity: 1 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+.best-in-market .swiper-pagination-bullet-active {
+  background-color: #ba99ff !important;
+  width: 12px !important;
+  height: 12px !important;
 }/*# sourceMappingURL=new-style.css.map */
