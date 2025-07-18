@@ -15,7 +15,7 @@ const swiperSlides = [
 
 const BestInMarket = () => {
     return (
-        <section className="w-full best-in-market stn-pad-x px-4 py-[25px] md:py-[50px] ">
+        <section className="w-full best-in-market stn-pad-x px-4 py-[35px] md:py-[70px] ">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 {/* LEFT COLUMN (Main Slider) */}
                 <div className="lg:col-span-2 rounded-xl overflow-hidden bg-[url('/price-trends/best-market.webp')] relative  bg-cover bg-center bg-no-repeat">

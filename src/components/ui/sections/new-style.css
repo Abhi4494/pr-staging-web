@@ -92,6 +92,10 @@
   background: linear-gradient(292deg, #E6E6FE 0.51%, #EED9F8 36.22%, #E5CCE2 64.27%, #FFF5F4 86.9%, #FFFAF4 98.74%);
 }
 
+.our-method-new-sec {
+  background-color: #13002B;
+}
+
 .best-in-market .swiper-pagination-bullet {
   background-color: #fff !important;
   opacity: 1 !important;

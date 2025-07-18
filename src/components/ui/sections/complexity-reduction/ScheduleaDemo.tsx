@@ -3,10 +3,9 @@
 import React from 'react';
 import Image from 'next/image';
 
-const ScheduleaDemo = () => {
-
+const ScheduleaDemo = ({ maxWidthClass = "max-w-6xl" }) => {
     return (
-        <section className="max-w-6xl mx-auto 2xl:max-w-7xl px-4 stn-pad-x py-[25px] md:py-[50px] xl:pb-[90px]">
+        <section className={`${maxWidthClass} mx-auto 2xl:max-w-7xl px-4 stn-pad-x py-[25px] md:py-[50px] xl:pb-[90px]`}>
             <div className="flex flex-col md:flex-row gap-6 items-stretch">
                 {/* LEFT SIDE */}
                 <div className="relative w-full md:w-1/2  border-1 border-gray-4 rounded-xl overflow-hidden min-h-[300px] sm:min-h-[auto] md:min-h-[auto]">
@@ -84,7 +83,6 @@ const ScheduleaDemo = () => {
                                 Send Message
                             </button>
                         </form>
-
                     </div>
                 </div>
             </div>
