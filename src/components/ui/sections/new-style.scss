@@ -29,6 +29,10 @@
   font-family: "Lora", serif;
 }
 
+.main-inter {
+  font-family: "Inter", sans-serif;
+}
+
 .pcr-swiper {
   .swiper-wrapper {
     display: flex;
@@ -120,8 +124,14 @@
   background: linear-gradient(292deg, #E6E6FE 0.51%, #EED9F8 36.22%, #E5CCE2 64.27%, #FFF5F4 86.9%, #FFFAF4 98.74%);
 }
 
-.our-method-new-sec{
+.our-method-new-sec {
   background-color: #13002B;
+}
+
+.price-trends-subs {
+  border-radius: 4px;
+  border: 1px solid var(--Grey-4, #EAEEFE);
+  background: linear-gradient(258deg, #FFE8FE 0.63%, #FFF 50.91%, #E8ECFF 97.63%);
 }
 
 
