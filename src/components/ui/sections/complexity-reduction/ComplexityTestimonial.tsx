@@ -11,6 +11,10 @@ import "swiper/css/pagination";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
+type Props = {
+  className?: string;
+};
+
 const testimonials = [
   {
     name: "Procurement Lead",
@@ -111,9 +115,9 @@ const testimonials = [
   // Add more testimonials as needed
 ];
 
-const ComplexityTestimonial = () => {
+const ComplexityTestimonial = ({ className = "py-24" }: Props) => {
   return (
-    <section className="testimonial-section-complex mb-0 bg-gray-1 py-24 mob-lg:py-15 px-[36px] tab-sm:px-4">
+    <section className={`testimonial-section-complex mb-0 bg-gray-1 mob-lg:py-15 px-[36px] tab-sm:px-4 ${className}`}>
       <div className="testimonial-container">
         <div className="">
           {/* Header */}

@@ -28,6 +28,10 @@
   font-family: "Lora", serif;
 }
 
+.main-inter {
+  font-family: "Inter", sans-serif;
+}
+
 .pcr-swiper .swiper-wrapper {
   display: flex;
   align-items: center;
@@ -94,6 +98,12 @@
 
 .our-method-new-sec {
   background-color: #13002B;
+}
+
+.price-trends-subs {
+  border-radius: 4px;
+  border: 1px solid var(--Grey-4, #EAEEFE);
+  background: linear-gradient(258deg, #FFE8FE 0.63%, #FFF 50.91%, #E8ECFF 97.63%);
 }
 
 .best-in-market .swiper-pagination-bullet {
