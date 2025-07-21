@@ -29,4 +29,5 @@ const PriceTrends = () => {
   );
 };
 
-export default PriceTrends
+export default PriceTrends;
+// deplu=ying comment
