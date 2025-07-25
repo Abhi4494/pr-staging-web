@@ -16,20 +16,20 @@
   background: var(--back-new);
 }
 
-.pcr-banner-main {
-  background-image: url(/pcr-images/banner.webp);
-}
-
-.pcr-banner {
-  background: linear-gradient(102deg, #080833 0%, #0b147f 40%, #a80048 100%);
-}
-
 .main-new-cls {
   font-family: "Lora", serif;
 }
 
 .main-inter {
   font-family: "Inter", sans-serif;
+}
+
+.pcr-banner-main {
+  background-image: url(/pcr-images/banner.webp);
+}
+
+.pcr-banner {
+  background: linear-gradient(102deg, #080833 0%, #0b147f 40%, #a80048 100%);
 }
 
 .pcr-swiper .swiper-wrapper {
@@ -116,4 +116,26 @@
   background-color: #ba99ff !important;
   width: 12px !important;
   height: 12px !important;
+}
+
+.price-clients-carousel .swiper-pagination-bullet {
+  background-color: rgba(129, 129, 129, 0.1215686275) !important;
+  opacity: 1 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+.price-clients-carousel .swiper-pagination-bullet-active {
+  background-color: #ba99ff !important;
+  width: 12px !important;
+  height: 12px !important;
+}
+
+.new-bg-for-proc-base {
+  background: linear-gradient(180deg, #FFF 2.16%, #E7E6FF 97.83%);
+}
+
+.price-proc {
+  border-radius: 14px;
+  border: 1px solid var(--Grey-4, #EAEEFE);
+  background: #F7F8FC;
 }/*# sourceMappingURL=new-style.css.map */
