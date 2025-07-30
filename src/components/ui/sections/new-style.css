@@ -20,6 +20,10 @@
   font-family: "Lora", serif;
 }
 
+.main-lora {
+  font-family: "Lora", serif;
+}
+
 .main-inter {
   font-family: "Inter", sans-serif;
 }
@@ -138,4 +142,12 @@
   border-radius: 14px;
   border: 1px solid var(--Grey-4, #EAEEFE);
   background: #F7F8FC;
+}
+
+.gradient-header {
+  background: linear-gradient(89deg, #010006 0.91%, var(--purple-2, #5000B8) 99.13%);
+}
+
+.gradient-header-acetoin {
+  background: linear-gradient(258deg, #FCC6D0 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%);
 }/*# sourceMappingURL=new-style.css.map */
