@@ -28,6 +28,10 @@
   font-family: "Inter", sans-serif;
 }
 
+.bg-white-50 {
+  background: rgba(255, 255, 255, 0.56);
+}
+
 // ==============pcr banner -==========================================
 .pcr-banner-main {
   background-image: url(/pcr-images/banner.webp);
@@ -189,4 +193,14 @@
 
 .gradient-header-acetoin {
   background: linear-gradient(258deg, #FCC6D0 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%);
+}
+
+.schedule-demo-price-product {
+  border-radius: 4px;
+  background: rgba(9, 0, 21, 0.75);
+  backdrop-filter: blur(16.5px);
+}
+
+.new-ger{
+  background: linear-gradient(258deg, #FFE8FE 0.63%, #FFF 50.91%, #E8ECFF 97.63%);
 }

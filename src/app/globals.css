@@ -60,6 +60,7 @@
   --indigo-9: #2d2a67;
   /* --red-1: #E40004; */
   --yellow-1: #facc15;
+  --new-1:#eaeefe33;
 
   --purple-header-span-1: #9f70ff;
 
@@ -87,6 +88,7 @@
   --font-sans: var(--font-inter);
   --font-mono: var(--font-lora);
   /* Custom colors */
+  --border-new-1: var(--new-1);
   --color-white-1: var(--white-1);
   --color-gray-0: var(--gray-0);
   --color-gray-01: var(--gray-01);

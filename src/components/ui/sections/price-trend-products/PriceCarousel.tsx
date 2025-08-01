@@ -35,10 +35,10 @@ const paragraphContent = [
 // main===com===
 const PriceCarousel = () => {
     return (
-        <section className="w-full price-clients-carousel md:gap-8 gap-4 bg-gray-1 border-b border-gray-4 px-4 stn-pad-x py-[25px] md:py-[50px]  flex flex-col md:flex-row">
+        <section className="w-full price-clients-carousel md:gap-8 gap-4 bg-gray-1 border-b border-gray-4 px-4 stn-pad-x py-[25px] md:py-[50px] lg:flex-row  flex flex-col xl:flex-row">
 
             {/* Left Section */}
-            <div className="md:w-5/10 h-fit lg:w-7/10 flex flex-col justify-center">
+            <div className="md:w-full xl:w-7/10 h-fit lg:w-5/10 flex flex-col justify-center">
                 <h2 className="text-purple-1 font-light stn-h2 mb-4">Acetoin Price Trend for the year 2024</h2>
                 <div className="space-y-3 text-justify">
                     <p className="text-base md:text-lg text-black-2  leading-relaxed">
@@ -53,7 +53,7 @@ const PriceCarousel = () => {
             </div>
 
             {/* Right Section - Swiper */}
-            <div className="md:w-5/10 lg:w-3/10">
+            <div className="md:w-full xl:w-3/10 lg:w-5/10">
                 <CustomCarouselProduct />
             </div>
 
@@ -85,6 +85,15 @@ const CustomCarouselProduct = () => {
                     className="w-full"
                     autoplay={{ delay: 3000, disableOnInteraction: false }}
                     loop={true}
+
+                     breakpoints={{
+                    768: {
+                        slidesPerView: 3,
+                    },
+                     1024: {
+                        slidesPerView: 2,
+                    },
+                }}
                     pagination={{
                         el: ".custom-pagination-new",
                         clickable: true,
@@ -117,7 +126,7 @@ const CustomCarouselProduct = () => {
                     modules={[Navigation, Pagination, Autoplay]}
                     slidesPerView={1}
                     loop={true}
-                    autoplay={{ delay: 3000, disableOnInteraction: false }} // Autoplay every 3 seconds
+                    autoplay={{ delay: 3000, disableOnInteraction: false }}
                     pagination={{
                         el: ".custom-pagination-new-caro-2",
                         clickable: true,
@@ -169,7 +178,7 @@ const CustomCarouselProduct = () => {
 const PriceTable = () => {
     return (
         <div className="bg-white border border-gray-4 rounded-md w-full mt-5 md:mt-10">
-            <h4 className="text-xl font-medium px-4 py-3">Acetion Price Trend</h4>
+            <h3 className="text-xl font-medium px-4 py-3">Acetion Price Trend</h3>
 
             <div className="overflow-x-auto">
                 <table className="min-w-[600px] w-full text-left border-collapse">
