@@ -16,20 +16,28 @@
   background: var(--back-new);
 }
 
+.main-new-cls {
+  font-family: "Lora", serif;
+}
+
+.main-lora {
+  font-family: "Lora", serif;
+}
+
+.main-inter {
+  font-family: "Inter", sans-serif;
+}
+
+.bg-white-50 {
+  background: rgba(255, 255, 255, 0.56);
+}
+
 .pcr-banner-main {
   background-image: url(/pcr-images/banner.webp);
 }
 
 .pcr-banner {
   background: linear-gradient(102deg, #080833 0%, #0b147f 40%, #a80048 100%);
-}
-
-.main-new-cls {
-  font-family: "Lora", serif;
-}
-
-.main-inter {
-  font-family: "Inter", sans-serif;
 }
 
 .pcr-swiper .swiper-wrapper {
@@ -116,4 +124,45 @@
   background-color: #ba99ff !important;
   width: 12px !important;
   height: 12px !important;
+}
+
+.price-clients-carousel .swiper-pagination-bullet {
+  background-color: rgba(129, 129, 129, 0.1215686275) !important;
+  opacity: 1 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+.price-clients-carousel .swiper-pagination-bullet-active {
+  background-color: #ba99ff !important;
+  width: 12px !important;
+  height: 12px !important;
+}
+
+.new-bg-for-proc-base {
+  background: linear-gradient(180deg, #FFF 2.16%, #E7E6FF 97.83%);
+}
+
+.price-proc {
+  border-radius: 14px;
+  border: 1px solid var(--Grey-4, #EAEEFE);
+  background: #F7F8FC;
+}
+
+.gradient-header {
+  background: linear-gradient(89deg, #010006 0.91%, var(--purple-2, #5000B8) 99.13%);
+}
+
+.gradient-header-acetoin {
+  background: linear-gradient(258deg, #FCC6D0 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%);
+}
+
+.schedule-demo-price-product {
+  border-radius: 4px;
+  background: rgba(9, 0, 21, 0.75);
+  -webkit-backdrop-filter: blur(16.5px);
+          backdrop-filter: blur(16.5px);
+}
+
+.new-ger {
+  background: linear-gradient(258deg, #FFE8FE 0.63%, #FFF 50.91%, #E8ECFF 97.63%);
 }/*# sourceMappingURL=new-style.css.map */

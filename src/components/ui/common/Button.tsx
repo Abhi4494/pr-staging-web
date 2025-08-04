@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ElementType } from "react";
+import { ElementType, ReactNode } from "react";
 
 type Props = {
   type?: "button" | "submit" | "reset" | undefined;
   classNames?: string;
   className?: string;
-  label: string;
+  label: ReactNode;
   labelclassName?: string;
   Icon?: ElementType; // Optional icon component, must be a component type
   iconClassNames?: string;
