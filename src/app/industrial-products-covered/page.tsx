@@ -169,7 +169,7 @@ export default function IndustrialProductsCovered() {
 
   useEffect(() => {
     fetchProductList(page, pageSize, activeIndustry, searchTerm);
-  }, [page, pageSize, activeIndustry, searchTerm]);
+  }, [page, pageSize, activeIndustry, searchTerm,fetchProductList]);
 
   return (
     <div className="bg-gray-1 space-y-[50px]">

@@ -7,6 +7,7 @@ import { BreadCrumb, BreadCrumbs } from "./BreadCrumbs";
 type CustomBannerProps = {
   sectionClassName?: string; // Applies to the <section>
   containerClassName?: string; // Applies to the container div
+  defaultPadding?: boolean;
   rowClassName?: string; // Applies to the container div
   leftColClassName?: string; // Applies to the Left div
   rightColClassName?: string; // Applies to the right div
@@ -25,6 +26,7 @@ type CustomBannerProps = {
 function Banner({
   sectionClassName,
   containerClassName,
+  defaultPadding = true,
   rowClassName,
   leftColClassName,
   rightColClassName,
@@ -44,7 +46,7 @@ function Banner({
   return (
     <Section
       className={`${sectionClassName ?? "pr-gradient-1 text-white"}`}
-      containerClassName={`py-[25px] md:py-[50px] ${containerClassName ?? ""}`}
+      containerClassName={`${defaultPadding && "py-[25px] md:py-[50px]"} ${containerClassName ?? ""}`}
     >
       <Row
         className={`${hasRight ? "justify-between" : "justify-start"} ${
