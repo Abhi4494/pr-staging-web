@@ -10,7 +10,6 @@ import MethodologySection from "@/components/ui/sections/industrial-products-cov
 import MCRReportsList from "@/components/ui/sections/mcr-reports/ReportsList";
 import { useDebounce } from "@/hooks/useDebounce";
 import CustomPagination from "@/components/ui/common/CustomPagination";
-import Link from "next/link";
 
 //Constants
 const DEFAULT_PAGE_SIZE = 12;
