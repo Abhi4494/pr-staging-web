@@ -4,10 +4,16 @@ import OurClients from "@/components/ui/sections/pcr/OurClientsPcr";
 import BrowseIndustry from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import MCRReportsBanner from "@/components/ui/sections/mcr-reports/Banner";
 import SearchSection from "@/components/ui/sections/mcr-reports/SearchSection";
-import { CSSProperties, useState } from "react";
+import { CSSProperties, useEffect, useState } from "react";
 import ProductDBBenefits from "@/components/ui/sections/industrial-products-covered/ProductDBBenefits";
 import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
 import MCRReportsList from "@/components/ui/sections/mcr-reports/ReportsList";
+import { useDebounce } from "@/hooks/useDebounce";
+import CustomPagination from "@/components/ui/common/CustomPagination";
+import Link from "next/link";
+
+//Constants
+const DEFAULT_PAGE_SIZE = 12;
 
 const INDUSTRIES = [
   {
@@ -89,13 +95,56 @@ const INDUSTRY_BG: CSSProperties = {
     "linear-gradient(258deg, #FFF 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%)",
 };
 
+// const REPORTS_BG: CSSProperties = {
+//   background: "linear-gradient(34deg, #EDF2FF 20.02%, #D3DDF8 79.98%)",
+// };
+
 function MCRReports() {
   const [searchTerm, setSearchTerm] = useState("");
   const [industryList, setIndustryList] = useState(INDUSTRIES);
   const [activeIndustry, setActiveIndustry] = useState(
     INDUSTRIES.find((i) => i.isActive)?.name || ""
   );
+
+  const [mcrReports, setMcrReports] = useState([]);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+
+  const fetchProductList = useDebounce(
+    async (
+      currentPage: number,
+      pageSize: number,
+      industry?: string
+      // search?: string
+    ) => {
+      setLoading(true);
+
+      const params = new URLSearchParams({
+        page: currentPage.toString(),
+        pageSize: pageSize.toString(),
+      });
+
+      if (industry) params.append("industry", industry);
+      // if (search) params.append("search", search);
+
+      try {
+        const res = await fetch(`/api/mcr-report-list?${params.toString()}`);
+
+        if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
+
+        const { data, totalPages } = await res.json();
+        setMcrReports(data);
+        setTotalPages(totalPages);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    },
+    1000
+  );
 
   const handleIndustryFilter = async (
     id: number,
@@ -114,7 +163,10 @@ function MCRReports() {
     setActiveIndustry(isActive ? name : "");
   };
 
-  console.log(activeIndustry, loading, "wsdcx");
+  useEffect(() => {
+    fetchProductList(page, pageSize, activeIndustry);
+  }, [page, pageSize, activeIndustry, fetchProductList]);
+
   return (
     <>
       <div className="">
@@ -125,7 +177,38 @@ function MCRReports() {
           onIndustrySelect={handleIndustryFilter}
           style={INDUSTRY_BG}
         />
-        <MCRReportsList className={"py-10 bg-gray-1"} />
+        {loading ? (
+          <div className="bg-gray-300 h-100 flex items-center justify-center">
+            Loading...
+          </div>
+        ) : (
+          <div className="bg-gray-1 py-10">
+            <MCRReportsList reportList={mcrReports} />
+            <div className="mb-[50px] stn-pad-x relative z-1 mt-10 flex items-center justify-center gap-4 text-sm text-gray-700">
+              <CustomPagination
+                page={page}
+                totalPages={totalPages}
+                pageSize={pageSize}
+                pageSizeOptions={[12, 25, 50]}
+                onPageChange={(newPage) => {
+                  setLoading(true);
+                  setPage(newPage);
+                }}
+                onPageSizeChange={(newSize) => {
+                  setLoading(true);
+                  setPageSize(newSize);
+                  setPage(1); // Reset page when pageSize changes
+                }}
+              />
+              {/* <Link
+                href="/industrial-products-list"
+                className="text-purple-1 hover:underline font-semibold text-base leading-5"
+              >
+                View All Products
+              </Link> */}
+            </div>
+          </div>
+        )}
         <OurClients />
         <ProductDBBenefits className="bg-gray-1 py-[50px]" />
         <MethodologySection

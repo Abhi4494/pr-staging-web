@@ -55,12 +55,13 @@
   --neutral-800: #191d23;
   --black-i: #010006;
   --blue-1: #0029ff;
+  --blue-2: #3b82f6;
   --blue-4: #05014a;
   --blue-5: #30016e;
   --indigo-9: #2d2a67;
   /* --red-1: #E40004; */
   --yellow-1: #facc15;
-  --new-1:#eaeefe33;
+  --new-1: #eaeefe33;
 
   --purple-header-span-1: #9f70ff;
 
@@ -68,6 +69,7 @@
 
   --trend-up: #32c08b;
   --trend-down: #e40004;
+  --red-badge: #D90000;
 
   --contact-us: #0b021e;
   --contact-form-border: #5d5a6e;
@@ -116,6 +118,7 @@
   --color-black-6: var(--black-6);
   --color-neutral-800: var(--neutral-800);
   --color-blue-1: var(--blue-1);
+  --color-blue-2: var(--blue-2);
   --color-blue-4: var(--blue-4);
   --color-blue-5: var(--blue-5);
   --color-indigo-9: var(--indigo-9);
@@ -127,6 +130,7 @@
   --color-active-tab: var(--active-tab);
   --color-trend-up: var(--trend-up);
   --color-trend-down: var(--trend-down);
+  --color-red-badge: var(--red-badge);
   --color-contact-us: var(--contact-us);
   --color-contact-form-border: var(--contact-form-border);
   --color-test-date: var(--test-date);
