@@ -8,7 +8,7 @@ type Props = {
   containerClassName?: string;
   inputClassNames?: string;
   btnClassNames?: string;
-  handleChange: OnChangeValue;
+  handleChange?: OnChangeValue;
   results?: unknown[]; // or more specific type
   resultComponent?: React.ReactNode;
   noResultComponent?: React.ReactNode;
@@ -43,7 +43,7 @@ function Search({
               className={`w-full focus:outline focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-1 ${
                 inputClassNames ?? "placeholder:text-gray-6 px-4"
               }`}
-              onChange={(e) => handleChange(e.target.value)}
+              onChange={(e) => handleChange?.(e.target.value)}
             />
           ) : (
             <input

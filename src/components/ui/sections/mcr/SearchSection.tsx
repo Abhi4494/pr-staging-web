@@ -20,7 +20,7 @@ function SearchSection() {
     >
       <div className="space-y-1">
         <H2>Check Our Reports -Search by Product</H2>
-        <Row className="items-center gap-3 md:gap-0">
+        <Row className="flex-wrap items-center gap-3 md:gap-0">
           <Col
             xl={10}
             lg={9}
