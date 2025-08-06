@@ -94,37 +94,61 @@ const DEFAULT_PAGE_SIZE = 9;
 const DUMMY_BLOGS = new Array(9).fill(BLOGS).flat();
 
 function BlogListing() {
-
   const [searchTerm, setSearchTerm] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [totalPages, setTotalPages] = useState(
     Math.ceil(DUMMY_BLOGS.length / DEFAULT_PAGE_SIZE)
   );
-  const [blogList, setBlogList] = useState(DUMMY_BLOGS.slice(0, DEFAULT_PAGE_SIZE));
+  const [blogList, setBlogList] = useState(
+    DUMMY_BLOGS.slice(0, DEFAULT_PAGE_SIZE)
+  );
 
   function handleSearchChange(value: string) {
     setSearchTerm(value);
+    // Filter the blog list based on the search term
+    const startIndex = (page - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+    const filteredBlogs = DUMMY_BLOGS.filter(
+      (blog) =>
+        blog.headline.toLowerCase().includes(value.toLowerCase()) ||
+        ("#" + blog.id).includes(value.toLowerCase())
+    );
+    // setBlogList(filteredBlogs.slice(0, pageSize));
+    setBlogList(filteredBlogs.slice(startIndex, endIndex));
+    setTotalPages(Math.ceil(filteredBlogs.length / pageSize));
+    // setPage(1); // Reset to first page on search
   }
 
   function handlePageChange(newPage: number) {
     setPage(newPage);
     // Fetch new blog list based on the new page
     // This is a placeholder; actual fetching logic would go here
+    const filteredBlogs = DUMMY_BLOGS.filter(
+      (blog) =>
+        blog.headline.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        ("#" + blog.id).includes(searchTerm.toLowerCase())
+    );
+
     const startIndex = (newPage - 1) * pageSize;
     const endIndex = startIndex + pageSize;
-    setBlogList(DUMMY_BLOGS.slice(startIndex, endIndex));
+    setBlogList(filteredBlogs.slice(startIndex, endIndex));
   }
   function handlePageSizeChange(newSize: number) {
     setPageSize(newSize);
-    // Adjust the current page if it exceeds the new total pages
-    const newTotalPages = Math.ceil(DUMMY_BLOGS.length / newSize);
+    const filteredBlogs = DUMMY_BLOGS.filter(
+      (blog) =>
+        blog.headline.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        ("#" + blog.id).includes(searchTerm.toLowerCase())
+    );
+    // Adjust the current  page if it exceeds the new total pages
+    const newTotalPages = Math.ceil(filteredBlogs.length / newSize);
     setTotalPages(newTotalPages);
     setPage(1); // Reset to page 1
     // Fetch new blog list based on the new page size
     const startIndex = 0;
     const endIndex = startIndex + newSize;
-    setBlogList(DUMMY_BLOGS.slice(startIndex, endIndex));
+    setBlogList(filteredBlogs.slice(startIndex, endIndex));
   }
 
   return (

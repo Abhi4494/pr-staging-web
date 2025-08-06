@@ -3,7 +3,7 @@ import Icon from "@/components/svgs";
 import { ArrowRight } from "lucide-react";
 
 function Blog(blogContent: BlogContent) {
-  const { headline, content, date, blogBgImage } = blogContent;
+  const {id, headline, content, date, blogBgImage } = blogContent;
 
   const backgroundImageStyle = {
     backgroundImage: `url(${blogBgImage})`,
@@ -25,7 +25,7 @@ function Blog(blogContent: BlogContent) {
           <div className="flex justify-between ">
             <div className="flex items-center gap-2 p-1 bg-black/50 rounded-lg text-white">
               <Icon name="clock" />
-              {formattedDate}
+              {formattedDate} 
             </div>
             <button className="p-1 bg-black/42 rounded-full">
                 <ArrowRight className="-rotate-45" color="white"/>
@@ -33,7 +33,7 @@ function Blog(blogContent: BlogContent) {
           </div>
           <div className="flex flex-col pb-4 gap-2">
             <h4 className="font-semibold text-lg text-white">
-                {headline}
+                {headline} {id ? `#${id}` : ""}
             </h4>
             <p className="line-clamp-3 text-gray-1 opacity-80 ">
                 {content}
