@@ -78,7 +78,7 @@ function CaseStudy({ className, content }: Props) {
           </nav>
           <div className="bg-active-tab py-4 md:p-10 xl:p-20 rounded-lg md:rounded-3xl">
             {activeTab && (
-              <Row className="justify-between space-y-8">
+              <Row className="flex-wrap justify-between space-y-8">
                 <Col lg={6} className="px-4 lg:w-6/12">
                   <H3 color="text-gray-01" className="stn-h3 mb-4">
                     {activeTab?.content.header}

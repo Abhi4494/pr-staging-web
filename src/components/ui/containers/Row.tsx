@@ -6,5 +6,5 @@ type RowProps = {
 };
 
 export default function Row({ className, children }: RowProps) {
-  return <div className={`flex flex-wrap ${className ?? ""}`}>{children}</div>;
+  return <div className={`flex ${className ?? ""}`}>{children}</div>;
 }
