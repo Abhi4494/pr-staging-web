@@ -32,6 +32,10 @@
   background: rgba(255, 255, 255, 0.56);
 }
 
+.text-light-purple {
+  color: #BA98FF;
+}
+
 .pcr-banner-main {
   background-image: url(/pcr-images/banner.webp);
 }
@@ -165,4 +169,25 @@
 
 .new-ger {
   background: linear-gradient(258deg, #FFE8FE 0.63%, #FFF 50.91%, #E8ECFF 97.63%);
+}
+
+.news-banner-main {
+  background-image: url(/news-article/main.webp);
+}
+@media only screen and (max-width: 767px) {
+  .news-banner-main {
+    height: auto;
+  }
+}
+
+.article-in-market .swiper-pagination-bullet {
+  background-color: #fff !important;
+  opacity: 1 !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+.article-in-market .swiper-pagination-bullet-active {
+  background-color: #ba99ff !important;
+  width: 12px !important;
+  height: 12px !important;
 }/*# sourceMappingURL=new-style.css.map */
