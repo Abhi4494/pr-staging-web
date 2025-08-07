@@ -1,8 +1,8 @@
-'use client';
-import React from 'react';
-import Image from 'next/image';
-import { useState } from 'react';
-import Button from '../../common/Button';
+"use client";
+import React from "react";
+import Image from "next/image";
+import { useState } from "react";
+import Button from "../../common/Button";
 import Counter from "../../common/Counter";
 
 // main===comp====
@@ -27,7 +27,11 @@ const ProcurementBasement = () => {
 
           <div className="w-full lg:w-1/2 mt-6 lg:mt-0 p-5 lg:p-8 text-left">
             <p className="text-black-1 leading-relaxed text-base md:text-lg mb-6">
-              According to Procurement Resource, Acetoin prices will likely follow feedstock cost trajectories and downstream industry performance in the coming year. Regional supply-demand balances will remain crucial determinants, with potential recovery dependent on improvements in key end-use sectors.
+              According to Procurement Resource, Acetoin prices will likely
+              follow feedstock cost trajectories and downstream industry
+              performance in the coming year. Regional supply-demand balances
+              will remain crucial determinants, with potential recovery
+              dependent on improvements in key end-use sectors.
             </p>
 
             <div className="flex items-center flex-wrap md:flex-none gap-4">
@@ -39,19 +43,20 @@ const ProcurementBasement = () => {
               </button>
             </div>
 
-
             <p className="text-base text-black-2 mt-4">
-              Subscription starting from <span className="text-purple-1 text-lg font-semibold mx-0.5">$399</span> per product per region
+              Subscription starting from{" "}
+              <span className="text-purple-1 text-lg font-semibold mx-0.5">
+                $399
+              </span>{" "}
+              per product per region
             </p>
           </div>
         </div>
       </div>
 
-      <ProcurementTabs
-        content={content}
-      />
+      <ProcurementTabs content={content} />
 
-      <ReportsCounterPrice/>
+      <ReportsCounterPrice />
     </section>
   );
 };
@@ -63,44 +68,61 @@ const content = {
   navs: [
     { id: 1, label: "Historical Price Trends", isActive: true, href: "#" },
     { id: 2, label: "Analysis Covered", isActive: false, href: "#" },
-    { id: 3, label: "Region Covered", isActive: false, href: "#" }
-  ]
+    { id: 3, label: "Region Covered", isActive: false, href: "#" },
+  ],
 };
 
-const ProcurementTabs = ({ className, content }: any) => {
+type procurementTabsProps = {
+  className?: string;
+  content: typeof content;
+};
+
+const ProcurementTabs = ({ className, content }: procurementTabsProps) => {
   const { navs } = content;
   const [navContent, setNavContent] = useState(navs);
-  const [activeTab, setActiveTab] = useState(navs.find((nav: { isActive: any; }) => nav.isActive));
+  const [activeTab, setActiveTab] = useState(
+    navs.find((nav) => nav.isActive)
+  );
 
   return (
     <div className="bg-white max-w-5xl md:mt-10 mx-auto px-4 py-6 rounded-3xl md:px-4 md:py-6">
       <div className="space-y-10">
         <nav className="flex justify-center">
-          <ul className={`flex flex-wrap items-center justify-center gap-2 price-proc py-2 px-2  ${className}`}>
-            {navContent.map((nav: { id: React.Key | null | undefined; isActive: any; label: string; }) => (
-              <li
-                key={nav.id}
-                className={`cursor-pointer text-center px-4 py-2 text-base rounded-lg transition-colors ${nav.isActive
-                  ? 'bg-purple-1  border-transparent text-white'
-                  : 'text-gray-6'
+          <ul
+            className={`flex flex-wrap items-center justify-center gap-2 price-proc py-2 px-2  ${className}`}
+          >
+            {navContent.map(
+              (nav: {
+                id: number;
+                isActive: boolean;
+                href: string;
+                label: string;
+              }) => (
+                <li
+                  key={nav.id}
+                  className={`cursor-pointer text-center px-4 py-2 text-base rounded-lg transition-colors ${
+                    nav.isActive
+                      ? "bg-purple-1  border-transparent text-white"
+                      : "text-gray-6"
                   }`}
-              >
-                <Button
-                  label={nav.label}
-                  classNames="w-full flex items-center justify-center"
-                  labelclassName="capitalize"
-                  onClick={() => {
-                    setNavContent((prev: any[]) =>
-                      prev.map((tab) => ({
-                        ...tab,
-                        isActive: tab.id === nav.id,
-                      }))
-                    );
-                    setActiveTab(nav);
-                  }}
-                />
-              </li>
-            ))}
+                >
+                  <Button
+                    label={nav.label}
+                    classNames="w-full flex items-center justify-center"
+                    labelclassName="capitalize"
+                    onClick={() => {
+                      setNavContent((prev: { id: number; label: string; isActive: boolean; href: string }[]) =>
+                        prev.map((tab) => ({
+                          ...tab,
+                          isActive: tab.id === nav.id,
+                        }))
+                      );
+                       setActiveTab(nav);
+                    }}
+                  />
+                </li>
+              )
+            )}
           </ul>
         </nav>
 
@@ -111,7 +133,6 @@ const ProcurementTabs = ({ className, content }: any) => {
               {activeTab.id === 1 && (
                 <div className="w-full h-full md:h-[340px]">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
                     {/* Left Column */}
                     <div className="flex flex-col gap-4">
                       {/* Monthly Prices */}
@@ -123,7 +144,9 @@ const ProcurementTabs = ({ className, content }: any) => {
                           className="object-cover"
                         />
                         <div className="absolute top-4 left-4 z-10">
-                          <h3 className="stn-h3 font-medium text-purple-1 main-inter">Monthly Prices</h3>
+                          <h3 className="stn-h3 font-medium text-purple-1 main-inter">
+                            Monthly Prices
+                          </h3>
                         </div>
                       </div>
 
@@ -136,7 +159,9 @@ const ProcurementTabs = ({ className, content }: any) => {
                           className="object-cover"
                         />
                         <div className="absolute top-4 left-4 z-10">
-                          <h3 className="stn-h3 font-medium text-purple-1 main-inter">Quarterly Prices</h3>
+                          <h3 className="stn-h3 font-medium text-purple-1 main-inter">
+                            Quarterly Prices
+                          </h3>
                         </div>
                       </div>
                     </div>
@@ -150,12 +175,13 @@ const ProcurementTabs = ({ className, content }: any) => {
                         className="object-cover"
                       />
                       <div className="absolute top-4 left-4 z-10">
-                        <h3 className="stn-h3 font-medium text-purple-1 main-inter">Yearly Prices</h3>
+                        <h3 className="stn-h3 font-medium text-purple-1 main-inter">
+                          Yearly Prices
+                        </h3>
                       </div>
                     </div>
                   </div>
                 </div>
-
               )}
 
               {/* Content for Insider 2 (Table) */}
@@ -200,14 +226,13 @@ const ProcurementTabs = ({ className, content }: any) => {
                 <div className="w-full h-full md:h-[340px]">
                   <div className="relative flex justify-center items-center">
                     <Image
-                     src="/price-trend-products/map.webp"
+                      src="/price-trend-products/map.webp"
                       alt="map"
                       width={708}
                       height={335}
                       className="object-cover"
                     />
                   </div>
-
                 </div>
               )}
             </div>
@@ -218,27 +243,26 @@ const ProcurementTabs = ({ className, content }: any) => {
   );
 };
 
-
 const ReportsCounterPrice = () => {
-    const count = 3133;
-    return (
-
-            <div className="max-w-5xl text-center mx-auto">
-                <div className="pt-8  grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {[...Array(3)].map((_, index) => (
-                        <div key={index} className="flex flex-col items-center p-4 rounded-xl shadow-[0_1px_12px_0_#E5E3FF] bg-gradient-to-b from-[#EDECFF] via-[#EDECFF] to-[rgba(255,255,255,0.86)]">
-                            <div className="text-purple-3 main-inter text-5xl md:text-6xl font-light">
-                                <span className="flex items-center">
-                                    <Counter target={count} duration={2500} />
-                                    <span>+</span>
-                                </span>
-                            </div>
-                            <p className="text-black-2 text-lg  md:text-2xl mt-2.5">Reports</p>
-                        </div>
-                    ))}
-                </div>
+  const count = 3133;
+  return (
+    <div className="max-w-5xl text-center mx-auto">
+      <div className="pt-8  grid grid-cols-1 md:grid-cols-3 gap-8">
+        {[...Array(3)].map((_, index) => (
+          <div
+            key={index}
+            className="flex flex-col items-center p-4 rounded-xl shadow-[0_1px_12px_0_#E5E3FF] bg-gradient-to-b from-[#EDECFF] via-[#EDECFF] to-[rgba(255,255,255,0.86)]"
+          >
+            <div className="text-purple-3 main-inter text-5xl md:text-6xl font-light">
+              <span className="flex items-center">
+                <Counter target={count} duration={2500} />
+                <span>+</span>
+              </span>
             </div>
-      
-    );
+            <p className="text-black-2 text-lg  md:text-2xl mt-2.5">Reports</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 };
-
