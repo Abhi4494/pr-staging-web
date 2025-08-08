@@ -22,6 +22,7 @@
 @custom-variant mob-lg (@media (max-width: 575px));
 @custom-variant mob-md (@media (max-width: 480px));
 @custom-variant mob-sm (@media (max-width: 375px));
+@custom-variant mob-xs (@media (max-width: 350px));
 
 :root {
   --background: #ffffff;
