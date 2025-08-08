@@ -3,9 +3,11 @@ import { Col } from "../containers/Col";
 import Row from "../containers/Row";
 import Section from "../containers/Section";
 import { BreadCrumb, BreadCrumbs } from "./BreadCrumbs";
+import { CSSProperties } from "react";
 
 type CustomBannerProps = {
   sectionClassName?: string; // Applies to the <section>
+  style?: CSSProperties;
   containerClassName?: string; // Applies to the container div
   defaultPadding?: boolean;
   rowClassName?: string; // Applies to the container div
@@ -25,6 +27,7 @@ type CustomBannerProps = {
 
 function Banner({
   sectionClassName,
+  style,
   containerClassName,
   defaultPadding = true,
   rowClassName,
@@ -47,6 +50,7 @@ function Banner({
     <Section
       className={`${sectionClassName ?? "pr-gradient-1 text-white"}`}
       containerClassName={`${defaultPadding && "py-[25px] md:py-[50px]"} ${containerClassName ?? ""}`}
+      style={style}
     >
       <Row
         className={`${hasRight ? "justify-between" : "justify-start"} ${

@@ -1,6 +1,10 @@
 import Banner from "../../common/CustomBanner";
 
-function BlogDetailBanner() {
+type Props = {
+  image?: string;
+};
+
+function BlogDetailBanner({ image }: Props) {
   const breadcrumbs = [
     { name: "Home", href: "/", isCurrent: false },
     { name: "Blogs", href: "/blog-detail", isCurrent: false },
@@ -8,18 +12,25 @@ function BlogDetailBanner() {
   ];
 
   return (
-    <>
+    <div className="mob-xs:h-52 h-45 xl:h-54 lg:h-50 md:h-56">
       <Banner
-        sectionClassName="bg-[url('/blog-detail/blog-detail-banner.webp')] bg-center bg-cover bg-no-repeat min-h-[280px] md:min-h-[412px] text-white"
+        sectionClassName={`${
+          !image && "pr-gradient-1"
+        } bg-center bg-cover bg-no-repeat min-h-[280px] md:min-h-[412px] text-white absolute w-full`}
+        style={{
+          backgroundImage: `url(${image})`,
+        }}
         containerClassName="pt-[25px]"
         defaultPadding={false}
         h1text="Blogs"
         headClassName="mb-0"
         breadcrumbsList={breadcrumbs}
       >
-        <h2 className="text-lg md:text-2xl mt-13 mb-6 font-semibold capitalize">The Impact of Efficient Market Research on Business Growth</h2>
+        <h2 className="text-lg md:text-2xl mt-5 md:mt-13 mb-6 font-semibold capitalize">
+          The Impact of Efficient Market Research on Business Growth
+        </h2>
       </Banner>
-    </>
+    </div>
   );
 }
 
