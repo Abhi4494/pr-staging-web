@@ -273,7 +273,7 @@ const COMMENTS:Comment[] = [
 //     name: "Jane Smith",
 //     date: "2023-10-02",
 //     comment: "I found the section on primary market research very insightful.",
-//   },
+//   }, 
 ];
 
 function BlogDetail() {
