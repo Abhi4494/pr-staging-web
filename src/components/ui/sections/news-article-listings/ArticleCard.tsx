@@ -1,13 +1,16 @@
 "use client";
 
 import React, { useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Clock, Share, Share2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock,  Share2 } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from 'swiper/modules';
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Image from "next/image";
+import NewsCards from './NewsCards';
+import NewsList from './NewsList';
+
 
 const data = [
     {
@@ -39,7 +42,7 @@ const ArticleCard = () => {
 
     return (
         <section className="stn-pad-x py-[25px] md:py-[50px] space-y bg-gray-1 text-white">
-            <div className="flex xl:flex-row flex-col bg-white  p-4 gap-6 rounded-lg">
+            <div className="flex xl:flex-row flex-col bg-white  p-4 gap-6 rounded-lg mb-6 ">
                 {/* {left-- row} */}
                 <div className="xl:w-1/2  w-full">
 
@@ -105,7 +108,7 @@ const ArticleCard = () => {
 
                                         <div className=" article-in-market  top-0 p-6 left-0 transform -translate-y-0 z-40 flex justify-between items-center w-full ">
                                             <div className="flex items-center gap-2 bg-black/50 p-2 rounded-lg">
-                                                <Clock className="w-4 h-4 text-light-purple" />
+                                                <Clock className="w-4 h-4 text-white" />
                                                 <span className="block text-sm"> Sep 15, 2024</span>
                                             </div>
 
@@ -152,7 +155,7 @@ const ArticleCard = () => {
 
                 {/* { right-row ==} */}
                 <div className="xl:w-1/2 w-full space-y-7">
-                        {/* { right-row card-1 ==} */}
+                    {/* { right-row card-1 ==} */}
                     <div className="flex lg:flex-row flex-col bg-white  gap-6 rounded-lg">
                         <div className="flex items-center md:flex-row lg:flex-row flex-col gap-4">
                             <div className="lg:w-1/2 md:w-1/2 w-full">
@@ -204,7 +207,7 @@ const ArticleCard = () => {
                         </div>
                     </div>
 
-                      {/* { right-row card-2 ==} */}
+                    {/* { right-row card-2 ==} */}
 
                     <div className="flex lg:flex-row  flex-col bg-white  gap-6 rounded-lg">
                         <div className="flex items-center md:flex-row lg:flex-row flex-col gap-4">
@@ -256,6 +259,8 @@ const ArticleCard = () => {
 
                 </div>
             </div>
+            <NewsCards />
+            <NewsList/>
         </section>
     );
 };

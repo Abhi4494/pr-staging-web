@@ -10,7 +10,6 @@ const NewsArticleListings = () => {
     <div>
      <Banner/>
      <ArticleCard/>
-
     </div>
   );
 };
