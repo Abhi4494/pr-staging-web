@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 const NewsList = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [resultsPerPage, setResultsPerPage] = useState(9);
-  const totalPages = 25; // Example total number of pages
+  const totalPages = 25; 
 
   const handlePageChange = (pageNumber: number) => {
     setCurrentPage(pageNumber);
@@ -45,7 +45,7 @@ const NewsList = () => {
     return pageNumbers.map((page, index) => {
       if (page === '...') {
         return (
-          <span key={index} className="p-2 text-gray-500">...</span>
+          <span key={index} className="p-2 text-black-2">...</span>
         );
       }
       return (
@@ -53,7 +53,7 @@ const NewsList = () => {
           <button
             key={page}
             onClick={() => handlePageChange(page)}
-            className={`py-2 px-3 rounded ${currentPage === page ? 'bg-purple-1 text-white' : 'bg-white text-black-2'}`}
+            className={`py-2 px-3 border border-gray-2 rounded ${currentPage === page ? 'bg-purple-1 text-white' : 'bg-white text-black-2'}`}
           >
             {page}
           </button>
