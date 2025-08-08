@@ -6,10 +6,12 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from 'swiper/modules';
 import "swiper/css";
 import "swiper/css/navigation";
+import type { Swiper as SwiperType } from 'swiper';
+import type { SwiperRef } from 'swiper/react';
 
 const Banner = () => {
-    const swiperRef = useRef<any>(null);
-    const [swiperInstance, setSwiperInstance] = useState<any>(null);
+    const swiperRef = useRef<SwiperRef | null>(null);
+    const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
 
     // Define the buttons for the swiper slides.
     const buttons = [
@@ -50,7 +52,6 @@ const Banner = () => {
             swiperInstance.slideNext();
         }
     }
-
     useEffect(() => {
         // Ensure that swiper instance is properly initialized
         if (swiperRef.current && swiperRef.current.swiper) {
