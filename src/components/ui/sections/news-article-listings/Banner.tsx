@@ -71,7 +71,7 @@ const Banner = () => {
                             placeholder="Search for Headlines"
                             className="flex-grow px-4 py-3  rounded-l-lg text-base text-white placeholder-white focus:outline-none"
                         />
-                        <button className="bg-white/20 px-8 py-3 mt-3 md:mt-0 rounded-xl text-white font-medium hover:bg-white/20 transition-all" >
+                        <button className="bg-white/20 px-8 py-3 mt-3 md:mt-0 rounded-xl text-white font-medium hover:bg-white hover:text-purple-1  transition-all" >
                             Search
                         </button>
                     </div>
