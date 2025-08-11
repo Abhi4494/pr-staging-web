@@ -183,7 +183,7 @@ const DUMMYBLOGDETAIL = {
   <h5 class="text-lg text-black-1 mb-2 font-medium">Role of Educational Institutions:</h5>
   <p class="text-lg mb-4">Most universities and other educational institutions are valuable information sources since they conduct more research projects than any other corporate sector.</p>
 
-  <h4 class="text-2xl mb-4 font-medium">Essential Steps in the Market Research Process:</h4>
+  <h4 class="text-2xl text-black-1 mb-4 font-medium">Essential Steps in the Market Research Process:</h4>
 
   <h5 class="text-lg text-black-1 mb-2 font-medium">Identifying the Research Problem:</h5>
   <p class="text-lg mb-4">Businesses must first determine why they are undertaking market research before collecting any data. Based on the preliminary levels of inquiry and observation, companies can start to decipher what consumers search online to know about their preferences, and this shall help in the definition of areas of focus and identification of relevant resources and tools for market research.</p>
@@ -211,7 +211,7 @@ const DUMMYBLOGDETAIL = {
   <p class="text-lg text-black-1 mb-2 font-medium">Evaluating Research Findings:</p>
   <p class="text-lg mb-4">Organizations should have all their research findings documented at this point and be ready for evaluation. They can provide an overview of their results, the state of their industries, their anticipated market share, and future trends.</p>
   
-  <h4 class="text-2xl mb-4 font-medium">Advantages of Effective Market Research</h4>
+  <h4 class="text-2xl text-black-1 mb-4 font-medium">Advantages of Effective Market Research</h4>
  
   <h5 class="text-lg text-black-1 mb-2 font-medium">Informed Decision Making:</h5>
   <p class="text-lg mb-4">The decisions taken by the management determine the growth of an organization. With the help of market research, organizations can make informed decisions based on the results obtained that support their knowledge and experience.</p>
