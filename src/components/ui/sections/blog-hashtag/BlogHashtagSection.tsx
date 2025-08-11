@@ -19,19 +19,19 @@ function BlogHashtagSection({
   return (
     <>
       <div
-        className={`blog-${id} p-3 bg-gray-1 border border-gray-4 flex flex-col md:flex-row gap-4 items-start rounded`}
+        className={`blog-${id} p-3 bg-gray-1 border border-gray-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-start rounded`}
       >
-        <div>
+        <div className="lg:col-span-2 md:col-span-4">
           <Image
             src={blogBgImage}
             width={500}
             height={500}
             alt="Blog Hashtag"
-            className="w-full h-auto rounded"
+            className="w-full h-full rounded"
           />
         </div>
-        <div className="flex flex-col gap-3">
-          <h3 className="text-purple-3 text-lg md:text-2xl font-semibold">
+        <div className="lg:col-span-10 md:col-span-8 flex flex-col gap-3">
+          <h3 className="text-purple-3 text-lg xl:text-2xl font-semibold">
             {headline} #{id}
           </h3>
           <p className="text-black-2">{description}</p>

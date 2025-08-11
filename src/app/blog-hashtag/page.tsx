@@ -5,7 +5,8 @@ import BlogHashtagList from "@/components/ui/sections/blog-hashtag/BlogHashtagLi
 import type { BlogHashtag } from "@/components/ui/sections/blog-hashtag/BlogHashtagList";
 import { useState } from "react";
 
-const dummyData = {
+const dummyData = [
+  {
   id: 1,
   blogBgImage: "/blog-hashtag/blog.webp",
   headline:
@@ -13,22 +14,96 @@ const dummyData = {
   description:
     "This shift aims to enhance resilience against future shocks while also potentially reducing carbon footprints through shorter supply routes.",
   date: "2023-10-01",
-};
+},
+  {
+  id: 2,
+  blogBgImage: "/blog-hashtag/blog.webp",
+  headline:
+    "The energy sector is undergoing transformation, with renewable energy investments gaining momentum as the world shifts towards sustainability.",
+  description:
+    "Government incentives and technological innovations are driving this change, making clean energy solutions more accessible.",
+  date: "2023-10-01",
+},
+  {
+  id: 3,
+  blogBgImage: "/blog-hashtag/blog.webp",
+  headline:
+    "As the technology landscape evolves, cybersecurity remains a critical concern for businesses, prompting increased investment in protective measures.",
+  description:
+    "With the rise of remote work, companies are adapting to new threats, making cybersecurity solutions a priority in strategic planning.",
+  date: "2023-10-01",
+},
+  {
+  id: 4,
+  blogBgImage: "/blog-hashtag/blog.webp",
+  headline:
+    "Real estate continues to be a resilient sector, with housing prices remaining steady despite rising interest rates.",
+  description:
+    "Experts suggest that limited housing supply and strong demand will keep the market buoyant for the foreseeable future.",
+  date: "2023-10-01",
+},
+  {
+  id: 5,
+  blogBgImage: "/blog-hashtag/blog.webp",
+  headline:
+    "Cryptocurrency markets are witnessing volatility as regulatory scrutiny increases across multiple countries, affecting investor sentiment.",
+  description:
+    "This has prompted many to rethink their investment strategies, as traditional assets regain attention amid the crypto uncertainty.",
+  date: "2023-10-01",
+},
+  {
+  id: 6,
+  blogBgImage: "/blog-hashtag/blog.webp",
+  headline:
+    "Analysts predict that silver will follow suit, benefitting from gold's rising popularity as a hedge against inflation.",
+  description:
+    "This trend is bolstered by strong industrial demand and growing applications in technology, which further stabilize silver prices.",
+  date: "2023-10-01",
+},
+  {
+  id: 7,
+  blogBgImage: "/blog-hashtag/blog.webp",
+  headline:
+    "Recent trends show a surge in gold prices as the dollar weakens and global markets face uncertainty.",
+  description:
+    "Steadily due to increased demand from investors, who are now seeking gold as a safe investment during uncertain times in the market. Several factors, such as economic instability, global conflicts (including the",
+  date: "2023-10-01",
+},
+  {
+  id: 8,
+  blogBgImage: "/blog-hashtag/blog.webp",
+  headline:
+    "Global supply chains are being re-evaluated in light of recent disruptions, leading to a push for more localized production.",
+  description:
+    "This shift aims to enhance resilience against future shocks while also potentially reducing carbon footprints through shorter supply routes.",
+  date: "2023-10-01",
+},
+  {
+  id: 9,
+  blogBgImage: "/blog-hashtag/blog.webp",
+  headline:
+    "Global supply chains are being re-evaluated in light of recent disruptions, leading to a push for more localized production.",
+  description:
+    "This shift aims to enhance resilience against future shocks while also potentially reducing carbon footprints through shorter supply routes.",
+  date: "2023-10-01",
+},
+];
 
-interface DummyData {
-  id: number;
-  blogBgImage: string;
-  headline: string;
-  description: string;
-  date: string;
-}
+// interface DummyData {
+//   id: number;
+//   blogBgImage: string;
+//   headline: string;
+//   description: string;
+//   date: string;
+// }
 
-const blogHashtags: BlogHashtag[] = new Array(100).fill(null).map(
-  (_, i): BlogHashtag => ({
-    ...(dummyData as DummyData),
-    id: i + 1,
-  })
-);
+const blogHashtags: BlogHashtag[] = new Array(10).fill(dummyData).flat()
+// map(
+//   (_, i): BlogHashtag => ({
+//     ...(dummyData as DummyData),
+//     id: i + 1,
+//   })
+// );
 
 const DEFAULT_PAGE_SIZE = 9;
 
