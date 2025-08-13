@@ -194,7 +194,7 @@ function IndustrialProductsList() {
       setDisplayProducts(groupByChunk(products, 4));
     }
 
-    if (isLocal) {
+    if (!isLocal) {
       loadProducts();
       setTimeout(() => {
         setIsloading(false);
