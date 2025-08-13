@@ -1,4 +1,4 @@
-import prLocalClientApi from "../axios/prlocalClientApi";
+import prLocalClientApi from "../axios/prLocalClientApi";
 
 export async function fetchProducts(params: Record<string, string | number>) {
  
