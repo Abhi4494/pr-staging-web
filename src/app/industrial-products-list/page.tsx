@@ -179,7 +179,7 @@ function IndustrialProductsList() {
     };
     setIsloading(true);
 
-    // const isLocal = process.env.NEXT_PUBLIC_ENV === "development";
+    const isLocal = process.env.NEXT_PUBLIC_ENV === "development";
 
     async function loadProducts() {
       const resp = await fetchProducts(apiParams);
@@ -194,7 +194,7 @@ function IndustrialProductsList() {
       setDisplayProducts(groupByChunk(products, 4));
     }
 
-    if (false) {
+    if (isLocal) {
       loadProducts();
       setTimeout(() => {
         setIsloading(false);
