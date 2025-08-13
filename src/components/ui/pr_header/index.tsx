@@ -29,7 +29,8 @@ function PR_Header() {
         },
         {
           label: "Prefeasibility Reports",
-          link: "/procurement-digital-tools",
+          // link: "/procurement-digital-tools",
+          link: "pcr",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
