@@ -1,12 +1,14 @@
 "use client";
 
-import BrowseIndustry from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
+import BrowseIndustry, { Industry } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import SearchSection from "@/components/ui/sections/price-trend-coverage/SearchSection";
 import PriceTrendCoverageBanner from "@/components/ui/sections/price-trend-coverage/Banner";
 import Coverage from "@/components/ui/sections/price-trend-coverage/Coverage";
 import OurMethod from "@/components/ui/sections/price-trends/OurMethod";
 import { CSSProperties, useEffect, useState } from "react";
 import ProductList from "@/components/ui/sections/price-trend-coverage/ProductList";
+import { loadIndustries } from "@/utils/api.helpers";
+import { IS_ENV_LOCAL } from "@/utils/helpers";
 
 const PRODUCTS = [
   {
@@ -705,27 +707,25 @@ const INDUSTRIES = [
 const INDUSTRY_BG: CSSProperties = {
   background:
     "linear-gradient(258deg, #FFF 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%)",
-};
-
-function PriceTrendCoverage() {
+  };
+  
+  function PriceTrendCoverage() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [industryList, setIndustryList] = useState(INDUSTRIES);
-  const [activeIndustry, setActiveIndustry] = useState(
-    INDUSTRIES.find((i) => i.isActive)?.name || ""
-  );
+  const [industryList, setIndustryList] = useState<Industry[]>([]);
+  const [activeIndustry, setActiveIndustry] = useState<string>("");
   const [productList, setProductList] = useState(
     PRODUCTS.filter((product) =>
       activeIndustry !== "" ? product.industry === activeIndustry : true
-    )
-  );
+  )
+);
 
-  const [loading, setLoading] = useState(false);
+const [loading, setLoading] = useState(false);
 
-  const handleIndustryFilter = async (
-    id: number,
-    name: string,
-    isActive: boolean
-  ) => {
+const handleIndustryFilter = async (
+  id: number,
+  name: string,
+  isActive: boolean
+) => {
     setLoading(true);
     setIndustryList((prev) =>
       prev.map((industry) => ({
@@ -734,10 +734,10 @@ function PriceTrendCoverage() {
       }))
     );
     setActiveIndustry(isActive ? name : "");
-
+    
     // setProductList(
-    //   isActive
-    //     ? PRODUCTS.filter((product) => product.industry === name)
+      //   isActive
+      //     ? PRODUCTS.filter((product) => product.industry === name)
     //     : PRODUCTS
     // );
 
@@ -747,22 +747,33 @@ function PriceTrendCoverage() {
   };
 
   useEffect(() => {
-    if (searchTerm !== "") {
-      setProductList((prev) =>
-        prev.filter((product) =>
-          product.name.toLowerCase().includes(searchTerm)
-        )
-      );
-    } else {
-      setProductList(
-        activeIndustry !== ""
-          ? PRODUCTS.filter((product) => product.industry === activeIndustry)
-          : PRODUCTS
-      );
-    }
-  }, [activeIndustry, searchTerm]);
+    if (IS_ENV_LOCAL) {
+      loadIndustries().then((res) => setIndustryList(res));
+      } else {
+        setIndustryList(INDUSTRIES);
+        setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.name || "");
+      }
+    }, []);
+    
+    useEffect(() => {
+      if (searchTerm !== "") {
+        setProductList((prev) =>
+          prev.filter((product) =>
+            product.name.toLowerCase().includes(searchTerm)
+      )
+    );
+  } else {
+    setProductList(
+      activeIndustry !== ""
+      ? PRODUCTS.filter((product) => product.industry === activeIndustry)
+      : PRODUCTS
+    );
+  }
+}, [activeIndustry, searchTerm]);
 
-  return (
+console.log(industryList,"vc");
+
+return (
     <>
       <div>
         <PriceTrendCoverageBanner />

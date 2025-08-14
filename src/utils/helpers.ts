@@ -7,3 +7,5 @@ export function groupByChunk<T>(items: T[], chunkSize: number): T[][] {
 
   return grouped;
 }
+
+export const IS_ENV_LOCAL = process.env.NEXT_PUBLIC_ENV==="development"

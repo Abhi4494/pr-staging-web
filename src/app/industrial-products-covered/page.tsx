@@ -4,7 +4,9 @@ import React, { useEffect, useState, CSSProperties } from "react";
 import Link from "next/link";
 
 import Banner from "@/components/ui/sections/industrial-products-covered/Bannner";
-import BrowseIndustry from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
+import BrowseIndustry, {
+  Industry,
+} from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import Coverage from "@/components/ui/sections/industrial-products-covered/Coverage";
 import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
 import ProductDBBenefits from "@/components/ui/sections/industrial-products-covered/ProductDBBenefits";
@@ -13,6 +15,9 @@ import { SearchTermContext } from "@/contexts";
 import SearchSection from "@/components/ui/sections/industrial-products-covered/SearchSection";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 import { useDebounce } from "@/hooks/useDebounce";
+// import { fetchIndustries } from "@/lib/pcr/api";
+import { IS_ENV_LOCAL } from "@/utils/helpers";
+import { loadIndustries } from "@/utils/api.helpers";
 
 // Constants
 const DEFAULT_PAGE_SIZE = 12;
@@ -103,11 +108,8 @@ const PRODUCT_BG: CSSProperties = {
 
 export default function IndustrialProductsCovered() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [industryList, setIndustryList] = useState(INDUSTRIES);
-  const [activeIndustry, setActiveIndustry] = useState(
-    INDUSTRIES.find((i) => i.isActive)?.name || ""
-  );
-
+  const [industryList, setIndustryList] = useState<Industry[]>([]);
+  const [activeIndustry, setActiveIndustry] = useState<string>();
   const [products, setProducts] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
@@ -168,8 +170,17 @@ export default function IndustrialProductsCovered() {
   };
 
   useEffect(() => {
+    if (IS_ENV_LOCAL) {
+      loadIndustries().then((res) => setIndustryList(res));
+    } else {
+      setIndustryList(INDUSTRIES);
+      setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.name || "");
+    }
+  }, []);
+
+  useEffect(() => {
     fetchProductList(page, pageSize, activeIndustry, searchTerm);
-  }, [page, pageSize, activeIndustry, searchTerm,fetchProductList]);
+  }, [page, pageSize, activeIndustry, searchTerm, fetchProductList]);
 
   return (
     <div className="bg-gray-1 space-y-[50px]">
@@ -194,13 +205,13 @@ export default function IndustrialProductsCovered() {
               <ProductList products={products} style={PRODUCT_BG} />
             )}
 
-            <div className="mb-[50px] stn-pad-x relative z-1 mt-10 flex items-center justify-center gap-4 text-sm text-gray-700">
+            <div className="mb-[50px] stn-pad-x relative z-1 mt-10 flex flex-col md:flex-row items-center justify-center gap-4 text-sm text-gray-700">
               <CustomPagination
                 page={page}
                 totalPages={totalPages}
                 pageSize={pageSize}
                 pageSizeOptions={[12, 25, 50]}
-                onPageChange={(newPage)=>{
+                onPageChange={(newPage) => {
                   setLoading(true);
                   setPage(newPage);
                 }}

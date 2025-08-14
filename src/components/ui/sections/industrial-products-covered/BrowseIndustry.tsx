@@ -1,3 +1,4 @@
+import { IS_ENV_LOCAL } from "@/utils/helpers";
 import Image from "next/image";
 import { CSSProperties } from "react";
 
@@ -30,26 +31,26 @@ function BrowseIndustry({
         {/* Background Blur effect */}
         <div className="absolute z-0 inset-0" style={style}></div>
         <div className="relative z-1 stn-pad-x grid grid-cols-12 gap-4">
-          <div className="col-span-12 xl:col-span-8 ">
+          <div className="col-span-12 sm:col-span-6 lg:col-span-full xl:col-span-8">
             <h2 className="stn-h2 text-purple-1">Browse by Industry</h2>
             <p className="text-black-2">
               Procurement Resource&apos;s Production Cost Analysis Reports
               examine costs associated with the{" "}
             </p>
           </div>
-          {industryList.map(
+          {industryList && industryList.length>0 ?industryList.map(
             ({ id, name, productCount, icon, alt, isActive }, idx) => {
               return (
                 <div
                   key={name}
                   className={`${
                     idx === 0 && "xl:col-start-10"
-                  } col-span-12 sm:col-span-6 md:col-span-4 xl:col-span-3 flex justify-between ${
+                  } col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex justify-between ${
                     isActive ? "bg-dark-purple-1" : "bg-white/33"
                   } border-2 border-white rounded-xl cursor-pointer`}
                   onClick={() => onIndustrySelect(id, name, !isActive)}
                 >
-                  <div className="p-2 space-y-2">
+                  <div className="p-2 space-y-2 w-2/3">
                     <p
                       className={`${
                         isActive ? "text-white" : "text-black-1"
@@ -63,14 +64,14 @@ function BrowseIndustry({
                       {productCount}
                     </p>
                   </div>
-                  <div className=" h-[80%] self-end">
+                  <div className={`${IS_ENV_LOCAL?"p-2 w-1/3":" h-[80%] self-end"}`}>
                     {typeof icon === "string" ? (
                       <Image
                         src={icon}
-                        width={80}
-                        height={80}
+                        width={500}
+                        height={500}
                         alt={alt ?? ""}
-                        className="w-full h-full object-contain"
+                        className="w-full h-full object-cover"
                       />
                     ) : (
                       icon
@@ -79,7 +80,7 @@ function BrowseIndustry({
                 </div>
               );
             }
-          )}
+          ):(<div className="p-4 text-center col-span-full">Loading...</div>)}
         </div>
       </section>
     </>
