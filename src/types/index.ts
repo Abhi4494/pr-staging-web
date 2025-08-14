@@ -4,7 +4,7 @@ export type OnChangeValue = (value: string) => void;
 export type ColPropsType = {
   xs?: number; // Column width for extra small screens
   sm?: number; // Column width for small screens
-  md?: number; // Column width for medium screens   
+  md?: number; // Column width for medium screens
   lg?: number; // Column width for large screens
   xl?: number; // Column width for extra large screens
   className?: string; // Additional class names for the column
@@ -12,11 +12,11 @@ export type ColPropsType = {
 
 export type RowPropsType = {
   className?: string; // Additional class names for the row
-}
+};
 export type SectionPropsType = {
-  className?: string; // Additional class names for the section 
+  className?: string; // Additional class names for the section
   containerClassName?: string; // Additional class names for the container
-}
+};
 
 export type BreadCrumbProps = {
   name: string; // Name of the breadcrumb
@@ -26,9 +26,14 @@ export type BreadCrumbProps = {
   classNames?: string; // Additional class names for the breadcrumb
 };
 
-
-
-
+export type NavLinks = {
+  label: string;
+  menuItems: {
+    label: string | React.ReactNode;
+    link: string;
+    onClick?: (e: React.MouseEvent<HTMLLIElement, MouseEvent>) => void;
+  }[];
+};
 
 // types.ts
 export type ProductDetailsData = {

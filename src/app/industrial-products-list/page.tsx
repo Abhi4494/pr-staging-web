@@ -121,19 +121,9 @@ const Products: Product[] = [
   { id: 88, name: "Boric Acid_3", link: "/product/boric-acid" },
 ];
 
-function groupByChunk<T>(items: T[], chunkSize: number): T[][] {
-  const grouped: T[][] = [];
-
-  for (let i = 0; i < items.length; i += chunkSize) {
-    grouped.push(items.slice(i, i + chunkSize));
-  }
-
-  return grouped;
-}
-
 function IndustrialProductsList() {
   const [searchItem, setSearchItem] = useState("");
-  const [displayProducts, setDisplayProducts] = useState<Product[][]>([]);
+  const [displayProducts, setDisplayProducts] = useState<Product[]>([]);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [applyShadow, setApplyShadow] = useState(false);
   const [isloading, setIsloading] = useState(true);
@@ -143,14 +133,14 @@ function IndustrialProductsList() {
   const debouncedSearchResults = useDebounce(async (query: string) => {
     if (query.length === 0) {
       setSearchItem("");
-      setDisplayProducts(groupByChunk(allProducts, 4));
+      setDisplayProducts(allProducts);
       setIsloading(false);
       return;
     }
     const results = allProducts.filter((product: Product) =>
       product.name.toLowerCase().includes(query.toLowerCase())
     );
-    setDisplayProducts(groupByChunk(results, 4));
+    setDisplayProducts(results);
   }, 500);
 
   useEffect(() => {
@@ -187,11 +177,11 @@ function IndustrialProductsList() {
         (product: { ProductID: string; Name: string; Url: string }) => ({
           id: product.ProductID,
           name: product.Name,
-          link: product.Url,
+          link: `/product/${product.Url}`,
         })
       );
       setAllProducts(products);
-      setDisplayProducts(groupByChunk(products, 4));
+      setDisplayProducts(products);
     }
 
     if (isLocal) {
@@ -201,7 +191,7 @@ function IndustrialProductsList() {
       }, 500);
     } else {
       setAllProducts(Products);
-      setDisplayProducts(groupByChunk(Products, 4));
+      setDisplayProducts(Products);
       setIsloading(false);
     }
   }, []);
@@ -231,7 +221,7 @@ function IndustrialProductsList() {
           </Link>
         </p>
       </div>
-      <ProductListSection ProductsGroupBy4={displayProducts} isLoading={isloading} />
+      <ProductListSection productList={displayProducts} isLoading={isloading} />
     </div>
   );
 }
