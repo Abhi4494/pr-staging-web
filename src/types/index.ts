@@ -78,3 +78,16 @@ export type Report = {
   };
   tag: string;
 };
+
+export type PCR_API_PRODUCT_TYPE = {
+  ProductID: number;
+  CategoryID: number;
+  Name: string;
+  Url: string;
+  PCReportDescription: string;
+  pcr_report_list: {
+    PCReportID: number;
+    Url: string;
+    ShortName: string;
+  }[];
+};

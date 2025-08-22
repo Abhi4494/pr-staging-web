@@ -127,7 +127,6 @@ function MCRReports() {
       });
 
       if (industry) params.append("industry", industry);
-      // if (search) params.append("search", search);
 
       try {
         const res = await fetch(`/api/mcr-report-list?${params.toString()}`);
@@ -138,6 +137,7 @@ function MCRReports() {
         setMcrReports(data);
         setTotalPages(totalPages);
       } catch (error) {
+        setLoading(false);
         console.error(error);
       } finally {
         setLoading(false);

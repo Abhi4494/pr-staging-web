@@ -182,13 +182,11 @@ function IndustrialProductsList() {
       );
       setAllProducts(products);
       setDisplayProducts(products);
+      if (products && products.length > 0) setIsloading(false);
     }
 
     if (isLocal) {
       loadProducts();
-      setTimeout(() => {
-        setIsloading(false);
-      }, 500);
     } else {
       setAllProducts(Products);
       setDisplayProducts(Products);

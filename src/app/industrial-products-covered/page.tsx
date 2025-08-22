@@ -15,9 +15,10 @@ import { SearchTermContext } from "@/contexts";
 import SearchSection from "@/components/ui/sections/industrial-products-covered/SearchSection";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 import { useDebounce } from "@/hooks/useDebounce";
-// import { fetchIndustries } from "@/lib/pcr/api";
 import { IS_ENV_LOCAL } from "@/utils/helpers";
 import { loadIndustries } from "@/utils/api.helpers";
+import { PCR_API_PRODUCT_TYPE } from "@/types";
+// import { fetchProducts } from "@/lib/pcr/api";
 
 // Constants
 const DEFAULT_PAGE_SIZE = 12;
@@ -109,7 +110,7 @@ const PRODUCT_BG: CSSProperties = {
 export default function IndustrialProductsCovered() {
   const [searchTerm, setSearchTerm] = useState("");
   const [industryList, setIndustryList] = useState<Industry[]>([]);
-  const [activeIndustry, setActiveIndustry] = useState<string>();
+  const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
   const [products, setProducts] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
@@ -120,17 +121,18 @@ export default function IndustrialProductsCovered() {
     async (
       currentPage: number,
       pageSize: number,
-      industry?: string,
+      industry?: number | null,
       search?: string
     ) => {
       setLoading(true);
 
       const params = new URLSearchParams({
+        product_type: "PCR",
         page: currentPage.toString(),
         pageSize: pageSize.toString(),
       });
 
-      if (industry) params.append("industry", industry);
+      if (industry) params.append("industry", industry.toString());
       if (search) params.append("search", search);
 
       try {
@@ -139,9 +141,24 @@ export default function IndustrialProductsCovered() {
         );
 
         if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
-
         const { data, totalPages } = await res.json();
-        setProducts(data);
+
+        const convertDataToProductTypeData = data
+          .sort(
+            (a: PCR_API_PRODUCT_TYPE, b: PCR_API_PRODUCT_TYPE) =>
+              a.pcr_report_list.length - b.pcr_report_list.length
+          )
+          .map((d: PCR_API_PRODUCT_TYPE) => ({
+            id: d.ProductID,
+            title: d.Name,
+            industryId: d.CategoryID,
+            industryName:
+              industryList.find((i) => i.id === d.CategoryID)?.name || "",
+            description: d.PCReportDescription,
+            url: d.Url,
+            reports: d.pcr_report_list,
+          }));
+        setProducts(convertDataToProductTypeData);
         setTotalPages(totalPages);
       } catch (error) {
         console.error(error);
@@ -166,7 +183,7 @@ export default function IndustrialProductsCovered() {
       }))
     );
 
-    setActiveIndustry(isActive ? name : "");
+    setActiveIndustry(isActive ? id : null);
   };
 
   useEffect(() => {
@@ -174,7 +191,7 @@ export default function IndustrialProductsCovered() {
       loadIndustries().then((res) => setIndustryList(res));
     } else {
       setIndustryList(INDUSTRIES);
-      setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.name || "");
+      setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);
     }
   }, []);
 
@@ -210,7 +227,7 @@ export default function IndustrialProductsCovered() {
                 page={page}
                 totalPages={totalPages}
                 pageSize={pageSize}
-                pageSizeOptions={[12, 25, 50]}
+                pageSizeOptions={[12, 24, 50]}
                 onPageChange={(newPage) => {
                   setLoading(true);
                   setPage(newPage);
