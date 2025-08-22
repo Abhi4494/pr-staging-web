@@ -35,6 +35,8 @@ export type NavLinks = {
   }[];
 };
 
+export type Params = Record<string, string | Date | string[] | number | null>;
+
 // types.ts
 export type ProductDetailsData = {
   productName: string;
@@ -84,10 +86,30 @@ export type PCR_API_PRODUCT_TYPE = {
   CategoryID: number;
   Name: string;
   Url: string;
-  PCReportDescription: string;
+  PCReportDescription: string | null;
   pcr_report_list: {
     PCReportID: number;
     Url: string;
     ShortName: string;
   }[];
 };
+
+export type API_PRODUCT_TYPE = {
+  ProductID: number;
+  CategoryID: number;
+  Name: string;
+  Url: string;
+  PCReportDescription: string | null;
+  pcr_report_list?: {
+    PCReportID: number;
+    Url: string;
+    ShortName: string;
+  }[];
+};
+
+export type Price_Trend_Product_TYPE = {
+  id:number,
+  name:string,
+  link: string,
+  industryId: number,
+}

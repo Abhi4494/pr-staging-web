@@ -38,49 +38,59 @@ function BrowseIndustry({
               examine costs associated with the{" "}
             </p>
           </div>
-          {industryList && industryList.length>0 ?industryList.map(
-            ({ id, name, productCount, icon, alt, isActive }, idx) => {
-              return (
-                <div
-                  key={name}
-                  className={`${
-                    idx === 0 && "xl:col-start-10"
-                  } col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex justify-between ${
-                    isActive ? "bg-dark-purple-1" : "bg-white/33"
-                  } border-2 border-white rounded-xl cursor-pointer`}
-                  onClick={() => onIndustrySelect(id, name, !isActive)}
-                >
-                  <div className="p-2 space-y-2 w-2/3">
-                    <p
+          {industryList && industryList.length > 0 ? (
+            industryList.map(
+              ({ id, name, productCount, icon, alt, isActive }, idx) => {
+                return (
+                  <div
+                    key={name}
+                    className={`${
+                      idx === 0 && "xl:col-start-10"
+                    } col-span-12 sm:col-span-6 lg:col-span-4 xl:col-span-3 flex justify-between ${
+                      isActive ? "bg-dark-purple-1" : "bg-white/33"
+                    } border-2 border-white rounded-xl cursor-pointer`}
+                    onClick={() => onIndustrySelect(id, name, !isActive)}
+                  >
+                    <div className="p-2 space-y-2 w-2/3">
+                      <p
+                        className={`${
+                          isActive ? "text-white" : "text-black-1"
+                        } font-semibold`}
+                      >
+                        {name}
+                      </p>
+                      <p
+                        className={`${
+                          isActive ? "text-gray-5" : "text-gray-6"
+                        }`}
+                      >
+                        {productCount}
+                      </p>
+                    </div>
+                    <div
                       className={`${
-                        isActive ? "text-white" : "text-black-1"
-                      } font-semibold`}
+                        IS_ENV_LOCAL ? "p-2 w-1/3" : " h-[80%] self-end"
+                      }`}
                     >
-                      {name}
-                    </p>
-                    <p
-                      className={`${isActive ? "text-gray-5" : "text-gray-6"}`}
-                    >
-                      {productCount}
-                    </p>
+                      {typeof icon === "string" ? (
+                        <Image
+                          src={icon}
+                          width={500}
+                          height={500}
+                          alt={alt ?? ""}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        icon
+                      )}
+                    </div>
                   </div>
-                  <div className={`${IS_ENV_LOCAL?"p-2 w-1/3":" h-[80%] self-end"}`}>
-                    {typeof icon === "string" ? (
-                      <Image
-                        src={icon}
-                        width={500}
-                        height={500}
-                        alt={alt ?? ""}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      icon
-                    )}
-                  </div>
-                </div>
-              );
-            }
-          ):(<div className="p-4 text-center col-span-full">Loading...</div>)}
+                );
+              }
+            )
+          ) : (
+            <div className="p-4 text-center col-span-full">Loading...</div>
+          )}
         </div>
       </section>
     </>

@@ -1,4 +1,7 @@
-import { fetchIndustries } from "@/lib/pcr/api";
+import { fetchIndustries, fetchProducts } from "@/lib/pcr/api";
+import { API_PRODUCT_TYPE, Params } from "@/types";
+
+const message = "Error Fetching Required Data!!! Please Try Again.";
 
 export async function loadIndustries() {
   const resp = await fetchIndustries();
@@ -24,5 +27,21 @@ export async function loadIndustries() {
 
   if (resp.statusCode === 200) {
     return industryData;
-  }
+  } else return [];
+}
+
+export async function loadProducts(params?: Params) {
+  if (!params) return;
+
+  const resp = await fetchProducts(params as Record<string, string | number>);
+  const products = resp.data.map((product: API_PRODUCT_TYPE) => ({
+    id: product.ProductID,
+    name: product.Name,
+    industryId: product.CategoryID,
+    link: `/${product.Url}`,
+  }));
+
+  if (resp.statusCode === 200 && products.length > 0) {
+    return products;
+  } else return message;
 }
