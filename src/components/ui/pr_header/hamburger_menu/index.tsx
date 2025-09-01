@@ -1,217 +1,219 @@
 import React, { useState } from "react";
 import HoverMenu from "../hover_menu";
 import Link from "next/link";
+import { NavLinks } from "@/types";
 
 interface HamburgerMenuProps {
   onToggle?: (open: boolean) => void;
+  navLinks: NavLinks[];
 }
 
-const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ onToggle }) => {
+const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ onToggle, navLinks }) => {
   const [open, setOpen] = useState(false);
 
-  const navLinks = [
-    {
-      label: "Procurement Digital Tools",
-      menuItems: [
-        {
-          label: "Plant Project Report",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Dashboard & Subscription",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Prefeasibility Reports",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Price Trends",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-      ],
-    },
-    {
-      label: "Industries",
-      menuItems: [
-        {
-          label: "Agriculture, Farming and Commodity",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Chemicals",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Machinery, Electronics and Durables",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Energy Metals and Minerals",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Packaging",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Flavors and Fragnances",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Food and Beverages",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Operating Costs, Logistics and Utilities",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Healthcare",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-      ],
-    },
-    {
-      label: "Services",
-      menuItems: [
-        {
-          label: "Market Intelligence",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Category Insights",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Procurement Analytics",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Supply Chain Intelligence",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-      ],
-    },
-    {
-      label: "Market Insights",
-      menuItems: [
-        {
-          label: "Blogs",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "News & Articles",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "FAQs",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Discussion Forum",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-      ],
-    },
-    {
-      label: "Solutions",
-      menuItems: [
-        {
-          label: "Plant Project Report",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-      ],
-    },
-  ];
+  // const navLinks = [
+  //   {
+  //     label: "Procurement Digital Tools",
+  //     menuItems: [
+  //       {
+  //         label: "Plant Project Report",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Dashboard & Subscription",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Prefeasibility Reports",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Price Trends",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //     ],
+  //   },
+  //   {
+  //     label: "Industries",
+  //     menuItems: [
+  //       {
+  //         label: "Agriculture, Farming and Commodity",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Chemicals",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Machinery, Electronics and Durables",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Energy Metals and Minerals",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Packaging",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Flavors and Fragnances",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Food and Beverages",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Operating Costs, Logistics and Utilities",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Healthcare",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //     ],
+  //   },
+  //   {
+  //     label: "Services",
+  //     menuItems: [
+  //       {
+  //         label: "Market Intelligence",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Category Insights",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Procurement Analytics",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Supply Chain Intelligence",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //     ],
+  //   },
+  //   {
+  //     label: "Market Insights",
+  //     menuItems: [
+  //       {
+  //         label: "Blogs",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "News & Articles",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "FAQs",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //       {
+  //         label: "Discussion Forum",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //     ],
+  //   },
+  //   {
+  //     label: "Solutions",
+  //     menuItems: [
+  //       {
+  //         label: "Plant Project Report",
+  //         link: "/procurement-digital-tools",
+  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+  //           e.preventDefault();
+  //           console.log("clicked");
+  //         },
+  //       },
+  //     ],
+  //   },
+  // ];
 
   const handleToggle = () => {
     setOpen((prev) => {

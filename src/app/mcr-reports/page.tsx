@@ -1,7 +1,7 @@
 "use client";
 
 import OurClients from "@/components/ui/sections/pcr/OurClientsPcr";
-import BrowseIndustry from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
+import BrowseIndustry, { Industry } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import MCRReportsBanner from "@/components/ui/sections/mcr-reports/Banner";
 import SearchSection from "@/components/ui/sections/mcr-reports/SearchSection";
 import { CSSProperties, useEffect, useState } from "react";
@@ -10,6 +10,8 @@ import MethodologySection from "@/components/ui/sections/industrial-products-cov
 import MCRReportsList from "@/components/ui/sections/mcr-reports/ReportsList";
 import { useDebounce } from "@/hooks/useDebounce";
 import CustomPagination from "@/components/ui/common/CustomPagination";
+import { IS_ENV_LOCAL } from "@/utils/helpers";
+import { loadIndustries } from "@/utils/api.helpers";
 
 //Constants
 const DEFAULT_PAGE_SIZE = 12;
@@ -100,10 +102,9 @@ const INDUSTRY_BG: CSSProperties = {
 
 function MCRReports() {
   const [searchTerm, setSearchTerm] = useState("");
-  const [industryList, setIndustryList] = useState(INDUSTRIES);
-  const [activeIndustry, setActiveIndustry] = useState(
-    INDUSTRIES.find((i) => i.isActive)?.name || ""
-  );
+  const [industryList, setIndustryList] = useState<Industry[]>([]);
+  const [activeIndustry, setActiveIndustry] = useState<string>("");
+  // INDUSTRIES.find((i) => i.isActive)?.name || ""
 
   const [mcrReports, setMcrReports] = useState([]);
   const [page, setPage] = useState(1);
@@ -126,7 +127,6 @@ function MCRReports() {
       });
 
       if (industry) params.append("industry", industry);
-      // if (search) params.append("search", search);
 
       try {
         const res = await fetch(`/api/mcr-report-list?${params.toString()}`);
@@ -137,6 +137,7 @@ function MCRReports() {
         setMcrReports(data);
         setTotalPages(totalPages);
       } catch (error) {
+        setLoading(false);
         console.error(error);
       } finally {
         setLoading(false);
@@ -161,6 +162,15 @@ function MCRReports() {
 
     setActiveIndustry(isActive ? name : "");
   };
+
+  useEffect(() => {
+    if (IS_ENV_LOCAL) {
+      loadIndustries().then((res) => setIndustryList(res));
+    } else {
+      setIndustryList(INDUSTRIES);
+      setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.name || "");
+    }
+  }, []);
 
   useEffect(() => {
     fetchProductList(page, pageSize, activeIndustry);

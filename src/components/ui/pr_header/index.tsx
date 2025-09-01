@@ -13,11 +13,7 @@ function PR_Header() {
       menuItems: [
         {
           label: "Plant Project Report",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          link: "mcr",
         },
         {
           label: "Dashboard & Subscription",
@@ -29,19 +25,12 @@ function PR_Header() {
         },
         {
           label: "Prefeasibility Reports",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          // link: "/procurement-digital-tools",
+          link: "pcr",
         },
         {
           label: "Price Trends",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          link: "price-trends",
         },
       ],
     },
@@ -218,6 +207,7 @@ function PR_Header() {
             {/* hamburger menu */}
             <div className="hamburger-menu hidden desk-sm:block ">
               <HamburgerMenu
+              navLinks={navLinks}
                 onToggle={(open: boolean) => {
                   console.log(open);
                 }}
