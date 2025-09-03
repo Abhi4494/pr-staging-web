@@ -14,6 +14,7 @@ type Props = {
 };
 
 function BlogList({ blogList, page, pageSize, totalPages, handlePageChange, handlePageSizeChange }: Props) {
+  // console.log(blogList,"blog")
   return (
     <>
       <section>

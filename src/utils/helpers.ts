@@ -1,4 +1,4 @@
-import { PCR_API_PRODUCT_TYPE } from "@/types";
+import { API_BLOG_TYPE, PCR_API_PRODUCT_TYPE } from "@/types";
 
 export function groupByChunk<T>(items: T[], chunkSize: number): T[][] {
   const grouped: T[][] = [];
@@ -27,4 +27,20 @@ export function convertDataToProductTypeData(data: PCR_API_PRODUCT_TYPE[]) {
           }))
         : [],
   }));
+}
+
+export function convertDataToBlogList(data: API_BLOG_TYPE[]) {
+  const convertedData = data.map((d: API_BLOG_TYPE) => {
+    // console.log(d, "d");
+    return {
+      id: d.BlogID,
+      headline: d.Title,
+      content: d.ShortDescription,
+      date: d.PublishedDate,
+      // blogBgImage: `/blog-listing/blog-${Math.floor(i % 7)}.webp`,
+      blogBgImage: d.CardImage,
+      Url: d.Url
+    };
+  });
+  return convertedData;
 }

@@ -128,5 +128,14 @@ export type MCR_Report_Type = {
   ImageAltTag: null;
   price: string;
   discount_percent: string;
-}
+};
 
+export type API_BLOG_TYPE = {
+  BlogID: number;
+  Title: string;
+  Url: string;
+  ShortDescription: string;
+  PublishedDate: string;
+  CardImage: string;
+  BannerImage: string;
+};

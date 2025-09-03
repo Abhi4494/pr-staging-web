@@ -1,4 +1,4 @@
-"use client";
+// "use client";
 
 import React from "react";
 import BlogDetailBanner from "@/components/ui/sections/blog-detail/Banner";
@@ -8,8 +8,11 @@ import Tags from "@/components/ui/sections/blog-detail/Tags";
 import ContactUs from "@/components/ui/sections/blog-detail/ContactUs";
 import Icon from "@/components/svgs";
 import LeaveAComment from "@/components/ui/sections/blog-detail/LeaveAComment";
-import Comments, { Comment } from "@/components/ui/sections/blog-detail/Comments";
+import Comments, {
+  Comment,
+} from "@/components/ui/sections/blog-detail/Comments";
 import OtherBlogs from "@/components/ui/sections/blog-detail/OtherBlogs";
+import { BlogContent } from "../blog-listings/page";
 
 const blogCardGradient = "linear-gradient(90deg, #FFF 33.98%, #EAEEFE 83.54%)";
 const blogIdGradient = "linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%)";
@@ -261,19 +264,19 @@ const DUMMYBLOGCONTENT = (
   </>
 );
 
-const COMMENTS:Comment[] = [
-//   {
-//     id: "1",
-//     name: "John Doe",
-//     date: "2023-10-01",
-//     comment: "This is a great article on market research!",
-//     },
-//     {
-//     id: "2",
-//     name: "Jane Smith",
-//     date: "2023-10-02",
-//     comment: "I found the section on primary market research very insightful.",
-//   }, 
+const COMMENTS: Comment[] = [
+  //   {
+  //     id: "1",
+  //     name: "John Doe",
+  //     date: "2023-10-01",
+  //     comment: "This is a great article on market research!",
+  //     },
+  //     {
+  //     id: "2",
+  //     name: "Jane Smith",
+  //     date: "2023-10-02",
+  //     comment: "I found the section on primary market research very insightful.",
+  //   },
 ];
 
 function BlogDetail() {
@@ -296,77 +299,77 @@ function BlogDetail() {
           <section className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
             <div className="col-span-full xl:col-span-8 lg:col-span-8 space-y-4 w-full">
               <Image
-            src={DUMMYBLOGDETAIL.mainImage}
-            width={500}
-            height={500}
-            alt="Blog Detail Image"
-            className="w-full h-auto object-cover rounded"
+                src={DUMMYBLOGDETAIL.mainImage}
+                width={500}
+                height={500}
+                alt="Blog Detail Image"
+                className="w-full h-auto object-cover rounded"
               />
               <div className="flex  justify-between items-center">
-            <div className="flex flex-col md:flex-row gap-4 md:divide-x divide-gray-5 text-black-1">
-              <div className="flex items-center gap-1 pr-4">
-                <Icon name="clock1" />
-                {formattedDate}
-              </div>
-              <div className="flex items-center gap-1 pr-4">
-                <Icon name="comment" />
-                {DUMMYBLOGDETAIL.comments.length}
-              </div>
-              <div className="flex items-center gap-1 pr-4">
-                <Icon name="share" />
-                Share
-              </div>
-              <div className="flex items-center gap-1 ">
-                <Icon name="print" />
-                Print
-              </div>
-            </div>
-            <div className="flex flex-col md:flex-row gap-3">
-              <button className="w-full">
-                <Image
-                  className="w-6 h-6"
-                  src={"/blog-detail/facebook-logo.webp"}
-                  alt="facebook logo"
-                  width={500}
-                  height={500}
-                />
-              </button>
-              <button className="w-full">
-                <Image
-                  className="w-full h-full"
-                  src={"/blog-detail/twitter-logo-2.webp"}
-                  alt="twitter logo"
-                  width={500}
-                  height={500}
-                />
-              </button>
-              <button className="w-full">
-                <Image
-                  className="w-full h-full"
-                  src={"/blog-detail/linkedin-logo.webp"}
-                  alt="linkedin logo"
-                  width={500}
-                  height={500}
-                />
-              </button>
-              <button className="w-full">
-                <Image
-                  className="w-6 h-6"
-                  src={"/blog-detail/whatsapp-logo.webp"}
-                  alt="whatsapp logo"
-                  width={500}
-                  height={500}
-                />
-              </button>
-            </div>
+                <div className="flex flex-col md:flex-row gap-4 md:divide-x divide-gray-5 text-black-1">
+                  <div className="flex items-center gap-1 pr-4">
+                    <Icon name="clock1" />
+                    {formattedDate}
+                  </div>
+                  <div className="flex items-center gap-1 pr-4">
+                    <Icon name="comment" />
+                    {DUMMYBLOGDETAIL.comments.length}
+                  </div>
+                  <div className="flex items-center gap-1 pr-4">
+                    <Icon name="share" />
+                    Share
+                  </div>
+                  <div className="flex items-center gap-1 ">
+                    <Icon name="print" />
+                    Print
+                  </div>
+                </div>
+                <div className="flex flex-col md:flex-row gap-3">
+                  <button className="w-full">
+                    <Image
+                      className="w-6 h-6"
+                      src={"/blog-detail/facebook-logo.webp"}
+                      alt="facebook logo"
+                      width={500}
+                      height={500}
+                    />
+                  </button>
+                  <button className="w-full">
+                    <Image
+                      className="w-full h-full"
+                      src={"/blog-detail/twitter-logo-2.webp"}
+                      alt="twitter logo"
+                      width={500}
+                      height={500}
+                    />
+                  </button>
+                  <button className="w-full">
+                    <Image
+                      className="w-full h-full"
+                      src={"/blog-detail/linkedin-logo.webp"}
+                      alt="linkedin logo"
+                      width={500}
+                      height={500}
+                    />
+                  </button>
+                  <button className="w-full">
+                    <Image
+                      className="w-6 h-6"
+                      src={"/blog-detail/whatsapp-logo.webp"}
+                      alt="whatsapp logo"
+                      width={500}
+                      height={500}
+                    />
+                  </button>
+                </div>
               </div>
               <div>{DUMMYBLOGCONTENT}</div>
             </div>
             <div className="col-span-full xl:col-span-4 lg:col-span-4">
               <div className="sticky top-0 space-y-4">
-            <RelatedBlogs relatedBlogs={RELATEDBLOGS} />
-            {TAGS && TAGS.length !== 0 && <Tags tags={TAGS} />}
-            <ContactUs />
+                <RelatedBlogs relatedBlogs={RELATEDBLOGS as BlogContent[]} />
+                {TAGS && TAGS.length !== 0 && <Tags tags={TAGS} />}
+                <ContactUs />
               </div>
             </div>
           </section>
@@ -415,7 +418,7 @@ function BlogDetail() {
           </div>
           <LeaveAComment />
           <Comments comment={COMMENTS} />
-          <OtherBlogs blogs={OTHERBLOGS} />
+          <OtherBlogs blogs={OTHERBLOGS as BlogContent[]} />
         </div>
       </div>
     </>

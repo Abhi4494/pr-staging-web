@@ -26,3 +26,12 @@ export async function fetchPostIndustries() {
     return err;
   }
 }
+
+export async function fetchTestimonials() {
+  try {
+    const response = await prLocalClientApi.get(`master/testimonial/list`);
+    return response.data;
+  } catch (err) {
+    return { statusCode: 200, message: "Error fetching Tetimonials", err: err };
+  }
+}
