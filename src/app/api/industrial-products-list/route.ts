@@ -1,19 +1,20 @@
 import prLocalClientApi from "@/lib/axios/prLocalClientApi";
 
-export async function GET(req: Request) {
+export async function POST(req: Request) {
   const { searchParams } = new URL(req.url);
+  const bodyData = await req.json();
 
   const currentPage = Math.max(1, Number(searchParams.get("page")) || 1);
   const itemsPerPage = Math.max(1, Number(searchParams.get("pageSize")) || 12);
-  const selectedIndustry = searchParams.get("industry");
-  const searchQuery = searchParams.get("search")?.toLowerCase();
+  // const selectedIndustry = searchParams.get("industry");
+  // const searchQuery = searchParams.get("search")?.toLowerCase();
 
   try {
-    const resp = await prLocalClientApi("master/products", {
+    const resp = await prLocalClientApi.post("product/list", bodyData, {
       params: {
-        product_type: "PCR",
-        category_id: selectedIndustry,
-        search_text: searchQuery,
+        // product_type: "PCR",
+        // category_id: selectedIndustry,
+        // search_text: searchQuery,
         page: currentPage,
         limit: itemsPerPage,
       },
@@ -30,7 +31,6 @@ export async function GET(req: Request) {
       data: productsList,
     } = productData;
 
-    
     return new Response(
       JSON.stringify({
         status: statusCode,
@@ -53,7 +53,7 @@ export async function GET(req: Request) {
           typeof err === "object" && err !== null && "message" in err
             ? (err as { message?: string }).message
             : "Unknown error",
-          }),
+      }),
       {
         status:
           typeof err === "object" && err !== null && "status" in err
@@ -64,8 +64,6 @@ export async function GET(req: Request) {
     );
   }
 }
-
-
 
 // // industries
 // const industryList = [

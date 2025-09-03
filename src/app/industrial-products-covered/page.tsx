@@ -127,17 +127,28 @@ export default function IndustrialProductsCovered() {
       setLoading(true);
 
       const params = new URLSearchParams({
-        product_type: "PCR",
+        // product_type: "PCR",
         page: currentPage.toString(),
         pageSize: pageSize.toString(),
       });
 
-      if (industry) params.append("industry", industry.toString());
-      if (search) params.append("search", search);
+      // if (industry) params.append("industry", industry.toString());
+      // if (search) params.append("search", search);
 
       try {
         const res = await fetch(
-          `/api/industrial-products-list?${params.toString()}`
+          `/api/industrial-products-list?${params.toString()}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              product_type: "PCR",
+              category_id: industry ?? "",
+              search_text:search,
+            }),
+          }
         );
 
         if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);

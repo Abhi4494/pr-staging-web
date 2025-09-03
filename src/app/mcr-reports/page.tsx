@@ -1,7 +1,9 @@
 "use client";
 
 import OurClients from "@/components/ui/sections/pcr/OurClientsPcr";
-import BrowseIndustry, { Industry } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
+import BrowseIndustry, {
+  Industry,
+} from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import MCRReportsBanner from "@/components/ui/sections/mcr-reports/Banner";
 import SearchSection from "@/components/ui/sections/mcr-reports/SearchSection";
 import { CSSProperties, useEffect, useState } from "react";
@@ -12,6 +14,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 import { IS_ENV_LOCAL } from "@/utils/helpers";
 import { loadIndustries } from "@/utils/api.helpers";
+import { MCR_Report_Type } from "@/types";
 
 //Constants
 const DEFAULT_PAGE_SIZE = 12;
@@ -103,7 +106,7 @@ const INDUSTRY_BG: CSSProperties = {
 function MCRReports() {
   const [searchTerm, setSearchTerm] = useState("");
   const [industryList, setIndustryList] = useState<Industry[]>([]);
-  const [activeIndustry, setActiveIndustry] = useState<string>("");
+  const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
   // INDUSTRIES.find((i) => i.isActive)?.name || ""
 
   const [mcrReports, setMcrReports] = useState([]);
@@ -116,7 +119,7 @@ function MCRReports() {
     async (
       currentPage: number,
       pageSize: number,
-      industry?: string
+      industry: number | null
       // search?: string
     ) => {
       setLoading(true);
@@ -126,15 +129,41 @@ function MCRReports() {
         pageSize: pageSize.toString(),
       });
 
-      if (industry) params.append("industry", industry);
+      // if (industry) params.append("industry", industry);
 
       try {
-        const res = await fetch(`/api/mcr-report-list?${params.toString()}`);
+        const res = await fetch(`/api/mcr-report-list?${params.toString()}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            category_id: industry ?? "",
+            search_text: "",
+          }),
+        });
 
         if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
-
         const { data, totalPages } = await res.json();
-        setMcrReports(data);
+
+        const convertDataToMCRReportTypeData = data.map(
+          (d: MCR_Report_Type) => {
+            return {
+              id: d.ReportId,
+              image: d.Image,
+              title: d.Title,
+              discount: Number(d.discount_percent),
+              Url:d.Url,
+              price: d.price,
+              description: {
+                headline: d.ShortTitle,
+                summary: d.ShortDescription,
+              },
+            };
+          }
+        );
+
+        setMcrReports(convertDataToMCRReportTypeData);
         setTotalPages(totalPages);
       } catch (error) {
         setLoading(false);
@@ -160,7 +189,7 @@ function MCRReports() {
       }))
     );
 
-    setActiveIndustry(isActive ? name : "");
+    setActiveIndustry(isActive ? id : null);
   };
 
   useEffect(() => {
@@ -168,13 +197,15 @@ function MCRReports() {
       loadIndustries().then((res) => setIndustryList(res));
     } else {
       setIndustryList(INDUSTRIES);
-      setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.name || "");
+      setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);
     }
   }, []);
 
   useEffect(() => {
     fetchProductList(page, pageSize, activeIndustry);
   }, [page, pageSize, activeIndustry, fetchProductList]);
+
+  console.log(mcrReports, "fwsd");
 
   return (
     <>

@@ -22,7 +22,7 @@ function ProductsListSection({
         <div className="bg-white rounded-t-4xl border border-gray-4 ">
           <div className="m-4 sm:m-8 mb-0 p-2 sm:p-6 rounded-lg industrial-product-list-gradient">
             {!isLoading ? (
-              <div className="grid grid-col-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-3 p-4 rounded-lg max-h-screen overflow-scroll scrollbar-hide">
+              <div className="grid grid-col-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 p-4 rounded-lg max-h-screen overflow-scroll scrollbar-hide">
                 {productList && productList.length > 0 ? (
                   productList.map((product) => {
                     // const noOfProducts = Products.length;

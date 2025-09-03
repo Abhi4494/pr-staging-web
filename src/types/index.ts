@@ -35,7 +35,11 @@ export type NavLinks = {
   }[];
 };
 
-export type Params = Record<string, string | Date | string[] | number | null>;
+export type ApiParams = Record<
+  string,
+  string | Date | string[] | number | null
+>;
+export type ApiBody = Record<string, string | Date | string[] | number | null>;
 
 // types.ts
 export type ProductDetailsData = {
@@ -108,8 +112,21 @@ export type API_PRODUCT_TYPE = {
 };
 
 export type Price_Trend_Product_TYPE = {
-  id:number,
-  name:string,
-  link: string,
-  industryId: number,
+  id: number;
+  name: string;
+  link: string;
+  industryId: number;
+};
+
+export type MCR_Report_Type = {
+  ReportId: number;
+  Title: string;
+  Url: string;
+  ShortTitle: string;
+  ShortDescription: string;
+  Image: string;
+  ImageAltTag: null;
+  price: string;
+  discount_percent: string;
 }
+

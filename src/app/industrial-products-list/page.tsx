@@ -6,7 +6,8 @@ import ProductListSection from "@/components/ui/sections/industrial-products-lis
 import { useDebounce } from "@/hooks/useDebounce";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { fetchProducts } from "@/lib/pcr/api";
+// import { fetchProducts } from "@/lib/pcr/api";
+import { fetchPostProducts } from "@/lib/common/api";
 
 type Product = {
   id: number;
@@ -164,15 +165,20 @@ function IndustrialProductsList() {
 
   useEffect(() => {
     const apiParams = {
-      product_type: "PCR",
+      // product_type: "PCR",
+      page:1,
       limit: 1000,
     };
+    const apiBody = {
+      product_type: "PCR",
+    }
     setIsloading(true);
 
     const isLocal = process.env.NEXT_PUBLIC_ENV === "development";
 
     async function loadProducts() {
-      const resp = await fetchProducts(apiParams);
+      // const resp = await fetchProducts(apiParams);
+      const resp = await fetchPostProducts(apiParams, apiBody);
       const products = resp.data.map(
         (product: { ProductID: string; Name: string; Url: string }) => ({
           id: product.ProductID,
