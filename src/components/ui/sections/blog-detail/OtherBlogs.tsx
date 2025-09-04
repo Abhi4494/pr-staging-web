@@ -1,3 +1,5 @@
+"use client";
+
 import { BlogContent } from "@/app/blog-listings/page";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";

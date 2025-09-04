@@ -12,18 +12,29 @@ const ProductSearch = () => {
   const [loading, setLoading] = React.useState(false);
   const [displayContactUs, setDisplayContactUs] = React.useState("");
 
-  const fetchProductsList = useDebounce(async () => {
+  const fetchProductsList = useDebounce(async (query: string) => {
     setProducts([]);
     const params = new URLSearchParams();
-    if (searchTerm) params.append("search", searchTerm);
+    // if (searchTerm) params.append("search", searchTerm);
     try {
       const resp = await fetch(
-        `/api/industrial-products-list?${params.toString()}`
+        `/api/industrial-products-list?${params.toString()}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            product_type: "PCR",
+            category_id: "",
+            search_text: query,
+          }),
+        }
       );
       const { data } = await resp.json();
       if (data && data.length > 0) {
         const productsList = convertDataToProductTypeData(data);
-        setProducts(productsList);
+        setProducts(productsList as Product[]);
         setLoading(false);
         setDisplayContactUs("hide");
       } else setDisplayContactUs("show");
@@ -37,12 +48,12 @@ const ProductSearch = () => {
 
   //   console.log(products,"vc");
 
-  function handleFocus(focus: boolean) {
-    if (!focus) {
-      setLoading(false);
-      setProducts([]);
-    }
-  }
+  // function handleFocus(focus: boolean) {
+  //   // if (!focus) {
+  //   //   setLoading(false);
+  //   //   setProducts([]);
+  //   // }
+  // }
 
   return (
     <section className="mb-0">
@@ -60,12 +71,12 @@ const ProductSearch = () => {
                 placeholder="Search for Products"
                 className="w-full outline-none pr-4"
                 onChange={(e) => {
-                    setLoading(true);
+                  setLoading(true);
                   setSearchTerm(e.target.value);
-                  fetchProductsList();
+                  fetchProductsList(e.target.value);
                 }}
-                onFocus={() => handleFocus(true)}
-                onBlur={() => handleFocus(false)}
+                // onFocus={() => handleFocus(true)}
+                // onBlur={() => handleFocus(false)}
               />
               <button className="bg-purple-1 text-white px-8 py-3 rounded-xl hover:bg-purple-2 transition md:w-[150px]">
                 Search
@@ -78,7 +89,7 @@ const ProductSearch = () => {
             >
               {searchTerm !== "" && (
                 <div
-                  className={`min-h-10 max-h-60 shadow-sm rounded-b-xl ${
+                  className={`max-h-60 shadow-sm rounded-b-xl ${
                     loading ? "bg-gray-2" : "bg-white"
                   } translate-y-3 space-y-2 overflow-y-auto`}
                 >
@@ -97,7 +108,7 @@ const ProductSearch = () => {
                         );
                       })
                     ) : (
-                     displayContactUs==="show" && (
+                      displayContactUs === "show" && (
                         <div className="py-6 px-4 max-h-60 shadow-sm rounded-b-xl translate-y-3">
                           No Products Found!!!{" "}
                           <Link
@@ -123,7 +134,8 @@ const ProductSearch = () => {
             href={"/industrial-products-covered"}
             className="flex items-center justify-center w-full sm:w-[250px] h-[58px] border border-indigo-400 text-indigo-700 rounded-xl hover:bg-indigo-50 transition"
           >
-            View All Reports
+            {/* View All Reports */}
+            View All Products
           </Link>
           {/* <button className="w-[150px] h-[58px] border border-indigo-400 text-indigo-700 rounded-xl hover:bg-indigo-50 transition text-md ">
                         Contact Us

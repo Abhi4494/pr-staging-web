@@ -778,13 +778,19 @@ function PriceTrendCoverage() {
 
   useEffect(() => {
     const ApiParams = {
-      product_type: "price-trend",
+      // product_type: "price-trend",
+      page: 1,
       limit: 1000,
+    };
+    const apiBody = {
+      product_type: "price-trend",
+      category_id: "",
+      search_text: "",
     };
     setLoading(true);
 
     if (IS_ENV_LOCAL) {
-      loadProducts(ApiParams).then((res) => {
+      loadProducts(apiBody, ApiParams).then((res) => {
         setDisplayProductList(res);
         setProductList(res);
         if (res && res.length > 0) setLoading(false);
