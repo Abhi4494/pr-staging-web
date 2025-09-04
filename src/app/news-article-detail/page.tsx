@@ -19,6 +19,7 @@ const RELATEDBLOGS = [
       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
     date: "2023-10-01",
     blogBgImage: "/news-article/blog-card.webp",
+    Url: "/blog/1",
   },
   {
     id: 2,
@@ -27,6 +28,7 @@ const RELATEDBLOGS = [
       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
     date: "2023-10-01",
     blogBgImage: "/news-article/blog-card.webp",
+    Url: "/blog/2",
   },
   {
     id: 3,
@@ -35,6 +37,7 @@ const RELATEDBLOGS = [
       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
     date: "2023-10-01",
     blogBgImage: "/news-article/blog-card.webp",
+    Url: "/blog/3",
   },
   {
     id: 4,
@@ -43,6 +46,7 @@ const RELATEDBLOGS = [
       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
     date: "2023-10-01",
     blogBgImage: "/news-article/blog-card.webp",
+    Url: "/blog/4",
   },
 ];
 
@@ -126,7 +130,7 @@ const DUMMYBLOGDETAIL = {
  
   <p class="mb-4">
     Interestingly, this has paradoxically made gold more appealing as a hedge against potential policy mistakes or economic downturns. On top of that, when the U.S. dollar weakens as it has done occasionally, gold becomes cheaper for buyers using other currencies, creating another reason for prices to rise.</p>
-    
+
     <p class="mb-4">
     Market sentiment remains cautious, with every price dip viewed as a buying opportunity rather than a sign of declining demand.</p>
 
