@@ -12,10 +12,12 @@ import Comments, {
   Comment,
 } from "@/components/ui/sections/blog-detail/Comments";
 import OtherBlogs from "@/components/ui/sections/blog-detail/OtherBlogs";
-import { BlogContent } from "../blog-listings/page";
+import { BlogContent } from "../../blog-listings/page";
+import { fetchBlogDetails } from "@/lib/blog-detail/api";
 
 const blogCardGradient = "linear-gradient(90deg, #FFF 33.98%, #EAEEFE 83.54%)";
 const blogIdGradient = "linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%)";
+import "./style.css";
 
 const RELATEDBLOGS = [
   {
@@ -256,13 +258,13 @@ const DUMMYBLOGDETAIL = {
   `,
 };
 
-const DUMMYBLOGCONTENT = (
-  <>
-    <div>
-      <div dangerouslySetInnerHTML={{ __html: DUMMYBLOGDETAIL.content }} />
-    </div>
-  </>
-);
+// const DUMMYBLOGCONTENT = (
+//   <>
+//     <div>
+//       <div dangerouslySetInnerHTML={{ __html: DUMMYBLOGDETAIL.content }} />
+//     </div>
+//   </>
+// );
 
 const COMMENTS: Comment[] = [
   //   {
@@ -279,8 +281,27 @@ const COMMENTS: Comment[] = [
   //   },
 ];
 
-function BlogDetail() {
+function BLOGCONTENT({ content }: { content: string }) {
+  return (
+    <>
+      <div className="blog-content">
+        <div className="space-y-4" dangerouslySetInnerHTML={{ __html: content }} />
+      </div>
+    </>
+  );
+}
+
+async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   // const [blogDetail, setBlogDetail] = React.useState(DUMMYBLOGDETAIL);
+  const { slug } = await params;
+  // console.log(slug,"slug")
+
+  const response = await fetchBlogDetails(slug);
+
+  if (response.statusCode === 200) {
+    const blogDetail = response.data;
+    console.log(blogDetail, "ser");
+  }
 
   const formattedDate = new Date(DUMMYBLOGDETAIL.date).toLocaleDateString(
     "en-US",
@@ -363,7 +384,10 @@ function BlogDetail() {
                   </button>
                 </div>
               </div>
-              <div>{DUMMYBLOGCONTENT}</div>
+              {/* <div>{DUMMYBLOGCONTENT}</div> */}
+              <div>
+                <BLOGCONTENT content={response.data.Description} />
+              </div>
             </div>
             <div className="col-span-full xl:col-span-4 lg:col-span-4">
               <div className="sticky top-0 space-y-4">

@@ -47,7 +47,7 @@ const HoverMenu: React.FC<HoverMenuProps> = ({ label, menuItems }) => {
       <button className="nav-item-btn mb-2">{label}</button>
       {true && (
         <ul
-          className={`nav-item-menu transition-all duration-400 ${
+          className={`bg-white nav-item-menu transition-all duration-400 ${
             open ? "desk-sm:h-[100%] py-2" : "h-0 py-0 overflow-hidden"
           }`}
         >

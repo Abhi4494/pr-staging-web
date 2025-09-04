@@ -32,7 +32,7 @@
 }
 
 .nav-item-menu {
-  @apply absolute min-w-[100%] top-[80px] left-0 bg-white m-0 list-none z-1 shadow-nav-item-menu;
+  @apply absolute min-w-[100%] top-[80px] left-0 bg-white m-0 list-none z-2 shadow-nav-item-menu;
 }
 
 .nav-item-menu {
