@@ -146,7 +146,7 @@ export default function IndustrialProductsCovered() {
             body: JSON.stringify({
               product_type: "PCR",
               category_id: industry ?? "",
-              search_text:search,
+              search_text: search,
             }),
           }
         );
@@ -199,7 +199,17 @@ export default function IndustrialProductsCovered() {
 
   useEffect(() => {
     if (IS_ENV_LOCAL) {
-      loadIndustries().then((res) => setIndustryList(res));
+      loadIndustries()
+        .then((res) => {
+          setIndustryList(res);
+          setActiveIndustry(
+            res.find((r: { isActive: boolean }) => r.isActive)?.id || null
+          );
+        })
+        .catch(() => {
+          setIndustryList(INDUSTRIES);
+          setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);
+        });
     } else {
       setIndustryList(INDUSTRIES);
       setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);

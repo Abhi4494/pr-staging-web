@@ -14,7 +14,10 @@ const ProductSearch = () => {
 
   const fetchProductsList = useDebounce(async (query: string) => {
     setProducts([]);
-    const params = new URLSearchParams();
+    const params = new URLSearchParams({
+      page: "1",
+      pageSize: "50",
+    });
     // if (searchTerm) params.append("search", searchTerm);
     try {
       const resp = await fetch(
@@ -44,16 +47,7 @@ const ProductSearch = () => {
     } finally {
       setLoading(false);
     }
-  }, 500);
-
-  //   console.log(products,"vc");
-
-  // function handleFocus(focus: boolean) {
-  //   // if (!focus) {
-  //   //   setLoading(false);
-  //   //   setProducts([]);
-  //   // }
-  // }
+  }, 100);
 
   return (
     <section className="mb-0">
@@ -75,32 +69,35 @@ const ProductSearch = () => {
                   setSearchTerm(e.target.value);
                   fetchProductsList(e.target.value);
                 }}
-                // onFocus={() => handleFocus(true)}
-                // onBlur={() => handleFocus(false)}
               />
               <button className="bg-purple-1 text-white px-8 py-3 rounded-xl hover:bg-purple-2 transition md:w-[150px]">
                 Search
               </button>
             </div>
             <div
-              className={`absolute z-11 w-full max-h-60 -translate-y-2 ${
+              className={`absolute z-11 w-full -translate-y-2 ${
                 loading ? "bg-gray-2" : "bg-white"
               } rounded-b-xl`}
             >
-              {searchTerm !== "" && (
+              {/* {searchTerm !== "" && ( */}
+              {true && (
                 <div
-                  className={`max-h-60 shadow-sm rounded-b-xl ${
+                  className={`shadow-sm rounded-b-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center ${
+                    displayContactUs !== "show"
+                      ? "max-h-60 translate-y-3 space-y-2 overflow-y-auto"
+                      : ""
+                  }  ${
                     loading ? "bg-gray-2" : "bg-white"
-                  } translate-y-3 space-y-2 overflow-y-auto`}
+                  }`}
                 >
                   {!loading ? (
                     products && products.length > 0 ? (
                       products.map((product) => {
                         return (
-                          <div key={product.id}>
+                          <div key={product.id} className="">
                             <Link
                               href={`${product.url}`}
-                              className="block w-full px-4 py-1 hover:bg-white/15"
+                              className="block w-fit px-4 py-1 hover:bg-white/15"
                             >
                               {product.title}
                             </Link>
@@ -109,7 +106,7 @@ const ProductSearch = () => {
                       })
                     ) : (
                       displayContactUs === "show" && (
-                        <div className="py-6 px-4 max-h-60 shadow-sm rounded-b-xl translate-y-3">
+                        <div className="pt-4 pb-6 px-4 shadow-sm rounded-b-xl translate-y-3">
                           No Products Found!!!{" "}
                           <Link
                             href={"/contact-us"}
@@ -121,7 +118,7 @@ const ProductSearch = () => {
                       )
                     )
                   ) : (
-                    <div className="flex items-center justify-center w-full h-19">
+                    <div className="col-span-full flex items-center justify-center w-full h-19">
                       Loading...
                     </div>
                   )}
