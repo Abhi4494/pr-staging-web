@@ -38,6 +38,10 @@ type Props = {
   // products1: Product1[];
 };
 
+const isReportsPresent = (reports: Report[] | string): reports is Report[] => {
+  return Array.isArray(reports) && reports.length > 0;
+};
+
 export default function ProductList({ products, style }: Props) {
   return (
     <section className="">
@@ -59,7 +63,7 @@ export default function ProductList({ products, style }: Props) {
                       href={`/${product.url}`}
                       className="text-purple-1 rounded-lg border border-purple-1 bg-white hover:bg-white/37 px-3 py-1"
                     >
-                      View All
+                      {isReportsPresent(product.reports) ? "View All" : "View"}
                     </Link>
                   </div>
                   <ul className="text-sm text-gray-700 list-disc space-y-2">
@@ -82,8 +86,10 @@ export default function ProductList({ products, style }: Props) {
                         </li>
                       ))
                     ) : (
-                      <div className="px-3 text-black-2 text-ellipsis rounded-lg border-2 border-white bg-white/52 shadow-product-list">
-                        {product.description}
+                      <div className="px-3 py-2 text-black-2 text-ellipsis rounded-lg border-2 border-white bg-white/52 shadow-product-list">
+                        <span className="line-clamp-4">
+                          {product.description}
+                        </span>
                       </div>
                     )}
                   </ul>

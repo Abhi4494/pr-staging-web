@@ -39,8 +39,13 @@ export function convertDataToBlogList(data: API_BLOG_TYPE[]) {
       date: d.PublishedDate,
       // blogBgImage: `/blog-listing/blog-${Math.floor(i % 7)}.webp`,
       blogBgImage: d.CardImage,
-      Url: d.Url
+      Url: d.Url,
     };
   });
   return convertedData;
 }
+
+export const randInt = (min: number, max: number) =>
+  Math.floor(Math.random() * (max - min + 1)) + min;
+export const randFloat = (min: number, max: number) =>
+  Math.random() * (max - min) + min;
