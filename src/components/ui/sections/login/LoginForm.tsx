@@ -45,7 +45,7 @@ const LoginForm: React.FC = () => {
                             <label htmlFor="email" className="block text-black-1 mb-2 text-lg">Your email</label>
                             <input
                                 id="email"
-                                className="w-full rounded-xl bg-white px-5 py-3 text-base placeholder:text-black-1"
+                                className="w-full rounded-xl bg-white px-5 py-3 text-base placeholder:text-black-1 focus:outline-none focus:ring-2 focus:ring-gray-2"
                                 type="email"
                                 placeholder="User XYZ"
                                 required
@@ -56,7 +56,7 @@ const LoginForm: React.FC = () => {
                             <label htmlFor="password" className="block text-black-1 mb-2 text-lg">Create new password</label>
                             <input
                                 id="password"
-                                className="w-full rounded-xl px-5 py-3  bg-white text-base placeholder:text-black-1 pr-10"
+                                className="w-full rounded-xl px-5 py-3  bg-white text-base placeholder:text-black-1 pr-10 focus:outline-none focus:ring-2 focus:ring-gray-2"
                                 type={showPass ? "text" : "password"}
                                 placeholder="*****"
                                 required
