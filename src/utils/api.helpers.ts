@@ -134,3 +134,24 @@ export async function loadProducts(body: ApiBody, params?: ApiParams) {
     return products;
   } else return message;
 }
+
+export async function loadPostProducts(params: ApiParams, body: ApiBody) {
+  // const resp = await fetchProducts(params as Record<string, string | number>);
+  try {
+    const resp = await fetchPostProducts(params, body);
+    const { statusCode, totalPages, data } = resp;
+    if (statusCode === 200 && data.length > 0) {
+      const ok = true;
+      const products = data.map((product: API_PRODUCT_TYPE) => ({
+        id: Number(product.ProductID),
+        name: product.Name,
+        link: `/product/${product.Url}`,
+      }));
+
+      return { ok, products, totalPages };
+    } else return { ok: true, products: [], totalPages: 1 };
+  } catch (error) {
+    console.log("Error fetching products: ", error);
+    return { ok: false, message: "Error fetching products:" };
+  }
+}

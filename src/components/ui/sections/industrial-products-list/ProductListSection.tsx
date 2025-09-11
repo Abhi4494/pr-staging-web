@@ -10,39 +10,53 @@ type Product = {
 type ProductsListSectionProps = {
   productList?: Product[];
   isLoading?: boolean;
+  hasMoreProducts?: boolean;
+  ref:
+    | React.RefObject<HTMLDivElement>
+    | ((node: HTMLDivElement | null) => void);
 };
 
 function ProductsListSection({
   productList,
   isLoading,
+  ref,
+  hasMoreProducts,
 }: ProductsListSectionProps) {
   return (
     <>
       <section className="">
         <div className="bg-white rounded-t-4xl border border-gray-4 ">
           <div className="m-4 sm:m-8 mb-0 p-2 sm:p-6 rounded-lg industrial-product-list-gradient">
+            {/* Length:{productList?.length} */}
             {!isLoading ? (
-              <div className="grid grid-col-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 p-4 rounded-lg max-h-screen overflow-scroll scrollbar-hide">
+              <div className="grid grid-col-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 p-4 rounded-lg max-h-screen overflow-y-auto scrollbar-hide">
                 {productList && productList.length > 0 ? (
-                  productList.map((product) => {
-                    // const noOfProducts = Products.length;
-                    const { id, name, link } = product;
-                    return (
-                      <div
-                        key={id}
-                        className="text-center min-w-1/5 rounded border border-transparent hover:border-gray-4 bg-white industrial-product-card"
-                      >
-                        <div>
-                          <Link href={link}>
-                            <span className="hidden">{id}</span>
-                            <div className="p-2">{name}</div>
-                          </Link>
+                  <>
+                    {productList.map((product, index) => {
+                      // const noOfProducts = Products.length;
+                      const { id, name, link } = product;
+                      return (
+                        <div
+                          key={index}
+                          className="text-center min-w-1/5 rounded border border-transparent hover:border-gray-4 bg-white industrial-product-card"
+                        >
+                          <div>
+                            <Link href={link}>
+                              <span className="hidden">{id}</span>
+                              <div className="p-2">{name}</div>
+                            </Link>
+                          </div>
                         </div>
+                      );
+                    })}
+                    {hasMoreProducts && (
+                      <div ref={ref} className="col-span-full text-center pt-4">
+                        Loading More Products....
                       </div>
-                    );
-                  })
+                    )}
+                  </>
                 ) : (
-                  <div className="text-center">No Products To Show!!!</div>
+                  <div className="col-span-full text-center">No Products To Show!!!</div>
                 )}
               </div>
             ) : (

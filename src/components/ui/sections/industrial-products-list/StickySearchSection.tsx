@@ -4,7 +4,7 @@ import React from "react";
 type searchProps = {
   searchItem: string;
   setSearchItem: OnChangeValue;
-  debouncedSearchResults: (value: string) => void;
+  debouncedSearchResults?: (value: string) => void;
   applyShadow: boolean;
   topRef: React.Ref<HTMLDivElement>;
 };
@@ -18,7 +18,7 @@ function SearchProductSection({
 }: searchProps) {
   function handleChange(value: string) {
     setSearchItem(value);
-    debouncedSearchResults(value);
+    debouncedSearchResults?.(value);
   }
 
   return (
