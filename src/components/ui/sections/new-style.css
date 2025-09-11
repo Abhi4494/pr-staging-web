@@ -190,4 +190,16 @@
   background-color: #ba99ff !important;
   width: 12px !important;
   height: 12px !important;
+}
+
+.new-login-form {
+  background-image: url(/login/login-banner.webp);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.left-new-bg-sec {
+  border-radius: 16px;
+  background: linear-gradient(228deg, #DEE4FE 2.88%, #FAEDFF 99.14%);
 }/*# sourceMappingURL=new-style.css.map */
