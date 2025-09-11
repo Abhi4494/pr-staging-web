@@ -7,7 +7,9 @@ import { useDebounce } from "@/hooks/useDebounce";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 // import { fetchProducts } from "@/lib/pcr/api";
-import { fetchPostProducts } from "@/lib/common/api";
+// import { fetchPostProducts } from "@/lib/common/api";
+import { useInView } from "react-intersection-observer";
+import { loadPostProducts } from "@/utils/api.helpers";
 
 type Product = {
   id: number;
@@ -128,21 +130,101 @@ function IndustrialProductsList() {
   const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [applyShadow, setApplyShadow] = useState(false);
   const [isloading, setIsloading] = useState(true);
+  const [hasMoreProducts, setHasMoreProducts] = useState(true);
+  const [page, setPage] = useState(1);
+  // const [lastPage, setLastPage] = useState(1);
+  // const [pageSize, setPageSize] = useState(1000);
   const belowRef = useRef<HTMLDivElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
-  const debouncedSearchResults = useDebounce(async (query: string) => {
-    if (query.length === 0) {
-      setSearchItem("");
-      setDisplayProducts(allProducts);
+  const loadMoreProductsRef = useRef(false); // guard for “load more”
+  // const abortRef = useRef<AbortController | null>(null);
+  const seenIdsRef = useRef<Set<number>>(new Set()); // for dedupe
+
+  const [ref, inView] = useInView({
+    triggerOnce: false,
+    threshold: 0.1,
+    rootMargin: "300px 0px 0px 0px", // start a bit early to reduce thrash
+  });
+
+  async function loadAndSetProducts() {
+    setIsloading(true);
+    // cancel any in-flight “load more” when search changes
+    loadMoreProductsRef.current = false; // reset the guard
+    seenIdsRef.current = new Set(); // reset dedupe
+
+    const apiParams = {
+      page: 1,
+      limit: 1000,
+    };
+    const apiBody = {
+      product_type: "PCR",
+      category_id: "",
+      search_text: searchItem,
+    };
+    const resp = await loadPostProducts(apiParams, apiBody);
+
+    if (!resp.ok) {
       setIsloading(false);
       return;
     }
-    const results = allProducts.filter((product: Product) =>
-      product.name.toLowerCase().includes(query.toLowerCase())
+
+    const { products, totalPages } = resp;
+
+    if (products && products.length === 0) {
+      setAllProducts([]);
+      setDisplayProducts([]);
+      setIsloading(false);
+      return;
+    }
+    products.forEach((p: { id: number }) => seenIdsRef.current.add(p.id));
+    setHasMoreProducts(totalPages > 1);
+    setAllProducts(products);
+    setDisplayProducts(products);
+    setPage(2);
+    setIsloading(false);
+  }
+
+  const debouncedProductsList = useDebounce(loadAndSetProducts, 400);
+
+  async function loadAndSetMoreProducts(page: number, limit = 1000) {
+    if (!hasMoreProducts || loadMoreProductsRef.current) return;
+    loadMoreProductsRef.current = true;
+    // setHasMoreProducts(true);
+    const apiParams = {
+      page: page,
+      limit: limit,
+    };
+    const apiBody = {
+      product_type: "PCR",
+      category_id: "",
+      search_text: searchItem,
+    };
+    const resp = await loadPostProducts(apiParams, apiBody);
+    if (!resp.ok) {
+      setHasMoreProducts(false);
+      return;
+      console.log(allProducts);
+    } else {
+      loadMoreProductsRef.current = false;
+    }
+    const { products, totalPages } = resp;
+
+    if (products && products.length === 0) {
+      return;
+    }
+
+    // de-dupe by id in case the same page gets fetched twice
+    const uniqueProducts = products.filter(
+      (p: { id: number }) => !seenIdsRef.current.has(p.id)
     );
-    setDisplayProducts(results);
-  }, 500);
+    uniqueProducts.forEach((p: { id: number }) => seenIdsRef.current.add(p.id));
+
+    setAllProducts((prev) => [...prev, ...products]);
+    setDisplayProducts((prev) => [...prev, ...products]);
+    if (page === totalPages) setHasMoreProducts(false);
+    else setPage((prev) => prev + 1);
+  }
 
   useEffect(() => {
     function handleScroll() {
@@ -164,41 +246,24 @@ function IndustrialProductsList() {
   }, []);
 
   useEffect(() => {
-    const apiParams = {
-      // product_type: "PCR",
-      page:1,
-      limit: 1000,
-    };
-    const apiBody = {
-      product_type: "PCR",
-    }
-    setIsloading(true);
-
     const isLocal = process.env.NEXT_PUBLIC_ENV === "development";
-
-    async function loadProducts() {
-      // const resp = await fetchProducts(apiParams);
-      const resp = await fetchPostProducts(apiParams, apiBody);
-      const products = resp.data.map(
-        (product: { ProductID: string; Name: string; Url: string }) => ({
-          id: product.ProductID,
-          name: product.Name,
-          link: `/product/${product.Url}`,
-        })
-      );
-      setAllProducts(products);
-      setDisplayProducts(products);
-      if (products && products.length > 0) setIsloading(false);
-    }
-
     if (isLocal) {
-      loadProducts();
+      // loadAndSetProducts();
+      debouncedProductsList();
     } else {
       setAllProducts(Products);
       setDisplayProducts(Products);
       setIsloading(false);
     }
-  }, []);
+  }, [searchItem]);
+
+  useEffect(() => {
+    const isLocal = process.env.NEXT_PUBLIC_ENV === "development";
+
+    if (isLocal && inView) {
+      loadAndSetMoreProducts(page, 1000);
+    }
+  }, [inView]);
 
   return (
     <div className="bg-gray-1 space-y-[20px] mb-[50px]">
@@ -206,7 +271,7 @@ function IndustrialProductsList() {
       <SearchProductSection
         searchItem={searchItem}
         setSearchItem={setSearchItem}
-        debouncedSearchResults={debouncedSearchResults}
+        // debouncedSearchResults={debouncedSearchResults}
         applyShadow={applyShadow}
         topRef={topRef}
       />
@@ -225,9 +290,41 @@ function IndustrialProductsList() {
           </Link>
         </p>
       </div>
-      <ProductListSection productList={displayProducts} isLoading={isloading} />
+      <ProductListSection
+        ref={ref}
+        productList={displayProducts}
+        isLoading={isloading}
+        hasMoreProducts={hasMoreProducts}
+      />
     </div>
   );
 }
 
 export default IndustrialProductsList;
+
+// const apiParams = {
+//   page: 1,
+//   limit: 1000,
+// };
+// const apiBody = {
+//   product_type: "PCR",
+//   category_id: "",
+//   search_text: searchItem,
+// };
+
+// const debouncedSearchResults = useDebounce(async (query: string) => {
+//   if (query.length === 0) {
+//     setSearchItem("");
+//     setDisplayProducts(allProducts);
+//     setIsloading(false);
+//     return;
+//   }
+//   const results = allProducts.filter((product: Product) =>
+//     product.name.toLowerCase().includes(query.toLowerCase())
+//   );
+//   setDisplayProducts(results);
+// }, 500);
+
+// useEffect(() => {
+//   console.log("Page changed to: ", page);
+// }, [page]);
