@@ -411,3 +411,12 @@
 .mcr-custom-pagination .swiper-pagination-bullet-active {
   background-color: var(--blue-4);
 }
+
+
+/* common css for Report detail of pcr */
+.report-detail table{
+  @apply w-full border border-collapse;
+}
+.report-detail table td{
+  @apply w-fit p-2 border border-collapse;
+}

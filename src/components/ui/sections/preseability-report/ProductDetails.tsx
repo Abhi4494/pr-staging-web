@@ -8,9 +8,10 @@ import React from "react";
 
 type props = {
   productName: string;
+  reportDetails?: string | TrustedHTML;
 };
 
-function ProductDetails({ productName }: props) {
+function ProductDetails({ productName, reportDetails }: props) {
   const data: ProductDetailsData = {
     productName: productName,
     scope: {
@@ -138,6 +139,7 @@ function ProductDetails({ productName }: props) {
               </div>
             </div>
           </div>
+          <div className="report-detail stn-pad-x" dangerouslySetInnerHTML={{ __html: reportDetails??""}}></div>
         </div>
       </section>
     </>

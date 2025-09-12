@@ -6,6 +6,7 @@ import React, { useState } from "react";
 
 type Props = {
   className?: string;
+  pricingDetails?: Record<string, string | number>[];
 };
 
 const features = [
@@ -338,8 +339,36 @@ const cardData = [
   },
 ];
 
-export default function PricingDetails({ className }: Props) {
+export default function PricingDetails({ className, pricingDetails }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const pricingToCardsType = pricingDetails?.map((item) => ({
+    id: item.LicenseId,
+    name: item.Name,
+    price: item.ClusterPrice,
+    oldPrice: item.StrikePrice,
+    discount: item.DiscountPercent,
+  }));
+
+  const modifiedCardData = cardData.map((card) => {
+    const pricingInfo = pricingToCardsType?.find(
+      (c) => String(c.name).toLowerCase() === card.name.toLowerCase()
+    );
+    return pricingInfo
+      ? {
+          ...card,
+          price: `$${pricingInfo.price}`,
+          oldPrice: Number(pricingInfo.oldPrice)
+            ? `$${pricingInfo.oldPrice}`
+            : undefined,
+          discount: Number(pricingInfo.discount)
+            ? `${pricingInfo.discount} OFF`
+            : undefined,
+        }
+      : card;
+  });
+
+  // console.log("pricingToCardsType", pricingToCardsType);
 
   return (
     <>
@@ -394,7 +423,7 @@ export default function PricingDetails({ className }: Props) {
             </div>
 
             <div className="grid md:grid-cols-3 gap-2 lg:gap-6 mob-md:gap-6 xl:max-w-6xl lg:max-w-4xl lg:mx-auto">
-              {cardData.map((card, i) => (
+              {modifiedCardData.map((card, i) => (
                 <div
                   key={i}
                   className={`relative rounded-xl bg-gray-1 ${

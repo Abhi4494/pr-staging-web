@@ -3,6 +3,8 @@ import Image from "next/image";
 
 type props = {
   productName: string;
+  overview?: string | TrustedHTML;
+  pricingDetails?: Record<string, string | number>[];
 };
 
 type Plan = {
@@ -34,7 +36,7 @@ const plans: Plan[] = [
   },
   {
     id: 3,
-    name: "Enterprice",
+    name: "Enterprise",
     price: 4799,
     originalPrice: 5999,
     discount: "20% OFF",
@@ -50,7 +52,40 @@ const paymentMethods = [
   { name: "Stripe", src: "/stripe.svg" },
 ];
 
-function ProductOverview({ productName }: props) {
+function ProductOverview({ productName, overview, pricingDetails }: props) {
+
+  function OverView() {
+    return (
+      <p
+        className="leading-8"
+        dangerouslySetInnerHTML={{ __html: overview ?? "" }}
+      />
+    );
+  }
+
+  const pricingToPlansType = pricingDetails?.map((item) => ({
+    id: item.LicenseId,
+    name: item.Name,
+    price: item.ClusterPrice,
+    oldPrice: item.StrikePrice,
+    discount: item.DiscountPercent,
+  }));
+
+  const modifiedPlans = plans.map((plan) => {
+    const pricingInfo = pricingToPlansType?.find((p) => String(p.name).toLowerCase() === plan.name.toLowerCase());
+    return pricingInfo
+      ? {
+          ...plan,
+          price: pricingInfo.price,
+          originalPrice: Number(pricingInfo.oldPrice)
+            ? `$${pricingInfo.oldPrice}`
+            : undefined,
+          discount: Number(pricingInfo.discount)
+            ? `${pricingInfo.discount} OFF`
+            : undefined,
+        }: plan;
+  });
+
   return (
     <>
       <section
@@ -72,7 +107,7 @@ function ProductOverview({ productName }: props) {
                   </p>
                 </div>
                 <div className="stn-pad-x text-black-2">
-                  <p className="leading-8">
+                  {/* <p className="leading-8">
                     The report provides a detailed analysis essential for
                     establishing a 1,1-Difluoroethane manufacturing plant. It
                     encompasses all critical aspects necessary for
@@ -87,21 +122,25 @@ function ProductOverview({ productName }: props) {
                     machinery and technology requirements, manpower
                     requirements, packaging requirements, transportation
                     requirements, and more.
-                  </p>
+                  </p> */}
+                  <OverView />
                 </div>
               </div>
               <div className="lg:pl-[36px] lg:pr-0! stn-pad-x bg-white h-full">
                 <div className="space-y-4 pt-4 border border-gray-4 h-full flex flex-col">
                   <div className="text-md text-black-1">
                     <p className="pl-4 font-medium">
-                      2-Propanol Production Cost Report
+                      {productName} Production Cost Report
                     </p>
                   </div>
                   <div className="text-black-2 flex-1">
                     <Image
-                      src={"/product-overview-image.webp"}
-                      width={500}
-                      height={500}
+                      // src={"/product-overview-image.webp"}
+                      src={
+                        "/production-cost-report-store/overview-report-image.webp"
+                      }
+                      width={1000}
+                      height={1000}
                       alt="Graphs and statistics sheets on table"
                       className="w-full h-full object-cover"
                     />
@@ -119,7 +158,7 @@ function ProductOverview({ productName }: props) {
                   </div>
 
                   <div className="lg:space-y-2 p-2 tab-lg:flex tab-sm:flex-col gap-2">
-                    {plans.map((plan) => (
+                    {modifiedPlans.map((plan) => (
                       <div
                         key={plan.name}
                         className={`rounded-lg flex-1 text-white pricing-side-card-${plan.id} relative`}

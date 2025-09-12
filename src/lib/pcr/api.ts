@@ -21,3 +21,53 @@ export async function fetchIndustries() {
     return err;
   }
 }
+
+export async function fetchPostProductsDetail(
+  body?: Record<string, string | number | boolean>,
+  params?: Record<string, string | number>
+) {
+  try {
+    const response = await prLocalClientApi.post(
+      `product/production-cost-report`,
+      { ...body },
+      {
+        params: {
+          ...params,
+        },
+      }
+    );
+    if (!response || response.status !== 200) {
+      throw new Error("No data found");
+    }
+    const { data } = response.data;
+    const {
+      ProductID: id,
+      Name: name,
+      CategoryID: industry,
+      category,
+      Url: url,
+      PCReportDescription: productOverview,
+      TableData: reportDetails,
+      KeyQuestion: keyQuestions,
+      pcr_seo_data: seoData,
+      pcr_report_list: reportList,
+      price_section: pricingDetails,
+    } = data;
+
+    return {
+      id,
+      name,
+      industry,
+      category,
+      url,
+      productOverview,
+      reportDetails,
+      keyQuestions,
+      seoData,
+      reportList,
+      pricingDetails,
+    };
+  } catch (err) {
+    return err;
+  }
+}

@@ -10,51 +10,83 @@ import ReportFAQ from "../../common/ReportFAQ";
 
 type props = {
   productName: string;
+  faqs?: string | TrustedHTML;
+  reportList?: Record<string, unknown>[];
 };
 
-const report: Report[] = [
-  {
-    id: "1",
-    title: "Isopropyl Alcohol Production from Acetone",
-    description:
-      "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
-    imageUrl: "/report-sec-img.webp", // use a real path or public folder
-    details: "Details : Germany - based plant Q1 2025",
-    price: {
-      old: "$ 2499.00 USD",
-      current: "$ 2499.00 USD",
-    },
-    tag: "Basic Report From",
-  },
-  {
-    id: "2",
-    title: "Isopropyl Alcohol Production from Acetone",
-    description:
-      "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
-    imageUrl: "/report-sec-img.webp",
-    details: "Details : Germany - based plant Q1 2025",
-    price: {
-      old: "$ 2499.00 USD",
-      current: "$ 2499.00 USD",
-    },
-    tag: "Basic Report From",
-  },
-  {
-    id: "3",
-    title: "Isopropyl Alcohol Production from Acetone",
-    description:
-      "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
-    imageUrl: "/report-sec-img.webp",
-    details: "Details : Germany - based plant Q1 2025",
-    price: {
-      old: "$ 2499.00 USD",
-      current: "$ 2499.00 USD",
-    },
-    tag: "Basic Report From",
-  },
-];
+// const report: Report[] = [
+//   {
+//     id: "1",
+//     title: "Isopropyl Alcohol Production from Acetone",
+//     description:
+//       "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
+//     imageUrl: "/report-sec-img.webp", // use a real path or public folder
+//     details: "Details : Germany - based plant Q1 2025",
+//     price: {
+//       old: "$ 2499.00 USD",
+//       current: "$ 2499.00 USD",
+//     },
+//     tag: "Basic Report From",
+//   },
+//   {
+//     id: "2",
+//     title: "Isopropyl Alcohol Production from Acetone",
+//     description:
+//       "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
+//     imageUrl: "/report-sec-img.webp",
+//     details: "Details : Germany - based plant Q1 2025",
+//     price: {
+//       old: "$ 2499.00 USD",
+//       current: "$ 2499.00 USD",
+//     },
+//     tag: "Basic Report From",
+//   },
+//   {
+//     id: "3",
+//     title: "Isopropyl Alcohol Production from Acetone",
+//     description:
+//       "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
+//     imageUrl: "/report-sec-img.webp",
+//     details: "Details : Germany - based plant Q1 2025",
+//     price: {
+//       old: "$ 2499.00 USD",
+//       current: "$ 2499.00 USD",
+//     },
+//     tag: "Basic Report From",
+//   },
+// ];
 
-function Report({ productName }: props) {
+function Report({ productName, faqs, reportList }: props) {
+  // function FAQS() {
+  //   return (
+  //     <div
+  //       className="leading-8"
+  //       dangerouslySetInnerHTML={{ __html: faqs ?? "" }}
+  //     />
+  //   );
+  // }
+
+  // console.log(reportList);
+
+  const modifiedReportList =
+    reportList?.map((report) => ({
+      id: report.PCReportID,
+      title: report.ShortName,
+      quater: report.Quater,
+      description: report.ShortDescription,
+      country: report.country_data,
+      imageUrl: "/report-sec-img.webp",
+      url: report.Url,
+      details: report.details,
+      price: {
+        old: Number(report.discount_percent) ? Number(report.price) : undefined,
+        current: Number(report.discount_percent)
+          ? (Number(report.price) * Number(report.discount_percent)) / 100
+          : Number(report.price),
+      },
+      tag: "Basic Report From",
+    })) || [];
+
   return (
     <>
       <section id="reports-section" className="report-section scroll-m-[140px]">
@@ -68,9 +100,9 @@ function Report({ productName }: props) {
             {/* Report List */}
             <div className="stn-pad-x text-black-2 space-y-4">
               <p className="text-black-1">
-                2-Propanol Production Cost Processes with Cost Analysis
+                {productName} Production Cost Processes with Cost Analysis
               </p>
-              {report.map((report, id) => {
+              {modifiedReportList.map((report, id) => {
                 //   console.log(report.imageUrl);
                 return (
                   <div
@@ -90,10 +122,10 @@ function Report({ productName }: props) {
                     </div>
                     <div className="flex-1 space-y-4">
                       <h3 className="font-medium text-black-1 text-lg">
-                        {report.title}
+                        {String(report.title)}
                       </h3>
                       <p className="text-black-2 mt-1 line-clamp-3 xl:pr-4">
-                        {report.description}
+                        {String(report.description)}
                       </p>
                       <div className="flex flex-col lg:flex-row justify-between gap-4 mt-2 pr-4">
                         {/* <p className="text-purple-2 mt-1">{report.details}</p> */}
@@ -102,11 +134,15 @@ function Report({ productName }: props) {
                             {report.tag}
                           </span>
                           <div className="">
-                            <span className="line-through text-trend-down mr-1">
-                              {report.price.old}
-                            </span>
+                            {report.price.old && (
+                              <span className="line-through text-trend-down mr-1">
+                                {Number(report.price.old).toFixed(2)}
+                              </span>
+                            )}
                             <span className="text-black-1">
-                              {report.price.current}
+                              {report.price.current
+                                ? report.price.current.toFixed(2)
+                                : "price not available"}
                             </span>
                           </div>
                         </div>
@@ -162,7 +198,8 @@ function Report({ productName }: props) {
               </div>
             </div>
             {/* FAQs */}
-            <ReportFAQ productName={productName} />
+            <ReportFAQ productName={productName} faqs={faqs} />
+            {/* <FAQS /> */}
             {/* Additional Help and Contact Info */}
             <div className="bg-gray-1">
               <div className="stn-pad-x space-y-6 py-6 xl:py-10">
