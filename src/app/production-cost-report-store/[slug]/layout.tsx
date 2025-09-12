@@ -11,7 +11,7 @@ export default async function Layout({
   children: React.ReactNode;
   params: { slug: string };
 }) {
-  const slug = params.slug;
+  const { slug } = await params;
 
   // Fetch SEO data server-side
   const bodyData = { url: slug };
