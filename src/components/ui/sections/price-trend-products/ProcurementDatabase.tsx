@@ -97,8 +97,7 @@ const ProcurementDatabase = () => {
                                     src={item.image}
                                     alt={item.title}
                                     layout="fill"
-                                    objectFit="cover"
-                                    className="rounded-md"
+                                    className="rounded-md object-cover"
                                 />
 
                                 <div className="absolute left-0 bottom-0 w-[70%] md:w-[75%] bg-white rounded-tr-2xl pr-6 py-2">

@@ -48,8 +48,7 @@ const RelatedNews = () => {
                                 src={item.image}
                                 alt={`News ${item.id}`}
                                 layout="fill"
-                                objectFit="cover"
-                                className="rounded-md"
+                                className="rounded-md object-cover"
                             />
                         </div>
                         <p className="text-base text-purple-1 mt-3 whitespace-pre-line leading-relaxed">
