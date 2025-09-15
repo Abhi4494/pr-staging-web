@@ -145,7 +145,7 @@ export async function loadPostProducts(params: ApiParams, body: ApiBody) {
       const products = data.map((product: API_PRODUCT_TYPE) => ({
         id: Number(product.ProductID),
         name: product.Name,
-        link: `/product/${product.Url}`,
+        link: `/${product.Url}`,
       }));
 
       return { ok, products, totalPages };

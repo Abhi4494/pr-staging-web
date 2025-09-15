@@ -3,6 +3,7 @@ import PaymentCards from "./PaymentCards";
 type Props = {
   className?: string;
   displayPayementMethods?: boolean;
+  pricingDetails?: Record<string, string | number>[];
 };
 
 type Plan = {
@@ -34,7 +35,7 @@ const plans: Plan[] = [
   },
   {
     id: 3,
-    name: "Enterprice",
+    name: "Enterprise",
     price: 4799,
     originalPrice: 5999,
     discount: "20% OFF",
@@ -66,7 +67,7 @@ function PlanCard({
       <div className="p-4">
         <div className="mb-2 font-light">{plan}</div>
         <div className="flex items-baseline space-x-2">
-          {originalPrice && (
+          {!!originalPrice && (
             <span className="line-through text-sm text-gray-5">
               ${originalPrice}
             </span>
@@ -89,11 +90,41 @@ function PlanCard({
   );
 }
 
-function PricingCard({ className, displayPayementMethods = true }: Props) {
+function PricingCard({
+  className,
+  displayPayementMethods = true,
+  pricingDetails,
+}: Props) {
+  const pricingToPlansType = pricingDetails?.map((item) => ({
+    id: item.LicenseId,
+    name: item.Name,
+    price: item.ClusterPrice,
+    oldPrice: item.StrikePrice,
+    discount: item.DiscountPercent,
+  }));
+
+  const modifiedPlans = plans.map((plan) => {
+    const pricingInfo = pricingToPlansType?.find(
+      (p) => String(p.name).toLowerCase() === plan.name.toLowerCase()
+    );
+    return pricingInfo
+      ? {
+          ...plan,
+          price: pricingInfo.price,
+          originalPrice: Number(pricingInfo.oldPrice)
+            ? `$${pricingInfo.oldPrice}`
+            : undefined,
+          discount: Number(pricingInfo.discount)
+            ? `${pricingInfo.discount} OFF`
+            : undefined,
+        }
+      : plan;
+  });
+
   return (
     <>
       <div
-        className={`lg:w-fit lg:mx-auto rounded-lg space-y-3 lg:sticky top-[-60px] ${className}`}
+        className={`lg:w-fit lg:mx-auto rounded-lg space-y-3 lg:sticky top-[0px] ${className}`}
       >
         <div className=" bg-gray-4 rounded-lg">
           <div className="pricing-side-card-header rounded-t-lg p-4 mb-1">
@@ -103,16 +134,18 @@ function PricingCard({ className, displayPayementMethods = true }: Props) {
           </div>
 
           <div className="lg:space-y-2 p-2 tab-lg:flex tab-sm:flex-col gap-2">
-            {plans.map(({ id, name, price, originalPrice, discount }) => (
-              <PlanCard
-                key={name}
-                id={id}
-                plan={name}
-                price={price}
-                originalPrice={originalPrice}
-                discount={discount}
-              />
-            ))}
+            {modifiedPlans.map(
+              ({ id, name, price, originalPrice, discount }) => (
+                <PlanCard
+                  key={name}
+                  id={id}
+                  plan={name}
+                  price={Number(price)}
+                  originalPrice={Number(originalPrice)}
+                  discount={discount}
+                />
+              )
+            )}
           </div>
           <a
             href="#pricing-details-section"

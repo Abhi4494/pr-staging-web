@@ -1,19 +1,33 @@
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import Image from "next/image";
 
-function Banner() {
+type Props = {
+  reportDetail: Record<string, unknown>;
+  pricingDetails?: Record<string, string | number>[];
+};
+
+function Banner({ reportDetail, pricingDetails }: Props) {
+  const plan = pricingDetails?.[0];
+
   return (
     <>
       <section>
         <div className="stn-pad-x py-[25px] space-y pr-gradient-1 text-white">
           <div>
-            <h1 className="stn-h1">Ammonia Production from Heavy Oils</h1>
+            {/* <h1 className="stn-h1">Ammonia Production from Heavy Oils</h1> */}
+            <h1 className="stn-h1">{reportDetail.shortName as string}</h1>
           </div>
           <div>
             <BreadCrumbs className="py-2">
               <BreadCrumb href={"/"} name="Home" />
-              <BreadCrumb href={"/"} name="All Product" />
-              <BreadCrumb name="Production from heavy Oils" isCurrent={true} />
+              <BreadCrumb
+                href={"/industrial-products-covered"}
+                name="All Product"
+              />
+              <BreadCrumb
+                name={reportDetail.breadcrumb as string}
+                isCurrent={true}
+              />
             </BreadCrumbs>
           </div>
           <div className="bg-black/16 min-h-10">
@@ -32,35 +46,54 @@ function Banner() {
               <div className="flex-1 flex flex-col space-y-4">
                 <p className="text-lg lg:text-xl">
                   {/* {report.title} */}
-                  Isopropyl Alchohol Production from Acetone
+                  {/* Isopropyl Alchohol Production from Acetone */}
+                  {reportDetail.name as string}
                 </p>
                 <p className="font-normal mt-1 line-clamp-3 xl:pr-4 lg:mb-5 leading-7">
                   {/* {report.description} */}
-                  Colloidal Silica Manufacturing Plant Project Report 2025:
+                  {/* Colloidal Silica Manufacturing Plant Project Report 2025:
                   Market by Region, Market by Application, Key Players,
                   Pre-feasibility, Capital Investment Costs, Production Cost
                   Analysis, Expenditure Projections, Return on Investment (ROI),
-                  Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost
+                  Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost */}
+                  {reportDetail.shortDescription as string}
                 </p>
                 <div className="flex flex-col  lg:flex-row justify-between gap-4 lg:mt-2 pr-2">
                   {/* <p className="text-purple-2 mt-1">{report.details}</p> */}
                   <div className="flex text-purple-lg lg:p-2 pl-0">
-                    <p>Details : Germany - based plant Q1 2025</p>
+                    {/* <p>Details : Germany - based plant Q1 2025</p> */}
+                    <p>
+                      Details :{" "}
+                      {
+                        (reportDetail.country as Record<string, string>)
+                          .CountryName
+                      }{" "}
+                      - based plant {reportDetail.quarter as string}
+                    </p>
                   </div>
-                  <div className="bg-white/11 sm:self-end p-2 rounded flex flex-col mt-2 md:mt-0">
-                    <span className="text-gray-4">
-                      {/* {report.tag} */}
-                      Basic Report From
-                    </span>
-                    <div className="text-lg  flex gap-3">
-                      <span className="line-through text-purple-lg mr-1 mob-sm:block">
-                        {/* {report.price.old} */}$ 2499.00 USD
+                  {plan && (
+                    <div className="bg-white/11 sm:self-end p-2 rounded flex flex-col mt-2 md:mt-0">
+                      <span className="text-gray-4">
+                        {/* {report.tag} */}
+                        {/* Basic Report From */}
+                        {plan.Name} Report From
                       </span>
-                      <span className="mob-sm:block">
-                        {/* {report.price.current} */}$ 2499.00 USD
-                      </span>
+                      <div className="text-lg  flex gap-3">
+                        {!!Number(plan.StrikePrice) && (
+                          <span className="line-through text-purple-lg mr-1 mob-sm:block">
+                            {/* {report.price.old}$ 2499.00 USD */}$
+                            {plan.StrikePrice}
+                          </span>
+                        )}
+                        {!!Number(plan.ClusterPrice) && (
+                          <span className="mob-sm:block">
+                            {/* {report.price.current}$ 2499.00 USD */}$
+                            {plan.ClusterPrice}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>

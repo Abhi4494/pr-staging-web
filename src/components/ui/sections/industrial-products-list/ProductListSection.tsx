@@ -41,7 +41,7 @@ function ProductsListSection({
                           className="text-center min-w-1/5 rounded border border-transparent hover:border-gray-4 bg-white industrial-product-card"
                         >
                           <div>
-                            <Link href={link}>
+                            <Link href={`/production-cost-report-store${link}`}>
                               <span className="hidden">{id}</span>
                               <div className="p-2">{name}</div>
                             </Link>

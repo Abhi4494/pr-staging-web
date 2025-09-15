@@ -3,6 +3,7 @@ import type { Report } from "@/types";
 import { Phone } from "lucide-react";
 import Image from "next/image";
 import ReportFAQ from "../../common/ReportFAQ";
+import Link from "next/link";
 
 // interface ReportProps {
 //     report: Report;
@@ -57,36 +58,26 @@ type props = {
 // ];
 
 function Report({ productName, faqs, reportList }: props) {
-  // function FAQS() {
-  //   return (
-  //     <div
-  //       className="leading-8"
-  //       dangerouslySetInnerHTML={{ __html: faqs ?? "" }}
-  //     />
-  //   );
-  // }
-
-  // console.log(reportList);
-
+  
   const modifiedReportList =
-    reportList?.map((report) => ({
-      id: report.PCReportID,
-      title: report.ShortName,
-      quater: report.Quater,
-      description: report.ShortDescription,
-      country: report.country_data,
-      imageUrl: "/report-sec-img.webp",
-      url: report.Url,
-      details: report.details,
-      price: {
-        old: Number(report.discount_percent) ? Number(report.price) : undefined,
-        current: Number(report.discount_percent)
-          ? (Number(report.price) * Number(report.discount_percent)) / 100
-          : Number(report.price),
-      },
-      tag: "Basic Report From",
-    })) || [];
-
+  reportList?.map((report) => ({
+    id: report.PCReportID,
+    title: report.ShortName,
+    quater: report.Quater,
+    description: report.ShortDescription,
+    country: report.country_data,
+    imageUrl: "/report-sec-img.webp",
+    url: report.Url,
+    details: report.details,
+    price: {
+      old: Number(report.discount_percent) ? Number(report.price) : undefined,
+      current: Number(report.discount_percent)
+      ? (Number(report.price) * Number(report.discount_percent)) / 100
+      : Number(report.price),
+    },
+    tag: "Basic Report From",
+  })) || [];
+  
   return (
     <>
       <section id="reports-section" className="report-section scroll-m-[140px]">
@@ -106,17 +97,17 @@ function Report({ productName, faqs, reportList }: props) {
                 //   console.log(report.imageUrl);
                 return (
                   <div
-                    key={id}
-                    className="flex py-4 xl:pt-8 xl:pb-0 report-gradient"
+                  key={id}
+                  className="flex py-4 xl:pt-8 xl:pb-0 report-gradient"
                   >
                     <div className="h-full xl:min-w-[190px] mob-md:max-w-[90px]">
                       {report.imageUrl && (
                         <Image
-                          src={report.imageUrl}
-                          width={500}
-                          height={500}
-                          alt="Report Cover"
-                          className="w-full h-full object-contain"
+                        src={report.imageUrl}
+                        width={500}
+                        height={500}
+                        alt="Report Cover"
+                        className="w-full h-full object-contain"
                         />
                       )}
                     </div>
@@ -147,14 +138,14 @@ function Report({ productName, faqs, reportList }: props) {
                           </div>
                         </div>
                         <div className="flex md:items-center flex-col md:flex-row gap-2">
-                          <button className="flex justify-center mob-sm:text-xs gap-2 py-3 sm:px-5  bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1">
+                          <button className="flex justify-center mob-sm:text-xs gap-2 py-3 sm:px-5 bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1">
                             {" "}
                             <Icon name="downloadDocument" />{" "}
                             <span>Download Free Sample</span>
                           </button>
-                          <button className="py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent">
+                          <Link href={`/reports/${report.url}`} className="text-center mob-sm:text-xs py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent">
                             View More
-                          </button>
+                          </Link>
                         </div>
                       </div>
                     </div>
@@ -242,7 +233,7 @@ function Report({ productName, faqs, reportList }: props) {
                       height={600} // Replace with your actual path
                       alt="call center"
                       className="w-full h-full object-cover"
-                    />
+                      />
                   </div>
                 </div>
                 <div className="flex flex-col lg:flex-row justify-between lg:items-center rounded-lg bg-blue-4 text-white">
@@ -276,3 +267,14 @@ function Report({ productName, faqs, reportList }: props) {
 }
 
 export default Report;
+
+// function FAQS() {
+//   return (
+//     <div
+//       className="leading-8"
+//       dangerouslySetInnerHTML={{ __html: faqs ?? "" }}
+//     />
+//   );
+// }
+
+// console.log(reportList);

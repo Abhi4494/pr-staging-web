@@ -420,3 +420,33 @@
 .report-detail table td{
   @apply w-fit p-2 border border-collapse;
 }
+
+/* PCR Reports Summary */
+.pcr-reports-summary{
+}
+.pcr-reports-summary p:first-child{
+  @apply text-black-2 leading-8 mb-4;
+}
+
+.pcr-reports-summary p strong{
+  @apply font-medium!;
+}
+
+.pcr-reports-summary p:nth-child(2) {
+  @apply mb-4 font-medium text-black-1;
+}
+
+.pcr-reports-summary > ul{
+  @apply text-lg font-medium text-purple-1;
+}
+
+.pcr-reports-summary > ul > li{
+  @apply mb-6;
+}
+.pcr-reports-summary > ul > li:last-child{
+  @apply mb-0;
+}
+
+.pcr-reports-summary > ul>li>ul{
+  @apply list-disc list-inside text-base font-normal flex flex-col gap-2 mt-1 ml-4 text-black-1;
+}

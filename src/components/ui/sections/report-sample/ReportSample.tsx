@@ -37,7 +37,7 @@ function ReportSample({ className, tab }: Props) {
   return (
     activeTab === tab && (
       <>
-        <section className={`${className}`}>
+        <div className={`${className}`}>
           <form onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -126,7 +126,7 @@ function ReportSample({ className, tab }: Props) {
               Send Message
             </button>
           </form>
-        </section>
+        </div>
       </>
     )
   );
