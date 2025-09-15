@@ -1,5 +1,9 @@
 // common types
 
+export type UrlParams = {
+  params: Promise<{ slug: string }>;
+};
+
 export type OnChangeValue = (value: string) => void;
 
 export type ColPropsType = {
