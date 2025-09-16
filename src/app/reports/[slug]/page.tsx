@@ -8,7 +8,7 @@ import Banner from "@/components/ui/sections/report-sample/banner";
 import ReportOverviewWithPricingCard from "@/components/ui/sections/report-sample/ReportOverviewWithPricingCard";
 import ReportUseCases from "@/components/ui/sections/report-sample/ReportUseCases";
 import { fetchPostPricingDetails } from "@/lib/common/api";
-import { fetchPostProductReport } from "@/lib/pcr/api";
+import { fetchPostProductReportSummary } from "@/lib/pcr/api";
 import { SeoMetaDeta } from "@/types";
 
 async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -17,7 +17,7 @@ async function Page({ params }: { params: Promise<{ slug: string }> }) {
 
   const body = { url: slug };
 
-  const response = (await fetchPostProductReport(body)) as {
+  const response = (await fetchPostProductReportSummary(body)) as {
     seoData: SeoMetaDeta;
     reportDetail: Record<string, unknown>;
   };

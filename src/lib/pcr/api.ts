@@ -1,3 +1,4 @@
+import { ApiBody, ApiParams } from "@/types";
 import prLocalClientApi from "../axios/prLocalClientApi";
 
 export async function fetchProducts(params: Record<string, string | number>) {
@@ -72,7 +73,7 @@ export async function fetchPostProductsDetail(
   }
 }
 
-export async function fetchPostProductReport(
+export async function fetchPostProductReportSummary(
   body?: Record<string, string | number | boolean>,
   params?: Record<string, string | number>
 ) {
@@ -140,6 +141,32 @@ export async function fetchPostProductReport(
         IsIndex,
       }
     };
+  } catch (err) {
+    return err;
+  }
+}
+
+export async function fetchPostReportList(
+  body?: ApiBody,
+  params?: ApiParams
+) {
+  try {
+    const response = await prLocalClientApi.post(
+      `report/pcr/list`,
+      { ...body },
+      {
+        params: {
+          ...params,
+        },
+      }
+    );
+    if (!response || response.status !== 200) {
+      throw new Error("No data found");
+    }
+
+    const { data, totalPages } = response.data;
+
+    return {data, totalPages};
   } catch (err) {
     return err;
   }

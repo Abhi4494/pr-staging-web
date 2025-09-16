@@ -1,11 +1,17 @@
-import PCRReportList from "@/components/ui/sections/pcr-reports-search/PCRReportList";
-import PCRSearchBanner from "@/components/ui/sections/pcr-reports-search/PCRSearchBanner";
+"use client";
 
-export default async function PCRSearchReport() {
+import { SearchProvider } from "@/components/ui/common/new_context_providers/SearchContext";
+import PCRReportsContainer from "@/components/ui/sections/pcr-reports-search/PCRReportsContainer";
+import PCRSearchBanner from "@/components/ui/sections/pcr-reports-search/PCRSearchBanner";
+import React from "react";
+
+export default function PCRSearchReport() {
   return (
     <>
-      <PCRSearchBanner/>
-      <PCRReportList/>
+      <PCRSearchBanner />
+      <SearchProvider>
+        <PCRReportsContainer />
+      </SearchProvider>
     </>
   );
 }

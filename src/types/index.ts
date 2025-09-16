@@ -4,6 +4,13 @@ export type UrlParams = {
   params: Promise<{ slug: string }>;
 };
 
+export type Children = React.ReactNode;
+
+export type LayoutProps = {
+  children: React.ReactNode;
+  params: Promise<{ slug: string }>;
+};
+
 export type OnChangeValue = (value: string) => void;
 
 export type ColPropsType = {
@@ -155,4 +162,15 @@ export type API_BLOG_TYPE = {
   PublishedDate: string;
   CardImage: string;
   BannerImage: string;
+};
+
+export type API_PCR_Reports_List_TYPE = {
+  PCReportID: number;
+  Name: string;
+  ShortName: string;
+  ShortDescription: string;
+  Url: string;
+  Quater: string;
+  price: string;
+  discount_percent: string;
 };
