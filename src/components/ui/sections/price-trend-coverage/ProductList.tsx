@@ -30,7 +30,7 @@ function ProductList({ productList, isLoading }: Props) {
                       key={id}
                       className="text-center bg-white rounded border border-gray-4 industrial-product-card"
                     >
-                      <Link href={link ?? ""} className="p-2 block">
+                      <Link href={`/resource-center${link}`} className="p-2 block">
                         {name}
                       </Link>
                     </div>

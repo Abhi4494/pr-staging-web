@@ -60,7 +60,7 @@ export default function ProductList({ products, style }: Props) {
                       {product.title}
                     </p>
                     <Link
-                      href={`/${product.url}`}
+                      href={`/production-cost-report-store/${product.url}`}
                       className="text-purple-1 rounded-lg border border-purple-1 bg-white hover:bg-white/37 px-3 py-1"
                     >
                       {isReportsPresent(product.reports) ? "View All" : "View"}

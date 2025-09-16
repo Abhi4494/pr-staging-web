@@ -43,6 +43,7 @@ function PreseabilityReportBanner({ productName }: props) {
                 <BreadCrumb name="Home" href="/" />
                 <BreadCrumb
                   name="All Product"
+                  href="/industrial-products-list"
                   separator={<span className={`mx-1 text-gray-2`}>/</span>}
                 />
                 <BreadCrumb

@@ -35,3 +35,30 @@ export async function fetchTestimonials() {
     return { statusCode: 200, message: "Error fetching Tetimonials", err: err };
   }
 }
+
+export async function fetchPostPricingDetails(
+  body?: Record<string, string | number | boolean>,
+  params?: Record<string, string | number>
+) {
+  try {
+    const response = await prLocalClientApi.post(
+      "master/price-section",
+      { ...body },
+      {
+        params: {
+          ...params,
+        },
+      }
+    );
+
+    if (!response || response.status !== 200) {
+      throw new Error("No data found");
+    }
+
+    const { data } = response.data;
+
+    return data;
+  } catch (err) {
+    return err;
+  }
+}

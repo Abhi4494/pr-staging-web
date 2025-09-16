@@ -1,4 +1,9 @@
 // common types
+
+export type UrlParams = {
+  params: Promise<{ slug: string }>;
+};
+
 export type OnChangeValue = (value: string) => void;
 
 export type ColPropsType = {
@@ -83,6 +88,18 @@ export type Report = {
     current: string;
   };
   tag: string;
+};
+
+//API types
+export type SeoMetaDeta = {
+  MetaTitle: string;
+  MetaKeywords: string;
+  MetaDescription: string;
+  MetaTags: string | null;
+  CanonicalUrl: string;
+  BreadCrumb: string;
+  IsFollow: number;
+  IsIndex: number;
 };
 
 export type PCR_API_PRODUCT_TYPE = {

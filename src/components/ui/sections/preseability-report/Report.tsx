@@ -3,6 +3,7 @@ import type { Report } from "@/types";
 import { Phone } from "lucide-react";
 import Image from "next/image";
 import ReportFAQ from "../../common/ReportFAQ";
+import Link from "next/link";
 
 // interface ReportProps {
 //     report: Report;
@@ -10,51 +11,73 @@ import ReportFAQ from "../../common/ReportFAQ";
 
 type props = {
   productName: string;
+  faqs?: string | TrustedHTML;
+  reportList?: Record<string, unknown>[];
 };
 
-const report: Report[] = [
-  {
-    id: "1",
-    title: "Isopropyl Alcohol Production from Acetone",
-    description:
-      "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
-    imageUrl: "/report-sec-img.webp", // use a real path or public folder
-    details: "Details : Germany - based plant Q1 2025",
-    price: {
-      old: "$ 2499.00 USD",
-      current: "$ 2499.00 USD",
-    },
-    tag: "Basic Report From",
-  },
-  {
-    id: "2",
-    title: "Isopropyl Alcohol Production from Acetone",
-    description:
-      "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
-    imageUrl: "/report-sec-img.webp",
-    details: "Details : Germany - based plant Q1 2025",
-    price: {
-      old: "$ 2499.00 USD",
-      current: "$ 2499.00 USD",
-    },
-    tag: "Basic Report From",
-  },
-  {
-    id: "3",
-    title: "Isopropyl Alcohol Production from Acetone",
-    description:
-      "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
-    imageUrl: "/report-sec-img.webp",
-    details: "Details : Germany - based plant Q1 2025",
-    price: {
-      old: "$ 2499.00 USD",
-      current: "$ 2499.00 USD",
-    },
-    tag: "Basic Report From",
-  },
-];
+// const report: Report[] = [
+//   {
+//     id: "1",
+//     title: "Isopropyl Alcohol Production from Acetone",
+//     description:
+//       "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
+//     imageUrl: "/report-sec-img.webp", // use a real path or public folder
+//     details: "Details : Germany - based plant Q1 2025",
+//     price: {
+//       old: "$ 2499.00 USD",
+//       current: "$ 2499.00 USD",
+//     },
+//     tag: "Basic Report From",
+//   },
+//   {
+//     id: "2",
+//     title: "Isopropyl Alcohol Production from Acetone",
+//     description:
+//       "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
+//     imageUrl: "/report-sec-img.webp",
+//     details: "Details : Germany - based plant Q1 2025",
+//     price: {
+//       old: "$ 2499.00 USD",
+//       current: "$ 2499.00 USD",
+//     },
+//     tag: "Basic Report From",
+//   },
+//   {
+//     id: "3",
+//     title: "Isopropyl Alcohol Production from Acetone",
+//     description:
+//       "Colloidal Silica Manufacturing Plant Project Report 2025: Market by Region, Market by Application, Key Players, Pre-feasibility, Capital Investment Costs, Production Cost Analysis, Expenditure Projections, Return on Investment (ROI), Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost",
+//     imageUrl: "/report-sec-img.webp",
+//     details: "Details : Germany - based plant Q1 2025",
+//     price: {
+//       old: "$ 2499.00 USD",
+//       current: "$ 2499.00 USD",
+//     },
+//     tag: "Basic Report From",
+//   },
+// ];
 
-function Report({ productName }: props) {
+function Report({ productName, faqs, reportList }: props) {
+  
+  const modifiedReportList =
+  reportList?.map((report) => ({
+    id: report.PCReportID,
+    title: report.ShortName,
+    quater: report.Quater,
+    description: report.ShortDescription,
+    country: report.country_data,
+    imageUrl: "/report-sec-img.webp",
+    url: report.Url,
+    details: report.details,
+    price: {
+      old: Number(report.discount_percent) ? Number(report.price) : undefined,
+      current: Number(report.discount_percent)
+      ? (Number(report.price) * Number(report.discount_percent)) / 100
+      : Number(report.price),
+    },
+    tag: "Basic Report From",
+  })) || [];
+  
   return (
     <>
       <section id="reports-section" className="report-section scroll-m-[140px]">
@@ -68,32 +91,32 @@ function Report({ productName }: props) {
             {/* Report List */}
             <div className="stn-pad-x text-black-2 space-y-4">
               <p className="text-black-1">
-                2-Propanol Production Cost Processes with Cost Analysis
+                {productName} Production Cost Processes with Cost Analysis
               </p>
-              {report.map((report, id) => {
+              {modifiedReportList.map((report, id) => {
                 //   console.log(report.imageUrl);
                 return (
                   <div
-                    key={id}
-                    className="flex py-4 xl:pt-8 xl:pb-0 report-gradient"
+                  key={id}
+                  className="flex py-4 xl:pt-8 xl:pb-0 report-gradient"
                   >
                     <div className="h-full xl:min-w-[190px] mob-md:max-w-[90px]">
                       {report.imageUrl && (
                         <Image
-                          src={report.imageUrl}
-                          width={500}
-                          height={500}
-                          alt="Report Cover"
-                          className="w-full h-full object-contain"
+                        src={report.imageUrl}
+                        width={500}
+                        height={500}
+                        alt="Report Cover"
+                        className="w-full h-full object-contain"
                         />
                       )}
                     </div>
                     <div className="flex-1 space-y-4">
                       <h3 className="font-medium text-black-1 text-lg">
-                        {report.title}
+                        {String(report.title)}
                       </h3>
                       <p className="text-black-2 mt-1 line-clamp-3 xl:pr-4">
-                        {report.description}
+                        {String(report.description)}
                       </p>
                       <div className="flex flex-col lg:flex-row justify-between gap-4 mt-2 pr-4">
                         {/* <p className="text-purple-2 mt-1">{report.details}</p> */}
@@ -102,23 +125,27 @@ function Report({ productName }: props) {
                             {report.tag}
                           </span>
                           <div className="">
-                            <span className="line-through text-trend-down mr-1">
-                              {report.price.old}
-                            </span>
+                            {report.price.old && (
+                              <span className="line-through text-trend-down mr-1">
+                                {Number(report.price.old).toFixed(2)}
+                              </span>
+                            )}
                             <span className="text-black-1">
-                              {report.price.current}
+                              {report.price.current
+                                ? report.price.current.toFixed(2)
+                                : "price not available"}
                             </span>
                           </div>
                         </div>
                         <div className="flex md:items-center flex-col md:flex-row gap-2">
-                          <button className="flex justify-center mob-sm:text-xs gap-2 py-3 sm:px-5  bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1">
+                          <button className="flex justify-center mob-sm:text-xs gap-2 py-3 sm:px-5 bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1">
                             {" "}
                             <Icon name="downloadDocument" />{" "}
                             <span>Download Free Sample</span>
                           </button>
-                          <button className="py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent">
+                          <Link href={`/reports/${report.url}`} className="text-center mob-sm:text-xs py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent">
                             View More
-                          </button>
+                          </Link>
                         </div>
                       </div>
                     </div>
@@ -162,7 +189,8 @@ function Report({ productName }: props) {
               </div>
             </div>
             {/* FAQs */}
-            <ReportFAQ productName={productName} />
+            <ReportFAQ productName={productName} faqs={faqs} />
+            {/* <FAQS /> */}
             {/* Additional Help and Contact Info */}
             <div className="bg-gray-1">
               <div className="stn-pad-x space-y-6 py-6 xl:py-10">
@@ -205,7 +233,7 @@ function Report({ productName }: props) {
                       height={600} // Replace with your actual path
                       alt="call center"
                       className="w-full h-full object-cover"
-                    />
+                      />
                   </div>
                 </div>
                 <div className="flex flex-col lg:flex-row justify-between lg:items-center rounded-lg bg-blue-4 text-white">
@@ -239,3 +267,14 @@ function Report({ productName }: props) {
 }
 
 export default Report;
+
+// function FAQS() {
+//   return (
+//     <div
+//       className="leading-8"
+//       dangerouslySetInnerHTML={{ __html: faqs ?? "" }}
+//     />
+//   );
+// }
+
+// console.log(reportList);
