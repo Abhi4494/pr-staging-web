@@ -462,8 +462,8 @@
 }
 
 .category-compass-carousel .my-swiper:hover .swiper-wrapper {
-  animation-play-state: running;
+  animation-play-state: paused;
 }
 .category-compass-carousel .my-swiper .swiper-wrapper {
-  animation: smooth-scroll 10s linear infinite;
+  animation: smooth-scroll 30s linear infinite;
 }
