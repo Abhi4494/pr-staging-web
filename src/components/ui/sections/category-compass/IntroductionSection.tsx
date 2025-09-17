@@ -21,7 +21,7 @@ function Introduction({ h2Text, paraText, counters }: Props) {
           <h2 className="stn-h2 text-purple-1">{h2Text}</h2>
           <p className="text-black-2">{paraText}</p>
         </div>
-        <div className="grid grid-cols-12 gap-5">
+        <div className="grid md:grid-cols-12 gap-5">
           {counters.map((counter, index) => {
             const { target, duration, content, className, paraText } = counter;
             return (
@@ -29,8 +29,8 @@ function Introduction({ h2Text, paraText, counters }: Props) {
                 key={index}
                 className={`${
                   index === 0
-                    ? "col-span-6 bg-gray-4 text-dark-purple-1"
-                    : "col-span-3 bg-dark-purple-1 text-white"
+                    ? "md:col-span-6 bg-gray-4 text-dark-purple-1"
+                    : "md:col-span-3 bg-dark-purple-1 text-white"
                 } rounded-lg p-4 xl:h-35`}
               >
                 <Counter
