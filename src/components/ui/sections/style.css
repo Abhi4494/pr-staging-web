@@ -179,7 +179,7 @@
 .our-clients-section .swiper-slide-active {
   justify-content: flex-start;
 }
- 
+
 .testimonial-section .custom-bullet {
   @apply w-[70px] h-[6px] rounded-[0px] bg-purple-2  inline-block transition-all duration-300;
 }
@@ -412,23 +412,22 @@
   background-color: var(--blue-4);
 }
 
-
 /* common css for Report detail of pcr */
-.report-detail table{
+.report-detail table {
   @apply w-full border border-collapse;
 }
-.report-detail table td{
+.report-detail table td {
   @apply w-fit p-2 border border-collapse;
 }
 
 /* PCR Reports Summary */
-.pcr-reports-summary{
+.pcr-reports-summary {
 }
-.pcr-reports-summary p:first-child{
+.pcr-reports-summary p:first-child {
   @apply text-black-2 leading-8 mb-4;
 }
 
-.pcr-reports-summary p strong{
+.pcr-reports-summary p strong {
   @apply font-medium!;
 }
 
@@ -436,17 +435,35 @@
   @apply mb-4 font-medium text-black-1;
 }
 
-.pcr-reports-summary > ul{
+.pcr-reports-summary > ul {
   @apply text-lg font-medium text-purple-1;
 }
 
-.pcr-reports-summary > ul > li{
+.pcr-reports-summary > ul > li {
   @apply mb-6;
 }
-.pcr-reports-summary > ul > li:last-child{
+.pcr-reports-summary > ul > li:last-child {
   @apply mb-0;
 }
 
-.pcr-reports-summary > ul>li>ul{
+.pcr-reports-summary > ul > li > ul {
   @apply list-disc list-inside text-base font-normal flex flex-col gap-2 mt-1 ml-4 text-black-1;
+}
+
+/* .reverse-swiper {
+  @apply rotate-180;
+} */
+
+.reverse-swiper .swiper-wrapper {
+  @apply rotate-180;
+}
+.reverse-swiper .swiper-wrapper .swiper-slide {
+  @apply rotate-180;
+}
+
+.category-compass-carousel .my-swiper:hover .swiper-wrapper {
+  animation-play-state: running;
+}
+.category-compass-carousel .my-swiper .swiper-wrapper {
+  animation: smooth-scroll 10s linear infinite;
 }

@@ -10,6 +10,13 @@ export function groupByChunk<T>(items: T[], chunkSize: number): T[][] {
   return grouped;
 }
 
+export function isEven(n: number) {
+  return n % 2 === 0;
+}
+export function isOdd(n: number) {
+  return n % 2 !== 0;
+}
+
 export const IS_ENV_LOCAL = process.env.NEXT_PUBLIC_ENV === "development";
 
 export function convertDataToProductTypeData(data: PCR_API_PRODUCT_TYPE[]) {

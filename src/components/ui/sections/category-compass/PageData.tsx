@@ -1,5 +1,13 @@
 const constantVariables = {
   imageCommonUrl: "/category-compass/",
+  altText: "",
+  counterTarget: 3133,
+  counterContent: "+",
+  counterDuration: 4000,
+  counterClassNames:
+    "text-[30px] md:text-[38px] lg:text-[43px] font-normal font-heading",
+  counterParaText: "Our Products",
+  carouselCommonText: "Agriculture, Farming and Commodity",
 };
 
 export const categoryCompassData = {
@@ -24,6 +32,7 @@ export const categoryCompassData = {
       {
         id: 1,
         imageUrl: `${constantVariables.imageCommonUrl}competitor_benchmarking.webp`,
+        altText: "",
         content: {
           h2text: "Competitor Benchmarking",
           paraText:
@@ -33,6 +42,7 @@ export const categoryCompassData = {
       {
         id: 2,
         imageUrl: `${constantVariables.imageCommonUrl}category_insights.webp`,
+        altText: "",
         content: {
           h2text: "Category Insights",
           paraText:
@@ -42,6 +52,7 @@ export const categoryCompassData = {
       {
         id: 3,
         imageUrl: `${constantVariables.imageCommonUrl}should_cost_model.webp`,
+        altText: "",
         content: {
           h2text: "Should Cost Model",
           paraText:
@@ -51,6 +62,7 @@ export const categoryCompassData = {
       {
         id: 4,
         imageUrl: `${constantVariables.imageCommonUrl}regulatory_landscape.webp`,
+        altText: "",
         content: {
           h2text: "Regulatory Landscape",
           paraText:
@@ -60,11 +72,120 @@ export const categoryCompassData = {
       {
         id: 5,
         imageUrl: `${constantVariables.imageCommonUrl}packaging_consulting.webp`,
+        altText: "",
         content: {
           h2text: "Packaging Consulting",
           paraText:
             "Develop comprehensive risk management frameworks to mitigate supply chain disruptions and ensure business continuity.",
         },
+      },
+    ],
+  },
+  IntroductionSectionData: {
+    h2Text: "Introduction",
+    paraText:
+      "Gain valuable insights with our customizable reports, tailored to your industry needs and designed to drive informed business decisions for optimal success",
+    counters: [
+      {
+        id: 1,
+        target: constantVariables.counterTarget,
+        duration: constantVariables.counterDuration,
+        content: constantVariables.counterContent,
+        className: constantVariables.counterClassNames,
+        paraText: constantVariables.counterParaText,
+      },
+      {
+        id: 1,
+        target: constantVariables.counterTarget,
+        duration: constantVariables.counterDuration,
+        content: constantVariables.counterContent,
+        className: constantVariables.counterClassNames,
+        paraText: constantVariables.counterParaText,
+      },
+      {
+        id: 1,
+        target: constantVariables.counterTarget,
+        duration: constantVariables.counterDuration,
+        content: constantVariables.counterContent,
+        className: constantVariables.counterClassNames,
+        paraText: constantVariables.counterParaText,
+      },
+    ],
+  },
+  IndustriesWeServeData: {
+    h2Text: "Industries we served",
+    paraText:
+      "Gain valuable insights with our customizable reports, tailored to your industry needs and designed to drive informed business",
+    carouselData: [
+      {
+        id: 1,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider06.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 2,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider07.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 3,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider08.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 4,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider09.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 5,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider10.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 6,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider01.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 7,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider02.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 8,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider03.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 9,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider04.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 10,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider05.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
       },
     ],
   },
