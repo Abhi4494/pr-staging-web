@@ -4,6 +4,7 @@ import // fetchIndustries,
 "@/lib/pcr/api";
 import { API_PRODUCT_TYPE, ApiBody, ApiParams } from "@/types";
 import { randInt } from "./helpers";
+import { fetchMetadataFromAPI } from "@/lib/seo-data/api";
 
 const message = "Error Fetching Required Data!!! Please Try Again.";
 
@@ -97,7 +98,6 @@ export async function loadIndustries() {
       },
       i: number
     ) => {
-      
       const defaultIcon = INDUSTRIES[randInt(0, range)].icon;
 
       return {
@@ -154,4 +154,26 @@ export async function loadPostProducts(params: ApiParams, body: ApiBody) {
     console.log("Error fetching products: ", error);
     return { ok: false, message: "Error fetching products:" };
   }
+}
+
+export async function generatePageMetaData(pageSlug: string, body?: ApiBody) {
+  const seoData = await fetchMetadataFromAPI(pageSlug, body);
+
+  // Return metadata structure (you can expand this to include any additional fields as needed)// Fetch metadata using the service client
+  return {
+    title: seoData.MetaTitle,
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+  };
 }
