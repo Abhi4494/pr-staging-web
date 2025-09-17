@@ -67,7 +67,7 @@ function Banner({
           {paraText && (
             <p className={`leading-8 ${paraclassName ?? ""}`}>{paraText}</p>
           )}
-          <BreadCrumbs className={`${breadcrumbsClassName ?? ""}`}>
+          <BreadCrumbs className={`${breadcrumbsClassName ?? ""} capitalize`}>
             {breadcrumbsList &&
               breadcrumbsList.length > 0 &&
               breadcrumbsList.map((item, index) => {
