@@ -34,7 +34,7 @@ const NewsletterPdf = () => {
             <Banner />
             <section className="bg-gray-1 stn-pad-x md:py-[50px] py-[25px]">
                 <div className="mx-auto bg-white p-4 rounded-xl">
-                    <h2 className="stn-h2 text-black font-semibold mb-6">
+                    <h2 className="stn-h2 text-black-1 font-semibold mb-6">
                         {newsletterData.heading}
                     </h2>
                     <div className="space-y-5">
