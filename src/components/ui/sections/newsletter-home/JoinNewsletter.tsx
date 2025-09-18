@@ -60,7 +60,7 @@ const JoinNewsletter = () => {
                     type="button"
                     className={`block w-full text-left px-4 py-2 transition
                       ${idx !== newsletterOptions.length - 1 ? "border-b border-gray-200" : ""}
-                      ${option === "All" ? "text-purple-700 bg-[#F7F8FC] font-semibold" : "text-black"}
+                      ${option === "All" ? "text-purple-1 bg-[#F7F8FC] font-medium" : "text-black"}
                       hover:bg-gray-50`}
                     onClick={() => {
                       setSelected(option);
