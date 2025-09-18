@@ -44,7 +44,7 @@ const HoverMenu: React.FC<HoverMenuProps> = ({ label, menuItems }) => {
         if (windowSize.width <= 1199) setOpen(!open);
       }}
     >
-      <button className="nav-item-btn mb-2">{label}</button>
+      <button className="nav-item-btn xl:mb-0 mb-2">{label}</button>
       {true && (
         <ul
           className={`bg-white nav-item-menu transition-all duration-400 ${
