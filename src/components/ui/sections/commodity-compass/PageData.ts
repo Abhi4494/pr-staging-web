@@ -1,0 +1,155 @@
+const constantVariables = {
+  imageCommonUrl: "/category-compass/",
+  altText: "",
+  carouselCommonText: "Agriculture, Farming and Commodity",
+};
+
+export const CommodityCompassData = {
+  bannerData: {
+    h1text: "Category Compass",
+    paraText:
+      "Stay ahead of the competition with our comprehensive press releases. Become our partner to change insightful analysis to actionable strategic decision that drive business growth",
+    breadcrumbsList: [
+      { name: "home", href: "/", isCurrent: false },
+      { name: "Reports", isCurrent: true },
+    ],
+    backgroundUrl: "",
+    sectionClassName: "text-white ",
+    containerClassName: `bg-[url('/category-compass/banner.webp')] bg-cover bg-no-repeat md:py-[80px]`,
+    leftColClassName: "xl:w-1/2",
+  },
+  commodityListData: {
+    isCommonBtnText: true,
+    buttonText: "Learn More",
+    IsContentAlternate: true,
+    rows: [
+      {
+        id: 1,
+        imageUrl: `${constantVariables.imageCommonUrl}competitor_benchmarking.webp`,
+        altText: "",
+        content: {
+          h2text: "Competitor Benchmarking",
+          paraText:
+            "Leverage competitive intelligence to refine sourcing strategies, optimize costs, and stay ahead in procurement negotiations.",
+        },
+      },
+      {
+        id: 2,
+        imageUrl: `${constantVariables.imageCommonUrl}category_insights.webp`,
+        altText: "",
+        content: {
+          h2text: "Category Insights",
+          paraText:
+            "Leverage competitive intelligence to refine sourcing strategies, optimize costs, and stay ahead in procurement negotiations.",
+        },
+      },
+      {
+        id: 3,
+        imageUrl: `${constantVariables.imageCommonUrl}should_cost_model.webp`,
+        altText: "",
+        content: {
+          h2text: "Should Cost Model",
+          paraText:
+            "Assess supplier performance based on quality, reliability, and sustainability metrics to foster better partnerships.",
+        },
+      },
+      {
+        id: 4,
+        imageUrl: `${constantVariables.imageCommonUrl}regulatory_landscape.webp`,
+        altText: "",
+        content: {
+          h2text: "Regulatory Landscape",
+          paraText:
+            "Leverage competitive intelligence to refine sourcing strategies, optimize costs, and stay ahead in procurement negotiations.",
+        },
+      },
+      {
+        id: 5,
+        imageUrl: `${constantVariables.imageCommonUrl}packaging_consulting.webp`,
+        altText: "",
+        content: {
+          h2text: "Packaging Consulting",
+          paraText:
+            "Develop comprehensive risk management frameworks to mitigate supply chain disruptions and ensure business continuity.",
+        },
+      },
+    ],
+  },
+  marketWeServeData: {
+    h2Text: "Industries we served",
+    paraText:
+      "Gain valuable insights with our customizable reports, tailored to your industry needs and designed to drive informed business",
+    carouselData: [
+      {
+        id: 1,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider06.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 2,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider07.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 3,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider08.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 4,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider09.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 5,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider10.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 6,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider01.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 7,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider02.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 8,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider03.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 9,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider04.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+      {
+        id: 10,
+        type: "card",
+        imageUrl: `${constantVariables.imageCommonUrl}slider05.webp`,
+        altText: "",
+        text: constantVariables.carouselCommonText,
+      },
+    ],
+  },
+};
