@@ -36,6 +36,10 @@
   color: #BA98FF;
 }
 
+.custom-shadow {
+  box-shadow: 5px 5px 5px 5px rgba(205, 205, 205, 0.12);
+}
+
 .pcr-banner-main {
   background-image: url(/pcr-images/banner.webp);
 }
