@@ -9,6 +9,7 @@ const constantVariables = {
   counterParaText: "Our Products",
   carouselCommonText: "Agriculture, Farming and Commodity",
 };
+//vercel
 
 export const categoryCompassData = {
   bannerData: {
