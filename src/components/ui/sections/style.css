@@ -28,6 +28,10 @@
   @apply text-[41px] font-medium desk-sm:text-[30px] tab-sm:text-[25px];
 }
 
+.stn-h2-v2 {
+  @apply xl:text-[41px] lg:text-[30px] text-[25px] font-medium;
+}
+
 .var-h2 {
   @apply text-[38px] desk-sm:text-[30px] tab-sm:text-[25px];
 }
