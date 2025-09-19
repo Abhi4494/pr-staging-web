@@ -748,6 +748,36 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       />
     </svg>
   ),
+  trendUpSvg: (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="127"
+      height="38"
+      viewBox="0 0 127 38"
+      fill="none"
+    >
+      <path
+        d="M1 35.5L15.5028 13.1571L26.5525 35.5L36.9116 18.9857H45.1989H51.4144L67.2983 13.1571L85.2541 8.3L99.0663 18.9857L126 1.5"
+        stroke="#32C08B"
+        strokeWidth="2"
+      />
+    </svg>
+  ),
+  trendDownSvg: (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="127"
+      height="38"
+      viewBox="0 0 127 38"
+      fill="none"
+    >
+      <path
+        d="M126 35.5L111.497 13.1571L100.448 35.5L90.0884 18.9857H81.8011H75.5856L59.7017 13.1571L41.7459 8.3L27.9337 18.9857L1 1.5"
+        stroke="#E40004"
+        strokeWidth="2"
+      />
+    </svg>
+  ),
 };
 
 const Icon: FC<IconProps> = ({ name, className }) => {

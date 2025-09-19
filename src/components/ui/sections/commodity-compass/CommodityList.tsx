@@ -58,7 +58,7 @@ function CommodityList({
             return (
               <div
                 key={index}
-                className={`grid md:grid-cols-2 items-center gap-2 p-6 ${style}`}
+                className={`grid md:grid-cols-2 items-center gap-2 p-4 lg:p-6 ${style}`}
               >
                 <div className={`md:${imageOrder}`}>
                   <Image
@@ -69,12 +69,12 @@ function CommodityList({
                   />
                 </div>
                 <div
-                  className={`md:${contentOrder} rounded-xl bg-white h-full flex flex-col justify-center space-y-4 p-4`}
+                  className={`md:${contentOrder} rounded-xl bg-white h-full flex flex-col justify-center space-y-3 lg:space-y-4 lg:p-4`}
                 >
-                  <h2 className="stn-h2 text-purple-1">{h2text}</h2>
+                  <h2 className="stn-h2-v2 text-purple-1">{h2text}</h2>
                   <p className="text-black-1">{paraText}</p>
                   <Button
-                    className="flex gap-2 w-fit group bg-purple-1 text-white rounded-xl p-3"
+                    className="flex gap-2 w-fit group bg-purple-1 text-white rounded-xl p-2 lg:p-3"
                     link="/"
                     label={buttonText}
                     Icon={ArrowRight}
