@@ -1,0 +1,33 @@
+/* Dark mode styles */
+.pdf-viewer-night-mode {
+  background-color: #121212; /* Dark background */
+  color: white; /* Light text */
+}
+
+.pdf-viewer-night-mode .rpv-core__viewer {
+  background-color: #121212;
+  color: white;
+}
+
+.pdf-viewer-night-mode .rpv-core__page {
+  background-color: #1a1a1a; /* Dark pages */
+}
+
+.pdf-viewer-night-mode .rpv-core__page-number {
+  color: white; /* White page number text */
+}
+
+.pdf-viewer-night-mode .rpv-core__toolbar button {
+  background-color: #333; /* Dark toolbar buttons */
+  color: white; /* Light button text */
+}
+
+.pdf-viewer-night-mode .rpv-core__toolbar {
+  background-color: #121212; /* Dark toolbar background */
+}
+.pdf-viewer-night-mode .rpv-default-layout__sidebar-headers{
+  background-color: #121212; /* Dark toolbar background */
+}
+.pdf-viewer-night-mode .rpv-default-layout__sidebar-headers svg{
+  stroke: #fff; /* Dark toolbar background */
+}

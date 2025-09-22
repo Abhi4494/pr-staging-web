@@ -9,6 +9,7 @@ const constantVariables = {
   counterParaText: "Our Products",
   carouselCommonText: "Agriculture, Farming and Commodity",
 };
+//vercel
 
 export const categoryCompassData = {
   bannerData: {
@@ -21,8 +22,9 @@ export const categoryCompassData = {
     ],
     backgroundUrl: "",
     sectionClassName: "text-white ",
-    containerClassName: `bg-[url('/category-compass/banner.webp')] bg-cover bg-no-repeat md:py-[80px]`,
-    leftColClassName: "xl:w-1/2",
+    containerClassName: `bg-[url('/category-compass/banner.webp')] bg-cover bg-no-repeat lg:py-[80px]`,
+    // leftColClassName: "xl:w-1/2",
+    leftColClassName: "md:w-2/3 lg:w-1/2",
   },
   CategoryListData: {
     isCommonBtnText: true,
