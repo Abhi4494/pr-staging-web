@@ -28,7 +28,7 @@ function PCRReportList({reportsList}:Props) {
             const lastItem = arr.length - 1;
             return (
               <Link
-                href={`/reports/${report.url}`}
+                href={`/cost-analysis/${report.url}`}
                 key={index}
                 className={`${
                   lastItem !== index ? "border-b border-gray-4" : ""

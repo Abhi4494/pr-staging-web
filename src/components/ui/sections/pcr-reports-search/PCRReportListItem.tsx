@@ -15,7 +15,7 @@ function PCRReport({ report }: Props) {
           {name}
         </h2>
         <div className="text-black-2 text-base">{description}</div>
-        <div className="flex gap-2">
+        {false && <div className="flex gap-2">
           <span className="flex gap-1 p-[4px_8px] bg-gray-1 backdrop-blur-[2px] rounded text-sm text-black-2">
             <Icon name="clock1" />
             {date}
@@ -28,7 +28,7 @@ function PCRReport({ report }: Props) {
               {tag}
             </span>
           ))}
-        </div>
+        </div>}
       </div>
     </>
   );

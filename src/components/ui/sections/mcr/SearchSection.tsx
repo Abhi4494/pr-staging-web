@@ -37,6 +37,7 @@ function SearchSection() {
               btnClassNames="w-6/12 md:w-auto md:px-8"
               resultComponent={<div>results</div>}
               noResultComponent={<NoSearchResults />}
+              buttonType="link"
             />
           </Col>
           <Col
