@@ -9,6 +9,8 @@ type Props = {
 function Banner({ reportDetail, pricingDetails }: Props) {
   const plan = pricingDetails?.[0];
 
+  if(!reportDetail) return (null)
+
   return (
     <>
       <section>

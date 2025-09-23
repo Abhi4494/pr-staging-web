@@ -47,7 +47,7 @@ const seclinks = [
   },
 ];
 
-function PreseabilityReportDetail({
+function PreseabilityProductDetail({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -68,8 +68,6 @@ function PreseabilityReportDetail({
     }
     loadProductDetails();
   }, [slug]);
-
-  // const isMetaDataAvailable = metaData && Object.values(metaData).length > 0;
 
   return (
     <>
@@ -104,4 +102,4 @@ function PreseabilityReportDetail({
   );
 }
 
-export default PreseabilityReportDetail;
+export default PreseabilityProductDetail;

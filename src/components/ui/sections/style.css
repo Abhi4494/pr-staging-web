@@ -282,6 +282,16 @@
     #6082e1
   );
 }
+.pricing-side-card-4 {
+  background: linear-gradient(
+    45deg,
+    #c20606 1%,
+    #3d286b 40%,
+    #26134b 70%,
+    #22083b 90%,
+    #6082e1
+  );
+}
 
 .pricing-side-card-footer {
   background: rgba(0, 0, 0, 0.39);

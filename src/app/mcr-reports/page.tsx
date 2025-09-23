@@ -153,7 +153,7 @@ function MCRReports() {
               image: d.Image,
               title: d.Title,
               discount: Number(d.discount_percent),
-              Url:d.Url,
+              url:d.Url,
               price: d.price,
               description: {
                 headline: d.ShortTitle,
