@@ -5,15 +5,12 @@ async function MCRReportsSearch({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  if (false) console.log(await params);
+  // if (false) console.log(await params);
 
   const { slug } = await params;
 
-  if (true) console.log(slug, "ddf");
-
   return (
     <>
-      {/* <MCRReportsS/> */}
       <MCRSearchReportsPage slug={slug} />
     </>
   );
