@@ -7,10 +7,14 @@ import { API_PCR_Reports_List_TYPE } from "@/types";
 import CustomPagination from "../../common/CustomPagination";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 
+type Props = {
+  slug: string;
+};
+
 const DEFAULT_PAGE_SIZE = 10;
 
-function PCRReportsContainer() {
-  const { searchTerm } = useSearch();
+function PCRReportsContainer({ slug }: Props) {
+  const { searchTerm, handleStringSearchChange } = useSearch();
   const [isLoading, setIsLoading] = React.useState(true);
   const [message, setMessage] = React.useState("");
   const [pcrReportList, setPCRReportList] = React.useState<PCRReportListType[]>(
@@ -23,6 +27,7 @@ function PCRReportsContainer() {
   const [noResultSearchTerm, setNoResultSearchTerm] = React.useState("");
 
   const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const controllerRef = React.useRef<AbortController | null>(null); // Ref to store the controller
 
   // Defining an async function to fetch and process data
   async function loadReportList(
@@ -30,6 +35,15 @@ function PCRReportsContainer() {
     currentPage: number,
     limit: number
   ) {
+    const controller = new AbortController(); // Create a new AbortController for the current request
+
+    // Abort any ongoing request before starting a new one
+    if (controllerRef.current) {
+      controllerRef.current.abort(); // Cancel the previous request
+    }
+
+    controllerRef.current = controller; // Store the controller reference
+
     setPage(currentPage);
     const body = {
       search_text: query,
@@ -45,7 +59,8 @@ function PCRReportsContainer() {
       // Wait for the fetchPostReportList function to resolve
       const { data, totalPages: tp } = (await fetchPostReportList(
         body,
-        params
+        params,
+        controller.signal
       )) as Record<string, string | number | unknown[]>;
 
       if ((data as unknown[]).length === 0) {
@@ -81,11 +96,24 @@ function PCRReportsContainer() {
       setPCRReportList(modifiedReportListData);
       setIsLoading(false);
     } catch (error) {
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "name" in error &&
+        (error as { name?: string }).name !== "AbortError"
+      ) {
+        return
+      }
       setMessage("Error Loading Reports!!! Please Try Again");
       setIsLoading(false);
       console.error("Failed to fetch report list:", error);
     }
   }
+
+  React.useEffect(() => {
+    if (!handleStringSearchChange) return;
+    handleStringSearchChange(slug);
+  }, []);
 
   //search effect
   React.useEffect(() => {
@@ -99,10 +127,11 @@ function PCRReportsContainer() {
     // Call the async function
     timeoutRef.current = setTimeout(() => {
       loadReportList(searchTerm, 1, pageSize);
-    }, 300);
+    }, 0);
 
     return () => {
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      if (controllerRef.current) controllerRef.current.abort(); // Abort the ongoing request if any
     };
   }, [searchTerm]);
 
@@ -118,7 +147,7 @@ function PCRReportsContainer() {
     <>
       <ReportSearch />
       {isLoading ? (
-        <div className="stn-pad-x py-6 text-center">Loading Reports...</div>
+        <div className="stn-pad-x py-6 text-center m-[100px_0_100px]">Loading Reports...</div>
       ) : pcrReportList && pcrReportList.length > 0 ? (
         <>
           <PCRReportList reportsList={pcrReportList} />
@@ -140,11 +169,11 @@ function PCRReportsContainer() {
           </div>
         </>
       ) : message === "" ? (
-        <div className="my-[20px] flex justify-center">
+        <div className="m-[100px_0_100px] flex justify-center">
           <NoSearchResults />
         </div>
       ) : (
-        <div className="stn-pad-x py-6 text-center text-red-500">{message}</div>
+        <div className="stn-pad-x m-[100px_0_100px] py-6 text-center text-red-500">{message}</div>
       )}
     </>
   );

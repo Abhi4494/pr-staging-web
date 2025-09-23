@@ -3,7 +3,7 @@
 import { useDebounce } from "@/hooks/useDebounce";
 import { convertDataToProductTypeData } from "@/utils/helpers";
 import Link from "next/link";
-import React from "react";
+import React, { useRef } from "react";
 import { Product } from "../industrial-products-covered/ProductList";
 
 const ProductSearch = () => {
@@ -11,14 +11,64 @@ const ProductSearch = () => {
   const [products, setProducts] = React.useState<Product[]>([]);
   const [loading, setLoading] = React.useState(false);
   const [displayContactUs, setDisplayContactUs] = React.useState("");
+  const controllerRef = useRef<AbortController | null>(null);
+  // const fetchProductsList = useDebounce(async (query: string) => {
+  //   setProducts([]);
+  //   const params = new URLSearchParams({
+  //     page: "1",
+  //     pageSize: "50",
+  //   });
+  //   // if (searchTerm) params.append("search", searchTerm);
+  //   try {
+  //     const resp = await fetch(
+  //       `/api/industrial-products-list?${params.toString()}`,
+  //       {
+  //         method: "POST",
+  //         headers: {
+  //           "Content-Type": "application/json",
+  //         },
+  //         body: JSON.stringify({
+  //           product_type: "PCR",
+  //           category_id: "",
+  //           search_text: query,
+  //         }),
+  //       }
+  //     );
+  //     const { data } = await resp.json();
+  //     if (data && data.length > 0) {
+  //       const productsList = convertDataToProductTypeData(data);
+  //       setProducts(productsList as Product[]);
+  //       setLoading(false);
+  //       setDisplayContactUs("hide");
+  //     } else setDisplayContactUs("show");
+  //   } catch (err) {
+  //     setLoading(false);
+  //     console.log(err);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // }, 300);
 
   const fetchProductsList = useDebounce(async (query: string) => {
+    // Initialize abort controller for each request
+    const controller = new AbortController();
+    const signal = controller.signal;
+    
+    // Cancel the previous request if it's still running
+    if (controllerRef.current) {
+      controllerRef.current.abort();
+    }
+
+    // Store the current controller reference
+    controllerRef.current = controller;
+
+    setLoading(true);
     setProducts([]);
     const params = new URLSearchParams({
       page: "1",
       pageSize: "50",
     });
-    // if (searchTerm) params.append("search", searchTerm);
+
     try {
       const resp = await fetch(
         `/api/industrial-products-list?${params.toString()}`,
@@ -32,22 +82,35 @@ const ProductSearch = () => {
             category_id: "",
             search_text: query,
           }),
+          signal, // Attach the abort signal to the request
         }
       );
+
       const { data } = await resp.json();
       if (data && data.length > 0) {
         const productsList = convertDataToProductTypeData(data);
         setProducts(productsList as Product[]);
         setLoading(false);
         setDisplayContactUs("hide");
-      } else setDisplayContactUs("show");
-    } catch (err) {
-      setLoading(false);
-      console.log(err);
-    } finally {
-      setLoading(false);
+      } else {
+        setLoading(false);
+        setDisplayContactUs("show");
+      }
+    } catch (err: unknown) {
+      // AbortError will be thrown if the request is canceled, which we ignore
+      if (
+        typeof err === "object" &&
+        err !== null &&
+        "name" in err &&
+        (err as { name?: string }).name !== "AbortError"
+      ) {
+        console.error("Failed to fetch products list:", err);
+        setLoading(false);
+      }
     }
-  }, 100);
+  }, 300);
+
+  // A ref to store the latest AbortController
 
   return (
     <section className="mb-0">
@@ -64,15 +127,29 @@ const ProductSearch = () => {
                 value={searchTerm}
                 placeholder="Search for Products"
                 className="w-full outline-none pr-4"
+                onBlur={() => {
+                  setProducts([]);
+                  setLoading(false);
+                  setDisplayContactUs("hide");
+                }}
                 onChange={(e) => {
-                  setLoading(true);
                   setSearchTerm(e.target.value);
-                  fetchProductsList(e.target.value);
+                  if (e.target.value.length >= 3) {
+                    setLoading(true);
+                    fetchProductsList(e.target.value);
+                  }
                 }}
               />
-              <button className="bg-purple-1 text-white px-8 py-3 rounded-xl hover:bg-purple-2 transition md:w-[150px]">
+              <Link
+                href={`/pcrsearch/${searchTerm}`}
+                className={`${
+                  searchTerm.length >= 3
+                    ? ""
+                    : "opacity-50 hover:bg-purple-1! hover:text-white pointer-events-none"
+                } bg-purple-1 text-center text-white px-8 py-3 rounded-xl hover:bg-purple-2 transition md:w-[150px]`}
+              >
                 Search
-              </button>
+              </Link>
             </div>
             <div
               className={`absolute z-11 w-full -translate-y-2 ${
@@ -80,15 +157,13 @@ const ProductSearch = () => {
               } rounded-b-xl`}
             >
               {/* {searchTerm !== "" && ( */}
-              {true && (
+              {searchTerm.length >= 3 && (
                 <div
                   className={`shadow-sm rounded-b-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center ${
                     displayContactUs !== "show"
                       ? "max-h-60 translate-y-3 space-y-2 overflow-y-auto"
                       : ""
-                  }  ${
-                    loading ? "bg-gray-2" : "bg-white"
-                  }`}
+                  }  ${loading ? "bg-gray-2" : "bg-white"}`}
                 >
                   {!loading ? (
                     products && products.length > 0 ? (

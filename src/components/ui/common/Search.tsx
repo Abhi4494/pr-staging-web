@@ -85,7 +85,7 @@ function Search({
         </div>
         {searchTerm &&
           searchTerm?.length > 0 && ( // only show if something is typed
-            <div className="absolute w-full -translate-y-2 z-0 bg-white shadow-md rounded-b-xl">
+            <div className="absolute w-full -translate-y-2x z-11 bg-white shadow-md rounded-b-xl overflow-hidden">
               <div className="translate-y-2">
                 {results && results.length > 0
                   ? resultComponent ?? null

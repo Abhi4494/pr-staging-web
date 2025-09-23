@@ -1,10 +1,39 @@
-"use client";
+// "use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 // import Image from "next/image";
 import Counter from "../../common/Counter";
+import { fetchCounterValues } from "@/lib/common/api";
 
-const Banner = () => {
+const Banner = async () => {
+  const response = await fetchCounterValues();
+
+  let modifiedStats: Record<string, string | number>[] = [];
+  if (
+    typeof response !== "string" &&
+    response.statusCode === 200 &&
+    Object.keys(response.data).length > 0
+  ) {
+    const { data } = response;
+    modifiedStats = [
+      {
+        id: 1,
+        label: "Reports",
+        count: data.total_pcr_reports,
+      },
+      {
+        id: 1,
+        label: "Customers",
+        count: data.happy_customers,
+      },
+      {
+        id: 1,
+        label: "Industries",
+        count: data.total_industries,
+      },
+    ];
+  }
+
   return (
     <section className="mb-0 pcr-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
@@ -24,35 +53,23 @@ const Banner = () => {
           </BreadCrumbs>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left text-white max-w-3xl my-4 md:my-8">
-          <div className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]">
-            <Counter
-              target={3133}
-              duration={4000}
-              content="+"
-              className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
-            />
-            <p className="text-md mt-1 opacity-60">Reports</p>
-          </div>
 
-          <div className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]">
-            <Counter
-              target={1000}
-              duration={4000}
-              content="+"
-              className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
-            />
-            <p className="text-md mt-1 opacity-60">Customers</p>
-          </div>
-
-          <div className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]">
-            <Counter
-              target={79}
-              duration={4000}
-              content="+"
-              className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
-            />
-            <p className="text-md mt-1 opacity-60">Industries</p>
-          </div>
+          {modifiedStats.map((item, index) => {
+            return (
+              <div
+              key={index}
+              className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]"
+              >
+                <Counter
+                  target={item.count as number}
+                  duration={4000}
+                  content="+"
+                  className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
+                />
+                <p className="text-md mt-1 opacity-60">{item.label}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -60,3 +77,33 @@ const Banner = () => {
 };
 
 export default Banner;
+
+{/* <div className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]">
+  <Counter
+    target={3133}
+    duration={4000}
+    content="+"
+    className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
+  />
+  <p className="text-md mt-1 opacity-60">Reports</p>
+</div>
+
+<div className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]">
+  <Counter
+    target={1000}
+    duration={4000}
+    content="+"
+    className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
+  />
+  <p className="text-md mt-1 opacity-60">Customers</p>
+</div>
+
+<div className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]">
+  <Counter
+    target={79}
+    duration={4000}
+    content="+"
+    className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
+  />
+  <p className="text-md mt-1 opacity-60">Industries</p>
+</div> */}

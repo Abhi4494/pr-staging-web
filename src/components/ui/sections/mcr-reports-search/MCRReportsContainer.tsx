@@ -129,7 +129,7 @@ function MCRReportsContainer({ slug }: Props) {
     <>
       <ReportSearch />
       {isLoading ? (
-        <div className="stn-pad-x py-6 text-center">Loading Reports...</div>
+        <div className="stn-pad-x py-6 text-center m-[100px_0_100px] ">Loading Reports...</div>
       ) : pcrReportList && pcrReportList.length > 0 ? (
         <>
           <MCRReportList reportsList={pcrReportList} />
@@ -155,7 +155,7 @@ function MCRReportsContainer({ slug }: Props) {
           <NoSearchResults />
         </div>
       ) : (
-        <div className="stn-pad-x py-6 text-center text-red-500">{message}</div>
+        <div className="stn-pad-x m-[100px_0_100px]  py-6 text-center text-red-500">{message}</div>
       )}
     </>
   );

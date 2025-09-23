@@ -130,7 +130,7 @@ export async function fetchPostProductReportSummary(
         country,
         category,
       },
-      seoData:{
+      seoData: {
         metaTitle,
         metaDescription,
         metaKeywords,
@@ -139,7 +139,7 @@ export async function fetchPostProductReportSummary(
         breadcrumb,
         IsFollow,
         IsIndex,
-      }
+      },
     };
   } catch (err) {
     return err;
@@ -148,7 +148,8 @@ export async function fetchPostProductReportSummary(
 
 export async function fetchPostReportList(
   body?: ApiBody,
-  params?: ApiParams
+  params?: ApiParams,
+  signal?: AbortSignal
 ) {
   try {
     const response = await prLocalClientApi.post(
@@ -158,6 +159,7 @@ export async function fetchPostReportList(
         params: {
           ...params,
         },
+        signal,
       }
     );
     if (!response || response.status !== 200) {
@@ -166,7 +168,7 @@ export async function fetchPostReportList(
 
     const { data, totalPages } = response.data;
 
-    return {data, totalPages};
+    return { data, totalPages };
   } catch (err) {
     return err;
   }

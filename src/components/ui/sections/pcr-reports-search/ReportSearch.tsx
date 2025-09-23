@@ -25,6 +25,7 @@ function ReportSearch() {
                 containerClassName="bg-white focus-within:outline outline-purple-1"
                 inputClassNames="w-full py-3"
                 btnClassNames="w-6/12 md:w-auto md:px-8"
+                showButton={false}
               />
             </div>
           </div>

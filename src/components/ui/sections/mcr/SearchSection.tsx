@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import Button from "../../common/Button";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import Search from "../../common/Search";
@@ -8,10 +8,45 @@ import { Col } from "../../containers/Col";
 import { H2 } from "../../containers/Header";
 import Row from "../../containers/Row";
 import Section from "../../containers/Section";
+import { useDebounce } from "@/hooks/useDebounce";
+import { fetchMCRReportsList } from "@/lib/mcr/api";
+import SearchResults from "../../common/defaults/searchResults";
+import { API_MCR_Reports_List_TYPE } from "@/types";
+import Link from "next/link";
 
 function SearchSection() {
-
   const [searchTerm, setSearchTerm] = useState("");
+  const [isLoading, setIsloading] = useState(false);
+  const [searchResults, setSearchResults] = useState<
+    API_MCR_Reports_List_TYPE[] | null
+  >(null);
+
+  const debouncedResult = useDebounce(async () => {
+    setIsloading(true);
+    const body = {
+      category_id: "",
+      search_text: searchTerm,
+    };
+    const params = {
+      page: 1,
+      limit: 500,
+    };
+    const response = await fetchMCRReportsList(body, params);
+
+    if (response.statusCode === 200) {
+      setSearchResults(response.data);
+      setIsloading(false);
+    }
+  }, 400);
+
+  React.useEffect(() => {
+    if (searchTerm.length < 3) {
+      setSearchResults([]);
+      return;
+    }
+    setIsloading(true);
+    debouncedResult();
+  }, [searchTerm]);
 
   return (
     <Section
@@ -32,11 +67,38 @@ function SearchSection() {
               placeHolder={"Search for Products"}
               searchTerm={searchTerm} // This should be managed by a state in the parent component
               handleChange={(value) => setSearchTerm(value)} // Replace with actual handler
-              containerClassName="bg-white focus-within:outline outline-purple-1"
+              containerClassName="bg-white focus-within:outline outline-purple-1 relative z-12"
               inputClassNames="w-full py-3"
-              btnClassNames="w-6/12 md:w-auto md:px-8"
-              resultComponent={<div>results</div>}
-              noResultComponent={<NoSearchResults />}
+              btnClassNames={`w-6/12 md:w-auto md:px-8 ${
+                searchTerm.length >= 3
+                  ? ""
+                  : "opacity-50 hover:bg-purple-1! hover:text-white pointer-events-none"
+              }`}
+              results={searchResults as unknown[]}
+              resultComponent={
+                <SearchResults<API_MCR_Reports_List_TYPE>
+                  result={searchResults || []}
+                  className="grid md:grid-cols-2 gap-6 max-h-60 overflow-auto relative z-9"
+                  renderItem={(item, index) => {
+                    return (
+                      <Link key={index} href={`/reports/${item.Url}`} className="text-purple-1">
+                        {item.ShortTitle}
+                      </Link>
+                    );
+                  }}
+                />
+              }
+              noResultComponent={
+                searchTerm.length >= 3 ? (
+                  isLoading ? (
+                    <div className="p-4 text-center bg-gray-2">Loading...</div>
+                  ) : (
+                    <NoSearchResults />
+                  )
+                ) : (
+                  <></>
+                )
+              }
               buttonType="link"
             />
           </Col>
