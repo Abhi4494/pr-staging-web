@@ -62,3 +62,45 @@ export async function fetchPostPricingDetails(
     return err;
   }
 }
+
+export async function fetchCounterValues() {
+  try {
+    const response = await prLocalClientApi.get("master/setting");
+
+    if (!response || response.status !== 200) {
+      throw new Error("No data found");
+    }
+    return response.data;
+  } catch (err) {
+    console.log(err);
+    return "No Data Found";
+    // return {
+    //   statusCode: 200,
+    //   message: "Setting Data",
+    //   data: {
+    //     total_products: 3137,
+    //     total_pcr_reports: 1857,
+    //     total_mrr_reports: 689,
+    //     total_industries: 109,
+    //     total_countries: 79,
+    //     happy_customers: 1000,
+    //     Subscriptions: 80,
+    //   },
+    // };
+  }
+}
+
+//Client List API
+export async function fetchClientLogos() {
+  try {
+    const response = await prLocalClientApi.get(`master/client/list`);
+
+    if (!response || response.status !== 200) {
+      throw new Error("No data found");
+    }
+    return response.data;
+  } catch (err) {
+    console.log(err);
+    return "Error fetching Clients";
+  }
+}

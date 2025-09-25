@@ -174,3 +174,16 @@ export type API_PCR_Reports_List_TYPE = {
   price: string;
   discount_percent: string;
 };
+
+export type API_MCR_Reports_List_TYPE = {
+  ReportId: number;
+  Title: string;
+  ShortTitle: string;
+  ShortDescription: string;
+  Url: string;
+  Image: string;
+  ImageAltTag: string;
+  Quater: string;
+  price: string;
+  discount_percent: string;
+};

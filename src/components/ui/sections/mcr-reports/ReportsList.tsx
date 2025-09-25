@@ -18,6 +18,7 @@ type Report = {
   badge?: string;
   discount?: number;
   price: number | string;
+  url:string;
   // currency: string;
   // currency_sumbol: symbol;
   description: ReportDescription;
@@ -87,7 +88,7 @@ function MCRReportsList({ className, style, reportList }: Props) {
                     </p>
                     <p className="text-black-2 line-clamp-5">{summary}</p>
                     <Link
-                      href=""
+                      href={`/reports/${report.url}`}
                       className="flex gap-2 text-purple-1 group w-fit"
                     >
                       Read More{" "}

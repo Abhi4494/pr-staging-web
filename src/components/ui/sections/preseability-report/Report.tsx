@@ -143,7 +143,7 @@ function Report({ productName, faqs, reportList }: props) {
                             <Icon name="downloadDocument" />{" "}
                             <span>Download Free Sample</span>
                           </button>
-                          <Link href={`/reports/${report.url}`} className="text-center mob-sm:text-xs py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent">
+                          <Link href={`/cost-analysis/${report.url}`} className="text-center mob-sm:text-xs py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent">
                             View More
                           </Link>
                         </div>

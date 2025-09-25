@@ -9,8 +9,10 @@ export async function fetchMetadataFromAPI(
   try {
     // Make the request: if body is provided, it's a POST; otherwise, it's a GET request
     const response = body
-      ? await prLocalClientApi.post(`/${pageSlug??""}`, body) // POST request if body is provided
-      : await prLocalClientApi.get(`/${pageSlug??""}`); // GET request if no body is provided
+      ? await prLocalClientApi.post(`/${pageSlug ?? ""}`, body) // POST request if body is provided
+      : await prLocalClientApi.get(`/${pageSlug ?? ""}`); // GET request if no body is provided
+
+    // console.log(response.data);
 
     return response.data; // Return the data from the response
   } catch (error) {

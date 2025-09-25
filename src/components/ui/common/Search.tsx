@@ -1,4 +1,5 @@
 import { OnChangeValue } from "@/types";
+import Link from "next/link";
 
 type Props = {
   placeHolder?: string;
@@ -12,6 +13,8 @@ type Props = {
   results?: unknown[]; // or more specific type
   resultComponent?: React.ReactNode;
   noResultComponent?: React.ReactNode;
+  buttonType?: "link" | "button";
+  showButton?: boolean;
 };
 
 function Search({
@@ -25,6 +28,8 @@ function Search({
   results,
   resultComponent,
   noResultComponent,
+  buttonType = "button",
+  showButton = true,
 }: Props) {
   return (
     <>
@@ -55,17 +60,32 @@ function Search({
               }`}
             />
           )}
-          <button
-            className={`bg-purple-1 rounded-[10px] px-4 py-1 border border-transparent hover:border-purple-1 transition hover:bg-white text-white  hover:text-purple-1 ${
-              btnClassNames ?? ""
-            }`}
-          >
-            Search
-          </button>
+          {showButton && (
+            <>
+              {buttonType === "link" ? (
+                <Link
+                  href={`/mrrsearch/${searchTerm}`}
+                  className={`bg-purple-1 inline-flex items-center rounded-[10px] px-4 py-1 border border-transparent hover:border-purple-1 transition hover:bg-white text-white  hover:text-purple-1 ${
+                    btnClassNames ?? ""
+                  }`}
+                >
+                  Search
+                </Link>
+              ) : (
+                <button
+                  className={`bg-purple-1 rounded-[10px] px-4 py-1 border border-transparent hover:border-purple-1 transition hover:bg-white text-white  hover:text-purple-1 ${
+                    btnClassNames ?? ""
+                  }`}
+                >
+                  Search
+                </button>
+              )}
+            </>
+          )}
         </div>
         {searchTerm &&
           searchTerm?.length > 0 && ( // only show if something is typed
-            <div className="absolute w-full -translate-y-2 z-0 bg-white shadow-md rounded-b-xl">
+            <div className="absolute w-full -translate-y-2x z-11 bg-white shadow-md rounded-b-xl overflow-hidden">
               <div className="translate-y-2">
                 {results && results.length > 0
                   ? resultComponent ?? null

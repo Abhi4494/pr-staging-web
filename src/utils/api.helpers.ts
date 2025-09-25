@@ -157,7 +157,9 @@ export async function loadPostProducts(params: ApiParams, body: ApiBody) {
 }
 
 export async function generatePageMetaData(pageSlug: string, body?: ApiBody) {
-  const seoData = await fetchMetadataFromAPI(pageSlug, body);
+  const response = await fetchMetadataFromAPI(pageSlug, body);
+
+  const seoData = response.data;
 
   // Return metadata structure (you can expand this to include any additional fields as needed)// Fetch metadata using the service client
   return {
@@ -177,3 +179,29 @@ export async function generatePageMetaData(pageSlug: string, body?: ApiBody) {
     },
   };
 }
+
+// export async function generatePageMetaDataViaAPi(
+//   // fn: (pageSlug) => Promise<unknown>,
+//   pageSlug: string,
+//   body?: ApiBody
+// ) {
+//   const seoData = await fetchMetadataFromAPI(pageSlug, body);
+
+//   // Return metadata structure (you can expand this to include any additional fields as needed)// Fetch metadata using the service client
+//   return {
+//     title: seoData.MetaTitle,
+//     description: seoData.MetaDescription,
+//     alternates: {
+//       canonical: seoData.CanonicalUrl,
+//     },
+//     keywords: seoData.MetaKeywords,
+//     robots: {
+//       index: !!seoData.IsIndex,
+//       follow: !!seoData.IsFollow,
+//     },
+//     other: {
+//       "meta-tags": seoData.MetaTags,
+//       breadcrumb: seoData.BreadCrumb,
+//     },
+//   };
+// }
