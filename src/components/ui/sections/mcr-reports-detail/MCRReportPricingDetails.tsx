@@ -368,7 +368,7 @@ export default function MCRReportPricingDetails({ className, pricingDetails }: P
       : card;
   });
 
-  // console.log("pricingToCardsType", pricingToCardsType);
+  // console.log("pricingToCardsType", pricingDetails);
 
   return (
     <>
