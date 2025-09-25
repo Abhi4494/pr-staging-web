@@ -36,7 +36,7 @@ const offices = [
 const GetinTouch = () => {
     return (
         <section className="stn-pad-x  md:py-[50px] py-[25px]">
-            <h2 className="text-xl md:text-2xl stn-h2 text-purple-1 px-2 font-normal mb-3">Let's get in touch</h2>
+            <h2 className="text-xl md:text-2xl stn-h2 text-purple-1 px-2 font-normal mb-3">Let&apos;s get in touch</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* {left sec}  */}
                 <div className="col-span-1">
