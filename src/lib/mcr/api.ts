@@ -41,3 +41,27 @@ export async function fetchMCRReportSummary(
     return "No Summary Found";
   }
 }
+
+export async function fetchMCRReportTOC(
+  body?: ApiBody,
+  params?: ApiParams
+) {
+  try {
+    const response = await prLocalClientApi.post(
+      `report/mrr/report-toc`,
+      body,
+      {
+        params: {
+          ...params,
+        },
+      }
+    );
+
+    if (response.status === 200) {
+      return response.data;
+    }
+  } catch (err) {
+    console.log(err);
+    return "No Table of Content Found";
+  }
+}

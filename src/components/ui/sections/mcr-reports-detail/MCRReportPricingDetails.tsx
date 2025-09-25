@@ -383,7 +383,7 @@ export default function MCRReportPricingDetails({ className, pricingDetails }: P
             </h2>
 
             {/* Payment Methods */}
-            <div className="flex justify-center gap-2 mt-10 md:mb-15">
+            <div className="flex justify-center gap-2 mt-10 mb-4 md:mb-15">
               <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
                 <Image
                   src="/mastercard.svg"
@@ -422,7 +422,7 @@ export default function MCRReportPricingDetails({ className, pricingDetails }: P
               </span>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-2 lg:gap-6 mob-md:gap-6 xl:max-w-6xl lg:max-w-4xl lg:mx-auto">
+            <div className="grid lg:grid-cols-3 gap-4 md:gap-8 lg:gap-6 mob-md:gap-6 lg:max-w-6xl md:max-w-[39rem] md:mx-auto">
               {modifiedCardData.map((card, i) => (
                 <div
                   key={i}
@@ -468,7 +468,7 @@ export default function MCRReportPricingDetails({ className, pricingDetails }: P
                           card.name === "Premium"
                             ? "text-white"
                             : "text-black-1"
-                        } ${card.expires ? "opacity-100" : "opacity-0"}`}
+                        } ${card.expires ? "opacity-100" : "opacity-0 hidden"}`}
                       >
                         Offer Expires on: {card.expires}
                       </p>

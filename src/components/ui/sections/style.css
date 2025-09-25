@@ -481,3 +481,41 @@
 .category-compass-carousel .my-swiper .swiper-wrapper {
   animation: smooth-scroll 30s linear infinite;
 }
+
+
+/* MCR Reports Detail Page */
+.mcr-report-summary div:first-child{
+  @apply space-y-4;
+    
+}
+
+.mcr-report-summary h2{
+  @apply xl:text-[38px] lg:text-[30px] text-[25px] font-medium! text-purple-1 bg-gray-4 p-2;
+}
+
+.mcr-report-summary p{
+  @apply text-black-2 leading-8;   
+}
+
+.mcr-report-summary a{
+  @apply text-blue-1;   
+}
+
+.mcr-report-summary ul{
+  @apply list-disc list-inside pl-4 leading-6 text-black-1; 
+}
+
+.mcr-report-summary table, .mcr-report-summary table td, .mcr-report-summary table th{
+  @apply border border-collapse p-2 text-left; 
+}
+
+/* toc */
+.mcr-report-toc>div>p{
+  @apply leading-10;
+}
+.mcr-report-toc strong{
+  @apply text-purple-1 font-medium text-2xl leading-12;
+}
+.mcr-report-toc strong{
+  font-family: "Lora", serif;
+}

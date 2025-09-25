@@ -1,7 +1,10 @@
 "use client";
 
 import React from "react";
-import { ReportSummary } from "./MCRReportsContainerPage";
+// import { ReportSummary } from "./MCRReportsContainerPage";
+import { usePathname, useRouter } from "next/navigation";
+import { ReportDetails } from "./MCRReportsContainerPage";
+// import { useRouter } from "next/router";
 
 export type SectionLink = {
   index: number;
@@ -12,29 +15,45 @@ export type SectionLink = {
 };
 
 function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
-  const context = React.useContext(ReportSummary);
+  const context = React.useContext(ReportDetails);
+  const pathName = usePathname();
+
+    const router = useRouter(); // Get the router object
+
+  const handleButtonClick = (buttonText: string) => {
+    // Get the current URL path
+    // const currentPath = pathName.split("/").slice(0,3).join("/"); // E.g., "/abc"
+    const currentSlugPathName = `/reports/${context?.slug}`
+
+    // Construct the new URL by appending the button text
+    const newPath = `${currentSlugPathName}/${buttonText}`;
+
+    // Use router.push or router.replace with shallow routing to update the URL
+    router.replace(newPath, undefined);
+  };
 
   return (
     <>
-      <section className="internal-nav-links hidden md:block mb-0 pb-4 lg:sticky top-[100px] xl:top-[76px] z-50 ">
+      <section className="internal-nav-links block mb-0 pb-4 lg:sticky top-[100px] xl:top-[76px] z-50 ">
         <div className="nav-links-group sec-nav-gradient px-[36px] tab-sm:px-4">
           <div className="flex mob-md:flex-col tab-lg:justify-between md:gap-2">
             {seclinks?.map((link) => {
               // const tab = link.href.split()
-              const isActiveTab = link.tab === context?.activeTab;
+              // const isActiveTab2 = link.tab === context?.activeTab;
+              const isActiveTab = link.href === pathName;
               return (
-                <a
+                <button
                   key={link.index}
-                  href={`${link.href}`}
+                  // href={`${true?"":link.href}`}
                   className={`lg:flex-1 flex justify-center gradient-border ${
                     isActiveTab
                       ? "gradient-border-active text-purple-2"
                       : "text-black-1"
                   }`}
-                  // onClick={() => handleSectionClick(link.href)}
+                  onClick={() => handleButtonClick(link.tab)}
                 >
                   <span className="md:py-4 py-2 ">{link.label}</span>
-                </a>
+                </button>
               );
             })}
           </div>

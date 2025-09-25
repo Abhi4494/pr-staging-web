@@ -1,11 +1,13 @@
 // import PaymentCards from "./PaymentCards";
 
+import { Children } from "@/types";
 import PaymentCards from "../../common/PaymentCards";
 
 type Props = {
   className?: string;
   displayPayementMethods?: boolean;
   pricingDetails?: Record<string, string | number>[];
+  children?: Children;
 };
 
 type Plan = {
@@ -21,14 +23,14 @@ type Plan = {
 const plans: Plan[] = [
   {
     id: 1,
-    name: "Mini Report",
+    name: "Basic",
     price: 2699,
     colorFrom: "from-purple-500",
     colorTo: "to-indigo-600",
   },
   {
     id: 2,
-    name: "Single User License",
+    name: "Premium",
     price: 2699,
     originalPrice: 2899,
     discount: "15% OFF",
@@ -37,22 +39,22 @@ const plans: Plan[] = [
   },
   {
     id: 3,
-    name: "Five User License",
+    name: "Enterprise",
     price: 4799,
     originalPrice: 5999,
     discount: "20% OFF",
     colorFrom: "from-red-500",
     colorTo: "to-blue-500",
   },
-  {
-    id: 4,
-    name: "Corporate",
-    price: 4799,
-    originalPrice: 5999,
-    discount: "20% OFF",
-    colorFrom: "from-red-500",
-    colorTo: "to-blue-500",
-  },
+  // {
+  //   id: 4,
+  //   name: "Corporate",
+  //   price: 4799,
+  //   originalPrice: 5999,
+  //   discount: "20% OFF",
+  //   colorFrom: "from-red-500",
+  //   colorTo: "to-blue-500",
+  // },
 ];
 
 function PlanCard({
@@ -105,6 +107,7 @@ function MCRPricingCard({
   className,
   displayPayementMethods = true,
   pricingDetails,
+  children,
 }: Props) {
   const pricingToPlansType = pricingDetails?.map((item) => ({
     id: item.LicenseId,
@@ -125,7 +128,7 @@ function MCRPricingCard({
           ...plan,
           price: pricingInfo.price,
           originalPrice: Number(pricingInfo.oldPrice)
-            ? `$${pricingInfo.oldPrice}`
+            ? `${pricingInfo.oldPrice}`
             : undefined,
           discount: Number(pricingInfo.discount)
             ? `${pricingInfo.discount} OFF`
@@ -133,6 +136,8 @@ function MCRPricingCard({
         }
       : plan;
   });
+
+  // console.log(modifiedPlans, pricingToPlansType);
 
   return (
     <>
@@ -180,6 +185,7 @@ function MCRPricingCard({
             </div>
           </div>
         )}
+        {children && <div>{children}</div>}
       </div>
     </>
   );

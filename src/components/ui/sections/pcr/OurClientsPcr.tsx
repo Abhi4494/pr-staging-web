@@ -6,7 +6,7 @@ import React from "react";
 
 const CLIENT_COUNT = 35;
 
-const FALLBACK_LOGO = "No_Image_Available.jpg";
+const FALLBACK_LOGO = "/no_image_available.jpg";
 
 type ClientLogos = {
   ClientID?: string;
