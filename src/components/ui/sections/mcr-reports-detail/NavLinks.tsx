@@ -18,12 +18,12 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
   const context = React.useContext(ReportDetails);
   const pathName = usePathname();
 
-    const router = useRouter(); // Get the router object
+  const router = useRouter(); // Get the router object
 
   const handleButtonClick = (buttonText: string) => {
     // Get the current URL path
     // const currentPath = pathName.split("/").slice(0,3).join("/"); // E.g., "/abc"
-    const currentSlugPathName = `/reports/${context?.slug}`
+    const currentSlugPathName = `/reports/${context?.slug}`;
 
     // Construct the new URL by appending the button text
     const newPath = `${currentSlugPathName}/${buttonText}`;
@@ -42,18 +42,20 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
               // const isActiveTab2 = link.tab === context?.activeTab;
               const isActiveTab = link.href === pathName;
               return (
-                <button
-                  key={link.index}
-                  // href={`${true?"":link.href}`}
-                  className={`lg:flex-1 flex justify-center gradient-border ${
-                    isActiveTab
-                      ? "gradient-border-active text-purple-2"
-                      : "text-black-1"
-                  }`}
-                  onClick={() => handleButtonClick(link.tab)}
-                >
-                  <span className="md:py-4 py-2 ">{link.label}</span>
-                </button>
+                link.isActive && (
+                  <button
+                    key={link.index}
+                    // href={`${true?"":link.href}`}
+                    className={`lg:flex-1 flex justify-center gradient-border ${
+                      isActiveTab
+                        ? "gradient-border-active text-purple-2"
+                        : "text-black-1"
+                    }`}
+                    onClick={() => handleButtonClick(link.tab)}
+                  >
+                    <span className="md:py-4 py-2 ">{link.label}</span>
+                  </button>
+                )
               );
             })}
           </div>

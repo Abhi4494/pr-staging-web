@@ -2,6 +2,7 @@ import MCRReportsContainer from "@/components/ui/sections/mcr-reports-detail/MCR
 import { fetchPostPricingDetails } from "@/lib/common/api";
 import { fetchMCRReportSummary, fetchMCRReportTOC } from "@/lib/mcr/api";
 import { UrlParams } from "@/types";
+import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
 
 // import { generatePageMetaData } from "@/utils/api.helpers";
 import Image from "next/image";
@@ -49,8 +50,10 @@ export default async function MCRReportDetailLayout({
   };
 
   const response = await fetchMCRReportSummary(body);
-  if (response.statusCode !== 200) return;
+  // if (response.statusCode !== 200) return ;
+  if (response.statusCode !== 200) return <ErrorPage />;
   const data = response.data;
+
   const {
     ReportId: id,
     Title: title,
@@ -68,7 +71,6 @@ export default async function MCRReportDetailLayout({
   const pricingData = pricingResponse;
 
   const tocResponse = await fetchMCRReportTOC(body);
-  const tocContent = tocResponse.data.TableOfContent;
 
   const pageData = {
     id,
@@ -105,28 +107,28 @@ export default async function MCRReportDetailLayout({
         label: "Report Summary",
         href: `/reports/${slug}`,
         tab: "",
-        isActive: false,
+        isActive: true,
       },
       {
         index: 2,
         label: "Table of Contents",
         href: `/reports/${slug}/toc`,
         tab: "toc",
-        isActive: false,
+        isActive: tocResponse.statusCode === 200,
       },
       {
         index: 3,
         label: "Pricing Details",
         href: `/reports/${slug}/pricing-details`,
         tab: "pricing-details",
-        isActive: false,
+        isActive: Array.isArray(pricingResponse),
       },
       {
         index: 4,
         label: "Request Sample",
         href: `/reports/${slug}/request-sample`,
         tab: "request-sample",
-        isActive: false,
+        isActive: true,
       },
     ],
     similarReports,
@@ -136,7 +138,10 @@ export default async function MCRReportDetailLayout({
     imageAltText,
     reportSummary: description,
     pricingData,
-    tocContent,
+    tocContent:
+      tocResponse.statusCode === 200
+        ? tocResponse.data.TableOfContent
+        : "",
   };
 
   return (

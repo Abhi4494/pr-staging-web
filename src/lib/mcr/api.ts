@@ -42,10 +42,7 @@ export async function fetchMCRReportSummary(
   }
 }
 
-export async function fetchMCRReportTOC(
-  body?: ApiBody,
-  params?: ApiParams
-) {
+export async function fetchMCRReportTOC(body?: ApiBody, params?: ApiParams) {
   try {
     const response = await prLocalClientApi.post(
       `report/mrr/report-toc`,
@@ -59,6 +56,8 @@ export async function fetchMCRReportTOC(
 
     if (response.status === 200) {
       return response.data;
+    } else {
+      throw new Error("Now Data Found");
     }
   } catch (err) {
     console.log(err);
