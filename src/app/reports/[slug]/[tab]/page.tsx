@@ -22,7 +22,7 @@ function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
   if (tab === "toc")
     return (
       <>
-        <div className="mcr-report-toc rounded-xl border border-gray-4  bg-white p-6">
+        <div className="mcr-report-toc rounded-xl border border-gray-4 bg-white">
           <div
             dangerouslySetInnerHTML={{
               __html: context?.tocContent as TrustedHTML,

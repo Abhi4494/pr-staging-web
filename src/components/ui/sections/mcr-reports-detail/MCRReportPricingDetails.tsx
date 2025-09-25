@@ -3,343 +3,106 @@
 import Icon from "@/components/svgs";
 import Image from "next/image";
 import React, { useState } from "react";
+import { cardData, features } from "./ConstantsVariables";
 
 type Props = {
   className?: string;
-  pricingDetails?: Record<string, string | number>[];
+  pricingDetails?: Record<string, string | number | unknown>[];
+  dynamicFeatures?: boolean;
 };
 
-const features = [
-  "Key Process Information",
-  "Capital Investment Analysis",
-  "Conversion Cost Analysis",
-  "Variable Cost Breakdown",
-  "Investment Cost Breakdown",
-  "Land and Site Cost Details",
-  "Construction Cost Details",
-  "Equipment Cost Breakdown",
-  "Dynamic Excel Cost Model",
-  "Technical Support",
-  "PDF Format",
-];
+type PlanFeatures = {
+  AddOnCategoryTitle: string;
+  addon_subcategories: unknown[];
+};
 
-const cardData = [
-  {
-    id: 1,
-    name: "Basic",
-    price: "$2499",
-    features: [
-      {
-        id: 1,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 2,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 3,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 4,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 5,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 6,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 7,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 8,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 9,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 10,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 11,
-        isIncluded: true,
-        description: ["Online PDF Format"],
-      },
-    ],
-  },
-  {
-    id: 2,
-    name: "Premium",
-    price: "$3149",
-    oldPrice: "$3449",
-    badge: "Most Popular",
-    discount: "10% OFF",
-    expires: "07-09-20",
-    features: [
-      {
-        id: 1,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 2,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 3,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 4,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 5,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 6,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 7,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 8,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 9,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 10,
-        isIncluded: false,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 11,
-        isIncluded: true,
-        description: ["Online PDF Format"],
-      },
-    ],
-  },
-  {
-    id: 3,
-    name: "Enterprise",
-    price: "$4079",
-    oldPrice: "$4779",
-    discount: "15% OFF",
-    expires: "04-25-20",
-    features: [
-      {
-        id: 1,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 2,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 3,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 4,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 5,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 6,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 7,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 8,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 9,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 10,
-        isIncluded: true,
-        description: [
-          "Raw Material and Product Specifications",
-          "Raw materials consumption",
-          "Process Flow Diagram",
-        ],
-      },
-      {
-        id: 11,
-        isIncluded: true,
-        description: ["Online PDF Format"],
-      },
-    ],
-  },
-];
+type FeaturesProps = {
+  // openIndex: number | null;
+  // setOpenIndex: React.Dispatch<SetStateAction<number | null>>;
+  card: Record<string, unknown>;
+};
 
-export default function MCRReportPricingDetails({ className, pricingDetails }: Props) {
+function Features({ card }: FeaturesProps) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  return (
+    <ul className="space-y-2 px-4 py-4 xl:p-6 xl:w-full">
+      {(card.planFeatures as PlanFeatures[]).map((feature, idx) => {
+        const { AddOnCategoryTitle: label, addon_subcategories: description } =
+          feature;
+        // const isIncluded = (card.planFeatures as PlanFeatures[]).some(
+        //   (c) => c.AddOnCategoryTitle === label
+        // );
+        const hasChildItems = description.length > 0;
+        return (
+          <li
+            key={idx}
+            className={`pb-2 ${hasChildItems ? "cursor-pointer" : ""}`}
+            onClick={() =>
+              setOpenIndex(openIndex === idx && hasChildItems ? null : idx)
+            }
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 xl:gap-6">
+                {true ? (
+                  <Icon
+                    name="tick"
+                    className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-green-1 rounded-full"
+                  />
+                ) : (
+                  <Icon
+                    name="cross"
+                    className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-trend-down rounded-full"
+                  />
+                )}
+                <span className="text-blue-1">{label}</span>
+              </div>
+              <span className="text-gray-500 lg:text-xl flex self-start">
+                {/* {openIndex === idx ? "-" : "+"} */}
+                {hasChildItems && (
+                  <Icon
+                    name="circularChevronDown"
+                    className={`transition-all scale-[0.8] ${
+                      openIndex === idx ? "rotate-180" : "rotate-0"
+                    }`}
+                  />
+                )}
+              </span>
+            </div>
+
+            {/* Shared Accordion Body */}
+            {openIndex === idx && hasChildItems && (
+              <div className="mt-2 text-sm text-black-2">
+                <ul>
+                  {Array.isArray(description) ? (
+                    (description as { Title: string }[]).map(
+                      (desc, descIdx: number) => (
+                        <li
+                          key={descIdx}
+                          className="mb-1 flex items-center gap-2 ml-5 lg:ml-10"
+                        >
+                          <span className="w-1 h-1 bg-black-1"></span>
+                          <span className="flex-1">{desc?.Title}</span>
+                        </li>
+                      )
+                    )
+                  ) : (
+                    <li>{`Details about ${label}... (coming soon)`}</li>
+                  )}
+                </ul>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export default function MCRReportPricingDetails({
+  className,
+  pricingDetails,
+  dynamicFeatures = true,
+}: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const pricingToCardsType = pricingDetails?.map((item) => ({
@@ -348,6 +111,7 @@ export default function MCRReportPricingDetails({ className, pricingDetails }: P
     price: item.ClusterPrice,
     oldPrice: item.StrikePrice,
     discount: item.DiscountPercent,
+    planFeatures: item.plan_roule,
   }));
 
   const modifiedCardData = cardData.map((card) => {
@@ -364,11 +128,12 @@ export default function MCRReportPricingDetails({ className, pricingDetails }: P
           discount: Number(pricingInfo.discount)
             ? `${pricingInfo.discount} OFF`
             : undefined,
+          planFeatures: pricingInfo.planFeatures,
         }
       : card;
   });
 
-  // console.log("pricingToCardsType", pricingDetails);
+  // console.log("pricingToCardsType", modifiedCardData);
 
   return (
     <>
@@ -462,19 +227,23 @@ export default function MCRReportPricingDetails({ className, pricingDetails }: P
                         {card.price}
                       </p>
                     </div>
-                    {
+                    {false &&
                       <p
                         className={`text-left text-sm mb-4 ${
                           card.name === "Premium"
                             ? "text-white"
                             : "text-black-1"
-                        } ${card.expires ? "opacity-100" : "opacity-0 hidden"}`}
+                        } ${
+                          card.expires
+                            ? "opacity-100"
+                            : "opacity-0 hidden lg:block"
+                        }`}
                       >
                         Offer Expires on: {card.expires}
                       </p>
                     }
                     <button
-                      className={`block w-full px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
+                      className={`block w-full ${true?"mt-4":""} px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
                         card.name === "Premium"
                           ? "shadow-prem-btn"
                           : "border-purple-1"
@@ -484,68 +253,72 @@ export default function MCRReportPricingDetails({ className, pricingDetails }: P
                     </button>
                   </div>
 
-                  <ul className="space-y-2 px-4 py-4 xl:p-6 xl:w-full">
-                    {features.map((feature, idx) => (
-                      <li
-                        key={idx}
-                        className="pb-2 cursor-pointer"
-                        onClick={() =>
-                          setOpenIndex(openIndex === idx ? null : idx)
-                        }
-                      >
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2 xl:gap-6">
-                            {card.features[idx].isIncluded ? (
-                              <Icon
-                                name="tick"
-                                className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-green-1 rounded-full"
-                              />
-                            ) : (
-                              <Icon
-                                name="cross"
-                                className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-trend-down rounded-full"
-                              />
-                            )}
-                            <span className="text-blue-1">{feature}</span>
-                          </div>
-                          <span className="text-gray-500 lg:text-xl flex self-start">
-                            {/* {openIndex === idx ? "-" : "+"} */}
-                            <Icon
-                              name="circularChevronDown"
-                              className={`transition-all scale-[0.8] ${
-                                openIndex === idx ? "rotate-180" : "rotate-0"
-                              }`}
-                            />
-                          </span>
-                        </div>
+                  {dynamicFeatures && <Features card={card} />}
 
-                        {/* Shared Accordion Body */}
-                        {openIndex === idx && (
-                          <div className="mt-2 text-sm text-black-2">
-                            <ul>
-                              {Array.isArray(
-                                card.features[idx]?.description
-                              ) ? (
-                                card.features[idx].description.map(
-                                  (desc, descIdx) => (
-                                    <li
-                                      key={descIdx}
-                                      className="mb-1 flex items-center gap-2 ml-5 lg:ml-10"
-                                    >
-                                      <span className="w-1 h-1 bg-black-1"></span>
-                                      <span className="flex-1">{desc}</span>
-                                    </li>
-                                  )
-                                )
+                  {!dynamicFeatures && (
+                    <ul className="space-y-2 px-4 py-4 xl:p-6 xl:w-full">
+                      {features.map((feature, idx) => (
+                        <li
+                          key={idx}
+                          className="pb-2 cursor-pointer"
+                          onClick={() =>
+                            setOpenIndex(openIndex === idx ? null : idx)
+                          }
+                        >
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2 xl:gap-6">
+                              {card.features[idx].isIncluded ? (
+                                <Icon
+                                  name="tick"
+                                  className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-green-1 rounded-full"
+                                />
                               ) : (
-                                <li>{`Details about ${feature}... (coming soon)`}</li>
+                                <Icon
+                                  name="cross"
+                                  className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-trend-down rounded-full"
+                                />
                               )}
-                            </ul>
+                              <span className="text-blue-1">{feature}</span>
+                            </div>
+                            <span className="text-gray-500 lg:text-xl flex self-start">
+                              {/* {openIndex === idx ? "-" : "+"} */}
+                              <Icon
+                                name="circularChevronDown"
+                                className={`transition-all scale-[0.8] ${
+                                  openIndex === idx ? "rotate-180" : "rotate-0"
+                                }`}
+                              />
+                            </span>
                           </div>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
+
+                          {/* Shared Accordion Body */}
+                          {openIndex === idx && (
+                            <div className="mt-2 text-sm text-black-2">
+                              <ul>
+                                {Array.isArray(
+                                  card.features[idx]?.description
+                                ) ? (
+                                  card.features[idx].description.map(
+                                    (desc, descIdx) => (
+                                      <li
+                                        key={descIdx}
+                                        className="mb-1 flex items-center gap-2 ml-5 lg:ml-10"
+                                      >
+                                        <span className="w-1 h-1 bg-black-1"></span>
+                                        <span className="flex-1">{desc}</span>
+                                      </li>
+                                    )
+                                  )
+                                ) : (
+                                  <li>{`Details about ${feature}... (coming soon)`}</li>
+                                )}
+                              </ul>
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               ))}
             </div>
