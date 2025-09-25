@@ -13,17 +13,17 @@ const DataTandC = () => {
                         <span className=" text-purple-1 hover:underline cursor-pointer">
                             procurementresource.com
                         </span>
-                    </Link> you agree to be lawfully bound by these terms of use. Under these terms, "You" and the "User" refer to anyone who accesses the Procurement Resource website or any of its sub-domains (collectively, the "Website").
+                    </Link> you agree to be lawfully bound by these terms of use. Under these terms, &quot;You&quot; and the &quot;User&quot; refer to anyone who accesses the Procurement Resource website or any of its sub-domains (collectively, the &quot;Website&quot;).
                 </p>
                 <p className="text-base text-black-1 leading-relaxed">
-                    If you are using the Website on behalf of a company ("Company"), you represent that you are authorized by the Company to use the Services and that you have the authority to bind that Company to this Agreement.
+                    If you are using the Website on behalf of a company (&quot;Company&quot;), you represent that you are authorized by the Company to use the Services and that you have the authority to bind that Company to this Agreement.
                 </p>
                 <p className="text-base text-black-1">
                     Procurement Resource, a division of MARC Services Pvt. Ltd., may change these Terms of Use at any time without notice. Changes will be posted at  <Link href="https://www.procurementresource.com">
                         <span className=" text-purple-1 hover:underline cursor-pointer">
                             www.procurementresource.com
                         </span>
-                    </Link> under "Terms of Use".
+                    </Link> under &quot;Terms of Use&quot;.
                 </p>
 
                 <h3 className="text-xl md:text-2xl stn-h3 text-purple-1 font-medium capitalize">1. USE OF WEBSITE CONTENT</h3>
@@ -31,7 +31,7 @@ const DataTandC = () => {
                     Under these Terms of Use, Procurement Resource allows you a personal, limited, non-exclusive, revocable, non-transferable license to access and use the Website and the Content (as defined below) for the needs, if applicable, under the terms set forth below.
                 </p>
                 <p className="text-base text-black-1 leading-relaxed">
-                    The Website and the content, including, but not limited to, text, reports, data, images, opinions, graphics, photos, charts, graphs, animations, and video ("Content"), displayed on the Website, may be used only for your personal and non-commercial use and conditioned upon your compliance with this "Terms of Use" agreement.
+                    The Website and the content, including, but not limited to, text, reports, data, images, opinions, graphics, photos, charts, graphs, animations, and video (&quot;Content&quot;), displayed on the Website, may be used only for your personal and non-commercial use and conditioned upon your compliance with this &quot;Terms of Use&quot; agreement.
                 </p>
                 <p className="text-base text-black-1 leading-relaxed">
                     Except as otherwise permitted under these Terms of Use, you agree not to copy, download, modify, reproduce, create derivative works from, or store any Content, in part or in whole, from the Website or to display, publish, transmit, distribute, circulate or broadcast any Content, for any public or commercial purposes, without the express prior written consent of Procurement Resource. You may modify, edit, or alter any part of the Website.
@@ -39,7 +39,7 @@ const DataTandC = () => {
 
                 <h3 className="text-xl md:text-2xl stn-h3 text-purple-1 font-medium capitalize">2. INTELLECTUAL PROPERTY RIGHTS</h3>
                 <p className="text-base text-black-1 leading-relaxed">
-                    The Content published on the Website is the exclusive property of Procurement Resource and its licensors, and is protected by copyright and intellectual property laws. All trade names, trademarks, service marks and other product and service names and logos (collectively, the "Trademarks") on the Website will remain the property of their respective owners.
+                    The Content published on the Website is the exclusive property of Procurement Resource and its licensors, and is protected by copyright and intellectual property laws. All trade names, trademarks, service marks and other product and service names and logos (collectively, the &quot;Trademarks&quot;) on the Website will remain the property of their respective owners.
                 </p>
                 <p className="text-base text-black-1 leading-relaxed">
                     Nothing contained on this Website should be interpreted as allowing any license or right to use any of the Trademarks displayed on the Website without the express written consent of Procurement Resource or the concerned owners.
@@ -47,7 +47,7 @@ const DataTandC = () => {
 
                 <h3 className="text-xl md:text-2xl stn-h3 text-purple-1 font-medium capitalize">3. REGISTRATION PROCEDURE</h3>
                 <p className="text-base text-black-1 leading-relaxed">
-                    You must register for a User account in order to access certain areas of the Website which are restricted to Users. As part of the registration procedure, you may be asked to provide personal and professional information, including your contact information. If you register using your work email address, you also represent and warrant that you are authorized to register with that email address under your employer's name. Failure to do so constitutes a breach of these Terms of Use, which may result in immediate termination or suspension of your account.
+                    You must register for a User account in order to access certain areas of the Website which are restricted to Users. As part of the registration procedure, you may be asked to provide personal and professional information, including your contact information. If you register using your work email address, you also represent and warrant that you are authorized to register with that email address under your employer&apos;s name. Failure to do so constitutes a breach of these Terms of Use, which may result in immediate termination or suspension of your account.
                 </p>
                 <p className="text-base text-black-1 leading-relaxed">
                     If you wish to create an account on the website of Procurement Resource, you are responsible for maintaining the confidentiality of your username and password and you accept responsibility for all activities, charges and damages that occur in relation to your User account. Your access to the Portal is contingent upon your employment with the company on behalf of which you are registered and your account must be deactivated once your employment has ended. You shall promptly contact Procurement Resource if you believe there has been unauthorized use of your User account.
@@ -65,7 +65,7 @@ const DataTandC = () => {
                     4. LIMITATION OF LIABILITY
                 </h3>
                 <p className="text-base text-black-1 leading-relaxed">
-                    The Content, information and services provided on the Website are based on the data gathered from varied sources. This data, collected in good faith, is used on an "as is" and "as available" basis and is subject to fluctuations. Procurement Resource does not make any guarantees and warranties regarding the completeness, accuracy, usefulness and reliability of the Content.
+                    The Content, information and services provided on the Website are based on the data gathered from varied sources. This data, collected in good faith, is used on an &quot;as is&quot; and &quot;as available&quot; basis and is subject to fluctuations. Procurement Resource does not make any guarantees and warranties regarding the completeness, accuracy, usefulness and reliability of the Content.
                 </p>
                 <p className="text-base text-black-1 leading-relaxed">
                     The Content, information products and services are meant to be used as general information only. Procurement Resource insists that any business or investment decisions should not be made based solely on the information provided by us. Procurement Resource will not be accountable for any losses suffered by you in case of any direct, indirect, consequential or incidental damage.
@@ -78,7 +78,7 @@ const DataTandC = () => {
                     5. LINKS TO OTHER WEB SITES
                 </h3>
                 <p className="text-base text-black-1 leading-relaxed">
-                    As you browse through the Website you may access other websites and services that are subject to different terms of use. Such hyperlinks are provided for your reference and convenience only, and are the exclusive responsibility of such websites' owners. When you use those sites and/or services, you may be legally bound by the specific terms of use posted on such sites. If there is a conflict between these Terms of Use and the other terms of use, the other terms of use will govern with respect to use of such sites. You agree that Procurement Resource is not responsible for the content or operation of such websites, and that Procurement resource shall have no liability to you or any other person or entity for the use of third party websites.
+                    As you browse through the Website you may access other websites and services that are subject to different terms of use. Such hyperlinks are provided for your reference and convenience only, and are the exclusive responsibility of such websites&apos; owners. When you use those sites and/or services, you may be legally bound by the specific terms of use posted on such sites. If there is a conflict between these Terms of Use and the other terms of use, the other terms of use will govern with respect to use of such sites. You agree that Procurement Resource is not responsible for the content or operation of such websites, and that Procurement resource shall have no liability to you or any other person or entity for the use of third party websites.
                 </p>
                 <p className="text-base text-black-1 leading-relaxed">
                     Except as described below, a hyperlink from this Website to another website does not imply or mean that Procurement resource endorses the content on that website or the operator or operations of that site. You are solely responsible for determining the extent to which you may use any content at any other websites to which you link from the Website.
@@ -86,10 +86,10 @@ const DataTandC = () => {
 
 
                 <h3 className="text-xl md:text-2xl stn-h3 text-purple-1 font-medium capitalize">
-                    6. THE USER'S CONTENT
+                    6. THE USER&apos;S CONTENT
                 </h3>
                 <p className="text-base text-black-1 leading-relaxed">
-                    Procurement Resource owns and has the unrestricted right to use, publish or exploit any suggestions, ideas, remarks or any content that you post on the site. Procurement Resource, hereby, will not be liable for infringement of any rights of privacy and intellectual property in connection with Procurement Resource's use of the content posted or published by you. You are prohibited to post on the Site or transmit any material that is deemed as unlawful, harmful, threatening, misleading, defamatory, obscene, in violation of any rights of privacy and intellectual property or otherwise objectionable. Procurement Resource reserves the right to remove or refuse to post such information, entirely or partly. However, as Procurement Resource does not and cannot review every information that is posted by the users on the site, it cannot be held responsible for such information.
+                    Procurement Resource owns and has the unrestricted right to use, publish or exploit any suggestions, ideas, remarks or any content that you post on the site. Procurement Resource, hereby, will not be liable for infringement of any rights of privacy and intellectual property in connection with Procurement Resource&apos;s use of the content posted or published by you. You are prohibited to post on the Site or transmit any material that is deemed as unlawful, harmful, threatening, misleading, defamatory, obscene, in violation of any rights of privacy and intellectual property or otherwise objectionable. Procurement Resource reserves the right to remove or refuse to post such information, entirely or partly. However, as Procurement Resource does not and cannot review every information that is posted by the users on the site, it cannot be held responsible for such information.
                 </p>
 
                 <h3 className="text-xl md:text-2xl stn-h3 text-purple-1 font-medium capitalize">
