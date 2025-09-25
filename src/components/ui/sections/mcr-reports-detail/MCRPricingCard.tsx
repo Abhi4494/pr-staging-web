@@ -142,7 +142,7 @@ function MCRPricingCard({
   return (
     <>
       <div
-        className={`lg:w-fit lg:mx-auto rounded-lg space-y-3 lg:sticky top-[70px] ${className}`}
+        className={` lg:mx-auto rounded-lg space-y-3 lg:sticky top-[70px] ${className}`}
       >
         <div className=" bg-gray-4 rounded-lg">
           <div className="pricing-side-card-header rounded-t-lg p-4 mb-1">

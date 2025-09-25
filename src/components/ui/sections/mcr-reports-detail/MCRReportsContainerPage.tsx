@@ -54,6 +54,7 @@ function MCRReportsContainer({
       ? "bg-gray-1 pb-4"
       : "";
   const isReportSummaryTabActive = activeTabPath === slug;
+
   return (
     <>
       <ReportDetails.Provider
@@ -69,7 +70,7 @@ function MCRReportsContainer({
               <div className="col-span-12 lg:col-span-8 xl:col-span-9 space-y-8 flex flex-col">
                 {children}
               </div>
-              <div className="ml-auto col-span-12 lg:col-span-4 xl:col-span-3">
+              <div className="w-full col-span-12 lg:col-span-4 xl:col-span-3">
                 <MCRPricingCard
                   pricingDetails={
                     pricingData as Record<string, string | number>[]
