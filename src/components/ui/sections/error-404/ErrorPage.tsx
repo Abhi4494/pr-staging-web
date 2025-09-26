@@ -6,7 +6,7 @@ import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
 const Error404 = () => {
     return (
-        <section className="stn-pad-x  md:pb-[30px] pb-[20px]">
+        <section className="stn-pad-x bg-gray-1 md:pb-[30px] pb-[20px]">
             <div className="max-w-4xl mx-auto">
                 <DotLottieReact
                     src="https://lottie.host/04e99b60-0877-41dd-9a7c-53e1821098f5/JtZN1nR01Q.lottie"
