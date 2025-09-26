@@ -10,6 +10,7 @@ import MCRPricingCard from "./MCRPricingCard";
 import { usePathname } from "next/navigation";
 import SimilarReportSList from "./SimilarReportsList";
 import NeedMoreHelpSection from "../../common/defaults/NeedMoreHelp";
+import ErrorSec from "@/app/error-404/page";
 
 type Props = {
   report?: string;
@@ -30,6 +31,7 @@ type MCRReportContext = {
   activeTab?: string | null;
   setActiveTab?: React.Dispatch<React.SetStateAction<string | null>>;
   slug: string;
+  tabsData: SectionLink[];
   // pricingCards?: Record<string, unknown>[];
 };
 
@@ -55,10 +57,40 @@ function MCRReportsContainer({
       : "";
   const isReportSummaryTabActive = activeTabPath === slug;
 
+  const isValidPricingData = pricingData && pricingData.length > 0;
+  const isValidTocData = !!tocContent;
+
+  if (!tabsData.some((t) => t.href.toLowerCase() === pathName.toLowerCase())) {
+    return (
+      <>
+        <ErrorSec />
+      </>
+    );
+  }
+
+  if (activeTabPath.toLowerCase() === "toc" && !isValidTocData) {
+    return (
+      <>
+        <ErrorSec />
+      </>
+    );
+  }
+
+  if (
+    activeTabPath.toLowerCase() === "pricing-details" &&
+    !isValidPricingData
+  ) {
+    return (
+      <>
+        <ErrorSec />
+      </>
+    );
+  }
+
   return (
     <>
       <ReportDetails.Provider
-        value={{ reportSummary, similarReports, slug, tocContent }}
+        value={{ reportSummary, similarReports, slug, tocContent, tabsData }}
       >
         <Banner {...bannerData} />
         <AdditionalLinks />
@@ -67,18 +99,26 @@ function MCRReportsContainer({
         {activeTabPath !== "pricing-details" ? (
           <>
             <section className={`${bgColor} stn-pad-x grid grid-cols-12 gap-6`}>
-              <div className="col-span-12 lg:col-span-8 xl:col-span-9 space-y-8 flex flex-col">
+              <div
+                className={`${
+                  isValidPricingData
+                    ? "col-span-12 lg:col-span-8 xl:col-span-9"
+                    : "col-span-full"
+                } space-y-8 flex flex-col`}
+              >
                 {children}
               </div>
               <div className="w-full col-span-12 lg:col-span-4 xl:col-span-3">
-                <MCRPricingCard
-                  pricingDetails={
-                    pricingData as Record<string, string | number>[]
-                  }
-                  displayPayementMethods={activeTabPath !== "request-sample"}
-                >
-                  {isReportSummaryTabActive && <SimilarReportSList />}
-                </MCRPricingCard>
+                {isValidPricingData && (
+                  <MCRPricingCard
+                    pricingDetails={
+                      pricingData as Record<string, string | number>[]
+                    }
+                    displayPayementMethods={activeTabPath !== "request-sample"}
+                  >
+                    {isReportSummaryTabActive && <SimilarReportSList />}
+                  </MCRPricingCard>
+                )}
               </div>
             </section>
             {activeTabPath === slug && (
@@ -94,9 +134,11 @@ function MCRReportsContainer({
         ) : (
           <></>
         )}
-        <MCRReportPricingDetails
-          pricingDetails={pricingData as Record<string, string | number>[]}
-        />
+        {isValidPricingData && (
+          <MCRReportPricingDetails
+            pricingDetails={pricingData as Record<string, string | number>[]}
+          />
+        )}
         <OrderReport />
       </ReportDetails.Provider>
     </>

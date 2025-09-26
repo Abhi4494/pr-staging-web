@@ -68,7 +68,7 @@ export default async function MCRReportDetailLayout({
   } = data;
 
   const pricingResponse = await fetchPostPricingDetails({ price_type: "MRR" });
-  const pricingData = pricingResponse;
+  const pricingData = Array.isArray(pricingResponse)?pricingResponse:[];
 
   const tocResponse = await fetchMCRReportTOC(body);
 
