@@ -81,7 +81,11 @@ function SearchSection() {
                   className="grid md:grid-cols-2 gap-6 max-h-60 overflow-auto relative z-9"
                   renderItem={(item, index) => {
                     return (
-                      <Link key={index} href={`/reports/${item.Url}`} className="text-purple-1">
+                      <Link
+                        key={index}
+                        href={`/reports/${item.Url}`}
+                        className="text-purple-1"
+                      >
                         {item.ShortTitle}
                       </Link>
                     );
@@ -100,6 +104,7 @@ function SearchSection() {
                 )
               }
               buttonType="link"
+              href={`/mrrsearch/${searchTerm}`}
             />
           </Col>
           <Col

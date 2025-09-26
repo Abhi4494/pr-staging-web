@@ -1,15 +1,21 @@
 import React, { CSSProperties } from "react";
 
 type Props = {
+  id?: string;
   className?: string; // Applies to the <section>
-  style?:CSSProperties; //Applies to the <section>
+  style?: CSSProperties; //Applies to the <section>
   containerClassName?: string; // Applies to the container div
   children?: React.ReactNode;
-  secRef?: React.RefObject<HTMLDivElement> | ((node: HTMLDivElement | null) => void); // Optional ref for the section
-  containerRef?: React.RefObject<HTMLDivElement> | ((node: HTMLDivElement | null) => void); // Optional ref for the container div
+  secRef?:
+    | React.RefObject<HTMLDivElement>
+    | ((node: HTMLDivElement | null) => void); // Optional ref for the section
+  containerRef?:
+    | React.RefObject<HTMLDivElement>
+    | ((node: HTMLDivElement | null) => void); // Optional ref for the container div
 };
 
 function Section({
+  id,
   className,
   style,
   containerClassName,
@@ -18,8 +24,16 @@ function Section({
   containerRef,
 }: Props) {
   return (
-    <section ref={secRef} className={className ?? ""} style={style}>
-      <div ref={containerRef} className={`stn-pad-x ${containerClassName ?? ""}`}>
+    <section
+      id={id ?? ""}
+      ref={secRef}
+      className={className ?? ""}
+      style={style}
+    >
+      <div
+        ref={containerRef}
+        className={`stn-pad-x ${containerClassName ?? ""}`}
+      >
         {children}
       </div>
     </section>

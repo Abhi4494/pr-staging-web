@@ -15,11 +15,13 @@ type Props = {
   noResultComponent?: React.ReactNode;
   buttonType?: "link" | "button";
   showButton?: boolean;
+  href?: string;
 };
 
 function Search({
   placeHolder,
   searchTerm,
+  href = "/",
   handleChange,
   classNames,
   containerClassName,
@@ -64,7 +66,7 @@ function Search({
             <>
               {buttonType === "link" ? (
                 <Link
-                  href={`/mrrsearch/${searchTerm}`}
+                  href={href.startsWith("/") ? href : `/${href}`}
                   className={`bg-purple-1 inline-flex items-center rounded-[10px] px-4 py-1 border border-transparent hover:border-purple-1 transition hover:bg-white text-white  hover:text-purple-1 ${
                     btnClassNames ?? ""
                   }`}
