@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CSSProperties } from "react";
+import ImageComp from "../../common/defaults/ImageComp";
 
 // types.ts
 export type Industry = {
@@ -24,7 +25,6 @@ function BrowseIndustry({
   style,
   onIndustrySelect,
 }: Props) {
-
   // const colSpan = industryList.length === 9 ? 8 : 6
 
   return (
@@ -69,25 +69,18 @@ function BrowseIndustry({
                         {productCount}
                       </p>
                     </div>
-                    <div
-                      className={`p-2 w-1/3`}
-                    >
-                      {typeof icon === "string" ? (
-                        <Image
-                          src={icon}
-                          width={500}
-                          height={500}
-                          alt={alt ?? ""}
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.src = "/no_image_available.jpg";
-                          }}
-                        />
-                      ) : (
-                        icon
-                      )}
-                    </div>
+                    {typeof icon === "string" ? (
+                      <ImageComp
+                        defaultClassName=""
+                        customClassName={"p-2 w-1/3"}
+                        src={icon}
+                        width={500}
+                        height={500}
+                        alt={alt ?? ""}
+                      />
+                    ) : (
+                      icon
+                    )}
                   </div>
                 );
               }
@@ -104,3 +97,20 @@ function BrowseIndustry({
 export default BrowseIndustry;
 
 // ${IS_ENV_LOCAL ? "p-2 w-1/3" : " h-[80%] self-end"}
+{
+  /* <div
+  className={`p-2 w-1/3`}
+  >
+  // <Image
+  //   src={icon}
+  //   width={500}
+  //   height={500}
+  //   alt={alt ?? ""}
+  //   className="w-full h-full object-cover"
+  //   onError={(e) => {
+  //     const target = e.target as HTMLImageElement;
+  //     target.src = "/no_image_available.jpg";
+  //   }}
+  // />
+  </div> */
+}
