@@ -75,7 +75,7 @@ function BrowseIndustry({
                         src={icon}
                         width={500}
                         height={500}
-                        alt={alt ?? ""}
+                        alt={alt ?? "no image available"}
                       />
                     ) : (
                       icon
