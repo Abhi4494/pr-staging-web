@@ -6,7 +6,7 @@ import BrowseIndustry, {
 } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import MCRReportsBanner from "@/components/ui/sections/mcr-reports/Banner";
 import SearchSection from "@/components/ui/sections/mcr-reports/SearchSection";
-import { CSSProperties, useEffect, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState } from "react";
 import ProductDBBenefits from "@/components/ui/sections/industrial-products-covered/ProductDBBenefits";
 import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
 import MCRReportsList from "@/components/ui/sections/mcr-reports/ReportsList";
@@ -114,13 +114,14 @@ function MCRReports() {
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+  const controllerRef = useRef<AbortController | null>(null);
 
   const fetchProductList = useDebounce(
     async (
       currentPage: number,
       pageSize: number,
-      industry: number | null
-      // search?: string
+      industry: number | null,
+      search?: string
     ) => {
       setLoading(true);
 
@@ -128,6 +129,17 @@ function MCRReports() {
         page: currentPage.toString(),
         pageSize: pageSize.toString(),
       });
+
+      const controller = new AbortController();
+      const signal = controller.signal;
+
+      // Cancel the previous request if it's still running
+      if (controllerRef.current) {
+        controllerRef.current.abort();
+      }
+
+      // Store the current controller reference
+      controllerRef.current = controller;
 
       // if (industry) params.append("industry", industry);
 
@@ -139,8 +151,9 @@ function MCRReports() {
           },
           body: JSON.stringify({
             category_id: industry ?? "",
-            search_text: "",
+            search_text: search ?? "",
           }),
+          signal,
         });
 
         if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
@@ -166,13 +179,22 @@ function MCRReports() {
         setMcrReports(convertDataToMCRReportTypeData);
         setTotalPages(totalPages);
       } catch (error) {
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "name" in error &&
+          (error as { name?: string }).name !== "AbortError"
+        ) {
+          console.error("Failed to fetch products list:", error);
+          setLoading(false);
+        }
         setLoading(false);
-        console.error(error);
+        // console.error(error);
       } finally {
         setLoading(false);
       }
     },
-    1000
+    300
   );
 
   const handleIndustryFilter = async (
@@ -193,7 +215,7 @@ function MCRReports() {
   };
 
   useEffect(() => {
-      loadIndustries().then((res) => setIndustryList(res));
+    loadIndustries().then((res) => setIndustryList(res));
     // if (IS_ENV_LOCAL) {
     // } else {
     //   setIndustryList(INDUSTRIES);
@@ -202,23 +224,30 @@ function MCRReports() {
   }, []);
 
   useEffect(() => {
-    fetchProductList(page, pageSize, activeIndustry);
-  }, [page, pageSize, activeIndustry, fetchProductList]);
+    fetchProductList(page, pageSize, activeIndustry, searchTerm);
+  }, [page, pageSize, activeIndustry, searchTerm, fetchProductList]);
 
-  console.log(mcrReports, "fwsd");
+  // console.log(mcrReports, "fwsd");
 
   return (
     <>
       <div className="">
         <MCRReportsBanner />
-        <SearchSection searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+        <SearchSection
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
+          isDataLoading={loading}
+        />
         <BrowseIndustry
           industryList={industryList}
           onIndustrySelect={handleIndustryFilter}
           style={INDUSTRY_BG}
         />
         {loading ? (
-          <div className="bg-gray-300 h-100 flex items-center justify-center">
+          <div
+            id="loading-div"
+            className="bg-gray-300 h-100 flex items-center justify-center"
+          >
             Loading...
           </div>
         ) : (

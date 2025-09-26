@@ -21,7 +21,7 @@ type Props = {
 function Search({
   placeHolder,
   searchTerm,
-  href = "/",
+  href = "#",
   handleChange,
   classNames,
   containerClassName,
@@ -33,6 +33,12 @@ function Search({
   buttonType = "button",
   showButton = true,
 }: Props) {
+  const ValidLink = href
+    ? href.startsWith("/") || href.startsWith("#")
+      ? href
+      : `/${href}`
+    : "#";
+
   return (
     <>
       <div className={`relative rounded-xl ${classNames ?? ""}`}>
@@ -66,7 +72,7 @@ function Search({
             <>
               {buttonType === "link" ? (
                 <Link
-                  href={href.startsWith("/") ? href : `/${href}`}
+                  href={ValidLink}
                   className={`bg-purple-1 inline-flex items-center rounded-[10px] px-4 py-1 border border-transparent hover:border-purple-1 transition hover:bg-white text-white  hover:text-purple-1 ${
                     btnClassNames ?? ""
                   }`}

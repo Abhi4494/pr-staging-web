@@ -45,8 +45,9 @@ function MCRReportsList({ className, style, reportList }: Props) {
           reportList.map((report) => {
             const { headline, summary } = report.description;
             return (
-              <div
+              <Link
                 key={report.id}
+                href={`/reports/${report.url}`}
                 className="p-4 bg-white rounded-lg overflow-hidden hover:shadow-lg transition flex flex-col"
                 style={reportBoxShadow}
               >
@@ -96,7 +97,7 @@ function MCRReportsList({ className, style, reportList }: Props) {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </Link>
             );
           })
         ) : (
