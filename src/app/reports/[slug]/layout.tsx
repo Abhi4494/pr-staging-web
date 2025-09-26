@@ -79,7 +79,7 @@ export default async function MCRReportDetailLayout({
       paraText: shortDescription,
       breadcrumbsList: [
         { name: "home", href: "/", isCurrent: false },
-        { name: "Reports", href: "/mcr-reports", isCurrent: false },
+        { name: "Reports", href: "/reports", isCurrent: false },
         { name: breadCrumb, isCurrent: true },
       ],
       sectionClassName: "pr-gradient-1 text-white mb-0",

@@ -81,7 +81,11 @@ function SearchSection() {
                   className="grid md:grid-cols-2 gap-6 max-h-60 overflow-auto relative z-9"
                   renderItem={(item, index) => {
                     return (
-                      <Link key={index} href={`/reports/${item.Url}`} className="text-purple-1">
+                      <Link
+                        key={index}
+                        href={`/reports/${item.Url}`}
+                        className="text-purple-1"
+                      >
                         {item.ShortTitle}
                       </Link>
                     );
@@ -100,6 +104,7 @@ function SearchSection() {
                 )
               }
               buttonType="link"
+              href={`/mrrsearch/${searchTerm}`}
             />
           </Col>
           <Col
@@ -112,7 +117,7 @@ function SearchSection() {
             <Button
               classNames="px-4 md:px-8 py-2 md:py-4 text-center text-purple-1 rounded-[10px] border border-purple-1 bg-white"
               label={"View All Reports"}
-              link="/mcr-reports"
+              link="/reports"
             />
           </Col>
         </Row>

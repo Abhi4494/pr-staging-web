@@ -1,6 +1,6 @@
 "use client";
 
-import OurClients from "@/components/ui/sections/pcr/OurClientsPcr";
+import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
 import BrowseIndustry, {
   Industry,
 } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
@@ -249,7 +249,7 @@ function MCRReports() {
             </div>
           </div>
         )}
-        <OurClients />
+        <OurClientsPcr />
         <ProductDBBenefits className="bg-gray-1 py-[50px]" />
         <MethodologySection
           bottomBgcolor={"bg-gray-4"}

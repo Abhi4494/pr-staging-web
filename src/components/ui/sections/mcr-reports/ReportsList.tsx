@@ -39,14 +39,15 @@ const reportBoxShadow = {
 };
 function MCRReportsList({ className, style, reportList }: Props) {
   return (
-    <Section className={`${className ?? ""}`} style={style}>
+    <Section id="mcr-reports-filter-list" className={`${className ?? ""}`} style={style}>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {reportList && reportList.length > 0 ? (
           reportList.map((report) => {
             const { headline, summary } = report.description;
             return (
-              <div
+              <Link
                 key={report.id}
+                href={`/reports/${report.url}`}
                 className="p-4 bg-white rounded-lg overflow-hidden hover:shadow-lg transition flex flex-col"
                 style={reportBoxShadow}
               >
@@ -96,7 +97,7 @@ function MCRReportsList({ className, style, reportList }: Props) {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </Link>
             );
           })
         ) : (

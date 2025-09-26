@@ -5,27 +5,36 @@ import "swiper/css";
 import "swiper/css/autoplay";
 import { Autoplay, FreeMode } from "swiper/modules";
 import Image from "next/image";
-import { useRef } from "react";
+import React, { useRef } from "react";
 import type { Swiper as SwiperType } from "swiper";
+import { fetchClientLogos } from "@/lib/common/api";
+import { ClientLogos } from "../pcr/OurClientsPcr";
 
 function OurClients() {
   const swiperRef = useRef<SwiperType | null>(null);
 
-  const brandLogos = [
-    { src: "/syngenta.webp", alt: "Syngenta" },
-    { src: "/upm.webp", alt: "UPM" },
-    { src: "/basf.webp", alt: "BASF" },
-    { src: "/toyota.webp", alt: "Toyota" },
-    { src: "/syngenta.webp", alt: "Syngenta" },
-    { src: "/upm.webp", alt: "UPM" },
-    { src: "/basf.webp", alt: "BASF" },
-    { src: "/toyota.webp", alt: "Toyota" },
-    { src: "/syngenta.webp", alt: "Syngenta" },
-    { src: "/upm.webp", alt: "UPM" },
-    { src: "/basf.webp", alt: "BASF" },
-    { src: "/toyota.webp", alt: "Toyota" },
-    // { src: "/bmw.webp", alt: "BMW" },
-  ];
+  const [clientLogos, setClientLogos] = React.useState<ClientLogos[]>([]);
+
+  // const response = React.use(fetchClientLogos());
+
+  // console.log(response);
+
+  React.useEffect(() => {
+    async function loadClientsLogos() {
+      const response = await fetchClientLogos();
+      if (response.statusCode === 200) {
+        setClientLogos(response.data);
+      } else {
+        setClientLogos([]);
+      }
+    }
+
+    loadClientsLogos();
+  }, []);
+
+  if (!clientLogos || clientLogos.length === 0) {
+    return null;
+  }
 
   return (
     <>
@@ -59,15 +68,21 @@ function OurClients() {
                 modules={[Autoplay, FreeMode]}
                 className="flex items-center my-swiper"
               >
-                {brandLogos.map((logo, index) => (
-                  <SwiperSlide key={index} className="flex! justify-center">
-                    <Image
-                      src={logo.src}
-                      alt={logo.alt}
-                      width={220}
-                      height={60}
-                      className="object-contain grayscale hover:grayscale-0 transition duration-300"
-                    />
+                {clientLogos.map((client, index) => (
+                  <SwiperSlide key={index} className="">
+                    <div className="flex items-center justify-center h-[163px] p-6">
+                      <Image
+                        // src={logo.src ?logo.src: "/no_image_available.jpg"}
+                        // alt={logo.alt}
+                        src={client.Image || "/no_image_available.jpg"}
+                        alt={client.Name || "Client Logo"}
+                        width={500}
+                        height={500}
+                        // width={220}
+                        // height={60}
+                        className="w-full h-full object-contain grayscale hover:grayscale-0 transition duration-300"
+                      />
+                    </div>
                   </SwiperSlide>
                 ))}
               </Swiper>
@@ -80,3 +95,19 @@ function OurClients() {
 }
 
 export default OurClients;
+
+// const brandLogos = [
+//   { src: "/syngenta.webp", alt: "Syngenta" },
+//   { src: "/upm.webp", alt: "UPM" },
+//   { src: "/basf.webp", alt: "BASF" },
+//   { src: "/toyota.webp", alt: "Toyota" },
+//   { src: "/syngenta.webp", alt: "Syngenta" },
+//   { src: "/upm.webp", alt: "UPM" },
+//   { src: "/basf.webp", alt: "BASF" },
+//   { src: "/toyota.webp", alt: "Toyota" },
+//   { src: "/syngenta.webp", alt: "Syngenta" },
+//   { src: "/upm.webp", alt: "UPM" },
+//   { src: "/basf.webp", alt: "BASF" },
+//   { src: "/toyota.webp", alt: "Toyota" },
+//   // { src: "/bmw.webp", alt: "BMW" },
+// ];

@@ -2,8 +2,23 @@
 
 import React from "react";
 import Counter from "@/components/ui/common/Counter";
+import { fetchCounterValues } from "@/lib/common/api";
+import { API_COUNTER_TYPE } from "@/types";
 
 const ContactSection: React.FC = () => {
+  const [counterValues, setCounterValues] =
+    React.useState<API_COUNTER_TYPE | null>(null);
+
+  React.useEffect(() => {
+    fetchCounterValues()
+      .then((res) => setCounterValues(res.data))
+      .catch((err) => {
+        setCounterValues(null);
+        return err;
+      });
+  }, []);
+
+
   return (
     <>
       <section className="contact-us-section">
@@ -23,52 +38,66 @@ const ContactSection: React.FC = () => {
                   </p>
 
                   <div className="grid grid-cols-2 gap-6 text-left">
-                    <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
-                      <Counter
-                        target={3133}
-                        duration={4000}
-                        content={"+"}
-                        className={
-                          "lg:text-[43px] md:text-[38px] text-[30px] font-normal"
-                        }
-                      />
-                      <p className="text-md mt-1 opacity-60">Our Products</p>
-                    </div>
-                    <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
-                      <Counter
-                        target={79}
-                        duration={4000}
-                        content={"+"}
-                        className={
-                          "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
-                        }
-                      />
-                      <p className="text-md mt-1 opacity-60">
-                        Countries We Serve
-                      </p>
-                    </div>
-                    <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
-                      <Counter
-                        target={1000}
-                        duration={4000}
-                        content={"+"}
-                        className={
-                          "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
-                        }
-                      />
-                      <p className="text-md mt-1 opacity-60">Happy Customers</p>
-                    </div>
-                    <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
-                      <Counter
-                        target={80}
-                        duration={4000}
-                        content={"+"}
-                        className={
-                          "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
-                        }
-                      />
-                      <p className="text-md mt-1 opacity-60">Subscriptions</p>
-                    </div>
+                    {counterValues && (
+                      <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                        <Counter
+                          // target={3133}
+                          target={counterValues.total_products ?? 3133}
+                          duration={4000}
+                          content={"+"}
+                          className={
+                            "lg:text-[43px] md:text-[38px] text-[30px] font-normal"
+                          }
+                        />
+                        <p className="text-md mt-1 opacity-60">Our Products</p>
+                      </div>
+                    )}
+                    {counterValues && (
+                      <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                        <Counter
+                          // target={79}
+                          target={counterValues.total_countries}
+                          duration={4000}
+                          content={"+"}
+                          className={
+                            "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
+                          }
+                        />
+                        <p className="text-md mt-1 opacity-60">
+                          Countries We Serve
+                        </p>
+                      </div>
+                    )}
+                    {counterValues && (
+                      <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                        <Counter
+                          // target={1000}
+                          target={counterValues.happy_customers}
+                          duration={4000}
+                          content={"+"}
+                          className={
+                            "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
+                          }
+                        />
+                        <p className="text-md mt-1 opacity-60">
+                          Happy Customers
+                        </p>
+                      </div>
+                    )}
+                    {counterValues && (
+                      <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                        <Counter
+                          // target={80}
+                          target={counterValues.Subscriptions}
+                          duration={4000}
+                          content={"+"}
+                          className={
+                            "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
+                          }
+                        />
+                        <p className="text-md mt-1 opacity-60">Subscriptions</p>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

@@ -187,3 +187,13 @@ export type API_MCR_Reports_List_TYPE = {
   price: string;
   discount_percent: string;
 };
+
+export type API_COUNTER_TYPE = {
+  Subscriptions: number;
+  happy_customers: number;
+  total_countries: number;
+  total_industries: number;
+  total_mrr_reports: number;
+  total_pcr_reports: number;
+  total_products: number;
+};
