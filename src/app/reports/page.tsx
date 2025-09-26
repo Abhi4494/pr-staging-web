@@ -32,10 +32,6 @@ function MCRReports() {
   const [searchTerm, setSearchTerm] = useState("");
   const [industryList, setIndustryList] = useState<Industry[]>([]);
   const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
-  // INDUSTRIES.find((i) => i.isActive)?.name || ""
-  // const [isIndustryEmpty, setIsIndustryEmpty] = useState(false); // Tracks if industry filter resulted in empty data
-  const [isSearchResultsEmpty, setIsSearchResultsEmpty] = useState(false); // Tracks if search filter resulted in empty data
-
   const [mcrReports, setMcrReports] = useState([]);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
@@ -86,14 +82,6 @@ function MCRReports() {
         if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
         const { data, totalPages } = await res.json();
 
-        if (data.length === 0) {
-          // if (industry !== null) setIsIndustryEmpty(true); // Set the industry filter as empty
-          if (search) setIsSearchResultsEmpty(true); // Set the search filter as empty
-        } else {
-          // setIsIndustryEmpty(false);
-          setIsSearchResultsEmpty(false);
-        }
-
         const convertDataToMCRReportTypeData = data.map(
           (d: MCR_Report_Type) => {
             return {
@@ -137,11 +125,7 @@ function MCRReports() {
     name: string,
     isActive: boolean
   ) => {
-    if (isSearchResultsEmpty) {
-      setLoading(false);
-    } else {
-      setLoading(true);
-    }
+    setLoading(true);
     // setPage(1); // Reset to page 1
     setIndustryList((prev) =>
       prev.map((industry) => ({
@@ -163,7 +147,6 @@ function MCRReports() {
   }, []);
 
   useEffect(() => {
-    if (isSearchResultsEmpty) return;
     fetchProductList(page, pageSize, activeIndustry, searchTerm);
   }, [
     page,
@@ -171,13 +154,7 @@ function MCRReports() {
     activeIndustry,
     searchTerm,
     fetchProductList,
-    isSearchResultsEmpty,
   ]);
-
-  // console.log(mcrReports, "fwsd");
-  useEffect(() => {
-    setIsSearchResultsEmpty(false);
-  }, [searchTerm]);
 
   return (
     <>
