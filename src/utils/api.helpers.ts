@@ -106,7 +106,7 @@ export async function loadIndustries() {
         productCount: `${d.productCount}+ products`,
         // icon: `/industrial-products-covered/${d.Url}.webp`,
         icon: d.CategoryIcon ? d.CategoryIcon : defaultIcon,
-        alt: "",
+        alt: "No Image Avaialble",
         // isActive: i === 0 ? true : false,
         isActive: false,
       };
