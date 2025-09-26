@@ -112,7 +112,7 @@ function SearchSection() {
             <Button
               classNames="px-4 md:px-8 py-2 md:py-4 text-center text-purple-1 rounded-[10px] border border-purple-1 bg-white"
               label={"View All Reports"}
-              link="/mcr-reports"
+              link="/reports"
             />
           </Col>
         </Row>
