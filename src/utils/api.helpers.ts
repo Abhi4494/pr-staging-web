@@ -107,8 +107,8 @@ export async function loadIndustries() {
         // icon: `/industrial-products-covered/${d.Url}.webp`,
         icon: d.CategoryIcon ? d.CategoryIcon : defaultIcon,
         alt: "",
-        isActive: i === 0 ? true : false,
-        // isActive: false,
+        // isActive: i === 0 ? true : false,
+        isActive: false,
       };
     }
   );
