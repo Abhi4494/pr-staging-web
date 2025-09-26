@@ -96,7 +96,7 @@ export async function loadIndustries() {
         CategoryIcon: string;
         Url: string;
       },
-      i: number
+      // i: number
     ) => {
       const defaultIcon = INDUSTRIES[randInt(0, range)].icon;
 
