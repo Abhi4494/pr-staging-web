@@ -1,12 +1,17 @@
 import { ApiBody, ApiParams } from "@/types";
 import prLocalClientApi from "../axios/prLocalClientApi";
 
-export async function fetchMCRReportsList(body?: ApiBody, params?: ApiParams) {
+export async function fetchMCRReportsList(
+  body?: ApiBody,
+  params?: ApiParams,
+  signal?: AbortSignal
+) {
   try {
     const response = await prLocalClientApi.post("report/mrr/list", body, {
       params: {
         ...params,
       },
+      signal,
     });
 
     if (response.status === 200) {

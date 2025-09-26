@@ -28,6 +28,7 @@ function MCRReportsContainer({ slug }: Props) {
   const [noResultSearchTerm, setNoResultSearchTerm] = React.useState("");
 
   const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  // const controllerRef = React.useRef<AbortController | null>(null);
 
   // Defining an async function to fetch and process data
   async function loadReportList(
@@ -53,7 +54,7 @@ function MCRReportsContainer({ slug }: Props) {
         params
       )) as Record<string, string | number | unknown[]>;
 
-      if ((data as unknown[]).length === 0) {
+      if (data && (data as unknown[]).length === 0) {
         setNoResultSearchTerm(searchTerm);
       } else {
         setNoResultSearchTerm("");
@@ -87,7 +88,7 @@ function MCRReportsContainer({ slug }: Props) {
       setPCRReportList(modifiedReportListData);
       setIsLoading(false);
     } catch (error) {
-      setMessage("Error Loading Reports!!! Please Try Again");
+      setMessage("Error Loading Reports!!! Please Try Again After Some Time");
       setIsLoading(false);
       console.error("Failed to fetch report list:", error);
     }
@@ -96,7 +97,7 @@ function MCRReportsContainer({ slug }: Props) {
   React.useEffect(() => {
     if (!handleStringSearchChange) return;
     handleStringSearchChange(slug);
-  },[]);
+  }, []);
 
   //search effect
   React.useEffect(() => {
@@ -129,7 +130,9 @@ function MCRReportsContainer({ slug }: Props) {
     <>
       <ReportSearch />
       {isLoading ? (
-        <div className="stn-pad-x py-6 text-center m-[100px_0_100px] ">Loading Reports...</div>
+        <div className="stn-pad-x py-6 text-center m-[100px_0_100px] ">
+          Loading Reports...
+        </div>
       ) : pcrReportList && pcrReportList.length > 0 ? (
         <>
           <MCRReportList reportsList={pcrReportList} />
@@ -155,7 +158,9 @@ function MCRReportsContainer({ slug }: Props) {
           <NoSearchResults />
         </div>
       ) : (
-        <div className="stn-pad-x m-[100px_0_100px]  py-6 text-center text-red-500">{message}</div>
+        <div className="stn-pad-x m-[100px_0_100px]  py-6 text-center text-red-500">
+          {message}
+        </div>
       )}
     </>
   );
