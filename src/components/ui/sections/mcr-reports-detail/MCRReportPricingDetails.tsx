@@ -9,6 +9,7 @@ type Props = {
   className?: string;
   pricingDetails?: Record<string, string | number | unknown>[];
   dynamicFeatures?: boolean;
+  ref?: React.Ref<HTMLDivElement | null>;
 };
 
 type PlanFeatures = {
@@ -102,6 +103,7 @@ export default function MCRReportPricingDetails({
   className,
   pricingDetails,
   dynamicFeatures = true,
+  ref=null,
 }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -138,6 +140,7 @@ export default function MCRReportPricingDetails({
   return (
     <>
       <section
+      ref={ref}
         id="pricing-details-section"
         className={`pricing-details-section scroll-m-[140px] ${className}`}
       >

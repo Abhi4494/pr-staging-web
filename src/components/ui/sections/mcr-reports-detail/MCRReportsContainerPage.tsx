@@ -60,6 +60,20 @@ function MCRReportsContainer({
   const isValidPricingData = pricingData && pricingData.length > 0;
   const isValidTocData = !!tocContent;
 
+  const pricingSectionRef = React.useRef<HTMLElement | null>(null);
+
+  React.useEffect(() => {
+    if (activeTabPath === "pricing-details") {
+      // Scroll to the section when the button is clicked
+      if (pricingSectionRef.current) {
+        pricingSectionRef.current.scrollIntoView({
+          behavior: "instant", // Smooth scrolling
+          block: "start", // Align to the top of the section
+        });
+      }
+    }
+  }, [pathName]);
+
   if (!tabsData.some((t) => t.href.toLowerCase() === pathName.toLowerCase())) {
     return (
       <>
@@ -136,6 +150,7 @@ function MCRReportsContainer({
         )}
         {isValidPricingData && (
           <MCRReportPricingDetails
+            ref={pricingSectionRef as React.Ref<HTMLDivElement>}
             pricingDetails={pricingData as Record<string, string | number>[]}
           />
         )}
