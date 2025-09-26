@@ -19,6 +19,227 @@ import { MCR_Report_Type } from "@/types";
 //Constants
 const DEFAULT_PAGE_SIZE = 12;
 
+const INDUSTRY_BG: CSSProperties = {
+  background:
+    "linear-gradient(258deg, #FFF 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%)",
+};
+
+// const REPORTS_BG: CSSProperties = {
+//   background: "linear-gradient(34deg, #EDF2FF 20.02%, #D3DDF8 79.98%)",
+// };
+
+function MCRReports() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [industryList, setIndustryList] = useState<Industry[]>([]);
+  const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
+  // INDUSTRIES.find((i) => i.isActive)?.name || ""
+  // const [isIndustryEmpty, setIsIndustryEmpty] = useState(false); // Tracks if industry filter resulted in empty data
+  const [isSearchResultsEmpty, setIsSearchResultsEmpty] = useState(false); // Tracks if search filter resulted in empty data
+
+  const [mcrReports, setMcrReports] = useState([]);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const controllerRef = useRef<AbortController | null>(null);
+
+  const fetchProductList = useDebounce(
+    async (
+      currentPage: number,
+      pageSize: number,
+      industry: number | null,
+      search?: string
+    ) => {
+      setLoading(true);
+
+      const params = new URLSearchParams({
+        page: currentPage.toString(),
+        pageSize: pageSize.toString(),
+      });
+
+      const controller = new AbortController();
+      const signal = controller.signal;
+
+      // Cancel the previous request if it's still running
+      if (controllerRef.current) {
+        controllerRef.current.abort();
+      }
+
+      // Store the current controller reference
+      controllerRef.current = controller;
+
+      // if (industry) params.append("industry", industry);
+
+      try {
+        const res = await fetch(`/api/mcr-report-list?${params.toString()}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            category_id: industry ?? "",
+            search_text: search ?? "",
+          }),
+          signal,
+        });
+
+        if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
+        const { data, totalPages } = await res.json();
+
+        if (data.length === 0) {
+          // if (industry !== null) setIsIndustryEmpty(true); // Set the industry filter as empty
+          if (search) setIsSearchResultsEmpty(true); // Set the search filter as empty
+        } else {
+          // setIsIndustryEmpty(false);
+          setIsSearchResultsEmpty(false);
+        }
+
+        const convertDataToMCRReportTypeData = data.map(
+          (d: MCR_Report_Type) => {
+            return {
+              id: d.ReportId,
+              image: d.Image,
+              title: d.Title,
+              discount: Number(d.discount_percent),
+              url: d.Url,
+              price: d.price,
+              description: {
+                headline: d.ShortTitle,
+                summary: d.ShortDescription,
+              },
+            };
+          }
+        );
+
+        setMcrReports(convertDataToMCRReportTypeData);
+        setTotalPages(totalPages);
+      } catch (error) {
+        if (
+          typeof error === "object" &&
+          error !== null &&
+          "name" in error &&
+          (error as { name?: string }).name !== "AbortError"
+        ) {
+          console.error("Failed to fetch products list:", error);
+          setLoading(false);
+        }
+        setLoading(false);
+        // console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    },
+    300
+  );
+
+  const handleIndustryFilter = async (
+    id: number,
+    name: string,
+    isActive: boolean
+  ) => {
+    if (isSearchResultsEmpty) {
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
+    // setPage(1); // Reset to page 1
+    setIndustryList((prev) =>
+      prev.map((industry) => ({
+        ...industry,
+        isActive: industry.id === id ? isActive : false,
+      }))
+    );
+
+    setActiveIndustry(isActive ? id : null);
+  };
+
+  useEffect(() => {
+    loadIndustries().then((res) => setIndustryList(res));
+    // if (IS_ENV_LOCAL) {
+    // } else {
+    //   setIndustryList(INDUSTRIES);
+    //   setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);
+    // }
+  }, []);
+
+  useEffect(() => {
+    if (isSearchResultsEmpty) return;
+    fetchProductList(page, pageSize, activeIndustry, searchTerm);
+  }, [
+    page,
+    pageSize,
+    activeIndustry,
+    searchTerm,
+    fetchProductList,
+    isSearchResultsEmpty,
+  ]);
+
+  // console.log(mcrReports, "fwsd");
+  useEffect(() => {
+    setIsSearchResultsEmpty(false);
+  }, [searchTerm]);
+
+  return (
+    <>
+      <div className="">
+        <MCRReportsBanner />
+        <SearchSection
+          searchTerm={searchTerm}
+          setSearchTerm={setSearchTerm}
+          isDataLoading={loading}
+        />
+        <BrowseIndustry
+          industryList={industryList}
+          onIndustrySelect={handleIndustryFilter}
+          style={INDUSTRY_BG}
+        />
+        {loading ? (
+          <div
+            id="loading-div"
+            className="bg-gray-300 h-100 flex items-center justify-center"
+          >
+            Loading...
+          </div>
+        ) : (
+          <div className="bg-gray-1 py-10">
+            <MCRReportsList reportList={mcrReports} />
+            {totalPages !== 0 && (
+              <div className="mb-[50px] stn-pad-x relative z-1 mt-10 flex items-center justify-center gap-4 text-sm text-gray-700">
+                <CustomPagination
+                  page={page}
+                  totalPages={totalPages}
+                  pageSize={pageSize}
+                  pageSizeOptions={[12, 25, 50]}
+                  onPageChange={(newPage) => {
+                    setLoading(true);
+                    setPage(newPage);
+                  }}
+                  onPageSizeChange={(newSize) => {
+                    setLoading(true);
+                    setPageSize(newSize);
+                    setPage(1); // Reset page when pageSize changes
+                  }}
+                />
+              </div>
+            )}
+          </div>
+        )}
+        <OurClientsPcr />
+        <ProductDBBenefits className="bg-gray-1 py-[50px]" />
+        <MethodologySection
+          bottomBgcolor={"bg-gray-4"}
+          imageUrl="/industrial-products-covered/methodology.webp"
+          onClick={() => console.log("clicked")}
+          buttonText="View More"
+          description="Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan."
+        />
+      </div>
+    </>
+  );
+}
+
+export default MCRReports;
+
 // const INDUSTRIES = [
 //   {
 //     id: 1,
@@ -94,202 +315,11 @@ const DEFAULT_PAGE_SIZE = 12;
 //   },
 // ];
 
-const INDUSTRY_BG: CSSProperties = {
-  background:
-    "linear-gradient(258deg, #FFF 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%)",
-};
-
-// const REPORTS_BG: CSSProperties = {
-//   background: "linear-gradient(34deg, #EDF2FF 20.02%, #D3DDF8 79.98%)",
-// };
-
-function MCRReports() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [industryList, setIndustryList] = useState<Industry[]>([]);
-  const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
-  // INDUSTRIES.find((i) => i.isActive)?.name || ""
-
-  const [mcrReports, setMcrReports] = useState([]);
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [totalPages, setTotalPages] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const controllerRef = useRef<AbortController | null>(null);
-
-  const fetchProductList = useDebounce(
-    async (
-      currentPage: number,
-      pageSize: number,
-      industry: number | null,
-      search?: string
-    ) => {
-      setLoading(true);
-
-      const params = new URLSearchParams({
-        page: currentPage.toString(),
-        pageSize: pageSize.toString(),
-      });
-
-      const controller = new AbortController();
-      const signal = controller.signal;
-
-      // Cancel the previous request if it's still running
-      if (controllerRef.current) {
-        controllerRef.current.abort();
-      }
-
-      // Store the current controller reference
-      controllerRef.current = controller;
-
-      // if (industry) params.append("industry", industry);
-
-      try {
-        const res = await fetch(`/api/mcr-report-list?${params.toString()}`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            category_id: industry ?? "",
-            search_text: search ?? "",
-          }),
-          signal,
-        });
-
-        if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
-        const { data, totalPages } = await res.json();
-
-        const convertDataToMCRReportTypeData = data.map(
-          (d: MCR_Report_Type) => {
-            return {
-              id: d.ReportId,
-              image: d.Image,
-              title: d.Title,
-              discount: Number(d.discount_percent),
-              url: d.Url,
-              price: d.price,
-              description: {
-                headline: d.ShortTitle,
-                summary: d.ShortDescription,
-              },
-            };
-          }
-        );
-
-        setMcrReports(convertDataToMCRReportTypeData);
-        setTotalPages(totalPages);
-      } catch (error) {
-        if (
-          typeof error === "object" &&
-          error !== null &&
-          "name" in error &&
-          (error as { name?: string }).name !== "AbortError"
-        ) {
-          console.error("Failed to fetch products list:", error);
-          setLoading(false);
-        }
-        setLoading(false);
-        // console.error(error);
-      } finally {
-        setLoading(false);
-      }
-    },
-    300
-  );
-
-  const handleIndustryFilter = async (
-    id: number,
-    name: string,
-    isActive: boolean
-  ) => {
-    setLoading(true);
-    // setPage(1); // Reset to page 1
-    setIndustryList((prev) =>
-      prev.map((industry) => ({
-        ...industry,
-        isActive: industry.id === id ? isActive : false,
-      }))
-    );
-
-    setActiveIndustry(isActive ? id : null);
-  };
-
-  useEffect(() => {
-    loadIndustries().then((res) => setIndustryList(res));
-    // if (IS_ENV_LOCAL) {
-    // } else {
-    //   setIndustryList(INDUSTRIES);
-    //   setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);
-    // }
-  }, []);
-
-  useEffect(() => {
-    fetchProductList(page, pageSize, activeIndustry, searchTerm);
-  }, [page, pageSize, activeIndustry, searchTerm, fetchProductList]);
-
-  // console.log(mcrReports, "fwsd");
-
-  return (
-    <>
-      <div className="">
-        <MCRReportsBanner />
-        <SearchSection
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
-          isDataLoading={loading}
-        />
-        <BrowseIndustry
-          industryList={industryList}
-          onIndustrySelect={handleIndustryFilter}
-          style={INDUSTRY_BG}
-        />
-        {loading ? (
-          <div
-            id="loading-div"
-            className="bg-gray-300 h-100 flex items-center justify-center"
-          >
-            Loading...
-          </div>
-        ) : (
-          <div className="bg-gray-1 py-10">
-            <MCRReportsList reportList={mcrReports} />
-            <div className="mb-[50px] stn-pad-x relative z-1 mt-10 flex items-center justify-center gap-4 text-sm text-gray-700">
-              <CustomPagination
-                page={page}
-                totalPages={totalPages}
-                pageSize={pageSize}
-                pageSizeOptions={[12, 25, 50]}
-                onPageChange={(newPage) => {
-                  setLoading(true);
-                  setPage(newPage);
-                }}
-                onPageSizeChange={(newSize) => {
-                  setLoading(true);
-                  setPageSize(newSize);
-                  setPage(1); // Reset page when pageSize changes
-                }}
-              />
-              {/* <Link
-                href="/industrial-products-list"
-                className="text-purple-1 hover:underline font-semibold text-base leading-5"
-              >
-                View All Products
-              </Link> */}
-            </div>
-          </div>
-        )}
-        <OurClientsPcr />
-        <ProductDBBenefits className="bg-gray-1 py-[50px]" />
-        <MethodologySection
-          bottomBgcolor={"bg-gray-4"}
-          imageUrl="/industrial-products-covered/methodology.webp"
-          onClick={() => console.log("clicked")}
-          buttonText="View More"
-          description="Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan."
-        />
-      </div>
-    </>
-  );
+{
+  /* <Link
+                      href="/industrial-products-list"
+                      className="text-purple-1 hover:underline font-semibold text-base leading-5"
+                      >
+                      View All Products
+                      </Link> */
 }
-
-export default MCRReports;

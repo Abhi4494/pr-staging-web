@@ -68,7 +68,7 @@ export default function CustomPagination({
       <div className="flex gap-2 items-center">
         <button
           className="flex items-center gap-1 px-3 py-1 border border-gray-300 rounded disabled:opacity-40"
-          disabled={page === 1}
+          disabled={totalPages === 1 || page === 1}
           onClick={() => onPageChange(page - 1)}
         >
           <ChevronLeftIcon className="w-4 h-4" />
@@ -79,7 +79,7 @@ export default function CustomPagination({
 
         <button
           className="flex items-center gap-1 px-3 py-1 border border-gray-300 rounded disabled:opacity-40"
-          disabled={page === totalPages}
+          disabled={totalPages === 1 || page === totalPages}
           onClick={() => onPageChange(page + 1)}
         >
           <span className="hidden md:inline">Next</span>

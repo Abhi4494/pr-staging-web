@@ -3,6 +3,7 @@ import React, { CSSProperties } from "react";
 import Section from "../../containers/Section";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import NoSearchResults from "../../common/defaults/NoSearchResults";
 
 type ReportDescription = {
   headline: string;
@@ -88,22 +89,23 @@ function MCRReportsList({ className, style, reportList }: Props) {
                       {headline}
                     </p>
                     <p className="text-black-2 line-clamp-5">{summary}</p>
-                    <Link
-                      href={`/reports/${report.url}`}
+                    <button
+                      // href={`/reports/${report.url}`}
                       className="flex gap-2 text-purple-1 group w-fit"
                     >
                       Read More{" "}
                       <ArrowRight className=" transition group-hover:translate-x-1" />
-                    </Link>
+                    </button>
                   </div>
                 </div>
               </Link>
             );
           })
         ) : (
-          <div className="py-5 text-center text-red-500 col-span-full">
-            No Reports to Show!!!
-          </div>
+            // <div className="py-5 text-center text-red-500 col-span-full">
+            //   No Reports to Show!!!
+            // </div>
+          <div className="col-span-full flex justify-center"><NoSearchResults/></div>
         )}
       </div>
     </Section>
