@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { CSSProperties } from "react";
 import ImageComp from "../../common/defaults/ImageComp";
 
