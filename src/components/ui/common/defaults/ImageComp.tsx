@@ -36,11 +36,11 @@ function ImageComp({
           alt={alt ?? ""}
           width={width ?? 500}
           height={height ?? 500}
-          onError={(e) => {
-            // console.log("errpr");
-            // setImgSrc(fallbackSrc);
-            const target = e.target as HTMLImageElement;
-            target.src = fallbackSrc;
+          onError={() => {
+            console.log("errpr");
+            setImgSrc(fallbackSrc);
+            // const target = e.target as HTMLImageElement;
+            // target.src = fallbackSrc;
           }}
           className={`${customImageClassName} ${defaultImageClassName}`}
         />
