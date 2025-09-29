@@ -6,6 +6,10 @@ interface Step {
   description?: string[];
 }
 
+type Props = {
+  ref?: React.Ref<HTMLDivElement | null>;
+};
+
 const steps: Step[] = [
   {
     title: "Select Your license Type",
@@ -51,11 +55,11 @@ const steps: Step[] = [
   },
 ];
 
-function OrderReport() {
+function OrderReport({ ref }: Props) {
   const [openStep, setOpenStep] = useState<number | null>(0);
   return (
     <>
-      <section className="order-report-section scroll-m-[140px]">
+      <section ref={ref} className="order-report-section scroll-m-[140px]">
         <div className="or-container bg-gray-1 stn-pad-x md:py-12 py-6">
           <div className="or-header mb-4">
             <h2 className="stn-h2 font-normal! text-purple-1">
