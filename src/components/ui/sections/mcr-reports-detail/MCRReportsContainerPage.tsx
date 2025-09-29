@@ -32,6 +32,7 @@ type MCRReportContext = {
   setActiveTab?: React.Dispatch<React.SetStateAction<string | null>>;
   slug: string;
   tabsData: SectionLink[];
+  handleHowToOrderReport?: ()=>void;
   // pricingCards?: Record<string, unknown>[];
 };
 
@@ -61,6 +62,7 @@ function MCRReportsContainer({
   const isValidTocData = !!tocContent;
 
   const pricingSectionRef = React.useRef<HTMLElement | null>(null);
+  const howToOrderReportRef = React.useRef<HTMLElement | null>(null);
 
   React.useEffect(() => {
     if (activeTabPath === "pricing-details") {
@@ -73,6 +75,15 @@ function MCRReportsContainer({
       }
     }
   }, [pathName]);
+
+  function handleHowToOrderReport() {
+    if (howToOrderReportRef.current) {
+      howToOrderReportRef.current.scrollIntoView({
+        behavior: "smooth", // Smooth scrolling
+        block: "start", // Align to the top of the section
+      });
+    }
+  }
 
   if (!tabsData.some((t) => t.href.toLowerCase() === pathName.toLowerCase())) {
     return (
@@ -104,7 +115,7 @@ function MCRReportsContainer({
   return (
     <>
       <ReportDetails.Provider
-        value={{ reportSummary, similarReports, slug, tocContent, tabsData }}
+        value={{ reportSummary, similarReports, slug, tocContent, tabsData, handleHowToOrderReport }}
       >
         <Banner {...bannerData} />
         <AdditionalLinks />
@@ -154,7 +165,7 @@ function MCRReportsContainer({
             pricingDetails={pricingData as Record<string, string | number>[]}
           />
         )}
-        <OrderReport />
+        <OrderReport ref={howToOrderReportRef as React.Ref<HTMLDivElement>} />
       </ReportDetails.Provider>
     </>
   );

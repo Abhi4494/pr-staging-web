@@ -1,6 +1,8 @@
 import Icon from "@/components/svgs";
 import { ButtonItem, Buttons } from "../../common/ButtonsGroup";
 import { ArrowUpRight } from "lucide-react";
+import { ReportDetails } from "./MCRReportsContainerPage";
+import React from "react";
 
 const links = [
   {
@@ -39,14 +41,18 @@ const links = [
   {
     idx: 5,
     label: "How to Order Report",
-    href: "/",
-    type: "link",
+    // href: "/",
+    type: "button",
     icon: <ArrowUpRight size={22} />,
-    onclick: {},
+    onclick: function (func?: () => void) {
+      if (func) func();
+    },
   },
 ];
 
 function AdditionalLinks() {
+  const context = React.useContext(ReportDetails);
+
   return (
     <>
       <section className="external-links-section bg-gray-1 border-b border-gray-1 sticky lg:top-[0px] z-50  mb-0">
@@ -63,6 +69,11 @@ function AdditionalLinks() {
                   className={`${
                     idx === 0 && "animated-gradient"
                   } bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center`}
+                  onClick={() => {
+                    if (typeof link.onclick === "function") {
+                      link.onclick(context?.handleHowToOrderReport);
+                    }
+                  }}
                 />
               );
             })}
