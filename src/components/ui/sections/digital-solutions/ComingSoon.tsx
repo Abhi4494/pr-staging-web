@@ -5,7 +5,7 @@ import { ChevronRight } from "lucide-react";
 const ComingSoon = () => {
     return (
         <section className="stn-pad-x pb-[25px] md:pb-[50px]">
-            <h2 className="text-xl md:text-2xl stn-h1 font-normal text-purple-1 mb-8">
+            <h2 className="text-xl md:text-2xl stn-h1 font-normal text-purple-1 mb-4">
                 Coming Soon
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
