@@ -5,13 +5,13 @@ import DgInforCard from '@/components/ui/sections/digital-solutions/DgInforCard'
 import React from 'react'
 
 const DigitalSolutions = () => {
-    return (
-        <>
-          <Banner />
-          <DgInforCard/>
-          <ComingSoon />
-        </>
-    );
+  return (
+    <div>
+      <Banner />
+      <DgInforCard />
+      <ComingSoon />
+    </div>
+  );
 };
 
 export default DigitalSolutions;
