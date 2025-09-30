@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import Button from "../../common/Button";
 import Counter from "../../common/Counter";
+import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 
 // main===comp====
 const ProcurementBasement = () => {
@@ -80,9 +81,7 @@ type procurementTabsProps = {
 const ProcurementTabs = ({ className, content }: procurementTabsProps) => {
   const { navs } = content;
   const [navContent, setNavContent] = useState(navs);
-  const [activeTab, setActiveTab] = useState(
-    navs.find((nav) => nav.isActive)
-  );
+  const [activeTab, setActiveTab] = useState(navs.find((nav) => nav.isActive));
 
   return (
     <div className="bg-white max-w-5xl md:mt-10 mx-auto px-4 py-6 rounded-3xl md:px-4 md:py-6">
@@ -111,13 +110,21 @@ const ProcurementTabs = ({ className, content }: procurementTabsProps) => {
                     classNames="w-full flex items-center justify-center"
                     labelclassName="capitalize"
                     onClick={() => {
-                      setNavContent((prev: { id: number; label: string; isActive: boolean; href: string }[]) =>
-                        prev.map((tab) => ({
-                          ...tab,
-                          isActive: tab.id === nav.id,
-                        }))
+                      setNavContent(
+                        (
+                          prev: {
+                            id: number;
+                            label: string;
+                            isActive: boolean;
+                            href: string;
+                          }[]
+                        ) =>
+                          prev.map((tab) => ({
+                            ...tab,
+                            isActive: tab.id === nav.id,
+                          }))
                       );
-                       setActiveTab(nav);
+                      setActiveTab(nav);
                     }}
                   />
                 </li>
@@ -244,22 +251,45 @@ const ProcurementTabs = ({ className, content }: procurementTabsProps) => {
 };
 
 const ReportsCounterPrice = () => {
-  const count = 3133;
+  const { counterValues } = usePriceTrendProduct();
+  const counterArray = [
+    {
+      id: 1,
+      label: "Products",
+      count: counterValues?.total_products,
+      show: !!counterValues?.total_products,
+    },
+    {
+      id: 2,
+      label: "PCR Reports",
+      count: counterValues?.total_pcr_reports,
+      show: !!counterValues?.total_pcr_reports,
+    },
+    {
+      id: 3,
+      label: "MCR Reports",
+      count: counterValues?.total_mrr_reports,
+      show: !!counterValues?.total_mrr_reports,
+    },
+  ];
+  // const count = 3133;
   return (
     <div className="max-w-5xl text-center mx-auto">
       <div className="pt-8  grid grid-cols-1 md:grid-cols-3 gap-8">
-        {[...Array(3)].map((_, index) => (
+        {counterArray.map(({ label, count, show }, index) => (
           <div
             key={index}
-            className="flex flex-col items-center p-4 rounded-xl shadow-[0_1px_12px_0_#E5E3FF] bg-gradient-to-b from-[#EDECFF] via-[#EDECFF] to-[rgba(255,255,255,0.86)]"
+            className={`${
+              show ? "" : "hidden"
+            } flex flex-col items-center p-4 rounded-xl shadow-[0_1px_12px_0_#E5E3FF] bg-gradient-to-b from-[#EDECFF] via-[#EDECFF] to-[rgba(255,255,255,0.86)]`}
           >
-            <div className="text-purple-3 main-inter text-5xl md:text-6xl font-light">
+            <div className="text-purple-3 main-inter text-5xl md:text-6xl ">
               <span className="flex items-center">
-                <Counter target={count} duration={2500} />
+                <Counter target={count as number} duration={2500} />
                 <span>+</span>
               </span>
             </div>
-            <p className="text-black-2 text-lg  md:text-2xl mt-2.5">Reports</p>
+            <p className="text-black-2 text-lg  md:text-2xl mt-2.5">{label}</p>
           </div>
         ))}
       </div>

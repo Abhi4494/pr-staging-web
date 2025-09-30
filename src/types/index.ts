@@ -6,6 +6,20 @@ export type UrlParams = {
 
 export type Children = React.ReactNode;
 
+// If T is unknown, fallback to string; otherwise keep T
+
+export type Nullable<T> = {
+  [P in keyof T]: T[P] | null;
+};
+
+export type Fallback<T> = unknown extends T
+  ? string
+  : T extends Array<infer U>
+  ? Array<Fallback<U>>
+  : T;
+
+export type OBJECT<T = unknown> = Record<string, Fallback<T>>;
+
 export type LayoutProps = {
   children: React.ReactNode;
   params: Promise<{ slug: string }>;

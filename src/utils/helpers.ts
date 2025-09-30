@@ -56,3 +56,67 @@ export const randInt = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min + 1)) + min;
 export const randFloat = (min: number, max: number) =>
   Math.random() * (max - min) + min;
+
+export function extractPlainTextMultipleTags(html: string, tags: string[]) {
+  const tagPattern = tags.join("|"); // e.g. "h3|p|span"
+  const regex = new RegExp(`<(${tagPattern})[^>]*>(.*?)<\\/\\1>`, "gis");
+  const results: { [key: string]: string[] } = {};
+
+  for (const tag of tags) {
+    results[tag] = [];
+  }
+
+  let match;
+  while ((match = regex.exec(html)) !== null) {
+    const tag = match[1]; // which tag matched (e.g. h3, p, span)
+    const inner = match[2].replace(/<[^>]+>/g, "").trim(); // strip nested tags
+    if (inner) results[tag].push(inner);
+  }
+
+  return results;
+}
+
+export function extractTypes(obj: Record<string, unknown>) {
+  const types: Record<string, string> = {};
+  for (const key in obj) {
+    types[key] = obj[key] === null ? "null" : typeof obj[key];
+  }
+  return types;
+}
+
+function generateTailwindClasses(
+  tagName: string,
+  classNames: string[],
+  scope?: "direct" | "all",
+  pseudoClassNames?: { [key: string]: string }
+): string {
+  if (!tagName || classNames.length === 0) return "";
+
+  const prefix = scope === "direct" ? "&>" : "&_"; // &> for direct, &_ for all
+
+  const classArray = classNames.flatMap((c) => c.split(" "));
+  // Regular child classes
+  const childClasses = tagName
+    ? classArray.map((c) => `[${prefix}${tagName}]:${c}`).join(" ")
+    : classArray.join(" ");
+
+  // Pseudo classes
+  const pseudoClasses = pseudoClassNames
+    ? Object.entries(pseudoClassNames)
+        .flatMap(([pseudo, valueStr]) =>
+          valueStr
+            .split(" ")
+            .map((v) =>
+              tagName
+                ? `[${prefix}${tagName}]:${pseudo}:${v}`
+                : `${pseudo}:${v}`
+            )
+        )
+        .join(" ")
+    : "";
+
+  // Combine normal classes + pseudo classes
+  return [childClasses, pseudoClasses].filter(Boolean).join(" ");
+}
+
+export const cn = generateTailwindClasses;
