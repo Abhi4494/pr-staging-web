@@ -167,8 +167,6 @@
 
 }
 
-
-
 // ====================price trend products========================
 
 .price-clients-carousel {
@@ -254,4 +252,15 @@
 .left-new-bg-sec {
   border-radius: 16px;
   background: linear-gradient(228deg, #DEE4FE 2.88%, #FAEDFF 99.14%);
+}
+
+// ==================================digital solution =====
+
+.dg-banner-main {
+  background-image: url(/digital/dg-banner.webp);
+  height: 432px;
+
+  @media only screen and (max-width:1024px) {
+    height: auto;
+  }
 }
