@@ -32,7 +32,7 @@ export async function fetchTestimonials() {
     const response = await prLocalClientApi.get(`master/testimonial/list`);
     return response.data;
   } catch (err) {
-    return { statusCode: 200, message: "Error fetching Tetimonials", err: err };
+    return { statusCode: 0, message: "Error fetching Tetimonials", err: err };
   }
 }
 

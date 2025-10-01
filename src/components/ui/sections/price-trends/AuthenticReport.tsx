@@ -23,7 +23,8 @@ const AuthenticReport = () => {
       </div>
 
       <a
-        href="/procurement-resource-product-coverage"
+        // href="/procurement-resource-product-coverage"
+        href="/price-trend-coverage"
         className="bg-purple-1 text-white relative px-4 py-6 xl:bottom-72 xl:px-12 xl:py-8 rounded-3xl flex items-center gap-2 hover:bg-purple-2 xl:text-[20px] text-base transition-colors"
       >
         View Procurement Resource Product Coverage

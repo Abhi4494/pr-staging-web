@@ -11,77 +11,78 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/grid";
 import Link from "next/link";
+import React from "react";
+import { fetchNewsAndArticles } from "@/lib/news-and-articles/api";
+import { fetchBlogsList } from "@/lib/blog-listings/api";
 
 // interface Posts = {}
 
-// type Post = {
-//   type: string;
-//   title: string;
-//   date: string;
-//   desc: string;
-//   image: string;
-// };
+type SwiperList = {
+  id: number;
+  type: string;
+  title: string;
+  date: string;
+  desc: string;
+  image: string;
+};
 
-const posts = [
-  {
-    type: "News & Articles",
-    title: "Natural gas prices have been Rising Recently...",
-    date: "Mar 07, 2025",
-    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
-    image: "/update-center-article-img.webp", // Replace with actual path
-  },
-  {
-    type: "Blogs",
-    title: "Natural gas prices have been Rising Recently...",
-    date: "Mar 07, 2025",
-    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
-    image: "/update-center-blog-img.webp", // Replace with actual path
-  },
-  {
-    type: "News & Articles",
-    title: "Natural gas prices have been Rising Recently...",
-    date: "Mar 07, 2025",
-    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
-    image: "/update-center-article-img.webp", // Replace with actual path
-  },
-  {
-    type: "Blogs",
-    title: "Natural gas prices have been Rising Recently...",
-    date: "Mar 07, 2025",
-    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
-    image: "/update-center-blog-img.webp", // Replace with actual path
-  },
-  {
-    type: "News & Articles",
-    title: "Natural gas prices have been Rising Recently...",
-    date: "Mar 07, 2025",
-    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
-    image: "/update-center-article-img.webp", // Replace with actual path
-  },
-  {
-    type: "Blogs",
-    title: "Natural gas prices have been Rising Recently...",
-    date: "Mar 07, 2025",
-    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
-    image: "/update-center-blog-img.webp", // Replace with actual path
-  },
-  {
-    type: "News & Articles",
-    title: "Natural gas prices have been Rising Recently...",
-    date: "Mar 07, 2025",
-    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
-    image: "/update-center-article-img.webp", // Replace with actual path
-  },
-  {
-    type: "Blogs",
-    title: "Natural gas prices have been Rising Recently...",
-    date: "Mar 07, 2025",
-    desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
-    image: "/update-center-blog-img.webp", // Replace with actual path
-  },
-];
+
+const DEFAULT_SWIPER_LIST_LENGTH = 20;
 
 export default function UpdateCenter() {
+  const [swiperList, setSwiperList] = React.useState<SwiperList[] | null>(null);
+
+  React.useEffect(() => {
+    async function loadPosts() {
+      const newsResponse = await fetchNewsAndArticles();
+      // console.log(newsResponse);
+      const blogsResponse = await fetchBlogsList();
+      // console.log(blogsResponse);
+      
+      if (newsResponse.statusCode !== 200 || blogsResponse.statusCode !== 200) {
+        setSwiperList(null);
+      } else {
+        const aggregatedList = Array.from(
+          { length: DEFAULT_SWIPER_LIST_LENGTH },
+          (_, i) => i
+        )
+        .map((d) => {
+            const blogData = blogsResponse.data[d];
+            const newsData = newsResponse.data[d];
+            
+            return [
+              {
+                id: newsData.ArticleID,
+                type: "News & Articles",
+                title: newsData.Title,
+                date: newsData.PublishedDate,
+                desc: newsData.ShortDescription,
+                image: newsData.CardImage,
+              },
+              {
+                id: blogData.BlogID,
+                type: "Blogs",
+                title: blogData.Title,
+                date: blogData.PublishedDate,
+                desc: blogData.ShortDescription,
+                image: blogData.CardImage,
+              },
+            ];
+          })
+          .flat();
+
+          setSwiperList(aggregatedList);
+        }
+      }
+      loadPosts();
+    }, []);
+    
+    // console.log(swiperList);
+    
+    if(swiperList === null){
+      return null;
+  }
+
   return (
     <section className="update-center-section bg-gray-1 py-8 px-[36px] tab-sm:px-4">
       <div className="uc-container">
@@ -116,7 +117,7 @@ export default function UpdateCenter() {
                 <ArrowLeft
                   className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
                   strokeWidth={1.5}
-                />
+                  />
               </button>
               <button className="swiper-button-next-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer">
                 <ArrowRight
@@ -159,9 +160,9 @@ export default function UpdateCenter() {
             // loop={true}
             // autoplay={{ delay: 2500, disableOnInteraction: false }}
             modules={[Navigation, Pagination, Grid, Autoplay]}
-          >
+            >
             <div className="bg-gray-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-6">
-              {posts.map((p, idx) => {
+              {swiperList.map((p, idx) => {
                 return (
                   <SwiperSlide key={idx} className="">
                     <div className="flex gap-2 flex-col lg:flex-row">
@@ -169,9 +170,11 @@ export default function UpdateCenter() {
                         <Image
                           src={p.image}
                           alt={p.type}
-                          fill
-                          className="object-cover rounded-lg"
-                        />
+                          // fill
+                          width={500}
+                          height={500}
+                          className="w-full h-full object-cover rounded-lg"
+                          />
                         <span className="absolute top-2 left-2 bg-black/42 text-white text-xs px-4 py-2 rounded">
                           {p.type}
                         </span>
@@ -191,7 +194,7 @@ export default function UpdateCenter() {
                         <Link
                           href="#"
                           className="text-purple-1 text-md mt-2 underline underline-offset-4 hover:text-purple-500"
-                        >
+                          >
                           Learn More
                         </Link>
                       </div>
@@ -207,3 +210,62 @@ export default function UpdateCenter() {
     </section>
   );
 }
+
+// const posts = [
+//   {
+//     type: "News & Articles",
+//     title: "Natural gas prices have been Rising Recently...",
+//     date: "Mar 07, 2025",
+//     desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+//     image: "/update-center-article-img.webp", // Replace with actual path
+//   },
+//   {
+//     type: "Blogs",
+//     title: "Natural gas prices have been Rising Recently...",
+//     date: "Mar 07, 2025",
+//     desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+//     image: "/update-center-blog-img.webp", // Replace with actual path
+//   },
+//   {
+//     type: "News & Articles",
+//     title: "Natural gas prices have been Rising Recently...",
+//     date: "Mar 07, 2025",
+//     desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+//     image: "/update-center-article-img.webp", // Replace with actual path
+//   },
+//   {
+//     type: "Blogs",
+//     title: "Natural gas prices have been Rising Recently...",
+//     date: "Mar 07, 2025",
+//     desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+//     image: "/update-center-blog-img.webp", // Replace with actual path
+//   },
+//   {
+//     type: "News & Articles",
+//     title: "Natural gas prices have been Rising Recently...",
+//     date: "Mar 07, 2025",
+//     desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+//     image: "/update-center-article-img.webp", // Replace with actual path
+//   },
+//   {
+//     type: "Blogs",
+//     title: "Natural gas prices have been Rising Recently...",
+//     date: "Mar 07, 2025",
+//     desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+//     image: "/update-center-blog-img.webp", // Replace with actual path
+//   },
+//   {
+//     type: "News & Articles",
+//     title: "Natural gas prices have been Rising Recently...",
+//     date: "Mar 07, 2025",
+//     desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+//     image: "/update-center-article-img.webp", // Replace with actual path
+//   },
+//   {
+//     type: "Blogs",
+//     title: "Natural gas prices have been Rising Recently...",
+//     date: "Mar 07, 2025",
+//     desc: "Natural gas prices have risen sharply in response to extreme winter conditions across North America...",
+//     image: "/update-center-blog-img.webp", // Replace with actual path
+//   },
+// ];

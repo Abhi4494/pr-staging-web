@@ -3,9 +3,9 @@ import React from "react";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 
 type Props = {
-  currentPathName?: string;
+  productName?: string;
 };
-const Banner = ({ currentPathName }: Props) => {
+const Banner = ({ productName }: Props) => {
   return (
     <section className="mb-0">
       <div className="stn-pad-x pr-gradient-1 py-[25px]">
@@ -23,7 +23,7 @@ const Banner = ({ currentPathName }: Props) => {
               href={"/"}
               name="Resource Center"
             />
-            <BreadCrumb name={currentPathName??"Price trend Product Detail"} isCurrent={true} />
+            <BreadCrumb name={productName??"Price trend Product Detail"} isCurrent={true} />
           </BreadCrumbs>
         </div>
       </div>

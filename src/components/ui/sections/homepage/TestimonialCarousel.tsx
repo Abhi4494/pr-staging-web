@@ -20,6 +20,7 @@ export type TestimonialApiData = {
   Content: string;
   ImageUrl: string;
   Designation: string;
+  CreatedDate: string;
 };
 
 export type Testimonial = {
