@@ -40,6 +40,58 @@
   box-shadow: 5px 5px 5px 5px rgb(205 205 205 / 12%);
 }
 
+.link-custom {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  /* gap-1 */
+  color: #7C3AED;
+  /* text-purple-1, replace with your actual purple color */
+  font-size: 1rem;
+  /* text-base */
+}
+
+.link-custom:hover,
+.link-custom.group:hover {
+  // text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .link-custom {
+    font-size: 1.125rem;
+    /* md:text-lg */
+  }
+}
+
+.link-custom-span {
+  transition: transform 0.3s;
+  background-color: #7C3AED;
+  /* Replace with your actual purple color for bg-purple-1 */
+  padding-left: 0.125rem;
+  padding-right: 0.125rem;
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+  border-radius: 2px;
+  /* Replace with your actual value for rounded-xs */
+  color: #fff;
+}
+
+.link-custom.group:hover .link-custom-span,
+.link-custom:hover .link-custom-span {
+  transform: translateX(0.375rem);
+  /* 1.5 * 0.25rem */
+}
+
+.new-text {
+  color: #fff;
+}
+
+.d-none {
+  @media (max-width: 1279px) {
+    display: none;
+  }
+}
+
 // ==============pcr banner -==========================================
 .pcr-banner-main {
   background-image: url(/pcr-images/banner.webp);
@@ -167,8 +219,6 @@
 
 }
 
-
-
 // ====================price trend products========================
 
 .price-clients-carousel {
@@ -254,4 +304,43 @@
 .left-new-bg-sec {
   border-radius: 16px;
   background: linear-gradient(228deg, #DEE4FE 2.88%, #FAEDFF 99.14%);
+}
+
+// ==================================digital solution =====
+
+.dg-banner-main {
+  background-image: url(/digital/dg-banner.webp);
+  height: 432px;
+
+  @media only screen and (max-width:1024px) {
+    height: auto;
+  }
+}
+
+//=====================================career banner =========================
+
+.career-banner-main {
+  background-image: url(/career/career-banner.webp);
+  height: 432px;
+
+  @media only screen and (max-width:1024px) {
+    height: auto;
+  }
+}
+
+.career-strip {
+  background: linear-gradient(90deg, rgba(0, 73, 214, 0.85) 2.76%, rgba(32, 0, 160, 0.85) 50.12%, rgba(72, 0, 144, 0.85) 97.47%);
+}
+
+.become-part {
+  background-image: url(/career/foot.webp);
+  height: 432px;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top left;
+
+
+  @media only screen and (max-width:1024px) {
+    height: auto;
+  }
 }
