@@ -61,7 +61,7 @@ function HistoricalPriceTrend({ ref }: Props) {
 
                   <div
                     className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                      isOpen ? "max-h-[500px] py-6 px-6" : "max-h-0"
+                      isOpen ? "py-6 px-6" : "max-h-0"
                     } bg-white`}
                   >
                     <div
@@ -69,7 +69,7 @@ function HistoricalPriceTrend({ ref }: Props) {
                         "p",
                         ["text-base md:text-lg text-black-2 leading-relaxed"],
                         "direct"
-                      )}`}
+                      )} historical-price-trend-container`}
                       dangerouslySetInnerHTML={{ __html: data.description }}
                     ></div>
                   </div>

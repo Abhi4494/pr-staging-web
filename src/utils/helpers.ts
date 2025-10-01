@@ -120,3 +120,79 @@ function generateTailwindClasses(
 }
 
 export const cn = generateTailwindClasses;
+
+export function wrapHTMLWithContainer(
+  html: TrustedHTML,
+  tagName: string,
+  container?: string
+): TrustedHTML {
+  const containerTag = container || "div"; // Default to 'div' if container is not provided
+
+  // Create a regular expression to match the given tag and its content (including the tag itself)
+  const regex: RegExp = new RegExp(
+    `<${tagName}(\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`, // Match the tag including attributes
+    "gi"
+  );
+
+  // Check if the tag exists in the HTML string
+  const tagExists: boolean = regex.test(String(html));
+
+  // If the tag doesn't exist, return the original HTML
+  if (!tagExists) {
+    return html;
+  }
+
+  // Array to store the wrapped HTML content
+  const matches: string[] = [];
+
+  let count = 0;
+
+  // Match result variable
+  let match: RegExpExecArray | null;
+
+  // Find all occurrences of the tag and wrap them with the container
+  while ((match = regex.exec(String(html))) !== null) {
+    // Wrap the matched HTML (including the tag) with the specified container tag
+    const wrapped: string = `<${containerTag} class="${tagName}-container${
+      count ? count : ""
+    }">${match[0]}</${containerTag}>`;
+    // Push the wrapped HTML to the matches array
+    matches.push(wrapped);
+    count += 1;
+  }
+
+  // If no match was found, return the original HTML
+  if (matches.length === 0) {
+    return html;
+  }
+
+  // Replace the original tags in the HTML with the wrapped content
+  // Use matches.shift() to get the next wrapped HTML from the array
+  const replaced = String(html).replace(regex, () => matches.shift() || "");
+  return replaced as TrustedHTML;
+}
+
+export function wrapTagWithContainer(
+  html: string,
+  tagName: string,
+  container: string = "div"
+): string {
+  const regex = new RegExp(
+    `<${tagName}(\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`,
+    "gi"
+  );
+  let count = 1;
+  return html.replace(regex, (match) => {
+    const className = `${tagName}-container ${tagName}-container${count}`;
+    count += 1;
+    return `<${container} class="${className}">${match}</${container}>`;
+  });
+}
+
+export function cout(value: unknown, text?: string) {
+  if (!!value) console.log(value, !!text ? text : "vcd");
+}
+
+export function cnotout(value: unknown) {
+  if (false) console.log(value, "vcd");
+}

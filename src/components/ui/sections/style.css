@@ -522,8 +522,98 @@
 
 /* price trend product detail */
 
+.price-trend-analytic-description {
+}
+
+.price-trend-analytic-description h2:first-child {
+  @apply text-purple-1 font-light text-[41px] font-medium desk-sm:text-[30px] tab-sm:text-[25px] mb-4;
+}
+
+.price-trend-analytic-description p {
+  @apply text-black-2 leading-relaxed text-justify;
+}
+
+.price-trend-analytic-description p br{
+  @apply hidden;
+}
+
+.price-trend-analytic-description blockquote + p {
+  @apply mb-0;
+}
+
+.price-trend-analytic-description p + table {
+  @apply bg-white border border-gray-4 rounded-md md:min-w-[600px] w-full text-left border-collapse my-4;
+}
+
+.price-trend-analytic-description p + table tbody tr:first-child {
+  @apply bg-gray-4 text-purple-2;
+}
+
+.price-trend-analytic-description p + table tbody tr:first-child td{
+  @apply px-4 py-2 font-medium whitespace-nowrap;
+}
+
+.price-trend-analytic-description p + table tbody tr:first-child td strong{
+  @apply font-medium;
+}
+
+.price-trend-analytic-description p + table tbody {
+  @apply text-black;
+}
+.price-trend-analytic-description p + table tbody tr td {
+  @apply px-4 py-2 whitespace-nowrap;
+}
+
+/* dynamic price analytic html change */
+.price-trend-analytic-description .table-container {
+  @apply w-full overflow-x-auto mb-2;
+}
+
+.price-trend-analytic-description .table-container table {
+  @apply bg-white border border-gray-4 rounded-md md:min-w-[600px] w-full text-left border-collapse my-4;
+}
+
+.price-trend-analytic-description .table-container table tbody tr:first-child {
+  @apply bg-gray-4 text-purple-2;
+}
+
+.price-trend-analytic-description .table-container table tbody tr:first-child td{
+  @apply px-4 py-2 font-medium whitespace-nowrap;
+}
+
+.price-trend-analytic-description .table-container table tbody tr:first-child td strong{
+  @apply font-medium;
+}
+
+.price-trend-analytic-description .table-container table tbody {
+  @apply text-black;
+}
+.price-trend-analytic-description .table-container table tbody tr td {
+  @apply px-4 py-2 whitespace-nowrap;
+}
+
+.price-trend-analytic-description .table-container + p {
+  @apply mb-4!;
+}
+
+.price-trend-analytic-description p:not(:first-child) {
+  @apply mb-2;
+}
+
+.price-trend-analytic-description p strong {
+  @apply text-lg text-purple-2 font-medium;
+}
+.price-trend-analytic-description p span u strong,
+.price-trend-analytic-description p u span strong,
+.price-trend-analytic-description p span strong u,
+.price-trend-analytic-description p u strong span,
+.price-trend-analytic-description p strong span u,
+.price-trend-analytic-description p strong u span {
+  @apply text-lg md:text-2xl text-purple-2 font-medium;
+}
+
 .price-trend-product-overview a {
-  @apply block mt-6 text-[var(--blue-1)]
+  @apply block mt-6 text-[var(--blue-1)];
 }
 
 .price-trend-product-overview .data-container h3 {
@@ -562,17 +652,24 @@
   @apply hidden;
 } */
 
-.price-trend-product-overview .data-container-2 p{
+.price-trend-product-overview .data-container-2 p {
   @apply my-6 px-4 md:px-[36px] text-base md:text-lg text-black-2 leading-relaxed;
 }
 
 .price-trend-product-overview .data-container-2 table {
   @apply my-6 mx-4 md:mx-[36px] text-base md:text-lg leading-relaxed border;
 }
-.price-trend-product-overview .data-container-2 table td{
+.price-trend-product-overview .data-container-2 table td {
   @apply border border-collapse p-2;
 }
 
+.historical-price-trend-container p{
+  @apply text-base md:text-lg text-black-2 leading-relaxed;
+}
+
+.historical-price-trend-container p strong{
+  @apply block text-lg md:text-[30px] text-purple-1 py-2 border-b border-gray-5 my-2 font-medium;
+}
 /* .price-trend-product-overview .data-container-1 h3:first-child::before {
   content: "";
   position: absolute;

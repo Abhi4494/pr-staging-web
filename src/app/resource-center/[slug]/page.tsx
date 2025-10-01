@@ -17,6 +17,12 @@ export async function generateMetadata({ params }: UrlParams) {
     url: slug,
   };
   const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
+  if (
+    typeof response !== "object" ||
+    (response && response.statusCode !== 200)
+  ) {
+    return;
+  }
 
   const { price_trend_seo_data: seoData } = response.data;
 
@@ -49,7 +55,28 @@ const PriceTrendProducts = async ({
     url: slug,
   };
 
+  const priceTrentApiResponse = {
+    ProductID: null,
+    CategoryID: null,
+    Name: null,
+    Url: null,
+    AnalyticsDescription: null,
+    OtherDescription: null,
+    category: null,
+    price_trend_product_detail: null,
+    historical_price_trend: null,
+    article_list: null,
+    pcr_report_list: null,
+    mrr_report_list: null,
+  };
+
   const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
+  if (
+    typeof response !== "string" &&
+    response.statusCode === 200 &&
+    response.data
+  )
+    Object.assign(priceTrentApiResponse, response.data);
 
   const {
     ProductID: id,
@@ -64,7 +91,7 @@ const PriceTrendProducts = async ({
     article_list: articleList,
     pcr_report_list: pcrReportList,
     mrr_report_list: mcrreportList,
-  } = response.data;
+  } = priceTrentApiResponse;
 
   // const commonHeadLine = `${name} Price Trend and Forecast `;
 
