@@ -18,6 +18,8 @@ const HistoricalNav = () => {
   const [activeTab, setActiveTab] = useState(1);
   const [isHandleScrollClicked, setIsHandleScrollClicked] = useState(false);
 
+  const navContainerRef = useRef<HTMLDivElement | null>(null);
+
   const linkRefs: Record<number, React.RefObject<HTMLLIElement | null>> = {
     1: useRef<HTMLLIElement>(null),
     2: useRef<HTMLLIElement>(null),
@@ -37,7 +39,25 @@ const HistoricalNav = () => {
   const handleScroll = (id: number) => {
     setIsHandleScrollClicked(true);
     setActiveTab(id);
-    sectionRefs[id]?.current?.scrollIntoView({ behavior: "smooth" });
+    // sectionRefs[id]?.current?.scrollIntoView({
+    //   block: "start",
+    //   behavior: "smooth",
+    // });
+
+    // Calculate the position of the target element
+    const targetElement = sectionRefs[id]?.current;
+    if (targetElement) {
+      const elementTop =
+        targetElement.getBoundingClientRect().top + window.scrollY; // Position relative to the top of the document
+      const navHeight = navContainerRef.current?.clientHeight || 0;
+
+      // Scroll to the position with offset
+      window.scrollTo({
+        top: elementTop - navHeight,
+        behavior: "smooth",
+      });
+    }
+
     // Reset after ~600ms to allow IntersectionObserver to resume
     setTimeout(() => setIsHandleScrollClicked(false), 600);
   };
@@ -110,7 +130,10 @@ const HistoricalNav = () => {
 
   return (
     <section className="w-full">
-      <div className="max-w-full bg-white shadow-[0px_4px_18.399999618530273px_0px_rgba(190,190,190,1.00)] sticky top-0 z-20 stn-pad-x">
+      <div
+        ref={navContainerRef}
+        className="max-w-full bg-white shadow-[0px_4px_18.399999618530273px_0px_rgba(190,190,190,1.00)] sticky top-0 z-20 stn-pad-x"
+      >
         <ul className="flex  flex-nowrap text-center justify-between items-center gap-4 overflow-x-auto pt-8 pb-0">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
