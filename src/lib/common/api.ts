@@ -1,12 +1,17 @@
 import { ApiBody, ApiParams } from "@/types";
 import prLocalClientApi from "../axios/prLocalClientApi";
 
-export async function fetchPostProducts(params: ApiParams, body: ApiBody) {
+export async function fetchPostProducts(
+  params: ApiParams,
+  body: ApiBody,
+  signal?: AbortSignal
+) {
   try {
     const response = await prLocalClientApi.post(`/product/list`, body, {
       params: {
         ...params,
       },
+      signal,
     });
     return response.data;
   } catch (err) {

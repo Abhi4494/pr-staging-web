@@ -17,12 +17,13 @@ function SearchSection({  searchTerm, setSearchTerm }: Props) {
         <div className="stn-pad-x pt-8 pb-4 space-y-4">
           <div className="grid grid-cols-12 gap-4 lg:gap-0">
             <Search
-              placeHolder="Search By Name"
-              classNames="col-span-12 md:col-span-6 xl:col-span-4 bg-white"
+              placeHolder="Search By Product Title"
+              classNames="col-span-12 md:col-span-6 xl:col-span-4 bg-white "
               searchTerm={searchTerm}
               handleChange={handleInputChange}
-              inputClassNames="placeholder:text-black-3-1 p-0"
+              inputClassNames="placeholder:text-black-3-1 lg:py-2.5"
               btnClassNames="bg-purple-4 lg:px-6 lg:py-2.5 text-sm"
+              showButton={false}
             />
           </div>
           <div>

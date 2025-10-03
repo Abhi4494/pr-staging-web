@@ -40,17 +40,17 @@ const ProcurementBasement = () => {
                 Login
               </button>
               <button className="flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium  transition hover:bg-purple-1 hover:text-white  ease-in-out">
-                Subscribed
+                Subscribe
               </button>
             </div>
 
-            <p className="text-base text-black-2 mt-4">
+            {/* <p className="text-base text-black-2 mt-4">
               Subscription starting from{" "}
               <span className="text-purple-1 text-lg font-semibold mx-0.5">
                 $399
               </span>{" "}
               per product per region
-            </p>
+            </p> */}
           </div>
         </div>
       </div>
