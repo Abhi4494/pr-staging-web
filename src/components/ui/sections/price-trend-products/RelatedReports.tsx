@@ -1,6 +1,7 @@
 import { Download } from "lucide-react";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
+import Link from "next/link";
 
 type Props = {
   ref?: React.Ref<HTMLDivElement>;
@@ -20,7 +21,7 @@ function RelatedReports({ ref }: Props) {
           Title: item.Name,
           ShortTitle: item.ShortName,
           ShortDescription: item.ShortDescription,
-          Url: item.Url,
+          Url: `/cost-analysis/${item.Url}`,
           Quater: item.Quater,
           Image: null, // Placeholder if `pcr_report_list` does not have images
           ImageAltTag: null, // Placeholder if `pcr_report_list` does not have images
@@ -30,7 +31,7 @@ function RelatedReports({ ref }: Props) {
           Title: item.Title,
           ShortTitle: item.ShortTitle,
           ShortDescription: item.ShortDescription,
-          Url: item.Url,
+          Url: `/reports/${item.Url}`,
           Quater: null, // Placeholder if `mrr_report_list` does not have Quater
           Image: item.Image,
           ImageAltTag: item.ImageAltTag,
@@ -65,13 +66,13 @@ function RelatedReports({ ref }: Props) {
                       </p>
 
                       <div className="flex flex-col justify-end md:flex-row gap-3 mt-4 md:mt-0 shrink-0">
-                        <button className="flex  items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition">
+                        <Link href={`${report.Url}/request-sample`} className="flex  items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition">
                           <Download className="h-5 w-5 mr-2" />
                           Download Free Sample
-                        </button>
-                        <button className="bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition">
+                        </Link>
+                        <Link href={report.Url} className="bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition">
                           View More
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   </div>

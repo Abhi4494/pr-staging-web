@@ -50,7 +50,7 @@ export default function TestimonialCarousel() {
                   : "/common-profile-img.webp",
                   // : "/testimonial-logo-1.webp",
                 message: d.Content,
-                // date: "15 January 2025",
+                date: d.CreatedDate,
               };
             })
           );
@@ -146,7 +146,7 @@ export default function TestimonialCarousel() {
                         <p className="text-md text-gray-6">{t.role}</p>
                       </div>
                       {t.date && (
-                        <div className="ml-auto text-test-date text-md mob-md:h-0 mob-md:-translate-y-4">
+                        <div className="ml-auto text-test-date text-md mob-md:h-0 mob-md:-translate-y-4 whitespace-nowrap">
                           {t.date}
                         </div>
                       )}

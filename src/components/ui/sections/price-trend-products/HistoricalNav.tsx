@@ -16,6 +16,15 @@ const HistoricalNav = () => {
 
   //   const [openIndex, setOpenIndex] = useState(0);
   const [activeTab, setActiveTab] = useState(1);
+  const [isHandleScrollClicked, setIsHandleScrollClicked] = useState(false);
+
+  const linkRefs: Record<number, React.RefObject<HTMLLIElement | null>> = {
+    1: useRef<HTMLLIElement>(null),
+    2: useRef<HTMLLIElement>(null),
+    3: useRef<HTMLLIElement>(null),
+    4: useRef<HTMLLIElement>(null),
+    5: useRef<HTMLLIElement>(null),
+  };
 
   const sectionRefs: Record<number, React.RefObject<HTMLDivElement | null>> = {
     1: useRef<HTMLDivElement>(null),
@@ -26,9 +35,32 @@ const HistoricalNav = () => {
   };
 
   const handleScroll = (id: number) => {
+    setIsHandleScrollClicked(true);
     setActiveTab(id);
     sectionRefs[id]?.current?.scrollIntoView({ behavior: "smooth" });
+    // Reset after ~600ms to allow IntersectionObserver to resume
+    setTimeout(() => setIsHandleScrollClicked(false), 600);
   };
+
+  const scrollNavTabIntoView = (tabId: number) => {
+    const tab = linkRefs[tabId]?.current;
+    if (!tab) return;
+
+    const parent = tab.parentElement;
+    if (!parent) return;
+
+    const tabLeft = tab.offsetLeft - tab.offsetWidth;
+    const tabRight = tab.offsetLeft + tab.offsetWidth;
+    const parentScrollLeft = parent.scrollLeft;
+    const parentWidth = parent.offsetWidth;
+
+    if (tabLeft < parentScrollLeft) {
+      parent.scrollTo({ left: tabLeft, behavior: "smooth" });
+    } else if (tabRight > parentScrollLeft + parentWidth) {
+      parent.scrollTo({ left: tabRight - parentWidth, behavior: "smooth" });
+    }
+  };
+
   const tabs = [
     {
       id: 1,
@@ -41,10 +73,45 @@ const HistoricalNav = () => {
     { id: 5, label: "Other Reports", show: true },
   ];
 
+  // IntersectionObserver to detect active section
+  React.useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+
+    tabs.forEach((tab) => {
+      if (!tab.show) return;
+      const section = sectionRefs[tab.id]?.current;
+      if (!section) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !isHandleScrollClicked) {
+              setActiveTab(tab.id);
+              scrollNavTabIntoView(tab.id);
+            }
+          });
+        },
+        // { threshold }
+        {
+          root: null,
+          rootMargin: "-50% 0px -50% 0px", // trigger when element crosses the middle of viewport
+          threshold: 0,
+        }
+      );
+
+      observer.observe(section);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((observer) => observer.disconnect());
+    };
+  }, [tabs]);
+
   return (
     <section className="w-full">
       <div className="max-w-full bg-white shadow-[0px_4px_18.399999618530273px_0px_rgba(190,190,190,1.00)] sticky top-0 z-20 stn-pad-x">
-        <ul className="flex  flex-nowrap text-center justify-between items-center gap-4 overflow-x-auto pt-8 pb-4">
+        <ul className="flex  flex-nowrap text-center justify-between items-center gap-4 overflow-x-auto pt-8 pb-0">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             const isSchedule = tab.label === "Schedule a demo";
@@ -52,7 +119,8 @@ const HistoricalNav = () => {
             return (
               <li
                 key={tab.id}
-                className={`shrink-0 min-w-[100px] md:min-w-[230px] ${
+                ref={linkRefs[tab.id]}
+                className={`relative shrink-0 min-w-[100px] md:min-w-[230px] ${
                   tab.show ? "" : "hidden"
                 }`}
               >
@@ -69,17 +137,17 @@ const HistoricalNav = () => {
                       }`}
                     >
                       {tab.label}
-                      {!isSchedule && isActive && (
-                        <span className="absolute  bottom-0 left-0 w-full h-[3px] gradient-border gradient-border-active rounded-lg" />
-                      )}
                     </span>
                   }
                   classNames={`md:text-lg text-base text-center py-2 rounded-full ${
                     isSchedule
-                      ? "px-4 p-0 border-none bg-gradient-to-r from-[#4908D9] to-[#FF6A2E] "
-                      : "bg-transparent"
+                      ? "px-4 mb-4 p-0 border-none bg-gradient-to-r from-[#4908D9] to-[#FF6A2E] "
+                      : "bg-transparent pb-4"
                   }`}
                 />
+                {isActive && (
+                  <span className="absolute  bottom-0 left-0 w-full h-[3px] gradient-border gradient-border-active rounded-lg" />
+                )}
               </li>
             );
           })}

@@ -6,7 +6,7 @@ import PriceCarousel from "@/components/ui/sections/price-trend-products/PriceCa
 import ProcurementBasement from "@/components/ui/sections/price-trend-products/ProcurementBasement";
 import ProcurementDatabase from "@/components/ui/sections/price-trend-products/ProcurementDatabase";
 import RelatedNews from "@/components/ui/sections/price-trend-products/RelatedNews";
-import SubscriptionBanner from "@/components/ui/sections/price-trend-products/SubscriptionBanner";
+// import SubscriptionBanner from "@/components/ui/sections/price-trend-products/SubscriptionBanner";
 import SubscriptionPlans from "@/components/ui/sections/price-trends/SubscriptionPlans";
 import { API_COUNTER_TYPE, Nullable } from "@/types";
 import React from "react";
@@ -101,7 +101,7 @@ function PriceTrendDetailContainer({
         <Banner productName={productName??''} />
         <PriceCarousel description={analyticsDescription??""} />
         <ProcurementBasement />
-        <SubscriptionBanner />
+        {/* <SubscriptionBanner /> */}
         <HistoricalNav />
         <SubscriptionPlans />
         <RelatedNews />

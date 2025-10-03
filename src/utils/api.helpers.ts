@@ -86,6 +86,9 @@ export async function loadIndustries() {
 
   // const resp = await fetchIndustries();
   const resp = await fetchPostIndustries();
+  if (resp && resp.statusCode !== 200) {
+    return [];
+  }
   const range = INDUSTRIES.length - 1;
   const industryData = resp.data.map(
     (
@@ -95,7 +98,7 @@ export async function loadIndustries() {
         productCount: number;
         CategoryIcon: string;
         Url: string;
-      },
+      }
       // i: number
     ) => {
       const defaultIcon = INDUSTRIES[randInt(0, range)].icon;
@@ -118,21 +121,33 @@ export async function loadIndustries() {
   } else return [];
 }
 
-export async function loadProducts(body: ApiBody, params?: ApiParams) {
+export async function loadProducts(
+  body: ApiBody,
+  params?: ApiParams,
+  signal?: AbortSignal
+) {
   if (!params) return;
 
   // const resp = await fetchProducts(params as Record<string, string | number>);
-  const resp = await fetchPostProducts(params, body);
-  const products = resp.data.map((product: API_PRODUCT_TYPE) => ({
-    id: product.ProductID,
-    name: product.Name,
-    industryId: product.CategoryID,
-    link: `/${product.Url}`,
-  }));
+  const resp = await fetchPostProducts(params, body, signal);
+  if (!resp && resp.statusCode) {
+    return { statusCode: 0, message: message, err: resp };
+  }
+  if (resp.statusCode === 200 && resp.data && resp.data.length > 0) {
+    const products = resp.data.map((product: API_PRODUCT_TYPE) => ({
+      id: product.ProductID,
+      name: product.Name,
+      industryId: product.CategoryID,
+      link: `/${product.Url}`,
+    }));
 
-  if (resp.statusCode === 200 && products.length > 0) {
-    return products;
-  } else return message;
+    return {
+      statusCode: 200,
+      products,
+      totalPages: resp.totalPages,
+      totalItems: resp.totalItems,
+    };
+  } else return { statusCode: 0, message: message, err: resp };
 }
 
 export async function loadPostProducts(params: ApiParams, body: ApiBody) {
