@@ -1,3 +1,4 @@
+import { cn } from "@/utils/helpers";
 import Image from "next/image";
 // import { CreditCard, DollarSign } from "lucide-react";
 
@@ -57,7 +58,7 @@ function ProductOverview({ productName, overview, pricingDetails }: props) {
   function OverView() {
     return (
       <p
-        className="leading-8"
+        className={`leading-8 ${cn("h2",["text-purple-2 stn-h2 bg-gray-4"])}`}
         dangerouslySetInnerHTML={{ __html: overview ?? "" }}
       />
     );

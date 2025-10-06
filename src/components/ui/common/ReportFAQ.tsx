@@ -9,7 +9,7 @@ type Props = {
 function ReportFAQ({ productName, className, faqs }: Props) {
   const modifiedFaqsHTML = /<h2>([\s\S]*?)<\/h2>/.test(faqs as string)
     ? (faqs as string).replace(
-        /<h2>([\s\S]*?)<\/h2>/, // Use [\s\S] to match any character including newlines
+        /<h2>([\s\S]*?)<\/h2>/g, // Use [\s\S] to match any character including newlines
         "<h3 class='stn-h3 font-normal! text-purple-1'>$1</h3>" // Replace <h2> with <h3> while keeping the content
       )
     : faqs;
