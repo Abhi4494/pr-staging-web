@@ -38,10 +38,10 @@ function ProductDetails({ productName, reportDetails }: props) {
   };
   return (
     <>
-      <section className="product-detail-section pt-5 scroll-m-[140px]">
+      <section className="product-detail-section pt-5 scroll-m-[140px] bg-gray-1 pt-4 pb-8">
         <div className="pd-container space-y-4">
-          <div className="heading-reg bg-gray-4 stn-pad-x py-4">
-            <h2 className="stn-pad-x stn-h2 font-normal! text-purple-1 text-left border-l border-dark-purple-1">
+          <div className="heading-reg stn-pad-x py-4">
+            <h2 className="stn-pad-x stn-h2 font-normal! text-purple-1 text-center border-0 border-dark-purple-1">
               {data.productName} Report Details
             </h2>
           </div>
@@ -53,7 +53,7 @@ function ProductDetails({ productName, reportDetails }: props) {
             </div> */}
 
             {/* Scope Section */}
-            <div className="bg-blue-4 text-white rounded-lg">
+            {false && <div className="bg-blue-4 text-white rounded-lg">
               <div className="pd-back-img p-4">
                 <h3 className="text-2xl">Scope</h3>
                 <div className="grid md:grid-cols-2 gap-6 md:p-6 p-4">
@@ -107,10 +107,10 @@ function ProductDetails({ productName, reportDetails }: props) {
                   </div>
                 </div>
               </div>
-            </div>
+            </div>}
 
             {/* Meta Section */}
-            <div className="flex md:flex-row gap-4 desk-sm:flex-wrap text-left">
+            {false && <div className="flex md:flex-row gap-4 desk-sm:flex-wrap text-left">
               <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[20%] px-4 py-6 rounded-md bg-blue-4">
                 <h3 className="font-medium text-lg text-white">Currency</h3>
                 <p className="text-sm text-white">{data.meta.currency}</p>
@@ -137,9 +137,9 @@ function ProductDetails({ productName, reportDetails }: props) {
                 </h3>
                 <p className="text-sm text-white">{data.meta.deliveryFormat}</p>
               </div>
-            </div>
+            </div>}
           </div>
-          <div className="report-detail stn-pad-x" dangerouslySetInnerHTML={{ __html: reportDetails??""}}></div>
+          <div className="pcr-product-report-detail report-detail stn-pad-x" dangerouslySetInnerHTML={{ __html: reportDetails??""}}></div>
         </div>
       </section>
     </>

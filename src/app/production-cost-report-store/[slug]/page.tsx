@@ -58,9 +58,9 @@ function PreseabilityProductDetail({
     Record<string, unknown>
   >({});
 
-    const howToOrderReportRef = React.useRef<HTMLElement | null>(null);
+  const howToOrderReportRef = React.useRef<HTMLElement | null>(null);
 
-    function handleHowToOrderReport() {
+  function handleHowToOrderReport() {
     if (howToOrderReportRef.current) {
       howToOrderReportRef.current.scrollIntoView({
         behavior: "smooth", // Smooth scrolling
@@ -79,7 +79,6 @@ function PreseabilityProductDetail({
     }
     loadProductDetails();
   }, [slug]);
-  
 
   return (
     <>
@@ -108,8 +107,9 @@ function PreseabilityProductDetail({
         pricingDetails={
           productDetails.pricingDetails as Record<string, string | number>[]
         }
+        dynamicFeatures={!!productDetails.pricingDetails}
       />
-      <OrderReport ref={howToOrderReportRef as  React.Ref<HTMLDivElement>} />
+      <OrderReport ref={howToOrderReportRef as React.Ref<HTMLDivElement>} />
     </>
   );
 }

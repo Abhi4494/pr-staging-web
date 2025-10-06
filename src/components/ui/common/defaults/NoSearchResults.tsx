@@ -10,8 +10,8 @@ function NoSearchResults({
 }: Props) {
   return (
     <>
-      <div className="p-4 flex gap-2">
-        <span className="text-black-1">
+      <div className="p-4 flex flex-col md:flex-row gap-2">
+        <span className="text-black-1 text-left">
           {/* No Reports found for given criteria. */}
           {placeholder}
         </span>
