@@ -15,88 +15,13 @@ import { SearchTermContext } from "@/contexts";
 import SearchSection from "@/components/ui/sections/industrial-products-covered/SearchSection";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 import { useDebounce } from "@/hooks/useDebounce";
-import { IS_ENV_LOCAL } from "@/utils/helpers";
+// import { IS_ENV_LOCAL } from "@/utils/helpers";
 import { loadIndustries } from "@/utils/api.helpers";
 import { PCR_API_PRODUCT_TYPE } from "@/types";
 // import { fetchProducts } from "@/lib/pcr/api";
 
 // Constants
 const DEFAULT_PAGE_SIZE = 12;
-
-const INDUSTRIES = [
-  {
-    id: 1,
-    name: "Agriculture",
-    productCount: "120+ products",
-    icon: "/industrial-products-covered/Agriculture.webp",
-    alt: "",
-    isActive: true,
-  },
-  {
-    id: 2,
-    name: "Chemicals",
-    productCount: "100+ products",
-    icon: "/industrial-products-covered/chemicals.webp",
-    alt: "",
-    isActive: false,
-  },
-  {
-    id: 3,
-    name: "Food and Beverages",
-    productCount: "120+ products",
-    icon: "/industrial-products-covered/food-and-beverages.webp",
-    alt: "",
-    isActive: false,
-  },
-  {
-    id: 4,
-    name: "Healthcare",
-    productCount: "100+ products",
-    icon: "/industrial-products-covered/Healthcare.webp",
-    alt: "",
-    isActive: false,
-  },
-  {
-    id: 5,
-    name: "Flavours and Fragrances",
-    productCount: "100+ products",
-    icon: "/industrial-products-covered/flavours-and-fragrances.webp",
-    alt: "",
-    isActive: false,
-  },
-  {
-    id: 6,
-    name: "Packaging",
-    productCount: "100+ products",
-    icon: "/industrial-products-covered/packaging.webp",
-    alt: "",
-    isActive: false,
-  },
-  {
-    id: 7,
-    name: "Energy, Metals and Minerals",
-    productCount: "100+ products",
-    icon: "/industrial-products-covered/energy-metals-and-minerals.webp",
-    alt: "",
-    isActive: false,
-  },
-  {
-    id: 8,
-    name: "Operating Costs, Logistics and Utilities",
-    productCount: "100+ products",
-    icon: "/industrial-products-covered/operating-costs-logistics-and-utilities.webp",
-    alt: "",
-    isActive: false,
-  },
-  {
-    id: 9,
-    name: "Machinery, Electronics and Durables",
-    productCount: "100+ products",
-    icon: "/industrial-products-covered/forklift-truck-3d-model-in-blue-and-purple-theme.webp",
-    alt: "",
-    isActive: false,
-  },
-];
 
 const INDUSTRY_BG: CSSProperties = {
   background:
@@ -112,6 +37,8 @@ export default function IndustrialProductsCovered() {
   const [industryList, setIndustryList] = useState<Industry[]>([]);
   const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
   const [products, setProducts] = useState([]);
+  const [displayIndustry, setDisplayIndustry] = useState("show");
+  const [isIndustryLoading, setIsIndustryLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [totalPages, setTotalPages] = useState(1);
@@ -173,6 +100,7 @@ export default function IndustrialProductsCovered() {
         setTotalPages(totalPages);
       } catch (error) {
         console.error(error);
+        setTotalPages(0);
       } finally {
         setLoading(false);
       }
@@ -198,22 +126,30 @@ export default function IndustrialProductsCovered() {
   };
 
   useEffect(() => {
-    if (IS_ENV_LOCAL) {
-      loadIndustries()
-        .then((res) => {
-          setIndustryList(res);
-          setActiveIndustry(
-            res.find((r: { isActive: boolean }) => r.isActive)?.id || null
-          );
-        })
-        .catch(() => {
-          setIndustryList(INDUSTRIES);
-          setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);
-        });
-    } else {
-      setIndustryList(INDUSTRIES);
-      setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);
-    }
+    setIsIndustryLoading(true);
+    loadIndustries()
+      .then((res) => {
+        if (res.length === 0) {
+          setDisplayIndustry("hide");
+        } else {
+          setDisplayIndustry("show");
+        }
+        setIsIndustryLoading(false);
+        setIndustryList(res);
+        setActiveIndustry(
+          res.find((r: { isActive: boolean }) => r.isActive)?.id || null
+        );
+      })
+      .catch((err) => {
+        console.log(err);
+        setIndustryList([]);
+        // setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);
+      });
+    // if (IS_ENV_LOCAL) {
+    // } else {
+    //   setIndustryList(INDUSTRIES);
+    //   setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);
+    // }
   }, []);
 
   useEffect(() => {
@@ -227,11 +163,19 @@ export default function IndustrialProductsCovered() {
         <Coverage />
 
         <div className="mb-0">
-          <BrowseIndustry
-            industryList={industryList}
-            onIndustrySelect={handleIndustryFilter}
-            style={INDUSTRY_BG}
-          />
+          {!isIndustryLoading
+            ? displayIndustry === "show" && (
+                <BrowseIndustry
+                  style={INDUSTRY_BG}
+                  industryList={industryList}
+                  onIndustrySelect={handleIndustryFilter}
+                />
+              )
+            : displayIndustry === "show" && (
+                <div className="p-6 text-center" style={INDUSTRY_BG}>
+                  Loading...
+                </div>
+              )}
           <SearchSection isLoading={setLoading} />
 
           <div className="pb-[50px]">
@@ -240,32 +184,37 @@ export default function IndustrialProductsCovered() {
                 Loading...
               </div>
             ) : (
+              <>
               <ProductList products={products} style={PRODUCT_BG} />
+              {totalPages === 0 && <div className="mb-[40px]"></div>}
+              </>
             )}
 
-            <div className="mb-[50px] stn-pad-x relative z-1 mt-10 flex flex-col md:flex-row items-center justify-center gap-4 text-sm text-gray-700">
-              <CustomPagination
-                page={page}
-                totalPages={totalPages}
-                pageSize={pageSize}
-                pageSizeOptions={[12, 24, 50]}
-                onPageChange={(newPage) => {
-                  setLoading(true);
-                  setPage(newPage);
-                }}
-                onPageSizeChange={(newSize) => {
-                  setLoading(true);
-                  setPageSize(newSize);
-                  setPage(1); // Reset page when pageSize changes
-                }}
-              />
-              <Link
-                href="/industrial-products-list"
-                className="text-purple-1 hover:underline font-semibold text-base leading-5"
-              >
-                View All Products
-              </Link>
-            </div>
+            {totalPages !== 0 && (
+              <div className="mb-[50px] stn-pad-x relative z-1 mt-10 flex flex-col md:flex-row items-center justify-center gap-4 text-sm text-gray-700">
+                <CustomPagination
+                  page={page}
+                  totalPages={totalPages}
+                  pageSize={pageSize}
+                  pageSizeOptions={[12, 24, 50]}
+                  onPageChange={(newPage) => {
+                    setLoading(true);
+                    setPage(newPage);
+                  }}
+                  onPageSizeChange={(newSize) => {
+                    setLoading(true);
+                    setPageSize(newSize);
+                    setPage(1); // Reset page when pageSize changes
+                  }}
+                />
+                <Link
+                  href="/industrial-products-list"
+                  className="text-purple-1 hover:underline font-semibold text-base leading-5"
+                >
+                  View All Products
+                </Link>
+              </div>
+            )}
 
             <ProductDBBenefits />
           </div>
@@ -280,4 +229,87 @@ export default function IndustrialProductsCovered() {
       </SearchTermContext.Provider>
     </div>
   );
+}
+
+// const INDUSTRIES = [
+
+{
+  /* <BrowseIndustry
+  industryList={industryList}
+  onIndustrySelect={handleIndustryFilter}
+  //   {
+  //     id: 1,
+  //     name: "Agriculture",
+  //     productCount: "120+ products",
+  //     icon: "/industrial-products-covered/Agriculture.webp",
+  //     alt: "",
+  //     isActive: true,
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Chemicals",
+  //     productCount: "100+ products",
+  //     icon: "/industrial-products-covered/chemicals.webp",
+  //     alt: "",
+  //     isActive: false,
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Food and Beverages",
+  //     productCount: "120+ products",
+  //     icon: "/industrial-products-covered/food-and-beverages.webp",
+  //     alt: "",
+  //     isActive: false,
+  //   },
+  //   {
+  //     id: 4,
+  //     name: "Healthcare",
+  //     productCount: "100+ products",
+  //     icon: "/industrial-products-covered/Healthcare.webp",
+  //     alt: "",
+  //     isActive: false,
+  //   },
+  //   {
+  //     id: 5,
+  //     name: "Flavours and Fragrances",
+  //     productCount: "100+ products",
+  //     icon: "/industrial-products-covered/flavours-and-fragrances.webp",
+  //     alt: "",
+  //     isActive: false,
+  //   },
+  //   {
+  //     id: 6,
+  //     name: "Packaging",
+  //     productCount: "100+ products",
+  //     icon: "/industrial-products-covered/packaging.webp",
+  //     alt: "",
+  //     isActive: false,
+  //   },
+  //   {
+  //     id: 7,
+  //     name: "Energy, Metals and Minerals",
+  //     productCount: "100+ products",
+  //     icon: "/industrial-products-covered/energy-metals-and-minerals.webp",
+  //     alt: "",
+  //     isActive: false,
+  //   },
+  //   {
+  //     id: 8,
+  //     name: "Operating Costs, Logistics and Utilities",
+  //     productCount: "100+ products",
+  //     icon: "/industrial-products-covered/operating-costs-logistics-and-utilities.webp",
+  //     alt: "",
+  //     isActive: false,
+  //   },
+  //   {
+  //     id: 9,
+  //     name: "Machinery, Electronics and Durables",
+  //     productCount: "100+ products",
+  //     icon: "/industrial-products-covered/forklift-truck-3d-model-in-blue-and-purple-theme.webp",
+  //     alt: "",
+  //     isActive: false,
+  //   },
+  // ];
+  style={INDUSTRY_BG}
+/> */
 }

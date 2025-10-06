@@ -5,13 +5,16 @@ import { convertDataToProductTypeData } from "@/utils/helpers";
 import Link from "next/link";
 import React, { useRef } from "react";
 import { Product } from "../industrial-products-covered/ProductList";
+import useOutsideClick from "@/hooks/useOutsideClick";
 
 const ProductSearch = () => {
   const [searchTerm, setSearchTerm] = React.useState("");
   const [products, setProducts] = React.useState<Product[]>([]);
   const [loading, setLoading] = React.useState(false);
   const [displayContactUs, setDisplayContactUs] = React.useState("");
+  const [isOpen, setIsOpen] = React.useState(false);
   const controllerRef = useRef<AbortController | null>(null);
+  const searchPopupRef = useRef<HTMLDivElement>(null);
   // const fetchProductsList = useDebounce(async (query: string) => {
   //   setProducts([]);
   //   const params = new URLSearchParams({
@@ -53,7 +56,7 @@ const ProductSearch = () => {
     // Initialize abort controller for each request
     const controller = new AbortController();
     const signal = controller.signal;
-    
+
     // Cancel the previous request if it's still running
     if (controllerRef.current) {
       controllerRef.current.abort();
@@ -112,6 +115,12 @@ const ProductSearch = () => {
 
   // A ref to store the latest AbortController
 
+  useOutsideClick(
+    searchPopupRef,
+    () => setIsOpen(false),
+    () => setIsOpen(true)
+  );
+
   return (
     <section className="mb-0">
       <div className="w-full px-4 stn-pad-x py-[25px] md:py-[50px] flex flex-col">
@@ -120,19 +129,20 @@ const ProductSearch = () => {
         </h2>
 
         <div className="w-full max-w-8xl flex items-center 2xl:w-full 2xl:max-w-none  gap-8 flex-wrap sm:flex-nowrap">
-          <div className="relative w-full">
+          <div ref={searchPopupRef} className="relative w-full">
             <div className="relative z-20 px-3 py-2 flex gap-2 bg-[#eeeff5de] border border-gray-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-indigo-500">
               <input
                 type="text"
                 value={searchTerm}
                 placeholder="Search for Products"
                 className="w-full outline-none pr-4"
-                onBlur={() => {
-                  setProducts([]);
-                  setLoading(false);
-                  setDisplayContactUs("hide");
-                }}
+                // onBlur={() => {
+                //   setProducts([]);
+                //   setLoading(false);
+                //   setDisplayContactUs("hide");
+                // }}
                 onChange={(e) => {
+                  setIsOpen(true);
                   setSearchTerm(e.target.value);
                   if (e.target.value.length >= 3) {
                     setLoading(true);
@@ -151,55 +161,57 @@ const ProductSearch = () => {
                 Search
               </Link>
             </div>
-            <div
-              className={`absolute z-11 w-full -translate-y-2 ${
-                loading ? "bg-gray-2" : "bg-white"
-              } rounded-b-xl`}
-            >
-              {/* {searchTerm !== "" && ( */}
-              {searchTerm.length >= 3 && (
-                <div
-                  className={`shadow-sm rounded-b-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center ${
-                    displayContactUs !== "show"
-                      ? "max-h-60 translate-y-3 space-y-2 overflow-y-auto"
-                      : ""
-                  }  ${loading ? "bg-gray-2" : "bg-white"}`}
-                >
-                  {!loading ? (
-                    products && products.length > 0 ? (
-                      products.map((product) => {
-                        return (
-                          <div key={product.id} className="">
+            {isOpen && (
+              <div
+                className={`absolute z-11 w-full -translate-y-2 ${
+                  loading ? "bg-gray-2" : "bg-white"
+                } rounded-b-xl`}
+              >
+                {/* {searchTerm !== "" && ( */}
+                {searchTerm.length >= 3 && (
+                  <div
+                    className={`shadow-sm rounded-b-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center ${
+                      displayContactUs !== "show"
+                        ? "max-h-60 translate-y-3 space-y-2 overflow-y-auto"
+                        : ""
+                    }  ${loading ? "bg-gray-2" : "bg-white"}`}
+                  >
+                    {!loading ? (
+                      products && products.length > 0 ? (
+                        products.map((product) => {
+                          return (
+                            <div key={product.id} className="">
+                              <Link
+                                href={`/production-cost-report-store/${product.url}`}
+                                className="block w-fit px-4 py-1 hover:bg-white/15 text-purple-1"
+                              >
+                                {product.title}
+                              </Link>
+                            </div>
+                          );
+                        })
+                      ) : (
+                        displayContactUs === "show" && (
+                          <div className="pt-4 pb-6 px-4 shadow-sm rounded-b-xl translate-y-3">
+                            No Products Found!!!{" "}
                             <Link
-                              href={`${product.url}`}
-                              className="block w-fit px-4 py-1 hover:bg-white/15"
+                              href={"/contact-us"}
+                              className="text-blue-1 font-bold"
                             >
-                              {product.title}
+                              Contact Us
                             </Link>
                           </div>
-                        );
-                      })
-                    ) : (
-                      displayContactUs === "show" && (
-                        <div className="pt-4 pb-6 px-4 shadow-sm rounded-b-xl translate-y-3">
-                          No Products Found!!!{" "}
-                          <Link
-                            href={"/contact-us"}
-                            className="text-blue-1 font-bold"
-                          >
-                            Contact Us
-                          </Link>
-                        </div>
+                        )
                       )
-                    )
-                  ) : (
-                    <div className="col-span-full flex items-center justify-center w-full h-19">
-                      Loading...
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
+                    ) : (
+                      <div className="col-span-full flex items-center justify-center w-full h-19">
+                        Loading...
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <Link

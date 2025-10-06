@@ -103,7 +103,7 @@ export default function MCRReportPricingDetails({
   className,
   pricingDetails,
   dynamicFeatures = true,
-  ref=null,
+  ref = null,
 }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -140,7 +140,7 @@ export default function MCRReportPricingDetails({
   return (
     <>
       <section
-      ref={ref}
+        ref={ref}
         id="pricing-details-section"
         className={`pricing-details-section scroll-m-[140px] ${className}`}
       >
@@ -230,7 +230,7 @@ export default function MCRReportPricingDetails({
                         {card.price}
                       </p>
                     </div>
-                    {false &&
+                    {false && (
                       <p
                         className={`text-left text-sm mb-4 ${
                           card.name === "Premium"
@@ -244,9 +244,11 @@ export default function MCRReportPricingDetails({
                       >
                         Offer Expires on: {card.expires}
                       </p>
-                    }
+                    )}
                     <button
-                      className={`block w-full ${true?"mt-4":""} px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
+                      className={`block w-full ${
+                        true ? "mt-4" : ""
+                      } px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
                         card.name === "Premium"
                           ? "shadow-prem-btn"
                           : "border-purple-1"

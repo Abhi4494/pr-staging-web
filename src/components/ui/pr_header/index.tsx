@@ -26,7 +26,8 @@ function PR_Header() {
         {
           label: "Prefeasibility Reports",
           // link: "/procurement-digital-tools",
-          link: "pcr",
+          // link: "pcr",
+          link: "production-cost-report-store",
         },
         {
           label: "Price Trends",
