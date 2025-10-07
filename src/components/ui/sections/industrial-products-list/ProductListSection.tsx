@@ -41,7 +41,10 @@ function ProductsListSection({
                           className="text-center min-w-1/5 rounded border border-transparent hover:border-gray-4 bg-white industrial-product-card"
                         >
                           <div>
-                            <Link href={`/production-cost-report-store${link}`}>
+                            <Link
+                              href={`/production-cost-report-store${link}`}
+                              aria-label={`View ${name} details`}
+                            >
                               <span className="hidden">{id}</span>
                               <div className="p-2">{name}</div>
                             </Link>
@@ -51,16 +54,22 @@ function ProductsListSection({
                     })}
                     {hasMoreProducts && (
                       <div ref={ref} className="col-span-full text-center pt-4">
-                        Loading More Products....
+                        <div className="animate-pulse text-gray-500">
+                          Loading More Products....
+                        </div>
                       </div>
                     )}
                   </>
                 ) : (
-                  <div className="col-span-full text-center">No Products To Show!!!</div>
+                  <div className="col-span-full text-center">
+                    No Products To Show!!!
+                  </div>
                 )}
               </div>
             ) : (
-              <div className="text-center">Loading...</div>
+              <div className="text-center animate-pulse text-gray-500">
+                Loading...
+              </div>
             )}
           </div>
         </div>

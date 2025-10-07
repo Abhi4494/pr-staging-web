@@ -32,16 +32,16 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
       const section = document.getElementById(link.secId);
       if (!section) return;
 
-      const height = section.getBoundingClientRect().height;
+      // const height = section.getBoundingClientRect().height;
 
-      // Dynamic threshold logic
-      let threshold = 0.6;
-      if (height > 768) {
-        threshold = 0.4;
-      }
-      if (height > 1200) {
-        threshold = 0.1;
-      }
+      // // Dynamic threshold logic
+      // let threshold = 0.6;
+      // if (height > 768) {
+      //   threshold = 0.4;
+      // }
+      // if (height > 1200) {
+      //   threshold = 0.1;
+      // }
 
       const observer = new IntersectionObserver(
         (entries) => {
@@ -52,8 +52,13 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
             }
           });
         },
+        // {
+        //   threshold,
+        // }
         {
-          threshold,
+          root: null,
+          rootMargin: "-50% 0px -50% 0px", // trigger when element crosses the middle of viewport
+          threshold: 0,
         }
       );
 

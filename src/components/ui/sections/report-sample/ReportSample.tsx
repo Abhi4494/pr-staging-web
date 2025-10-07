@@ -1,15 +1,15 @@
 "use client";
 
-import { useContext, useState } from "react";
-import { ActiveTabContext } from "./ReportOverview";
+import { useState } from "react";
+// import { ActiveTabContext } from "./ReportOverview";
 
 type Props = {
   className?: string;
-  tab: number;
+  // tab: number;
 };
 
-function ReportSample({ className, tab }: Props) {
-  const { activeTab } = useContext(ActiveTabContext);
+function ReportSample({ className }: Props) {
+  // const { activeTab } = useContext(ActiveTabContext);
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -35,7 +35,8 @@ function ReportSample({ className, tab }: Props) {
   };
 
   return (
-    activeTab === tab && (
+    // activeTab === tab && (
+    true && (
       <>
         <div className={`${className}`}>
           <form onSubmit={handleSubmit}>
