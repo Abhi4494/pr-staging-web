@@ -334,4 +334,14 @@
   .data-banner-main {
     height: auto;
   }
+}
+
+.supp-banner-main {
+  background-image: url(/supplier-compass/supp-banner.webp);
+  height: 432px;
+}
+@media only screen and (max-width: 1024px) {
+  .supp-banner-main {
+    height: auto;
+  }
 }/*# sourceMappingURL=new-style.css.map */
