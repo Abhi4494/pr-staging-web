@@ -1,5 +1,7 @@
 // "use client";
 
+import { notFound } from "next/navigation";
+
 // import PricingCard from "@/components/ui/common/PricingCard";
 // import ReportFAQ from "@/components/ui/common/ReportFAQ";
 // import OrderReport from "@/components/ui/sections/preseability-report/OrderReport";
@@ -90,3 +92,8 @@
 // }
 
 // export default Page;
+
+function Page() {
+  return notFound();
+}
+export default Page;
