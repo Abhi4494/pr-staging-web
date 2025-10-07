@@ -55,7 +55,7 @@ function PreseabilityReportDetail() {
       <Application />
       <ManufacturingDetails productName={"1,1-Difluoroethane"} />
       <Report productName={"1,1-Difluoroethane"} />
-      <PricingDetails />
+      <PricingDetails dynamicFeatures={false} />
       <OrderReport />
     </>
   );
