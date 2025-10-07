@@ -1,11 +1,14 @@
 "use client";
 
-import React, { ReactNode, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import React, { ReactNode } from "react";
+import PricingCard from "../../common/PricingCard";
 
 type tab = {
   id: number;
   label: string;
   classNames: string;
+  href: string;
 };
 
 type Props = {
@@ -13,21 +16,53 @@ type Props = {
   children: ReactNode;
   className?: string;
   onTabChange?: (value: unknown) => void;
+  // handleTabClick?: (buttonText: string) => void;
+  report?: Record<string, unknown>;
+  slug?: string;
+  pricingDetails?: Record<string, string | number>[];
 };
 
-export const ActiveTabContext = React.createContext<{ activeTab: number }>({
-  activeTab: 0,
+export const ActiveTabContext = React.createContext<{
+  // activeTab: number;
+  report?: Record<string, unknown>;
+  slug?: string;
+}>({
+  // activeTab: 0,
 });
 
-function ReportOverview({ children, tabs, onTabChange }: Props) {
-  const [activeTab, setActiveTab] = useState(1);
+function ReportOverview({
+  children,
+  tabs,
+  onTabChange,
+  report,
+  slug,
+  pricingDetails,
+}: Props) {
+  // const [activeTab, setActiveTab] = useState(1);
 
   const navGradient = {
     background: "linear-gradient(90deg, #1E0047 0%, #5837D1 100%)",
   };
 
+  const pathName = usePathname();
+  const activeTabPath = pathName.split("/").splice(-1)[0];
+  const router = useRouter(); // Get the router object
+
+  const handleTabClick = (buttonText: string) => {
+    // Get the current URL path
+    // const currentPath = pathName.split("/").slice(0,3).join("/"); // E.g., "/abc"
+    const currentSlugPathName = `/cost-analysis/${slug}`;
+
+    // Construct the new URL by appending the button text
+    const newPath = `${currentSlugPathName}/${buttonText}`;
+
+    // Use router.push or router.replace with shallow routing to update the URL
+    router.replace(newPath, undefined);
+  };
+
   function handleClick(id: number) {
-    setActiveTab(id);
+    // setActiveTab(id);
+    handleTabClick(tabs.find((tab) => tab.id === id)?.href ?? "");
     if (onTabChange) {
       onTabChange(id === 1 ? true : false);
     }
@@ -35,27 +70,38 @@ function ReportOverview({ children, tabs, onTabChange }: Props) {
 
   return (
     <>
-      <ActiveTabContext.Provider value={{ activeTab }}>
-        <div className="">
-          <nav
-            className="text-white flex rounded-t-xl overflow-hidden"
-            style={navGradient}
-          >
-            {tabs.map(({ id, label, classNames }) => {
-              return (
-                <button
-                  key={label}
-                  onClick={() => handleClick(id)}
-                  className={`capitalize px-4 py-3 ${classNames} ${
-                    activeTab === id ? "bg-purple-1 font-medium" : ""
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </nav>
-          {children}
+      <ActiveTabContext.Provider value={{ report, slug }}>
+        <div className="grid grid-cols-12 gap-6 stn-pad-x">
+          <div className="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col">
+            <nav
+              className="text-white flex rounded-t-xl overflow-hidden"
+              style={navGradient}
+            >
+              {tabs.map(({ id, label, classNames, href }) => {
+                const activeTab =
+                  pathName ===
+                  `/cost-analysis/${slug}${href ? `/${href}` : ""}`;
+                return (
+                  <button
+                    key={label}
+                    onClick={() => handleClick(id)}
+                    className={`capitalize px-4 py-3 ${classNames} ${
+                      activeTab ? "bg-purple-1 font-medium" : ""
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </nav>
+            {children}
+          </div>
+          <div className="col-span-12 lg:col-span-4 xl:col-span-3 tab-lg:px-[36px] tab-sm:px-4 mt-0">
+            <PricingCard
+              pricingDetails={pricingDetails}
+              displayPayementMethods={activeTabPath === slug}
+            />
+          </div>
         </div>
       </ActiveTabContext.Provider>
     </>

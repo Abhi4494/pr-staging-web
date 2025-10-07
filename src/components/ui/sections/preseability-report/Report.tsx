@@ -153,41 +153,6 @@ function Report({ productName, faqs, reportList }: props) {
                 );
               })}
             </div>
-            {/* Cost Report Details */}
-            <div className="py-6 bg-gray-1">
-              <div className="stn-pad-x space-y-6">
-                <h3 className="text-lg lg:text-2xl text-black-1 font-medium ">
-                  How does our {productName} Production Cost Report Provide
-                  Exhaustive Data and Extensive Insights?
-                </h3>
-                <p className="text-black-2 leading-8">
-                  At Procurement Resource, we not only focus on optimizing the
-                  should cost of production for 1,1-Difluoroethane but also
-                  provide our clients with extensive intel and rigorous
-                  information on every aspect of the production process. By
-                  utilizing a comprehensive cost model, we help you break down
-                  expenses related to raw materials, labor, and technology,
-                  offering clear pathways to savings. We also assist in
-                  evaluating the capital expenditure (CAPEX) and operating
-                  expenses (OPEX), which are often measured as cost per unit of
-                  production, such as USD/MT, ensuring that your financial
-                  planning is aligned with industry benchmarks.
-                </p>
-                <p className="text-black-2 leading-8">
-                  We offer valuable insights on the top technology providers,
-                  in-depth supplier database, and best manufacturers, helping
-                  you make informed decisions to improve efficiency.
-                  Additionally, we design the most feasible layout for your
-                  production needs, ensuring the entire process runs smoothly.
-                  By minimizing the cash cost of production, we ensure that you
-                  stay competitive while securing long-term profitability in the
-                  growing 1,1-Difluoroethane market. Partnering with Procurement
-                  Resource guarantees that every aspect of your production is
-                  cost-efficient, advanced, and tailored to your specific
-                  requirements.
-                </p>
-              </div>
-            </div>
             {/* FAQs */}
             <ReportFAQ productName={productName} faqs={faqs} />
             {/* <FAQS /> */}
@@ -278,3 +243,38 @@ export default Report;
 // }
 
 // console.log(reportList);
+{/* Cost Report Details */}
+{/* <div className="py-6 bg-gray-1">
+  <div className="stn-pad-x space-y-6">
+    <h3 className="text-lg lg:text-2xl text-black-1 font-medium ">
+      How does our {productName} Production Cost Report Provide
+      Exhaustive Data and Extensive Insights?
+    </h3>
+    <p className="text-black-2 leading-8">
+      At Procurement Resource, we not only focus on optimizing the
+      should cost of production for 1,1-Difluoroethane but also
+      provide our clients with extensive intel and rigorous
+      information on every aspect of the production process. By
+      utilizing a comprehensive cost model, we help you break down
+      expenses related to raw materials, labor, and technology,
+      offering clear pathways to savings. We also assist in
+      evaluating the capital expenditure (CAPEX) and operating
+      expenses (OPEX), which are often measured as cost per unit of
+      production, such as USD/MT, ensuring that your financial
+      planning is aligned with industry benchmarks.
+    </p>
+    <p className="text-black-2 leading-8">
+      We offer valuable insights on the top technology providers,
+      in-depth supplier database, and best manufacturers, helping
+      you make informed decisions to improve efficiency.
+      Additionally, we design the most feasible layout for your
+      production needs, ensuring the entire process runs smoothly.
+      By minimizing the cash cost of production, we ensure that you
+      stay competitive while securing long-term profitability in the
+      growing 1,1-Difluoroethane market. Partnering with Procurement
+      Resource guarantees that every aspect of your production is
+      cost-efficient, advanced, and tailored to your specific
+      requirements.
+    </p>
+  </div>
+</div> */}

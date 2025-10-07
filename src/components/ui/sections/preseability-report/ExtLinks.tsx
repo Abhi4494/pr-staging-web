@@ -2,12 +2,16 @@ import Icon from "@/components/svgs";
 import { ButtonItem, Buttons } from "../../common/ButtonsGroup";
 import { ArrowUpRight } from "lucide-react";
 
+type Props = {
+  handleHowToOrderReport?: () => void;
+};
+
 const links = [
   {
     idx: 1,
     label: "Download Free Sample",
-    href: "/",
-    type: "link",
+    // href: "/",
+    type: "button",
     // icon: <SquareMenu size={16} />,
     icon: <Icon name="sample" className="w-5 h-5" />,
     onclick: {},
@@ -15,38 +19,40 @@ const links = [
   {
     idx: 2,
     label: "Ask an Analysts",
-    href: "/",
-    type: "link",
+    // href: "/",
+    type: "button",
     icon: <Icon name="analytics" className="w-5 h-5" />,
     onclick: {},
   },
   {
     idx: 3,
     label: "Inquiry Before Buying",
-    href: "/",
-    type: "link",
+    // href: "/",
+    type: "button",
     icon: <Icon name="inquiry" className="w-5 h-5" />,
     onclick: {},
   },
   {
     idx: 4,
     label: "Request Customization",
-    href: "/",
-    type: "link",
+    // href: "/",
+    type: "button",
     icon: <Icon name="customize" className="w-5 h-5" />,
     onclick: {},
   },
   {
     idx: 5,
     label: "How to Order Report",
-    href: "/",
-    type: "link",
+    // href: "/",
+    type: "button",
     icon: <ArrowUpRight size={22} />,
-    onclick: {},
+    onclick: function (func?: () => void) {
+      if (func) func();
+    },
   },
 ];
 
-function ExtLinks() {
+function ExtLinks({ handleHowToOrderReport }: Props) {
   return (
     <>
       <section className="external-links-section bg-gray-1 border-b border-gray-1 sticky lg:top-[0px] z-50  mb-0">
@@ -58,11 +64,16 @@ function ExtLinks() {
                   key={idx}
                   type={link.type}
                   label={link.label}
-                  href={link.href}
+                  // href={link.href}
                   icon={link.icon}
                   className={`${
                     idx === 0 && "animated-gradient"
                   } bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center`}
+                  onClick={() => {
+                    if (typeof link.onclick === "function") {
+                      link.onclick(handleHowToOrderReport);
+                    }
+                  }}
                 />
               );
             })}

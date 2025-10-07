@@ -681,3 +681,24 @@
   width: 2px;
   background-color: var(--purple-2);
 } */
+
+
+/* pcr pages */
+.pcr-product-report-detail h2{
+  @apply hidden;
+}
+
+.pcr-product-report-detail table{
+  @apply border border-collapse border-purple-1 shadow-sm;
+}
+
+.pcr-product-report-detail table td strong{
+  @apply text-purple-1 font-medium;
+}
+
+.pcr-product-report-detail table th{
+  @apply border border-purple-1 md:p-4 bg-gray-4 text-purple-2 font-medium text-left text-base;
+}
+.pcr-product-report-detail table td{
+  @apply border border-purple-1 md:p-4 bg-white;
+}

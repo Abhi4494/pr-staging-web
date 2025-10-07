@@ -7,6 +7,20 @@ import React, { useState } from "react";
 type Props = {
   className?: string;
   pricingDetails?: Record<string, string | number>[];
+  dynamicFeatures?: boolean;
+};
+
+type PlanFeatures = {
+  AddOnCategoryID: number;
+  AddOnCategoryTitle: string;
+  addon_subcategories: unknown[];
+  isTrue: boolean;
+};
+
+type FeaturesProps = {
+  openIndex: number | null;
+  setOpenIndex: React.Dispatch<React.SetStateAction<number | null>>;
+  card: Record<string, unknown>;
 };
 
 const features = [
@@ -339,7 +353,88 @@ const cardData = [
   },
 ];
 
-export default function PricingDetails({ className, pricingDetails }: Props) {
+function Features({ card, openIndex, setOpenIndex }: FeaturesProps) {
+  // const [openIndex, setOpenIndex] = useState<number | null>(null);
+  return (
+    <ul className="space-y-2 px-4 py-4 xl:p-6 xl:w-full">
+      {(card.planFeatures as PlanFeatures[]).map((feature, idx) => {
+        const { AddOnCategoryTitle: label, addon_subcategories: description } =
+          feature;
+        // const isIncluded = (card.planFeatures as PlanFeatures[]).some(
+        //   (c) => c.AddOnCategoryTitle === label
+        // );
+        const isIncluded = feature.isTrue;
+        const hasChildItems = description.length > 0;
+        return (
+          <li
+            key={idx}
+            className={`pb-2 ${hasChildItems ? "cursor-pointer" : ""}`}
+            onClick={() =>
+              setOpenIndex(openIndex === idx && hasChildItems ? null : idx)
+            }
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2 xl:gap-6">
+                {isIncluded ? (
+                  <Icon
+                    name="tick"
+                    className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-green-1 rounded-full"
+                  />
+                ) : (
+                  <Icon
+                    name="cross"
+                    className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-trend-down rounded-full"
+                  />
+                )}
+                <span className="text-blue-1">{label}</span>
+              </div>
+              <span className="text-gray-500 lg:text-xl flex self-start">
+                {/* {openIndex === idx ? "-" : "+"} */}
+                {hasChildItems && (
+                  <Icon
+                    name="circularChevronDown"
+                    className={`transition-all scale-[0.8] ${
+                      openIndex === idx ? "rotate-180" : "rotate-0"
+                    }`}
+                  />
+                )}
+              </span>
+            </div>
+
+            {/* Shared Accordion Body */}
+            {openIndex === idx && hasChildItems && (
+              <div className="mt-2 text-sm text-black-2">
+                <ul>
+                  {Array.isArray(description) ? (
+                    (description as { Title: string }[]).map(
+                      (desc, descIdx: number) => (
+                        <li
+                          key={descIdx}
+                          className="mb-1 flex items-center gap-2 ml-5 lg:ml-10"
+                        >
+                          <span className="w-1 h-1 bg-black-1"></span>
+                          <span className="flex-1">{desc?.Title}</span>
+                        </li>
+                      )
+                    )
+                  ) : (
+                    <li>{`Details about ${label}... (coming soon)`}</li>
+                  )}
+                </ul>
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export default function PricingDetails({
+  className,
+  pricingDetails,
+  dynamicFeatures = true,
+}: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const pricingToCardsType = pricingDetails?.map((item) => ({
@@ -348,6 +443,7 @@ export default function PricingDetails({ className, pricingDetails }: Props) {
     price: item.ClusterPrice,
     oldPrice: item.StrikePrice,
     discount: item.DiscountPercent,
+    planFeatures: item.plan_roule,
   }));
 
   const modifiedCardData = cardData.map((card) => {
@@ -364,6 +460,7 @@ export default function PricingDetails({ className, pricingDetails }: Props) {
           discount: Number(pricingInfo.discount)
             ? `${pricingInfo.discount} OFF`
             : undefined,
+          planFeatures: pricingInfo.planFeatures,
         }
       : card;
   });
@@ -484,68 +581,78 @@ export default function PricingDetails({ className, pricingDetails }: Props) {
                     </button>
                   </div>
 
-                  <ul className="space-y-2 px-4 py-4 xl:p-6 xl:w-full">
-                    {features.map((feature, idx) => (
-                      <li
-                        key={idx}
-                        className="pb-2 cursor-pointer"
-                        onClick={() =>
-                          setOpenIndex(openIndex === idx ? null : idx)
-                        }
-                      >
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2 xl:gap-6">
-                            {card.features[idx].isIncluded ? (
-                              <Icon
-                                name="tick"
-                                className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-green-1 rounded-full"
-                              />
-                            ) : (
-                              <Icon
-                                name="cross"
-                                className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-trend-down rounded-full"
-                              />
-                            )}
-                            <span className="text-blue-1">{feature}</span>
-                          </div>
-                          <span className="text-gray-500 lg:text-xl flex self-start">
-                            {/* {openIndex === idx ? "-" : "+"} */}
-                            <Icon
-                              name="circularChevronDown"
-                              className={`transition-all scale-[0.8] ${
-                                openIndex === idx ? "rotate-180" : "rotate-0"
-                              }`}
-                            />
-                          </span>
-                        </div>
+                  {dynamicFeatures && (
+                    <Features
+                      card={card}
+                      openIndex={openIndex}
+                      setOpenIndex={setOpenIndex}
+                    />
+                  )}
 
-                        {/* Shared Accordion Body */}
-                        {openIndex === idx && (
-                          <div className="mt-2 text-sm text-black-2">
-                            <ul>
-                              {Array.isArray(
-                                card.features[idx]?.description
-                              ) ? (
-                                card.features[idx].description.map(
-                                  (desc, descIdx) => (
-                                    <li
-                                      key={descIdx}
-                                      className="mb-1 flex items-center gap-2 ml-5 lg:ml-10"
-                                    >
-                                      <span className="w-1 h-1 bg-black-1"></span>
-                                      <span className="flex-1">{desc}</span>
-                                    </li>
-                                  )
-                                )
+                  {!dynamicFeatures && (
+                    <ul className="space-y-2 px-4 py-4 xl:p-6 xl:w-full">
+                      {features.map((feature, idx) => (
+                        <li
+                          key={idx}
+                          className="pb-2 cursor-pointer"
+                          onClick={() =>
+                            setOpenIndex(openIndex === idx ? null : idx)
+                          }
+                        >
+                          <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2 xl:gap-6">
+                              {card.features[idx].isIncluded ? (
+                                <Icon
+                                  name="tick"
+                                  className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-green-1 rounded-full"
+                                />
                               ) : (
-                                <li>{`Details about ${feature}... (coming soon)`}</li>
+                                <Icon
+                                  name="cross"
+                                  className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-trend-down rounded-full"
+                                />
                               )}
-                            </ul>
+                              <span className="text-blue-1">{feature}</span>
+                            </div>
+                            <span className="text-gray-500 lg:text-xl flex self-start">
+                              {/* {openIndex === idx ? "-" : "+"} */}
+                              <Icon
+                                name="circularChevronDown"
+                                className={`transition-all scale-[0.8] ${
+                                  openIndex === idx ? "rotate-180" : "rotate-0"
+                                }`}
+                              />
+                            </span>
                           </div>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
+
+                          {/* Shared Accordion Body */}
+                          {openIndex === idx && (
+                            <div className="mt-2 text-sm text-black-2">
+                              <ul>
+                                {Array.isArray(
+                                  card.features[idx]?.description
+                                ) ? (
+                                  card.features[idx].description.map(
+                                    (desc, descIdx) => (
+                                      <li
+                                        key={descIdx}
+                                        className="mb-1 flex items-center gap-2 ml-5 lg:ml-10"
+                                      >
+                                        <span className="w-1 h-1 bg-black-1"></span>
+                                        <span className="flex-1">{desc}</span>
+                                      </li>
+                                    )
+                                  )
+                                ) : (
+                                  <li>{`Details about ${feature}... (coming soon)`}</li>
+                                )}
+                              </ul>
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               ))}
             </div>
