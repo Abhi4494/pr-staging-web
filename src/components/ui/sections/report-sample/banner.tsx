@@ -60,7 +60,7 @@ function Banner({ reportDetail, pricingDetails }: Props) {
                   Economic Feasibility, CAPEX, OPEX, Plant Machinery Cost */}
                   {reportDetail.shortDescription as string}
                 </p>
-                <div className="flex flex-col  lg:flex-row justify-between gap-4 lg:mt-2 pr-2">
+                <div className="flex flex-col  lg:flex-row justify-between gap-4 lg:mt-2 pb-2 pr-2">
                   {/* <p className="text-purple-2 mt-1">{report.details}</p> */}
                   <div className="flex text-purple-lg lg:p-2 pl-0">
                     {/* <p>Details : Germany - based plant Q1 2025</p> */}
