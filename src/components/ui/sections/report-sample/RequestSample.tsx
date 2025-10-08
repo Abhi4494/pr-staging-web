@@ -1,12 +1,13 @@
 "use client";
 
 import { OBJECT } from "@/types";
-// import { count } from "console";
-import Form from "../../common/forms/Form";
+// import Form from "../../common/forms/Form";
 import { fetchQuickFormAPI } from "@/lib/forms/api";
-import { cout } from "@/utils/helpers";
+// import { cout } from "@/utils/helpers";
 import { ActiveTabContext } from "./ReportOverview";
 import React from "react";
+import FormV2 from "../../common/forms/v2/FormV2";
+import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 
 type Props = {
   className?: string;
@@ -20,12 +21,11 @@ const defaultInputStyle = {
   // errorClass: "",
   // colSpan: 0,
   // placeholderClass: "string",
-  showClearButton: true,
+  showClearButton: false,
 };
 
 function ReportSample({ className }: Props) {
-
-  const {report} = React.useContext(ActiveTabContext)
+  const { report } = React.useContext(ActiveTabContext);
 
   // Define the fields array dynamically for the Form component
   const fields = [
@@ -55,8 +55,8 @@ function ReportSample({ className }: Props) {
       name: "mobile",
       label: "Mobile Number",
       apiField: "MobileNumber",
-      type: "tel",
-      value: " ",
+      type: "phone",
+      value: "",
       required: true,
       countryCodeRequired: true,
       customValidator: (value: string) =>
@@ -76,10 +76,13 @@ function ReportSample({ className }: Props) {
       name: "country",
       label: "Country",
       apiField: "Country",
-      type: "text",
+      type: "country",
       value: "",
       required: true,
-      style: defaultInputStyle,
+      style: {
+        ...defaultInputStyle,
+        showClearButton: false,
+      },
     },
     {
       // name: "customization",
@@ -108,30 +111,47 @@ function ReportSample({ className }: Props) {
 
   const handleFormSubmit = async (body: OBJECT) => {
     // Handle form submission
-    cout(body, "Submitting form with body:");
+    // cout(body, "Submitting form with body:");
     body[`ReportId`] = String(report?.id ?? 0);
-    const response = await fetchQuickFormAPI("pcrreport", body);
-    console.log(response, "error response");
+    await fetchQuickFormAPI("pcrreport", body);
     // return response;
   };
 
   return (
     <div className={`${className}`}>
-      <Form
+      <FormProviderV2
         fields={fields}
         buttonText="Send Message"
         apiEndpoint="/api/submit" // Update with your actual API endpoint
         onSubmit={handleFormSubmit}
-        isCountryCodeNeeded={true} // Indicate that this field is a phone input
+        isCountryDataNeeded={true} // Indicate that this field is a phone input
         style={{
           gridCols: 2, // Single column for mobile, can be changed dynamically
           gap: 4, // Gap between fields
           SubmitbuttonClass:
             "w-full bg-purple-3 text-white py-3 rounded hover:bg-purple-43 transition",
         }}
-      />
+      >
+        <FormV2 />
+      </FormProviderV2>
     </div>
   );
 }
 
 export default ReportSample;
+
+{
+  /* <Form
+  fields={fields}
+  buttonText="Send Message"
+  apiEndpoint="/api/submit" // Update with your actual API endpoint
+  onSubmit={handleFormSubmit}
+  isCountryCodeNeeded={true} // Indicate that this field is a phone input
+  style={{
+    gridCols: 2, // Single column for mobile, can be changed dynamically
+    gap: 4, // Gap between fields
+    SubmitbuttonClass:
+    "w-full bg-purple-3 text-white py-3 rounded hover:bg-purple-43 transition",
+    }} 
+    />*/
+}

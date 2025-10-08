@@ -1,0 +1,57 @@
+import { OBJECT } from "@/types";
+
+export type Field = {
+  name: string;
+  label: string;
+  apiField: string;
+  type: string;
+  value: string;
+  placeholder?: string;
+  required?: boolean;
+  pattern?: string; // For pattern validation (e.g., for email, password)
+  customValidator?: (value: string) => string | null; // Custom validation function
+  row?: number;
+  countryCodeRequired?: boolean;
+  style?: {
+    containerClass?: string;
+    inputClass?: string;
+    labelClass?: string;
+    errorClass?: string;
+    colSpan?: number;
+    placeholderClass?: string;
+    showClearButton?: boolean;
+  };
+};
+
+export type FieldInputProps = {
+  id: string;
+  name: string;
+  value: string;
+  type: string;
+  placeholder?: string;
+  required?: boolean;
+  pattern?: string;
+  error?: string;
+  onChange?: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    countryCode?: string
+  ) => void;
+  className?: string;
+  row?: number;
+//   isPhoneInput?:boolean;
+};
+
+export interface FormProps {
+  fields: Field[];
+  buttonText: string;
+  apiEndpoint: string;
+  // onSubmit?:  (body: OBJECT) => void; // Callback for success
+  onSubmit?: (body: OBJECT) => Promise<unknown>; // Callback for success
+  isCountryCodeNeeded?: boolean;
+  style?: {
+    gridCols?: number;
+    gap?: number;
+    submitErrorClass?: string;
+    SubmitbuttonClass?: string;
+  };
+}

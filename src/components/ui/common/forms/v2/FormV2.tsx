@@ -1,0 +1,145 @@
+import { X } from "lucide-react";
+import FieldInputV2 from "./fieldInputV2";
+import { useFormContextV2 } from "./FormProviderv2";
+
+const FormV2: React.FC = () => {
+  const {
+    handleSubmit,
+    style,
+    fields,
+    formData,
+    setFormData,
+    validationErrors,
+    loading,
+    error,
+    showClearButton,
+    clearForm: handleClearForm,
+    handleChange,
+    buttonText,
+  } = useFormContextV2() || {};
+
+  const { gridCols, gap, submitErrorClass, SubmitbuttonClass } = style || {
+    gridCols: 1,
+    gap: 4,
+    submitErrorClass: "",
+    SubmitbuttonClass: "",
+  };
+
+  if (fields && fields.length > 0) {
+    return (
+      <>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className={`grid grid-cols-${gridCols} gap-${gap}`}>
+            {fields.map((field) => {
+              const {
+                containerClass,
+                inputClass,
+                labelClass,
+                errorClass,
+                colSpan,
+                placeholderClass,
+                showClearButton = true,
+              } = field.style || {};
+              return (
+                <div
+                  key={field.name}
+                  className={`${colSpan || ""} flex flex-col relative ${
+                    containerClass || "tab-sm:col-span-full"
+                  }`}
+                >
+                  <label
+                    htmlFor={field.name}
+                    className={` ${labelClass || "text-gray-700"}`}
+                  >
+                    {field.label}
+                    {field.required && (
+                      <span className="text-red-500">*</span>
+                    )}{" "}
+                    {/* Indicating required fields */}
+                  </label>
+                  <div
+                    // ref={field.countryCodeRequired ? inputRef : null}
+                    className="relative"
+                  >
+                    <FieldInputV2
+                      id={field.name}
+                      name={field.name}
+                      type={field.type}
+                      value={formData[field.name]}
+                      placeholder={field.placeholder || ""}
+                      onChange={handleChange}
+                      required={field.required}
+                      pattern={field.pattern}
+                      aria-invalid={
+                        validationErrors[field.name] ? "true" : "false"
+                      }
+                      aria-describedby={
+                        validationErrors[field.name]
+                          ? `${field.name}-error`
+                          : undefined
+                      }
+                      className={` px-4 py-2 ${
+                        validationErrors[field.name] ? "border-red-500" : ""
+                      } ${
+                        inputClass ||
+                        "mt-1 border rounded-md focus:outline-none focus:ring-2"
+                      } ${placeholderClass || ""}`}
+                      row={field.row}
+                    />
+                    {formData[field.name] && showClearButton && (
+                      <button
+                        type="button"
+                        tabIndex={-1}
+                        onClick={() =>
+                          setFormData((prev) => ({ ...prev, [field.name]: "" }))
+                        }
+                        className="absolute top-2 right-1 border border-[#4b5ece] rounded-full transition-all hover:scale-105"
+                        aria-label="Clear input"
+                      >
+                        <X color="#4b5ece" size={11} />
+                      </button>
+                    )}
+                  </div>
+                  {validationErrors[field.name] && (
+                    <p className={`text-red-500 text-sm ${errorClass || ""}`}>
+                      {validationErrors[field.name]}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          {error && (
+            <div className={`text-red-500 text-sm ${submitErrorClass}`}>
+              {error}
+            </div>
+          )}
+          <div className="flex gap-2 mt-2">
+            <button
+              type="submit"
+              disabled={loading}
+              className={`w-full py-2 px-4 ${loading ? "animate-pulse" : ""} ${
+                SubmitbuttonClass ||
+                "bg-blue-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              } disabled:bg-gray-400`}
+            >
+              {loading ? "Submitting..." : buttonText}
+            </button>
+            {/* Conditionally render "Clear Form" button after successful form submission */}
+            {showClearButton && (
+              <button
+                type="button"
+                onClick={handleClearForm}
+                className="w-full py-2 px-4 bg-gray-400 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500"
+              >
+                Clear Form
+              </button>
+            )}
+          </div>
+        </form>
+      </>
+    );
+  }
+};
+
+export default FormV2;

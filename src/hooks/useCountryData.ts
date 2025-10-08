@@ -11,13 +11,14 @@ export interface CountryData {
 
 export type AllCountryData = CountryData[];
 
-const useCounntryData = () => {
+const useCountryData = (isNeeded = true) => {
   const [inputRef, setInputRef] = useState<HTMLInputElement | null>(null); // Manage ref internally
   const [allCountryData, setAllCountryData] = useState<AllCountryData>([]); // New state to store all country data
   const [countryData, setCountryData] = useState<CountryData | null>(null); // New state to store all country data
   const [countryCode, setCountryCode] = useState<string>("");
 
   useEffect(() => {
+    if (!isNeeded) return;
     // Dynamically create the ref when component is mounted
     const inputElement = document.createElement("input");
     setInputRef(inputElement); // Store the reference to input element
@@ -80,4 +81,4 @@ const useCounntryData = () => {
   };
 };
 
-export default useCounntryData;
+export default useCountryData;

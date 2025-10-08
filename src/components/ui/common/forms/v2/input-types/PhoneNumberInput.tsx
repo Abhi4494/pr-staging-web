@@ -1,0 +1,164 @@
+"use client";
+
+import Icon from "@/components/svgs";
+import ImageComp from "@/components/ui/common/defaults/ImageComp";
+import React, { useRef, useState } from "react";
+import useOutsideClick from "@/hooks/useOutsideClick";
+import { useFormContextV2 } from "../FormProviderv2";
+
+type Props = {
+  id: string;
+  name: string;
+  className?: string;
+  inputContainerclass?: string;
+  inputClass?: string;
+  placeholder?: string;
+  value: string;
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement>,
+    countryCode?: string
+  ) => void;
+  required?: boolean;
+  pattern?: string;
+  error?: string;
+};
+
+const PhoneNumberInputV2: React.FC<Props> = ({
+  id,
+  name,
+  className = "",
+  inputContainerclass = "phone-input-wrapper",
+  inputClass = "focus:outline-none ml-2",
+  placeholder = "Enter phone number",
+  value = "",
+  onChange,
+  required = false,
+  pattern,
+  error = "",
+}) => {
+  const {
+    allCountryData: countryData,
+    selectedCountryData,
+    setSelectedCountryData,
+  } = useFormContextV2();
+  //   const [phoneNumber, setPhoneNumber] = useState<string>("");
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const phoneInputRef = useRef<HTMLDivElement | null>(null);
+
+  const handleCountryChange = (iso2: string) => {
+    const newCountry =
+      countryData.find((country) => country.iso2 === iso2) || null;
+    setSelectedCountryData(newCountry); // Update the selected country data in the hook
+    setIsDropdownOpen(false); // Close the dropdown after selection
+  };
+
+  const handlePhoneNumberChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    countryCode = ""
+  ) => {
+    onChange?.(e, countryCode);
+  };
+
+  // Filter countries based on the search query
+  const filteredCountries = countryData.filter(
+    (country) =>
+      country.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      country.dialCode.includes(searchQuery) ||
+      country.dialCodePlus.includes(searchQuery)
+  );
+
+  useOutsideClick(phoneInputRef, ()=>setIsDropdownOpen(false))
+
+  return (
+    <>
+      <div ref={phoneInputRef} className={`relative ${className || ""}`}>
+        <div
+          className={`phone-input-wrapper flex focus-within:outline-1 ${
+            inputContainerclass || "p-4"
+          }`}
+        >
+          {/* Flag and Country Code Display */}
+          <div
+            className="country-selector flex items-center cursor-pointer mr-2 gap-2"
+            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+          >
+            <ImageComp
+              src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${selectedCountryData?.iso2.toLowerCase()}.svg`}
+              alt={selectedCountryData?.name || ""}
+              style={{ width: "20px", height: "15px", marginRight: "8px" }}
+            />
+            <span className="chevron-down">
+              {isDropdownOpen ? <Icon name={"dropdownUp"} /> : <Icon name={"dropdown"} />}
+            </span>
+          </div>
+          <span>{selectedCountryData?.dialCodePlus}</span>
+
+          {/* Phone Number Input */}
+          <input
+            id={id}
+            name={name}
+            type="text"
+            placeholder={placeholder}
+            className={`focus:outline-none ml-2 ${inputClass || ""}`}
+            value={value}
+            onChange={(e) =>
+              handlePhoneNumberChange(e, selectedCountryData?.dialCodePlus)
+            }
+            required={required}
+            pattern={pattern}
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? `${name}-error` : undefined}
+          />
+        </div>
+        {/* Country Dropdown */}
+        {isDropdownOpen && (
+          <div
+            className={`z-1 absolute bg-white country-dropdown w-full overflow-y-auto max-h-60`}
+          >
+            {/* Search Input */}
+            <div className="p-2 sticky top-0 bg-white">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search for a country"
+                className="w-full pl-2 p-1 border border-gray-300 rounded-md"
+              />
+            </div>
+
+            {/* Country List */}
+            <ul className=" bg-white divide-y divide-gray-4">
+              {filteredCountries.map((country) => (
+                <li
+                  key={country.iso2}
+                  className="flex gap-2 items-center p-2 hover:bg-gray-200 cursor-pointer"
+                  onClick={() => handleCountryChange(country.iso2)}
+                >
+                  <ImageComp
+                    src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${country.iso2.toLowerCase()}.svg`}
+                    alt={country.name}
+                    style={{
+                      width: "20px",
+                      height: "15px",
+                      marginRight: "8px",
+                    }}
+                  />
+                  <span>{country.name}</span>
+                  <span>{country.dialCodePlus}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </>
+  );
+};
+
+export default PhoneNumberInputV2;
+
+// setPhoneNumber(e.target.value); // Update phone number input
+// const value = e.target.value;
+// // Check if the entered value contains only numeric characters (0-9)
+// const validPhoneNumber = value.replace(/[^0-9]/g, ""); // Remove any non-numeric characters
