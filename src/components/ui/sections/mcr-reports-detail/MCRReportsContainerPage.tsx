@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import SimilarReportSList from "./SimilarReportsList";
 import NeedMoreHelpSection from "../../common/defaults/NeedMoreHelp";
 import ErrorSec from "@/app/error-404/page";
+import KeyInsightsReports from "./KeyInsightsReports";
 
 type Props = {
   report?: string;
@@ -32,7 +33,7 @@ type MCRReportContext = {
   setActiveTab?: React.Dispatch<React.SetStateAction<string | null>>;
   slug: string;
   tabsData: SectionLink[];
-  handleHowToOrderReport?: ()=>void;
+  handleHowToOrderReport?: () => void;
   // pricingCards?: Record<string, unknown>[];
 };
 
@@ -125,11 +126,10 @@ function MCRReportsContainer({
           <>
             <section className={`${bgColor} stn-pad-x grid grid-cols-12 gap-6`}>
               <div
-                className={`${
-                  isValidPricingData
+                className={`${isValidPricingData
                     ? "col-span-12 lg:col-span-8 xl:col-span-9"
                     : "col-span-full"
-                } space-y-8 flex flex-col`}
+                  } space-y-8 flex flex-col`}
               >
                 {children}
               </div>
@@ -146,6 +146,11 @@ function MCRReportsContainer({
                 )}
               </div>
             </section>
+
+            <section>
+              <KeyInsightsReports/>
+            </section>
+
             {activeTabPath === slug && (
               <section>
                 <NeedMoreHelpSection
@@ -154,7 +159,10 @@ function MCRReportsContainer({
                   footer2={true}
                 />
               </section>
+
             )}
+
+
           </>
         ) : (
           <></>
