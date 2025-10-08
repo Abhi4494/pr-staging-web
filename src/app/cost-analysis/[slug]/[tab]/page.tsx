@@ -1,4 +1,5 @@
-import ReportSample from "@/components/ui/sections/report-sample/ReportSample";
+// import ReportSample from "@/components/ui/sections/report-sample/ReportSample";
+import RequestSample from "@/components/ui/sections/report-sample/RequestSample";
 import { notFound } from "next/navigation";
 import React from "react";
 
@@ -8,16 +9,18 @@ function PCRTabSection({ params }: { params: Promise<{ tab: string }> }) {
   if (tab === "requestsample") {
     return (
       <>
-        <ReportSample
-          className="bg-white px-4 py-4 rounded-b-xl border border-gray-4"
-        />
-      </>
+        <RequestSample className="bg-white px-4 py-4 rounded-b-xl border border-gray-4" />
+    </>
     );
-  }else{
-    return (
-      notFound()
-    )
+  } else {
+    return notFound();
   }
 }
 
 export default PCRTabSection;
+
+// <>
+// <ReportSample
+//   className="bg-white px-4 py-4 rounded-b-xl border border-gray-4"
+// />
+// </>
