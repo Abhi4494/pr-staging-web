@@ -5,7 +5,7 @@ import { ChevronRight } from "lucide-react";
 
 const PartofourTeam = () => {
     return (
-        <section className="stn-pad-x become-part md:py-[50px] py-[25px]">
+        <section className="stn-pad-x become-part md:py-[50px] py-[25px]" id="apply-now">
             <h2 className="text-xl md:text-2xl stn-h2 font-normal text-white mb-6">Become a Part of Our Team</h2>
             <p className="mb-6 xl:mb-14 text-white text-base md:text-lg text-justify leading-relaxed">We are proud to be a Great Place to Work Certified!</p>
             <div className="xl:max-xl w-full">
@@ -14,7 +14,7 @@ const PartofourTeam = () => {
             </div>
 
             <Link
-                href="/careers"
+                href="/explore-opportunities"
                 className="link-custom new-text"
             >
                 Apply Now

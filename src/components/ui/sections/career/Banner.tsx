@@ -3,7 +3,7 @@ import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import { ChevronRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-const linkHref = "/careers/apply";
+const linkHref = "/explore-opportunities";
 const linkLabel = "Search Jobs";
 
 const Banner = () => {
@@ -38,19 +38,19 @@ const Banner = () => {
             <div className="career-strip">
                 <div className="stn-pad-x text-center bottom-0 career-strip py-8 w-full">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-y-3 gap-x-0 text-center">
-                        <Link href="/overview" className="flex justify-center items-center text-white text-base font-normal gap-2 transition group hover:underline">
+                        <Link href="#overview" className="flex justify-center items-center text-white text-lg font-normal gap-2 transition group hover:underline">
                             Overview
                             <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200" />
                         </Link>
-                        <Link href="/leadership" className="flex justify-center items-center text-white text-base font-normal gap-2 transition group hover:underline">
+                        <Link href="#leadership" className="flex justify-center items-center text-white text-lg font-normal gap-2 transition group hover:underline">
                             Leadership
                             <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200" />
                         </Link>
-                        <Link href="/opportunities" className="flex justify-center items-center text-white text-base font-normal gap-2 transition group hover:underline">
+                        <Link href="explore-opportunities" className="flex justify-center items-center text-white text-lg font-normal gap-2 transition group hover:underline">
                             Explore Opportunities
                             <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200" />
                         </Link>
-                        <Link href="/apply" className="flex justify-center items-center text-white text-base font-normal gap-2 transition group hover:underline">
+                        <Link href="#apply-now" className="flex justify-center items-center text-white text-lg font-normal gap-2 transition group hover:underline">
                             Apply Now
                             <ArrowUpRight className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200" />
                         </Link>
