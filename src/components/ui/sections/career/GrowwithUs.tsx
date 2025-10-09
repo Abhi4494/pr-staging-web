@@ -1,58 +1,50 @@
 import React from 'react'
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-
 import { useState } from "react";
 
 const TABS = [
     {
-        label: "Consulting and Research",
+        label: "Pricing Analyst",
         image: "/career/tab.webp",
         title: "Explore Opportunities",
         content:
-            "Employ and examine skills analytically to solve issues, shape industries and guide decisions. A dynamic path for continuous and impactful learning.",
-        link: "#",
+            "Build and maintain dynamic cost models for a wide range of commodities and feedstocks. You will conduct primary and secondary research to gather critical market intelligence, analyse pricing data, and generate actionable insights. ",
+        link: "explore-opportunities",
     },
     {
-        label: "Sales and Marketing",
+        label: "Senior Pricing Analyst",
         image: "/career/tab.webp",
-        title: "Explore Opportunities2",
+        title: "Explore Opportunities",
         content:
-            "Employ and examine skills analytically to solve issues, shape industries and guide decisions. A dynamic path for continuous and impactful learning.",
-        link: "#",
+            "Drive profitability by architecting advanced cost models for complex commodities and feedstocks. Spearhead market intelligence initiatives through primary and secondary research, uncover strategic insights through deep pricing analysis, and implement data-driven pricing strategies that deliver measurable business impact.",
+        link: "explore-opportunities",
     },
     {
-        label: "Data Analysis",
+        label: "Content Writer",
         image: "/career/tab.webp",
-        title: "Explore Opportunities3",
+        title: "Explore Opportunities",
         content:
-            "Employ and examine skills analytically to solve issues, shape industries and guide decisions. A dynamic path for continuous and impactful learning.",
-        link: "#",
+            "As a Content Writer, you'll craft diverse formats—from pricing articles and newsletters to blogs and in-depth reports. Your most critical asset? A versatile and adaptable writing style, paired with a genuine curiosity to master new subjects and formats. A strong scientific background is essential, providing the foundational knowledge necessary for success in this role.",
+        link: "explore-opportunities",
     },
     {
-        label: "Technology",
+        label: "Sr. Content Writer",
         image: "/career/tab.webp",
-         title: "Explore Opportunities4",
+        title: "Explore Opportunities",
         content:
-            "Employ and examine skills analytically to solve issues, shape industries and guide decisions. A dynamic path for continuous and impactful learning.",
-        link: "#",
+            "Suited for content creators with a demonstrated experience in market research, business insights, and market intelligence content, but we don’t limit you to this! Content writers with full-time work experience of more than 2 years and a science background in their graduation are welcome!",
+        link: "explore-opportunities",
     },
     {
-        label: "Content Writing",
+        label: "Business Analyst",
         image: "/career/tab.webp",
-        title: "Explore Opportunities5",
+        title: "Explore Opportunities",
         content:
-            "Employ and examine skills analytically to solve issues, shape industries and guide decisions. A dynamic path for continuous and impactful learning.",
-        link: "#",
+            "Drive operational and financial excellence by analysing business processes, designing optimized workflows, and delivering data-backed strategic recommendations to key stakeholders.",
+        link: "explore-opportunities",
     },
-    {
-        label: "Internships",
-        image: "/career/tab.webp",
-         title: "Explore Opportunities6",
-        content:
-            "Employ and examine skills analytically to solve issues, shape industries and guide decisions. A dynamic path for continuous and impactful learning.",
-        link: "#",
-    },
+
 ];
 
 const GrowwithUs = () => {
@@ -91,16 +83,16 @@ const GrowwithUs = () => {
                     <div className="w-full md:w-1/2 flex flex-col items-start">
                         <h2 className="text-2xl md:text-3xl font-medium text-black-1 mb-6">{TABS[activeIndex].title}</h2>
                         <p className="mb-6 text-black-1 text-base text-justify leading-relaxed">{TABS[activeIndex].content}</p>
-                       
-                         <Link
-                                href={TABS[activeIndex].link}
-                                className="link-custom"
-                            >
-                                View Jobs
-                                <span className="link-custom-span">
-                                    <ChevronRight size={20} />
-                                </span>
-                            </Link>
+
+                        <Link
+                            href={TABS[activeIndex].link}
+                            className="link-custom"
+                        >
+                            View Jobs
+                            <span className="link-custom-span">
+                                <ChevronRight size={20} />
+                            </span>
+                        </Link>
                     </div>
                 </div>
             </div>
