@@ -33,7 +33,7 @@
 }
 
 .text-light-purple {
-  color: #BA98FF;
+  color: #ba98ff;
 }
 
 .custom-shadow {
@@ -45,7 +45,7 @@
   align-items: center;
   gap: 12px;
   /* gap-1 */
-  color: #7C3AED;
+  color: #7c3aed;
   /* text-purple-1, replace with your actual purple color */
   font-size: 1rem;
   /* text-base */
@@ -59,7 +59,7 @@
 }
 .link-custom-span {
   transition: transform 0.3s;
-  background-color: #7C3AED;
+  background-color: #7c3aed;
   /* Replace with your actual purple color for bg-purple-1 */
   padding-left: 0.125rem;
   padding-right: 0.125rem;
@@ -143,7 +143,7 @@
 }
 
 .complex-our-method-gradient {
-  background: var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2C0065 97.83%));
+  background: var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2c0065 97.83%));
 }
 
 .testimonial-section-complex .custom-bullet {
@@ -155,21 +155,21 @@
 }
 
 .price-trends-gradient-best-in-market {
-  background: linear-gradient(180deg, #06002F 0%, #4D00B0 52.4%, #8500BF 100%);
+  background: linear-gradient(180deg, #06002f 0%, #4d00b0 52.4%, #8500bf 100%);
 }
 
 .best-in-market {
-  background: linear-gradient(292deg, #E6E6FE 0.51%, #EED9F8 36.22%, #E5CCE2 64.27%, #FFF5F4 86.9%, #FFFAF4 98.74%);
+  background: linear-gradient(292deg, #e6e6fe 0.51%, #eed9f8 36.22%, #e5cce2 64.27%, #fff5f4 86.9%, #fffaf4 98.74%);
 }
 
 .our-method-new-sec {
-  background-color: #13002B;
+  background-color: #13002b;
 }
 
 .price-trends-subs {
   border-radius: 4px;
-  border: 1px solid var(--Grey-4, #EAEEFE);
-  background: linear-gradient(258deg, #FFE8FE 0.63%, #FFF 50.91%, #E8ECFF 97.63%);
+  border: 1px solid var(--Grey-4, #eaeefe);
+  background: linear-gradient(258deg, #ffe8fe 0.63%, #fff 50.91%, #e8ecff 97.63%);
 }
 
 .best-in-market .swiper-pagination-bullet {
@@ -197,21 +197,21 @@
 }
 
 .new-bg-for-proc-base {
-  background: linear-gradient(180deg, #FFF 2.16%, #E7E6FF 97.83%);
+  background: linear-gradient(180deg, #fff 2.16%, #e7e6ff 97.83%);
 }
 
 .price-proc {
   border-radius: 14px;
-  border: 1px solid var(--Grey-4, #EAEEFE);
-  background: #F7F8FC;
+  border: 1px solid var(--Grey-4, #eaeefe);
+  background: #f7f8fc;
 }
 
 .gradient-header {
-  background: linear-gradient(89deg, #010006 0.91%, var(--purple-2, #5000B8) 99.13%);
+  background: linear-gradient(89deg, #010006 0.91%, var(--purple-2, #5000b8) 99.13%);
 }
 
 .gradient-header-acetoin {
-  background: linear-gradient(258deg, #FCC6D0 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%);
+  background: linear-gradient(258deg, #fcc6d0 1.15%, #d3ddf8 47.52%, #f3e9f4 98.84%);
 }
 
 .schedule-demo-price-product {
@@ -222,7 +222,7 @@
 }
 
 .new-ger {
-  background: linear-gradient(258deg, #FFE8FE 0.63%, #FFF 50.91%, #E8ECFF 97.63%);
+  background: linear-gradient(258deg, #ffe8fe 0.63%, #fff 50.91%, #e8ecff 97.63%);
 }
 
 .news-banner-main {
@@ -255,7 +255,7 @@
 
 .left-new-bg-sec {
   border-radius: 16px;
-  background: linear-gradient(228deg, #DEE4FE 2.88%, #FAEDFF 99.14%);
+  background: linear-gradient(228deg, #dee4fe 2.88%, #faedff 99.14%);
 }
 
 .dg-banner-main {
@@ -383,7 +383,7 @@
 .key-insights-table .table-area {
   overflow-x: auto;
   border-radius: 12px;
-  background: linear-gradient(180deg, #FFF 0%, #DEEAFF 100%);
+  background: linear-gradient(180deg, #fff 0%, #deeaff 100%);
   width: 100%;
   max-width: 100vw;
   margin-top: 12px;
@@ -403,6 +403,11 @@
   font-weight: 500;
   width: 200px;
   display: block;
+}
+@media screen and (max-width: 567px) {
+  .key-insights-table .table-area table td:first-child strong {
+    width: 120px;
+  }
 }
 .key-insights-table .table-area table td:not(:first-child) {
   color: #6b6b6b;

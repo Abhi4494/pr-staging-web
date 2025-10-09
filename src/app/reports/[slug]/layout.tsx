@@ -65,10 +65,12 @@ export default async function MCRReportDetailLayout({
     Description: description,
     similar_report: similarReports,
     BreadCrumb: breadCrumb,
+    KeyQuestion: reportSummaryfaqs,
+    TableData: reportSummarytableData,
   } = data;
 
   const pricingResponse = await fetchPostPricingDetails({ price_type: "MRR" });
-  const pricingData = Array.isArray(pricingResponse)?pricingResponse:[];
+  const pricingData = Array.isArray(pricingResponse) ? pricingResponse : [];
 
   const tocResponse = await fetchMCRReportTOC(body);
 
@@ -139,9 +141,9 @@ export default async function MCRReportDetailLayout({
     reportSummary: description,
     pricingData,
     tocContent:
-      tocResponse.statusCode === 200
-        ? tocResponse.data.TableOfContent
-        : "",
+      tocResponse.statusCode === 200 ? tocResponse.data.TableOfContent : "",
+    reportSummaryfaqs,
+    reportSummarytableData
   };
 
   return (

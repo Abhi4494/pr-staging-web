@@ -12,6 +12,7 @@ import SimilarReportSList from "./SimilarReportsList";
 import NeedMoreHelpSection from "../../common/defaults/NeedMoreHelp";
 import ErrorSec from "@/app/error-404/page";
 import KeyInsightsReports from "./KeyInsightsReports";
+import ReportFAQ from "../../common/ReportFAQ";
 
 type Props = {
   report?: string;
@@ -23,6 +24,8 @@ type Props = {
   similarReports?: Record<string, string>[];
   slug: string;
   tocContent: TrustedHTML;
+  reportSummaryfaqs: TrustedHTML;
+  reportSummarytableData: TrustedHTML;
 };
 
 type MCRReportContext = {
@@ -34,6 +37,8 @@ type MCRReportContext = {
   slug: string;
   tabsData: SectionLink[];
   handleHowToOrderReport?: () => void;
+  reportSummaryfaqs: TrustedHTML;
+  reportSummarytableData: TrustedHTML;
   // pricingCards?: Record<string, unknown>[];
 };
 
@@ -48,6 +53,8 @@ function MCRReportsContainer({
   similarReports,
   slug,
   tocContent,
+  reportSummaryfaqs,
+  reportSummarytableData,
 }: Props) {
   // const [activeTab, setActiveTab] = React.useState<string | null>(null);
 
@@ -116,7 +123,16 @@ function MCRReportsContainer({
   return (
     <>
       <ReportDetails.Provider
-        value={{ reportSummary, similarReports, slug, tocContent, tabsData, handleHowToOrderReport }}
+        value={{
+          reportSummary,
+          similarReports,
+          slug,
+          tocContent,
+          tabsData,
+          handleHowToOrderReport,
+          reportSummaryfaqs,
+          reportSummarytableData,
+        }}
       >
         <Banner {...bannerData} />
         <AdditionalLinks />
@@ -126,10 +142,11 @@ function MCRReportsContainer({
           <>
             <section className={`${bgColor} stn-pad-x grid grid-cols-12 gap-6`}>
               <div
-                className={`${isValidPricingData
+                className={`${
+                  isValidPricingData
                     ? "col-span-12 lg:col-span-8 xl:col-span-9"
                     : "col-span-full"
-                  } space-y-8 flex flex-col`}
+                } space-y-8 flex flex-col`}
               >
                 {children}
               </div>
@@ -147,22 +164,25 @@ function MCRReportsContainer({
               </div>
             </section>
 
-            <section>
-              <KeyInsightsReports/>
-            </section>
-
             {activeTabPath === slug && (
-              <section>
-                <NeedMoreHelpSection
-                  displayImage={false}
-                  footer1={false}
-                  footer2={true}
-                />
-              </section>
-
+              <>
+                <KeyInsightsReports />
+                {reportSummaryfaqs && (
+                  <ReportFAQ
+                    className="py-0"
+                    productName={activeTabPath}
+                    faqs={reportSummaryfaqs}
+                  />
+                )}
+                <section>
+                  <NeedMoreHelpSection
+                    displayImage={false}
+                    footer1={false}
+                    footer2={true}
+                  />
+                </section>
+              </>
             )}
-
-
           </>
         ) : (
           <></>

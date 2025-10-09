@@ -33,7 +33,7 @@
 }
 
 .text-light-purple {
-  color: #BA98FF;
+  color: #ba98ff;
 }
 
 .custom-shadow {
@@ -45,7 +45,7 @@
   align-items: center;
   gap: 12px;
   /* gap-1 */
-  color: #7C3AED;
+  color: #7c3aed;
   /* text-purple-1, replace with your actual purple color */
   font-size: 1rem;
   /* text-base */
@@ -65,7 +65,7 @@
 
 .link-custom-span {
   transition: transform 0.3s;
-  background-color: #7C3AED;
+  background-color: #7c3aed;
   /* Replace with your actual purple color for bg-purple-1 */
   padding-left: 0.125rem;
   padding-right: 0.125rem;
@@ -146,9 +146,11 @@
 @mixin complexity-demo-style {
   border-radius: 8px;
   border: 1px solid #e9e9e9;
-  background: linear-gradient(23deg,
-      rgba(255, 255, 255, 100) 0.75%,
-      rgba(255, 255, 255, 0.7) 6%);
+  background: linear-gradient(
+    23deg,
+    rgba(255, 255, 255, 100) 0.75%,
+    rgba(255, 255, 255, 0.7) 6%
+  );
   box-shadow: 4px 8px 12px 4px rgba(238, 238, 238, 0.57);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -157,9 +159,11 @@
 @mixin complexity-card-style {
   border-radius: 8px;
   border: 1px solid #e9e9e9;
-  background: linear-gradient(259deg,
-      rgba(255, 255, 255, 0.8) 0.75%,
-      rgba(255, 255, 255, 1) 98.86%);
+  background: linear-gradient(
+    259deg,
+    rgba(255, 255, 255, 0.8) 0.75%,
+    rgba(255, 255, 255, 1) 98.86%
+  );
   box-shadow: 4px 8px 12px 4px rgba(238, 238, 238, 0.57);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -174,9 +178,11 @@
 }
 
 .complex-our-method-gradient {
-  background: var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2C0065 97.83%));
+  background: var(
+    --grDIENT,
+    linear-gradient(180deg, #000 17.6%, #2c0065 97.83%)
+  );
 }
-
 
 .testimonial-section-complex .custom-bullet {
   @apply w-[70px] h-[6px] rounded-[0px] bg-gray-400 inline-block transition-all duration-300;
@@ -189,23 +195,34 @@
 // ======================price trends========================
 
 .price-trends-gradient-best-in-market {
-  background: linear-gradient(180deg, #06002F 0%, #4D00B0 52.4%, #8500BF 100%);
+  background: linear-gradient(180deg, #06002f 0%, #4d00b0 52.4%, #8500bf 100%);
 }
 
 .best-in-market {
-  background: linear-gradient(292deg, #E6E6FE 0.51%, #EED9F8 36.22%, #E5CCE2 64.27%, #FFF5F4 86.9%, #FFFAF4 98.74%);
+  background: linear-gradient(
+    292deg,
+    #e6e6fe 0.51%,
+    #eed9f8 36.22%,
+    #e5cce2 64.27%,
+    #fff5f4 86.9%,
+    #fffaf4 98.74%
+  );
 }
 
 .our-method-new-sec {
-  background-color: #13002B;
+  background-color: #13002b;
 }
 
 .price-trends-subs {
   border-radius: 4px;
-  border: 1px solid var(--Grey-4, #EAEEFE);
-  background: linear-gradient(258deg, #FFE8FE 0.63%, #FFF 50.91%, #E8ECFF 97.63%);
+  border: 1px solid var(--Grey-4, #eaeefe);
+  background: linear-gradient(
+    258deg,
+    #ffe8fe 0.63%,
+    #fff 50.91%,
+    #e8ecff 97.63%
+  );
 }
-
 
 .best-in-market {
   .swiper-pagination-bullet {
@@ -220,7 +237,6 @@
     width: 12px !important;
     height: 12px !important;
   }
-
 }
 
 // ====================price trend products========================
@@ -238,25 +254,33 @@
     width: 12px !important;
     height: 12px !important;
   }
-
 }
 
 .new-bg-for-proc-base {
-  background: linear-gradient(180deg, #FFF 2.16%, #E7E6FF 97.83%);
+  background: linear-gradient(180deg, #fff 2.16%, #e7e6ff 97.83%);
 }
 
 .price-proc {
   border-radius: 14px;
-  border: 1px solid var(--Grey-4, #EAEEFE);
-  background: #F7F8FC;
+  border: 1px solid var(--Grey-4, #eaeefe);
+  background: #f7f8fc;
 }
 
 .gradient-header {
-  background: linear-gradient(89deg, #010006 0.91%, var(--purple-2, #5000B8) 99.13%);
+  background: linear-gradient(
+    89deg,
+    #010006 0.91%,
+    var(--purple-2, #5000b8) 99.13%
+  );
 }
 
 .gradient-header-acetoin {
-  background: linear-gradient(258deg, #FCC6D0 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%);
+  background: linear-gradient(
+    258deg,
+    #fcc6d0 1.15%,
+    #d3ddf8 47.52%,
+    #f3e9f4 98.84%
+  );
 }
 
 .schedule-demo-price-product {
@@ -266,7 +290,12 @@
 }
 
 .new-ger {
-  background: linear-gradient(258deg, #FFE8FE 0.63%, #FFF 50.91%, #E8ECFF 97.63%);
+  background: linear-gradient(
+    258deg,
+    #ffe8fe 0.63%,
+    #fff 50.91%,
+    #e8ecff 97.63%
+  );
 }
 
 // ==========================news and article image =========================
@@ -275,11 +304,10 @@
   background-image: url(/news-article/main.webp);
 
   // height: 500px;
-  @media only screen and (max-width:767px) {
+  @media only screen and (max-width: 767px) {
     height: auto;
   }
 }
-
 
 .article-in-market {
   .swiper-pagination-bullet {
@@ -307,7 +335,7 @@
 
 .left-new-bg-sec {
   border-radius: 16px;
-  background: linear-gradient(228deg, #DEE4FE 2.88%, #FAEDFF 99.14%);
+  background: linear-gradient(228deg, #dee4fe 2.88%, #faedff 99.14%);
 }
 
 // ==================================digital solution =====
@@ -316,7 +344,7 @@
   background-image: url(/digital/dg-banner.webp);
   height: 432px;
 
-  @media only screen and (max-width:1024px) {
+  @media only screen and (max-width: 1024px) {
     height: auto;
   }
 }
@@ -327,13 +355,18 @@
   background-image: url(/career/career-banner.webp);
   height: 432px;
 
-  @media only screen and (max-width:1024px) {
+  @media only screen and (max-width: 1024px) {
     height: auto;
   }
 }
 
 .career-strip {
-  background: linear-gradient(90deg, rgba(0, 73, 214, 0.85) 2.76%, rgba(32, 0, 160, 0.85) 50.12%, rgba(72, 0, 144, 0.85) 97.47%);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 73, 214, 0.85) 2.76%,
+    rgba(32, 0, 160, 0.85) 50.12%,
+    rgba(72, 0, 144, 0.85) 97.47%
+  );
 }
 
 .become-part {
@@ -343,8 +376,7 @@
   background-size: cover;
   background-position: top left;
 
-
-  @media only screen and (max-width:1024px) {
+  @media only screen and (max-width: 1024px) {
     height: auto;
   }
 }
@@ -362,13 +394,18 @@
   background-image: url(/career/eo-banner.webp);
   height: 205px;
 
-  @media only screen and (max-width:1024px) {
+  @media only screen and (max-width: 1024px) {
     height: auto;
   }
 }
 
 .eo-search {
-  background: linear-gradient(90deg, rgba(0, 73, 214, 0.85) 2.76%, rgba(32, 0, 160, 0.85) 50.12%, rgba(72, 0, 144, 0.85) 97.47%);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 73, 214, 0.85) 2.76%,
+    rgba(32, 0, 160, 0.85) 50.12%,
+    rgba(72, 0, 144, 0.85) 97.47%
+  );
 }
 
 .reach-bg {
@@ -377,7 +414,7 @@
   background-repeat: no-repeat, no-repeat;
   background-size: cover;
 
-  @media only screen and (max-width:1279px) {
+  @media only screen and (max-width: 1279px) {
     border-radius: 0.375rem;
   }
 }
@@ -388,7 +425,7 @@
   background-image: url(/data-analytics/data-banner.webp);
   height: 432px;
 
-  @media only screen and (max-width:1024px) {
+  @media only screen and (max-width: 1024px) {
     height: auto;
   }
 }
@@ -399,18 +436,16 @@
   background-image: url(/supplier-compass/supp-banner.webp);
   height: 432px;
 
-  @media only screen and (max-width:1024px) {
+  @media only screen and (max-width: 1024px) {
     height: auto;
   }
 }
 
-
 // ==============================mcr dyamic table =====
 
 .key-insights-table {
-
   .stn-pad-x {
-    @media only screen and (min-width:1200px) {
+    @media only screen and (min-width: 1200px) {
       height: 1260px;
     }
   }
@@ -420,12 +455,12 @@
     margin-bottom: 10px;
     color: #fff;
 
-    @media only screen and (max-width:1200px) {
+    @media only screen and (max-width: 1200px) {
       font-size: 30px;
       font-weight: 500;
     }
 
-    @media only screen and (max-width:767px) {
+    @media only screen and (max-width: 767px) {
       font-size: 22px;
       font-weight: 500;
     }
@@ -439,7 +474,7 @@
   .key-in-image-area {
     position: relative;
 
-    @media only screen and (min-width:1200px) {
+    @media only screen and (min-width: 1200px) {
       height: 372px;
     }
   }
@@ -447,7 +482,7 @@
   .table-area {
     overflow-x: auto;
     border-radius: 12px;
-    background: linear-gradient(180deg, #FFF 0%, #DEEAFF 100%);
+    background: linear-gradient(180deg, #fff 0%, #deeaff 100%);
     width: 100%;
     max-width: 100vw;
     margin-top: 12px;
@@ -468,6 +503,9 @@
         font-weight: 500;
         width: 200px;
         display: block;
+        @media screen and (max-width: 567px) {
+          width: 120px;
+        }
       }
 
       td:not(:first-child) {
@@ -480,7 +518,7 @@
         font-size: 16px;
       }
 
-      @media only screen and (max-width:767px) {
+      @media only screen and (max-width: 767px) {
         td {
           padding: 8px 6px;
           font-size: 14px;
