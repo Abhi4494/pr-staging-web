@@ -8,6 +8,7 @@ interface HoverMenuProps {
   menuItems: {
     label: string | React.ReactNode;
     link: string;
+    value?: string;
     onClick?: (e: React.MouseEvent<HTMLLIElement, MouseEvent>) => void;
   }[];
 }
@@ -62,10 +63,12 @@ const HoverMenu: React.FC<HoverMenuProps> = ({ label, menuItems }) => {
               {label === "Procurement Digital Tools" ? (
                 <Link className="block py-2 px-4" href={`/${item.link}`}>
                   <span className="nav-sub-item-1">{item.label}</span>
-                  <span className="nav-sub-item-2">1240</span>
+                  <span className="nav-sub-item-2">{item.value ?? "1240"}</span>
                 </Link>
               ) : (
-                <Link className="block py-2 px-4" href={`/${item.link}`}>{item.label}</Link>
+                <Link className="block py-2 px-4" href={`/${item.link}`}>
+                  {item.label}
+                </Link>
               )}
             </li>
           ))}

@@ -211,3 +211,33 @@ export type API_COUNTER_TYPE = {
   total_pcr_reports: number;
   total_products: number;
 };
+
+export type API_COMMODITY_HOME_PAGE = {
+  CommodityPriceDatabase: CommodityCategory[];
+};
+
+export type CommodityCategory = {
+  category: {
+    CategoryName: string;
+    CategoryId: string;
+  };
+  ProductData: CommodityProduct[];
+};
+
+export type CommodityProduct = {
+  ProductName: string;
+  Incoterm: string;
+  Region: string | null;
+  Unit: string;
+  cal_value: string | null;
+  price_length: number;
+  price_index: PriceIndex[];
+};
+
+export type PriceIndex = {
+  ProductID: string;
+  Unit: string;
+  LocationID: string;
+  NewPrice: number;
+  Date: string;
+};

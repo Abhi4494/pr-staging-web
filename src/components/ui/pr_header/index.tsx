@@ -4,9 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import HoverMenu from "./hover_menu";
 import HamburgerMenu from "./hamburger_menu";
+import { API_COUNTER_TYPE } from "@/types";
 
-function PR_Header() {
+type Props = {
+  headerValues: API_COUNTER_TYPE;
+};
+
+function PR_Header(props: Props) {
   //   console.log("PR_Header styles", styles.valueOf());
+  const { headerValues } = props;
   const navLinks = [
     {
       label: "Procurement Digital Tools",
@@ -14,10 +20,12 @@ function PR_Header() {
         {
           label: "Plant Project Report",
           link: "mcr",
+          value: headerValues.total_mrr_reports?.toString(),
         },
         {
           label: "Dashboard & Subscription",
           link: "/procurement-digital-tools",
+          value: headerValues.Subscriptions?.toString(),
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -28,10 +36,12 @@ function PR_Header() {
           // link: "/procurement-digital-tools",
           // link: "pcr",
           link: "production-cost-report-store",
+          value: headerValues.total_pcr_reports?.toString(),
         },
         {
           label: "Price Trends",
           link: "price-trends",
+          value: headerValues.total_products?.toString(),
         },
       ],
     },
@@ -208,7 +218,7 @@ function PR_Header() {
             {/* hamburger menu */}
             <div className="hamburger-menu hidden desk-sm:block ">
               <HamburgerMenu
-              navLinks={navLinks}
+                navLinks={navLinks}
                 onToggle={(open: boolean) => {
                   console.log(open);
                 }}
