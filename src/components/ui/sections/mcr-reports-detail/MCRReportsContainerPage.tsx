@@ -173,7 +173,7 @@ function MCRReportsContainer({
                 {reportSummarytableData && <KeyInsightsReports />}
                 {reportSummaryfaqs && (
                   <ReportFAQ
-                    className="py-0"
+                    className="py-0!"
                     productName={activeTabPath}
                     faqs={reportSummaryfaqs}
                   />
