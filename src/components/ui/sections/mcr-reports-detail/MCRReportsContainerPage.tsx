@@ -15,6 +15,7 @@ import KeyInsightsReports from "./KeyInsightsReports";
 import ReportFAQ from "../../common/ReportFAQ";
 
 type Props = {
+  reportName:string;
   report?: string;
   children?: Children;
   bannerData: Record<string, unknown>;
@@ -29,6 +30,7 @@ type Props = {
 };
 
 type MCRReportContext = {
+  reportName: string;
   reportSummary?: TrustedHTML;
   tocContent?: TrustedHTML;
   similarReports?: Record<string, string>[];
@@ -45,6 +47,7 @@ type MCRReportContext = {
 export const ReportDetails = React.createContext<MCRReportContext | null>(null);
 
 function MCRReportsContainer({
+  reportName,
   bannerData,
   tabsData,
   children,
@@ -124,6 +127,7 @@ function MCRReportsContainer({
     <>
       <ReportDetails.Provider
         value={{
+          reportName,
           reportSummary,
           similarReports,
           slug,
@@ -166,7 +170,7 @@ function MCRReportsContainer({
 
             {activeTabPath === slug && (
               <>
-                <KeyInsightsReports />
+                {reportSummarytableData && <KeyInsightsReports />}
                 {reportSummaryfaqs && (
                   <ReportFAQ
                     className="py-0"

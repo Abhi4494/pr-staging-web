@@ -76,6 +76,7 @@ export default async function MCRReportDetailLayout({
 
   const pageData = {
     id,
+    reportName: breadCrumb || "",
     bannerData: {
       h1text: shortTtitle,
       paraText: shortDescription,
@@ -143,7 +144,7 @@ export default async function MCRReportDetailLayout({
     tocContent:
       tocResponse.statusCode === 200 ? tocResponse.data.TableOfContent : "",
     reportSummaryfaqs,
-    reportSummarytableData
+    reportSummarytableData,
   };
 
   return (
