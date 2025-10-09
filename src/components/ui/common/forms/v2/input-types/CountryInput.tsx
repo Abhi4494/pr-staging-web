@@ -4,6 +4,7 @@ import { AllCountryData } from "@/hooks/useCountryData";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { useFormContextV2 } from "../FormProviderv2";
 import ImageComp from "../../../defaults/ImageComp";
+// import { cout } from "@/utils/helpers";
 
 type Props = {
   id: string;
@@ -45,24 +46,25 @@ function CountryInputV2(props: Props) {
   // Filter countries based on the search query
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState<string>("");
+  // const [searchQuery, setSearchQuery] = useState<string>("");
   const [localCountryDataState, setLocalCountryDataState] =
     useState(selectedCountryData);
   const [filteredCountries, setFilteredCountries] = useState<AllCountryData>([
     ...countryData,
   ]);
-
   const countryInputRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   const handleCountryChange = (iso2: string) => {
     const newCountry =
       countryData.find((country) => country.iso2 === iso2) || null;
     setLocalCountryDataState(newCountry);
     setSelectedCountryData(newCountry); // Update the selected country data in the hook
-    setIsDropdownOpen(false); // Close the dropdown after selection
     onChange?.({
       target: { name, value: newCountry?.name || "" },
     } as React.ChangeEvent<HTMLInputElement>);
+    setIsDropdownOpen(false);
   };
 
   const handleFilterCountries = (query: string) => {
@@ -72,8 +74,8 @@ function CountryInputV2(props: Props) {
     return countryData.filter(
       (country) =>
         country.name.toLowerCase().includes(query.toLowerCase()) ||
-        country.dialCode.includes(searchQuery) ||
-        country.dialCodePlus.includes(searchQuery)
+        country.dialCode.includes(query) ||
+        country.dialCodePlus.includes(query)
     );
   };
 
@@ -81,7 +83,6 @@ function CountryInputV2(props: Props) {
     const { value } = e.target;
     const filteredCountries = handleFilterCountries(value);
     onChange?.(e);
-    setSearchQuery(value);
     setIsDropdownOpen(true);
     setFilteredCountries(filteredCountries);
     if (filteredCountries.length === 0) {
@@ -92,27 +93,41 @@ function CountryInputV2(props: Props) {
         dialCodePlus: "",
       });
     } else if (filteredCountries.length > 0) {
-      if (value === "") setLocalCountryDataState(selectedCountryData);
-      else setLocalCountryDataState(filteredCountries[0]);
+      if (value === "") {
+        setLocalCountryDataState(selectedCountryData);
+      } else {
+        setLocalCountryDataState(filteredCountries[0]);
+      }
     } else {
       setLocalCountryDataState(selectedCountryData);
     }
   }
 
-  //   console.log(localCountryDataState, "vc");
-
   useEffect(() => {
     setLocalCountryDataState(selectedCountryData);
+    setFilteredCountries([...countryData]);
     onChange?.({
       target: { name, value: selectedCountryData?.name || "" },
     } as React.ChangeEvent<HTMLInputElement>);
-  }, [selectedCountryData]);
+  }, [selectedCountryData, countryData]);
 
   useOutsideClick(countryInputRef, () => {
-    setLocalCountryDataState(selectedCountryData);
-    onChange?.({
-      target: { name, value: selectedCountryData?.name || "" },
-    } as React.ChangeEvent<HTMLInputElement>);
+    if (
+      dropdownRef.current?.contains(document.activeElement) ||
+      inputRef.current?.contains(document.activeElement)
+    ) {
+      // Don't close dropdown if focus is inside input or dropdown
+      // cout("inside");
+      return;
+    }
+    // Close dropdown when clicking outside
+    // cout("outside");
+    if (value === "") {
+      setLocalCountryDataState(selectedCountryData);
+      onChange?.({
+        target: { name, value: selectedCountryData?.name || "" },
+      } as React.ChangeEvent<HTMLInputElement>);
+    }
     setIsDropdownOpen(false);
   });
 
@@ -143,6 +158,7 @@ function CountryInputV2(props: Props) {
             </span>
           </div>
           <input
+            ref={inputRef}
             id={id}
             name={name}
             type="text"
@@ -159,15 +175,22 @@ function CountryInputV2(props: Props) {
         </div>
         {isDropdownOpen && (
           <div
-            className={`z-1 absolute bg-white country-dropdown w-full overflow-y-auto max-h-60 translate-y-1`}
+            ref={dropdownRef}
+            className={`z-1 absolute bg-white country-dropdown w-full overflow-y-auto min-h-20 max-h-60 translate-y-1`}
           >
             {/* Country List */}
-            <ul className=" bg-white divide-y divide-gray-4">
+            <ul className="bg-white divide-y divide-gray-4">
               {filteredCountries.map((country) => (
                 <li
                   key={country.iso2}
                   className="flex gap-2 items-center p-2 hover:bg-gray-200 cursor-pointer"
+                  tabIndex={0}
                   onClick={() => handleCountryChange(country.iso2)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      handleCountryChange(country.iso2);
+                    }
+                  }}
                 >
                   <ImageComp
                     src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${country.iso2.toLowerCase()}.svg`}

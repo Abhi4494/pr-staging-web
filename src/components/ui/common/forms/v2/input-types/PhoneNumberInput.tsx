@@ -5,6 +5,7 @@ import ImageComp from "@/components/ui/common/defaults/ImageComp";
 import React, { useRef, useState } from "react";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { useFormContextV2 } from "../FormProviderv2";
+// import { cout } from "@/utils/helpers";
 
 type Props = {
   id: string;
@@ -45,6 +46,8 @@ const PhoneNumberInputV2: React.FC<Props> = ({
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const phoneInputRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   const handleCountryChange = (iso2: string) => {
     const newCountry =
@@ -68,7 +71,7 @@ const PhoneNumberInputV2: React.FC<Props> = ({
       country.dialCodePlus.includes(searchQuery)
   );
 
-  useOutsideClick(phoneInputRef, ()=>setIsDropdownOpen(false))
+  useOutsideClick(phoneInputRef, () => setIsDropdownOpen(false));
 
   return (
     <>
@@ -81,7 +84,18 @@ const PhoneNumberInputV2: React.FC<Props> = ({
           {/* Flag and Country Code Display */}
           <div
             className="country-selector flex items-center cursor-pointer mr-2 gap-2"
+            tabIndex={0}
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                setIsDropdownOpen(!isDropdownOpen);
+                // inputRef.current?.focus();
+                // cout(inputRef.current);
+                setTimeout(() => {
+                  dropdownRef.current?.focus(); // Focus input after the dropdown toggle
+                }, 10);
+              }
+            }}
           >
             <ImageComp
               src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${selectedCountryData?.iso2.toLowerCase()}.svg`}
@@ -89,13 +103,18 @@ const PhoneNumberInputV2: React.FC<Props> = ({
               style={{ width: "20px", height: "15px", marginRight: "8px" }}
             />
             <span className="chevron-down">
-              {isDropdownOpen ? <Icon name={"dropdownUp"} /> : <Icon name={"dropdown"} />}
+              {isDropdownOpen ? (
+                <Icon name={"dropdownUp"} />
+              ) : (
+                <Icon name={"dropdown"} />
+              )}
             </span>
           </div>
           <span>{selectedCountryData?.dialCodePlus}</span>
 
           {/* Phone Number Input */}
           <input
+            ref={inputRef}
             id={id}
             name={name}
             type="text"
@@ -114,6 +133,7 @@ const PhoneNumberInputV2: React.FC<Props> = ({
         {/* Country Dropdown */}
         {isDropdownOpen && (
           <div
+            ref={dropdownRef}
             className={`z-1 absolute bg-white country-dropdown w-full overflow-y-auto max-h-60`}
           >
             {/* Search Input */}
@@ -133,7 +153,17 @@ const PhoneNumberInputV2: React.FC<Props> = ({
                 <li
                   key={country.iso2}
                   className="flex gap-2 items-center p-2 hover:bg-gray-200 cursor-pointer"
+                  tabIndex={0}
                   onClick={() => handleCountryChange(country.iso2)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      handleCountryChange(country.iso2);
+                      // cout(inputRef.current);
+                      setTimeout(() => {
+                        inputRef.current?.focus(); // Focus input after the dropdown toggle
+                      }, 10);
+                    }
+                  }}
                 >
                   <ImageComp
                     src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${country.iso2.toLowerCase()}.svg`}
