@@ -190,7 +190,8 @@ export function wrapTagWithContainer(
 }
 
 export function cout(value: unknown, text?: string) {
-  if (!!value) console.log(value, !!text ? text : "vcd");
+  if(value==="") return;
+  console.log(value, !!text ? text : "vcd");
 }
 
 export function cnotout(value: unknown) {

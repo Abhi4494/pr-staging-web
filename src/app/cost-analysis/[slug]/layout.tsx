@@ -64,7 +64,7 @@ export default async function Layout({
   const pricingDetails = await fetchPostPricingDetails(pricingBody);
 
   const { seoData, reportDetail } = response;
-  if (true) console.log(seoData, "seoData");
+  if (false) console.log(seoData, "seoData");
   const navTabsList = [
     {
       id: 1,

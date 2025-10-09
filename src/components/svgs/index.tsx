@@ -393,7 +393,6 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       />
     </svg>
   ),
-
   squareBox: (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -421,7 +420,6 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       </g>
     </svg>
   ),
-
   integration: (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -449,7 +447,6 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       </g>
     </svg>
   ),
-
   automationNew: (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -477,7 +474,6 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       </g>
     </svg>
   ),
-
   mapping: (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -505,7 +501,6 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       </g>
     </svg>
   ),
-
   scoring: (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -533,7 +528,6 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       </g>
     </svg>
   ),
-
   recommendation: (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -561,7 +555,6 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       </g>
     </svg>
   ),
-
   reduction: (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -589,7 +582,6 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       </g>
     </svg>
   ),
-
   flexible: (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -776,6 +768,38 @@ const icons: Record<IconProps["name"], JSX.Element> = {
         stroke="#E40004"
         strokeWidth="2"
       />
+    </svg>
+  ),
+  dropdownUp: (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      className="text-gray-600 rotate-90"
+      fill="#4a5565"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+    </svg>
+  ),
+  dropdown: (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      className="text-gray-600 -rotate-90"
+      fill="#4a5565"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
     </svg>
   ),
 };
