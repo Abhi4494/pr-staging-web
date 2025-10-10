@@ -16,7 +16,7 @@ const PoupupOne = () => {
           Request Customisation
         </h2>
         <p className="text-black-2 text-sm text-center md:mb-8 mb-6">
-          Tell us about your specific needs and we'll get back to you
+          Tell us about your specific needs and we&apos;ll get back to you
         </p>
 
         <form className="w-full flex flex-col gap-4">
@@ -146,7 +146,7 @@ const PoupupOne = () => {
           Inquiry Before Buying
         </h2>
         <p className="text-black-2 text-sm text-center md:mb-8 mb-6">
-         Have questions before making a purchase? We're here to help you make the right decision
+         Have questions before making a purchase? We&apos;re here to help you make the right decision
         </p>
 
         <form className="w-full flex flex-col gap-4">
