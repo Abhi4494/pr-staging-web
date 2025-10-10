@@ -37,7 +37,7 @@ const SubscriptionPlans = () => {
                             Still have any Questions
                         </p>
                         <a
-                            href="/contact"
+                            href="/contact-us"
                             className="inline-flex items-center stn-h3 text-purple-1 font-semibold  group"
                         >
                             Contact Us

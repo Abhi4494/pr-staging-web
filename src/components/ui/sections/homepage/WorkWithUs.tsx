@@ -35,7 +35,7 @@ function WorkWithUs() {
                       over 60% of our members being women.
                     </p>
                     <Link
-                      href="#"
+                      href="/careers"
                       className="inline-flex items-center text-purple-1 font-medium link-btn"
                     >
                       Join Us{" "}
@@ -63,7 +63,7 @@ function WorkWithUs() {
                       conducive to everyone&apos;s growth.
                     </p>
                     <Link
-                      href="#"
+                      href="/careers"
                       className="inline-flex items-center text-purple-1 font-medium link-btn"
                     >
                       Join Us{" "}

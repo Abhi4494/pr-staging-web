@@ -17,7 +17,7 @@ const ComingSoon = () => {
                     <p className="text-black-1 text-base md:text-lg mb-8 leading-relaxed">
                         Equip your team with our Risk Management Toolkit that assesses potential supply chain risks across various dimensions, including geopolitical, financial, and environmental factors. Proactively identify vulnerabilities and ensure business continuity with strategic risk mitigation plans.
                     </p>
-                    <Link href="/contact" className="flex items-center gap-1 text-purple-2 text-lg font-medium group w-max border-b border-bg-purple-2 pb-1 mt-auto">
+                    <Link href="/contact-us" className="flex items-center gap-1 text-purple-2 text-lg font-medium group w-max border-b border-bg-purple-2 pb-1 mt-auto">
                         Contact Us
                         <span className="inline-flex bg-purple-2 rounded-xs text-white  transition-transform duration-300 group-hover:translate-x-2">
                             <ChevronRight size={19} />
@@ -32,7 +32,7 @@ const ComingSoon = () => {
                     <p className="text-black-1 text-base md:text-lg mb-8 leading-relaxed">
                         Access a central repository of market insights and forecasts that cover emerging trends, competitive landscapes, and economic indicators. Our hub provides tailored reports and analytics, enabling businesses to make strategic decisions based on real-time market data and expert analyses.
                     </p>
-                    <Link href="/contact" className="flex items-center gap-1 text-purple-2 text-lg font-medium group w-max border-b border-bg-purple-2 pb-1 mt-auto">
+                    <Link href="/contact-us" className="flex items-center gap-1 text-purple-2 text-lg font-medium group w-max border-b border-bg-purple-2 pb-1 mt-auto">
                         Contact Us
                         <span className="inline-flex bg-purple-2 rounded-xs text-white  transition-transform duration-300 group-hover:translate-x-2">
                             <ChevronRight size={19} />

@@ -138,7 +138,7 @@ const DataTandC = () => {
                         Still have any queries?
                     </span>
                     <Link
-                        href="/contact"
+                        href="/contact-us"
                         className="bg-purple-2 hover:bg-purple-1 text-white text-lg lg:text-2xl px-6 py-2 md:px-6 md:py-2 lg:px-8 lg:py-3 rounded-xl font-normal transition-all inline-flex items-center justify-center"
                     >
                         Contact us

@@ -12,7 +12,7 @@ const SupplierScouting = () => {
                         <h2 className="text-xl md:text-2xl stn-h2 font-normal text-purple-1 mb-4">Supplier Scouting</h2>
                         <p className="text-black-1 text-lg mb-6 leading-relaxed">Identify, assess, and onboard high-potential suppliers to expand sourcing options and enhance supply chain resilience.</p>
                         <Link
-                            href="/contact"
+                            href="/contact-us"
                             aria-label="Get in touch"
                             className="group inline-flex items-center gap-3 rounded-md px-6 py-3 md:px-7 md:py-3.5 bg-purple-1 text-white text-base md:text-lg font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-2"
                         >

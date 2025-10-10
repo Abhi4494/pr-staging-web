@@ -73,7 +73,7 @@ function PR_Footer() {
         },
         {
           linkText: "Careers",
-          link: "somelink",
+          link: "careers",
         },
         {
           linkText: "Who We Are",
@@ -85,7 +85,7 @@ function PR_Footer() {
         },
         {
           linkText: "Contact Us",
-          link: "somelink",
+          link: "contact-us",
         },
       ],
     },

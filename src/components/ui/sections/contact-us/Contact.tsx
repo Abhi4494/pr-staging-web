@@ -14,7 +14,7 @@ const Contact = () => {
             </p>
 
             <Link
-                href="/contact"
+                href="/contact-us"
                 aria-label="Get in touch"
                 className="group mt-4 inline-flex items-center gap-3 rounded-md px-6 py-3 md:px-7 md:py-3.5 bg-purple-1 text-white text-base md:text-lg font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-2"
             >

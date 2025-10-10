@@ -16,6 +16,7 @@ function NoSearchResults({
           {placeholder}
         </span>
         <Button
+          link={"/contact-us"}
           className="flex gap-1 w-fit group"
           label={"contact us"}
           labelclassName={"capitalize text-purple-1"}
