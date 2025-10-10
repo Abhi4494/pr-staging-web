@@ -164,19 +164,19 @@ function PR_Header(props: Props) {
       menuItems: [
         {
           label: "Blogs",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          link: "blogs",
+          // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+          //   e.preventDefault();
+          //   console.log("clicked");
+          // },
         },
         {
           label: "News & Articles",
-          link: "/procurement-digital-tools",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          link: "news-and-articles",
+          // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+          //   e.preventDefault();
+          //   console.log("clicked");
+          // },
         },
         {
           label: "FAQs",
