@@ -201,6 +201,13 @@ export type API_MCR_Reports_List_TYPE = {
   price: string;
   discount_percent: string;
 };
+export type API_Price_Trend_List_TYPE = {
+  ProductID: number;
+  CategoryID: number;
+  SubCategoryID: number;
+  Name: string;
+  Url: string;
+};
 
 export type API_COUNTER_TYPE = {
   Subscriptions: number;
