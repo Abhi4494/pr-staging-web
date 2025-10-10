@@ -3,14 +3,22 @@ import Button from "../Button";
 
 type Props = {
   placeholder?: string;
+  defaultClass?: boolean;
+  className?: string;
 };
 
 function NoSearchResults({
   placeholder = "No Reports found for given criteria.",
+  defaultClass = true,
+  className = "",
 }: Props) {
   return (
     <>
-      <div className="p-4 flex flex-col md:flex-row gap-2">
+      <div
+        className={`p-4 flex gap-2 ${
+          defaultClass && "flex-col md:flex-row"
+        } ${className}`}
+      >
         <span className="text-black-1 text-left">
           {/* No Reports found for given criteria. */}
           {placeholder}

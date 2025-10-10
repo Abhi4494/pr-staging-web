@@ -1,9 +1,9 @@
-"use cllent";
+import SearchModal from "./SearchModal";
 
 function WebSearchContainer() {
   return (
     <>
-      <div>Search</div>
+      <SearchModal isOpen={true}/>
     </>
   );
 }

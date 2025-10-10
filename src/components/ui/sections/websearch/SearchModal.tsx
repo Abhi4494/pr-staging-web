@@ -1,0 +1,318 @@
+"use client";
+import { Search, X } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import NoSearchResults from "../../common/defaults/NoSearchResults";
+import { fetchWebSearch } from "@/lib/websearch/api";
+import {
+  ApiData,
+  CostReportItem,
+  IndustryReportItem,
+  NewsArticleItem,
+  PriceTrendItem,
+  ReportItem,
+  WebSearch,
+} from "@/interfaces";
+import { useDebounce } from "@/hooks/useDebounce";
+import Link from "next/link";
+import LoaderV3 from "../../common/loader/LoaderV3";
+// import Loader from "../../common/Loader";  // Assuming you have a Loader component
+
+const anchorTitles = [
+  {
+    id: 1,
+    label: "PCR Products",
+    url: "/industrial-products-covered",
+    show: true,
+  },
+  {
+    id: 2,
+    label: "PCR Reports",
+    url: "/pcrsearch",
+    show: true,
+  },
+  {
+    id: 3,
+    label: "MCR Reports",
+    url: "/reports",
+    show: true,
+  },
+  {
+    id: 4,
+    label: "Price Trends",
+    url: "/price-trend-coverage",
+    show: true,
+  },
+  {
+    id: 5,
+    label: "News & Articles",
+    url: "/news-and-articles",
+    show: true,
+  },
+  {
+    id: 6,
+    label: "Newsletter",
+    url: "#",
+    show: false,
+  },
+];
+
+function AnchorGroup() {
+  return (
+    <div className="col-span-full mx-auto">
+      <p className="mob-sm:hidden text-center mb-4 text-lg md:text-3xl md:leading-10">
+        Explore Our Diverse Range Of Offerings
+      </p>
+      <div className="anchor-group flex flex-wrap justify-center mx-auto gap-4 lg:gap-6">
+        {anchorTitles.map((anchor, index) => {
+          return (
+            <Link
+              key={index}
+              href={anchor.url}
+              className={`search-links text-center p-2 border border-black/40 hover:text-white hover:bg-blue-1 rounded-3xl ${
+                anchor.show ? "" : "hidden"
+              }`}
+            >
+              {anchor.label}
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export default function SearchModal({ isOpen }: { isOpen: boolean }) {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResults, setSearchResults] = useState<
+    WebSearch["result"] | null
+  >(null);
+  const [loading, setLoading] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
+  const controllerRef = useRef<AbortController | null>(null);
+
+  const onClose = () => {
+    if (window.history.length > 1) {
+      window.history.back(); // Go to the previous page in history
+    } else {
+      window.location.href = "/"; // Redirect to the homepage (or a default page) if no previous page
+    }
+  };
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.position = "relative";
+      if (
+        searchTerm === "" ||
+        searchResults === null ||
+        searchResults.every((result) => result.data.length === 0)
+      ) {
+        document.body.style.overflowY = "hidden";
+      } else {
+        document.body.style.overflowY = "auto";
+      }
+    } else {
+      document.body.style.position = "";
+    }
+
+    return () => {
+      document.body.style.position = ""; // Cleanup when the component unmounts
+    };
+  }, [isOpen, searchTerm, searchResults]);
+
+  const debounceResults = useDebounce(async () => {
+    setLoading(true);
+    setErrorMsg(""); // Reset error message before fetching
+    const apiBody = {
+      search_text: searchTerm,
+    };
+    const apiParams = {};
+    const controller = new AbortController();
+    const signal = controller.signal;
+
+    if (controllerRef.current) {
+      controllerRef.current.abort();
+    }
+
+    controllerRef.current = controller;
+
+    try {
+      const response = await fetchWebSearch(apiBody, apiParams, signal);
+      if (response && response.statusCode === 200 && response.data) {
+        const results: ApiData = response.data;
+        const {
+          cost_report: costReport = [],
+          Reports: reports = [],
+          PriceTrends: priceTrend = [],
+          IndustryReports: indReports = [],
+          NewsArticlesList: newsArticles = [],
+        } = results;
+
+        const resultArray: WebSearch["result"] = [
+          {
+            id: 1,
+            title: "PCR Products",
+            data: (costReport ?? []).map((data: CostReportItem) => ({
+              ...data,
+              name: data.Name,
+            })),
+            prefix: "production-cost-report-store",
+          },
+          {
+            id: 2,
+            title: "PCR Reports",
+            data: (reports ?? []).map((data: ReportItem) => ({
+              ...data,
+              name: data.Name,
+            })),
+            prefix: "cost-analysis",
+          },
+          {
+            id: 3,
+            title: "MCR",
+            data: (indReports ?? []).map((data: IndustryReportItem) => ({
+              ...data,
+              name: data.Title,
+            })),
+            prefix: "reports",
+          },
+          {
+            id: 4,
+            title: "Price Trends",
+            data: (priceTrend ?? []).map((data: PriceTrendItem) => ({
+              ...data,
+              name: data.Name,
+            })),
+            prefix: "resource-center",
+          },
+          {
+            id: 5,
+            title: "News Letters",
+            // data: (newsArticles ?? []).map((data: NewsArticleItem) => ({
+            //   ...data,
+            //   name: data.Title,
+            // })),
+            data: [],
+            prefix: "#",
+          },
+          {
+            id: 6,
+            title: "News & Articles",
+            data: (newsArticles ?? []).map((data: NewsArticleItem) => ({
+              ...data,
+              name: data.Title,
+            })),
+            prefix: "news-and-articles",
+          },
+        ];
+
+        setSearchResults(resultArray);
+      } else {
+        setErrorMsg("No results found or failed to fetch data.");
+      }
+    } catch (error) {
+      console.error("Error fetching search results:", error);
+      setErrorMsg("An error occurred while fetching the data.");
+    } finally {
+      setLoading(false);
+    }
+  }, 300);
+
+  return (
+    <section className="absolute h-full top-0 left-0 w-full z-9999 bg-white flex stn-pad-x">
+      <div className="w-full mt-10">
+        <button
+          className="absolute top-4 right-5 text-gray-400 hover:text-gray-800 text-6xl font-medium scale-120"
+          onClick={onClose}
+          aria-label="Close"
+        >
+          <X size={25} />
+        </button>
+        <div className="flex flex-col items-center mb-6">
+          <h2 className="text-[25px] md:text-3xl lg:text-5xl text-center mb-2">
+            Procurement Resource Search Tools
+          </h2>
+          <p className="text-gray-600 text-center md:text-xl mb-2 md:mb-5">
+            Search for an Industrial Product and Check Procurement Resource
+            Offerings
+          </p>
+        </div>
+        <div className="relative flex gap-3 p-2 rounded-[80px] border border-gray-2 mb-6 justify-center focus-within:outline-1">
+          <input
+            id="global-search"
+            name="global-search"
+            type="search"
+            placeholder="Search for reports, news & articles"
+            className="md:pl-6 pl-2 w-full focus:outline-none"
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setLoading(true);
+              debounceResults();
+            }}
+            value={searchTerm}
+          />
+          {
+            <button
+              type="button"
+              className={`"absolute -z-1 bg-blue-1 hover:bg-[#6b38b1] rounded-full text-white rounded-[40px] p-[10px_19px] ${
+                searchTerm === "" ? "opacity-100" : "opacity-0 w-0"
+              }`}
+              onClick={() => setSearchTerm("")}
+            >
+              <Search />
+            </button>
+          }
+        </div>
+        {searchTerm === "" ? (
+          <AnchorGroup />
+        ) : (
+          <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-6">
+            {loading ? (
+              <>
+                <div className="col-span-full scale-50 origin-top flex justify-center">
+                  <LoaderV3 />
+                </div>
+              </>
+            ) : errorMsg && searchTerm !== "" ? (
+              <>
+                <NoSearchResults className="col-span-full truncate md:items-center md:justify-center h-40" />
+              </>
+            ) : searchResults ? (
+              searchResults.map((result) => (
+                <div key={result.id} className="">
+                  <div className="flex items-center mb-2">
+                    <h3 className="font-medium text-black text-lg">
+                      {result.title}
+                    </h3>
+                  </div>
+                  <ul className="space-y-2">
+                    {result.data.length === 0 ? (
+                      <NoSearchResults
+                        defaultClass={false}
+                        className="flex-col pl-0"
+                      />
+                    ) : (
+                      result.data.map((item) => (
+                        <li
+                          key={item.name}
+                          className="text-purple-1 text-sm hover:text-purple-2 cursor-pointer"
+                        >
+                          <Link href={`/${result.prefix}/${item.Url}`}>
+                            {item.name}
+                          </Link>
+                        </li>
+                      ))
+                    )}
+                  </ul>
+                </div>
+              ))
+            ) : searchResults === null || searchTerm === "" ? (
+              <AnchorGroup />
+            ) : (
+              <NoSearchResults defaultClass={false} className="flex-col pl-0" />
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

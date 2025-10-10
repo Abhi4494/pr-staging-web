@@ -25,6 +25,7 @@ function RelatedReports({ ref }: Props) {
           Quater: item.Quater,
           Image: null, // Placeholder if `pcr_report_list` does not have images
           ImageAltTag: null, // Placeholder if `pcr_report_list` does not have images
+          downloadSample: "requestsample",
         })) ?? []),
         ...(mcrreportList?.map((item) => ({
           ReportId: item.ReportId,
@@ -35,6 +36,7 @@ function RelatedReports({ ref }: Props) {
           Quater: null, // Placeholder if `mrr_report_list` does not have Quater
           Image: item.Image,
           ImageAltTag: item.ImageAltTag,
+          downloadSample: "request-sample",
         })) ?? []),
       ]
     : [];
@@ -66,11 +68,17 @@ function RelatedReports({ ref }: Props) {
                       </p>
 
                       <div className="flex flex-col justify-end md:flex-row gap-3 mt-4 md:mt-0 shrink-0">
-                        <Link href={`${report.Url}/request-sample`} className="flex  items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition">
+                        <Link
+                          href={`${report.Url}/${report.downloadSample}`}
+                          className="flex  items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition"
+                        >
                           <Download className="h-5 w-5 mr-2" />
                           Download Free Sample
                         </Link>
-                        <Link href={report.Url} className="bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition">
+                        <Link
+                          href={report.Url}
+                          className="bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition"
+                        >
                           View More
                         </Link>
                       </div>
@@ -79,10 +87,9 @@ function RelatedReports({ ref }: Props) {
                 );
               })}
             </div>
-          ):
-          (
+          ) : (
             <div className="bg-white border border-gray-4 rounded-xl shadow-sm hover:shadow-md transition py-8 text-center flex justify-center items-center">
-                <NoSearchResults placeholder="Currently, There are no reports to show."/>
+              <NoSearchResults placeholder="Currently, There are no reports to show." />
             </div>
           )}
         </div>

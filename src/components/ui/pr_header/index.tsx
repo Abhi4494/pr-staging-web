@@ -287,14 +287,14 @@ function PR_Header(props: Props) {
                   <option value="en">EN</option>
                 </select>
               </button>
-              <button aria-label="Search">
+              <Link href={"/websearch"} aria-label="Search">
                 <Image
                   src="/search.svg"
                   width={22}
                   height={22}
                   alt="Search Icon"
                 />
-              </button>
+              </Link>
             </div>
 
             {/* <!-- Login Button --> */}
