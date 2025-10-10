@@ -1,22 +1,27 @@
-'use client';
+import AuthenticReport from "@/components/ui/sections/price-trends/AuthenticReport";
+import PriceBanner from "@/components/ui/sections/price-trends/Banner";
+import BestInMarket from "@/components/ui/sections/price-trends/BestInMarket";
+import MarketReview from "@/components/ui/sections/price-trends/MarketReview";
+import ReportsCounter from "@/components/ui/sections/price-trends/ReportsCounter";
+import OurMethod from "@/components/ui/sections/price-trends/OurMethod";
+import React from "react";
+import ScheduleaDemo from "@/components/ui/sections/complexity-reduction/ScheduleaDemo";
+import SubscriptionPlans from "@/components/ui/sections/price-trends/SubscriptionPlans";
+import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
+import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
+import { API_COMMODITY_HOME_PAGE } from "@/types";
+import { fetchCommodityDashboardApi } from "@/lib/homepage/api";
 
-import AuthenticReport from '@/components/ui/sections/price-trends/AuthenticReport';
-import PriceBanner from '@/components/ui/sections/price-trends/Banner';
-import BestInMarket from '@/components/ui/sections/price-trends/BestInMarket';
-import MarketReview from '@/components/ui/sections/price-trends/MarketReview';
-import ReportsCounter from '@/components/ui/sections/price-trends/ReportsCounter';
-import OurMethod from '@/components/ui/sections/price-trends/OurMethod';
-import React from 'react'
-import ScheduleaDemo from '@/components/ui/sections/complexity-reduction/ScheduleaDemo';
-import SubscriptionPlans from '@/components/ui/sections/price-trends/SubscriptionPlans';
-import OurClientsPcr from '@/components/ui/sections/pcr/OurClientsPcr';
-import ComplexityTestimonial from '@/components/ui/sections/complexity-reduction/ComplexityTestimonial';
-
-const PriceTrends = () => {
+const PriceTrends = async () => {
+  let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };
+  const resp = await fetchCommodityDashboardApi();
+  if (resp && resp.statusCode === 200 && resp.data) {
+    commodityData = resp.data;
+  }
   return (
     <div>
       <PriceBanner />
-      <MarketReview />
+      <MarketReview commodityData={commodityData} />
       <BestInMarket />
       <ReportsCounter />
       <AuthenticReport />
