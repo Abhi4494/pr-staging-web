@@ -86,7 +86,6 @@ export default async function Home() {
     })),
   };
 
-  console.log(reportData);
   return (
     <>
       <HomePageBanner />

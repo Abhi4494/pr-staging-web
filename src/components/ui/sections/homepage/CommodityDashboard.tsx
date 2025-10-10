@@ -1,6 +1,11 @@
 "use client";
 import React, { useRef, useState } from "react";
-import { ArrowUpRight, SquareArrowOutUpRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  SquareArrowOutUpRight,
+} from "lucide-react";
 import Link from "next/link";
 import Tooltip from "@/components/ui/common/Tooltip";
 import {
@@ -198,28 +203,48 @@ export default function CommodityDashboard(props: Props) {
                   </div>
 
                   {/* Price List */}
-                  <div className="divide-y divide-gray-4 px-4 py-2 overflow-x-auto scrollbar-hide">
-                    {activeCommodityPriceData.map((item, idx) => {
-                      return (
-                        <div
-                          key={idx}
-                          className="flex justify-between items-center py-3"
-                        >
-                          <span className="w-1/3 mob-sm:text-sm text-black-2 truncate">
-                            {item.ProductName}
-                          </span>
-                          <div className="flex gap-1 md:gap-4 justify-start truncate">
-                            <span className="flex-1 mob-md:text-sm mob-sm:w-1/2 text-right text-black-1">
+                  <div className="overflow-x-auto scrollbar-hide px-4 py-2">
+                    <div className="divide-y divide-gray-4 min-w-max ">
+                      {activeCommodityPriceData.map((item, idx) => {
+                        const trend = Number(item.cal_value);
+                        const trendIcon =
+                          trend === 0 ? (
+                            "N/A"
+                          ) : trend > 0 ? (
+                            <ArrowDown size={15} color="red" />
+                          ) : (
+                            <ArrowUp size={12} color="green" />
+                          );
+
+                        return (
+                          <div
+                            key={idx}
+                            className="flex gap-2 items-center py-3 text-right min-w-max text-black-2 text-sm"
+                          >
+                            <span className="flex-shrink-0 flex-grow-1 flex truncate text-base text-left">
+                              {item.ProductName}
+                            </span>
+                            <span className="flex-shrink-0 w-14 flex justify-center whitespace-nowrap">
+                              <span className="flex justify-center w-1/2">
+                                {trendIcon}
+                              </span>
+                            </span>
+                            <span className="flex-shrink-0 w-20 text-right text-black-1 text-base whitespace-nowrap">
                               {(item.price_index[0]?.NewPrice ?? 0).toFixed(2)}
                             </span>
-                            <span className="text-black-2 text-sm">USD/MT</span>
-                            <span className="text-black-2 text-sm">
-                              {item.Region}
+                            <span className=" flex-shrink-0 w-20 text-right whitespace-nowrap">
+                              {item.Unit || "N/A"}
+                            </span>
+                            <span className="flex-shrink-0 w-20 text-center whitespace-nowrap">
+                              {item.Region || "N/A"}
+                            </span>
+                            <span className="flex-shrink-0 w-20 whitespace-nowrap text-center">
+                              {item.Incoterm || "N/A"}
                             </span>
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               )}
@@ -292,17 +317,17 @@ export default function CommodityDashboard(props: Props) {
                       return (
                         <div
                           key={i}
-                          className="flex justify-between items-center py-3 w-full"
+                          className="flex justify-between gap-2 items-center py-3 w-full"
                         >
-                          <span className="truncate w-3/5 mob-md:w-3/5 text-sm text-black-2">
+                          <span className="truncate w-full text-sm text-black-2">
                             {report.name}
                           </span>
                           <Link
                             href={`/${urlPrefix}/${report.Url}`}
-                            className="text-purple-2 flex items-center gap-1 hover:underline text-sm"
+                            className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px]"
                           >
                             <span>View</span>
-                            <span className="bg-purple-2 rounded-full p-[3px_3px]">
+                            <span>
                               <ArrowUpRight size={18} color={"#fff"} />
                             </span>
                           </Link>
@@ -331,29 +356,29 @@ export default function CommodityDashboard(props: Props) {
     viewBox="0 0 92 20"
     fill="none"
     >
-        <path
-          d="M0.5 18.75L11 7.25L19 18.75L26.5 10.25H32.5H37L48.5 7.25L61.5 4.75L71.5 10.25L91 1.25"
-          stroke="#32C08B"
-        />
-      </svg>
+    <path
+    d="M0.5 18.75L11 7.25L19 18.75L26.5 10.25H32.5H37L48.5 7.25L61.5 4.75L71.5 10.25L91 1.25"
+    stroke="#32C08B"
+    />
+    </svg>
     </div>
   ) : (
     <div className="w-[117px] h-[25px]">
     <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="92"
-        height="20"
-        viewBox="0 0 92 20"
-        fill="none"
-        >
-        <path
-        d="M91.5 18.75L81 7.25L73 18.75L65.5 10.25H59.5H55L43.5 7.25L30.5 4.75L20.5 10.25L1 1.25"
-        stroke="#E40004"
-        />
-        </svg>
-        </div>
-      )}
-      </span> */
+    xmlns="http://www.w3.org/2000/svg"
+    width="92"
+    height="20"
+    viewBox="0 0 92 20"
+    fill="none"
+    >
+    <path
+    d="M91.5 18.75L81 7.25L73 18.75L65.5 10.25H59.5H55L43.5 7.25L30.5 4.75L20.5 10.25L1 1.25"
+    stroke="#E40004"
+    />
+    </svg>
+    </div>
+  )}
+  </span> */
 }
 // const commodityTabs = ["Metal", "Energy", "Chemical", "Sustainability"];
 // const reportTabs = [
@@ -373,3 +398,26 @@ export default function CommodityDashboard(props: Props) {
 // const reportData = new Array(5).fill(
 //   "Barium Nitrate Production Cost Breakup from Barium Carbonate"
 // );
+
+{
+  /* <span className="w-max whitespace-nowrap text-left mob-sm:text-sm text-black-2"> */
+}
+{
+  /* <span className="w-max flex justify-end mob-sm:text-sm text-black-2"> */
+}
+{
+  /* <span className="mob-md:text-sm text-black-1"> */
+}
+{
+  /* <span className=" text-black-2 text-sm"> */
+}
+{
+  /* <span className="text-black-2 text-sm"> */
+}
+{
+  /* <span className=" text-black-2 text-sm whitespace-nowrap"> */
+}
+{
+  /* <div className="flex gap-1 md:gap-4 justify-start truncate">
+  </div> */
+}
