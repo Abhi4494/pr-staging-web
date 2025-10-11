@@ -5,6 +5,7 @@ export type UrlParams = {
 };
 
 export type Children = React.ReactNode;
+export type REF<T = unknown> = React.RefObject<T>;
 
 // If T is unknown, fallback to string; otherwise keep T
 

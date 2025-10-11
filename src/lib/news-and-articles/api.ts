@@ -26,6 +26,11 @@ export async function fetchNewsAndArticles(
       }
     );
 
+    if (signal?.aborted) {
+      console.log("API request was aborted.");
+      return { statusCode: 0, message: "Request Aborted", err: signal.aborted }; // Custom response on abort
+    }
+
     if (response.status !== 200) {
       throw new Error("API Error");
     }

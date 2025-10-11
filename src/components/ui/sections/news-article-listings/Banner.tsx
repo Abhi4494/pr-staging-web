@@ -1,66 +1,61 @@
 "use client";
-import React, { useRef, useState, useEffect } from "react";
+import React, {
+  Dispatch,
+  SetStateAction,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay } from "swiper/modules";
+import { Navigation, Pagination, Scrollbar } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-import type { Swiper as SwiperType } from "swiper";
 import type { SwiperRef } from "swiper/react";
+import { useSearch } from "../../common/new_context_providers/SearchContext";
+import { loadIndustries } from "@/utils/api.helpers";
+import { Industry } from "../industrial-products-covered/BrowseIndustry";
+import { REF } from "@/types";
 
-const Banner = () => {
+type Props = {
+  newsListRef: REF<HTMLDivElement | null>;
+  categories?: Industry[];
+  setCategories?: Dispatch<SetStateAction<Industry[] | undefined>>;
+  activeCategory?: Industry;
+  setActiveCategory?: Dispatch<SetStateAction<Industry | undefined>>;
+};
+
+const Banner = (props: Props) => {
+  const { categories, setCategories, setActiveCategory, newsListRef } = props;
+  const { searchTerm, handleEventSearchChange } = useSearch();
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const swiperRef = useRef<SwiperRef | null>(null);
-  const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
 
-  // Define the buttons for the swiper slides.
-  const buttons = [
-    "All",
-    "Chemicals",
-    "Food and Beverages",
-    "Healthcare",
-    "Flavours and Fragrances",
-    "Agriculture",
-    "Packaging",
-    "Energy, Metals and Minerals",
-    "Industrial Specialties",
-    "Water Treatment",
-  ];
-
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  // Handle the click for the previous button.
-  const prevRef = useRef<HTMLButtonElement | null>(null);
-  const nextRef = useRef<HTMLButtonElement | null>(null);
-
-  // Function to navigate to a specific slide based on index
-  function goToSlide(index: number): void {
-    if (swiperInstance) {
-      swiperInstance.slideTo(index);
+  const handleScrollToNewsList = () => {
+    if (newsListRef && newsListRef.current) {
+      newsListRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     }
-  }
+  };
 
-  // This function will handle the prev and next buttons.
-  function goToPreviousSlide() {
-    if (swiperInstance) {
-      swiperInstance.slidePrev();
+  const handleSlideClick = (index: number, category: Industry) => {
+    setActiveIndex(Number(index));
+    setActiveCategory?.(category);
+    if (swiperRef.current) {
+      swiperRef.current.swiper.slideToLoop(index); // Move clicked slide to the leftmost
     }
-  }
+    handleScrollToNewsList();
+  };
 
-  function goToNextSlide() {
-    if (swiperInstance) {
-      swiperInstance.slideNext();
-    }
-  }
   useEffect(() => {
-    // Ensure that swiper instance is properly initialized
-    if (swiperRef.current && swiperRef.current.swiper) {
-      setSwiperInstance(swiperRef.current.swiper);
-    }
+    loadIndustries().then((res) => setCategories?.(res));
   }, []);
 
   return (
-    <div className="xl:h-74 lg:h-70 md:h-66">
+    <div className={`xl:h-74 lg:h-70 md:h-66`}>
       <section className="w-full md:absolute news-banner-main bg-top-center bg-cover bg-no-repeat md:min-h-[380px]  lg:min-h-[412px] xl:min-h-[480px] stn-pad-x py-[25px] md:py-[50px] space-y text-white">
         <div className="lg:mb-10 mb-4">
           <div className="flex  flex-col md:flex-row justify-between items-center">
@@ -69,10 +64,15 @@ const Banner = () => {
             <div className="flex justify-center md:justify-normal rounded-xl flex-wrap p-1 lg:max-w-lg bg-black/10">
               <input
                 type="text"
+                value={searchTerm}
+                onChange={handleEventSearchChange}
                 placeholder="Search for Headlines"
                 className="flex-grow px-4 py-3  rounded-l-lg text-base text-white placeholder-white focus:outline-none"
               />
-              <button className="bg-white/20 px-8 py-3 mt-3 md:mt-0 rounded-xl text-white font-medium hover:bg-white hover:text-purple-1  transition-all">
+              <button
+                onClick={handleScrollToNewsList}
+                className="bg-white/20 px-8 py-3 mt-3 md:mt-0 rounded-xl text-white font-medium hover:bg-white hover:text-purple-1  transition-all"
+              >
                 Search
               </button>
             </div>
@@ -87,85 +87,138 @@ const Banner = () => {
           </div>
         </div>
 
-        <div className="swiper-effect">
-          <div className="">
-            {/* Custom Pagination with Arrow Icons */}
-            <div className="flex items-center  space-x-4 mb-4">
-              <button
-                ref={prevRef}
-                onClick={goToPreviousSlide}
-                className="p-3 bg-white/20 text-white rounded-md transition-colors duration-200 hover:bg-white/20"
-                aria-label="Previous Slide"
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </button>
-              <button
-                ref={nextRef}
-                onClick={goToNextSlide}
-                className="p-3 bg-white/20 text-white rounded-md transition-colors duration-200 hover:bg-white/20"
-                aria-label="Next Slide"
-              >
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            </div>
+        {categories && categories.length > 0 && (
+          <div className="swiper-effect">
+            <div className="">
+              {/* Custom Pagination with Arrow Icons */}
+              <div className="flex items-center  space-x-4 mb-4">
+                <button
+                  className="newsAndarticles-banner-prev-btn p-3 bg-white/20 text-white rounded-md transition-colors duration-200 hover:bg-white/20"
+                  aria-label="Previous Slide"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                </button>
+                <button
+                  className="newsAndarticles-banner-next-btn p-3 bg-white/20 text-white rounded-md transition-colors duration-200 hover:bg-white/20"
+                  aria-label="Next Slide"
+                >
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
 
-            {/* Swiper Container */}
-            <div className="swiper-effect">
-              <Swiper
-                modules={[Navigation, Autoplay]}
-                ref={swiperRef}
-                onSwiper={(swiper) => {
-                  setSwiperInstance(swiper);
-                }}
-                onSlideChange={(swiper) => {
-                  setActiveIndex(swiper.realIndex);
-                }}
-                spaceBetween={10}
-                // slidesPerView={2}
-                breakpoints={{
-                  640: {
-                    slidesPerView: 1,
-                    // spaceBetween: 10,
-                  },
-                  768: {
-                    slidesPerView: 2,
-                    // spaceBetween: 10,
-                  },
-                  1024: {
-                    slidesPerView: 3,
-                    spaceBetween: 10,
-                  },
-                  1280: {
-                    slidesPerView: 5,
-                    spaceBetween: 10,
-                  },
-                }}
-                loop={false}
-                autoplay={true}
-                pagination={false}
-                navigation={false}
-              >
-                {buttons.map((buttonText, index) => (
-                  <SwiperSlide key={index}>
-                    <button
-                      onClick={() => goToSlide(index)}
-                      className={`flex items-center justify-center w-[245px] px-2 py-3 rounded-lg text-base font-normal transition-colors duration-300 ${
-                        activeIndex === index
-                          ? "bg-white text-purple-2"
-                          : "bg-black/10 text-white hover:bg-black/20"
-                      }`}
-                    >
-                      {buttonText}
-                    </button>
-                  </SwiperSlide>
-                ))}
-              </Swiper>
+              {/* Swiper Container */}
+              <div className="swiper-effect">
+                <Swiper
+                  ref={swiperRef}
+                  spaceBetween={10}
+                  slidesPerView={1.2}
+                  breakpoints={{
+                    0: {
+                      slidesPerView: 1.2,
+                      // spaceBetween: 10,
+                    },
+                    640: {
+                      slidesPerView: 1.2,
+                      // spaceBetween: 10,
+                    },
+                    768: {
+                      slidesPerView: 2,
+                      // spaceBetween: 10,
+                    },
+                    1024: {
+                      slidesPerView: 3,
+                      spaceBetween: 10,
+                    },
+                    1280: {
+                      slidesPerView: 4,
+                      spaceBetween: 10,
+                    },
+                  }}
+                  loop={true}
+                  pagination={false}
+                  navigation={{
+                    nextEl: ".newsAndarticles-banner-next-btn",
+                    prevEl: ".newsAndarticles-banner-prev-btn",
+                  }}
+                  modules={[Navigation, Pagination, Scrollbar]}
+                >
+                  {categories.map((category, index) => (
+                    <SwiperSlide key={index}>
+                      <button
+                        onClick={() => handleSlideClick(index, category)}
+                        // onClick={() => goToSlide(index)}
+                        className={`flex items-center w-[205px] md:w-auto md:min-w-[245px] h-[72px] md:h-auto px-2 py-3 rounded-lg text-base font-normal transition-colors transition-transform duration-300 ${
+                          activeIndex === index
+                            ? "bg-white text-purple-2 justify-center"
+                            : "bg-black/10 text-white hover:bg-black/20 justify-start md:justify-center text-left md:text-center"
+                        }`}
+                      >
+                        {category.name}
+                      </button>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </section>
     </div>
   );
 };
 
 export default Banner;
+
+// const swiperRef = useRef<SwiperRef | null>(null);
+// const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
+
+// ref={swiperRef}
+// onSwiper={(swiper) => {
+//   setSwiperInstance(swiper);
+// }}
+// onSlideChange={(swiper) => {
+//   setActiveIndex(swiper.realIndex);
+// }}
+// // Handle the click for the previous button.
+// const prevRef = useRef<HTMLButtonElement | null>(null);
+// const nextRef = useRef<HTMLButtonElement | null>(null);
+
+// Function to navigate to a specific slide based on index
+// function goToSlide(index: number): void {
+//   if (swiperInstance) {
+//     swiperInstance.slideTo(index);
+//   }
+// }
+
+// This function will handle the prev and next buttons.
+// function goToPreviousSlide() {
+//   if (swiperInstance) {
+//     swiperInstance.slidePrev();
+//   }
+// }
+
+// function goToNextSlide() {
+//   if (swiperInstance) {
+//     swiperInstance.slideNext();
+//   }
+// }
+// useEffect(() => {
+//   // Ensure that swiper instance is properly initialized
+//   if (swiperRef.current && swiperRef.current.swiper) {
+//     setSwiperInstance(swiperRef.current.swiper);
+//   }
+// }, []);
+
+// // Define the buttons for the swiper slides.
+// const buttons = [
+//   "All",
+//   "Chemicals",
+//   "Food and Beverages",
+//   "Healthcare",
+//   "Flavours and Fragrances",
+//   "Agriculture",
+//   "Packaging",
+//   "Energy, Metals and Minerals",
+//   "Industrial Specialties",
+//   "Water Treatment",
+// ];

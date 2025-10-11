@@ -6,7 +6,7 @@ export async function fetchBlogDetails(blogName: string) {
     return resp.data;
   } catch (err) {
     return {
-      statusCode: 200,
+      statusCode: 0,
       message: "Error fetching Blogs!!!",
       err: err,
     };
