@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 function Blog(blogContent: BlogContent) {
-  const { id, headline, content, date, blogBgImage, Url } = blogContent;
+  const { headline, content, date, blogBgImage, Url } = blogContent;
 
   // const backgroundImageStyle = blogBgImage
   //   ? {
@@ -53,7 +53,7 @@ function Blog(blogContent: BlogContent) {
           </div>
           <div className="flex flex-col pb-4 gap-2">
             <h4 className="font-semibold text-lg text-white">
-              {headline} {id ? `#${id}` : ""}
+              {headline}
             </h4>
             <p className="line-clamp-3 text-gray-1 opacity-80 ">{content}</p>
           </div>

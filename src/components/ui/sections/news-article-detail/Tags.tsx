@@ -1,27 +1,29 @@
 import React from "react";
+import { useNewsArticleProps } from "./NewsArticleDetailContainer";
 
-type Props = {
-  tags?: { id: string; name: string }[];
-};
+function Tags() {
+  const { tags: category } = useNewsArticleProps();
 
-function Tags({ tags }: Props) {
   return (
     <>
       <div className="p-4 border border-gray-4 rounded bg-white">
-        <h4 className="text-black-1 text-lg md:text-2xl capitalize font-semibold mb-5">Tags</h4>
-        <div className="flex flex-wrap gap-3">
-          {tags && tags.length > 0 ? (
-            tags.map((tag) => (
-              <div
-                key={tag.id}
-                className=" bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3"
-              >
-                #{tag.name}
+        <h4 className="text-black-1 text-lg md:text-2xl capitalize font-semibold mb-5">
+          Tags
+        </h4>
+        <div className="grid  md:grid-cols-2 gap-3">
+          {category.map((tag, index) => (
+            <div
+              key={index}
+              className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 whitespace-break-spaces"
+            >
+              <span className="block truncate">
+                #{tag.name.replace(/ /g, "").replace(/,/g, "")}
+              </span>
+              <div className="hidden absolute z-99 group-hover:inline-block p-2 bg-black text-white right-[50%] bottom-10 whitespace-nowrap">
+                {tag.name}
               </div>
-            ))
-          ) : (
-            <div>Loading...</div>
-          )}
+            </div>
+          ))}
         </div>
       </div>
     </>
@@ -29,3 +31,18 @@ function Tags({ tags }: Props) {
 }
 
 export default Tags;
+
+{
+  /* {tags && tags.length > 0 ? (
+  tags.map((tag) => (
+    <div
+      key={tag.id}
+      className=" bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3"
+    >
+      #{tag.name}
+    </div>
+  ))
+) : (
+  <div>Loading...</div>
+)} */
+}

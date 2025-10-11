@@ -77,3 +77,43 @@ export interface NewsArticle {
   BannerImage: string; // URL to the banner image (string type)
   PublishedDate: string; // The date the article was published (string type)
 }
+
+export interface Category {
+  CategoryName: string;
+  Url: string;
+}
+
+export interface Article {
+  ArticleID: string;
+  CategoryID: string;
+  SubCategoryID: string;
+  SubSubCategoryID: string;
+  ProductID: string;
+  ArticleType: number;
+  Title: string;
+  Url: string;
+  ShortDescription: string;
+  Description: string;
+  CardImage: string;
+  BannerImage: string;
+  AddedBy: string;
+  Source: string;
+  PublishedDate: string;
+  Status: number;
+  IsActive: boolean;
+  IsVisibleOnWebsite: boolean;
+  CanonicalUrl: string;
+  BreadCrumb: string;
+  MetaTags: string;
+  MetaKeywords: string;
+  MetaDescription: string;
+  MetaTitle: string;
+  IsFollow: boolean;
+  IsIndex: boolean;
+  IsValid: boolean;
+  OrgID: number;
+  CardAltTag: string;
+  BannerAltTag: string;
+  category: Category;
+  relatedNewsArticles: NewsArticle[];
+}

@@ -42,7 +42,7 @@ function ImageComp({
             // const target = e.target as HTMLImageElement;
             // target.src = fallbackSrc;
           }}
-          className={`${customImageClassName} ${defaultImageClassName}`}
+          className={`${customImageClassName} ${defaultImageClassName} `}
         />
       </div>
     </>

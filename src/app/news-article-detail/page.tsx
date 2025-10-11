@@ -1,105 +1,106 @@
 "use client";
-import Banner from '@/components/ui/sections/news-article-detail/Banner';
-import React from 'react'
+import Banner from "@/components/ui/sections/news-article-detail/Banner";
+import React from "react";
 import Icon from "@/components/svgs";
-import Tags from '@/components/ui/sections/news-article-detail/Tags';
-import RelatedBlogs from "@/components/ui/sections/news-article-detail/RelatedBlogs";
+// import Tags from "@/components/ui/sections/news-article-detail/Tags";
+// import RelatedBlogs from "@/components/ui/sections/news-article-detail/RecentArticles";
 import { Clock } from "lucide-react";
 import Image from "next/image";
 import ContactUs from "@/components/ui/sections/blog-detail/ContactUs";
-import Link from 'next/link';
-import { CheckCircle } from 'lucide-react';
-import OtherArticle from '@/components/ui/sections/news-article-detail/OtherArticle';
+import Link from "next/link";
+import { CheckCircle } from "lucide-react";
+import OtherArticle from "@/components/ui/sections/news-article-detail/RelatedArticle";
+import { notFound } from "next/navigation";
 
-const RELATEDBLOGS = [
-  {
-    id: 1,
-    headline: "Enhance user experience with personalized recommendations",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/news-article/blog-card.webp",
-    Url: "/blog/1",
-  },
-  {
-    id: 2,
-    headline: "Enhance user experience with personalized recommendations",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/news-article/blog-card.webp",
-    Url: "/blog/2",
-  },
-  {
-    id: 3,
-    headline: "Boost engagement through interactive surveys and polls",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/news-article/blog-card.webp",
-    Url: "/blog/3",
-  },
-  {
-    id: 4,
-    headline: "Streamline support with AI-driven chatbots",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/news-article/blog-card.webp",
-    Url: "/blog/4",
-  },
-];
+// const RELATEDBLOGS = [
+//   {
+//     id: 1,
+//     headline: "Enhance user experience with personalized recommendations",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/news-article/blog-card.webp",
+//     Url: "/blog/1",
+//   },
+//   {
+//     id: 2,
+//     headline: "Enhance user experience with personalized recommendations",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/news-article/blog-card.webp",
+//     Url: "/blog/2",
+//   },
+//   {
+//     id: 3,
+//     headline: "Boost engagement through interactive surveys and polls",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/news-article/blog-card.webp",
+//     Url: "/blog/3",
+//   },
+//   {
+//     id: 4,
+//     headline: "Streamline support with AI-driven chatbots",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/news-article/blog-card.webp",
+//     Url: "/blog/4",
+//   },
+// ];
 
-const TAGS = [
-  {
-    id: "1",
-    name: "Chemicals",
-  },
-  {
-    id: "2",
-    name: "FoodAndBeverages",
-  },
-  {
-    id: "3",
-    name: "Healthcare",
-  },
-  {
-    id: "4",
-    name: "FlavoursAndFragrances",
-  },
-  {
-    id: "5",
-    name: "Agriculture",
-  },
-  {
-    id: "6",
-    name: "Packaging",
-  },
-  {
-    id: "7",
-    name: "Energy",
-  },
-  {
-    id: "8",
-    name: "OperatingCosts",
-  },
-  {
-    id: "9",
-    name: "Gold",
-  },
-  {
-    id: "10",
-    name: "Machinery",
-  },
-  {
-    id: "11",
-    name: "Electronics",
-  },
-  {
-    id: "12",
-    name: "Durables",
-  },
-];
+// const TAGS = [
+//   {
+//     id: "1",
+//     name: "Chemicals",
+//   },
+//   {
+//     id: "2",
+//     name: "FoodAndBeverages",
+//   },
+//   {
+//     id: "3",
+//     name: "Healthcare",
+//   },
+//   {
+//     id: "4",
+//     name: "FlavoursAndFragrances",
+//   },
+//   {
+//     id: "5",
+//     name: "Agriculture",
+//   },
+//   {
+//     id: "6",
+//     name: "Packaging",
+//   },
+//   {
+//     id: "7",
+//     name: "Energy",
+//   },
+//   {
+//     id: "8",
+//     name: "OperatingCosts",
+//   },
+//   {
+//     id: "9",
+//     name: "Gold",
+//   },
+//   {
+//     id: "10",
+//     name: "Machinery",
+//   },
+//   {
+//     id: "11",
+//     name: "Electronics",
+//   },
+//   {
+//     id: "12",
+//     name: "Durables",
+//   },
+// ];
 
 const DUMMYBLOGDETAIL = {
   id: "1",
@@ -160,7 +161,6 @@ const features = [
   "Foster community with interactive social media features",
 ];
 
-
 const DUMMYARTICLECONTENT = (
   <>
     <div>
@@ -168,7 +168,6 @@ const DUMMYARTICLECONTENT = (
     </div>
   </>
 );
-
 
 const NewsArticleDetail = () => {
   // const formattedDate = new Date(DUMMYBLOGDETAIL.date).toLocaleDateString(
@@ -179,6 +178,11 @@ const NewsArticleDetail = () => {
   //     day: "numeric",
   //   }
   // );
+
+  if (true) {
+    notFound();
+  }
+
   return (
     <div>
       <div className="relative bg-gray-1">
@@ -186,7 +190,7 @@ const NewsArticleDetail = () => {
         <div className="stn-pad-x w-full relative z-11 ">
           <section className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
             <div className="col-span-full xl:col-span-8 lg:col-span-8 space-y-4 w-full shadow-[0px_8px_24px_rgba(149,157,165,0.2)] rounded bg-white p-3">
-              <div className='position-relative overflow-hidden'>
+              <div className="position-relative overflow-hidden">
                 <Image
                   src={DUMMYBLOGDETAIL.mainImage}
                   width={500}
@@ -196,7 +200,10 @@ const NewsArticleDetail = () => {
                 />
                 <div className="flex absolute top-7 left-16 items-center gap-2 bg-black/50 p-2 rounded-lg">
                   <Clock className="w-4 h-4 text-white" />
-                  <span className="block text-white text-sm"> Sep 15, 2024</span>
+                  <span className="block text-white text-sm">
+                    {" "}
+                    Sep 15, 2024
+                  </span>
                 </div>
               </div>
               <div className="flex  justify-between items-center">
@@ -224,15 +231,18 @@ const NewsArticleDetail = () => {
               </div>
               <div>{DUMMYARTICLECONTENT}</div>
               <div className="w-full flex items-center flex-wrap md:flex-nowrap  gap-6">
-                <p className="text-black font-medium text-lg">Read More About PVC Production Cost Reports</p>
-                <Link href="" className="text-blue-1 text-lg">Get Free Sample Copy in PDF</Link>
-
+                <p className="text-black font-medium text-lg">
+                  Read More About PVC Production Cost Reports
+                </p>
+                <Link href="" className="text-blue-1 text-lg">
+                  Get Free Sample Copy in PDF
+                </Link>
               </div>
             </div>
             <div className="col-span-full xl:col-span-4 lg:col-span-4">
               <div className="sticky top-0 space-y-4">
-                <RelatedBlogs relatedBlogs={RELATEDBLOGS} />
-                {TAGS && TAGS.length !== 0 && <Tags tags={TAGS} />}
+                {/* <RelatedBlogs relatedBlogs={RELATEDBLOGS} /> */}
+                {/* {TAGS && TAGS.length !== 0 && <Tags tags={TAGS} />} */}
                 <FeaturesList />
                 <ContactUs />
               </div>
@@ -246,7 +256,6 @@ const NewsArticleDetail = () => {
 };
 
 export default NewsArticleDetail;
-
 
 const FeaturesList = () => (
   <div className="p-4 border border-gray-4 rounded bg-white">
