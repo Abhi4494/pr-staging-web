@@ -18,10 +18,10 @@ import {
 } from "./NewsArticleStaticData";
 
 type Props = {
-  some: string;
+  some?: string;
 };
 
-const FeaturesList = (props: Props) => (
+const FeaturesList = () => (
   <div className="p-4 border border-gray-4 rounded bg-white">
     <ul className="space-y-4 main-lora">
       {features.map((feature, idx) => (
@@ -34,7 +34,8 @@ const FeaturesList = (props: Props) => (
   </div>
 );
 
-function NewsArticleDetailContainer() {
+function NewsArticleDetailContainer(props: Props) {
+  console.log(props);
   return (
     <>
       <div>

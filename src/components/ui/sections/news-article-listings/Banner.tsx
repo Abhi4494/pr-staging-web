@@ -19,7 +19,7 @@ import { Industry } from "../industrial-products-covered/BrowseIndustry";
 import { REF } from "@/types";
 
 type Props = {
-  newsListRef: REF<HTMLDivElement | null>;
+  newsListRef?: REF<HTMLDivElement | null>;
   categories?: Industry[];
   setCategories?: Dispatch<SetStateAction<Industry[] | undefined>>;
   activeCategory?: Industry;
