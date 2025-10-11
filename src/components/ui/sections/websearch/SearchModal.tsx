@@ -209,9 +209,17 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
       } else {
         setErrorMsg("No results found or failed to fetch data.");
       }
-    } catch (error) {
-      console.error("Error fetching search results:", error);
-      setErrorMsg("An error occurred while fetching the data.");
+    } catch (err) {
+      if (
+        typeof err === "object" &&
+        err !== null &&
+        "name" in err &&
+        (err as { name?: string }).name !== "AbortError"
+      ) {
+        console.error("Error fetching search results:", err);
+        setLoading(false);
+        setErrorMsg("An error occurred while fetching the data.");
+      }
     } finally {
       setLoading(false);
     }
