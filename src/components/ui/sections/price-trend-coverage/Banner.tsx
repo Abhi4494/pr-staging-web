@@ -3,7 +3,7 @@ import Banner from "../../common/CustomBanner";
 function PriceTrendCoverageBanner() {
   const breadcrumbsList = [
     { name: "Home", href: "/", isCurrent: false },
-    { name: "Industrial Products Covered", isCurrent: true },
+    { name: "Resource Center", isCurrent: true },
   ];
 
   return (

@@ -20,7 +20,7 @@ const Banner = ({ productName }: Props) => {
             />
             <BreadCrumb
               classes="text-gray-2/100"
-              href={"/"}
+              href={"/resource-center"}
               name="Resource Center"
             />
             <BreadCrumb name={productName??"Price trend Product Detail"} isCurrent={true} />
