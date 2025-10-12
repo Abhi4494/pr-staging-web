@@ -3,6 +3,10 @@ import prLocalClientApi from "../axios/prLocalClientApi";
 
 const APIFORMENDPOINTS = {
   pcrreport: "form/request-sample/pcr/report",
+  footernewsletter: "form/newsletter/subscribe",
+  contact: "form/contact-us-submit",
+  requestmrr: "form/request-sample/mrr",
+  requestpt:"form/request-sample/price-trend/product",
 };
 
 export async function fetchQuickFormAPI(

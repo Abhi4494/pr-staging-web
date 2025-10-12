@@ -73,7 +73,11 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
               {label === "Procurement Digital Tools" ? (
                 <Link className="block py-2 px-4" href={`/${item.link}`}>
                   <span className="nav-sub-item-1">{item.label}</span>
-                  <span className="nav-sub-item-2">{item.value ?? "1240"}</span>
+                  {item.value && (
+                    <span className="nav-sub-item-2">
+                      {item.value ?? "1240"}
+                    </span>
+                  )}
                 </Link>
               ) : (
                 <Link className="block py-2 px-4" href={`/${item.link}`}>

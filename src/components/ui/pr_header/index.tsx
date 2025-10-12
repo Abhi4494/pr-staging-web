@@ -20,12 +20,12 @@ function PR_Header(props: Props) {
         {
           label: "Plant Project Report",
           link: "mcr",
-          value: headerValues.total_mrr_reports?.toString(),
+          value: (headerValues.total_mrr_reports || "").toString(),
         },
         {
           label: "Dashboard & Subscription",
           link: "/procurement-digital-tools",
-          value: headerValues.Subscriptions?.toString(),
+          value: (headerValues.Subscriptions || "").toString(),
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -36,12 +36,12 @@ function PR_Header(props: Props) {
           // link: "/procurement-digital-tools",
           // link: "pcr",
           link: "production-cost-report-store",
-          value: headerValues.total_pcr_reports?.toString(),
+          value: (headerValues.total_pcr_reports || "").toString(),
         },
         {
           label: "Price Trends",
           link: "price-trends",
-          value: headerValues.total_products?.toString(),
+          value: (headerValues.total_products || "").toString(),
         },
       ],
     },

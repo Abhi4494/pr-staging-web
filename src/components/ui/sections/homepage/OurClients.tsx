@@ -15,10 +15,6 @@ function OurClients() {
 
   const [clientLogos, setClientLogos] = React.useState<ClientLogos[]>([]);
 
-  // const response = React.use(fetchClientLogos());
-
-  // console.log(response);
-
   React.useEffect(() => {
     async function loadClientsLogos() {
       const response = await fetchClientLogos();

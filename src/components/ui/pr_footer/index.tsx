@@ -1,5 +1,6 @@
 "use client";
 
+import { fetchQuickFormAPI } from "@/lib/forms/api";
 import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,6 +10,8 @@ import { useState } from "react";
 function PR_Footer() {
   //   const [display, setDisplay] = useState();
   const [openAccr, setOpenAccr] = useState(0);
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const footerLinks = [
     {
@@ -132,6 +135,25 @@ function PR_Footer() {
     setOpenAccr((prev) => (prev === id ? 0 : id));
   }
 
+  async function handleEmailSubmission() {
+    setLoading(true);
+    try {
+      const response = await fetchQuickFormAPI("footernewsletter", { email });
+      if (response.statusCode === 200) {
+        alert("Subscribed successfully!");
+      } else {
+      }
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Some Error Occured!!! Try Again Later.";
+      alert(message);
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <footer className="main-footer">
       <div className="footer-form">
@@ -145,8 +167,23 @@ function PR_Footer() {
           <div className="form-area">
             <div>
               <div>
-                <input type="email" placeholder="Enter Email Address" />
-                <button>Subscribe</button>
+                <input
+                  type="email"
+                  placeholder="Enter Email Address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required={true}
+                />
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className={`w-full py-2 px-4 ${
+                    loading ? "animate-pulse" : ""
+                  } bg-blue-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:bg-gray-400`}
+                  onClick={handleEmailSubmission}
+                >
+                  {loading ? "Submitting..." : "Subscribe"}
+                </button>
               </div>
             </div>
           </div>

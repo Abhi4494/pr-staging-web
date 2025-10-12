@@ -30,26 +30,24 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const headerValues = {};
+  let headerValues = {};
   const counterReponse = await fetchCounterValues();
   if (
     typeof counterReponse !== "string" &&
     counterReponse.statusCode === 200 &&
     counterReponse.data
   ) {
-    // counterValues = counterValuesResp.data
-    Object.assign(headerValues, counterReponse.data);
+    headerValues = counterReponse.data
+    // Object.assign(headerValues, counterReponse.data as API_COUNTER_TYPE);
   }
-  
-  const isHeaderValuesAvailable = Object.values(headerValues).length > 0;
+
+  // const isHeaderValuesAvailable = Object.values(headerValues).length > 0;
 
   return (
     <html lang="en">
       <head></head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
-        {isHeaderValuesAvailable && (
-          <PR_Header headerValues={headerValues as API_COUNTER_TYPE} />
-        )}
+        <PR_Header headerValues={headerValues as API_COUNTER_TYPE} />
         <main className="space-y-[50px]">{children}</main>
         <PR_Footer />
       </body>

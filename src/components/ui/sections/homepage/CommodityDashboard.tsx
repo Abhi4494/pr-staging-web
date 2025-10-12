@@ -41,7 +41,9 @@ export default function CommodityDashboard(props: Props) {
   } = props;
   // console.log(commodityPriceDatabase, "wkjfdn");
   const isCommoditySectionPresent = commodityPriceDatabase.length > 0;
-  const isReportSectionPresent = true;
+  const isReportSectionPresent = Object.values(reportData).some(
+    (report) => report.length > 0
+  );
   const showSection = isCommoditySectionPresent || isReportSectionPresent;
   // / Create an array of refs using a single useRef outside of map
   const commodityRefs = useRef(
@@ -77,16 +79,16 @@ export default function CommodityDashboard(props: Props) {
     }
   );
   const [activeCommodityTab, setActiveCommodityTab] = useState(
-    commodityPriceDatabase[0].category
+    commodityPriceDatabase[0].category || null
   );
   const [activeCommodityPriceData, setActiveCommodityPriceData] = useState(
-    commodityPriceDatabase[0].ProductData
+    commodityPriceDatabase[0].ProductData || null
   );
   const [activeReportTab, setActiveReportTab] = useState(
-    reportList[0]?.reportTab
+    reportList[0]?.reportTab || null
   );
   const [activeReportList, setActiveReportList] = useState(
-    reportList[0]?.reportlist
+    reportList[0]?.reportlist || null
   );
 
   // Function to scroll the tab into view
@@ -120,8 +122,8 @@ export default function CommodityDashboard(props: Props) {
       }) ?? reportList[0];
 
     //Set Clicked Tab and Price Data
-    setActiveReportTab(newReportType?.reportTab);
-    setActiveReportList(newReportType?.reportlist);
+    setActiveReportTab(newReportType?.reportTab || null);
+    setActiveReportList(newReportType?.reportlist || null);
 
     // Scroll to the selected tab
     reportRefs.current[index].current?.scrollIntoView({
@@ -279,24 +281,28 @@ export default function CommodityDashboard(props: Props) {
                         {reportList.map((tab, index) => {
                           const isActiveTab =
                             tab?.reportTab.tabName === activeReportTab?.tabName;
+                          const isDataPresent =
+                            tab?.reportlist && tab?.reportlist.length > 0;
                           return (
-                            <button
-                              key={tab?.reportTab.index}
-                              ref={tab?.reportTab.ref}
-                              onClick={() =>
-                                handleReportTabClick(
-                                  tab?.reportTab.tabName as string,
-                                  index
-                                )
-                              }
-                              className={`text-sm px-4 desk-sm:px-2 mob-md:flex-1 py-1 rounded-[24px] border border-transparent ${
-                                isActiveTab
-                                  ? "text-white bg-purple-1 border-purple-1"
-                                  : "text-purple-1"
-                              }`}
-                            >
-                              {tab?.reportTab.tabName}
-                            </button>
+                            isDataPresent && (
+                              <button
+                                key={tab?.reportTab.index}
+                                ref={tab?.reportTab.ref}
+                                onClick={() =>
+                                  handleReportTabClick(
+                                    tab?.reportTab.tabName as string,
+                                    index
+                                  )
+                                }
+                                className={`text-sm px-4 desk-sm:px-2 mob-md:flex-1 py-1 rounded-[24px] border border-transparent ${
+                                  isActiveTab
+                                    ? "text-white bg-purple-1 border-purple-1"
+                                    : "text-purple-1"
+                                }`}
+                              >
+                                {tab?.reportTab.tabName}
+                              </button>
+                            )
                           );
                         })}
                       </div>
