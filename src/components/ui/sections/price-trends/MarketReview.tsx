@@ -30,10 +30,10 @@ const MarketReview = (props: Props) => {
       const trendIcon =
         Number(cal_value) === 0 ? (
           ""
-        ) : Number(cal_value) > 0 ? (
-          <ArrowDown size={15} color="red" />
+        ) : Number(cal_value) < 0 ? (
+          <ArrowDown size={15} color="var(--trend-up)" />
         ) : (
-          <ArrowUp size={12} color="green" />
+          <ArrowUp size={12} color="var(--trend-down)" />
         );
       const color =
         Number(cal_value) === 0 ? "" : Number(cal_value) > 0 ? "red" : "green";
