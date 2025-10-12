@@ -13,6 +13,8 @@ export async function generateMetadata({ params }: UrlParams) {
   };
   const { seoData } = resp;
 
+  if(seoData === undefined) return;
+
   return {
     title: seoData.MetaTitle,
     description: seoData.MetaDescription,

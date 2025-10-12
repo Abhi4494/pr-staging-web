@@ -41,7 +41,7 @@ const cardData = [
   {
     id: 1,
     name: "Basic",
-    price: "$2499",
+    price: "$0",
     features: [
       {
         id: 1,
@@ -143,8 +143,8 @@ const cardData = [
   {
     id: 2,
     name: "Premium",
-    price: "$3149",
-    oldPrice: "$3449",
+    price: "$0",
+    oldPrice: "$0",
     badge: "Most Popular",
     discount: "10% OFF",
     expires: "07-09-20",
@@ -249,8 +249,8 @@ const cardData = [
   {
     id: 3,
     name: "Enterprise",
-    price: "$4079",
-    oldPrice: "$4779",
+    price: "$0",
+    oldPrice: "$0",
     discount: "15% OFF",
     expires: "04-25-20",
     features: [

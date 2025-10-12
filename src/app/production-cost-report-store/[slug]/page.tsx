@@ -13,6 +13,8 @@ import ProductOverview from "@/components/ui/sections/preseability-report/Produc
 import Report from "@/components/ui/sections/preseability-report/Report";
 import SectionLinks from "@/components/ui/sections/preseability-report/SectionLinks";
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
+import { notFound } from "next/navigation";
+import LoaderV3 from "@/components/ui/common/loader/LoaderV3";
 
 const seclinks = [
   {
@@ -57,6 +59,8 @@ function PreseabilityProductDetail({
   const [productDetails, setProductDetails] = React.useState<
     Record<string, unknown>
   >({});
+  const [validProduct, setValidProduct] = React.useState<boolean>(false);
+  const [loading, setLoading] = React.useState<boolean>(true);
 
   const howToOrderReportRef = React.useRef<HTMLElement | null>(null);
 
@@ -74,11 +78,44 @@ function PreseabilityProductDetail({
       url: slug,
     };
     async function loadProductDetails() {
+      setLoading(true);
       const resp = await fetchPostProductsDetail(bodyData);
-      setProductDetails(resp as Record<string, unknown>);
+      if (
+        resp &&
+        typeof resp === "object" &&
+        "status" in resp &&
+        resp.status !== 200
+      ) {
+        setValidProduct(false);
+        setProductDetails({});
+        setLoading(false);
+      } else {
+        if (resp && typeof resp === "object" && Object.keys(resp).length > 0) {
+          setProductDetails(resp as Record<string, unknown>);
+          setLoading(false);
+          setValidProduct(true);
+        } else {
+          setLoading(false);
+          setValidProduct(false);
+        }
+      }
     }
     loadProductDetails();
   }, [slug]);
+
+  if (loading) {
+    return (
+      <>
+        <div className="h-screen">
+          <LoaderV3 />
+        </div>
+      </>
+    );
+  }
+
+  if (!loading && !validProduct) {
+    notFound();
+  }
 
   return (
     <>

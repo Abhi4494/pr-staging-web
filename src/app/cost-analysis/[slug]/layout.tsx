@@ -8,6 +8,7 @@ import ReportUseCases from "@/components/ui/sections/report-sample/ReportUseCase
 import { fetchPostPricingDetails } from "@/lib/common/api";
 import React from "react";
 import ReportOverview from "@/components/ui/sections/report-sample/ReportOverview";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -20,6 +21,8 @@ export async function generateMetadata({ params }: UrlParams) {
   };
 
   const { seoData } = response;
+
+  if (seoData === undefined) return;
   // const
 
   return {
@@ -79,6 +82,15 @@ export default async function Layout({
       href: "requestsample",
     },
   ];
+
+  if (
+    typeof response === "object" &&
+    !("reportDetail" in response) &&
+    !("seoData" in response)
+  ) {
+    notFound();
+  }
+
   return (
     <>
       <div className="space-y-[50px] bg-gray-1 mb-[50px]">
