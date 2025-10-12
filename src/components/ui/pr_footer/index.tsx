@@ -81,7 +81,7 @@ function PR_Footer() {
         },
         {
           linkText: "Term Of Use",
-          link: "somelink",
+          link: "term-and-condition",
         },
         {
           linkText: "Contact Us",
@@ -116,7 +116,7 @@ function PR_Footer() {
 
         {
           linkText: "Resource Center",
-          link: "somelink",
+          link: "resource-center",
         },
 
         {

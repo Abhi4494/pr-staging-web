@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import React from 'react';
+import Link from 'next/link';
 
 const AuthenticReport = () => {
   return (
@@ -22,14 +23,14 @@ const AuthenticReport = () => {
         />
       </div>
 
-      <a
-        // href="/procurement-resource-product-coverage"
-        href="/price-trend-coverage"
+      <Link
+        // href="/product-coverage"
+        href="/resource-center"
         className="bg-purple-1 text-white relative px-4 py-6 xl:bottom-72 xl:px-12 xl:py-8 rounded-3xl flex items-center gap-2 hover:bg-purple-2 xl:text-[20px] text-base transition-colors"
       >
         View Procurement Resource Product Coverage
         <ArrowUpRight size={22} />
-      </a>
+      </Link>
     </section>
   );
 };
