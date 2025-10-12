@@ -61,17 +61,17 @@ const Banner = (props: Props) => {
           <div className="flex  flex-col md:flex-row justify-between items-center">
             <h1 className="stn-h1">News and Articles</h1>
 
-            <div className="flex justify-center md:justify-normal rounded-xl flex-wrap p-1 lg:max-w-lg bg-black/10">
+            <div className="flex justify-center md:justify-normal rounded-xl p-1 lg:max-w-lg bg-black/10">
               <input
                 type="text"
                 value={searchTerm}
                 onChange={handleEventSearchChange}
                 placeholder="Search for Headlines"
-                className="flex-grow px-4 py-3  rounded-l-lg text-base text-white placeholder-white focus:outline-none"
+                className="w-full px-4 py-3 rounded-l-lg text-base text-white placeholder-white focus:outline-none"
               />
               <button
                 onClick={handleScrollToNewsList}
-                className="bg-white/20 px-8 py-3 mt-3 md:mt-0 rounded-xl text-white font-medium hover:bg-white hover:text-purple-1  transition-all"
+                className="bg-white/20 px-4 md:px-8 py-3 mt-3 md:mt-0 rounded-xl text-white font-medium hover:bg-white hover:text-purple-1  transition-all"
               >
                 Search
               </button>

@@ -149,11 +149,11 @@ const ArticleCard = (props: Props) => {
   return (
     <section className=" py-[25px] md:py-[50px] space-y text-white">
       {latestNews && latestNews.length > 0 && (
-        <div className="relative flex xl:flex-row flex-col bg-white  p-4 gap-6 rounded-lg mb-6 ">
+        <div className="relative flex xl:flex-row flex-col bg-white p-4 gap-6 rounded-lg mb-6 tab-sm:shadow-sm">
           {/* {left-- row} */}
           {carouselNews.length > 0 && (
             <div className="relative xl:w-1/2  w-full">
-              <div className="custom-pagination-news z-2 absolute right-0 top-0 flex items-center justify-center space-x-2  rounded-full px-2 py-2"></div>
+              <div className="custom-pagination-news w-fit z-2 absolute right-0 top-0 flex items-center justify-center space-x-2  rounded-full px-2 py-2"></div>
               <Swiper
                 modules={[Navigation, Pagination, Autoplay]}
                 navigation={{
@@ -210,7 +210,7 @@ const ArticleCard = (props: Props) => {
                           </div>
                         </div>
 
-                        <div className="absolute left-0 bottom-0 p-6">
+                        <div className="absolute left-0 bottom-0 p-2 md:p-6">
                           <h2 className="text-white md:text-2xl text-lg leading-relaxed font-medium">
                             {news.Title}
                           </h2>
