@@ -1,0 +1,166 @@
+import { fetchQuickFormAPI } from "@/lib/forms/api";
+import { OBJECT } from "@/types";
+import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
+import FormV2 from "../../common/forms/v2/FormV2";
+import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
+
+function PriceTrenForm() {
+  const { id } = usePriceTrendProduct();
+
+  const fields = [
+    {
+      name: "fullName",
+      label: "Name",
+      apiField: "Name",
+      type: "text",
+      placeholder: "Full Name",
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Name is required" : null,
+      style: {
+        containerClass: "col-span-1",
+        labelClass: "block mb-1 text-white text-base font-light",
+        inputClass:
+          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      },
+    },
+    {
+      name: "contactNumber",
+      label: "Contact Number",
+      apiField: "PhoneNumber",
+      type: "phone",
+      placeholder: "Mobile",
+      value: "",
+      required: true,
+      countryCodeRequired: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Contact Number is required" : null,
+      style: {
+        containerClass: "col-span-1",
+        labelClass: "block mb-1 text-white text-base font-light",
+        inputClass:
+          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      },
+    },
+    {
+      name: "email",
+      label: "E-Mail",
+      apiField: "Email",
+      type: "email",
+      placeholder: "Business Email Id",
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      style: {
+        containerClass: "col-span-full",
+        labelClass: "block mb-1 text-white text-base font-light",
+        inputClass:
+          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      },
+    },
+    {
+      name: "message",
+      label: "Message",
+      apiField: "Message",
+      type: "textarea",
+      placeholder: "Mention Your Required Product And Region",
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Message is required" : null,
+      style: {
+        containerClass: "col-span-full",
+        labelClass: "block mb-1 text-white text-base font-light",
+        inputClass:
+          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+        rows: 4,
+      },
+    },
+  ];
+
+  const handleFormSubmit = async (body: OBJECT) => {
+    // Handle form submission
+    // cout(body, "Submitting form with body:");
+    body[`ProductId`] = String(id ?? 0);
+    await fetchQuickFormAPI("pcrreport", body);
+    // return response;
+  };
+  return (
+    <>
+      <FormProviderV2
+        fields={fields}
+        buttonText="Send Message"
+        apiEndpoint="/api/submit" // Update with your actual API endpoint
+        onSubmit={handleFormSubmit}
+        isCountryDataNeeded={true} // Indicate that this field is a phone input
+        style={{
+          gridCols: 2, // Single column for mobile, can be changed dynamically
+          gap: 4, // Gap between fields
+          SubmitbuttonClass:
+            "w-full bg-purple-1 hover:bg-purple-2 text-white py-2 px-4 rounded-md font-normal text-lg transition-all",
+        }}
+      >
+        <FormV2 />
+      </FormProviderV2>
+    </>
+  );
+}
+
+export default PriceTrenForm;
+
+{
+  /* <form className="space-y-4">
+  <div className="flex flex-col md:flex-row gap-4">
+    <div className="w-full md:w-1/2">
+      <label className="block mb-1 text-white text-base font-light">
+        Name
+      </label>
+      <input
+        type="text"
+        placeholder="Full Name"
+        className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
+      />
+    </div>
+    <div className="w-full md:w-1/2">
+      <label className="block mb-1 text-white text-base font-light">
+        Contact Number
+      </label>
+      <input
+        type="tel"
+        placeholder="Mobile"
+        className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label className="block mb-1 text-white text-base font-light">
+      E-Mail
+    </label>
+    <input
+      type="email"
+      placeholder="Business Email Id"
+      className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
+    />
+  </div>
+
+  <div>
+    <label className="block mb-1 text-white text-base font-light">
+      Message
+    </label>
+    <textarea
+      placeholder="Mention Your Required Product And Region"
+      className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
+    ></textarea>
+  </div>
+
+  <button
+    type="submit"
+    className="w-full bg-purple-1 text-white py-3 rounded-md hover:bg-purple-2 transition-all text-center text-base font-normal"
+  >
+    Send Message
+  </button>
+</form> */
+}

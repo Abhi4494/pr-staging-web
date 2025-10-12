@@ -8,6 +8,7 @@ import ProductOverview from "./ProductOverview";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import HistoricalPriceTrend from "./HistoricalPriceTrend";
 import RelatedReports from "./RelatedReports";
+import PriceTrenForm from "./PriceTrendForm";
 
 const HistoricalNav = () => {
   const { otherDescription, historicalPriceTrend } = usePriceTrendProduct();
@@ -224,7 +225,7 @@ const HistoricalNav = () => {
               backgroundSize: "cover",
             }}
           >
-            <div className="flex mx-auto max-w-7xl 2xl:max-w-7xl px-4 stn-pad-x items-center flex-col md:flex-row gap-12">
+            <div className="flex mx-auto max-w-7xl 2xl:max-w-7xl px-4 stn-pad-x items-center flex-col md:flex-row lg:gap-12">
               {/* LEFT SIDE */}
               <div className="relative w-full md:w-1/2   rounded-xl overflow-hidden min-h-[300px] sm:min-h-[auto] md:min-h-[auto]">
                 <div className="w-full p-3 md:p-4">
@@ -254,58 +255,7 @@ const HistoricalNav = () => {
                     We are just a text away
                   </p>
 
-                  <form className="space-y-4">
-                    <div className="flex flex-col md:flex-row gap-4">
-                      <div className="w-full md:w-1/2">
-                        <label className="block mb-1 text-white text-base font-light">
-                          Name
-                        </label>
-                        <input
-                          type="text"
-                          placeholder="Full Name"
-                          className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
-                        />
-                      </div>
-                      <div className="w-full md:w-1/2">
-                        <label className="block mb-1 text-white text-base font-light">
-                          Contact Number
-                        </label>
-                        <input
-                          type="tel"
-                          placeholder="Mobile"
-                          className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block mb-1 text-white text-base font-light">
-                        E-Mail
-                      </label>
-                      <input
-                        type="email"
-                        placeholder="Business Email Id"
-                        className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block mb-1 text-white text-base font-light">
-                        Message
-                      </label>
-                      <textarea
-                        placeholder="Mention Your Required Product And Region"
-                        className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
-                      ></textarea>
-                    </div>
-
-                    <button
-                      type="submit"
-                      className="w-full bg-purple-1 text-white py-3 rounded-md hover:bg-purple-2 transition-all text-center text-base font-normal"
-                    >
-                      Send Message
-                    </button>
-                  </form>
+                  <PriceTrenForm />
                 </div>
               </div>
             </div>
@@ -340,8 +290,8 @@ const HistoricalNav = () => {
                   },
                 ].map(({ region, phone, email }) => (
                   <div
-                    key={region}
-                    className="border border-gray-4 bg-white/70 backdrop-blur-[2px] rounded-md px-4 py-3 flex-1 min-w-[220px]"
+                  key={region}
+                  className="border border-gray-4 bg-white/70 backdrop-blur-[2px] rounded-md px-4 py-3 flex-1 min-w-[220px]"
                   >
                     <p className="text-purple-3 font-medium text-lg">
                       {region}
@@ -369,7 +319,7 @@ export default HistoricalNav;
   /* <div className="w-full  bg-gray-1 py-8 space-y-10">
         <div ref={sectionRefs[1]}>
           <div className="space-y-4 stn-pad-x">
-            {[
+          {[
               {
                 title: "Acetoin Price Trend",
                 subtitle: "for the Second Half of 2023",
@@ -396,78 +346,78 @@ export default HistoricalNav;
               },
             ].map((item, idx) => {
               const isOpen = openIndex === idx;
-
+              
               return (
                 <div
-                  key={idx}
-                  className={`relative border  border-gray-4 rounded-lg  overflow-hidden transition-all duration-300 ${
+                key={idx}
+                className={`relative border  border-gray-4 rounded-lg  overflow-hidden transition-all duration-300 ${
                     isOpen
-                      ? "bg-[#2B0064] text-white"
-                      : "bg-white border shadow-[1px_2px_4px_0px_rgba(235,239,255,1.00)] border-[#E7E7FB] text-[#2B0064]"
+                    ? "bg-[#2B0064] text-white"
+                    : "bg-white border shadow-[1px_2px_4px_0px_rgba(235,239,255,1.00)] border-[#E7E7FB] text-[#2B0064]"
                   }`}
-                >
-                  <Button
-                    onClick={() => setOpenIndex(isOpen ? -1 : idx)}
-                    classNames={`w-full text-left px-6 pt-3 pb-3  ${
-                      isOpen
-                        ? "bg-purple-dark-1 text-white"
-                        : "bg-white border-l-[10px] border-purple-dark-1 text-purple-dark-1"
-                    }`}
-                    label={
-                      <div className="w-full  flex items-center justify-between relative">
-                        <div>
-                          <h3 className="stn-h3 font-normal">{item.title}</h3>
-                          <p
-                            className={`text-base font-normal mt-1 ${
-                              isOpen ? "text-gray-5" : "text-black-3-1"
-                            }`}
-                          >
-                            {item.subtitle}
-                          </p>
-                        </div>
-
-                        <div className="absolute  right-0">
-                          {isOpen ? (
-                            <ChevronUp className="w-7 h-7 rounded-full border border-white stroke-white" />
-                          ) : (
-                            <ChevronDown className="w-7 rounded-full h-7 border border-dark-purple-1 stroke-dark-purple-1" />
-                          )}
-                        </div>
-                      </div>
-                    }
-                  />
-
-                  <div
-                    className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                      isOpen ? "max-h-[500px] py-6 px-6" : "max-h-0"
-                    } bg-white`}
                   >
-                    {Object.entries(item.content).map(([region, desc]) => (
-                      <div key={region} className="mb-4">
-                        <h4 className="md:text-3xl text-lg  font-normal text-purple-1">
-                          {region}
-                        </h4>
-                        <hr className="my-3 border-gray-200" />
-                        <p className="text-base md:text-lg text-black-2  leading-relaxed">
-                          {desc}
-                        </p>
-                      </div>
-                    ))}
+                  <Button
+                  onClick={() => setOpenIndex(isOpen ? -1 : idx)}
+                  classNames={`w-full text-left px-6 pt-3 pb-3  ${
+                    isOpen
+                    ? "bg-purple-dark-1 text-white"
+                    : "bg-white border-l-[10px] border-purple-dark-1 text-purple-dark-1"
+                  }`}
+                  label={
+                    <div className="w-full  flex items-center justify-between relative">
+                    <div>
+                    <h3 className="stn-h3 font-normal">{item.title}</h3>
+                    <p
+                    className={`text-base font-normal mt-1 ${
+                      isOpen ? "text-gray-5" : "text-black-3-1"
+                    }`}
+                    >
+                    {item.subtitle}
+                    </p>
+                    </div>
+                    
+                    <div className="absolute  right-0">
+                    {isOpen ? (
+                      <ChevronUp className="w-7 h-7 rounded-full border border-white stroke-white" />
+                    ) : (
+                      <ChevronDown className="w-7 rounded-full h-7 border border-dark-purple-1 stroke-dark-purple-1" />
+                    )}
+                    </div>
+                    </div>
+                  }
+                  />
+                  
+                  <div
+                  className={`transition-all duration-300 ease-in-out overflow-hidden ${
+                    isOpen ? "max-h-[500px] py-6 px-6" : "max-h-0"
+                  } bg-white`}
+                  >
+                  {Object.entries(item.content).map(([region, desc]) => (
+                    <div key={region} className="mb-4">
+                    <h4 className="md:text-3xl text-lg  font-normal text-purple-1">
+                    {region}
+                    </h4>
+                    <hr className="my-3 border-gray-200" />
+                    <p className="text-base md:text-lg text-black-2  leading-relaxed">
+                    {desc}
+                    </p>
+                    </div>
+                  ))}
                   </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div> */
-}
-
-{
-  /* <div ref={sectionRefs[2]}>
+                  </div>
+                );
+              })}
+              </div>
+              </div>
+              </div> */
+            }
+            
+            {
+              /* <div ref={sectionRefs[2]}>
   <div className=" bg-gray-4 stn-pad-x py-3">
     <h4 className=" px-4 text-lg md:text-4xl font-normal! text-purple-2 text-left border-l-2 border-purple-2">
-      {" "}
-      About Acetoin
+    {" "}
+    About Acetoin
     </h4>
   </div>
   <p className="my-6 stn-pad-x text-base md:text-lg text-black-2 leading-relaxed">
@@ -478,170 +428,170 @@ export default HistoricalNav;
     fermentation process to give the food products a creamy, sweet
     taste. In addition to this, it is also a central component of the
     pharmaceutical and chemical synthesis sector.
-  </p>
-
-  <div className="gradient-header-acetoin md:px-12 px-8 md:py-12 py-6">
+    </p>
+    
+    <div className="gradient-header-acetoin md:px-12 px-8 md:py-12 py-6">
     <div className="w-full mx-auto">
-      <h5 className="text-center md:text-3xl text-2xl  font-normal text-purple-2 mb-6">
-        Acetoin Product Detail
-      </h5>
-      <div className="rounded-2xl  md:p-10 p-6  bg-[rgba(255,255,255,0.5)]">
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-          <div>
-            <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
-              Hs Code
-            </div>
-            <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
-              29012400
-            </div>
-          </div>
-          <div>
-            <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
-              Chemical Formula
-            </div>
-            <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
-              C4H8O2
-            </div>
-          </div>
-          <div>
-            <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg main-lora  font-normal">
-              Cas Number
-            </div>
-            <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
-              513-86-0
-            </div>
-          </div>
-          <div>
-            <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
-              Molecular Weight
-            </div>
-            <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
-              88.104g/mol
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white border  border-gray-4 rounded-md py-4 px-6 mb-4 flex items-center flex-wrap gap-10">
-          <span className="font-semibold text-lg  block  md:w-[20%]">
-            Industrial Uses
-          </span>
+    <h5 className="text-center md:text-3xl text-2xl  font-normal text-purple-2 mb-6">
+    Acetoin Product Detail
+    </h5>
+    <div className="rounded-2xl  md:p-10 p-6  bg-[rgba(255,255,255,0.5)]">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+    <div>
+    <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
+    Hs Code
+    </div>
+    <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
+    29012400
+    </div>
+    </div>
+    <div>
+    <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
+    Chemical Formula
+    </div>
+    <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
+    C4H8O2
+    </div>
+    </div>
+    <div>
+    <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg main-lora  font-normal">
+    Cas Number
+    </div>
+    <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
+    513-86-0
+    </div>
+    </div>
+    <div>
+    <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
+    Molecular Weight
+    </div>
+    <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
+    88.104g/mol
+    </div>
+    </div>
+    </div>
+    
+    <div className="bg-white border  border-gray-4 rounded-md py-4 px-6 mb-4 flex items-center flex-wrap gap-10">
+    <span className="font-semibold text-lg  block  md:w-[20%]">
+    Industrial Uses
+    </span>
           <p className="md:text-lg text-base text-black-1 md:w-[70%] mt-1">
-            Food Flavoring, Microbial Fermentation, Pharmaceuticals,
-            Fragrance and Perfume industries, Beverage Production
+          Food Flavoring, Microbial Fermentation, Pharmaceuticals,
+          Fragrance and Perfume industries, Beverage Production
           </p>
-        </div>
-
-        <div className="bg-white border border-gray-4 rounded-md py-4 px-6 flex items-center flex-wrap gap-10">
+          </div>
+          
+          <div className="bg-white border border-gray-4 rounded-md py-4 px-6 flex items-center flex-wrap gap-10">
           <span className="font-semibold text-lg  block md:w-[20%]">
-            Supplier Database
+          Supplier Database
           </span>
           <p className="md:text-lg text-base text-black-1  md:w-[70%] mt-1">
-            Sinopec, Braskem, Shell Chemical, CNPC, BASF,
-            LyondellBasell, Ineos OandP
+          Sinopec, Braskem, Shell Chemical, CNPC, BASF,
+          LyondellBasell, Ineos OandP
           </p>
         </div>
       </div>
-    </div>
-
-    <div className="mt-4 pt-8 space-y-6">
+      </div>
+      
+      <div className="mt-4 pt-8 space-y-6">
       <h5 className="md:text-3xl text-2xl font-medium text-purple-1  mb-8">
-        Regions Countries Covered
+      Regions Countries Covered
       </h5>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-        {regions.map((region, index) => (
-          <div
-            key={index}
-            className="bg-white-50  rounded-lg  hover:shadow-lg transition-shadow duration-300"
-          >
-            <h3 className="text-xl rounded-t-lg  text-center bg-purple-2 text-white p-2 font-medium mb-2">
-              {region.name}
-            </h3>
-            <div className="list-disc py-2 px-4 leading-relaxed text-black-1 space-y-1">
-              {region.countries.map((country, countryIndex) => (
-                <span key={countryIndex}>
+      {regions.map((region, index) => (
+        <div
+        key={index}
+        className="bg-white-50  rounded-lg  hover:shadow-lg transition-shadow duration-300"
+        >
+        <h3 className="text-xl rounded-t-lg  text-center bg-purple-2 text-white p-2 font-medium mb-2">
+        {region.name}
+        </h3>
+        <div className="list-disc py-2 px-4 leading-relaxed text-black-1 space-y-1">
+        {region.countries.map((country, countryIndex) => (
+          <span key={countryIndex}>
                   {country}
                   {countryIndex < region.countries.length - 1 && ", "}
-                </span>
+                  </span>
+                ))}
+                </div>
+                </div>
               ))}
+              </div>
+              
+              <div className=" bg-white-50 p-6  rounded-lg  hover:shadow-lg transition-shadow duration-300">
+              <div className="space-y-2">
+              <p className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4">
+            <span className="text-black-1 main-lora font-medium text-xl  sm:text-xl mb-2 sm:mb-0 w-full sm:w-3/10">
+            Currency
+            </span>
+            <span className="text-black-2 text-base sm:text-lg  w-full sm:w-7/10">
+            US$ (Data can also be provided in local currency)
+            </span>
+            </p>
+            
+            <p className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4">
+            <span className="text-black-1 main-lora font-medium text-xl  sm:text-xl mb-2 sm:mb-0 w-full sm:w-3/10">
+            Supplier Database availability
+            </span>
+            <span className="text-black-2 text-base sm:text-lg  w-full sm:w-7/10">
+            Yes
+            </span>
+            </p>
+            
+            <p className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4">
+            <span className="text-black-1 main-lora font-medium text-xl  sm:text-xl mb-2 sm:mb-0 w-full sm:w-3/10">
+            Customize Scope
+            </span>
+            <span className="text-black-2 text-base sm:text-lg  w-full sm:w-7/10">
+            The report can be customized as per the requirements of
+            the customer
+            </span>
+            </p>
+            
+            <p className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
+            <span className="text-black-1 main-lora font-medium text-xl  sm:text-xl mb-2 sm:mb-0 w-full sm:w-3/10">
+            Post-Sale Analyst Support
+            </span>
+            <span className="text-black-2 text-base sm:text-lg  w-full sm:w-7/10">
+            360-degree analyst support after report delivery
+            </span>
+            </p>
             </div>
-          </div>
-        ))}
-      </div>
-
-      <div className=" bg-white-50 p-6  rounded-lg  hover:shadow-lg transition-shadow duration-300">
-        <div className="space-y-2">
-          <p className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4">
-            <span className="text-black-1 main-lora font-medium text-xl  sm:text-xl mb-2 sm:mb-0 w-full sm:w-3/10">
-              Currency
-            </span>
-            <span className="text-black-2 text-base sm:text-lg  w-full sm:w-7/10">
-              US$ (Data can also be provided in local currency)
-            </span>
-          </p>
-
-          <p className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4">
-            <span className="text-black-1 main-lora font-medium text-xl  sm:text-xl mb-2 sm:mb-0 w-full sm:w-3/10">
-              Supplier Database availability
-            </span>
-            <span className="text-black-2 text-base sm:text-lg  w-full sm:w-7/10">
-              Yes
-            </span>
-          </p>
-
-          <p className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4">
-            <span className="text-black-1 main-lora font-medium text-xl  sm:text-xl mb-2 sm:mb-0 w-full sm:w-3/10">
-              Customize Scope
-            </span>
-            <span className="text-black-2 text-base sm:text-lg  w-full sm:w-7/10">
-              The report can be customized as per the requirements of
-              the customer
-            </span>
-          </p>
-
-          <p className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
-            <span className="text-black-1 main-lora font-medium text-xl  sm:text-xl mb-2 sm:mb-0 w-full sm:w-3/10">
-              Post-Sale Analyst Support
-            </span>
-            <span className="text-black-2 text-base sm:text-lg  w-full sm:w-7/10">
-              360-degree analyst support after report delivery
-            </span>
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div> */
-}
-
-// <div ref={sectionRefs[5]}>
-//   <div className="main-order-report-sec stn-pad-x  py-10 bg-white">
-//     <h2 className="text-purple-1 font-light stn-h2  mb-8">
-//       Related Reports
-//     </h2>
-
-//     <div className="space-y-6">
-//       {/* Card 1 */}
-//       <div className="bg-white border border-gray-4 rounded-xl shadow-sm hover:shadow-md transition">
-//         <div className="pt-6 pl-6 bg-gradient-to-b from-white to-indigo-50 md:rounded-br-4xl w-full md:max-w-xl">
-//           <h3 className="md:text-2xl font-medium main-inter text-lg text-purple-1 pb-4">
-//             Indium Acetate Production Cost Report 2025
-//           </h3>
-//         </div>
-//         <div className="px-6 pb-6">
-//           <p className="text-black-1 my-4 text-base leading-relaxed">
-//             Acetoin prices are expected to be influenced by the trends
-//             in feedstock costs and the performance of industries that
-//             utilize this chemical. As market dynamics shift, these
-//             factors will play a crucial role in determining pricing
-//             strategies.
-//           </p>
-
-//           <div className="flex flex-col justify-end md:flex-row gap-3 mt-4 md:mt-0 shrink-0">
-//             <button className="flex  items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition">
-//               <Download className="h-5 w-5 mr-2" />
-//               Download Free Sample
-//             </button>
-//             <button className="bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition">
+            </div>
+            </div>
+            </div>
+            </div> */
+          }
+          
+          // <div ref={sectionRefs[5]}>
+          //   <div className="main-order-report-sec stn-pad-x  py-10 bg-white">
+          //     <h2 className="text-purple-1 font-light stn-h2  mb-8">
+          //       Related Reports
+          //     </h2>
+          
+          //     <div className="space-y-6">
+          //       {/* Card 1 */}
+          //       <div className="bg-white border border-gray-4 rounded-xl shadow-sm hover:shadow-md transition">
+          //         <div className="pt-6 pl-6 bg-gradient-to-b from-white to-indigo-50 md:rounded-br-4xl w-full md:max-w-xl">
+          //           <h3 className="md:text-2xl font-medium main-inter text-lg text-purple-1 pb-4">
+          //             Indium Acetate Production Cost Report 2025
+          //           </h3>
+          //         </div>
+          //         <div className="px-6 pb-6">
+          //           <p className="text-black-1 my-4 text-base leading-relaxed">
+          //             Acetoin prices are expected to be influenced by the trends
+          //             in feedstock costs and the performance of industries that
+          //             utilize this chemical. As market dynamics shift, these
+          //             factors will play a crucial role in determining pricing
+          //             strategies.
+          //           </p>
+          
+          //           <div className="flex flex-col justify-end md:flex-row gap-3 mt-4 md:mt-0 shrink-0">
+          //             <button className="flex  items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition">
+          //               <Download className="h-5 w-5 mr-2" />
+          //               Download Free Sample
+          //             </button>
+          //             <button className="bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition">
 //               View More
 //             </button>
 //           </div>
@@ -677,3 +627,56 @@ export default HistoricalNav;
 //     </div>
 //   </div>
 // </div>
+
+{/* <form className="space-y-4">
+  <div className="flex flex-col md:flex-row gap-4">
+    <div className="w-full md:w-1/2">
+      <label className="block mb-1 text-white text-base font-light">
+        Name
+      </label>
+      <input
+        type="text"
+        placeholder="Full Name"
+        className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
+      />
+    </div>
+    <div className="w-full md:w-1/2">
+      <label className="block mb-1 text-white text-base font-light">
+        Contact Number
+      </label>
+      <input
+        type="tel"
+        placeholder="Mobile"
+        className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label className="block mb-1 text-white text-base font-light">
+      E-Mail
+    </label>
+    <input
+      type="email"
+      placeholder="Business Email Id"
+      className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
+    />
+  </div>
+
+  <div>
+    <label className="block mb-1 text-white text-base font-light">
+      Message
+    </label>
+    <textarea
+      placeholder="Mention Your Required Product And Region"
+      className="w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40"
+    ></textarea>
+  </div>
+
+  <button
+    type="submit"
+    className="w-full bg-purple-1 text-white py-3 rounded-md hover:bg-purple-2 transition-all text-center text-base font-normal"
+  >
+    Send Message
+  </button>
+</form> */}
