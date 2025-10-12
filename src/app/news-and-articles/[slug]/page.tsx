@@ -6,6 +6,7 @@ import {
 } from "@/lib/news-and-articles/api";
 import { UrlParams } from "@/types";
 import { loadIndustries } from "@/utils/api.helpers";
+import { notFound } from "next/navigation";
 
 const NewsArticleDetail = async ({ params }: UrlParams) => {
   const { slug } = await params;
@@ -32,6 +33,8 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
   }
 
   const tags = await loadIndustries();
+
+  if(!article) notFound();
 
   return (
     <>

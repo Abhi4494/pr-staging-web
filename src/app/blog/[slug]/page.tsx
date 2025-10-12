@@ -12,82 +12,86 @@ import Comments, {
   Comment,
 } from "@/components/ui/sections/blog-detail/Comments";
 import OtherBlogs from "@/components/ui/sections/blog-detail/OtherBlogs";
-import { BlogContent } from "../../blog-listings/page";
+// import { BlogContent } from "../../blog-listings/page";
 import { fetchBlogDetails } from "@/lib/blog-detail/api";
 
 const blogCardGradient = "linear-gradient(90deg, #FFF 33.98%, #EAEEFE 83.54%)";
 const blogIdGradient = "linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%)";
 import "./style.css";
+import { Blog } from "@/interfaces";
+import ImageComp from "@/components/ui/common/defaults/ImageComp";
+import { loadIndustries } from "@/utils/api.helpers";
+import { notFound } from "next/navigation";
 
-const RELATEDBLOGS = [
-  {
-    id: 1,
-    headline: "Keep your customers in the loop with live chat",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-detail/right-image-1.webp",
-  },
-  {
-    id: 2,
-    headline: "Enhance user experience with personalized recommendations",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-detail/right-image-2.webp",
-  },
-  {
-    id: 3,
-    headline: "Boost engagement through interactive surveys and polls",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-detail/right-image-3.webp",
-  },
-  {
-    id: 4,
-    headline: "Streamline support with AI-driven chatbots",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-detail/right-image-4.webp",
-  },
-];
+// const RELATEDBLOGS = [
+//   {
+//     id: 1,
+//     headline: "Keep your customers in the loop with live chat",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/blog-detail/right-image-1.webp",
+//   },
+//   {
+//     id: 2,
+//     headline: "Enhance user experience with personalized recommendations",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/blog-detail/right-image-2.webp",
+//   },
+//   {
+//     id: 3,
+//     headline: "Boost engagement through interactive surveys and polls",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/blog-detail/right-image-3.webp",
+//   },
+//   {
+//     id: 4,
+//     headline: "Streamline support with AI-driven chatbots",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/blog-detail/right-image-4.webp",
+//   },
+// ];
 
-const OTHERBLOGS = [
-  {
-    id: 1,
-    headline: "Keep your customers in the loop with live chat",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-detail/right-image-1.webp",
-  },
-  {
-    id: 2,
-    headline: "Enhance user experience with personalized recommendations",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-detail/right-image-2.webp",
-  },
-  {
-    id: 3,
-    headline: "Boost engagement through interactive surveys and polls",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-detail/right-image-3.webp",
-  },
-  {
-    id: 4,
-    headline: "Streamline support with AI-driven chatbots",
-    content:
-      "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-detail/right-image-4.webp",
-  },
-];
+// const OTHERBLOGS = [
+//   {
+//     id: 1,
+//     headline: "Keep your customers in the loop with live chat",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/blog-detail/right-image-1.webp",
+//   },
+//   {
+//     id: 2,
+//     headline: "Enhance user experience with personalized recommendations",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/blog-detail/right-image-2.webp",
+//   },
+//   {
+//     id: 3,
+//     headline: "Boost engagement through interactive surveys and polls",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/blog-detail/right-image-3.webp",
+//   },
+//   {
+//     id: 4,
+//     headline: "Streamline support with AI-driven chatbots",
+//     content:
+//       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
+//     date: "2023-10-01",
+//     blogBgImage: "/blog-detail/right-image-4.webp",
+//   },
+// ];
 
 const TAGS = [
   {
@@ -281,15 +285,17 @@ const COMMENTS: Comment[] = [
   //   },
 ];
 
-function BLOGCONTENT({ content }: { content: string }) {
+function BLOGCONTENT({ content }: { content?: string }) {
   return (
     <>
-      <div className="blog-content">
-        <div
-          className="space-y-4"
-          dangerouslySetInnerHTML={{ __html: content }}
-        />
-      </div>
+      {!!content && (
+        <div className="blog-content">
+          <div
+            className="space-y-4"
+            dangerouslySetInnerHTML={{ __html: content }}
+          />
+        </div>
+      )}
     </>
   );
 }
@@ -299,35 +305,56 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   // console.log(slug,"slug")
 
+  let blogDetail: Blog | undefined = undefined;
+
   const response = await fetchBlogDetails(slug);
 
-  if (response.statusCode === 200) {
-    const blogDetail = response.data;
-    console.log(blogDetail, "ser");
+  if (response && response.statusCode === 200 && response.data) {
+    blogDetail = response.data;
+    // Object.assign(blogDetail, response.data);
+    // console.log(blogDetail, "ser");
   }
 
-  const formattedDate = new Date(DUMMYBLOGDETAIL.date).toLocaleDateString(
-    "en-US",
-    {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    }
-  );
+  const tags = await loadIndustries();
+
+  const formattedDate = new Date(
+    blogDetail?.PublishedDate || ""
+  ).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+
+  const relatedBlogs = blogDetail?.relatedBlogs || [];
+
+  const sideRelatedBlogs =
+    relatedBlogs.length > 4 ? relatedBlogs.slice(0, 4) : relatedBlogs;
+  const otherRelatedBlogs =
+    relatedBlogs.length > 4
+      ? [...relatedBlogs.slice(4, relatedBlogs.length), ...sideRelatedBlogs]
+      : relatedBlogs;
+
+  if (!blogDetail) notFound();
 
   return (
     <>
       <div className="relative">
-        <BlogDetailBanner image={DUMMYBLOGDETAIL.bannerImage} />
-        <div className="stn-pad-x w-full relative z-11 ">
+        <BlogDetailBanner
+          image={DUMMYBLOGDETAIL.bannerImage}
+          breadcrumb={blogDetail?.BreadCrumb}
+          h1Text={blogDetail?.BlogTitle}
+        />
+        <div className="stn-pad-x w-full relative z-11 mob-lg:mt-[25px]">
           <section className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
             <div className="col-span-full xl:col-span-8 lg:col-span-8 space-y-4 w-full">
-              <Image
-                src={DUMMYBLOGDETAIL.mainImage}
+              <ImageComp
+                // src={DUMMYBLOGDETAIL.mainImage}
+                src={blogDetail?.BannerImage || ""}
                 width={500}
                 height={500}
-                alt="Blog Detail Image"
+                alt={blogDetail?.BannerAltTag || ""}
                 className="w-full h-auto object-cover rounded"
+                defaultClassName="w-full h-full max-h-[300px]"
               />
               <div className="flex  justify-between items-center">
                 <div className="flex flex-col md:flex-row gap-4 md:divide-x divide-gray-5 text-black-1">
@@ -389,13 +416,13 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
               </div>
               {/* <div>{DUMMYBLOGCONTENT}</div> */}
               <div>
-                <BLOGCONTENT content={response.data.Description} />
+                <BLOGCONTENT content={blogDetail?.Description} />
               </div>
             </div>
             <div className="col-span-full xl:col-span-4 lg:col-span-4">
               <div className="sticky top-0 space-y-4">
-                <RelatedBlogs relatedBlogs={RELATEDBLOGS as BlogContent[]} />
-                {TAGS && TAGS.length !== 0 && <Tags tags={TAGS} />}
+                <RelatedBlogs relatedBlogs={sideRelatedBlogs} />
+                {TAGS && TAGS.length !== 0 && <Tags tags={tags} />}
                 <ContactUs />
               </div>
             </div>
@@ -445,7 +472,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
           </div>
           <LeaveAComment />
           <Comments comment={COMMENTS} />
-          <OtherBlogs blogs={OTHERBLOGS as BlogContent[]} />
+          <OtherBlogs blogs={otherRelatedBlogs} />
         </div>
       </div>
     </>

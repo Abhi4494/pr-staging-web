@@ -1,5 +1,6 @@
 "use client";
 
+import CustomPagination from "@/components/ui/common/CustomPagination";
 // import Error1 from "@/components/ui/common/error/Error1";
 import Loader1 from "@/components/ui/common/loader/Loader1";
 import BlogListingBanner from "@/components/ui/sections/blog-listings/Banner";
@@ -102,70 +103,37 @@ function BlogListing() {
   const [searchTerm, setSearchTerm] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [totalPages, setTotalPages] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(0);
   // const [allBlogs, setAllBlogs] = useState<BlogContent[]>([]);
   const [blogList, setBlogList] = useState<BlogContent[]>([]);
 
   const [isLoading, setIsloading] = useState(true);
   // const [error, setError] = useState("");
+  if (false) console.log(DUMMY_BLOGS);
 
   function handleSearchChange(value: string) {
     setSearchTerm(value);
-    // Filter the blog list based on the search term
-    // const startIndex = (page - 1) * pageSize;
-    // const endIndex = startIndex + pageSize;
-    // const filteredBlogs = allBlogs?.filter(
-    //   (blog) =>
-    //     blog.headline.toLowerCase().includes(value.toLowerCase())
-    // );
-    // // setBlogList(filteredBlogs.slice(0, pageSize));
-    // setTotalPages(Math.ceil((filteredBlogs?.length ?? 1 )/ pageSize));
-    // setBlogList(filteredBlogs?.slice(startIndex, endIndex));
-    // setPage(1); // Reset to first page on search
   }
 
   function handlePageChange(newPage: number) {
     setPage(newPage);
-    // Fetch new blog list based on the new page
-    // This is a placeholder; actual fetching logic would go here
-    // const filteredBlogs = allBlogs?.filter(
-    //   (blog) =>
-    //     blog.headline.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    //     ("#" + blog.id).includes(searchTerm.toLowerCase())
-    // );
-
-    // const startIndex = (newPage - 1) * pageSize;
-    // const endIndex = startIndex + pageSize;
-    // setBlogList(filteredBlogs?.slice(startIndex, endIndex));
   }
 
   function handlePageSizeChange(newSize: number) {
     setPageSize(newSize);
-    // const filteredBlogs = allBlogs?.filter(
-    //   (blog) =>
-    //     blog.headline.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    //     ("#" + blog.id).includes(searchTerm.toLowerCase())
-    // );
-    // // Adjust the current  page if it exceeds the new total pages
-    // const newTotalPages = Math.ceil((filteredBlogs?.length ?? 1) / newSize);
-    // setTotalPages(newTotalPages);
-    // setPage(1); // Reset to page 1
-    // // Fetch new blog list based on the new page size
-    // const startIndex = 0;
-    // const endIndex = startIndex + newSize;
-    // setBlogList(filteredBlogs?.slice(startIndex, endIndex));
   }
 
   React.useEffect(() => {
+    setIsloading(true);
     fetchBlogsList({
       page,
       limit: pageSize,
-      search_text: searchTerm
+      search_text: searchTerm,
     }).then((res) => {
       // setError("");
       if (res.statusCode === 200) {
         console.log(res, "res");
-        const { data, totalPages, } = res;
+        const { data, totalPages } = res;
         const convertedData = convertDataToBlogList(data);
         setIsloading(false);
         // setAllBlogs(convertedData);
@@ -173,9 +141,10 @@ function BlogListing() {
         setTotalPages(totalPages);
       } else {
         setIsloading(false);
-        setTotalPages(1);
+        setTotalPages(0);
         // setAllBlogs(DUMMY_BLOGS);
-        setBlogList(DUMMY_BLOGS.slice(0, DEFAULT_PAGE_SIZE));
+        // setBlogList(DUMMY_BLOGS.slice(0, DEFAULT_PAGE_SIZE));
+        setBlogList([]);
       }
     });
   }, [page, pageSize, searchTerm]);
@@ -197,7 +166,19 @@ function BlogListing() {
             handlePageSizeChange={handlePageSizeChange}
           />
         ) : (
-          <Loader1 />
+          <Loader1 className="h-[60vh] flex items-center justify-center" />
+        )}
+        {totalPages !== 0 && (
+          <div className="flex justify-center items-center py-4">
+            <CustomPagination
+              page={page || 1}
+              totalPages={totalPages || 1}
+              pageSize={pageSize || 6}
+              onPageChange={(newPage) => handlePageChange?.(newPage)}
+              onPageSizeChange={(newSize) => handlePageSizeChange?.(newSize)}
+              pageSizeOptions={[6, 9, 15, 30]}
+            />
+          </div>
         )}
       </div>
     </>

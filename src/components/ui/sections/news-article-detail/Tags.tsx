@@ -14,7 +14,7 @@ function Tags() {
           {category.map((tag, index) => (
             <div
               key={index}
-              className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 whitespace-break-spaces"
+              className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 overflow-hidden"
             >
               <span className="block truncate">
                 #{tag.name.replace(/ /g, "").replace(/,/g, "")}

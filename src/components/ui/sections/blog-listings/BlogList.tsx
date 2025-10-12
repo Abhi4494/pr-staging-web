@@ -1,6 +1,7 @@
 import { BlogContent } from "@/app/blog-listings/page";
-import CustomPagination from "../../common/CustomPagination";
+// import CustomPagination from "../../common/CustomPagination";
 import Blog from "./Blog";
+import NoSearchResults from "../../common/defaults/NoSearchResults";
 
 // const blogList = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -12,8 +13,8 @@ type Props = {
   handlePageChange?: (newPage: number) => void;
   handlePageSizeChange?: (newSize: number) => void;
 };
-
-function BlogList({ blogList, page, pageSize, totalPages, handlePageChange, handlePageSizeChange }: Props) {
+// page, pageSize, totalPages, handlePageChange, handlePageSizeChange
+function BlogList({ blogList }: Props) {
   // console.log(blogList,"blog")
   return (
     <>
@@ -33,20 +34,10 @@ function BlogList({ blogList, page, pageSize, totalPages, handlePageChange, hand
                 );
               })
             ) : (
-              <div className="col-span-full text-center text-gray-500">
-                No Blogs Available
+              <div className="h-[60vh] flex justify-center items-center col-span-full text-center text-gray-500">
+                <NoSearchResults placeholder="No Blogs Available"/>
               </div>
             )}
-          </div>
-          <div className="flex justify-center items-center py-4">
-            <CustomPagination
-              page={page || 1}
-              totalPages={totalPages || 1}
-              pageSize={pageSize || 6}
-              onPageChange={(newPage) => handlePageChange?.(newPage)}
-              onPageSizeChange={(newSize) => handlePageSizeChange?.(newSize)}
-              pageSizeOptions={[6, 9, 15, 30]}
-            />
           </div>
         </div>
       </section>
@@ -55,3 +46,14 @@ function BlogList({ blogList, page, pageSize, totalPages, handlePageChange, hand
 }
 
 export default BlogList;
+
+{/* <div className="flex justify-center items-center py-4">
+  <CustomPagination
+    page={page || 1}
+    totalPages={totalPages || 1}
+    pageSize={pageSize || 6}
+    onPageChange={(newPage) => handlePageChange?.(newPage)}
+    onPageSizeChange={(newSize) => handlePageSizeChange?.(newSize)}
+    pageSizeOptions={[6, 9, 15, 30]}
+  />
+</div> */}

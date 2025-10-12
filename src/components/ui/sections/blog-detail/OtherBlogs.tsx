@@ -1,7 +1,7 @@
 "use client";
 
-import { BlogContent } from "@/app/blog-listings/page";
-import Image from "next/image";
+// import { BlogContent } from "@/app/blog-listings/page";
+// import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css/autoplay";
@@ -10,8 +10,14 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { RelatedBlog } from "@/interfaces";
+import Link from "next/link";
+import ImageComp from "../../common/defaults/ImageComp";
 
-function OtherBlogs({ blogs }: { blogs: BlogContent[] }) {
+function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
+
+  if (!blogs) return null;
+
   return (
     <>
       <div className="container p-5 bg-gray-1 rounded-lg mb-[50px]">
@@ -67,27 +73,26 @@ function OtherBlogs({ blogs }: { blogs: BlogContent[] }) {
           }}
           modules={[Navigation, Pagination, Autoplay]}
         >
-          {new Array(8)
-            .fill(blogs)
-            .flat()
-            .map((blog, index) => (
-              <SwiperSlide key={index}>
-                <div>
-                  <div className="rounded border border-gray-4">
-                    <Image
-                      src={blog.blogBgImage}
-                      width={500}
-                      height={500}
-                      alt={blog.headline}
-                      className="w-full h-full rounded"
-                    />
-                  </div>
-                  <div className="py-4">
-                    <h5 className="text-lg text-purple-2">{blog.headline}</h5>
-                  </div>
+          {blogs.map((blog, index) => (
+            <SwiperSlide key={index}>
+              <Link href={blog.Url} className="group">
+                <div className="rounded border border-gray-4">
+                  <ImageComp
+                    src={blog.CardImage}
+                    width={500}
+                    height={500}
+                    alt={blog.Title}
+                    className="w-full h-full rounded"
+                  />
                 </div>
-              </SwiperSlide>
-            ))}
+                <div className="py-4">
+                  <h5 className="text-lg text-purple-2 group-hover:underline line-clamp-2">
+                    {blog.Title}
+                  </h5>
+                </div>
+              </Link>
+            </SwiperSlide>
+          ))}
         </Swiper>
       </div>
     </>

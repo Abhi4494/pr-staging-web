@@ -117,3 +117,47 @@ export interface Article {
   category: Category;
   relatedNewsArticles: NewsArticle[];
 }
+
+
+export interface RelatedBlog {
+  BlogID: string;
+  Title: string;
+  Url: string;
+  ShortDescription: string;
+  CardImage: string;
+  BannerImage: string;
+  PublishedDate: string;
+}
+
+export interface Blog {
+  BlogID: string;
+  CategoryID: string;
+  SubCategoryID: string;
+  SubSubCategoryID: string;
+  ProductID: string;
+  BlogTitle: string;
+  BlogUrl: string;
+  ShortDescription: string;
+  Description: string; // You might want to use a type like 'string' or 'TrustedHtml' if you expect it to contain HTML content.
+  CardImage: string;
+  BannerImage: string;
+  AddedBy: string;
+  PublishedDate: string;
+  BlogStatus: number;
+  IsActive: boolean;
+  IsVisibleOnWebsite: boolean;
+  CanonicalUrl: string;
+  BreadCrumb: string;
+  MetaTags: string;
+  MetaKeywords: string;
+  MetaDescription: string;
+  MetaTitle: string;
+  IsFollow: boolean;
+  IsIndex: boolean;
+  IsValid: boolean;
+  OrgID: number;
+  BannerAltTag: string;
+  CardAltTag: string;
+  category: Category;
+  relatedBlogs: RelatedBlog[];
+}
