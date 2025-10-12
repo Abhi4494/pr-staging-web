@@ -25,7 +25,7 @@ function Tags({ tags }: Props) {
               <span className="block truncate">
                 #{tag.name.replace(/ /g, "").replace(/,/g, "")}
               </span>
-              <div className="hidden absolute z-99 group-hover:inline-block p-2 bg-black text-white right-[50%] bottom-10 whitespace-nowrap">
+              <div className="hidden absolute z-99 group-hover:hidden p-2 bg-black text-white right-[50%] bottom-10 whitespace-nowrap">
                 {tag.name}
               </div>
             </div>

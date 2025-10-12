@@ -29,7 +29,7 @@ const FormV2: React.FC = () => {
     return (
       <>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className={`grid grid-cols-${gridCols} gap-${gap}`}>
+          <div className={`grid grid-cols-1 md:grid-cols-${gridCols} gap-${gap}`}>
             {fields.map((field) => {
               const {
                 containerClass,

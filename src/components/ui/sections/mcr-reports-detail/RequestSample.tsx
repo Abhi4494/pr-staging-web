@@ -1,0 +1,131 @@
+"use client";
+
+import { OBJECT } from "@/types";
+import { fetchQuickFormAPI } from "@/lib/forms/api";
+import React, { useContext } from "react";
+import FormV2 from "../../common/forms/v2/FormV2";
+import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
+import { ReportDetails } from "./MCRReportsContainerPage";
+
+type Props = {
+  className?: string;
+};
+
+const defaultInputStyle = {
+  containerClass: "",
+  inputClass:
+    "w-full px-4 py-2 rounded-lg bg-gray-1 border border-gray-4 focus:outline-none focus:ring-1",
+  labelClass: "block text-black-2 mb-1",
+  showClearButton: false,
+};
+
+function RequestSample({ className }: Props) {
+  //   const { report } = React.useContext(ActiveTabContext);
+  const context = useContext(ReportDetails);
+
+  const fields = [
+    {
+      name: "fullName",
+      label: "Full Name",
+      apiField: "Name",
+      type: "text",
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Full Name is required" : null,
+      style: defaultInputStyle,
+    },
+    {
+      name: "email",
+      label: "Business E-mail",
+      apiField: "Email",
+      type: "email",
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      style: defaultInputStyle,
+    },
+    {
+      name: "mobile",
+      label: "Mobile Number",
+      apiField: "MobileNumber",
+      type: "phone",
+      value: "",
+      required: true,
+      countryCodeRequired: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Mobile Number is required" : null,
+      style: defaultInputStyle,
+    },
+    {
+      name: "company",
+      label: "Company Name",
+      apiField: "CompanyName",
+      type: "text",
+      value: "",
+      required: true,
+      style: defaultInputStyle,
+    },
+    {
+      name: "country",
+      label: "Country",
+      apiField: "Country",
+      type: "country",
+      value: "",
+      required: true,
+      style: {
+        ...defaultInputStyle,
+        showClearButton: false,
+      },
+    },
+    {
+      name: "JobTitle",
+      label: "Job Title",
+      apiField: "JobTitle",
+      type: "text",
+      value: "",
+      required: true,
+      style: defaultInputStyle,
+    },
+    {
+      name: "request",
+      label: "Any Specific Request",
+      apiField: "SpecificRequest",
+      type: "textarea",
+      value: "",
+      required: true,
+      style: {
+        ...defaultInputStyle,
+        containerClass: "col-span-full",
+      },
+    },
+  ];
+
+  const handleFormSubmit = async (body: OBJECT) => {
+    body[`ReportId`] = String(context?.id ?? 0);
+    await fetchQuickFormAPI("requestmrr", body);
+  };
+
+  return (
+    <div className={`${className}`}>
+      <FormProviderV2
+        fields={fields}
+        buttonText="Send Message"
+        apiEndpoint="/api/submit" // Update with your actual API endpoint
+        onSubmit={handleFormSubmit}
+        isCountryDataNeeded={true} // Indicate that this field is a phone input
+        style={{
+          gridCols: 2, // Single column for mobile, can be changed dynamically
+          gap: 4, // Gap between fields
+          SubmitbuttonClass:
+            "w-full bg-purple-3 text-white py-3 rounded hover:bg-purple-43 transition",
+        }}
+      >
+        <FormV2 />
+      </FormProviderV2>
+    </div>
+  );
+}
+
+export default RequestSample;

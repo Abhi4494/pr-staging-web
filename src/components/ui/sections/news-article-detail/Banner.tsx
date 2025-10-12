@@ -17,7 +17,7 @@ const Banner = () => {
               News and Articles
             </h1>
 
-            <div className="flex justify-center md:justify-start rounded-xl p-1 bg-black/10">
+            {false && <div className="flex justify-center md:justify-start rounded-xl p-1 bg-black/10">
               <input
                 id={"news-and-articles-input"}
                 name={"news-and-articles"}
@@ -28,7 +28,7 @@ const Banner = () => {
               <button className="bg-white/20 px-4 md:px-8 py-3 mt-3 md:mt-0 rounded-xl text-white font-medium hover:bg-white hover:text-purple-1 transition-all">
                 Search
               </button>
-            </div>
+            </div>}
           </div>
 
           <div className="mt-4">

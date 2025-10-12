@@ -15,6 +15,7 @@ import KeyInsightsReports from "./KeyInsightsReports";
 import ReportFAQ from "../../common/ReportFAQ";
 
 type Props = {
+  id:string;
   reportName:string;
   report?: string;
   children?: Children;
@@ -30,6 +31,7 @@ type Props = {
 };
 
 type MCRReportContext = {
+  id:string;
   reportName: string;
   reportSummary?: TrustedHTML;
   tocContent?: TrustedHTML;
@@ -47,6 +49,7 @@ type MCRReportContext = {
 export const ReportDetails = React.createContext<MCRReportContext | null>(null);
 
 function MCRReportsContainer({
+  id,
   reportName,
   bannerData,
   tabsData,
@@ -127,6 +130,7 @@ function MCRReportsContainer({
     <>
       <ReportDetails.Provider
         value={{
+          id,
           reportName,
           reportSummary,
           similarReports,

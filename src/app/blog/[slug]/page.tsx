@@ -22,6 +22,36 @@ import { Blog } from "@/interfaces";
 import ImageComp from "@/components/ui/common/defaults/ImageComp";
 import { loadIndustries } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
+import { UrlParams } from "@/types";
+
+export async function generateMetadata({ params }: UrlParams) {
+  const { slug } = await params;
+
+  // const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
+  const response = await fetchBlogDetails(slug);
+
+  // const { price_trend_seo_data: seoData } = response.data;
+  const seoData = response.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: seoData.MetaTitle,
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+  };
+}
 
 // const RELATEDBLOGS = [
 //   {
