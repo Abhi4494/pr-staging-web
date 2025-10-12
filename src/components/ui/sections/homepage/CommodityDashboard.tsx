@@ -211,9 +211,15 @@ export default function CommodityDashboard(props: Props) {
                           trend === 0 ? (
                             "N/A"
                           ) : trend > 0 ? (
-                            <ArrowDown size={15} color="red" />
+                            <span className="flex items-center gap-1 text-trend-down">
+                              {trend}
+                              <ArrowUp size={15} color="var(--trend-down)" />
+                            </span>
                           ) : (
-                            <ArrowUp size={12} color="green" />
+                            <span className="flex items-center gap-1 text-trend-up">
+                              {trend}
+                              <ArrowDown size={15} color="var(--trend-up)" />
+                            </span>
                           );
 
                         return (

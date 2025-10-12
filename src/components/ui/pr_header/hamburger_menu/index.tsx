@@ -255,7 +255,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ onToggle, navLinks }) => 
             {navLinks.map(({ label, menuItems }) => {
               return (
                 <li key={label}>
-                  <HoverMenu label={label} menuItems={menuItems} />
+                  <HoverMenu label={label} menuItems={menuItems} handleToggle={handleToggle} />
                 </li>
               );
             })}

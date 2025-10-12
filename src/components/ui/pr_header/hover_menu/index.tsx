@@ -11,9 +11,14 @@ interface HoverMenuProps {
     value?: string;
     onClick?: (e: React.MouseEvent<HTMLLIElement, MouseEvent>) => void;
   }[];
+  handleToggle?: () => void;
 }
 
-const HoverMenu: React.FC<HoverMenuProps> = ({ label, menuItems }) => {
+const HoverMenu: React.FC<HoverMenuProps> = ({
+  label,
+  menuItems,
+  handleToggle,
+}) => {
   const [open, setOpen] = useState(false);
 
   const [windowSize, setWindowSize] = useState<{ width: number }>({
@@ -56,7 +61,12 @@ const HoverMenu: React.FC<HoverMenuProps> = ({ label, menuItems }) => {
             <li
               key={idx}
               className="nav-sub-item"
-              onClick={(e) => item.onClick?.(e)}
+              onClick={(e) => {
+                item.onClick?.(e);
+                setTimeout(() => {
+                  handleToggle?.();
+                }, 300);
+              }}
               onMouseDown={(e) => e.preventDefault()}
             >
               {" "}
