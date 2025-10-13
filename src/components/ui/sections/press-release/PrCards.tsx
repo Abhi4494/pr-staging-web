@@ -66,7 +66,7 @@ const PrCards = () => {
                         <div className="flex flex-col flex-grow">
                             <div className="flex items-center gap-2 mb-1">
                                 <Mail size={18} className="text-purple-1" />
-                                <span className="text-purple-1 text-xs font-semibold">
+                                <span className="text-purple-1 text-xs font-medium">
                                     {card.badge}
                                 </span>
                             </div>
