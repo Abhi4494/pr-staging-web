@@ -1,0 +1,35 @@
+import SubscribeContainer from "@/components/ui/sections/price-trend-products/subscribe/SubscribeContainer";
+import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
+import { UrlParams } from "@/types";
+import { AxiosError } from "axios";
+import { notFound } from "next/navigation";
+import React from "react";
+
+async function Subscribe({ params }: UrlParams) {
+  const { slug } = await params;
+  const apiBody = {
+    url: slug,
+  };
+
+  const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
+
+  if (
+    typeof response === "string" ||
+    response.statusCode !== 200 ||
+    response instanceof Error ||
+    response instanceof AxiosError
+  ) {
+    notFound();
+  }
+
+  return (
+    <>
+      <SubscribeContainer
+        productName={response?.data?.name || slug.split("-").join(" ")}
+        slug={slug}
+      />
+    </>
+  );
+}
+
+export default Subscribe;

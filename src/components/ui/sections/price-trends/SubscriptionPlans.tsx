@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { usePriceTrendProduct } from "../price-trend-products/PriceTrendDetailPageContainer";
 
 const paymentIcons = [
     { src: "/price-trends/master.webp", alt: "Mastercard" },
@@ -18,6 +20,9 @@ const features = [
 ];
 
 const SubscriptionPlans = () => {
+
+    const {url} = usePriceTrendProduct();
+
     return (
         <section className="w-full bg-gray-1 stn-pad-x px-4 py-[25px] md:py-[50px] md:pt-[80px]">
             <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between md:gap-12 gap-8 items-start">
@@ -95,9 +100,9 @@ const SubscriptionPlans = () => {
                             <p className="font-bold stn-h3 text-purple-1 mb-3 md:mb-10">$399 <sub className="text-black-2 text-base main-inter font-medium">Onwards</sub> </p>
 
 
-                            <button className="bg-purple-1  hover:bg-purple-2 text-white md:w-2/3 w-full py-3 rounded-md font-medium transition">
+                            <Link href={`${url}/pricerequest`} className="bg-purple-1 block text-center hover:bg-purple-2 text-white md:w-2/3 w-full py-3 rounded-md font-medium transition">
                                 Subscribe Now
-                            </button>
+                            </Link>
 
                         </div>
 
