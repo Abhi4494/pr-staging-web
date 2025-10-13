@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 // import Icon from "@/components/svgs";
 import { AllCountryData } from "@/hooks/useCountryData";
