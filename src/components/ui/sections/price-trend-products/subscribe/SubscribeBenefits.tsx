@@ -15,7 +15,7 @@ function SubscribeBenefits() {
             {/* card 1 */}
             <div className="col-span-1 bg-white p-4 rounded-lg border border-gray-4">
               <div className="mb-4 inline-block" style={iconBgStyle}>
-                <Users />
+                <Users color="white" />
               </div>
               <p className="mb-2 text-lg md:text-2xl text-black font-semibold">
                 Assistance from Experts
@@ -32,7 +32,7 @@ function SubscribeBenefits() {
             {/* card 2 */}
             <div className="col-span-1 bg-white p-4">
               <div className="mb-4 inline-block" style={iconBgStyle}>
-                <Check />
+                <Check color="white" />
               </div>
               <p className="mb-2 text-lg md:text-2xl text-black font-semibold">
                 Client&apos;s Satisfaction
@@ -50,7 +50,7 @@ function SubscribeBenefits() {
             {/* card 3 */}
             <div className="col-span-1 bg-white p-4">
               <div className="mb-4 inline-block" style={iconBgStyle}>
-                <ShieldCheck />
+                <ShieldCheck color="white" />
               </div>
               <p className="mb-2 text-lg md:text-2xl text-black font-semibold">
                 Assured Quality
