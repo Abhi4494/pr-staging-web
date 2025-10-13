@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import Icon from "@/components/svgs";
+// import Icon from "@/components/svgs";
 import { AllCountryData } from "@/hooks/useCountryData";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { useFormContextV2 } from "../FormProviderv2";
 import ImageComp from "../../../defaults/ImageComp";
+import { ChevronDown, ChevronUp } from "lucide-react";
 // import { cout } from "@/utils/helpers";
 
 type Props = {
@@ -151,9 +152,11 @@ function CountryInputV2(props: Props) {
             />
             <span className="chevron-down">
               {isDropdownOpen ? (
-                <Icon name={"dropdownUp"} />
+                // <Icon name={"dropdownUp"} />
+                <ChevronUp />
               ) : (
-                <Icon name={"dropdown"} />
+                // <Icon name={"dropdown"} />
+                <ChevronDown />
               )}
             </span>
           </div>
