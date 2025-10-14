@@ -1,5 +1,7 @@
 "use client";
-import OurClientsPcr, { ClientLogos } from "@/components/ui/sections/pcr/OurClientsPcr";
+import OurClientsPcr, {
+  ClientLogos,
+} from "@/components/ui/sections/pcr/OurClientsPcr";
 import Banner from "@/components/ui/sections/price-trend-products/Banner";
 import HistoricalNav from "@/components/ui/sections/price-trend-products/HistoricalNav";
 import PriceCarousel from "@/components/ui/sections/price-trend-products/PriceCarousel";
@@ -31,21 +33,21 @@ type Props = Nullable<{
 }>;
 
 type PriceTrendProductDetailContext = Nullable<{
-    id: number;
-    industryId: number;
-    productName: string;
-    url: string;
-    analyticsDescription: TrustedHTML;
-    otherDescription: TrustedHTML;
-    category: unknown;
-    priceTrendProductDetail: Record<string, unknown>;
-    historicalPriceTrend: Record<string, string>[];
-    pcrReportList: Record<string, string>[];
-    mcrreportList: Record<string, string>[];
-    articleList: Record<string, string>[];
-    testimonials: TestimonialApiData[];
-    clientLogos: ClientLogos[];
-    counterValues: API_COUNTER_TYPE;
+  id: number;
+  industryId: number;
+  productName: string;
+  url: string;
+  analyticsDescription: TrustedHTML;
+  otherDescription: TrustedHTML;
+  category: unknown;
+  priceTrendProductDetail: Record<string, unknown>;
+  historicalPriceTrend: Record<string, string>[];
+  pcrReportList: Record<string, string>[];
+  mcrreportList: Record<string, string>[];
+  articleList: Record<string, string>[];
+  testimonials: TestimonialApiData[];
+  clientLogos: ClientLogos[];
+  counterValues: API_COUNTER_TYPE;
 }>;
 
 const PriceTrendProduct =
@@ -73,9 +75,9 @@ function PriceTrendDetailContainer({
   pcrReportList,
   mcrreportList,
   articleList,
-  testimonials=[],
-  clientLogos=[],
-  counterValues=null,
+  testimonials = [],
+  clientLogos = [],
+  counterValues = null,
 }: Props) {
   return (
     <>
@@ -98,12 +100,12 @@ function PriceTrendDetailContainer({
           counterValues,
         }}
       >
-        <Banner productName={productName??''} />
-        <PriceCarousel description={analyticsDescription??""} />
+        <Banner productName={productName ?? ""} />
+        <PriceCarousel description={analyticsDescription ?? ""} />
         <ProcurementBasement />
         {/* <SubscriptionBanner /> */}
         <HistoricalNav />
-        <SubscriptionPlans />
+        <SubscriptionPlans url={url ? url : undefined} />
         <RelatedNews />
         <OurClientsPcr />
         <ProcurementDatabase />

@@ -1,10 +1,11 @@
 "use client";
 
-import Icon from "@/components/svgs";
+// import Icon from "@/components/svgs";
 import ImageComp from "@/components/ui/common/defaults/ImageComp";
 import React, { useRef, useState } from "react";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { useFormContextV2 } from "../FormProviderv2";
+import { ChevronDown, ChevronUp } from "lucide-react";
 // import { cout } from "@/utils/helpers";
 
 type Props = {
@@ -104,9 +105,11 @@ const PhoneNumberInputV2: React.FC<Props> = ({
             />
             <span className="chevron-down">
               {isDropdownOpen ? (
-                <Icon name={"dropdownUp"} />
+                // <Icon name={"dropdownUp"} />
+                <ChevronUp/>
               ) : (
-                <Icon name={"dropdown"} />
+                // <Icon name={"dropdown"} />
+                <ChevronDown/>
               )}
             </span>
           </div>
