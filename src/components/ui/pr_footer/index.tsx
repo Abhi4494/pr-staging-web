@@ -20,19 +20,19 @@ function PR_Footer() {
       links: [
         {
           linkText: "Agriculture, Farming and Commodity",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Chemicals",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Energy, Metals and Minerals",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Food and Beverages",
-          link: "somelink",
+          link: "#",
         },
       ],
     },
@@ -42,19 +42,19 @@ function PR_Footer() {
       links: [
         {
           linkText: "Market Intelligence",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Supply Chain Intelligence",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Procurement Analytics",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Category Insights",
-          link: "somelink",
+          link: "#",
         },
       ],
     },
@@ -64,15 +64,15 @@ function PR_Footer() {
       links: [
         {
           linkText: "Testimonial",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Press Releases",
-          link: "somelink",
+          link: "pressreleases",
         },
         {
           linkText: "About Us",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Careers",
@@ -80,7 +80,7 @@ function PR_Footer() {
         },
         {
           linkText: "Who We Are",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Term Of Use",
@@ -98,23 +98,23 @@ function PR_Footer() {
       links: [
         {
           linkText: "How We Work",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Tail Spend Management",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Full Time Engagement",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Custom Research",
-          link: "somelink",
+          link: "#",
         },
         {
           linkText: "Subscriptions",
-          link: "somelink",
+          link: "#",
         },
 
         {
@@ -124,7 +124,7 @@ function PR_Footer() {
 
         {
           linkText: "Return/Refund Policy",
-          link: "somelink",
+          link: "#",
         },
       ],
     },
@@ -222,7 +222,12 @@ function PR_Footer() {
                   >
                     {links.map(({ linkText, link }, linkIdx) => (
                       <li key={linkIdx}>
-                        <Link href={`/${link}`}>{linkText}</Link>
+                        <Link
+                          href={`/${link}`}
+                          onClick={(e) => link === "#" && e.preventDefault()}
+                        >
+                          {linkText}
+                        </Link>
                       </li>
                     ))}
                     <li className="view-all-btn ">

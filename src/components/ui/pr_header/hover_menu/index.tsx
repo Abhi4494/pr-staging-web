@@ -80,7 +80,15 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
                   )}
                 </Link>
               ) : (
-                <Link className="block py-2 px-4" href={`/${item.link}`}>
+                <Link
+                  className="block py-2 px-4"
+                  href={`/${item.link}`}
+                  onClick={(e) => {
+                    if (item.link === "#") {
+                      e.preventDefault();
+                    }
+                  }}
+                >
                   {item.label}
                 </Link>
               )}
