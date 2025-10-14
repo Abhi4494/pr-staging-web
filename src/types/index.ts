@@ -251,3 +251,9 @@ export type PriceIndex = {
   NewPrice: number;
   Date: string;
 };
+
+export type Option = {
+  id:number;
+  label:string;
+  value:string;
+}
