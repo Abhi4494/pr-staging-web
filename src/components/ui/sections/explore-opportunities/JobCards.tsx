@@ -18,7 +18,7 @@ const jobs: Job[] = [
         title: "Financial Analyst",
         description:
             "You will be evaluating supplier financial health. Responsibilities include conducting assessments, analysing financial statements, developing financial models, preparing reports, and monitoring market trends.",
-        locations: ["Delhi NCR", "Remote"],
+        locations: ["Delhi NCR", "in-office"],
         href: "/jobs/financial-analyst",
     },
     {
@@ -27,7 +27,7 @@ const jobs: Job[] = [
         title: "Financial Analyst",
         description:
             "You will be evaluating supplier financial health. Responsibilities include conducting assessments, analysing financial statements, developing financial models, preparing reports, and monitoring market trends.",
-        locations: ["Delhi NCR", "Remote"],
+        locations: ["Delhi NCR", "in-office"],
         href: "/jobs/financial-analyst",
     },
     {
@@ -36,7 +36,7 @@ const jobs: Job[] = [
         title: "Financial Analyst",
         description:
             "You will be evaluating supplier financial health. Responsibilities include conducting assessments, analysing financial statements, developing financial models, preparing reports, and monitoring market trends.",
-        locations: ["Delhi NCR", "Remote"],
+        locations: ["Delhi NCR", "in-office"],
         href: "/jobs/financial-analyst",
     },
     {
@@ -45,7 +45,7 @@ const jobs: Job[] = [
         title: "Financial Analyst",
         description:
             "You will be evaluating supplier financial health. Responsibilities include conducting assessments, analysing financial statements, developing financial models, preparing reports, and monitoring market trends.",
-        locations: ["Delhi NCR", "Remote"],
+        locations: ["Delhi NCR", "in-office"],
         href: "/jobs/financial-analyst",
     },
     {
@@ -54,7 +54,7 @@ const jobs: Job[] = [
         title: "Financial Analyst",
         description:
             "You will be evaluating supplier financial health. Responsibilities include conducting assessments, analysing financial statements, developing financial models, preparing reports, and monitoring market trends.",
-        locations: ["Delhi NCR", "Remote"],
+        locations: ["Delhi NCR", "in-office"],
         href: "/jobs/financial-analyst",
     },
 ];
