@@ -12,33 +12,33 @@ const data = [
         id: 1,
         image: '/supplier-compass/benchmarking.webp',
         title: 'Assistance from Experts',
-        bold: 'Financial health analysis',
+        bold: 'Cost structure benchmarking ',
         content:
-            "assessing revenue stability, profit margins, credit ratings, and debt exposure to predict supplier viability.",
+            "analyzing material, labor, logistics, and overhead costs to ensure competitive pricing.",
     },
     {
         id: 2,
          image: '/supplier-compass/benchmarking.webp',
         title: 'Client Satisfaction',
-        bold: 'Operational resilience evaluation',
+        bold: 'Quality and service performance assessment',
         content:
-            "identifying risks related to capacity constraints, labor issues, cybersecurity, and technological maturity.",
+            "evaluating defect rates, lead times, on-time delivery, and overall service reliability.",
     },
     {
         id: 3,
          image: '/supplier-compass/benchmarking.webp',
         title: 'Assured Quality',
-        bold: 'Geopolitical and regulatory exposure',
+        bold: 'Innovation and technological capabilities',
         content:
-            "analyzing the impact of trade policies, sanctions, import/export restrictions, and local compliance risks.",
+            "measuring suppliers R&D investments, digital transformation efforts, and automation adoption.",
     },
     {
         id: 4,
          image: '/supplier-compass/benchmarking.webp',
         title: 'Client Satisfaction',
-        bold: 'Sustainability and ESG compliance tracking',
+        bold: 'Compliance and regulatory screening ',
         content:
-            "monitoring adherence to environmental regulations, ethical labor practices, and carbon reduction commitments.",
+            "ensuring adherence to industry standards, ESG requirements, and legal frameworks.",
     },
 ];
 
@@ -46,17 +46,17 @@ const data = [
 const SupplierBanchmark = () => {
     const prevRef = useRef<HTMLButtonElement | null>(null);
     const nextRef = useRef<HTMLButtonElement | null>(null);
-    const [activeIndex, setActiveIndex] = useState(1);
+    const [, setActiveIndex] = useState(1);
     return (
         <section className="stn-pad-x md:pb-14 xl:pr-0! pb-8">
             <div className="flex flex-col xl:flex-row md:flex-col gap-10">
 
                 <div className="flex flex-col min-w-[300px] md:w-full justify-between md:items-start ">
                     <h2 className="stn-h2 text-purple-1">
-                        Supplier Risk Assessment
+                        Supplier Benchmarking
                     </h2>
 
-                    <p className="text-black-2 text-base">Evaluate supplier risks across financial, operational, and regulatory dimensions to safeguard procurement strategies.</p>
+                    <p className="text-black-2 text-base leading-relaxed">Compare suppliers across critical performance indicators to drive strategic sourcing and cost optimization.</p>
 
                     <div className="flex gap-4 mt-6">
                         <button

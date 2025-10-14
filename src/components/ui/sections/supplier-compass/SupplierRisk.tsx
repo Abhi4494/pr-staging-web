@@ -46,7 +46,7 @@ const data = [
 const SupplierRisk = () => {
     const prevRef = useRef<HTMLButtonElement | null>(null);
     const nextRef = useRef<HTMLButtonElement | null>(null);
-    const [activeIndex, setActiveIndex] = useState(1);
+    const [, setActiveIndex] = useState(1);
     return (
         <section className="stn-pad-x md:py-14 xl:pr-0! py-8">
             <div className="flex justify-between items-center mb-6 mob-md:items-end mob-sm:flex-col">
