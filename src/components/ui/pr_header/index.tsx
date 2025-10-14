@@ -24,7 +24,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Dashboard & Subscription",
-          link: "/procurement-digital-tools",
+          link: "#",
           value: (headerValues.Subscriptions || "").toString(),
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
@@ -33,7 +33,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Prefeasibility Reports",
-          // link: "/procurement-digital-tools",
+          // link: "#",
           // link: "pcr",
           link: "production-cost-report-store",
           value: (headerValues.total_pcr_reports || "").toString(),
@@ -50,7 +50,7 @@ function PR_Header(props: Props) {
       menuItems: [
         {
           label: "Agriculture, Farming and Commodity",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -58,7 +58,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Chemicals",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -66,7 +66,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Machinery, Electronics and Durables",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -74,7 +74,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Energy Metals and Minerals",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -82,7 +82,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Packaging",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -90,7 +90,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Flavors and Fragnances",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -98,7 +98,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Food and Beverages",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -106,7 +106,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Operating Costs, Logistics and Utilities",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -114,7 +114,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Healthcare",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -127,7 +127,7 @@ function PR_Header(props: Props) {
       menuItems: [
         {
           label: "Market Intelligence",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -135,7 +135,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Category Insights",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -143,7 +143,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Procurement Analytics",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -151,7 +151,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Supply Chain Intelligence",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -180,7 +180,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "FAQs",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -188,7 +188,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "Discussion Forum",
-          link: "/procurement-digital-tools",
+          link: "#",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -201,7 +201,7 @@ function PR_Header(props: Props) {
       menuItems: [
         {
           label: "Plant Project Report",
-          link: "/procurement-digital-tools",
+          link: "mcr",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
