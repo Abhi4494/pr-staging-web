@@ -27,6 +27,7 @@ import NoSearchResults from "../../common/defaults/NoSearchResults";
 import SideNews from "./SideNews";
 import ImageComp from "../../common/defaults/ImageComp";
 import { REF } from "@/types";
+import Link from "next/link";
 // import LoaderV2 from "../../common/loader/LoaderV2";
 
 type Props = {
@@ -210,11 +211,11 @@ const ArticleCard = (props: Props) => {
                           </div>
                         </div>
 
-                        <div className="absolute left-0 bottom-0 p-2 md:p-6">
+                        <Link href={`/news-and-articles/${news.Url}`} className="absolute left-0 bottom-0 p-2 md:p-6 hover:underline">
                           <h2 className="text-white md:text-2xl text-lg leading-relaxed font-medium">
                             {news.Title}
                           </h2>
-                        </div>
+                        </Link>
                       </div>
                     </div>
                   </SwiperSlide>

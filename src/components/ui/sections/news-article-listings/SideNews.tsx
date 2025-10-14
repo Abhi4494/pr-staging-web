@@ -1,6 +1,7 @@
 import { NewsArticle } from "@/interfaces";
 import { Clock, Share2 } from "lucide-react";
 import ImageComp from "../../common/defaults/ImageComp";
+import Link from "next/link";
 
 type Props = {
   sideNewsNo: number;
@@ -12,7 +13,10 @@ function SideNews(props: Props) {
   if (sideNewsNo === 1 && news) {
     return (
       <>
-        <div className="flex lg:flex-row flex-col bg-white  gap-6 rounded-lg">
+        <Link
+          href={`/news-and-articles/${news.Url}`}
+          className="group flex lg:flex-row flex-col bg-white  gap-6 rounded-lg"
+        >
           <div className="flex items-center md:flex-row lg:flex-row flex-col gap-4">
             <div className="lg:w-1/2 md:w-1/2 w-full">
               <div className="flex flex-col gap-2">
@@ -49,21 +53,24 @@ function SideNews(props: Props) {
                   <span>{news.PublishedDate}</span>
                 </div>
                 <div className="absolute bottom-0 left-0 p-4  w-full">
-                  <h3 className="text-white font-semibold text-lg leading-snug">
+                  <h3 className="text-white font-semibold text-lg leading-snug group-hover:underline">
                     {news.Title}
                   </h3>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </Link>
       </>
     );
   }
   if (sideNewsNo === 2 && news) {
     return (
       <>
-        <div className="flex lg:flex-row  flex-col bg-white  gap-6 rounded-lg">
+        <Link
+          href={`/news-and-articles/${news.Url}`}
+          className="group flex lg:flex-row  flex-col bg-white  gap-6 rounded-lg"
+        >
           <div className="flex items-center md:flex-row lg:flex-row flex-col gap-4">
             <div className="md:w-4/10 w-full">
               <div className="relative h-55 w-full rounded-md overflow-hidden">
@@ -91,7 +98,7 @@ function SideNews(props: Props) {
                 </div>
                 <div className="border-b border-gray-2"></div>
                 <div>
-                  <h3 className="lg:text-xl text-purple-3 font-semibold text-lg">
+                  <h3 className="lg:text-xl text-purple-3 font-semibold text-lg group-hover:underline">
                     {news.Title}
                   </h3>
                   <p className="text-black-2 text-base leading-relaxed">
@@ -101,7 +108,7 @@ function SideNews(props: Props) {
               </div>
             </div>
           </div>
-        </div>
+        </Link>
       </>
     );
   }
