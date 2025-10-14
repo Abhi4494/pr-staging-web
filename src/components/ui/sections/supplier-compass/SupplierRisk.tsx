@@ -10,31 +10,35 @@ import 'swiper/css/navigation';
 const data = [
     {
         id: 1,
-        image: '/price-trend-products/assistance-from-experts.webp',
+        image: '/supplier-compass/risk.webp',
         title: 'Assistance from Experts',
+        bold: 'Financial health analysis',
         content:
-            "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. Post-S...",
+            "assessing revenue stability, profit margins, credit ratings, and debt exposure to predict supplier viability.",
     },
     {
         id: 2,
-        image: '/price-trend-products/client-satisfaction.webp',
+        image: '/supplier-compass/risk.webp',
         title: 'Client Satisfaction',
+        bold: 'Operational resilience evaluation',
         content:
-            "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. Post-S...",
+            "identifying risks related to capacity constraints, labor issues, cybersecurity, and technological maturity.",
     },
     {
         id: 3,
-        image: '/price-trend-products/assured-quality.webp',
+        image: '/supplier-compass/risk.webp',
         title: 'Assured Quality',
+        bold: 'Geopolitical and regulatory exposure',
         content:
-            "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. Post-S...",
+            "analyzing the impact of trade policies, sanctions, import/export restrictions, and local compliance risks.",
     },
     {
         id: 4,
-        image: '/price-trend-products/client-satisfaction.webp',
+        image: '/supplier-compass/risk.webp',
         title: 'Client Satisfaction',
+        bold: 'Sustainability and ESG compliance tracking',
         content:
-            "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. Post-S...",
+            "monitoring adherence to environmental regulations, ethical labor practices, and carbon reduction commitments.",
     },
 ];
 
@@ -45,21 +49,20 @@ const SupplierRisk = () => {
     const [activeIndex, setActiveIndex] = useState(1);
     return (
         <section className="stn-pad-x md:py-14 xl:pr-0! py-8">
-
             <div className="flex justify-between items-center mb-6 mob-md:items-end mob-sm:flex-col">
                 <div className="flex flex-col">
                     <h2 className="stn-h2 text-purple-1">
                         Supplier Risk Assessment
                     </h2>
 
-                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea, vitae?</p>
+                    <p className="text-black-2 text-base">Evaluate supplier risks across financial, operational, and regulatory dimensions to safeguard procurement strategies.</p>
                 </div>
 
                 {/* Custom Navigation Controls */}
                 <div className="flex justify-center items-center gap-4 xl:pr-10">
                     <button
                         ref={prevRef}
-                        className="flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 p-2 transition"
+                        className="flex items-center justify-center bg-gray-1 text-purple-1 hover:bg-gray-2 p-2 transition"
                         aria-label="Previous Slide"
                     >
                         <ArrowLeft className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" />
@@ -68,7 +71,7 @@ const SupplierRisk = () => {
 
                     <button
                         ref={nextRef}
-                        className="flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 p-2 transition"
+                        className="flex items-center justify-center bg-gray-1 text-purple-1 hover:bg-gray-2 p-2 transition"
                         aria-label="Next Slide"
                     >
                         <ArrowRight className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" />
@@ -117,24 +120,23 @@ const SupplierRisk = () => {
             >
                 {data.map((item) => (
                     <SwiperSlide key={item.id}>
-                        <div className="overflow-hidden relative  p-2 h-full">
-                            <div className="relative w-full h-[300px]  overflow-hidden mb-3">
+                        <div className="overflow-hidden relative  p-3 bg-gray-1 h-full">
+                            <div className="relative w-full h-[200px]  overflow-hidden mb-3">
                                 <Image
                                     src={item.image}
                                     alt={item.title}
                                     layout="fill"
-                                    className="rounded-md object-cover"
+                                    className="object-cover"
                                 />
 
                             </div>
 
                             <p className="text-base text-black-1 text-justify leading-relaxed line-clamp-4">
-                                {item.content}
+                                <span className="main-lora font-medium text-lg text-black-1"> {item.bold} </span> {item.content}
                             </p>
                         </div>
                     </SwiperSlide>
                 ))}
-
 
             </Swiper>
         </section>
