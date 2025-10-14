@@ -118,7 +118,6 @@ export interface Article {
   relatedNewsArticles: NewsArticle[];
 }
 
-
 export interface RelatedBlog {
   BlogID: string;
   Title: string;
@@ -160,4 +159,12 @@ export interface Blog {
   CardAltTag: string;
   category: Category;
   relatedBlogs: RelatedBlog[];
+}
+
+export interface PressRelease {
+  Title: string;
+  Url: string;
+  ShortDescription: string;
+  Image: string;
+  PublishedDate: string; // You could also use Date if you parse the string
 }

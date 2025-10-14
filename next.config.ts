@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
       "www.procurementresource.com",
       "localhost",
     ],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "procurementresource.com",
+      },
+    ],
   },
   webpack: (config, { isServer }) => {
     if (isServer) {
