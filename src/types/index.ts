@@ -6,6 +6,8 @@ export type UrlParams = {
 
 export type Children = React.ReactNode;
 export type REF<T = unknown> = React.RefObject<T>;
+export type SetState<T = unknown> = React.Dispatch<React.SetStateAction<T>>;
+
 
 // If T is unknown, fallback to string; otherwise keep T
 
@@ -249,3 +251,9 @@ export type PriceIndex = {
   NewPrice: number;
   Date: string;
 };
+
+export type Option = {
+  id:number;
+  label:string;
+  value:string;
+}

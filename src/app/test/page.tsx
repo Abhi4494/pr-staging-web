@@ -1,85 +1,170 @@
 "use client";
 
-import ImageComp from "@/components/ui/common/defaults/ImageComp";
-import useCounntryData from "@/hooks/useCountryData";
-import React, { useState } from "react";
-// import useCountryData from "./useCountryData"; // Adjust the path if necessary
+import useOutsideClick from "@/hooks/useOutsideClick";
+import useScrollLock from "@/hooks/useScrollLock";
+import { Option, SetState } from "@/types";
+import { ChevronDown, Search, X } from "lucide-react";
+import React, { useRef, useState } from "react";
 
-const PhoneNumberInput = () => {
-  const {
-    allCountryData: countryData,
-    selectedCountryData,
-    setSelectedCountryData,
-  } = useCounntryData();
-  const [phoneNumber, setPhoneNumber] = useState<string>("");
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+export default function SearchRoleModal({
+  open = true,
+  onClose,
+  setSelectItems,
+  filterLabel,
+  searchPlaceholder,
+  menu,
+}: {
+  open: boolean;
+  onClose: () => void;
+  selectedItems: Option[];
+  setSelectItems: SetState<Option[]>;
+  filterLabel: string;
+  searchPlaceholder: string;
+  menu: Option[];
+}) {
+  const [search, setSearch] = useState("");
+  const [checked, setChecked] = useState<Option[]>([]);
+  const modalRef = useRef<HTMLDivElement | null>(null);
 
-  const handleCountryChange = (iso2: string) => {
-    const newCountry =
-      countryData.find((country) => country.iso2 === iso2) || null;
-    setSelectedCountryData(newCountry); // Update the selected country data in the hook
-    setIsDropdownOpen(false); // Close the dropdown after selection
+  const isMenuValid = Array.isArray(menu) && menu.length > 0;
+
+  const FilteredMenu = isMenuValid
+    ? menu.filter((role) =>
+        role.value.toLowerCase().includes(search.toLowerCase())
+      )
+    : [];
+
+  const toggleCheck = (role: Option) => {
+    setChecked((curr) =>
+      curr.includes(role) ? curr.filter((r) => r !== role) : [...curr, role]
+    );
   };
 
-  const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setPhoneNumber(e.target.value); // Update phone number input
-  };
+  useOutsideClick(modalRef, onClose);
+
+  useScrollLock(open);
+
+  if (!open) return null;
 
   return (
-    <>
-      <div className="relative m-4">
-        <div className="phone-input-wrapper flex focus-within:outline-1 p-4">
-          {/* Flag and Country Code Display */}
-          <div
-            className="country-selector flex items-center cursor-pointer mr-2"
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+    <div
+      ref={modalRef}
+      className="fixed inset-0 z-50 bg-black/20 bg-opacity-60 flex items-center justify-center px-2"
+    >
+      <div className="bg-white rounded-lg w-full max-w-md md:max-w-lg shadow-lg">
+        {/* Header */}
+        <div className="flex justify-between items-center px-6 py-4 border-b border-gray-700">
+          <h2 className="font-bold text-black-1 text-lg">
+            Search {filterLabel}
+          </h2>
+          <button
+            aria-label="Close"
+            className="text-purple-1 text-2xl rounded-full hover:scale-105"
+            onClick={onClose}
           >
-            <ImageComp
-              src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${selectedCountryData?.iso2.toLowerCase()}.svg`}
-              alt={selectedCountryData?.name || ""}
-              style={{ width: "20px", height: "15px", marginRight: "8px" }}
-            />
-            <span className="chevron-down">{isDropdownOpen ? "▲" : "▼"}</span>
-          </div>
-          <span>{selectedCountryData?.dialCodePlus}</span>
-
-          {/* Phone Number Input */}
-          <input
-            type="text"
-            value={phoneNumber}
-            onChange={handlePhoneNumberChange}
-            placeholder="Enter phone number"
-            required
-            className="focus:outline-none ml-2"
-          />
+            {/* &times; */}
+            <X size={20} />
+          </button>
         </div>
-        {/* Country Dropdown */}
-        {isDropdownOpen && (
-          <ul className="absolute bg-white country-dropdown h-60 overflow-auto divide-y divide-y-gray-1">
-            {countryData.map((country) => (
+        {/* Search Input */}
+        <div className="px-6 pt-4">
+          <div className="relative flex items-center px-2 border border-gray-5">
+            <span className=" left-2 top-2 text-white opacity-60 pointer-events-none">
+              <Search color={"var(--color-purple-1)"} />
+            </span>
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full rounded  text-black px-4 py-2 outline-none placeholder-black-2/60"
+              placeholder={`Enter ${searchPlaceholder||""} Here`}
+            />
+            <span className=" left-2 top-2 text-white opacity-60 pointer-events-none">
+              <ChevronDown color="black" />
+            </span>
+          </div>
+        </div>
+        {/* Roles List */}
+        <div className="px-6 pb-4">
+          <ul className="border border-t-0 border-gray-4 max-h-64 overflow-y-auto px-2 scrollbar-hide">
+            {FilteredMenu.map((role) => (
               <li
-                key={country.iso2}
-                className="flex gap-2 items-center p-2 hover:bg-gray-200 cursor-pointer"
-                onClick={() => handleCountryChange(country.iso2)}
+                key={role.value}
+                className="flex items-center py-3 border-b border-gray-5 last:border-b-0 hover:bg-gray-1"
               >
-                <ImageComp
-                  src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${country.iso2.toLowerCase()}.svg`}
-                  alt={country.name}
-                  style={{
-                    width: "20px",
-                    height: "15px",
-                    marginRight: "8px",
-                  }}
+                <input
+                  type="checkbox"
+                  id={role.value}
+                  checked={checked.some((check) => check.value === role.value)}
+                  onChange={() => toggleCheck(role)}
+                  className="mr-3 accent-blue-600 w-5 h-5"
                 />
-                <span>{country.name}</span>
-                <span>{country.dialCodePlus}</span>
+                <label
+                  htmlFor={role.value}
+                  className="w-full text-black-1 cursor-pointer select-none text-base"
+                >
+                  {role.label}
+                </label>
               </li>
             ))}
+            {FilteredMenu.length === 0 && (
+              <li className="text-gray-400 py-2 pl-1">No menu found.</li>
+            )}
           </ul>
-        )}
+        </div>
+        {/* Footer Buttons */}
+        <div className="flex gap-3 px-6 pb-6">
+          <button
+            className="flex-1 py-2 rounded bg-gray-4 text-[#23326b] font-medium hover:bg-gray-5 transition"
+            onClick={onClose}
+          >
+            Cancel
+          </button>
+          <button
+            className="flex-1 py-2 rounded bg-purple-2 text-white font-medium hover:bg-purple-3 transition"
+            onClick={() => {
+              // Handle your submit logic
+              setSelectItems(checked);
+              onClose();
+            }}
+          >
+            Submit
+          </button>
+        </div>
       </div>
-    </>
+    </div>
   );
-};
+}
 
-export default PhoneNumberInput;
+// const ROLES = [
+//   {
+//     id: 1,
+//     label: "Consulting Manager",
+//     value: "Consulting Manager",
+//   },
+//   {
+//     id: 2,
+//     label: "Research Analyst",
+//     value: "Research Analyst",
+//   },
+//   {
+//     id: 3,
+//     label: "Senior Business Analyst",
+//     value: "Senior Business Analyst",
+//   },
+//   {
+//     id: 4,
+//     label: "Senior Research Analyst",
+//     value: "Senior Research Analyst",
+//   },
+//   {
+//     id: 5,
+//     label: "Team Lead - Pricing",
+//     value: "Team Lead - Pricing",
+//   },
+//   {
+//     id: 6,
+//     label: "Team Lead- Procurement Market Intelligence",
+//     value: "Team Lead- Procurement Market Intelligence",
+//   },
+// ];
