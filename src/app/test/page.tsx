@@ -4,6 +4,7 @@ import useOutsideClick from "@/hooks/useOutsideClick";
 import useScrollLock from "@/hooks/useScrollLock";
 import { Option, SetState } from "@/types";
 import { ChevronDown, Search, X } from "lucide-react";
+import { notFound } from "next/navigation";
 import React, { useRef, useState } from "react";
 
 export default function SearchRoleModal({
@@ -44,7 +45,7 @@ export default function SearchRoleModal({
 
   useScrollLock(open);
 
-  if (!open) return null;
+  if (true) return notFound();
 
   return (
     <div
@@ -77,7 +78,7 @@ export default function SearchRoleModal({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full rounded  text-black px-4 py-2 outline-none placeholder-black-2/60"
-              placeholder={`Enter ${searchPlaceholder||""} Here`}
+              placeholder={`Enter ${searchPlaceholder || ""} Here`}
             />
             <span className=" left-2 top-2 text-white opacity-60 pointer-events-none">
               <ChevronDown color="black" />
