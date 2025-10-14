@@ -519,7 +519,7 @@ export default function PricingDetails({
               </span>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-2 lg:gap-6 mob-md:gap-6 xl:max-w-6xl lg:max-w-4xl lg:mx-auto">
+            <div className="grid lg:grid-cols-3 gap-2 gap-6 lg:gap-3 xl:gap-6 lg:max-w-6xl lg:mx-auto">
               {modifiedCardData.map((card, i) => (
                 <div
                   key={i}
@@ -549,7 +549,7 @@ export default function PricingDetails({
                     <h3 className="text-left text-2xl font-semibold mb-4">
                       {card.name}
                     </h3>
-                    <div className="flex gap-4 md:mb-4 xl:mb-6">
+                    <div className="flex gap-4 mb-2 md:mb-4 xl:mb-6">
                       {card.oldPrice && (
                         <p className="text-trend-down text-left text-lg lg:text-2xl line-through">
                           {card.oldPrice}
@@ -561,7 +561,7 @@ export default function PricingDetails({
                     </div>
                     {
                       <p
-                        className={`text-left text-sm mb-4 ${
+                        className={`hidden text-left text-sm mb-4 ${
                           card.name === "Premium"
                             ? "text-white"
                             : "text-black-1"

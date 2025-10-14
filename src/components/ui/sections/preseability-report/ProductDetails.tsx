@@ -38,110 +38,125 @@ function ProductDetails({ productName, reportDetails }: props) {
   };
   return (
     <>
-      <section className="product-detail-section pt-5 scroll-m-[140px] bg-gray-1 pt-4 pb-8">
-        <div className="pd-container space-y-4">
-          <div className="heading-reg stn-pad-x py-4">
-            <h2 className="stn-pad-x stn-h2 font-normal! text-purple-1 text-center border-0 border-dark-purple-1">
-              {data.productName} Report Details
-            </h2>
-          </div>
-          <div className="stn-pad-x space-y-6">
-            {/* Header */}
-            {/* <div className="text-left">
+      {!!reportDetails && (
+        <section className="product-detail-section pt-5 scroll-m-[140px] bg-gray-1 pt-4 pb-8">
+          <div className="pd-container space-y-4">
+            <div className="heading-reg stn-pad-x py-4">
+              <h2 className="stn-pad-x stn-h2 font-normal! text-purple-1 text-center border-0 border-dark-purple-1">
+                {data.productName} Report Details
+              </h2>
+            </div>
+            <div className="stn-pad-x space-y-6">
+              {/* Header */}
+              {/* <div className="text-left">
               <span className="text-sm text-blue-4">Product Name</span>
               <h3 className="stn-h3 text-blue-4">{data.productName}</h3>
             </div> */}
 
-            {/* Scope Section */}
-            {false && <div className="bg-blue-4 text-white rounded-lg">
-              <div className="pd-back-img p-4">
-                <h3 className="text-2xl">Scope</h3>
-                <div className="grid md:grid-cols-2 gap-6 md:p-6 p-4">
-                  <div className="">
-                    <p className="text-lg md:text-2xl font-medium">
-                      Manufacturing Process :
-                    </p>
-                    <p className="text-gray-5">
-                      {data.scope.manufacturingProcess}
-                    </p>
-                  </div>
-                  <div className="">
-                    <p className="text-lg md:text-2xl font-medium">
-                      Variable Cost :
-                    </p>
-                    <p className="text-gray-5">{data.scope.variableCost}</p>
-                  </div>
-                  <div className="">
-                    <p className="text-lg md:text-2xl font-medium">
-                      Raw Material and Product Specification :
-                    </p>
-                    <p className="text-gray-5">{data.scope.rawMaterialSpec}</p>
-                  </div>
-                  <div className="">
-                    <p className="text-lg md:text-2xl font-medium">
-                      Fixed Cost :
-                    </p>
-                    <p className="text-gray-5 xl:w-[70%]">
-                      {data.scope.fixedCost}
-                    </p>
-                  </div>
-                  <div className="row-span-2">
-                    <p className="text-lg md:text-2xl font-medium">
-                      Land and Site Cost :
-                    </p>
-                    <p className="text-gray-5 w-50">
-                      {data.scope.landSiteCost}
-                    </p>
-                  </div>
-                  <div className="">
-                    <p className="text-lg md:text-2xl font-medium">
-                      Financial Cost :
-                    </p>
-                    <p className="text-gray-5">{data.scope.financialCost}</p>
-                  </div>
-                  <div className="">
-                    <p className="text-lg md:text-2xl font-medium">
-                      Other Cost :
-                    </p>
-                    <p className="text-gray-5">{data.scope.otherCost}</p>
+              {/* Scope Section */}
+              {false && (
+                <div className="bg-blue-4 text-white rounded-lg">
+                  <div className="pd-back-img p-4">
+                    <h3 className="text-2xl">Scope</h3>
+                    <div className="grid md:grid-cols-2 gap-6 md:p-6 p-4">
+                      <div className="">
+                        <p className="text-lg md:text-2xl font-medium">
+                          Manufacturing Process :
+                        </p>
+                        <p className="text-gray-5">
+                          {data.scope.manufacturingProcess}
+                        </p>
+                      </div>
+                      <div className="">
+                        <p className="text-lg md:text-2xl font-medium">
+                          Variable Cost :
+                        </p>
+                        <p className="text-gray-5">{data.scope.variableCost}</p>
+                      </div>
+                      <div className="">
+                        <p className="text-lg md:text-2xl font-medium">
+                          Raw Material and Product Specification :
+                        </p>
+                        <p className="text-gray-5">
+                          {data.scope.rawMaterialSpec}
+                        </p>
+                      </div>
+                      <div className="">
+                        <p className="text-lg md:text-2xl font-medium">
+                          Fixed Cost :
+                        </p>
+                        <p className="text-gray-5 xl:w-[70%]">
+                          {data.scope.fixedCost}
+                        </p>
+                      </div>
+                      <div className="row-span-2">
+                        <p className="text-lg md:text-2xl font-medium">
+                          Land and Site Cost :
+                        </p>
+                        <p className="text-gray-5 w-50">
+                          {data.scope.landSiteCost}
+                        </p>
+                      </div>
+                      <div className="">
+                        <p className="text-lg md:text-2xl font-medium">
+                          Financial Cost :
+                        </p>
+                        <p className="text-gray-5">
+                          {data.scope.financialCost}
+                        </p>
+                      </div>
+                      <div className="">
+                        <p className="text-lg md:text-2xl font-medium">
+                          Other Cost :
+                        </p>
+                        <p className="text-gray-5">{data.scope.otherCost}</p>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>}
+              )}
 
-            {/* Meta Section */}
-            {false && <div className="flex md:flex-row gap-4 desk-sm:flex-wrap text-left">
-              <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[20%] px-4 py-6 rounded-md bg-blue-4">
-                <h3 className="font-medium text-lg text-white">Currency</h3>
-                <p className="text-sm text-white">{data.meta.currency}</p>
-              </div>
-              <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[20%] px-4 py-6 rounded-md bg-blue-4">
-                <h3 className="font-medium text-lg text-white">
-                  Customization Scope
-                </h3>
-                <p className="text-sm text-white">
-                  {data.meta.customizationScope}
-                </p>
-              </div>
-              <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[30%] px-4 py-6 rounded-md bg-blue-4">
-                <h3 className="font-medium text-lg text-white">
-                  Post-Sale Analysts Report
-                </h3>
-                <p className="text-sm text-white">
-                  {data.meta.postSaleSupport}
-                </p>
-              </div>
-              <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[30%] px-4 py-6 rounded-md bg-blue-4">
-                <h3 className="font-medium text-lg text-white">
-                  Delivery Format
-                </h3>
-                <p className="text-sm text-white">{data.meta.deliveryFormat}</p>
-              </div>
-            </div>}
+              {/* Meta Section */}
+              {false && (
+                <div className="flex md:flex-row gap-4 desk-sm:flex-wrap text-left">
+                  <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[20%] px-4 py-6 rounded-md bg-blue-4">
+                    <h3 className="font-medium text-lg text-white">Currency</h3>
+                    <p className="text-sm text-white">{data.meta.currency}</p>
+                  </div>
+                  <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[20%] px-4 py-6 rounded-md bg-blue-4">
+                    <h3 className="font-medium text-lg text-white">
+                      Customization Scope
+                    </h3>
+                    <p className="text-sm text-white">
+                      {data.meta.customizationScope}
+                    </p>
+                  </div>
+                  <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[30%] px-4 py-6 rounded-md bg-blue-4">
+                    <h3 className="font-medium text-lg text-white">
+                      Post-Sale Analysts Report
+                    </h3>
+                    <p className="text-sm text-white">
+                      {data.meta.postSaleSupport}
+                    </p>
+                  </div>
+                  <div className="space-y-2 basis-full md:flex-[1_1_40%] xl:basis-[30%] px-4 py-6 rounded-md bg-blue-4">
+                    <h3 className="font-medium text-lg text-white">
+                      Delivery Format
+                    </h3>
+                    <p className="text-sm text-white">
+                      {data.meta.deliveryFormat}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </div>
+            <div
+              className="pcr-product-report-detail report-detail stn-pad-x"
+              dangerouslySetInnerHTML={{ __html: reportDetails ?? "" }}
+            ></div>
           </div>
-          <div className="pcr-product-report-detail report-detail stn-pad-x" dangerouslySetInnerHTML={{ __html: reportDetails??""}}></div>
-        </div>
-      </section>
+        </section>
+      )}
     </>
   );
 }
