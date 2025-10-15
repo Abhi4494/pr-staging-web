@@ -168,3 +168,14 @@ export interface PressRelease {
   Image: string;
   PublishedDate: string; // You could also use Date if you parse the string
 }
+
+export interface Category {
+    CategoryId: string;
+    CategoryName: string;
+    Url: string;
+    CategoryIcon: string;
+    productCount: number;
+    PricetrendproductCount: number;
+    mrrReportCount: number;
+}
+

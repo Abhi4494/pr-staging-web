@@ -1,12 +1,13 @@
 import { ApiParams } from "@/types";
 import prLocalClientApi from "../axios/prLocalClientApi";
 
-export async function fetchBlogsList(params?: ApiParams) {
+export async function fetchBlogsList(params?: ApiParams, signal?: AbortSignal) {
   try {
     const resp = await prLocalClientApi.get("master/blog/list", {
       params: {
         ...params,
       },
+      signal,
     });
 
     if (resp.status !== 200) {

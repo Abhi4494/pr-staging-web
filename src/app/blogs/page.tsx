@@ -20,96 +20,15 @@ export type BlogContent = {
   Url: string;
 };
 
-const BLOGS = [
-  {
-    id: 1,
-    headline: "What is Third-Party Risk-Management in Procurement?",
-    content:
-      "Procurement Resource understands the rigmarole and inconvenience of “practically” applying the strategies of third-party risk management in procurement. We have a team of experts who can help you with the same.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-listing/blog-1.webp",
-  },
-  {
-    id: 2,
-    headline: "What is Third-Party Risk-Management in Procurement?",
-    content:
-      "Procurement Resource understands the rigmarole and inconvenience of “practically” applying the strategies of third-party risk management in procurement. We have a team of experts who can help you with the same.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-listing/blog-2.webp",
-  },
-  {
-    id: 3,
-    headline: "What is Third-Party Risk-Management in Procurement?",
-    content:
-      "Procurement Resource understands the rigmarole and inconvenience of “practically” applying the strategies of third-party risk management in procurement. We have a team of experts who can help you with the same.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-listing/blog-3.webp",
-  },
-  {
-    id: 4,
-    headline: "What is Third-Party Risk-Management in Procurement?",
-    content:
-      "Procurement Resource understands the rigmarole and inconvenience of “practically” applying the strategies of third-party risk management in procurement. We have a team of experts who can help you with the same.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-listing/blog-4.webp",
-  },
-  {
-    id: 5,
-    headline: "What is Third-Party Risk-Management in Procurement?",
-    content:
-      "Procurement Resource understands the rigmarole and inconvenience of “practically” applying the strategies of third-party risk management in procurement. We have a team of experts who can help you with the same.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-listing/blog-5.webp",
-  },
-  {
-    id: 6,
-    headline: "What is Third-Party Risk-Management in Procurement?",
-    content:
-      "Procurement Resource understands the rigmarole and inconvenience of “practically” applying the strategies of third-party risk management in procurement. We have a team of experts who can help you with the same.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-listing/blog-6.webp",
-  },
-  {
-    id: 7,
-    headline: "What is Third-Party Risk-Management in Procurement?",
-    content:
-      "Procurement Resource understands the rigmarole and inconvenience of “practically” applying the strategies of third-party risk management in procurement. We have a team of experts who can help you with the same.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-listing/blog-4.webp",
-  },
-  {
-    id: 8,
-    headline: "What is Third-Party Risk-Management in Procurement?",
-    content:
-      "Procurement Resource understands the rigmarole and inconvenience of “practically” applying the strategies of third-party risk management in procurement. We have a team of experts who can help you with the same.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-listing/blog-5.webp",
-  },
-  {
-    id: 9,
-    headline: "What is Third-Party Risk-Management in Procurement?",
-    content:
-      "Procurement Resource understands the rigmarole and inconvenience of “practically” applying the strategies of third-party risk management in procurement. We have a team of experts who can help you with the same.",
-    date: "2023-10-01",
-    blogBgImage: "/blog-listing/blog-6.webp",
-  },
-];
-
 const DEFAULT_PAGE_SIZE = 9;
-
-const DUMMY_BLOGS = new Array(9).fill(BLOGS).flat();
 
 function BlogListing() {
   const [searchTerm, setSearchTerm] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [totalPages, setTotalPages] = useState<number>(0);
-  // const [allBlogs, setAllBlogs] = useState<BlogContent[]>([]);
   const [blogList, setBlogList] = useState<BlogContent[]>([]);
-
   const [isLoading, setIsloading] = useState(true);
-  // const [error, setError] = useState("");
-  if (false) console.log(DUMMY_BLOGS);
 
   function handleSearchChange(value: string) {
     setSearchTerm(value);
@@ -132,18 +51,15 @@ function BlogListing() {
     }).then((res) => {
       // setError("");
       if (res.statusCode === 200) {
-        console.log(res, "res");
+        // console.log(res, "res");
         const { data, totalPages } = res;
         const convertedData = convertDataToBlogList(data);
         setIsloading(false);
-        // setAllBlogs(convertedData);
         setBlogList(convertedData);
         setTotalPages(totalPages);
       } else {
         setIsloading(false);
         setTotalPages(0);
-        // setAllBlogs(DUMMY_BLOGS);
-        // setBlogList(DUMMY_BLOGS.slice(0, DEFAULT_PAGE_SIZE));
         setBlogList([]);
       }
     });

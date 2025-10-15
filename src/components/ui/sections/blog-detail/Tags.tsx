@@ -1,7 +1,8 @@
+import Link from "next/link";
 import React from "react";
 
 type Props = {
-  tags?: { id: string; name: string }[];
+  tags?: { id: string; name: string; url: string }[];
 };
 
 function Tags({ tags }: Props) {
@@ -16,20 +17,22 @@ function Tags({ tags }: Props) {
           Tags
         </h4>
         <div className="grid  md:grid-cols-2 gap-3">
-          {tags.map((tag, index) => (
-            <div
-              key={index}
-              className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 overflow-hidden"
-            >
-              {/* #{tag.name} */}
-              <span className="block truncate">
-                #{tag.name.replace(/ /g, "").replace(/,/g, "")}
-              </span>
-              <div className="hidden absolute z-99 group-hover:hidden p-2 bg-black text-white right-[50%] bottom-10 whitespace-nowrap">
-                {tag.name}
-              </div>
-            </div>
-          ))}
+          {tags.map((tag, index) => {
+            const hashTag = tag.name.replace(/ /g, "").replace(/,/g, "");
+            return (
+              <Link
+                key={index}
+                href={`/blogs/${tag.url}`}
+                className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 overflow-hidden"
+              >
+                {/* #{tag.name} */}
+                <span className="block truncate">#{hashTag}</span>
+                <div className="hidden absolute z-99 group-hover:hidden p-2 bg-black text-white right-[50%] bottom-10 whitespace-nowrap">
+                  {tag.name}
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </>

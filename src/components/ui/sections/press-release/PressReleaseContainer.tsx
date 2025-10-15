@@ -94,6 +94,7 @@ function PressReleaseContainer() {
                 setIsLoading(true);
                 setPageSize(newSize);
                 setPage(1); // Reset page when pageSize changes
+                handlePressReleaseRef("scrollIntoView");
               }}
             />
           </div>
