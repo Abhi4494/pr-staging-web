@@ -1,11 +1,13 @@
 import NewsArticleDetailContainer from "@/components/ui/sections/news-article-detail/NewsArticleDetailContainer";
-import { Article, NewsArticle } from "@/interfaces";
+import NewsArticleHashTagContainer from "@/components/ui/sections/news-article-hashtag/NewsArticleHashTagContainer";
+import { Article, Category, NewsArticle } from "@/interfaces";
+import { fetchCategories } from "@/lib/common/api";
 import {
   fetchNewsAndArticles,
   fetchNewsArticleDetail,
 } from "@/lib/news-and-articles/api";
 import { UrlParams } from "@/types";
-import { loadIndustries } from "@/utils/api.helpers";
+// import { loadIndustries } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }: UrlParams) {
@@ -64,9 +66,14 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
     articlesList.push(...resp.data);
   }
 
-  const tags = await loadIndustries();
+  const tagsResponse = await fetchCategories();
 
-  if (!article) notFound();
+  const tags = !!tagsResponse.data ? tagsResponse.data : null;
+
+  const validTag =
+    tags.length > 0 ? tags.find((d: Category) => d.Url === slug) : null;
+
+  if (!(!!article || !!validTag)) notFound();
 
   return (
     <>
@@ -77,6 +84,7 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
           tags={tags}
         />
       )}
+      {validTag && <NewsArticleHashTagContainer slug={slug} tag={validTag} />}
     </>
   );
 };

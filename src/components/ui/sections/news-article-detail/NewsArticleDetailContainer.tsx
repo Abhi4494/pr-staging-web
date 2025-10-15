@@ -10,13 +10,13 @@ import ContactUs from "@/components/ui/sections/blog-detail/ContactUs";
 // import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import RelatedArticle from "@/components/ui/sections/news-article-detail/RelatedArticle";
-import { features, TAGS } from "./NewsArticleStaticData";
+import { features } from "./NewsArticleStaticData";
 import { createPropsContext } from "../../common/new_context_providers/PropsContextProvider";
-import { Article, NewsArticle } from "@/interfaces";
+import { Article, Category, NewsArticle } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
-import { Industry } from "../industrial-products-covered/BrowseIndustry";
+// import { Industry } from "../industrial-products-covered/BrowseIndustry";
 
-type Props = Article & { articlesList: NewsArticle[] } & {tags: Industry[]};
+type Props = Article & { articlesList: NewsArticle[] } & {tags: Category[]};
 
 const FeaturesList = () => (
   <div className="p-4 border border-gray-4 rounded bg-white flex ">
@@ -99,7 +99,7 @@ function NewsArticleDetailContainer(props: Props) {
                 <div className="col-span-full xl:col-span-4 lg:col-span-4">
                   <div className="sticky top-0 space-y-4">
                     {isRecentNewsAvailable && <RecentArticles />}
-                    {TAGS && TAGS.length !== 0 && <Tags />}
+                    {props.tags && props.tags.length !== 0 && <Tags />}
                     <FeaturesList />
                     <ContactUs />
                   </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import { useNewsArticleProps } from "./NewsArticleDetailContainer";
+import Link from "next/link";
 
 function Tags() {
   const { tags: category } = useNewsArticleProps();
@@ -11,19 +12,22 @@ function Tags() {
           Tags
         </h4>
         <div className="grid  md:grid-cols-2 gap-3">
-          {category.map((tag, index) => (
-            <div
-              key={index}
-              className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 overflow-hidden"
-            >
-              <span className="block truncate">
-                #{tag.name.replace(/ /g, "").replace(/,/g, "")}
-              </span>
-              <div className="hidden absolute z-99 group-hover:hidden p-2 bg-black text-white right-[50%] bottom-10 whitespace-nowrap">
-                {tag.name}
-              </div>
-            </div>
-          ))}
+          {category.map((tag, index) => {
+            console.log(tag)
+            const name = tag.CategoryName.replace(/ /g, "").replace(/,/g, "");
+            return (
+              <Link
+                href={`/news-and-articles/${tag.Url}`}
+                key={index}
+                className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 overflow-hidden"
+              >
+                <span className="block truncate">#{name}</span>
+                <div className="hidden absolute z-99 group-hover:hidden p-2 bg-black text-white right-[50%] bottom-10 whitespace-nowrap">
+                  {tag.CategoryName}
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </>

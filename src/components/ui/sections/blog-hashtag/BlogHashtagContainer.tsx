@@ -27,7 +27,7 @@ type AdditionalProps = {
   setTotalPages: SetState<number>;
   data: API_BLOG_TYPE[];
   blogTagRef: REF<HTMLDivElement | null>;
-  handleBlogTagRef: (action:string)=>void;
+  handleBlogTagRef: (action: string) => void;
 };
 
 const DEFAULT_PAGE_SIZE = 9;
@@ -37,7 +37,7 @@ export const [BlogTagProvider, useBlogHashTagProps] = createPropsContext<
 >();
 
 function BlogHashtagContainer(props: Props) {
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
@@ -70,8 +70,6 @@ function BlogHashtagContainer(props: Props) {
     tagId: props.tag.CategoryId,
   });
 
-  console.log(searchTerm, "se")
-
   return (
     <>
       <BlogTagProvider
@@ -89,7 +87,7 @@ function BlogHashtagContainer(props: Props) {
           pageSize,
           setPageSize,
           blogTagRef,
-          handleBlogTagRef
+          handleBlogTagRef,
         }}
       >
         <HashtagBanner />

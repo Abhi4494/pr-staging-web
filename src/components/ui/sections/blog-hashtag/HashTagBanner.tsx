@@ -38,7 +38,7 @@ function HashtagBanner() {
     <>
       <Banner
         defaultPadding={false}
-        containerClassName="py-[25px]"
+        containerClassName="news-banner-main bg-top-center bg-cover bg-no-repeat stn-pad-x py-[25px] md:py-[40px] space-y-4 text-white "
         headClassName="mb-0"
         h1text="Blogs"
         breadcrumbsList={breadcrumbs}

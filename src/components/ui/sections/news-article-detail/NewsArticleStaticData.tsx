@@ -41,50 +41,62 @@ export const TAGS = [
   {
     id: "1",
     name: "Chemicals",
+    url: "#",
   },
   {
     id: "2",
     name: "FoodAndBeverages",
+    url: "#",
   },
   {
     id: "3",
     name: "Healthcare",
+    url: "#",
   },
   {
     id: "4",
     name: "FlavoursAndFragrances",
+    url: "#",
   },
   {
     id: "5",
     name: "Agriculture",
+    url: "#",
   },
   {
     id: "6",
     name: "Packaging",
+    url: "#",
   },
   {
     id: "7",
     name: "Energy",
+    url: "#",
   },
   {
     id: "8",
     name: "OperatingCosts",
+    url: "#",
   },
   {
     id: "9",
     name: "Gold",
+    url: "#",
   },
   {
     id: "10",
     name: "Machinery",
+    url: "#",
   },
   {
     id: "11",
     name: "Electronics",
+    url: "#",
   },
   {
     id: "12",
     name: "Durables",
+    url: "#",
   },
 ];
 
@@ -146,7 +158,6 @@ export const features = [
   "Build trust with transparent order tracking systems",
   "Foster community with interactive social media features",
 ];
-
 
 export const DUMMYARTICLECONTENT = (
   <>
