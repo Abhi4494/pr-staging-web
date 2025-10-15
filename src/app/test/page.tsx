@@ -11,8 +11,8 @@ const FILTERS = [
   { label: 'Manufacturing' },
 ];
 
-function test() {
-  const [active, setActive] = useState('Prefeasibility Reports');
+function Test() {
+  const [active, setActive] = useState("Prefeasibility Reports");
   return (
     <div className="flex gap-3 flex-wrap bg-transparent py-10 stn-pad-x">
       {FILTERS.map((filter) => (
@@ -45,4 +45,4 @@ function test() {
   );
 };
 
-export default test;
+export default Test;

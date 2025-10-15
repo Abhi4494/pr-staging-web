@@ -7,6 +7,7 @@ import { useFetchPressReleases } from "@/hooks/press-releases/usePressReleases";
 import { PressRelease } from "@/interfaces";
 import { REF, SetState } from "@/types";
 import CustomPagination from "../../common/CustomPagination";
+import FilterButtons from "./FilterButtons";
 
 type PressReleasesProps = {
   isLoading: boolean;
@@ -19,9 +20,20 @@ type PressReleasesProps = {
   setTotalPages: SetState<number>;
   data: PressRelease[];
   pressReleaseListRef: REF<HTMLDivElement | null>;
+  activeFilter: string;
+  setActiveFilter: SetState<string>;
+  filters: { label: string }[];
 };
 
 const DEFAULT_PAGE_SIZE = 9;
+
+const FILTERS = [
+  { label: "All" },
+  { label: "Prefeasibility Reports" },
+  { label: "Plant Project Reports" },
+  { label: "Forecasting" },
+  { label: "Manufacturing" },
+];
 
 export const [PressReleaseProvider, usePressReleasesProps] =
   createPropsContext<PressReleasesProps>();
@@ -33,6 +45,9 @@ function PressReleaseContainer() {
   const [pageSize, setPageSize] = React.useState(DEFAULT_PAGE_SIZE);
   const [totalPages, setTotalPages] = React.useState(1);
   const pressReleaseListRef = React.useRef<HTMLDivElement | null>(null);
+  const [activeFilter, setActiveFilter] = React.useState(
+    "Prefeasibility Reports"
+  );
 
   function handlePressReleaseRef(action: string) {
     if (!pressReleaseListRef.current) return;
@@ -74,9 +89,13 @@ function PressReleaseContainer() {
           setPageSize,
           data,
           pressReleaseListRef,
+          filters:FILTERS,
+          activeFilter,
+          setActiveFilter,
         }}
       >
         <Banner />
+        <FilterButtons />
         <PrCards />
         {totalPages !== 0 && (
           <div className="pb-[50px] stn-pad-x relative z-1 flex items-center justify-center gap-4 text-sm text-gray-700">

@@ -26,7 +26,7 @@ const PrCards = () => {
   return (
     <section
       ref={ref}
-      className="relative stn-pad-x py-[25px] md:py-[50px] bg-gray-1"
+      className="relative stn-pad-x py-[25px] md:pb-[50px] bg-gray-1"
     >
       {isLoading ? (
         <div className="h-[300px] w-full">
