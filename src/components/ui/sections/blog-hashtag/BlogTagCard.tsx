@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { BlogHashtag } from "./BlogHashtagList";
 import Icon from "@/components/svgs";
+import Link from "next/link";
+import { Blogtag } from "./BlogTagListing";
 
 function BlogTagCard({
   id,
@@ -8,8 +9,8 @@ function BlogTagCard({
   headline,
   description,
   date,
-}: BlogHashtag) {
-
+  url,
+}: Blogtag) {
   const formattedDate = new Date(date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
@@ -18,7 +19,8 @@ function BlogTagCard({
 
   return (
     <>
-      <div
+      <Link
+        href={`/blog/${url}`}
         className={`blog-${id} p-3 bg-gray-1 border border-gray-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-start rounded`}
       >
         <div className="lg:col-span-2 md:col-span-4">
@@ -32,21 +34,21 @@ function BlogTagCard({
         </div>
         <div className="lg:col-span-10 md:col-span-8 flex flex-col gap-3">
           <h3 className="text-purple-3 text-lg xl:text-2xl font-semibold">
-            {headline} #{id}
+            {headline}
           </h3>
           <p className="text-black-2">{description}</p>
           <div className="flex gap-6 text-black-2  justify-end">
             <div className="flex gap-1 items-center">
-                <Icon name="clock1" />
-                {formattedDate}
+              <Icon name="clock1" />
+              {formattedDate}
             </div>
             <div className="flex gap-1 items-center">
-                <Icon name="share" />
-                {"Share"}
+              <Icon name="share" />
+              {"Share"}
             </div>
           </div>
         </div>
-      </div>
+      </Link>
     </>
   );
 }

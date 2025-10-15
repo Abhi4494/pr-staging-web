@@ -1,5 +1,6 @@
 import Banner from "../../common/CustomBanner";
 import Search from "../../common/Search";
+import { useBlogHashTagProps } from "./BlogHashtagContainer";
 
 // type Props = {
 //   searchTerm?: string;
@@ -7,25 +8,30 @@ import Search from "../../common/Search";
 // };
 // { searchTerm, handleSearchChange }: Props
 function RightSection() {
+  const { searchTerm, setSearchTerm, handleBlogTagRef } = useBlogHashTagProps();
+
   return (
     <div className="text-white w-full">
       <Search
         containerClassName="border-0 bg-black/12"
         placeHolder="Search for Headlines"
         btnClassNames="bg-white/19 lg:py-3 lg:px-10"
-        // searchTerm={searchTerm}
-        // handleChange={handleSearchChange}
+        searchTerm={searchTerm}
+        handleChange={(value) => setSearchTerm(value)}
         inputClassNames="placeholder:text-white"
+        onBtnClick={() => handleBlogTagRef("scrollIntoView")}
       />
     </div>
   );
 }
 
 function HashtagBanner() {
+  const { tag } = useBlogHashTagProps();
+
   const breadcrumbs = [
     { name: "Home", href: "/", isCurrent: false },
-    { name: "News and Articles", href: "/", isCurrent: false },
-    { name: "Chemicals", isCurrent: true },
+    { name: "Blogs", href: "/blogs", isCurrent: false },
+    { name: tag.CategoryName, isCurrent: true },
   ];
 
   return (

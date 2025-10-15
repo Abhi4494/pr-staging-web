@@ -16,11 +16,12 @@ import { fetchBlogDetails } from "@/lib/blog-detail/api";
 // const blogCardGradient = "linear-gradient(90deg, #FFF 33.98%, #EAEEFE 83.54%)";
 // const blogIdGradient = "linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%)";
 import "./style.css";
-import { Blog } from "@/interfaces";
+import { Blog, Category } from "@/interfaces";
 import ImageComp from "@/components/ui/common/defaults/ImageComp";
-import { loadIndustries } from "@/utils/api.helpers";
+// import { loadIndustries } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
 import { UrlParams } from "@/types";
+import { fetchCategories } from "@/lib/common/api";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -87,7 +88,20 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
     // console.log(blogDetail, "ser");
   }
 
-  const tags = await loadIndustries();
+  const tagsResponse = await fetchCategories();
+
+  const tags = !!tagsResponse.data
+    ? tagsResponse.data.map((d: Category) => {
+        return {
+          id: d.CategoryId,
+          name: d.CategoryName,
+          productCount: `${d.productCount}+ products`,
+          url: d.Url,
+          icon: d.CategoryIcon ? d.CategoryIcon : "",
+          alt: "No Image Avaialble",
+        };
+      })
+    : null;
 
   const formattedDate = new Date(
     blogDetail?.PublishedDate || ""
