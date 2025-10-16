@@ -53,7 +53,7 @@ function HomePageBanner() {
     <section className="pr-homepage-banner-section stn-pad-x mb-5">
       <div className="banner-wrapper">
         <div className="left-section pb-6">
-          <h1 className="var-banner-heading font-body">
+          <h1 className="var-banner-heading leading-normal! font-body">
             <span className="block text-purple-header-span-1">
               One Platform
             </span>{" "}
