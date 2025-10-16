@@ -138,7 +138,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
         />
         <div className="stn-pad-x w-full relative z-11 mob-lg:mt-[25px]">
           <section className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
-            <div className="col-span-full xl:col-span-8 lg:col-span-8 space-y-4 w-full">
+            <div className="col-span-full xl:col-span-8 lg:col-span-8 space-y-4 w-full h-mac">
               <ImageComp
                 // src={DUMMYBLOGDETAIL.mainImage}
                 src={blogDetail?.BannerImage || ""}

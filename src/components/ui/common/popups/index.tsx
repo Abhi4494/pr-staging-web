@@ -62,11 +62,10 @@ function RenderPopUp({ popUpName, isOpen, setIsOpen }: Props) {
       {isOpen && isValidPopUp && (
         <div
           className="fixed z-99 top-0 left-0 w-full h-full bg-black/70 flex items-center justify-center"
-          onClick={handleClose}
         >
-          <div className="absolute bg-white rounded-2xl shadow-lg">
+          <div className="m-4 absolute h-[500px] overflow-y-auto scrollbar-hide rounded-2xl shadow-lg">
             <button
-              className="absolute right-1 top-1 border border-purple-1 rounded-full hover:scale-105"
+              className="absolute  bg-white right-1 top-1 border border-purple-1 rounded-full hover:scale-105"
               onClick={handleClose} // Close popup when overlay is clicked
             >
               <X color="var(--color-purple-1)" />
