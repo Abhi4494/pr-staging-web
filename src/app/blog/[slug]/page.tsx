@@ -22,6 +22,7 @@ import ImageComp from "@/components/ui/common/defaults/ImageComp";
 import { notFound } from "next/navigation";
 import { UrlParams } from "@/types";
 import { fetchCategories } from "@/lib/common/api";
+import { wrapTagWithContainer } from "@/utils/helpers";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -59,13 +60,18 @@ const DUMMYBLOGDETAIL = {
 const COMMENTS: Comment[] = [];
 
 function BLOGCONTENT({ content }: { content?: string }) {
+  const contentWithTableContainer = wrapTagWithContainer(
+    (!!content ? content : "") as string,
+    "table"
+  );
+
   return (
     <>
       {!!content && (
         <div className="blog-content">
           <div
             className="space-y-4"
-            dangerouslySetInnerHTML={{ __html: content }}
+            dangerouslySetInnerHTML={{ __html: contentWithTableContainer }}
           />
         </div>
       )}

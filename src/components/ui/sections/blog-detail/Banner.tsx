@@ -18,11 +18,11 @@ function BlogDetailBanner({ image, breadcrumb = "", h1Text = "" }: Props) {
       <Banner
         sectionClassName={`${
           !image && "pr-gradient-1"
-        } bg-center bg-cover bg-no-repeat min-h-[280px] md:min-h-[412px] text-white md:absolute w-full`}
+        } bg-center bg-cover bg-no-repeat md:min-h-[412px] text-white md:absolute w-full`}
         style={{
           backgroundImage: `url(${image})`,
         }}
-        containerClassName="pt-[25px]"
+        containerClassName="py-[25px] md:pb-0"
         defaultPadding={false}
         h1text="Blogs"
         headClassName="mb-0"

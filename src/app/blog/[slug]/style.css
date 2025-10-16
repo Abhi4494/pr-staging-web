@@ -3,8 +3,14 @@
   padding: 10px;
 }
 
-.blog-content table td p:not(:last-child){
-    margin-bottom: 10px;
+.blog-content .table-container {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.blog-content table td p:not(:last-child) {
+  margin-bottom: 10px;
 }
 
 .blog-content a {
