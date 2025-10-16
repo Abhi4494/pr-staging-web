@@ -11,6 +11,21 @@ type Props = {
   setIsOpen: SetState<boolean>;
 };
 
+const PopUpList = [
+  {
+    id: 1,
+    popUpName: "request-customisation",
+  },
+  {
+    id: 2,
+    popUpName: "ask-an-analyst",
+  },
+  {
+    id: 3,
+    popUpName: "inquiry-before-buying",
+  },
+];
+
 function RenderPopUp({ popUpName, isOpen, setIsOpen }: Props) {
   // Effect to manage overflow and scroll-gutter
   React.useEffect(() => {
@@ -36,13 +51,15 @@ function RenderPopUp({ popUpName, isOpen, setIsOpen }: Props) {
     setIsOpen(false);
   }
 
+  const isValidPopUp = PopUpList.some((popUp) => popUp.popUpName === popUpName);
+
   if (popUpName === "") {
     return <></>;
   }
 
   return (
     <>
-      {isOpen && (
+      {isOpen && isValidPopUp && (
         <div
           className="fixed z-99 top-0 left-0 w-full h-full bg-black/70 flex items-center justify-center"
           onClick={handleClose}
