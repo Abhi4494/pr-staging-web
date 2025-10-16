@@ -1,0 +1,81 @@
+import React from "react";
+import RequestCustomisation from "./RequestCustomisation";
+import { SetState } from "@/types";
+import AskOurAnalyst from "./AskOurAnalyst";
+import { X } from "lucide-react";
+import InquiryBeforeBuying from "./InquiryBeforeBuying";
+
+type Props = {
+  popUpName: string;
+  isOpen: boolean;
+  setIsOpen: SetState<boolean>;
+};
+
+function RenderPopUp({ popUpName, isOpen, setIsOpen }: Props) {
+  // Effect to manage overflow and scroll-gutter
+  React.useEffect(() => {
+    if (isOpen) {
+      // Prevent scrolling and apply scroll-gutter for stable scrollbar space
+      document.body.style.overflow = "hidden";
+      document.body.style.scrollbarGutter = "stable"; // Apply scroll-gutter dynamically
+    } else {
+      // Re-enable scrolling when popup is closed
+      document.body.style.overflow = "";
+      document.body.style.scrollbarGutter = ""; // Reset scroll-gutter to default
+    }
+
+    // Cleanup effect on component unmount or popup close
+    return () => {
+      document.body.style.overflow = "";
+      document.body.style.scrollbarGutter = "";
+    };
+  }, [isOpen]);
+
+  //   console.log(popUpName, "ff");
+  function handleClose() {
+    setIsOpen(false);
+  }
+
+  if (popUpName === "") {
+    return <></>;
+  }
+
+  return (
+    <>
+      {isOpen && (
+        <div
+          className="fixed z-99 top-0 left-0 w-full h-full bg-black/70 flex items-center justify-center"
+          onClick={handleClose}
+        >
+          <div className="absolute bg-white rounded-2xl shadow-lg">
+            <button
+              className="absolute right-1 top-1 border border-purple-1 rounded-full hover:scale-105"
+              onClick={handleClose} // Close popup when overlay is clicked
+            >
+              <X color="var(--color-purple-1)" />
+            </button>
+            <>
+              {popUpName === "request-customisation" && (
+                <>
+                  <RequestCustomisation />
+                </>
+              )}
+              {popUpName === "ask-an-analyst" && (
+                <>
+                  <AskOurAnalyst />
+                </>
+              )}
+              {popUpName === "inquiry-before-buying" && (
+                <>
+                  <InquiryBeforeBuying />
+                </>
+              )}
+            </>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+export default RenderPopUp;

@@ -15,6 +15,7 @@ import SectionLinks from "@/components/ui/sections/preseability-report/SectionLi
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
 import { notFound } from "next/navigation";
 import LoaderV3 from "@/components/ui/common/loader/LoaderV3";
+import RenderPopUp from "@/components/ui/common/popups";
 
 const seclinks = [
   {
@@ -61,6 +62,8 @@ function PreseabilityProductDetail({
   >({});
   const [validProduct, setValidProduct] = React.useState<boolean>(false);
   const [loading, setLoading] = React.useState<boolean>(true);
+  const [popUpName, setPopUpName] = React.useState<string>("");
+  const [isOpen, setIsOpen] = React.useState<boolean>(false);
 
   const howToOrderReportRef = React.useRef<HTMLElement | null>(null);
 
@@ -117,10 +120,26 @@ function PreseabilityProductDetail({
     notFound();
   }
 
+  function handlePopUpOpen(popUpName: string) {
+    if (popUpName === "") {
+      setIsOpen(false);
+      return;
+    }
+    setPopUpName(popUpName);
+    setIsOpen(true);
+  }
+
   return (
     <>
+      {popUpName && (
+        <RenderPopUp
+          popUpName={popUpName}
+          isOpen={isOpen}
+          setIsOpen={setIsOpen}
+        />
+      )}
       <PreseabilityReportBanner productName={productName} />
-      <ExtLinks handleHowToOrderReport={handleHowToOrderReport} />
+      <ExtLinks handleHowToOrderReport={handleHowToOrderReport} handlePopUpOpen={handlePopUpOpen} />
       <SectionLinks seclinks={seclinks} />
       <ProductOverview
         productName={productName}

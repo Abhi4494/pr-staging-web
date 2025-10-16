@@ -8,6 +8,7 @@ const links = [
   {
     idx: 1,
     label: "Report Sample",
+    popUpName: "",
     href: "/",
     type: "link",
     // icon: <SquareMenu size={16} />,
@@ -17,6 +18,7 @@ const links = [
   {
     idx: 2,
     label: "Methodology",
+    popUpName: "",
     href: "/",
     type: "link",
     icon: <Icon name="analytics" className="w-5 h-5" />,
@@ -25,22 +27,25 @@ const links = [
   {
     idx: 3,
     label: "Request Customisation",
-    href: "/",
-    type: "link",
+    popUpName: "request-customisation",
+    // href: "/",
+    type: "button",
     icon: <Icon name="inquiry" className="w-5 h-5" />,
     onclick: {},
   },
   {
     idx: 4,
     label: "Ask an Analyst",
-    href: "/",
-    type: "link",
+    popUpName: "ask-an-analyst",
+    // href: "/",
+    type: "button",
     icon: <Icon name="customize" className="w-5 h-5" />,
     onclick: {},
   },
   {
     idx: 5,
     label: "How to Order Report",
+    popUpName: "",
     // href: "/",
     type: "button",
     icon: <ArrowUpRight size={22} />,
@@ -72,6 +77,8 @@ function AdditionalLinks() {
                   onClick={() => {
                     if (typeof link.onclick === "function") {
                       link.onclick(context?.handleHowToOrderReport);
+                    } else {
+                      context?.handlePopUp(link.popUpName);
                     }
                   }}
                 />

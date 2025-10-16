@@ -13,10 +13,11 @@ import NeedMoreHelpSection from "../../common/defaults/NeedMoreHelp";
 import ErrorSec from "@/app/error-404/page";
 import KeyInsightsReports from "./KeyInsightsReports";
 import ReportFAQ from "../../common/ReportFAQ";
+import RenderPopUp from "../../common/popups";
 
 type Props = {
-  id:string;
-  reportName:string;
+  id: string;
+  reportName: string;
   report?: string;
   children?: Children;
   bannerData: Record<string, unknown>;
@@ -31,7 +32,7 @@ type Props = {
 };
 
 type MCRReportContext = {
-  id:string;
+  id: string;
   reportName: string;
   reportSummary?: TrustedHTML;
   tocContent?: TrustedHTML;
@@ -43,7 +44,7 @@ type MCRReportContext = {
   handleHowToOrderReport?: () => void;
   reportSummaryfaqs: TrustedHTML;
   reportSummarytableData: TrustedHTML;
-  // pricingCards?: Record<string, unknown>[];
+  handlePopUp: (popUpName: string) => void;
 };
 
 export const ReportDetails = React.createContext<MCRReportContext | null>(null);
@@ -77,6 +78,8 @@ function MCRReportsContainer({
 
   const pricingSectionRef = React.useRef<HTMLElement | null>(null);
   const howToOrderReportRef = React.useRef<HTMLElement | null>(null);
+  const [popUpName, setPopUpName] = React.useState("");
+  const [isOpen, setIsOpen] = React.useState(false);
 
   React.useEffect(() => {
     if (activeTabPath === "pricing-details") {
@@ -126,6 +129,15 @@ function MCRReportsContainer({
     );
   }
 
+  function handlePopUpOpen(popUpName: string) {
+    if (popUpName === "") {
+      setIsOpen(false);
+      return;
+    }
+    setPopUpName(popUpName);
+    setIsOpen(true);
+  }
+
   return (
     <>
       <ReportDetails.Provider
@@ -140,12 +152,19 @@ function MCRReportsContainer({
           handleHowToOrderReport,
           reportSummaryfaqs,
           reportSummarytableData,
+          handlePopUp: handlePopUpOpen,
         }}
       >
+        {popUpName && (
+          <RenderPopUp
+            popUpName={popUpName}
+            isOpen={isOpen}
+            setIsOpen={setIsOpen}
+          />
+        )}
         <Banner {...bannerData} />
         <AdditionalLinks />
         <NavLinks seclinks={tabsData} />
-        {/* <div>{children}</div> */}
         {activeTabPath !== "pricing-details" ? (
           <>
             <section className={`${bgColor} stn-pad-x grid grid-cols-12 gap-6`}>
