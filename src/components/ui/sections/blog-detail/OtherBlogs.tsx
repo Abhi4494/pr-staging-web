@@ -83,6 +83,7 @@ function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
                     height={500}
                     alt={blog.Title}
                     className="w-full h-full rounded"
+                    defaultClassName="w-full h-full"
                   />
                 </div>
                 <div className="py-4">
