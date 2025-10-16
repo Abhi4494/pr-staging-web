@@ -14,9 +14,10 @@ import { features } from "./NewsArticleStaticData";
 import { createPropsContext } from "../../common/new_context_providers/PropsContextProvider";
 import { Article, Category, NewsArticle } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
+import { wrapTagWithContainer } from "@/utils/helpers";
 // import { Industry } from "../industrial-products-covered/BrowseIndustry";
 
-type Props = Article & { articlesList: NewsArticle[] } & {tags: Category[]};
+type Props = Article & { articlesList: NewsArticle[] } & { tags: Category[] };
 
 const FeaturesList = () => (
   <div className="p-4 border border-gray-4 rounded bg-white flex ">
@@ -39,6 +40,11 @@ function NewsArticleDetailContainer(props: Props) {
 
   const { articlesList } = props;
   const isRecentNewsAvailable = articlesList && articlesList.length > 0;
+
+  const descriptionWithTableContainer = wrapTagWithContainer(
+    (!!props.Description ? props.Description : "") as string,
+    "table"
+  );
 
   return (
     <>
@@ -92,7 +98,10 @@ function NewsArticleDetailContainer(props: Props) {
                     </h2>
                     <div
                       className="space-y-4 [&>p]:text-black-2 [&>strong]:font-medium [&>a]:text-blue-1"
-                      dangerouslySetInnerHTML={{ __html: props.Description }}
+                      dangerouslySetInnerHTML={{
+                        __html:
+                          descriptionWithTableContainer || props.Description,
+                      }}
                     />
                   </div>
                 </div>

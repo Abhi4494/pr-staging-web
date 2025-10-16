@@ -509,7 +509,6 @@
   @apply border border-collapse p-2 text-left;
 }
 
-
 @media only screen and (min-width: 1200px) {
   .mcr-key-insights-table .stn-pad-x {
     height: 1260px;
@@ -623,7 +622,7 @@
   @apply text-black-2 leading-relaxed text-justify;
 }
 
-.price-trend-analytic-description p br{
+.price-trend-analytic-description p br {
   @apply hidden;
 }
 
@@ -639,11 +638,11 @@
   @apply bg-gray-4 text-purple-2;
 }
 
-.price-trend-analytic-description p + table tbody tr:first-child td{
+.price-trend-analytic-description p + table tbody tr:first-child td {
   @apply px-4 py-2 font-medium whitespace-nowrap;
 }
 
-.price-trend-analytic-description p + table tbody tr:first-child td strong{
+.price-trend-analytic-description p + table tbody tr:first-child td strong {
   @apply font-medium;
 }
 
@@ -667,11 +666,22 @@
   @apply bg-gray-4 text-purple-2;
 }
 
-.price-trend-analytic-description .table-container table tbody tr:first-child td{
+.price-trend-analytic-description
+  .table-container
+  table
+  tbody
+  tr:first-child
+  td {
   @apply px-4 py-2 font-medium whitespace-nowrap;
 }
 
-.price-trend-analytic-description .table-container table tbody tr:first-child td strong{
+.price-trend-analytic-description
+  .table-container
+  table
+  tbody
+  tr:first-child
+  td
+  strong {
   @apply font-medium;
 }
 
@@ -753,11 +763,11 @@
   @apply border border-collapse p-2;
 }
 
-.historical-price-trend-container p{
+.historical-price-trend-container p {
   @apply text-base md:text-lg text-black-2 leading-relaxed;
 }
 
-.historical-price-trend-container p strong{
+.historical-price-trend-container p strong {
   @apply block text-lg md:text-[30px] text-purple-1 py-2 border-b border-gray-5 my-2 font-medium;
 }
 /* .price-trend-product-overview .data-container-1 h3:first-child::before {
@@ -772,25 +782,29 @@
   background-color: var(--purple-2);
 } */
 
-
 /* pcr pages */
-.pcr-product-report-detail h2{
+.pcr-product-report-detail h2 {
   @apply hidden;
 }
 
-.pcr-product-report-detail table{
+.pcr-product-report-detail table {
   @apply border border-collapse border-purple-1 shadow-sm;
 }
 
-.pcr-product-report-detail table td strong{
+.pcr-product-report-detail table td strong {
   @apply text-purple-1 font-medium;
 }
 
-.pcr-product-report-detail table th{
+.pcr-product-report-detail table th {
   @apply border border-purple-1 md:p-4 bg-gray-4 text-purple-2 font-medium text-left text-base;
 }
-.pcr-product-report-detail table td{
+.pcr-product-report-detail table td {
   @apply border border-purple-1 md:p-4 bg-white;
 }
 
-
+/* News and Articel */
+.article-description .table-container {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
