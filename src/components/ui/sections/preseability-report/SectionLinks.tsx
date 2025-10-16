@@ -73,14 +73,15 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
 
   return (
     <>
-      <section className="internal-nav-links hidden md:block mb-0 pb-4 lg:sticky top-[100px] xl:top-[76px] z-50 ">
+      <section className="internal-nav-links mb-0 pb-4 sticky top-[76px] z-50 ">
         <div className="nav-links-group sec-nav-gradient px-[36px] tab-sm:px-4">
-          <div className="flex mob-md:flex-col tab-lg:justify-between md:gap-2">
+          <div className="flex tab-lg:justify-between md:gap-2 overflow-x-auto scrollbar-hide truncate" //mob-md:flex-col
+          >
             {seclinks?.map((link) => (
               <a
                 key={link.index}
                 href={`#${link.secId}`}
-                className={`lg:flex-1 flex justify-center gradient-border ${
+                className={`lg:flex-1 flex justify-center gradient-border whitespace-nowrap ${
                   activeSec === link.secId
                     ? "gradient-border-active text-purple-2"
                     : "text-black-1"
