@@ -79,7 +79,7 @@ function ExtLinks({ handleHowToOrderReport, handlePopUpOpen }: Props) {
         <div className="extlinks-container px-[36px] tab-sm:px-4">
           <Buttons
             className={
-              "justify-evenly overflow-x-auto flex-nowrap! py-4 scrollbar-hide truncate" //tab-sm:flex-col
+              "justify-evenly py-4 overflow-x-auto flex-nowrap! scrollbar-hide truncate" //tab-sm:flex-col
             }
           >
             {links.map((link, idx) => {
