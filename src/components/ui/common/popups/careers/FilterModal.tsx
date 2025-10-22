@@ -1,29 +1,34 @@
 "use client";
 
-import useOutsideClick from "@/hooks/useOutsideClick";
+import { useOutsideClickV2 } from "@/hooks/useOutsideClickV2";
+// import useOutsideClickV2 from "@/hooks/useOutsideClick";
 import useScrollLock from "@/hooks/useScrollLock";
-import { Option, SetState } from "@/types";
+import { Option } from "@/types";
 import { ChevronDown, Search, X } from "lucide-react";
 import React, { useRef, useState } from "react";
 
 export default function SearchRoleModal({
   open = true,
   onClose,
-  setSelectItems,
+  selectedItems,
+  // setSelectItems,
+  handleSelect,
   filterLabel,
   searchPlaceholder,
   menu,
 }: {
   open: boolean;
   onClose: () => void;
+  onOpen: () => void;
   selectedItems: Option[];
-  setSelectItems: SetState<Option[]>;
+  // setSelectItems: SetState<Option[]>;
+  handleSelect: (selected: Option[]) => void;
   filterLabel: string;
   searchPlaceholder: string;
   menu: Option[];
 }) {
   const [search, setSearch] = useState("");
-  const [checked, setChecked] = useState<Option[]>([]);
+  const [checked, setChecked] = useState<Option[]>(selectedItems);
   const modalRef = useRef<HTMLDivElement | null>(null);
 
   const isMenuValid = Array.isArray(menu) && menu.length > 0;
@@ -36,22 +41,24 @@ export default function SearchRoleModal({
 
   const toggleCheck = (role: Option) => {
     setChecked((curr) =>
-      curr.includes(role) ? curr.filter((r) => r !== role) : [...curr, role]
+      curr.some((cur) => cur.value.includes(role.value))
+        ? curr.filter((r) => r.value !== role.value)
+        : [...curr, role]
     );
   };
 
-  useOutsideClick(modalRef, onClose);
+  useOutsideClickV2(modalRef, onClose);
 
   useScrollLock(open);
 
   if (!open) return null;
 
   return (
-    <div
-      ref={modalRef}
-      className="fixed inset-0 z-50 bg-black/20 bg-opacity-60 flex items-center justify-center px-2"
-    >
-      <div className="bg-white rounded-lg w-full max-w-md md:max-w-lg shadow-lg">
+    <div className="fixed inset-0 z-50 bg-black/20 bg-opacity-60 flex items-center justify-center px-2">
+      <div
+        ref={modalRef}
+        className="bg-white rounded-lg w-full max-w-md md:max-w-lg shadow-lg"
+      >
         {/* Header */}
         <div className="flex justify-between items-center px-6 py-4 border-b border-gray-700">
           <h2 className="font-bold text-black-1 text-lg">
@@ -77,7 +84,7 @@ export default function SearchRoleModal({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full rounded  text-black px-4 py-2 outline-none placeholder-black-2/60"
-              placeholder={`Enter ${searchPlaceholder||""} Here`}
+              placeholder={`Enter ${searchPlaceholder || ""} Here`}
             />
             <span className=" left-2 top-2 text-white opacity-60 pointer-events-none">
               <ChevronDown color="black" />
@@ -90,8 +97,12 @@ export default function SearchRoleModal({
             {FilteredMenu.map((role) => (
               <li
                 key={role.value}
-                className="flex items-center py-3 border-b border-gray-5 last:border-b-0 hover:bg-gray-1"
+                className="flex items-center border-b border-gray-5 last:border-b-0 hover:bg-gray-1"
               >
+                <label
+                  // htmlFor={role.value}
+                  className="w-full py-3 text-black-1 cursor-pointer select-none text-base"
+                >
                 <input
                   type="checkbox"
                   id={role.value}
@@ -99,10 +110,6 @@ export default function SearchRoleModal({
                   onChange={() => toggleCheck(role)}
                   className="mr-3 accent-blue-600 w-5 h-5"
                 />
-                <label
-                  htmlFor={role.value}
-                  className="w-full text-black-1 cursor-pointer select-none text-base"
-                >
                   {role.label}
                 </label>
               </li>
@@ -124,7 +131,8 @@ export default function SearchRoleModal({
             className="flex-1 py-2 rounded bg-purple-2 text-white font-medium hover:bg-purple-3 transition"
             onClick={() => {
               // Handle your submit logic
-              setSelectItems(checked);
+              // setSelectItems(checked);
+              handleSelect(checked);
               onClose();
             }}
           >

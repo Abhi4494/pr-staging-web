@@ -1,4 +1,5 @@
 import { API_BLOG_TYPE, PCR_API_PRODUCT_TYPE } from "@/types";
+import React from "react";
 
 export function groupByChunk<T>(items: T[], chunkSize: number): T[][] {
   const grouped: T[][] = [];
@@ -190,10 +191,23 @@ export function wrapTagWithContainer(
 }
 
 export function cout(value: unknown, text?: string) {
-  if(value==="") return;
+  if (value === "") return;
   console.log(value, !!text ? text : "vcd");
 }
 
 export function cnotout(value: unknown) {
   if (false) console.log(value, "vcd");
+}
+
+export function handleScrollIntoView<T extends Element>(
+  ref: React.RefObject<T | null>,
+  block?: ScrollLogicalPosition,
+  behavior?: ScrollBehavior,
+  inline?: ScrollLogicalPosition
+) {
+  ref.current?.scrollIntoView({
+    behavior: behavior ?? "smooth", // Smooth scrolling
+    block: block ?? "center", // Center the tab vertically within the container
+    inline: inline ?? "center", // Center the tab horizontally
+  });
 }
