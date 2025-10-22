@@ -170,12 +170,33 @@ export interface PressRelease {
 }
 
 export interface Category {
-    CategoryId: string;
-    CategoryName: string;
-    Url: string;
-    CategoryIcon: string;
-    productCount: number;
-    PricetrendproductCount: number;
-    mrrReportCount: number;
+  CategoryId: string;
+  CategoryName: string;
+  Url: string;
+  CategoryIcon: string;
+  productCount: number;
+  PricetrendproductCount: number;
+  mrrReportCount: number;
 }
 
+export interface PressReleaseDetailReport {
+  PRId: string;
+  Title: string;
+  Url: string;
+  ShortDescription: string;
+  Description: string | TrustedHTML;
+  PublishedDate: string;
+  Image: string;
+  status: number;
+  IsActive: boolean;
+  MetaTitle: string;
+  MetaKeywords: string;
+  MetaDescription: string;
+  MetaTags: string;
+  CanonicalUrl: string;
+  BreadCrumb: string;
+  IsFollow: boolean;
+  IsIndex: boolean;
+  IsValid: boolean;
+  OrgID: number;
+}

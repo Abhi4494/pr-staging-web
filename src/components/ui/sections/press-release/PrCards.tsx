@@ -76,7 +76,7 @@ const PrCards = () => {
                   {card.content}
                 </p>
                 <Link
-                  href={card.link}
+                  href={`pressreleases/${card.link}`}
                   className="mt-2 px-3 py-2 rounded-lg bg-purple-1 hover:bg-purple-2 text-white text-sm font-normal transition w-fit"
                 >
                   Read More

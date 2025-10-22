@@ -808,3 +808,19 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+
+/* press release detail  */
+.press-release-report-description{
+  
+}
+.press-release-report-description strong{
+  @apply font-medium text-lg text-black-1 wrap-anywhere;
+}
+
+.press-release-report-description p{
+  @apply font-normal text-base text-black-2;
+}
+
+.press-release-report-description ul{
+  @apply font-normal text-base text-black-2 list-disc ml-5;
+}
