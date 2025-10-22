@@ -67,6 +67,7 @@ const Banner = (props: Props) => {
                   className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]"
                 >
                   <Counter
+                    start={Math.floor(Number(item.count) / 2)}
                     target={item.count as number}
                     duration={4000}
                     content="+"

@@ -9,74 +9,25 @@ type Props = {
   categories: Category[];
 };
 
-const CARD_DATA = [
-  {
-    image: "/industries/agriculture.webp",
-    title: "Agriculture, Farming and Commodity",
-    desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs for companies in the Consumer-Packaged Goods industry.",
-    large: true,
-  },
-  {
-    image: "/industries/chemicals.webp",
-    title: "Chemicals",
-    desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant...",
-  },
-  {
-    image: "/industries/energy.webp",
-    title: "Energy, Metals and Minerals",
-    desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant...",
-  },
-  {
-    image: "/industries/food.webp",
-    title: "Food and Beverages",
-    desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs for companies in the Consumer-Packaged Goods industry.",
-  },
-  {
-    image: "/industries/healthcare.webp",
-    title: "Healthcare",
-    desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs...",
-  },
-  {
-    image: "/industries/flavors.webp",
-    title: "Flavors and Fragrances",
-    desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs for companies in the Consumer-Packaged Goods industry.",
-  },
-  {
-    image: "/industries/machinery.webp",
-    title: "Machinery, Electronics and Durables",
-    desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs for companies in the Consumer-Packaged Goods industry.",
-  },
-  {
-    image: "/industries/operating.webp",
-    title: "Operating Costs, Logistics and Utilities",
-    desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant...",
-  },
-  {
-    image: "/industries/packaging.webp",
-    title: "Packaging",
-    desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs for companies in the Consumer-Packaged Goods industry.",
-  },
-];
-
 const IndustriesGrid = (props: Props) => {
   const { categories } = props;
   const category1 = categories[0] || null;
   const category2 = categories[1] || null;
   const category3 = categories[2] || null;
   const category4 = categories[3] || null;
-  
-  const restOfCategories = categories.slice(4, categories.length ) || null;
+
+  const restOfCategories = categories.slice(4, categories.length) || null;
   const isRestEven = isEven(restOfCategories.length);
   const lastCategory = isRestEven
-  ? null
-  : restOfCategories[restOfCategories.length - 1] || null;
+    ? null
+    : restOfCategories[restOfCategories.length - 1] || null;
   const rowCategories = lastCategory
-  ? restOfCategories.slice(0, restOfCategories.length - 1) || null
-  : restOfCategories || null;
+    ? restOfCategories.slice(0, restOfCategories.length - 1) || null
+    : restOfCategories || null;
   console.log(rowCategories);
-  
+
   const blur = <div className="bg-black/50 absolute w-full h-full"></div>;
-  console.log(categories.length,"lenght");
+  console.log(categories.length, "lenght");
 
   return (
     <section className="stn-pad-x mb-0 py-[25px] md:py-[40px] space-y-6">
@@ -87,7 +38,7 @@ const IndustriesGrid = (props: Props) => {
             {blur}
             <ImageComp
               src={category1.CategoryIcon}
-              alt={CARD_DATA[1].title}
+              alt={category1.CategoryName}
               width={500}
               height={500}
               defaultClassName="w-full h-full"
@@ -98,9 +49,11 @@ const IndustriesGrid = (props: Props) => {
                 {/* {CARD_DATA[0].title} */}
                 {category1.CategoryName}
               </h2>
-              {/* <p className="text-white/80 text-base md:text-lg text-justify leading-relaxed">
-              {CARD_DATA[0].desc}
-            </p> */}
+              {category1.ShortDescription && (
+                <p className="text-white/80 text-base md:text-lg text-justify leading-relaxed">
+                  {category1.ShortDescription || ""}
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -113,7 +66,7 @@ const IndustriesGrid = (props: Props) => {
             {blur}
             <ImageComp
               src={category2.CategoryIcon}
-              alt={CARD_DATA[1].title}
+              alt={category2.CategoryName}
               width={500}
               height={500}
               defaultClassName="w-full h-full"
@@ -124,9 +77,11 @@ const IndustriesGrid = (props: Props) => {
                 {/* {CARD_DATA[1].title} */}
                 {category2.CategoryName}
               </h3>
-              {/* <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
-              {CARD_DATA[1].desc}
-            </p> */}
+              {category2.ShortDescription && (
+                <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
+                  {category2.ShortDescription || ""}
+                </p>
+              )}
             </div>
           </div>
         )}
@@ -138,7 +93,7 @@ const IndustriesGrid = (props: Props) => {
               {blur}
               <ImageComp
                 src={category3.CategoryIcon}
-                alt={CARD_DATA[1].title}
+                alt={category3.CategoryName}
                 width={500}
                 height={500}
                 defaultClassName="w-full h-full"
@@ -149,9 +104,11 @@ const IndustriesGrid = (props: Props) => {
                   {/* {CARD_DATA[2].title} */}
                   {category3.CategoryName}
                 </h3>
-                {/* <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
-                {CARD_DATA[2].desc}
-              </p> */}
+                {category3.ShortDescription && (
+                  <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
+                    {category3.ShortDescription || ""}
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -160,7 +117,7 @@ const IndustriesGrid = (props: Props) => {
               {blur}
               <ImageComp
                 src={category4.CategoryIcon}
-                alt={CARD_DATA[1].title}
+                alt={category4.CategoryName}
                 width={500}
                 height={500}
                 defaultClassName="w-full h-full"
@@ -171,9 +128,11 @@ const IndustriesGrid = (props: Props) => {
                   {/* {CARD_DATA[3].title} */}
                   {category4.CategoryName}
                 </h3>
-                {/* <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
-                {CARD_DATA[3].desc}
-              </p> */}
+                {category4.ShortDescription && (
+                  <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
+                    {category4.ShortDescription || ""}
+                  </p>
+                )}
               </div>
             </div>
           )}
@@ -205,7 +164,7 @@ const IndustriesGrid = (props: Props) => {
                 {blur}
                 <ImageComp
                   src={category.CategoryIcon}
-                  alt={CARD_DATA[1].title}
+                  alt={category.CategoryName}
                   width={500}
                   height={500}
                   defaultClassName="w-full h-full"
@@ -216,9 +175,11 @@ const IndustriesGrid = (props: Props) => {
                     {/* {CARD_DATA[4].title} */}
                     {category.CategoryName}
                   </h3>
-                  {/* <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
-                    {CARD_DATA[4].desc}
-                  </p> */}
+                  {category.ShortDescription && (
+                    <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
+                      {category.ShortDescription || ""}
+                    </p>
+                  )}
                 </div>
               </div>
             );
@@ -231,7 +192,7 @@ const IndustriesGrid = (props: Props) => {
           <div className="col-span-1 md:col-span-12 rounded-xl overflow-hidden relative h-[170px] md:h-[160px] lg:h-[300px]">
             <ImageComp
               src={lastCategory.CategoryIcon}
-              alt={CARD_DATA[1].title}
+              alt={lastCategory.CategoryName}
               width={500}
               height={500}
               defaultClassName="w-full h-full"
@@ -241,9 +202,11 @@ const IndustriesGrid = (props: Props) => {
               <h3 className="text-white font-semibold main-inter text-xl lg:text-2xl mb-1">
                 {lastCategory.CategoryName}
               </h3>
-              {/* <p className="text-white/80 text-base md:text-lg  leading-relaxed text-justify line-clamp-2">
-              {CARD_DATA[8].desc}
-            </p> */}
+              {lastCategory.ShortDescription && (
+                <p className="text-white/80 text-base md:text-lg  leading-relaxed text-justify line-clamp-2">
+                  {lastCategory.ShortDescription || ""}
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -253,6 +216,55 @@ const IndustriesGrid = (props: Props) => {
 };
 
 export default IndustriesGrid;
+
+// const CARD_DATA = [
+//   {
+//     image: "/industries/agriculture.webp",
+//     title: "Agriculture, Farming and Commodity",
+//     desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs for companies in the Consumer-Packaged Goods industry.",
+//     large: true,
+//   },
+//   {
+//     image: "/industries/chemicals.webp",
+//     title: "Chemicals",
+//     desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant...",
+//   },
+//   {
+//     image: "/industries/energy.webp",
+//     title: "Energy, Metals and Minerals",
+//     desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant...",
+//   },
+//   {
+//     image: "/industries/food.webp",
+//     title: "Food and Beverages",
+//     desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs for companies in the Consumer-Packaged Goods industry.",
+//   },
+//   {
+//     image: "/industries/healthcare.webp",
+//     title: "Healthcare",
+//     desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs...",
+//   },
+//   {
+//     image: "/industries/flavors.webp",
+//     title: "Flavors and Fragrances",
+//     desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs for companies in the Consumer-Packaged Goods industry.",
+//   },
+//   {
+//     image: "/industries/machinery.webp",
+//     title: "Machinery, Electronics and Durables",
+//     desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs for companies in the Consumer-Packaged Goods industry.",
+//   },
+//   {
+//     image: "/industries/operating.webp",
+//     title: "Operating Costs, Logistics and Utilities",
+//     desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant...",
+//   },
+//   {
+//     image: "/industries/packaging.webp",
+//     title: "Packaging",
+//     desc: "The appeal of a product's commercial or consumer packaging has a compelling impact on its success. Packaging is a significant source of material costs for companies in the Consumer-Packaged Goods industry.",
+//   },
+// ];
 
 //   <div className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
 //     {/* Left Card */}

@@ -172,6 +172,7 @@ export interface PressRelease {
 export interface Category {
   CategoryId: string;
   CategoryName: string;
+  ShortDescription?: string;
   Url: string;
   CategoryIcon: string;
   productCount: number;

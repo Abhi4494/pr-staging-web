@@ -5,6 +5,7 @@ import { useCounter } from "@/hooks/useCounter";
 import React from "react";
 
 interface CounterProps {
+  start?: number;
   target: number;
   duration?: number; // optional with default
   content?: string;
@@ -12,12 +13,13 @@ interface CounterProps {
 }
 
 const Counter: React.FC<CounterProps> = ({
+  start = 0,
   target,
   duration = 2000,
   content = "",
   className = "",
 }) => {
-  const count = useCounter(target, duration);
+  const count = useCounter(start, target, duration);
 
   return (
     <p className={className}>

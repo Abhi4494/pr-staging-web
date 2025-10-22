@@ -1,8 +1,12 @@
 // hooks/useCounter.ts
 import { useEffect, useRef, useState } from "react";
 
-export const useCounter = (target: number, duration: number): number => {
-  const [count, setCount] = useState(0);
+export const useCounter = (
+  start: number = 0,
+  target: number,
+  duration: number
+): number => {
+  const [count, setCount] = useState(start);
   const startTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
