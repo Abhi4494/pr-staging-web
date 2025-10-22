@@ -1,4 +1,5 @@
 import PressReleaseDetailContainer from "@/components/ui/sections/press-release-detail/PressReleaseDetailContainer";
+import { fetchPostPricingDetails } from "@/lib/common/api";
 import { fetchPressReleaseDetail } from "@/lib/press-release/api";
 import { ApiParams, UrlParams } from "@/types";
 import { notFound } from "next/navigation";
@@ -61,6 +62,9 @@ async function PressReleaseDetail({ params }: UrlParams) {
   const apiParams = { slug_url: slug };
   const resp = await pageData(apiParams);
 
+    const pricingResponse = await fetchPostPricingDetails({ price_type: "MRR" });
+    const pricingData = Array.isArray(pricingResponse) ? pricingResponse : [];
+
   if (!resp) {
     notFound();
   }
@@ -68,7 +72,7 @@ async function PressReleaseDetail({ params }: UrlParams) {
   return (
     <>
       {/* <div>press release datail page</div> */}
-      <PressReleaseDetailContainer {...resp} />
+      <PressReleaseDetailContainer {...resp} pricingData={pricingData} />
     </>
   );
 }
