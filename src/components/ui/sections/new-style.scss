@@ -146,11 +146,9 @@
 @mixin complexity-demo-style {
   border-radius: 8px;
   border: 1px solid #e9e9e9;
-  background: linear-gradient(
-    23deg,
-    rgba(255, 255, 255, 100) 0.75%,
-    rgba(255, 255, 255, 0.7) 6%
-  );
+  background: linear-gradient(23deg,
+      rgba(255, 255, 255, 100) 0.75%,
+      rgba(255, 255, 255, 0.7) 6%);
   box-shadow: 4px 8px 12px 4px rgba(238, 238, 238, 0.57);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -159,11 +157,9 @@
 @mixin complexity-card-style {
   border-radius: 8px;
   border: 1px solid #e9e9e9;
-  background: linear-gradient(
-    259deg,
-    rgba(255, 255, 255, 0.8) 0.75%,
-    rgba(255, 255, 255, 1) 98.86%
-  );
+  background: linear-gradient(259deg,
+      rgba(255, 255, 255, 0.8) 0.75%,
+      rgba(255, 255, 255, 1) 98.86%);
   box-shadow: 4px 8px 12px 4px rgba(238, 238, 238, 0.57);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -178,10 +174,8 @@
 }
 
 .complex-our-method-gradient {
-  background: var(
-    --grDIENT,
-    linear-gradient(180deg, #000 17.6%, #2c0065 97.83%)
-  );
+  background: var(--grDIENT,
+      linear-gradient(180deg, #000 17.6%, #2c0065 97.83%));
 }
 
 .testimonial-section-complex .custom-bullet {
@@ -199,14 +193,12 @@
 }
 
 .best-in-market {
-  background: linear-gradient(
-    292deg,
-    #e6e6fe 0.51%,
-    #eed9f8 36.22%,
-    #e5cce2 64.27%,
-    #fff5f4 86.9%,
-    #fffaf4 98.74%
-  );
+  background: linear-gradient(292deg,
+      #e6e6fe 0.51%,
+      #eed9f8 36.22%,
+      #e5cce2 64.27%,
+      #fff5f4 86.9%,
+      #fffaf4 98.74%);
 }
 
 .our-method-new-sec {
@@ -216,12 +208,10 @@
 .price-trends-subs {
   border-radius: 4px;
   border: 1px solid var(--Grey-4, #eaeefe);
-  background: linear-gradient(
-    258deg,
-    #ffe8fe 0.63%,
-    #fff 50.91%,
-    #e8ecff 97.63%
-  );
+  background: linear-gradient(258deg,
+      #ffe8fe 0.63%,
+      #fff 50.91%,
+      #e8ecff 97.63%);
 }
 
 .best-in-market {
@@ -267,20 +257,16 @@
 }
 
 .gradient-header {
-  background: linear-gradient(
-    89deg,
-    #010006 0.91%,
-    var(--purple-2, #5000b8) 99.13%
-  );
+  background: linear-gradient(89deg,
+      #010006 0.91%,
+      var(--purple-2, #5000b8) 99.13%);
 }
 
 .gradient-header-acetoin {
-  background: linear-gradient(
-    258deg,
-    #fcc6d0 1.15%,
-    #d3ddf8 47.52%,
-    #f3e9f4 98.84%
-  );
+  background: linear-gradient(258deg,
+      #fcc6d0 1.15%,
+      #d3ddf8 47.52%,
+      #f3e9f4 98.84%);
 }
 
 .schedule-demo-price-product {
@@ -290,12 +276,10 @@
 }
 
 .new-ger {
-  background: linear-gradient(
-    258deg,
-    #ffe8fe 0.63%,
-    #fff 50.91%,
-    #e8ecff 97.63%
-  );
+  background: linear-gradient(258deg,
+      #ffe8fe 0.63%,
+      #fff 50.91%,
+      #e8ecff 97.63%);
 }
 
 // ==========================news and article image =========================
@@ -361,12 +345,10 @@
 }
 
 .career-strip {
-  background: linear-gradient(
-    90deg,
-    rgba(0, 73, 214, 0.85) 2.76%,
-    rgba(32, 0, 160, 0.85) 50.12%,
-    rgba(72, 0, 144, 0.85) 97.47%
-  );
+  background: linear-gradient(90deg,
+      rgba(0, 73, 214, 0.85) 2.76%,
+      rgba(32, 0, 160, 0.85) 50.12%,
+      rgba(72, 0, 144, 0.85) 97.47%);
 }
 
 .become-part {
@@ -400,12 +382,10 @@
 }
 
 .eo-search {
-  background: linear-gradient(
-    90deg,
-    rgba(0, 73, 214, 0.85) 2.76%,
-    rgba(32, 0, 160, 0.85) 50.12%,
-    rgba(72, 0, 144, 0.85) 97.47%
-  );
+  background: linear-gradient(90deg,
+      rgba(0, 73, 214, 0.85) 2.76%,
+      rgba(32, 0, 160, 0.85) 50.12%,
+      rgba(72, 0, 144, 0.85) 97.47%);
 }
 
 .reach-bg {
@@ -503,6 +483,7 @@
         font-weight: 500;
         width: 200px;
         display: block;
+
         @media screen and (max-width: 567px) {
           width: 120px;
         }
@@ -532,4 +513,14 @@
 
 .indus-banner-main {
   background-image: url(/industries/banner.webp);
+}
+
+// ===========about us ==========================
+.new-bg-about-us {
+  border-radius: 4px;
+  background: linear-gradient(270deg, #9600FC 0%, #0E00A9 100%);
+}
+
+.new-bg-need {
+  background: linear-gradient(180deg, #FFF 0%, #EAEEFE 100%);
 }
