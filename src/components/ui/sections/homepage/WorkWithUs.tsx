@@ -6,7 +6,7 @@ import Link from "next/link";
 function WorkWithUs() {
   return (
     <>
-      <section className="work-with-us-section">
+      <section className="work-with-us-section" id="work-with-us-sec">
         <div className="ww-section-container">
           <div className="heading-area text-center mob-sm:px-4 mb-4">
             <h2 className="stn-h2 font-medium text-purple-1 ">Work With Us</h2>

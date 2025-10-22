@@ -426,4 +426,13 @@
 
 .indus-banner-main {
   background-image: url(/industries/banner.webp);
+}
+
+.new-bg-about-us {
+  border-radius: 4px;
+  background: linear-gradient(270deg, #9600FC 0%, #0E00A9 100%);
+}
+
+.new-bg-need {
+  background: linear-gradient(180deg, #FFF 0%, #EAEEFE 100%);
 }/*# sourceMappingURL=new-style.css.map */
