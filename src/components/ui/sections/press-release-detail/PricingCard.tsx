@@ -137,7 +137,7 @@ function PricingCard({
       : undefined;
   });
 
-  console.log(modifiedPlans, pricingToPlansType);
+  // console.log(modifiedPlans, pricingToPlansType);
 
   const isAnyPlanValid =
     modifiedPlans.every((plan) => plan !== undefined) && pricingDetails;
