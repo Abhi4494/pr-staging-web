@@ -1,5 +1,6 @@
 "use client";
 
+import { Category } from "@/interfaces";
 import { fetchQuickFormAPI } from "@/lib/forms/api";
 import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
@@ -7,38 +8,56 @@ import Link from "next/link";
 import { useState } from "react";
 // import { useState } from "react";
 
-function PR_Footer() {
+interface Props {
+  categories: Category[];
+}
+
+function PR_Footer(props: Props) {
   //   const [display, setDisplay] = useState();
   const [openAccr, setOpenAccr] = useState(0);
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const { categories } = props;
+
+  const isCategoriesEmpty = categories.length === 0;
+
   const footerLinks = [
     {
       id: 1,
       header: "Industries",
-      links: [
-        {
-          linkText: "Agriculture, Farming and Commodity",
-          link: "#",
-        },
-        {
-          linkText: "Chemicals",
-          link: "#",
-        },
-        {
-          linkText: "Energy, Metals and Minerals",
-          link: "#",
-        },
-        {
-          linkText: "Food and Beverages",
-          link: "#",
-        },
-      ],
+      viewAllLink: "industries",
+      links: isCategoriesEmpty
+        ? []
+        : categories.slice(0, 4).map((category) => {
+            return {
+              linkText: category.CategoryName,
+              link: "#",
+            };
+          }),
+      // links: [
+      //   {
+      //     linkText: "Agriculture, Farming and Commodity",
+      //     link: "#",
+      //   },
+      //   {
+      //     linkText: "Chemicals",
+      //     link: "#",
+      //   },
+      //   {
+      //     linkText: "Energy, Metals and Minerals",
+      //     link: "#",
+      //   },
+      //   {
+      //     linkText: "Food and Beverages",
+      //     link: "#",
+      //   },
+      // ],
     },
     {
       id: 2,
       header: "Services",
+      viewAllLink: "",
       links: [
         {
           linkText: "Market Intelligence",
@@ -61,6 +80,7 @@ function PR_Footer() {
     {
       id: 3,
       header: "Useful Links",
+      viewAllLink: "",
       links: [
         {
           linkText: "Testimonial",
@@ -72,7 +92,7 @@ function PR_Footer() {
         },
         {
           linkText: "About Us",
-          link: "#",
+          link: "about-us",
         },
         {
           linkText: "Careers",
@@ -95,6 +115,7 @@ function PR_Footer() {
     {
       id: 4,
       header: "Solutions",
+      viewAllLink: "",
       links: [
         {
           linkText: "How We Work",
@@ -192,7 +213,8 @@ function PR_Footer() {
       <div className="footer-links-container">
         <h4 className="footer-links-header">Procurement</h4>
         <div className="links-wrapper">
-          {footerLinks.map(({ id, header, links }, idx) => {
+          {footerLinks.map(({ id, header, viewAllLink, links }, idx) => {
+            const isLinksEmpty = links.length === 0;
             return (
               <div
                 key={idx}
@@ -220,18 +242,22 @@ function PR_Footer() {
                       openAccr === id ? "open" : "close"
                     }`}
                   >
-                    {links.map(({ linkText, link }, linkIdx) => (
-                      <li key={linkIdx}>
-                        <Link
-                          href={`/${link}`}
-                          onClick={(e) => link === "#" && e.preventDefault()}
-                        >
-                          {linkText}
-                        </Link>
-                      </li>
-                    ))}
+                    {isLinksEmpty ? (
+                      <></>
+                    ) : (
+                      links.map(({ linkText, link }, linkIdx) => (
+                        <li key={linkIdx}>
+                          <Link
+                            href={`/${link}`}
+                            onClick={(e) => link === "#" && e.preventDefault()}
+                          >
+                            {linkText}
+                          </Link>
+                        </li>
+                      ))
+                    )}
                     <li className="view-all-btn ">
-                      <Link href={"/"}>View All</Link>
+                      <Link href={`/${viewAllLink}/`}>View All</Link>
                     </li>
                   </ul>
                 </div>

@@ -5,14 +5,19 @@ import Image from "next/image";
 import HoverMenu from "./hover_menu";
 import HamburgerMenu from "./hamburger_menu";
 import { API_COUNTER_TYPE } from "@/types";
+import { Category } from "@/interfaces";
 
 type Props = {
   headerValues: API_COUNTER_TYPE;
+  categories: Category[];
 };
 
 function PR_Header(props: Props) {
   //   console.log("PR_Header styles", styles.valueOf());
-  const { headerValues } = props;
+  const { headerValues, categories } = props;
+
+  const isCategoriesEmpty = categories.length === 0;
+
   const navLinks = [
     {
       label: "Procurement Digital Tools",
@@ -47,82 +52,22 @@ function PR_Header(props: Props) {
     },
     {
       label: "Industries",
-      menuItems: [
-        {
-          label: "Agriculture, Farming and Commodity",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+      menuItems: isCategoriesEmpty
+        ? []
+        : categories.map((category) => {
+            return {
+              label: category.CategoryName,
+              link: "#",
+              onClick: function (
+                e: React.MouseEvent<HTMLLIElement, MouseEvent>
+              ) {
+                e.preventDefault();
+                console.log("clicked");
+              },
+            };
+          }),
         },
         {
-          label: "Chemicals",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Machinery, Electronics and Durables",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Energy Metals and Minerals",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Packaging",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Flavors and Fragnances",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Food and Beverages",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Operating Costs, Logistics and Utilities",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-        {
-          label: "Healthcare",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-      ],
-    },
-    {
       label: "Services",
       menuItems: [
         {
@@ -257,14 +202,14 @@ function PR_Header(props: Props) {
                 href="https://www.linkedin.com/company/procurement-resource-official"
                 className=" p-1 rounded-sm tab-sm:hidden"
                 aria-label="LinkedIn"
-              >
+                >
                 <Image
                   src="/in.svg"
                   width={22}
                   height={22}
                   alt="Social Media Icon of linkedin"
                   className=""
-                />
+                  />
               </a>
               <a className="tab-sm:hidden" aria-label="Call Support">
                 <Image
@@ -281,7 +226,7 @@ function PR_Header(props: Props) {
                     width={22}
                     height={22}
                     alt="Globe Icon for Language Selection"
-                  />
+                    />
                 </label>
                 <select id="language" name="language" className="text-black-2">
                   <option value="en">EN</option>
@@ -293,7 +238,7 @@ function PR_Header(props: Props) {
                   width={22}
                   height={22}
                   alt="Search Icon"
-                />
+                  />
               </Link>
             </div>
 
@@ -319,14 +264,14 @@ export default PR_Header;
   /* <li>
 
   <HoverMenu
-    label={"Procurement Digital Tools"}
+  label={"Procurement Digital Tools"}
     menuItems={[
       {
         label: "wdks",
         link: "/procurement-tools",
         onClick: function () {
           console.log("click");
-        },
+          },
       },
     ]}
   />
@@ -335,12 +280,12 @@ export default PR_Header;
 {
   /* <li>
   <a href="/industries">Industries</a>
-</li> */
+  </li> */
 }
 {
   /* <li>
   <a href="/services">Services</a>
-</li> */
+  </li> */
 }
 {
   /* <li>
@@ -350,5 +295,98 @@ export default PR_Header;
 {
   /* <li>
   <a href="/solutions">Solutions</a>
-</li> */
+  </li> */
 }
+
+// [
+//   {
+//     label: "Agriculture, Farming and Commodity",
+//     link: "#",
+//     onClick: function (
+//       e: React.MouseEvent<HTMLLIElement, MouseEvent>
+//     ) {
+//       e.preventDefault();
+//       console.log("clicked");
+//     },
+//   },
+//   {
+//     label: "Chemicals",
+//     link: "#",
+//     onClick: function (
+//       e: React.MouseEvent<HTMLLIElement, MouseEvent>
+//     ) {
+//       e.preventDefault();
+//       console.log("clicked");
+//     },
+//   },
+//   {
+//     label: "Machinery, Electronics and Durables",
+//     link: "#",
+//     onClick: function (
+//       e: React.MouseEvent<HTMLLIElement, MouseEvent>
+//     ) {
+//       e.preventDefault();
+//       console.log("clicked");
+//     },
+//   },
+//   {
+//     label: "Energy Metals and Minerals",
+//     link: "#",
+//     onClick: function (
+//       e: React.MouseEvent<HTMLLIElement, MouseEvent>
+//     ) {
+//       e.preventDefault();
+//       console.log("clicked");
+//     },
+//   },
+//   {
+//     label: "Packaging",
+//     link: "#",
+//     onClick: function (
+//       e: React.MouseEvent<HTMLLIElement, MouseEvent>
+//     ) {
+//       e.preventDefault();
+//       console.log("clicked");
+//     },
+//   },
+//   {
+//     label: "Flavors and Fragnances",
+//     link: "#",
+//     onClick: function (
+//       e: React.MouseEvent<HTMLLIElement, MouseEvent>
+//     ) {
+//       e.preventDefault();
+//       console.log("clicked");
+//     },
+//   },
+//   {
+//     label: "Food and Beverages",
+//     link: "#",
+//     onClick: function (
+//       e: React.MouseEvent<HTMLLIElement, MouseEvent>
+//     ) {
+//       e.preventDefault();
+//       console.log("clicked");
+//     },
+//   },
+//   {
+//     label: "Operating Costs, Logistics and Utilities",
+//     link: "#",
+//     onClick: function (
+//       e: React.MouseEvent<HTMLLIElement, MouseEvent>
+//     ) {
+//       e.preventDefault();
+//       console.log("clicked");
+//     },
+//   },
+//   {
+//     label: "Healthcare",
+//     link: "#",
+//     onClick: function (
+//       e: React.MouseEvent<HTMLLIElement, MouseEvent>
+//     ) {
+//       e.preventDefault();
+//       console.log("clicked");
+//     },
+//   },
+// ]

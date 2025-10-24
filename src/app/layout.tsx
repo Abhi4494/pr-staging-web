@@ -5,7 +5,7 @@ import "./globals.css";
 import { Inter, Lora } from "next/font/google";
 import PR_Header from "@/components/ui/pr_header";
 import PR_Footer from "@/components/ui/pr_footer";
-import { fetchCounterValues } from "@/lib/common/api";
+import { fetchCategories, fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
 
 const inter = Inter({
@@ -30,6 +30,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   let headerValues = {};
   const counterReponse = await fetchCounterValues();
   if (
@@ -41,15 +42,18 @@ export default async function RootLayout({
     // Object.assign(headerValues, counterReponse.data as API_COUNTER_TYPE);
   }
 
+    const response = await fetchCategories();
+    const categories = Array.isArray(response.data) ? response.data : [];
+    // const isCategoriesEmpty = categories.length === 0;
   // const isHeaderValuesAvailable = Object.values(headerValues).length > 0;
 
   return (
     <html lang="en">
       <head></head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
-        <PR_Header headerValues={headerValues as API_COUNTER_TYPE} />
+        <PR_Header headerValues={headerValues as API_COUNTER_TYPE} categories={categories} />
         <main className="space-y-[50px]">{children}</main>
-        <PR_Footer />
+        <PR_Footer categories={categories} />
       </body>
     </html>
   );
