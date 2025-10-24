@@ -30,11 +30,11 @@ const AboutUsSec = () => {
       <div className="max-w-6xl mx-auto text-center mb-8">
         <h2 className="text-4xl stn-h2 text-purple-1 mb-4">About Us</h2>
         <p className="text-black-2 md:text-lg leading-relaxed">
-         At Torvalds Inc, we're dedicated to nurturing talent and fostering professional journeys. Whether you're a seasoned expert or just beginning, discover how we empower growth and cultivate success.At Torvalds Inc, we're dedicated to nurturing talent and fostering professional journeys. Whether you're a seasoned expert or just beginning, discover how we empower growth and cultivate success.
+         At Torvalds Inc, we&apos;re dedicated to nurturing talent and fostering professional journeys. Whether you&apos;re a seasoned expert or just beginning, discover how we empower growth and cultivate success.At Torvalds Inc, we&apos;re dedicated to nurturing talent and fostering professional journeys. Whether you&apos;re a seasoned expert or just beginning, discover how we empower growth and cultivate success.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        {cardData.map((card, i) => (
+        {cardData.map((card) => (
           <div key={card.title}
             className="relative overflow-hidden flex flex-col items-center justify-between py-4 px-5"
           >

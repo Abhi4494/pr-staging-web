@@ -188,7 +188,7 @@ const Jobfilter = (props: Props) => {
       {/* =========Jobs Available Section==========  */}
       <div className="counter-jobs-strip  max-w-4xl mx-auto flex flex-col items-center justify-center my-5 gap-3">
         <span className="text-5xl md:text-8xl font-medium leading-none text-purple-1">
-          {props.jobs.length}
+          {FilteredJobs.length}
         </span>
 
         <p className="text-lg md:text-xl font-normal text-black">
