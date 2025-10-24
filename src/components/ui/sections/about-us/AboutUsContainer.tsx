@@ -7,7 +7,6 @@ import React, {
   useState,
 } from "react";
 import OurClients from "../homepage/OurClients";
-import WorkWithUs from "../homepage/WorkWithUs";
 import { data } from "./AboutUsPageData";
 import AboutUsSec from "./AboutUsSec";
 import Banner from "./Banner";
@@ -18,6 +17,7 @@ import StickyLinks from "./StickyLinks";
 import WhyChoose from "./WhyChoose";
 import { createPropsContext } from "../../common/new_context_providers/PropsContextProvider";
 import { API_COUNTER_TYPE, SetState } from "@/types";
+import WorkWithUs from "./WorkWithUs";
 
 interface Tab {
   id: number;
