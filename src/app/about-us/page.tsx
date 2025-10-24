@@ -1,11 +1,23 @@
-"use client";
 import React from "react";
 import AboutUsContainer from "@/components/ui/sections/about-us/AboutUsContainer";
+import { fetchCounterValues } from "@/lib/common/api";
+import { API_COUNTER_TYPE } from "@/types";
 
-const AboutUs = () => {
+const AboutUs = async () => {
+  const counterValues = {};
+  const response = await fetchCounterValues();
+  if (
+    typeof response !== "string" &&
+    response.statusCode === 200 &&
+    response.data &&
+    Object.values(response.data).length > 0
+  ) {
+    Object.assign(counterValues, response.data);
+  }
+
   return (
     <div>
-      <AboutUsContainer />
+      <AboutUsContainer counterValues={counterValues as API_COUNTER_TYPE} />
     </div>
   );
 };

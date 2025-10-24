@@ -17,19 +17,26 @@ import ServiceWeOffer from "./ServiceWeOffer";
 import StickyLinks from "./StickyLinks";
 import WhyChoose from "./WhyChoose";
 import { createPropsContext } from "../../common/new_context_providers/PropsContextProvider";
-import { SetState } from "@/types";
+import { API_COUNTER_TYPE, SetState } from "@/types";
 
-interface tab {
+interface Tab {
   id: number;
   ref: RefObject<HTMLLIElement | null>;
   label: string;
   href: string;
 }
+interface Card {
+  id: number;
+  value: number;
+  title: string;
+  content: string;
+}
 
-interface Props {
-  tabs: tab[];
-  activeTab: tab | null;
-  setActiveTab: SetState<tab | null>;
+interface Props extends API_COUNTER_TYPE {
+  tabs: Tab[];
+  cardData: Card[];
+  activeTab: Tab | null;
+  setActiveTab: SetState<Tab | null>;
   navContainerRef: RefObject<HTMLDivElement | null>;
   aboutUsRef: RefObject<HTMLDivElement | null>;
   ourCommitmentRef: RefObject<HTMLDivElement | null>;
@@ -37,15 +44,19 @@ interface Props {
   needSolutionsRef: RefObject<HTMLDivElement | null>;
   workWithUsRef: RefObject<HTMLDivElement | null>;
   whyChooseRef: RefObject<HTMLDivElement | null>;
-  handleScrollIntoView: (tab: tab) => void;
+  handleScrollIntoView: (tab: Tab) => void;
 }
 
 export const [AboutUsPropsProvider, useAboutUsProps] =
   createPropsContext<Props>();
 
-function AboutUsContainer() {
-  const { stickyNavTabs } = data;
-  const [activeTab, setActiveTab] = useState<tab | null>(null);
+function AboutUsContainer({
+  counterValues,
+}: {
+  counterValues: API_COUNTER_TYPE;
+}) {
+  const { stickyNavTabs, cardData } = data;
+  const [activeTab, setActiveTab] = useState<Tab | null>(null);
   const tabsRefs = useRef(stickyNavTabs.map(() => createRef<HTMLLIElement>()));
   const sectionRefs = useRef(
     stickyNavTabs.map(() => createRef<HTMLDivElement>())
@@ -59,9 +70,8 @@ function AboutUsContainer() {
     };
   });
 
-  const handleScrollIntoView = (tab: tab) => {
+  const handleScrollIntoView = (tab: Tab) => {
     setActiveTab(tab);
-
     // Calculate the position of the target element
     const targetElement = sectionRefs.current[tab.id - 1]?.current;
     if (targetElement) {
@@ -113,8 +123,10 @@ function AboutUsContainer() {
     <>
       <AboutUsPropsProvider
         {...{
+          ...counterValues,
           ...{
             tabs: navTabs,
+            cardData,
             activeTab,
             setActiveTab,
             handleScrollIntoView,

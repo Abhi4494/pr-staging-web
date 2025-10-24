@@ -1,9 +1,9 @@
 import React from 'react'
 import { Phone, MapPin } from "lucide-react";
 import Image from "next/image";
-import ContactForm from '../contact-us/ContactForm';
+// import ContactForm from '../contact-us/ContactForm';
 import { useAboutUsProps } from './AboutUsContainer';
-
+import ContactForm from './ContactForm';
 
 const offices = [
   {
