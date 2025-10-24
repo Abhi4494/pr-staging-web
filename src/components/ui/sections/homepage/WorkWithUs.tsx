@@ -2,11 +2,13 @@ import Image from "next/image";
 import "../style.css";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { useAboutUsProps } from "../about-us/AboutUsContainer";
 
 function WorkWithUs() {
+  const {workWithUsRef} = useAboutUsProps();
   return (
     <>
-      <section className="work-with-us-section" id="work-with-us-sec">
+      <section ref={workWithUsRef} className="work-with-us-section" id="work-with-us-sec">
         <div className="ww-section-container">
           <div className="heading-area text-center mob-sm:px-4 mb-4">
             <h2 className="stn-h2 font-medium text-purple-1 ">Work With Us</h2>

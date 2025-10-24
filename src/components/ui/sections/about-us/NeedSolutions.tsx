@@ -2,6 +2,7 @@ import React from 'react'
 import { Phone, MapPin } from "lucide-react";
 import Image from "next/image";
 import ContactForm from '../contact-us/ContactForm';
+import { useAboutUsProps } from './AboutUsContainer';
 
 
 const offices = [
@@ -53,8 +54,9 @@ const offices = [
 ];
 
 const NeedSolutions = () => {
+  const {needSolutionsRef} = useAboutUsProps();
     return (
-        <section className='stn-pad-x py-6 new-bg-need md:py-12 mb-0' id="need-solutions-sec">
+        <section ref={needSolutionsRef} className='stn-pad-x py-6 new-bg-need md:py-12 mb-0' id="need-solutions-sec">
             <h2 className="text-center text-4xl stn-h2 mb-1 text-purple-1">Need Tailored Solutions?</h2>
             <p className="text-center main-lora stn-h3 text-purple-1 mb-6">Contact Us</p>
              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

@@ -211,3 +211,16 @@ export function handleScrollIntoView<T extends Element>(
     inline: inline ?? "center", // Center the tab horizontally
   });
 }
+
+export function handleRefScrollIntoView<T extends Element>(
+  ref: React.RefObject<T | null>,
+  block?: ScrollLogicalPosition,
+  behavior?: ScrollBehavior,
+  inline?: ScrollLogicalPosition
+) {
+  ref.current?.scrollIntoView({
+    behavior: behavior ?? "smooth", // Smooth scrolling
+    block: block ?? "center", // Center the tab vertically within the container
+    inline: inline ?? "center", // Center the tab horizontally
+  });
+}

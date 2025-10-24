@@ -1,8 +1,10 @@
 import React from 'react'
+import { useAboutUsProps } from './AboutUsContainer';
 
 const WhyChoose = () => {
+  const {whyChooseRef} = useAboutUsProps();
   return (
-    <section className="stn-pad-x py-6 md:py-12 mb-0" id="why-choose-sec">
+    <section ref={whyChooseRef} className="stn-pad-x py-6 md:py-12 mb-0" id="why-choose-sec">
 
     </section>
   );

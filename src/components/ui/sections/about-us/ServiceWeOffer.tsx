@@ -2,6 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
+import { useAboutUsProps } from './AboutUsContainer';
 
 interface ServiceCardProps {
     title: string;
@@ -77,8 +78,9 @@ const ServiceCard = ({ title, desc, image, link }: ServiceCardProps) => {
 };
 
 const ServiceWeOffer = () => {
+    const {serviceWeOfferRef} = useAboutUsProps();
     return (
-        <section className="stn-pad-x pb-6 md:pb-12 mb-0" id="services-we-offer-sec">
+        <section ref={serviceWeOfferRef} className="stn-pad-x pb-6 md:pb-12 mb-0" id="services-we-offer-sec">
             <h2 className="text-center text-4xl stn-h2 mb-8 text-purple-1">Service We Offer</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {services.map((item, idx) => (

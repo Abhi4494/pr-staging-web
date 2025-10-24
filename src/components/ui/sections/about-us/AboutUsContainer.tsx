@@ -1,0 +1,145 @@
+"use client";
+import React, {
+  createRef,
+  RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import OurClients from "../homepage/OurClients";
+import WorkWithUs from "../homepage/WorkWithUs";
+import { data } from "./AboutUsPageData";
+import AboutUsSec from "./AboutUsSec";
+import Banner from "./Banner";
+import NeedSolutions from "./NeedSolutions";
+import OurCommitment from "./OurCommitment";
+import ServiceWeOffer from "./ServiceWeOffer";
+import StickyLinks from "./StickyLinks";
+import WhyChoose from "./WhyChoose";
+import { createPropsContext } from "../../common/new_context_providers/PropsContextProvider";
+import { SetState } from "@/types";
+
+interface tab {
+  id: number;
+  ref: RefObject<HTMLLIElement | null>;
+  label: string;
+  href: string;
+}
+
+interface Props {
+  tabs: tab[];
+  activeTab: tab | null;
+  setActiveTab: SetState<tab | null>;
+  navContainerRef: RefObject<HTMLDivElement | null>;
+  aboutUsRef: RefObject<HTMLDivElement | null>;
+  ourCommitmentRef: RefObject<HTMLDivElement | null>;
+  serviceWeOfferRef: RefObject<HTMLDivElement | null>;
+  needSolutionsRef: RefObject<HTMLDivElement | null>;
+  workWithUsRef: RefObject<HTMLDivElement | null>;
+  whyChooseRef: RefObject<HTMLDivElement | null>;
+  handleScrollIntoView: (tab: tab) => void;
+}
+
+export const [AboutUsPropsProvider, useAboutUsProps] =
+  createPropsContext<Props>();
+
+function AboutUsContainer() {
+  const { stickyNavTabs } = data;
+  const [activeTab, setActiveTab] = useState<tab | null>(null);
+  const tabsRefs = useRef(stickyNavTabs.map(() => createRef<HTMLLIElement>()));
+  const sectionRefs = useRef(
+    stickyNavTabs.map(() => createRef<HTMLDivElement>())
+  );
+  const navContainerRef = useRef<HTMLDivElement | null>(null);
+
+  const navTabs = stickyNavTabs.map((tab, index) => {
+    return {
+      ...tab,
+      ref: tabsRefs.current[index],
+    };
+  });
+
+  const handleScrollIntoView = (tab: tab) => {
+    setActiveTab(tab);
+
+    // Calculate the position of the target element
+    const targetElement = sectionRefs.current[tab.id - 1]?.current;
+    if (targetElement) {
+      const elementTop =
+        targetElement.getBoundingClientRect().top + window.scrollY; // Position relative to the top of the document
+      const navHeight = navContainerRef.current?.clientHeight || 0;
+
+      // Scroll to the position with offset
+      window.scrollTo({
+        top: elementTop - navHeight,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  // IntersectionObserver to detect active section
+  useEffect(() => {
+    const observers: IntersectionObserver[] = [];
+
+    navTabs.forEach((tab, index) => {
+      const section = sectionRefs.current[index]?.current;
+      if (!section) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveTab(tab);
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: "-50% 0px -50% 0px", // trigger when element crosses the middle of viewport
+          threshold: 0,
+        }
+      );
+
+      observer.observe(section);
+      observers.push(observer);
+    });
+
+    return () => {
+      observers.forEach((observer) => observer.disconnect());
+    };
+  }, [navTabs]);
+
+  return (
+    <>
+      <AboutUsPropsProvider
+        {...{
+          ...{
+            tabs: navTabs,
+            activeTab,
+            setActiveTab,
+            handleScrollIntoView,
+            navContainerRef,
+            aboutUsRef: sectionRefs.current[0],
+            ourCommitmentRef: sectionRefs.current[1],
+            serviceWeOfferRef: sectionRefs.current[2],
+            needSolutionsRef: sectionRefs.current[3],
+            workWithUsRef: sectionRefs.current[4],
+            whyChooseRef: sectionRefs.current[5],
+          },
+        }}
+      >
+        <Banner />
+        <StickyLinks />
+        <AboutUsSec />
+        <OurCommitment />
+        <ServiceWeOffer />
+        <OurClients />
+        <NeedSolutions />
+        <WorkWithUs />
+        <WhyChoose />
+      </AboutUsPropsProvider>
+    </>
+  );
+}
+
+export default AboutUsContainer;

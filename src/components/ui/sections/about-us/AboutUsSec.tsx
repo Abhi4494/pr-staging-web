@@ -1,5 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
+import { useAboutUsProps } from './AboutUsContainer';
 
 const cardData = [
   {
@@ -25,8 +26,11 @@ const cardData = [
 ];
 
 const AboutUsSec = () => {
+
+  const {aboutUsRef} = useAboutUsProps();
+
   return (
-    <section className="stn-pad-x py-6 md:py-12 mb-0" id="about-us-sec">
+    <section ref={aboutUsRef} className="stn-pad-x py-6 md:py-12 mb-0" id="about-us-sec">
       <div className="max-w-6xl mx-auto text-center mb-8">
         <h2 className="text-4xl stn-h2 text-purple-1 mb-4">About Us</h2>
         <p className="text-black-2 md:text-lg leading-relaxed">
