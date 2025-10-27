@@ -14,6 +14,7 @@ export function groupByChunk<T>(items: T[], chunkSize: number): T[][] {
 export function isEven(n: number) {
   return n % 2 === 0;
 }
+
 export function isOdd(n: number) {
   return n % 2 !== 0;
 }
@@ -57,6 +58,9 @@ export const randInt = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min + 1)) + min;
 export const randFloat = (min: number, max: number) =>
   Math.random() * (max - min) + min;
+
+export const arr = (num: number) =>
+  Array.from({ length: num }, (_, i) => i + 1);
 
 export function extractPlainTextMultipleTags(html: string, tags: string[]) {
   const tagPattern = tags.join("|"); // e.g. "h3|p|span"

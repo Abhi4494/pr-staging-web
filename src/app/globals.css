@@ -65,6 +65,7 @@
   --new-1: #eaeefe33;
 
   --purple-header-span-1: #9f70ff;
+  --purple-method: #A5A2E5;
 
   --active-report-caro: #f9f6ff;
 
@@ -125,6 +126,7 @@
   --color-indigo-9: var(--indigo-9);
   --color-yellow-1: var(--yellow-1);
   --color-purple-header-span-1: var(--purple-header-span-1);
+  --color-purple-method: var(--purple-method);
   --color-nav-active: var(--nav-active);
   /* --color-nav-hover: var(--nav-hover); */
   --color-nav-item: var(--nav-item);

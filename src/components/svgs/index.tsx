@@ -870,6 +870,20 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       </g>
     </svg>
   ),
+  spendMethodList: (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="63"
+      height="35"
+      viewBox="0 0 63 35"
+      fill="none"
+    >
+      <path
+        d="M1.53082 20.2289C-0.458157 19.7504 -0.530789 16.9477 1.43073 16.3667L56.4047 0.0855029C57.5909 -0.265794 58.8083 0.533167 58.958 1.76115L62.6637 32.1606C62.8326 33.5456 61.5671 34.6735 60.2106 34.3471L1.53082 20.2289Z"
+        fill="#383569"
+      />
+    </svg>
+  ),
 };
 
 const Icon: FC<IconProps> = ({ name, className }) => {
