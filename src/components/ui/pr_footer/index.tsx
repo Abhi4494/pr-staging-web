@@ -57,7 +57,7 @@ function PR_Footer(props: Props) {
     {
       id: 2,
       header: "Services",
-      viewAllLink: "",
+      viewAllLink: "service",
       links: [
         {
           linkText: "Market Intelligence",
