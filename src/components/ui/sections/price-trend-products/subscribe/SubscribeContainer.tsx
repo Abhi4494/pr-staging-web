@@ -6,6 +6,7 @@ import SubscribeForm from "./SubscribeForm";
 import SubscribeBenefits from "./SubscribeBenefits";
 
 type Props = {
+  id: number;
   productName: string;
   dummyName?: string;
   slug: string;
@@ -19,6 +20,7 @@ export const [PriceTrendSubscribeProvider, usePriceTrendSubscribe] =
   createPropsContext<Props & additionalProps>();
 
 function SubscribeContainer(props: Props) {
+
   return (
     <>
       <PriceTrendSubscribeProvider {...props} breadcrumb={"Request Form"}>

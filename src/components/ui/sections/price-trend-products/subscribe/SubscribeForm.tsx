@@ -20,7 +20,7 @@ const defaultInputStyle = {
 };
 
 function SubscribeForm({ className }: Props) {
-  const { productName } = usePriceTrendSubscribe();
+  const { id, productName } = usePriceTrendSubscribe();
 
   // Define the fields array dynamically for the Form component
   const fields = [
@@ -91,7 +91,7 @@ function SubscribeForm({ className }: Props) {
     {
       name: "request",
       label: "Any Specific Request",
-      apiField: "SpecificRequest",
+      apiField: "Message",
       type: "textarea",
       value: "",
       required: true,
@@ -103,8 +103,8 @@ function SubscribeForm({ className }: Props) {
   ];
 
   const handleFormSubmit = async (body: OBJECT) => {
-    // body[`ReportId`] = String(report?.id ?? 0);
-    await fetchQuickFormAPI("", body);
+    body[`ProductId`] = String(id || "NA");
+    await fetchQuickFormAPI("requestpt", body);
   };
 
   return (
@@ -112,7 +112,8 @@ function SubscribeForm({ className }: Props) {
       <div className="stn-pad-x">
         <div className="mt-7 mb-4">
           <h2 className="stn-h2 mb-2">
-            <span className="capitalize">{productName}</span> Prices, Latest Price, News, Chart
+            <span className="capitalize">{productName}</span> Prices, Latest
+            Price, News, Chart
           </h2>
           <p className="text-black-2">
             Procurement Resource provides latest 2-Hydroxypropanoic Acid prices

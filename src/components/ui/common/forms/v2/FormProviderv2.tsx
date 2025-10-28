@@ -16,6 +16,7 @@ type FormProviderProps = {
   apiEndpoint: string;
   onSubmit?: (body: OBJECT) => Promise<unknown>; // Callback for success
   style?: {
+    defaultGridClass?:string;
     gridCols?: number;
     gap?: number;
     submitErrorClass?: string;

@@ -16,7 +16,7 @@ const Client = (props: Props) => {
     commodityData: { CommodityPriceDatabase: commodityPriceDatabase = [] },
   } = props;
 
-  console.log(commodityPriceDatabase, "dc");
+  // console.log(commodityPriceDatabase, "dc");
 
   const swiperArray = commodityPriceDatabase
     .map((data) => {

@@ -18,7 +18,7 @@ const FormV2: React.FC = () => {
     buttonText,
   } = useFormContextV2() || {};
 
-  const { gridCols, gap, submitErrorClass, SubmitbuttonClass } = style || {
+  const { gridCols, gap, submitErrorClass, SubmitbuttonClass, defaultGridClass="" } = style || {
     gridCols: 1,
     gap: 4,
     submitErrorClass: "",
@@ -29,7 +29,7 @@ const FormV2: React.FC = () => {
     return (
       <>
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className={`grid grid-cols-1 md:grid-cols-${gridCols} gap-${gap}`}>
+          <div className={`${defaultGridClass || `grid grid-cols-1 md:grid-cols-${gridCols} gap-${gap}`}`}>
             {fields.map((field) => {
               const {
                 containerClass,
