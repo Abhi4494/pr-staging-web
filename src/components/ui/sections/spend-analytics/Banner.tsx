@@ -5,7 +5,7 @@ import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 const Banner = () => {
   return (
     <section
-      className={`mb-0 lg:bg-[url('/complexity-reduction/banner.webp')] md:gradient-md-only lg:bg-cover lg:bg-top-center lg:bg-no-repeat gradient-md-only`}
+      className={`mb-0 lg:bg-[url('/spend-analytics/banner.webp')] md:gradient-md-only lg:bg-cover lg:bg-top-center lg:bg-no-repeat gradient-md-only`}
     >
       <div className="stn-pad-x py-[25px] md:py-[50px] lg:pb-[150px] space-y text-white">
         <div>

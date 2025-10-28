@@ -38,7 +38,7 @@ function AboutToolSection() {
                 background: item.color
               }}>
                 <ImageComp
-                  src={"/spend-analytics/about.webp"}
+                  src={item.icon}
                   width={500}
                   height={500}
                   alt=""

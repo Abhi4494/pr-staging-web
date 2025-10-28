@@ -2,17 +2,17 @@ export const aboutData = [
   {
     id: 1,
     color: "#0D1A2D",
-    icon: "/spend-analytics/interactive.webp",
+    icon: "/spend-analytics/about-image-1.webp",
   },
   {
     id: 2,
     color: "linear-gradient(180deg, #0062C0 0%, #67B8F1 100%)",
-    icon: "/spend-analytics/automated.webp",
+    icon: "/spend-analytics/about-image-2.webp",
   },
   {
     id: 3,
     color: "#F7F8FC",
-    icon: "/spend-analytics/advanced.webp",
+    icon: "/spend-analytics/about-image-3.webp",
   },
 ];
 
