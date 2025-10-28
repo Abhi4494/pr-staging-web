@@ -5,6 +5,7 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { API_COMMODITY_HOME_PAGE } from "@/types";
+import LineGraph from "../../graphs/MyLine";
 
 type Props = {
   commodityData: API_COMMODITY_HOME_PAGE;
@@ -47,6 +48,21 @@ const MarketReview = (props: Props) => {
         color: color,
         region: Region,
         incoterm: Incoterm,
+        lineData: {
+          id: ProductName,
+          color:
+            color === "red"
+              ? "var(--trend-down)"
+              : color === "green"
+              ? "var(--trend-up)"
+              : "",
+          data: price_index.map((line) => {
+            return {
+              x: line.Date,
+              y: line.NewPrice,
+            };
+          }),
+        },
       };
     })
     .filter((product) => !!product.price);
@@ -69,48 +85,67 @@ const MarketReview = (props: Props) => {
           breakpoints={{
             420: { slidesPerView: 1 },
             640: { slidesPerView: 2 },
-            1024: { slidesPerView: 2 },
-            1280: { slidesPerView: 4 },
+            1024: { slidesPerView: 2.5 },
+            1280: { slidesPerView: 3.5 },
           }}
           loop={true}
         >
           {swiperArray.map((item, idx) => (
             <SwiperSlide key={idx}>
-              <div className="bg-gray-1 border-1 border-gray-4 flex items-center justify-between rounded-lg flex-wrap p-5  w-full h-full">
-                <div className="w-full flex flex-col gap-2">
-                  <p className="text-black-1 text-lg font-medium basis-full truncate">
-                    {item.name}
-                  </p>
-                  <div className="flex justify-between gap-4">
-                    <div className="text-[17px] font-medium text-black-1">
-                      {item.price.toFixed(2)}
+              <div className="bg-gray-1 border-1 border-gray-4 flex flex-col gap-2 items-start justify-between rounded-lg p-5 w-full h-full">
+                <p className="text-black-1 text-lg font-medium basis-full truncate">
+                  {item.name}
+                </p>
+                <div className="flex gap-2 justify-between w-full">
+                  <div className="flex flex-col gap-2 basis-[40%]">
+                    <div className="flex justify-between gap-4">
+                      <div className="text-[17px] font-medium text-black-1">
+                        {item.price.toFixed(2)}
+                      </div>
+                      <div
+                        className={`flex  items-center text-${
+                          item.color === "red"
+                            ? "trend-down"
+                            : item.color === "green"
+                            ? "trend-up"
+                            : ""
+                        } text-[17px] font-medium`}
+                      >
+                        <p>{item.change}</p>
+                        {item.trendIcon}
+                      </div>
                     </div>
-                    <div
-                      className={`flex  items-center text-${
-                        item.color === "red"
-                          ? "trend-down"
-                          : item.color === "green"
-                          ? "trend-up"
-                          : ""
-                      } text-[17px] font-medium`}
-                    >
-                      <p>{item.change}</p>
-                      {item.trendIcon}
+                    <div className="flex justify-between items-center gap-4">
+                      <div className="text-base text-black-3-1">
+                        {item.unit}
+                      </div>
+                      <div className="text-base text-black-3-1 truncate">
+                        {item.changeLabel}
+                      </div>
+                    </div>
+                    <div className="flex justify-between items-center gap-4 hidden">
+                      <div className="text-base text-black-3-1">
+                        {item.region}
+                      </div>
+                      <div className="text-base text-black-3-1">
+                        {item.incoterm}
+                      </div>
                     </div>
                   </div>
-                  <div className="flex justify-between items-center gap-4">
-                    <div className="text-base text-black-3-1">{item.unit}</div>
-                    <div className="text-base text-black-3-1">
-                      {item.changeLabel}
-                    </div>
-                  </div>
-                  <div className="flex justify-between items-center gap-4">
-                    <div className="text-base text-black-3-1">
-                      {item.region}
-                    </div>
-                    <div className="text-base text-black-3-1">
-                      {item.incoterm}
-                    </div>
+                  <div className="basis-[50%]">
+                    {item.color !== "" ? (
+                      <LineGraph
+                        data={[item.lineData]}
+                        colors={{ datum: "color" }}
+                        pointSize={0}
+                        enableGridX={false}
+                        enableGridY={false}
+                        axisBottom={null}
+                        axisLeft={null}
+                      />
+                    ) : (
+                      <div className="w-full border border-black-1 mt-3"></div>
+                    )}
                   </div>
                 </div>
 
