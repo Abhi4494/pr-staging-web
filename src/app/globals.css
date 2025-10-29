@@ -45,6 +45,7 @@
   --gray-5: #dfdfdf;
   --gray-6: #64748b;
   --green-1: #22c527;
+  --green-2: #00B63A;
   --footer-input: rgba(247, 248, 252, 0.13);
   --black-1: #141414;
   --black-2: #545454;
@@ -103,6 +104,7 @@
   --color-gray-5: var(--gray-5);
   --color-gray-6: var(--gray-6);
   --color-green-1: var(--green-1);
+  --color-green-2: var(--green-2);
   --color-footer-input: var(--footer-input);
   --color-dark-purple-1: var(--dark-purple-1);
   --color-purple-lg: var(--light-purple);
