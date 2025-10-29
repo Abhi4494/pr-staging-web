@@ -5,8 +5,9 @@ import ImageComp from "../../common/defaults/ImageComp";
 import Link from "next/link";
 
 function RecentArticles() {
-  const { articlesList } = useNewsArticleProps();
+  const { recentNewsArticles } = useNewsArticleProps();
 
+  const articlesList = recentNewsArticles.slice(0,5);
   return (
     <>
       <div className="p-4 border border-gray-4 rounded bg-white">

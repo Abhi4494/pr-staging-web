@@ -21,8 +21,8 @@ const RelatedArticle = () => {
         <div className="stn-pad-x w-full bg-gray-1 rounded-lg py-8 md:py-12">
       <div className="border border-gray-4 rounded bg-white p-4 md:p-6">
         <div className="flex  flex-col md:flex-row space-y-4 justify-between md:items-center mb-6">
-          <h4 className="text-2xl font-medium md:mb-0">
-            Read Other Blogs In This Category
+          <h4 className="text-2xl font-medium md:mb-0 capitalize">
+            Read other news in this category
           </h4>
           <div className="flex justify-between items-center gap-3">
             <button

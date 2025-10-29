@@ -116,6 +116,7 @@ export interface Article {
   BannerAltTag: string;
   category: Category;
   relatedNewsArticles: NewsArticle[];
+  recentNewsArticles: NewsArticle[];
 }
 
 export interface RelatedBlog {
