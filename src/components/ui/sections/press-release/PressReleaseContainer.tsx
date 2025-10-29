@@ -46,7 +46,8 @@ function PressReleaseContainer() {
   const [totalPages, setTotalPages] = React.useState(1);
   const pressReleaseListRef = React.useRef<HTMLDivElement | null>(null);
   const [activeFilter, setActiveFilter] = React.useState(
-    "Prefeasibility Reports"
+    "All"
+    // "Prefeasibility Reports"
   );
 
   function handlePressReleaseRef(action: string) {

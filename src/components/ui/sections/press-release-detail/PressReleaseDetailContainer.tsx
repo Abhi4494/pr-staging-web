@@ -8,6 +8,7 @@ import NeedMoreHelpSection from "./NeedMoreHelpSection";
 // import PricingCard from "../../common/PricingCard";
 import MCRReportPricingDetails from "../mcr-reports-detail/MCRReportPricingDetails";
 import PricingCard from "./PricingCard";
+import SimilarReleases from "./SimilarReportSList";
 // import NeedMoreHelpSection from "../../common/defaults/NeedMoreHelp";
 
 interface Props extends PressReleaseDetailReport {
@@ -21,7 +22,11 @@ export const [PressReleaseDetailProvider, usePressReleaseDetaiProps] =
 
 function PressReleaseDetailContainer(props: Props) {
   const isPricingPlansValid = props.pricingData && props.pricingData.length > 0;
-  const isSideDataValid = isPricingPlansValid;
+  const isSideDataValid =
+    isPricingPlansValid &&
+    Array.isArray(props.similar_press_releases) &&
+    props.similar_press_releases.length > 0;
+
   return (
     <>
       <PressReleaseDetailProvider {...props}>
@@ -44,9 +49,15 @@ function PressReleaseDetailContainer(props: Props) {
             </div>
             {isSideDataValid && (
               <div className="col-span-12 lg:col-span-4 xl:col-span-3 px-4 md:px-[36px] lg:pr-[36px] lg:pl-0">
-                {isPricingPlansValid && (
-                  <PricingCard pricingDetails={props.pricingData} />
-                )}
+                <div className="lg:sticky top-0">
+                  {isPricingPlansValid && (
+                    <PricingCard
+                      className="lg:relative!"
+                      pricingDetails={props.pricingData}
+                    />
+                  )}
+                  <SimilarReleases />
+                </div>
               </div>
             )}
           </div>

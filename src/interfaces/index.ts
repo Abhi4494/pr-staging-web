@@ -162,6 +162,7 @@ export interface Blog {
 }
 
 export interface PressRelease {
+  PRId: number;
   Title: string;
   Url: string;
   ShortDescription: string;
@@ -200,4 +201,5 @@ export interface PressReleaseDetailReport {
   IsIndex: boolean;
   IsValid: boolean;
   OrgID: number;
+  similar_press_releases:PressRelease[];
 }
