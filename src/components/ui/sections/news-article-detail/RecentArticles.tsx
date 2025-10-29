@@ -6,45 +6,48 @@ import Link from "next/link";
 
 function RecentArticles() {
   const { recentNewsArticles } = useNewsArticleProps();
-
-  const articlesList = recentNewsArticles.slice(0,5);
+  const isValidArticleList =
+    Array.isArray(recentNewsArticles) && recentNewsArticles.length > 0;
+  const articlesList = isValidArticleList ? recentNewsArticles.slice(0, 5) : [];
   return (
     <>
-      <div className="p-4 border border-gray-4 rounded bg-white">
-        <h4 className="text-black-1 text-lg md:text-2xl capitalize font-semibold mb-5">
-          Recent News & Articles
-        </h4>
-        <div className="space-y-4 divide-y divide-gray-4">
-          {articlesList.map((article, index) => {
-            // Check if it's the last blog to conditionally apply padding
-            const isLastArticle = index === articlesList.length - 1;
+      {isValidArticleList && (
+        <div className="p-4 border border-gray-4 rounded bg-white">
+          <h4 className="text-black-1 text-lg md:text-2xl capitalize font-semibold mb-5">
+            Recent News & Articles
+          </h4>
+          <div className="space-y-4 divide-y divide-gray-4">
+            {articlesList.map((article, index) => {
+              // Check if it's the last blog to conditionally apply padding
+              const isLastArticle = index === articlesList.length - 1;
 
-            return (
-              <Link
-                href={article.Url}
-                key={index}
-                className={`flex gap-2 items-center group ${
-                  isLastArticle ? "" : "pb-4"
-                }`}
-              >
-                <div className="w-4/12">
-                  <ImageComp
-                    src={article.CardImage}
-                    alt={article.Title}
-                    width={500}
-                    height={500}
-                    defaultClassName="w-full h-full rounded"
-                    defaultImageClassName="w-full h-full"
-                  />
-                </div>
-                <h5 className="w-8/12 group-hover:underline line-clamp-3 text-purple-3 text-sm md:text-lg lg:text-sm xl:text-lg font-medium">
-                  {article.Title}
-                </h5>
-              </Link>
-            );
-          })}
+              return (
+                <Link
+                  href={article.Url}
+                  key={index}
+                  className={`flex gap-2 items-center group ${
+                    isLastArticle ? "" : "pb-4"
+                  }`}
+                >
+                  <div className="w-4/12">
+                    <ImageComp
+                      src={article.CardImage}
+                      alt={article.Title}
+                      width={500}
+                      height={500}
+                      defaultClassName="w-full h-full rounded"
+                      defaultImageClassName="w-full h-full"
+                    />
+                  </div>
+                  <h5 className="w-8/12 group-hover:underline line-clamp-3 text-purple-3 text-sm md:text-lg lg:text-sm xl:text-lg font-medium">
+                    {article.Title}
+                  </h5>
+                </Link>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </>
   );
 }

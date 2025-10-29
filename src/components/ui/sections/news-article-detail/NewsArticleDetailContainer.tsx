@@ -5,19 +5,16 @@ import Icon from "@/components/svgs";
 import Tags from "@/components/ui/sections/news-article-detail/Tags";
 import RecentArticles from "@/components/ui/sections/news-article-detail/RecentArticles";
 import { Clock } from "lucide-react";
-// import Image from "next/image";
 import ContactUs from "@/components/ui/sections/blog-detail/ContactUs";
-// import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import RelatedArticle from "@/components/ui/sections/news-article-detail/RelatedArticle";
 import { features } from "./NewsArticleStaticData";
 import { createPropsContext } from "../../common/new_context_providers/PropsContextProvider";
-import { Article, Category, NewsArticle } from "@/interfaces";
+import { Article, Category } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
 import { wrapTagWithContainer } from "@/utils/helpers";
-// import { Industry } from "../industrial-products-covered/BrowseIndustry";
 
-type Props = Article & { articlesList: NewsArticle[] } & { tags: Category[] };
+type Props = Article  & { tags: Category[] };
 
 const FeaturesList = () => (
   <div className="p-4 border border-gray-4 rounded bg-white flex ">
@@ -36,16 +33,12 @@ export const [NewsArticlePropsProvider, useNewsArticleProps] =
   createPropsContext<Props>();
 
 function NewsArticleDetailContainer(props: Props) {
-  // const leftSectionRef
-
-  const { articlesList } = props;
-  const isRecentNewsAvailable = articlesList && articlesList.length > 0;
-
+  
   const descriptionWithTableContainer = wrapTagWithContainer(
     (!!props.Description ? props.Description : "") as string,
     "table"
   );
-
+  
   return (
     <>
       <NewsArticlePropsProvider {...props}>
@@ -65,7 +58,7 @@ function NewsArticleDetailContainer(props: Props) {
                       className="w-full h-auto object-cover rounded"
                       defaultClassName="w-full h-full max-h-[300px]"
                       defaultImageClassName="w-full h-full object-cover"
-                    />
+                      />
                     <div className="flex absolute top-2 left-2 items-center gap-2 bg-black/50 p-2 rounded-lg">
                       <Clock className="w-4 h-4 text-white" />
                       <span className="block text-white text-sm">
@@ -100,14 +93,14 @@ function NewsArticleDetailContainer(props: Props) {
                       className="space-y-4 [&>p]:text-black-2 [&>strong]:font-medium [&>a]:text-blue-1"
                       dangerouslySetInnerHTML={{
                         __html:
-                          descriptionWithTableContainer || props.Description,
+                        descriptionWithTableContainer || props.Description,
                       }}
-                    />
+                      />
                   </div>
                 </div>
                 <div className="col-span-full xl:col-span-4 lg:col-span-4">
                   <div className="sticky top-0 space-y-4">
-                    {isRecentNewsAvailable && <RecentArticles />}
+                    { <RecentArticles />}
                     {props.tags && props.tags.length !== 0 && <Tags />}
                     <FeaturesList />
                     <ContactUs />
@@ -130,3 +123,8 @@ function NewsArticleDetailContainer(props: Props) {
 }
 
 export default NewsArticleDetailContainer;
+
+// const leftSectionRef
+
+// const { articlesList } = props;
+// const isRecentNewsAvailable = articlesList && articlesList.length > 0;
