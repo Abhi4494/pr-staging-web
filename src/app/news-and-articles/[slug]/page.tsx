@@ -1,11 +1,8 @@
 import NewsArticleDetailContainer from "@/components/ui/sections/news-article-detail/NewsArticleDetailContainer";
 import NewsArticleHashTagContainer from "@/components/ui/sections/news-article-hashtag/NewsArticleHashTagContainer";
-import { Article, Category, NewsArticle } from "@/interfaces";
+import { Article, Category } from "@/interfaces";
 import { fetchCategories } from "@/lib/common/api";
-import {
-  fetchNewsAndArticles,
-  fetchNewsArticleDetail,
-} from "@/lib/news-and-articles/api";
+import { fetchNewsArticleDetail } from "@/lib/news-and-articles/api";
 import { UrlParams } from "@/types";
 // import { loadIndustries } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
@@ -55,17 +52,6 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
     article = response.data as Article;
   }
 
-  const apiParams = {
-    page: 1,
-    limit: 5,
-  };
-
-  const articlesList: NewsArticle[] = [];
-  const resp = await fetchNewsAndArticles(undefined, apiParams);
-  if (resp && resp.statusCode === 200 && resp.data) {
-    articlesList.push(...resp.data);
-  }
-
   const tagsResponse = await fetchCategories();
 
   const tags = !!tagsResponse.data ? tagsResponse.data : null;
@@ -77,16 +63,21 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
 
   return (
     <>
-      {article && (
-        <NewsArticleDetailContainer
-          {...article}
-          articlesList={articlesList}
-          tags={tags}
-        />
-      )}
+      {article && <NewsArticleDetailContainer {...article} tags={tags} />}
       {validTag && <NewsArticleHashTagContainer slug={slug} tag={validTag} />}
     </>
   );
 };
 
 export default NewsArticleDetail;
+
+// const apiParams = {
+//   page: 1,
+//   limit: 5,
+// };
+
+// const articlesList: NewsArticle[] = [];
+// const resp = await fetchNewsAndArticles(undefined, apiParams);
+// if (resp && resp.statusCode === 200 && resp.data) {
+//   articlesList.push(...resp.data);
+// }

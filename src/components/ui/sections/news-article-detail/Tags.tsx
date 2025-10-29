@@ -1,6 +1,7 @@
 import React from "react";
 import { useNewsArticleProps } from "./NewsArticleDetailContainer";
 import Link from "next/link";
+import ToolTip from "../../common/tooltips/v1/TooltipV1";
 
 function Tags() {
   const { tags: category } = useNewsArticleProps();
@@ -13,18 +14,19 @@ function Tags() {
         </h4>
         <div className="grid  md:grid-cols-2 gap-3">
           {category.map((tag, index) => {
-            console.log(tag)
+            // console.log(tag);
             const name = tag.CategoryName.replace(/ /g, "").replace(/,/g, "");
             return (
               <Link
                 href={`/news-and-articles/${tag.Url}`}
                 key={index}
-                className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 overflow-hidden"
+                className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 mob-md:overflow-hidden"
               >
-                <span className="block truncate">#{name}</span>
-                <div className="hidden absolute z-99 group-hover:hidden p-2 bg-black text-white right-[50%] bottom-10 whitespace-nowrap">
-                  {tag.CategoryName}
-                </div>
+                <span className="block break-words md:truncate">#{name}</span>
+                <ToolTip
+                  placement="top"
+                  label={`#${name}`}
+                />
               </Link>
             );
           })}
@@ -36,6 +38,11 @@ function Tags() {
 
 export default Tags;
 
+{
+  /* <div className="hidden absolute z-99 group-hover:hidden p-2 bg-black text-white right-[50%] bottom-10 whitespace-nowrap">
+  {tag.CategoryName}
+</div> */
+}
 {
   /* {tags && tags.length > 0 ? (
   tags.map((tag) => (
