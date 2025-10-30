@@ -1,6 +1,7 @@
 import NewsArticleDetailContainer from "@/components/ui/sections/news-article-detail/NewsArticleDetailContainer";
 import NewsArticleHashTagContainer from "@/components/ui/sections/news-article-hashtag/NewsArticleHashTagContainer";
 import { Article, Category } from "@/interfaces";
+import { Article, Category } from "@/interfaces";
 import { fetchCategories } from "@/lib/common/api";
 import {
   fetchNewsArticleDetail,
@@ -78,14 +79,3 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
 };
 
 export default NewsArticleDetail;
-
-  // const apiParams = {
-  //   page: 1,
-  //   limit: 5,
-  // };
-
-  // const articlesList: NewsArticle[] = [];
-  // const resp = await fetchNewsAndArticles(undefined, apiParams);
-  // if (resp && resp.statusCode === 200 && resp.data) {
-  //   articlesList.push(...resp.data);
-  // }
