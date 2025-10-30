@@ -548,3 +548,32 @@
 .text-red {
   color: #FF0000;
 }
+
+// =======================about us page ==========
+
+.why-choose-bg {
+  border-radius: 16px;
+  border: 0.8px solid #E9D4FF;
+  background: #F9F7FE;
+}
+
+.why-choose-icon {
+  background: linear-gradient(135deg, #9810FA 0%, #432DD7 100%);
+  box-shadow: 0 10px 15px -3px rgba(173, 70, 255, 0.40), 0 4px 6px -4px rgba(173, 70, 255, 0.40);
+}
+
+.why-choose-short {
+  color: #9810FA;
+}
+
+.why-small-btn {
+  border-radius: 4px;
+  background: #9810FA;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
+}
+
+.why-small-btn-2 {
+  border-radius: 4px;
+  background: #F3E8FF;
+  color: #8200DB;
+}

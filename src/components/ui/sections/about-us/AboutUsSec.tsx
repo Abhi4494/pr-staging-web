@@ -80,9 +80,9 @@ const AboutUsSec = () => {
                   content="+"
                 />
               </span>
-              <h4 className="text-lg font-medium main-inter mb-1">
+              <h3 className="text-lg font-medium main-inter mb-1">
                 {card.title}
-              </h4>
+              </h3>
               <p className=" text-black-2 leading-relaxed md:text-base">
                 {card.content}
               </p>
