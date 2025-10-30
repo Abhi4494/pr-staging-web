@@ -11,7 +11,7 @@ function WorkWithUs() {
     <>
       <section
         ref={workWithUsRef}
-        className="work-with-us-section md:pt-12"
+        className="work-with-us-section pt-6 md:pt-12"
         id="work-with-us-sec"
       >
         <div className="ww-section-container">

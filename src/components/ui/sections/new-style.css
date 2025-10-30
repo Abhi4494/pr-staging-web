@@ -435,4 +435,26 @@
 
 .new-bg-need {
   background: linear-gradient(180deg, #FFF 0%, #EAEEFE 100%);
+}
+
+.check-bg {
+  background: linear-gradient(to bottom right, #22083B 0%, #2F1B58 17%, #CA2A92 24%, #3D286B 34%, #26134B 50%) bottom right/50% 50% no-repeat, linear-gradient(to bottom left, #22083B 0%, #2F1B58 17%, #CA2A92 24%, #3D286B 34%, #26134B 50%) bottom left/50% 50% no-repeat, linear-gradient(to top left, #22083B 0%, #2F1B58 17%, #CA2A92 24%, #3D286B 34%, #26134B 50%) top left/50% 50% no-repeat, linear-gradient(to top right, #22083B 0%, #2F1B58 17%, #CA2A92 24%, #3D286B 34%, #26134B 50%) top right/50% 50% no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.check-bg-normal {
+  background: linear-gradient(278deg, #35007A 3.93%, #5B00D2 98.04%);
+  background-position: center;
+  background-size: cover;
+}
+
+.check-bg-en {
+  background: linear-gradient(to bottom right, #C20606 0%, #19153B 19%, #3B2765 31%, #6082E1 50%) bottom right/50% 50% no-repeat, linear-gradient(to bottom left, #C20606 0%, #19153B 19%, #3B2765 31%, #6082E1 50%) bottom left/50% 50% no-repeat, linear-gradient(to top left, #C20606 0%, #19153B 19%, #3B2765 31%, #6082E1 50%) top left/50% 50% no-repeat, linear-gradient(to top right, #C20606 0%, #19153B 19%, #3B2765 31%, #6082E1 50%) top right/50% 50% no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.text-red {
+  color: #FF0000;
 }/*# sourceMappingURL=new-style.css.map */
