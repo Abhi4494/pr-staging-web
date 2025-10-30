@@ -169,7 +169,7 @@ export default function CommodityDashboard(props: Props) {
 
                     {/* Tabs */}
                     <div className="flex justify-between items-center overflow-x-auto scrollbar-hide w-full">
-                      <div className="flex gap-4 mob-sm:gap-1 mb-2 ">
+                      <div className="flex gap-4 mob-sm:gap-1 mb-4 ">
                         {commodityTabsApi.map((tab, index) => {
                           const activeCategoryName =
                             activeCommodityTab.CategoryName;
