@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { preventDefault } from "@/utils/helpers";
 
 const solutions = [
   {
@@ -153,7 +154,7 @@ export default function OurSolutions() {
                               ))}
                             </div>
                             <div className="col-span-1 text-purple-1">
-                              <Link href="#" className="link-btn flex">
+                              <Link href="#" className="link-btn flex" onClick={preventDefault}>
                                 <>Find Out More</>
                                 <span className="ml-2 bg-purple-2 transition-all p-1">
                                   <ChevronRight color={"#fff"} size={18} />
@@ -226,7 +227,7 @@ export default function OurSolutions() {
                           ))}
                         </div>
                         <div className="col-span-1 text-purple-1 mt-4">
-                          <Link href="#" className="link-btn flex">
+                          <Link href="#" className="link-btn flex" onClick={preventDefault}>
                             <>Find Out More</>
                             <span className="ml-2 bg-purple-2 transition-all p-1">
                               <ChevronRight color={"#fff"} size={18} />
