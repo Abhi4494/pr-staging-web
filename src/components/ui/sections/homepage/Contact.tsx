@@ -4,6 +4,7 @@ import React from "react";
 import Counter from "@/components/ui/common/Counter";
 import { fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
+import ContactForm from "./ContactForm";
 
 const ContactSection: React.FC = () => {
   const [counterValues, setCounterValues] =
@@ -17,7 +18,6 @@ const ContactSection: React.FC = () => {
         return err;
       });
   }, []);
-
 
   return (
     <>
@@ -110,42 +110,7 @@ const ContactSection: React.FC = () => {
                     Our Team will be happy to assist you
                   </h3>
                   <p className="text-gray-5 mb-6">We are just a text away</p>
-
-                  <form className="space-y-4">
-                    <label htmlFor="Name" className="text-gray-5">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      id="Name"
-                      placeholder="Name"
-                      className="w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100"
-                    />
-                    <label htmlFor="email" className="text-gray-5">
-                      E-Mail
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      placeholder="E-mail"
-                      className="w-full px-4 py-2 rounded-[2px] bg-transparent border border-[#5D5A6E] focus:outline-none focus:ring-2 focus:opacity-100"
-                    />
-                    <label htmlFor="Message" className="text-gray-5">
-                      Message
-                    </label>
-                    <textarea
-                      rows={4}
-                      id="Message"
-                      placeholder="Message"
-                      className="w-full px-4 py-2 rounded-[2px] bg-transparent border border-[#5D5A6E] focus:outline-none focus:ring-2 focus:opacity-100"
-                    />
-                    <button
-                      type="submit"
-                      className="w-full bg-purple-1 text-white py-2 rounded hover:bg-purple-700 transition duration-200"
-                    >
-                      Send Message
-                    </button>
-                  </form>
+                  <ContactForm />
                 </div>
               </div>
             </div>
@@ -157,3 +122,39 @@ const ContactSection: React.FC = () => {
 };
 
 export default ContactSection;
+
+{/* <form className="space-y-4">
+  <label htmlFor="Name" className="text-gray-5">
+    Name
+  </label>
+  <input
+    type="text"
+    id="Name"
+    placeholder="Name"
+    className="w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100"
+  />
+  <label htmlFor="email" className="text-gray-5">
+    E-Mail
+  </label>
+  <input
+    type="email"
+    id="email"
+    placeholder="E-mail"
+    className="w-full px-4 py-2 rounded-[2px] bg-transparent border border-[#5D5A6E] focus:outline-none focus:ring-2 focus:opacity-100"
+  />
+  <label htmlFor="Message" className="text-gray-5">
+    Message
+  </label>
+  <textarea
+    rows={4}
+    id="Message"
+    placeholder="Message"
+    className="w-full px-4 py-2 rounded-[2px] bg-transparent border border-[#5D5A6E] focus:outline-none focus:ring-2 focus:opacity-100"
+  />
+  <button
+    type="submit"
+    className="w-full bg-purple-1 text-white py-2 rounded hover:bg-purple-700 transition duration-200"
+  >
+    Send Message
+  </button>
+</form> */}

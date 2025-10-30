@@ -77,7 +77,7 @@ function ContactForm() {
       label: "Message",
       apiField: "Message",
       type: "textarea",
-      placeholder: "Mention Your required Product and region",
+      placeholder: "Mention Your Required Product and Region",
       value: "",
       required: false,
       style: {

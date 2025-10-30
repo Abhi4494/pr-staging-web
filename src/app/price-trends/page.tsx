@@ -5,12 +5,13 @@ import MarketReview from "@/components/ui/sections/price-trends/MarketReview";
 import ReportsCounter from "@/components/ui/sections/price-trends/ReportsCounter";
 import OurMethod from "@/components/ui/sections/price-trends/OurMethod";
 import React from "react";
-import ScheduleaDemo from "@/components/ui/sections/complexity-reduction/ScheduleaDemo";
+// import ScheduleaDemo from "@/components/ui/sections/complexity-reduction/ScheduleaDemo";
 import SubscriptionPlans from "@/components/ui/sections/price-trends/SubscriptionPlans";
 import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
 import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
 import { API_COMMODITY_HOME_PAGE } from "@/types";
 import { fetchCommodityDashboardApi } from "@/lib/homepage/api";
+import ScheduleaDemo from "@/components/ui/sections/price-trends/ScheduleaDemo";
 
 const PriceTrends = async () => {
   let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };
