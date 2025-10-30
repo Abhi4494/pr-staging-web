@@ -1,7 +1,6 @@
 import NewsArticleDetailContainer from "@/components/ui/sections/news-article-detail/NewsArticleDetailContainer";
 import NewsArticleHashTagContainer from "@/components/ui/sections/news-article-hashtag/NewsArticleHashTagContainer";
 import { Article, Category } from "@/interfaces";
-import { Article, Category } from "@/interfaces";
 import { fetchCategories } from "@/lib/common/api";
 import {
   fetchNewsArticleDetail,
