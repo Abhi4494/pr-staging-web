@@ -2,6 +2,7 @@
 
 import { Category } from "@/interfaces";
 import { fetchQuickFormAPI } from "@/lib/forms/api";
+import { handleNotify } from "@/utils/helpers";
 import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -161,7 +162,8 @@ function PR_Footer(props: Props) {
     try {
       const response = await fetchQuickFormAPI("footernewsletter", { email });
       if (response.statusCode === 200) {
-        alert("Subscribed successfully!");
+        // alert("Subscribed successfully!");
+        handleNotify({ type: "success", message: "Subscribed successfully!" });
       } else {
       }
     } catch (err) {
@@ -169,7 +171,8 @@ function PR_Footer(props: Props) {
         err instanceof Error
           ? err.message
           : "Some Error Occured!!! Try Again Later.";
-      alert(message);
+      // alert(message);
+      handleNotify({ type: "error", message });
     } finally {
       setLoading(false);
     }
