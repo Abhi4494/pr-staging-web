@@ -7,6 +7,7 @@ import PR_Header from "@/components/ui/pr_header";
 import PR_Footer from "@/components/ui/pr_footer";
 import { fetchCategories, fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
+import Toastify from "@/components/ui/common/toaster/v1/Toast";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -54,6 +55,7 @@ export default async function RootLayout({
         <PR_Header headerValues={headerValues as API_COUNTER_TYPE} categories={categories} />
         <main className="space-y-[50px]">{children}</main>
         <PR_Footer categories={categories} />
+        <Toastify/>
       </body>
     </html>
   );
