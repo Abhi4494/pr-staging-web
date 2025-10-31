@@ -14,6 +14,7 @@ type FormProviderProps = {
   fields: Field[];
   buttonText: string;
   apiEndpoint: string;
+  clearAfterSubmit?: boolean;
   onSubmit?: (body: OBJECT) => Promise<unknown>; // Callback for success
   style?: {
     defaultGridClass?: string;
@@ -59,6 +60,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   buttonText,
   apiEndpoint,
   onSubmit,
+  clearAfterSubmit = true,
   style = { gridCols: 1, gap: 4, submitErrorClass: "", SubmitbuttonClass: "" },
 }) => {
   const {
@@ -129,6 +131,16 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     return Object.keys(errors).length === 0;
   };
 
+  // Handle form clearing
+  const handleClearForm = () => {
+    setFormData(
+      fields.reduce((acc, field) => ({ ...acc, [field.name]: field.value }), {})
+    );
+    setShowClearButton(false); // Hide the "Clear Form" button after clearing
+    setError(null);
+    setValidationErrors({});
+  };
+
   // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -159,6 +171,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
           type: "success",
           message: "Form submitted successfully!",
         });
+        if (clearAfterSubmit) handleClearForm();
         // <Toastify type="success"/>
         // alert("Form submitted successfully!");
       }
@@ -173,16 +186,6 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
       setLoading(false);
       setShowClearButton(true); // Show the "Clear Form" button
     }
-  };
-
-  // Handle form clearing
-  const handleClearForm = () => {
-    setFormData(
-      fields.reduce((acc, field) => ({ ...acc, [field.name]: field.value }), {})
-    );
-    setShowClearButton(false); // Hide the "Clear Form" button after clearing
-    setError(null);
-    setValidationErrors({});
   };
 
   return (

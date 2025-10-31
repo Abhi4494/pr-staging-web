@@ -4,11 +4,11 @@ import { useFormContextV2 } from "./FormProviderv2";
 
 type Props = {
   clearBtn?: boolean;
-  clearAfterSubmit?: boolean;
+  showApiError?: boolean;
 };
 
 const FormV2: React.FC = (props: Props) => {
-  const { clearBtn = false, clearAfterSubmit = true } = props;
+  const { clearBtn = false, showApiError=false } = props;
 
   const {
     handleSubmit,
@@ -39,18 +39,12 @@ const FormV2: React.FC = (props: Props) => {
   };
 
   const displayClearBtn = showClearButton && clearBtn;
-
-  async function onSubmit(e: React.FormEvent) {
-    await handleSubmit(e);
-    if (clearAfterSubmit) {
-      handleClearForm?.();
-    }
-  }
+  const displayApiErrors = showApiError && error;
 
   if (fields && fields.length > 0) {
     return (
       <>
-        <form onSubmit={onSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div
             className={`${
               defaultGridClass ||
@@ -136,7 +130,7 @@ const FormV2: React.FC = (props: Props) => {
               );
             })}
           </div>
-          {error && (
+          {displayApiErrors && (
             <div className={`text-red-500 text-sm ${submitErrorClass}`}>
               {error}
             </div>
