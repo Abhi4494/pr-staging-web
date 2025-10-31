@@ -6,7 +6,7 @@ import useCountryData, {
 import { OBJECT } from "@/types";
 import React, { createContext, useContext, useState } from "react";
 import { Field } from "../type";
-import { cout } from "@/utils/helpers";
+import { handleNotify, removeKey } from "@/utils/helpers";
 
 type FormProviderProps = {
   children: React.ReactNode;
@@ -16,7 +16,7 @@ type FormProviderProps = {
   apiEndpoint: string;
   onSubmit?: (body: OBJECT) => Promise<unknown>; // Callback for success
   style?: {
-    defaultGridClass?:string;
+    defaultGridClass?: string;
     gridCols?: number;
     gap?: number;
     submitErrorClass?: string;
@@ -88,13 +88,12 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   ) => {
     const { name, value } = e.target;
     const fieldType = fields.find((f) => f.name === name)?.type;
+    setValidationErrors((prev) => removeKey(prev, name));
     if (fieldType === "phone") {
-      cout("phone", fieldType);
       // For phone input, ensure only numeric characters are allowed
       const validPhoneNumber = value.replace(/[^0-9]/g, ""); // Remove any non-numeric characters
       setFormData((prev) => ({ ...prev, [name]: validPhoneNumber }));
-    }else{
-
+    } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
     }
     // setFormData((prev) => ({ ...prev, [name]: value }));
@@ -156,10 +155,19 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     try {
       if (onSubmit) {
         await onSubmit(apiBody);
-        alert("Form submitted successfully!");
+        handleNotify({
+          type: "success",
+          message: "Form submitted successfully!",
+        });
+        // <Toastify type="success"/>
+        // alert("Form submitted successfully!");
       }
       //   setIsSubmitted(true); // Set form submission status
     } catch (err) {
+      handleNotify({
+        type: "error",
+        message: err instanceof Error ? err.message : "An error occurred",
+      });
       setError(err instanceof Error ? err.message : "An error occurred");
     } finally {
       setLoading(false);

@@ -1,5 +1,6 @@
 import { API_BLOG_TYPE, PCR_API_PRODUCT_TYPE } from "@/types";
 import React, { SyntheticEvent } from "react";
+import { toast, ToastClassName, ToastIcon } from "react-toastify";
 
 export function groupByChunk<T>(items: T[], chunkSize: number): T[][] {
   const grouped: T[][] = [];
@@ -231,4 +232,59 @@ export function handleRefScrollIntoView<T extends Element>(
 
 export function preventDefault(e: SyntheticEvent) {
   e.preventDefault();
+}
+
+export const handleNotify = ({
+  type,
+  message,
+  className,
+  icon,
+}: {
+  type?: "Default" | "info" | "success" | "warning" | "error";
+  message?: string;
+  className?: ToastClassName;
+  icon?: ToastIcon;
+}) => {
+  const msg = message ?? "This is a toast notification !";
+  switch (type) {
+    case "error":
+      toast.error(msg, {
+        icon: icon,
+        className: className,
+      });
+      break;
+    case "warning":
+      toast.warn(msg, {
+        icon: icon,
+        className: className,
+      });
+      break;
+    case "info":
+      toast.info(msg, {
+        icon: icon,
+        className: className,
+      });
+      break;
+    case "success":
+      toast.success(msg, {
+        icon: icon,
+        className: className,
+      });
+      break;
+    default:
+      toast(msg, {
+        icon: icon,
+        className: className,
+      });
+      break;
+  }
+};
+
+export function removeKey<T extends object, K extends keyof T>(
+  obj: T,
+  key: K
+): Omit<T, K> {
+  const rest = { ...obj };
+  delete rest[key];
+  return rest;
 }

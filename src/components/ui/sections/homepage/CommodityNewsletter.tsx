@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import React from "react";
@@ -19,7 +20,7 @@ const CommodityNewsletter = () => {
                 )
                 .map((item, index) => (
                   <li key={index}>
-                    <Link href={"/"} className="block md:w-max">
+                    <Link onClick={(e)=>e.preventDefault()} href={"/"} className="block md:w-max">
                       {item}
                     </Link>
                   </li>
@@ -47,7 +48,7 @@ const CommodityNewsletter = () => {
               className="w-full h-full rounded-r-xl tab-md:rounded-t-xl"
             />
             <div className="absolute bottom-10 left-10 text-white underline underline-offset-4">
-              <Link href={"/"}>View All Editions</Link>
+              <Link onClick={(e)=>e.preventDefault()} href={"/"}>View All Editions</Link>
             </div>
           </div>
         </div>

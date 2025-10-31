@@ -2,7 +2,14 @@ import { X } from "lucide-react";
 import FieldInputV2 from "./fieldInputV2";
 import { useFormContextV2 } from "./FormProviderv2";
 
-const FormV2: React.FC = () => {
+type Props = {
+  clearBtn?: boolean;
+  clearAfterSubmit?: boolean;
+};
+
+const FormV2: React.FC = (props: Props) => {
+  const { clearBtn = false, clearAfterSubmit = true } = props;
+
   const {
     handleSubmit,
     style,
@@ -18,18 +25,38 @@ const FormV2: React.FC = () => {
     buttonText,
   } = useFormContextV2() || {};
 
-  const { gridCols, gap, submitErrorClass, SubmitbuttonClass, defaultGridClass="" } = style || {
+  const {
+    gridCols,
+    gap,
+    submitErrorClass,
+    SubmitbuttonClass,
+    defaultGridClass = "",
+  } = style || {
     gridCols: 1,
     gap: 4,
     submitErrorClass: "",
     SubmitbuttonClass: "",
   };
 
+  const displayClearBtn = showClearButton && clearBtn;
+
+  async function onSubmit(e: React.FormEvent) {
+    await handleSubmit(e);
+    if (clearAfterSubmit) {
+      handleClearForm?.();
+    }
+  }
+
   if (fields && fields.length > 0) {
     return (
       <>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className={`${defaultGridClass || `grid grid-cols-1 md:grid-cols-${gridCols} gap-${gap}`}`}>
+        <form onSubmit={onSubmit} className="space-y-4">
+          <div
+            className={`${
+              defaultGridClass ||
+              `grid grid-cols-1 md:grid-cols-${gridCols} gap-${gap}`
+            }`}
+          >
             {fields.map((field) => {
               const {
                 containerClass,
@@ -126,7 +153,7 @@ const FormV2: React.FC = () => {
               {loading ? "Submitting..." : buttonText}
             </button>
             {/* Conditionally render "Clear Form" button after successful form submission */}
-            {showClearButton && (
+            {displayClearBtn && (
               <button
                 type="button"
                 onClick={handleClearForm}
