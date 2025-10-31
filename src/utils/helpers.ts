@@ -1,5 +1,5 @@
 import { API_BLOG_TYPE, PCR_API_PRODUCT_TYPE } from "@/types";
-import React from "react";
+import React, { SyntheticEvent } from "react";
 
 export function groupByChunk<T>(items: T[], chunkSize: number): T[][] {
   const grouped: T[][] = [];
@@ -227,4 +227,8 @@ export function handleRefScrollIntoView<T extends Element>(
     block: block ?? "center", // Center the tab vertically within the container
     inline: inline ?? "center", // Center the tab horizontally
   });
+}
+
+export function preventDefault(e: SyntheticEvent) {
+  e.preventDefault();
 }
