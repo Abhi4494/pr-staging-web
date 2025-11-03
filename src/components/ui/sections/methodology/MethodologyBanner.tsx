@@ -6,7 +6,7 @@ function MethodologyBanner() {
       <section className="mb-0">
         <div className="stn-pad-x pr-gradient-1 py-[25px]">
           <div>
-            <h1 className="stn-h1 text-white">Press Release</h1>
+            <h1 className="stn-h1 text-white">Methodology</h1>
             <BreadCrumbs>
               <BreadCrumb
                 name="Home"
