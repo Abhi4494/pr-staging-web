@@ -24,10 +24,16 @@ const IndustriesGrid = (props: Props) => {
   const rowCategories = lastCategory
     ? restOfCategories.slice(0, restOfCategories.length - 1) || null
     : restOfCategories || null;
-  console.log(rowCategories);
+  // console.log(rowCategories);
 
-  const blur = <div className="bg-black/50 absolute w-full h-full"></div>;
-  console.log(categories.length, "lenght");
+  // console.log(categories.length, "lenght");
+
+  const style = {
+    background:
+      "linear-gradient(0deg, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.50) 50%, rgba(0, 0, 0, 0.00) 100%)",
+  };
+
+  const blur = <div style={style} className=" absolute w-full h-full"></div>;
 
   return (
     <section className="stn-pad-x mb-0 py-[25px] md:py-[40px] space-y-6">
@@ -50,7 +56,7 @@ const IndustriesGrid = (props: Props) => {
                 {category1.CategoryName}
               </h2>
               {category1.ShortDescription && (
-                <p className="text-white/80 text-base md:text-lg text-justify leading-relaxed">
+                <p className="text-gray-5 text-base md:text-lg text-justify leading-relaxed">
                   {category1.ShortDescription || ""}
                 </p>
               )}
@@ -78,7 +84,7 @@ const IndustriesGrid = (props: Props) => {
                 {category2.CategoryName}
               </h3>
               {category2.ShortDescription && (
-                <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
+                <p className="text-gray-5 text-base leading-relaxed text-justify line-clamp-2">
                   {category2.ShortDescription || ""}
                 </p>
               )}
@@ -105,7 +111,7 @@ const IndustriesGrid = (props: Props) => {
                   {category3.CategoryName}
                 </h3>
                 {category3.ShortDescription && (
-                  <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
+                  <p className="text-gray-5 text-base leading-relaxed text-justify line-clamp-2">
                     {category3.ShortDescription || ""}
                   </p>
                 )}
@@ -129,7 +135,7 @@ const IndustriesGrid = (props: Props) => {
                   {category4.CategoryName}
                 </h3>
                 {category4.ShortDescription && (
-                  <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
+                  <p className="text-gray-5 text-base leading-relaxed text-justify line-clamp-2">
                     {category4.ShortDescription || ""}
                   </p>
                 )}
@@ -176,7 +182,7 @@ const IndustriesGrid = (props: Props) => {
                     {category.CategoryName}
                   </h3>
                   {category.ShortDescription && (
-                    <p className="text-white/90 text-base leading-relaxed text-justify line-clamp-2">
+                    <p className="text-gray-5 text-base leading-relaxed text-justify line-clamp-2">
                       {category.ShortDescription || ""}
                     </p>
                   )}
@@ -203,7 +209,7 @@ const IndustriesGrid = (props: Props) => {
                 {lastCategory.CategoryName}
               </h3>
               {lastCategory.ShortDescription && (
-                <p className="text-white/80 text-base md:text-lg  leading-relaxed text-justify line-clamp-2">
+                <p className="text-gray-5 text-base md:text-lg  leading-relaxed text-justify line-clamp-2">
                   {lastCategory.ShortDescription || ""}
                 </p>
               )}
