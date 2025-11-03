@@ -16,20 +16,20 @@ const services: ServiceCardProps[] = [
         title: "Category Compass",
         image: "/about/category.webp", // Replace with your image path
         desc: "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive...",
-        link: "/services/category-compass",
+        link: "category-compass",
     },
     {
         title: "Commodity Compass",
         image: "/about/commodity.webp",
         desc: "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive...",
-        link: "/services/digital-solutions",
+        link: "/commodity-compass",
     },
     {
 
         title: "Digital Solutions",
         image: "/about/digital.webp",
         desc: "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive...",
-        link: "/services/category-compass-2",
+        link: "/digital-solutions",
     },
 ];
 
@@ -39,13 +39,13 @@ const fullWidthCards: ServiceCardProps[] = [
         title: "Data Analytics and Automation",
         image: "/about/data.webp",
         desc: "Leverage market intelligence with tailored reporting and action points for global scale enterprises.",
-        link: "/services/enterprise-insights",
+        link: "/data-analytics-automation",
     },
     {
         title: "Supplier Compass",
         image: "/about/supplier.webp",
         desc: "Transform business outcomes with advisory and implementation from industry-leading experts.",
-        link: "/services/strategic-advisory",
+        link: "/supplier-compass",
     },
 ];
 
