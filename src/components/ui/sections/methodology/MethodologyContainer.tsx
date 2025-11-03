@@ -1,6 +1,6 @@
 "use client";
 import MethodologyCardList from "./CardList";
-import MethodologyContent from "./MethodologyContent";
+import MethodologyBanner from "./MethodologyBanner";
 import { MethodologyCardsData } from "./MethodologyData";
 
 export interface Card {
@@ -17,10 +17,10 @@ function MethodologyContainer() {
 
   return (
     <>
+      <MethodologyBanner />
       <section>
         <div className="stn-pad-x my-[25px]">
-          {false && <MethodologyCardList data={data} />}
-          {<MethodologyContent />}
+          {<MethodologyCardList data={data} />}
         </div>
       </section>
     </>

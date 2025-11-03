@@ -13,11 +13,6 @@ function MethodologyBanner() {
                 href="/"
                 separator={<span className={`mx-1 text-gray-2`}>/</span>}
               />
-              <BreadCrumb
-                name="PCR"
-                href="production-cost-report-store"
-                separator={<span className={`mx-1 text-gray-2`}>/</span>}
-              />
               <BreadCrumb name="Methodology" isCurrent={true} />
             </BreadCrumbs>
           </div>

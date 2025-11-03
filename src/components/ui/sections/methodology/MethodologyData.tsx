@@ -6,7 +6,7 @@ export const MethodologyCardsData = [
     description:
       "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
     buttonLabel: "View More",
-    link: "/price-trends",
+    link: "/methodology/price-trends",
   },
   {
     id: 2,
@@ -15,7 +15,7 @@ export const MethodologyCardsData = [
     description:
       "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
     buttonLabel: "View More",
-    link: "#",
+    link: "/methodology/procure360",
   },
   {
     id: 3,
@@ -24,7 +24,7 @@ export const MethodologyCardsData = [
     description:
       "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
     buttonLabel: "View More",
-    link: "/mcr",
+    link: "/methodology/mcr",
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ export const MethodologyCardsData = [
     description:
       "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
     buttonLabel: "View More",
-    link: "/",
+    link: "/methodology/procurement-resource",
   },
   {
     id: 5,
@@ -42,7 +42,7 @@ export const MethodologyCardsData = [
     description:
       "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
     buttonLabel: "View More",
-    link: "#",
+    link: "/methodology/forecasting",
   },
   {
     id: 6,
@@ -51,7 +51,7 @@ export const MethodologyCardsData = [
     description:
       "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
     buttonLabel: "View More",
-    link: "#",
+    link: "/methodology/sustainability",
   },
   {
     id: 7,
@@ -60,7 +60,7 @@ export const MethodologyCardsData = [
     description:
       "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
     buttonLabel: "View More",
-    link: "/complexity-reduction",
+    link: "/methodology/complexity-reduction",
   },
   {
     id: 8,
@@ -69,7 +69,7 @@ export const MethodologyCardsData = [
     description:
       "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
     buttonLabel: "View More",
-    link: "#",
+    link: "/methodology/digital-cost-model",
   },
   {
     id: 9,
@@ -78,7 +78,7 @@ export const MethodologyCardsData = [
     description:
       "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
     buttonLabel: "View More",
-    link: "#",
+    link: "/methodology/packaging-consultancy",
   },
 ];
 

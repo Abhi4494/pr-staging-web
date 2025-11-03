@@ -1,4 +1,4 @@
-import { MethodologyDescriptionData } from "./MethodologyData";
+import { MethodologyDescriptionData } from "../MethodologyData";
 
 interface ContentSection {
   h3?: string;
