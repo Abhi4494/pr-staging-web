@@ -178,6 +178,11 @@ function PR_Footer(props: Props) {
     }
   }
 
+  const showviewAllLink = (header: string) => {
+    const links = ["Solutions", "Useful Links"];
+    return !links.includes(header);
+  };
+
   return (
     <footer className="main-footer">
       <div className="footer-form">
@@ -259,9 +264,11 @@ function PR_Footer(props: Props) {
                         </li>
                       ))
                     )}
-                    <li className="view-all-btn ">
-                      <Link href={`/${viewAllLink}/`}>View All</Link>
-                    </li>
+                    {showviewAllLink(header) && (
+                      <li className="view-all-btn ">
+                        <Link href={`/${viewAllLink}/`}>View All</Link>
+                      </li>
+                    )}
                   </ul>
                 </div>
               </div>
