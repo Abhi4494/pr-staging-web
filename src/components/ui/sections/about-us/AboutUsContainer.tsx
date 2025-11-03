@@ -57,6 +57,7 @@ function AboutUsContainer({
 }) {
   const { stickyNavTabs, cardData } = data;
   const [activeTab, setActiveTab] = useState<Tab | null>(null);
+  const [isHandleScrollClicked, setIsHandleScrollClicked] = useState(false);
   const tabsRefs = useRef(stickyNavTabs.map(() => createRef<HTMLLIElement>()));
   const sectionRefs = useRef(
     stickyNavTabs.map(() => createRef<HTMLDivElement>())
@@ -70,7 +71,24 @@ function AboutUsContainer({
     };
   });
 
+  const scrollNavTabIntoView = (tab: Tab) => {
+    const tabEl = navTabs.find((t) => t.id === tab.id)?.ref.current;
+    if (!tabEl) return;
+
+    const parent = tabEl.parentElement;
+    if (!parent) return;
+
+    const tabCenter = tabEl.offsetLeft + tabEl.offsetWidth / 2;
+    const parentCenter = parent.offsetWidth / 2;
+    // Scroll so that the tab's center aligns with the parent's center
+    const scrollPos = tabCenter - parentCenter;
+
+    // If the tab is hidden to the left
+    parent.scrollTo({ left: scrollPos, behavior: "smooth" });
+  };
+
   const handleScrollIntoView = (tab: Tab) => {
+    setIsHandleScrollClicked(true);
     setActiveTab(tab);
     // Calculate the position of the target element
     const targetElement = sectionRefs.current[tab.id - 1]?.current;
@@ -85,6 +103,9 @@ function AboutUsContainer({
         behavior: "smooth",
       });
     }
+
+    // Reset after ~600ms to allow IntersectionObserver to resume
+    setTimeout(() => setIsHandleScrollClicked(false), 600);
   };
 
   // IntersectionObserver to detect active section
@@ -98,8 +119,9 @@ function AboutUsContainer({
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
+            if (entry.isIntersecting && !isHandleScrollClicked) {
               setActiveTab(tab);
+              scrollNavTabIntoView(tab);
             }
           });
         },
@@ -117,7 +139,7 @@ function AboutUsContainer({
     return () => {
       observers.forEach((observer) => observer.disconnect());
     };
-  }, [navTabs]);
+  }, []);
 
   return (
     <>
