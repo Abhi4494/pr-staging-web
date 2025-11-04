@@ -13,6 +13,7 @@ import Banner from "@/components/ui/sections/spend-analytics/Banner";
 import AboutToolSection from "@/components/ui/sections/spend-analytics/AboutToolSection";
 import KeyFeatures from "@/components/ui/sections/spend-analytics/KeyFeatures";
 import OurMethodologySpend from "@/components/ui/sections/spend-analytics/OurMethodologySpend";
+import AchieveSection from "@/components/ui/sections/spend-analytics/AchieveSection";
 
 const contentData = {
   title: "Case Studies",
@@ -75,6 +76,7 @@ const SpendAnalytics = () => {
       <AboutToolSection />
       {/* <TransformOperation /> */}
       {/* <ComplexityCarousel /> */}
+      <AchieveSection />
       <KeyFeatures />
       <CaseStudyComplexity content={contentData} />
       <ScheduleaDemo />

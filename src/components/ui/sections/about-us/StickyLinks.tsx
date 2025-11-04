@@ -1,17 +1,15 @@
 "use client";
-import { handleRefScrollIntoView } from "@/utils/helpers";
-// import Link from "next/link";
-// import { usePathname } from "next/navigation";
+
 import { useAboutUsProps } from "./AboutUsContainer";
-
-// interface Props {
-
-// }
 
 const StickyLinks = () => {
   // const pathname = usePathname();
-  const { tabs, activeTab, navContainerRef, handleScrollIntoView } =
-    useAboutUsProps();
+  const {
+    tabs,
+    activeTab,
+    navContainerRef,
+    handleScrollIntoView,
+  } = useAboutUsProps();
 
   return (
     <section
@@ -21,7 +19,7 @@ const StickyLinks = () => {
       <ul
         className="flex justify-between gap-6 md:gap-2 mx-auto px-2 md:px-8
         overflow-x-auto whitespace-nowrap max-w-full
-        md:justify-between md:overflow-x-visible md:whitespace-normal
+        md:justify-between lg:whitespace-normal
         scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent"
       >
         {tabs.map((tab) => {
@@ -32,7 +30,6 @@ const StickyLinks = () => {
               <button
                 onClick={() => {
                   handleScrollIntoView(tab);
-                  handleRefScrollIntoView(tab.ref, "start", "smooth", "center");
                 }}
                 // href={tab.href}
                 className={`

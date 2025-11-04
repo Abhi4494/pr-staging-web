@@ -1,4 +1,3 @@
-import MethodologyBanner from "@/components/ui/sections/methodology/MethodologyBanner";
 import { Children } from "@/types";
 
 interface Props {
@@ -10,7 +9,6 @@ function MethodologyLayout(props: Props) {
 
   return (
     <>
-      <MethodologyBanner />
       {children}
     </>
   );

@@ -288,3 +288,61 @@ export function removeKey<T extends object, K extends keyof T>(
   delete rest[key];
   return rest;
 }
+
+export function scrollToTabStart(tabEl: HTMLElement) {
+  const parent = tabEl.closest(".overflow-x-auto") as HTMLElement | null;
+  if (!parent) return;
+  const parentRect = parent.getBoundingClientRect();
+  const tabRect = tabEl.getBoundingClientRect();
+  const paddingLeft =
+    parseFloat(getComputedStyle(parent).paddingLeft) || 0;
+  const scrollLeft =
+    parent.scrollLeft + (tabRect.left - parentRect.left) - paddingLeft;
+  parent.scrollTo({ left: scrollLeft, behavior: "smooth" });
+}
+
+export function scrollTabIntoView(
+  tabEl: HTMLElement,
+  position: "left" | "center" | "right" = "center"
+) {
+  const parent = tabEl.closest(".overflow-x-auto") as HTMLElement | null;
+  if (!parent) return;
+
+  const parentRect = parent.getBoundingClientRect();
+  const tabRect = tabEl.getBoundingClientRect();
+  const parentStyles = getComputedStyle(parent);
+  const paddingLeft = parseFloat(parentStyles.paddingLeft) || 0;
+  const paddingRight = parseFloat(parentStyles.paddingRight) || 0;
+
+  let scrollLeft: number;
+
+  switch (position) {
+    case "left":
+      scrollLeft =
+        parent.scrollLeft + (tabRect.left - parentRect.left) - paddingLeft;
+      break;
+
+    case "center":
+      scrollLeft =
+        parent.scrollLeft +
+        (tabRect.left - parentRect.left) -
+        parent.offsetWidth / 2 +
+        tabEl.offsetWidth / 2;
+      break;
+
+    case "right":
+      scrollLeft =
+        parent.scrollLeft +
+        (tabRect.right - parentRect.right) +
+        paddingRight;
+      break;
+
+    default:
+      scrollLeft = parent.scrollLeft;
+  }
+
+  parent.scrollTo({
+    left: scrollLeft,
+    behavior: "smooth",
+  });
+}

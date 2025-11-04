@@ -14,6 +14,7 @@ import {
   API_PCR_Reports_List_TYPE,
   API_Price_Trend_List_TYPE,
 } from "@/types";
+import { scrollTabIntoView } from "@/utils/helpers";
 
 interface MCRReport extends API_MCR_Reports_List_TYPE {
   name: string;
@@ -91,6 +92,9 @@ export default function CommodityDashboard(props: Props) {
     reportList[0]?.reportlist || null
   );
 
+  const [isHovered, setIsHovered] = useState(false);
+  const commoditySectionRef = useRef<HTMLDivElement | null>(null);
+
   // Function to scroll the tab into view
   const handleTabClick = (name: string, index: number) => {
     //find Clicked Tab
@@ -133,6 +137,47 @@ export default function CommodityDashboard(props: Props) {
     });
   };
 
+  React.useEffect(() => {
+    const sectionEl = commoditySectionRef.current;
+    if (!sectionEl) return;
+
+    const handlePointerEnter = () => setIsHovered(true);
+    const handlePointerLeave = () => setIsHovered(false);
+
+    sectionEl.addEventListener("pointerenter", handlePointerEnter);
+    sectionEl.addEventListener("pointerleave", handlePointerLeave);
+
+    return () => {
+      sectionEl.removeEventListener("pointerenter", handlePointerEnter);
+      sectionEl.removeEventListener("pointerleave", handlePointerLeave);
+    };
+  }, []);
+
+  // Auto-slide for commodity tabs
+  React.useEffect(() => {
+    if (!commodityPriceDatabase.length || isHovered) return;
+
+    let currentIndex = commodityPriceDatabase.findIndex(
+      (c) => c.category.CategoryName === activeCommodityTab.CategoryName
+    );
+
+    const interval = setInterval(() => {
+      currentIndex = (currentIndex + 1) % commodityPriceDatabase.length;
+      const nextCommodity = commodityPriceDatabase[currentIndex];
+
+      setActiveCommodityTab(nextCommodity.category);
+      setActiveCommodityPriceData(nextCommodity.ProductData);
+
+      // Scroll tab into view
+      const tabEl = commodityRefs.current[currentIndex].current;
+      if (tabEl) {
+        scrollTabIntoView(tabEl, "left");
+      }
+    }, 3000); // change tab every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [commodityPriceDatabase, activeCommodityTab, isHovered]);
+
   return (
     <>
       {showSection && (
@@ -142,6 +187,7 @@ export default function CommodityDashboard(props: Props) {
               {/* Commodity Price Database */}
               {isCommoditySectionPresent && (
                 <div
+                  ref={commoditySectionRef}
                   className={`cd-price-container ${
                     isReportSectionPresent ? "lg:w-[45%]" : "w-full"
                   }`}
