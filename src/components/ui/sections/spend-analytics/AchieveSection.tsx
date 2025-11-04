@@ -24,7 +24,7 @@ function ContentCard(props: ContentCardProps) {
     <div
       className={`px-3 py-4 flex flex-col gap-3 rounded-xl ${
         className !== undefined
-          ? `absolute bg-white/70 ${className}`
+          ? `absolute bg-white/90 ${className}`
           : "relative bg-white/73 border border-gray-4"
       }`}
       style={className !== undefined ? undefined : style}
@@ -119,7 +119,7 @@ function AchieveSection() {
             {/* card 3 */}
             <div className="col-span-full lg:col-span-1 w-full flex mob-lg:flex-col flex-row lg:flex-col gap-3 xl:gap-8 justify-between">
               <ImageComp
-                src={"/spend-analytics/achieve-img-1.webp"}
+                src={"/spend-analytics/achieve-img-3.webp"}
                 width={500}
                 height={500}
                 alt=""
