@@ -9,7 +9,7 @@ function SubscribeBenefits() {
 
   return (
     <>
-      <section className="mb-8">
+      <section className="pb-8">
         <div className="stn-pad-x">
           <div className="grid lg:grid-cols-3 gap-7">
             {/* card 1 */}

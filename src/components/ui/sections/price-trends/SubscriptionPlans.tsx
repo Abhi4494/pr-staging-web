@@ -96,7 +96,8 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
               </p>
 
               <Link
-                href={url ? `${url}/pricerequest` : `#`}
+                // href={url ? `${url}/pricerequest` : `#`}
+                href={url ? `${url}/pricerequest` : `priceindex/subscription`}
                 className="bg-purple-1 block text-center hover:bg-purple-2 text-white md:w-2/3 w-full py-3 rounded-md font-medium transition"
               >
                 Subscribe Now
