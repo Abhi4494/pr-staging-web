@@ -3,7 +3,7 @@
 import { useOutsideClickV2 } from "@/hooks/useOutsideClickV2";
 // import useOutsideClickV2 from "@/hooks/useOutsideClick";
 import useScrollLock from "@/hooks/useScrollLock";
-import { Option } from "@/types";
+import { Option, SetState } from "@/types";
 import { ChevronDown, Search, X } from "lucide-react";
 import React, { useRef, useState } from "react";
 
@@ -12,6 +12,7 @@ export default function SearchRoleModal({
   onClose,
   selectedItems,
   // setSelectItems,
+  setModalQuery,
   handleSelect,
   filterLabel,
   searchPlaceholder,
@@ -21,6 +22,7 @@ export default function SearchRoleModal({
   onClose: () => void;
   onOpen: () => void;
   selectedItems: Option[];
+  setModalQuery: SetState<string>;
   // setSelectItems: SetState<Option[]>;
   handleSelect: (selected: Option[]) => void;
   filterLabel: string;
@@ -82,7 +84,10 @@ export default function SearchRoleModal({
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setModalQuery(e.target.value);
+              }}
               className="w-full rounded  text-black px-4 py-2 outline-none placeholder-black-2/60"
               placeholder={`Enter ${searchPlaceholder || ""} Here`}
             />
@@ -103,13 +108,15 @@ export default function SearchRoleModal({
                   // htmlFor={role.value}
                   className="w-full py-3 text-black-1 cursor-pointer select-none text-base"
                 >
-                <input
-                  type="checkbox"
-                  id={role.value}
-                  checked={checked.some((check) => check.value === role.value)}
-                  onChange={() => toggleCheck(role)}
-                  className="mr-3 accent-blue-600 w-5 h-5"
-                />
+                  <input
+                    type="checkbox"
+                    id={role.value}
+                    checked={checked.some(
+                      (check) => check.value === role.value
+                    )}
+                    onChange={() => toggleCheck(role)}
+                    className="mr-3 accent-blue-600 w-5 h-5"
+                  />
                   {role.label}
                 </label>
               </li>

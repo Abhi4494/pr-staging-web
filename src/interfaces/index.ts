@@ -202,5 +202,27 @@ export interface PressReleaseDetailReport {
   IsIndex: boolean;
   IsValid: boolean;
   OrgID: number;
-  similar_press_releases:PressRelease[];
+  similar_press_releases: PressRelease[];
+}
+
+export interface API_Job_Listing {
+  CareerID: string;
+  Name: string;
+  Description: string;
+  work_mode: string;
+  job_department: string;
+  job_role: string;
+  location: string;
+}
+export interface API_Job_Roles {
+  id: string;
+  role_name: string;
+}
+export interface API_Job_Locations {
+  id: string;
+  location_name: string;
+}
+export interface API_Job_Departments {
+  id: string;
+  department_name: string;
 }

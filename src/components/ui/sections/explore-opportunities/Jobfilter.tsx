@@ -1,14 +1,22 @@
 import React, { Ref, useState } from "react";
 import { ChevronDown, Globe, ArrowDown } from "lucide-react";
 import Link from "next/link";
-import JobCards from "./JobCards";
+// import JobCards from "./JobCards";
 import { Job } from "@/app/explore-opportunities/page";
 import SearchRoleModal from "../../common/popups/careers/FilterModal";
 import { Option } from "@/types";
 import { useSearch } from "../../common/new_context_providers/SearchContext";
+import {
+  useFetchExploreOpportunities,
+  useFetchJobDepartments,
+  useFetchJobLocations,
+  useFetchJobRoles,
+} from "@/hooks/career/useExploreOpportunities";
+import JobCardsFromAPI from "./JobCardsFromAPI";
+import LoaderV3 from "../../common/loader/LoaderV3";
 
 type Props = {
-  jobs: Job[];
+  jobs?: Job[];
   ref: Ref<HTMLDivElement>;
 };
 
@@ -19,146 +27,84 @@ const filters = [
   { label: "Location", icon: null },
 ];
 
-// type DummyModalProps = {
-//   open: boolean;
-//   onClose: () => void;
-//   title: string;
-// };
-
-// const DummyModal = ({ open, onClose, title }: DummyModalProps) => {
-//   if (!open) return null;
-//   return (
-//     <div className="fixed inset-0 z-40 bg-black bg-opacity-40 flex items-center justify-center">
-//       <div className="bg-white rounded-xl shadow-lg w-full max-w-md mx-4 p-6 relative">
-//         <button
-//           onClick={onClose}
-//           className="absolute right-4 top-4 text-black-1 hover:text-black-2 text-xl font-bold"
-//         >
-//           ×
-//         </button>
-//         <h4 className="text-xl font-semibold mb-2">{title} Filter Modal</h4>
-//         <p className="mb-4">
-//           This is a dummy popup for the {title} filter. Add your filter content
-//           here.
-//         </p>
-//         <button
-//           onClick={onClose}
-//           className="bg-purple-1 text-white px-5 py-2 rounded hover:bg-purple-2"
-//         >
-//           Close
-//         </button>
-//       </div>
-//     </div>
-//   );
-// };
 
 const Jobfilter = (props: Props) => {
   const [modal, setModal] = useState({ open: false, title: "" });
-  //   const [selectedItems, setSelectItems] = useState<Option[]>([]);
+  const [modalQuery, setModalQuery] = useState("");
   const [selectedDepartment, setSelectDepartment] = useState<Option[]>([]);
   const [selectedRoles, setSelectRoles] = useState<Option[]>([]);
   const [selectedLocations, setSelectLocations] = useState<Option[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
   const [menu, setMenu] = useState<Option[]>([]);
-  //   const [menu, setMenu] = useState<Option[]>([]);
-
+  
   const { searchTerm } = useSearch();
+  
+  const { data: apiJobsList } = useFetchExploreOpportunities({
+    query: searchTerm,
+    roleId: selectedRoles.map((role) => role.id).join(","),
+    departmentId: selectedDepartment
+    .map((department) => department.id)
+    .join(","),
+    locationId: selectedLocations.map((location) => location.id).join(","),
+    setLoading,
+  });
+  
+  const { data: apiRolesMenu } = useFetchJobRoles({
+    query: modalQuery,
+    setLoading,
+  });
+  
+  const { data: apiLocationsMenu } = useFetchJobLocations({
+    query: modalQuery,
+    setLoading,
+  });
+  const { data: apiDepartmentsMenu } = useFetchJobDepartments({
+    query: modalQuery,
+    setLoading,
+  });
 
-  const seenRoles = new Set<string>();
-  const roleMenu = props.jobs.reduce((acc: Option[], job) => {
-    const role = job.title;
-    if (!seenRoles.has(role)) {
-      seenRoles.add(role);
-      acc.push({
-        id: Number(job.id),
-        label: role,
-        value: role,
-      });
-    }
-    return acc;
-  }, []);
-
-  const seenLocs = new Set<string>();
-  const locationsMenu = props.jobs.reduce((acc: Option[], job) => {
-    const loc = job.locations[0];
-    if (!seenLocs.has(loc)) {
-      seenLocs.add(loc);
-      acc.push({
-        id: Number(job.id),
-        label: loc,
-        value: loc,
-      });
-    }
-    return acc;
-  }, []);
+  console.log(apiDepartmentsMenu, "api");
 
   const openModal = (title: string) => {
     setModal({ open: true, title });
     if (title === "Roles") {
-      setMenu(roleMenu);
+      // setMenu(roleMenu || []);
+      setMenu(apiRolesMenu || []);
     }
     if (title === "Location") {
-      setMenu(locationsMenu);
+      // setMenu(locationsMenu || []);
+      setMenu(apiLocationsMenu || []);
     }
     if (title === "Department") {
-      setMenu([]);
+      setMenu(apiDepartmentsMenu || []);
     }
   };
-
+  
   const closeModal = () => {
     setModal({ open: false, title: "" });
     setMenu([]);
   };
-
+  
   const selected =
-    modal.title === "Roles"
-      ? selectedRoles
-      : modal.title === "Location"
-      ? selectedLocations
-      : modal.title === "Department"
-      ? selectedDepartment
-      : [];
-
+  modal.title === "Roles"
+  ? selectedRoles
+  : modal.title === "Location"
+  ? selectedLocations
+  : modal.title === "Department"
+  ? selectedDepartment
+  : [];
+  
   // Handle selection of filters
   const handleSelect = (selected: Option[]) => {
     if (modal.title === "Roles") {
-      setSelectRoles(selected);
-    } else if (modal.title === "Location") {
+          setSelectRoles(selected);
+        } else if (modal.title === "Location") {
       setSelectLocations(selected);
     } else if (modal.title === "Department") {
       setSelectDepartment(selected);
     }
   };
-
-  const FilteredJobs = props.jobs.filter((job) => {
-    const matchesRole =
-      selectedRoles.length === 0 ||
-      selectedRoles.some((role) => job.title === role.value);
-
-    const matchesLocation =
-      selectedLocations.length === 0 ||
-      selectedLocations.some((location) =>
-        job.locations.includes(location.value)
-      );
-
-    // const matchesDepartment =
-    //   selectedItems.length === 0 ||
-    //   selectedItems.some((item) => job.department === item.value);
-
-    const lowerCaseSearchTerm = searchTerm.toLowerCase();
-    const matchesSearch =
-      !searchTerm ||
-      job.title.toLowerCase().includes(lowerCaseSearchTerm) ||
-      job.locations.some((location) =>
-        location.toLowerCase().includes(lowerCaseSearchTerm)
-      ) ||
-      job.description.toLowerCase().includes(lowerCaseSearchTerm);
-    //   ||
-    // (job.department &&
-    //   job.department.toLowerCase().includes(searchTerm.toLowerCase()));
-
-    return matchesRole && matchesLocation && matchesSearch;
-  });
-
+  
   return (
     <section className="main-job-portal">
       {/* =========Job Filter Section==========  */}
@@ -171,11 +117,11 @@ const Jobfilter = (props: Props) => {
           <div className="w-full flex flex-wrap md:flex-nowrap gap-y-2 gap-x-2 md:gap-x-7 justify-between">
             {filters.map((filter) => (
               <button
-                key={filter.label}
-                type="button"
+              key={filter.label}
+              type="button"
                 onClick={() => openModal(filter.label)}
                 className="w-full md:w-auto flex items-center justify-start md:justify-center px-4 py-3 text-lg text-black font-medium bg-transparent hover:bg-gray-2 rounded transition border-none shadow-none"
-              >
+                >
                 {filter.icon}
                 {filter.label}
                 <ChevronDown size={20} className="ml-2 text-black-2" />
@@ -188,7 +134,7 @@ const Jobfilter = (props: Props) => {
       {/* =========Jobs Available Section==========  */}
       <div className="counter-jobs-strip  max-w-4xl mx-auto flex flex-col items-center justify-center my-5 gap-3">
         <span className="text-5xl md:text-8xl font-medium leading-none text-purple-1">
-          {FilteredJobs.length}
+          {apiJobsList?.length}
         </span>
 
         <p className="text-lg md:text-xl font-normal text-black">
@@ -199,11 +145,11 @@ const Jobfilter = (props: Props) => {
           href="#jobs"
           aria-label="Go to jobs"
           className="inline-flex items-center justify-center"
-        >
+          >
           <ArrowDown
             className="w-8 h-8 text-purple-1 animate-bounce"
             strokeWidth={2}
-          />
+            />
         </Link>
       </div>
 
@@ -211,51 +157,157 @@ const Jobfilter = (props: Props) => {
       <div
         ref={props.ref}
         className="jobs-section-card stn-pad-x md:py-[40px] py-[20px] bg-gray-1 scroll-mt-44"
-      >
-        <JobCards jobs={FilteredJobs} />
+        >
+        {/* <JobCards jobs={FilteredJobs || []} /> */}
+        {!loading ? (
+          <JobCardsFromAPI jobs={apiJobsList} />
+        ) : (
+          <>
+            <article className="rounded-xl bg-white border border-gray-4  hover:shadow-sm transition-shadow">
+              <LoaderV3 />
+            </article>
+          </>
+        )}
       </div>
 
       {/* Dummy Modal */}
       {/* <DummyModal open={modal.open} onClose={closeModal} title={modal.title} /> */}
       {modal.open && (
         <SearchRoleModal
-          open={modal.open}
-          filterLabel={modal.title}
-          menu={menu}
-          //   onClose={() => {}}
-          onClose={closeModal}
-          onOpen={() => openModal(modal.title)}
-          searchPlaceholder={modal.title}
-          selectedItems={selected}
-          handleSelect={handleSelect}
+        open={modal.open}
+        filterLabel={modal.title}
+        menu={menu}
+        //   onClose={() => {}}
+        setModalQuery={setModalQuery}
+        onClose={closeModal}
+        onOpen={() => openModal(modal.title)}
+        searchPlaceholder={modal.title}
+        selectedItems={selected}
+        handleSelect={handleSelect}
         />
       )}
     </section>
   );
 };
 
+
+
 export default Jobfilter;
 
-//   props.jobs
+// console.log(data);
+
+// const seenRoles = new Set<string>();
+// const roleMenu = props.jobs?.reduce((acc: Option[], job) => {
+  //   const role = job.title;
+  //   if (!seenRoles.has(role)) {
+    //     seenRoles.add(role);
+//     acc.push({
+//       id: Number(job.id),
+//       label: role,
+//       value: role,
+//     });
+//   }
+//   return acc;
+// }, []);
+
+// const seenLocs = new Set<string>();
+// const locationsMenu = props.jobs?.reduce((acc: Option[], job) => {
+  //   const loc = job.locations[0];
+  //   if (!seenLocs.has(loc)) {
+    //     seenLocs.add(loc);
+    //     acc.push({
+      //       id: Number(job.id),
+      //       label: loc,
+      //       value: loc,
+      //     });
+      //   }
+//   return acc;
+// }, []);
+
+// const FilteredJobs = props.jobs?.filter((job) => {
+  //   const matchesRole =
+  //     selectedRoles.length === 0 ||
+  //     selectedRoles.some((role) => job.title === role.value);
+  
+  //   const matchesLocation =
+  //     selectedLocations.length === 0 ||
+  //     selectedLocations.some((location) =>
+  //       job.locations.includes(location.value)
+  //     );
+  
+  //   // const matchesDepartment =
+  //   //   selectedItems.length === 0 ||
+  //   //   selectedItems.some((item) => job.department === item.value);
+  
+  //   const lowerCaseSearchTerm = searchTerm.toLowerCase();
+  //   const matchesSearch =
+  //     !searchTerm ||
+  //     job.title.toLowerCase().includes(lowerCaseSearchTerm) ||
+  //     job.locations.some((location) =>
+  //       location.toLowerCase().includes(lowerCaseSearchTerm)
+  //     ) ||
+  //     job.description.toLowerCase().includes(lowerCaseSearchTerm);
+  //   //   ||
+  //   // (job.department &&
+  //   //   job.department.toLowerCase().includes(searchTerm.toLowerCase()));
+  
+//   return matchesRole && matchesLocation && matchesSearch;
+// });
+
 //     .filter((job) => {
+//   props.jobs
 //       const loc = job.locations[0];
 //       if (seenLoc.has(loc)) return;
-//       seenLoc.add(loc);
 //       return true;
 //     })
 //     .map((job) => {
-//       const loc = job.locations[0];
-//       return {
-//         id: Number(job.id),
-//         label: loc,
-//         value: loc,
-//       };
-//     });
+  //       const loc = job.locations[0];
+  //       return {
+    //         id: Number(job.id),
+    //         label: loc,
+    //         value: loc,
+    //       };
+    //     });
+    
+    //   map((job) => {
+      //     return {
+        //       id: Number(job.id),
+        //       label: job.title,
+        //       value: job.title,
+        //     };
+        //   });
+        //       seenLoc.add(loc);
 
-//   map((job) => {
-//     return {
-//       id: Number(job.id),
-//       label: job.title,
-//       value: job.title,
-//     };
-//   });
+        // type DummyModalProps = {
+        //   open: boolean;
+        //   onClose: () => void;
+        //   title: string;
+        // };
+        
+        // const DummyModal = ({ open, onClose, title }: DummyModalProps) => {
+        //   if (!open) return null;
+        //   return (
+        //     <div className="fixed inset-0 z-40 bg-black bg-opacity-40 flex items-center justify-center">
+        //       <div className="bg-white rounded-xl shadow-lg w-full max-w-md mx-4 p-6 relative">
+        //         <button
+        //           onClick={onClose}
+        //           className="absolute right-4 top-4 text-black-1 hover:text-black-2 text-xl font-bold"
+        //         >
+        //           ×
+        //         </button>
+        //         <h4 className="text-xl font-semibold mb-2">{title} Filter Modal</h4>
+        //         <p className="mb-4">
+        //           This is a dummy popup for the {title} filter. Add your filter content
+        //           here.
+        //         </p>
+        //         <button
+        //           onClick={onClose}
+        //           className="bg-purple-1 text-white px-5 py-2 rounded hover:bg-purple-2"
+        //         >
+        //           Close
+        //         </button>
+        //       </div>
+        //     </div>
+        //   );
+        // };
+        
