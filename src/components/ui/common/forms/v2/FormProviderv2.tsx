@@ -86,7 +86,6 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-    // code: string = ""
   ) => {
     const { name, value } = e.target;
     const fieldType = fields.find((f) => f.name === name)?.type;
@@ -112,7 +111,6 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
       if (field.required && !value.trim()) {
         errors[field.name] = `${field.label} is required`;
       }
-
       // Check for custom validation function
       if (field.customValidator) {
         const error = field.customValidator(value);
@@ -120,7 +118,6 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
           errors[field.name] = error;
         }
       }
-
       // Check for pattern match (e.g., email, password regex)
       if (field.pattern && value && !new RegExp(field.pattern).test(value)) {
         errors[field.name] = `${field.label} is not valid`;
@@ -130,7 +127,6 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     setValidationErrors(errors);
     return Object.keys(errors).length === 0;
   };
-
   // Handle form clearing
   const handleClearForm = () => {
     setFormData(
@@ -144,7 +140,6 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     // Run validation before submitting
     if (!validate()) {
       return;
@@ -172,10 +167,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
           message: "Form submitted successfully!",
         });
         if (clearAfterSubmit) handleClearForm();
-        // <Toastify type="success"/>
-        // alert("Form submitted successfully!");
       }
-      //   setIsSubmitted(true); // Set form submission status
     } catch (err) {
       handleNotify({
         type: "error",

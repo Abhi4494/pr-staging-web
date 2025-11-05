@@ -2,6 +2,8 @@ import React from "react";
 import { FieldInputProps } from "../type";
 import PhoneNumberInputV2 from "./input-types/PhoneNumberInput";
 import CountryInputV2 from "./input-types/CountryInput";
+import DropDownInput from "./input-types/DropDownInput";
+import PriceTrendProductsInput from "./special-input-types/PriceTrendProductsInput";
 
 const FieldInputV2: React.FC<FieldInputProps> = (props) => {
   {
@@ -10,6 +12,7 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
       name,
       value,
       type,
+      dropdown,
       placeholder = "",
       required,
       pattern,
@@ -21,6 +24,8 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
     const isTextArea = type === "textarea";
     const isPhoneInput = type === "phone";
     const isCountryInput = type === "country";
+    const isDropDownInput = type === "dropdown";
+    const isPriceTrendProducts = type === "price-trend-products";
 
     // Handle the change for both input and textarea
     const handleChange = (
@@ -78,6 +83,40 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
         />
       );
     }
+    if (isDropDownInput) {
+      return (
+        <DropDownInput
+          inputContainerclass={className}
+          inputClass={"w-full"}
+          placeholder={placeholder}
+          id={id}
+          name={name}
+          value={value}
+          dropdown={dropdown || []}
+          onChange={handleChange}
+          required={required}
+          pattern={pattern}
+          error={error}
+        />
+      );
+    }
+    if (isPriceTrendProducts) {
+      return (
+        <PriceTrendProductsInput
+          inputContainerclass={className}
+          inputClass={"w-full"}
+          placeholder={placeholder}
+          id={id}
+          name={name}
+          value={value}
+          dropdown={dropdown}
+          onChange={handleChange}
+          required={required}
+          pattern={pattern}
+          error={error}
+        />
+      );
+    }
 
     return (
       <input
@@ -96,4 +135,5 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
     );
   }
 };
+
 export default FieldInputV2;

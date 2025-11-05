@@ -8,7 +8,6 @@ export type Children = React.ReactNode;
 export type REF<T = unknown> = React.RefObject<T>;
 export type SetState<T = unknown> = React.Dispatch<React.SetStateAction<T>>;
 
-
 // If T is unknown, fallback to string; otherwise keep T
 
 export type Nullable<T> = {
@@ -29,6 +28,9 @@ export type LayoutProps = {
 };
 
 export type OnChangeValue = (value: string) => void;
+
+export type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
+export type FormSubmitEvent = React.FormEvent;
 
 export type ColPropsType = {
   xs?: number; // Column width for extra small screens
@@ -253,7 +255,7 @@ export type PriceIndex = {
 };
 
 export type Option = {
-  id:number;
-  label:string;
-  value:string;
-}
+  id: number;
+  label: string;
+  value: string;
+};
