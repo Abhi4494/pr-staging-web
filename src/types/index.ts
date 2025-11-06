@@ -258,4 +258,6 @@ export type Option = {
   id: number;
   label: string;
   value: string;
+  displayLabel?: string;
+  displayValue?: string;
 };

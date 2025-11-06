@@ -5,7 +5,7 @@ import { fetchQuickFormAPI } from "@/lib/forms/api";
 import { FormProviderV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import FormV2 from "@/components/ui/common/forms/v2/FormV2";
 import React from "react";
-import { removeKey } from "@/utils/helpers";
+// import { removeKey } from "@/utils/helpers";
 
 type Props = {
   className?: string;
@@ -87,12 +87,16 @@ function SubscribeForm({ className }: Props) {
       style: defaultInputStyle,
     },
     {
-      name: "productName",
+      name: "ProductId",
       label: "Select the Product",
-      apiField: "ProductName",
+      apiField: "ProductId",
       type: "price-trend-products",
       value: "",
       required: true,
+      customValidator: (value: string) =>
+        value.trim() === ""
+          ? "Select valid product from the dropdown menu"
+          : null,
       style: {
         ...defaultInputStyle,
       },
@@ -112,15 +116,6 @@ function SubscribeForm({ className }: Props) {
   ];
 
   const handleFormSubmit = async (body: OBJECT) => {
-    // console.log(body, "dd");
-    // const productEL = body["ProductName"];
-    // const productId =
-    //   products.find((product) => product.value === productEL)?.id || NaN;
-
-    // console.log(productId);
-    // const newBody = removeKey(body, "ProductName");
-    // newBody["ProductId"] = String(productId);
-    // console.log(newBody, "dd");
     await fetchQuickFormAPI("requestpt", body);
   };
 

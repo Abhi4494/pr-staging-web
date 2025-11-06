@@ -34,7 +34,7 @@ function PriceTrendProductsInput(props: Props) {
     inputContainerclass = "phone-input-wrapper",
     inputClass = "focus:outline-none ml-0",
     placeholder = "Search product",
-    value = "",
+    // value = "",
     onChange,
     required = false,
     pattern,
@@ -50,6 +50,7 @@ function PriceTrendProductsInput(props: Props) {
   const [pageSize] = useState(20);
   const [totalPages, setTotalPages] = useState(0);
   const [query, setQuery] = useState(""); // To store the query
+  const [displayValue, setDisplayValue] = useState("");
 
   // --- prevent duplicate calls even if React state lags ---
   const isFetchingRef = useRef(false);
@@ -95,16 +96,17 @@ function PriceTrendProductsInput(props: Props) {
   }, [loadMoreProducts]);
 
   const handleInputChange = (e: InputChangeEvent) => {
+    setDisplayValue(e.target.value); // show product name
     setQuery(e.target.value); // Update query state
-    onChange?.(e);
     setIsDropdownOpen(true);
     setPage(1);
     setLoading(true);
   };
 
   const handleDropDownChange = (dropdown: Option) => {
+    setDisplayValue(dropdown.label);
     onChange?.({
-      target: { name, value: dropdown?.value || "" },
+      target: { name, value: dropdown?.id || "" },
     } as InputChangeEvent);
     setIsDropdownOpen(false);
   };
@@ -141,7 +143,7 @@ function PriceTrendProductsInput(props: Props) {
           type="text"
           placeholder={placeholder}
           className={`focus:outline-none ${inputClass || ""}`}
-          value={value}
+          value={displayValue}
           onChange={handleInputChange}
           required={required}
           pattern={pattern}
@@ -172,7 +174,7 @@ function PriceTrendProductsInput(props: Props) {
                       if (e.key === "Enter") handleDropDownChange(dropdown);
                     }}
                   >
-                    <span>{handleMatch(dropdown.label, value.trim())}</span>
+                    <span>{handleMatch(dropdown.label, displayValue.trim())}</span>
                   </li>
                 ))}
 
