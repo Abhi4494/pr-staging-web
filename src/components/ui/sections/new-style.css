@@ -484,4 +484,17 @@
   border-radius: 4px;
   background: #F3E8FF;
   color: #8200DB;
+}
+
+.ind-bg {
+  background: #F3E8FF;
+}
+
+.ind-gr {
+  background: linear-gradient(135deg, #EFF6FF 0%, #FAF5FF 100%);
+}
+
+.ind-box-con {
+  border-radius: 4px;
+  box-shadow: 1px 2px 8px 0 rgba(218, 218, 218, 0.25);
 }/*# sourceMappingURL=new-style.css.map */
