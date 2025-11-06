@@ -31,6 +31,7 @@ export type OnChangeValue = (value: string) => void;
 
 export type InputChangeEvent = React.ChangeEvent<HTMLInputElement>;
 export type FormSubmitEvent = React.FormEvent;
+export type FocusEvent = React.FocusEvent<HTMLInputElement, Element>;
 
 export type ColPropsType = {
   xs?: number; // Column width for extra small screens
@@ -261,3 +262,5 @@ export type Option = {
   displayLabel?: string;
   displayValue?: string;
 };
+
+export type AnyFunction = (...args: unknown[]) => unknown | void;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useCallback, useEffect } from "react";
+import React, { useRef, useState, useCallback, useEffect } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { InputChangeEvent, Option } from "@/types";
 import { handleScrollHelper, highLightMatch } from "@/utils/helpers";
@@ -42,6 +42,8 @@ function PriceTrendProductsInput(props: Props) {
   } = props;
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  const priceTrendProductRef = useRef<HTMLDivElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -111,7 +113,7 @@ function PriceTrendProductsInput(props: Props) {
     setIsDropdownOpen(false);
   };
 
-  useOutsideClickV2(dropdownRef, () => {
+  useOutsideClickV2(priceTrendProductRef, () => {
     setIsDropdownOpen(false);
   });
 
@@ -133,8 +135,21 @@ function PriceTrendProductsInput(props: Props) {
     if (value === "") setDisplayValue("");
   }, [value]);
 
+  // This function is triggered when the element loses focus (blur)
+  const handleBlur = (event: React.FocusEvent<HTMLInputElement, Element>) => {
+    if (
+      priceTrendProductRef.current &&
+      !priceTrendProductRef.current.contains(event.relatedTarget)
+    ) {
+      setIsDropdownOpen(false); // Close or hide the element when focus is lost
+    }
+  };
+
   return (
-    <div className={`relative ${className || ""}`}>
+    <div
+      ref={priceTrendProductRef}
+      className={`relative ${className || ""} group`}
+    >
       <div
         className={`flex focus-within:outline-1 ${
           inputContainerclass || "p-4"
@@ -153,16 +168,16 @@ function PriceTrendProductsInput(props: Props) {
           pattern={pattern}
           aria-invalid={error ? "true" : "false"}
           aria-describedby={error ? `${name}-error` : undefined}
+          onFocus={() => setIsDropdownOpen(true)}
+          onBlur={handleBlur}
         />
-        <button onClick={() => setIsDropdownOpen(true)}>
-          {isDropdownOpen ? <ChevronUp /> : <ChevronDown />}
-        </button>
+        <button>{isDropdownOpen ? <ChevronUp /> : <ChevronDown />}</button>
       </div>
 
       {isDropdownOpen && (
         <div
           ref={dropdownRef}
-          className="z-1 absolute bg-white w-full overflow-y-auto max-h-60 translate-y-1 border border-t-0 border-gray-4"
+          className="z-1 absolute bg-white w-full overflow-y-auto max-h-60 translate-y-1 border border-t-0 border-gray-4 hidden group-focus-within:block"
           onScroll={handleScroll}
         >
           <ul className="bg-white divide-y divide-gray-4 px-2">

@@ -1,4 +1,4 @@
-import { API_BLOG_TYPE, PCR_API_PRODUCT_TYPE, REF } from "@/types";
+import { AnyFunction, API_BLOG_TYPE, FocusEvent, PCR_API_PRODUCT_TYPE, REF } from "@/types";
 import React, { SyntheticEvent } from "react";
 import { toast, ToastClassName, ToastIcon } from "react-toastify";
 
@@ -379,5 +379,18 @@ export function handleScrollHelper<T = HTMLDivElement>(
   // If user has scrolled to the threshold or beyond, trigger the loadMoreFunction
   if (scrollTop + clientHeight >= scrollThreshold) {
     loadMoreFunction();
+  }
+}
+
+export function handleBlurHelper<T = HTMLDivElement>(
+  event: FocusEvent,
+  ref: REF<T>, // Type for the ref parameter
+  fn: AnyFunction
+) {
+  if (
+    ref.current &&
+    !(ref.current as unknown as HTMLElement).contains(event.relatedTarget)
+  ) {
+    fn(); // Execute the provided function when focus is lost
   }
 }
