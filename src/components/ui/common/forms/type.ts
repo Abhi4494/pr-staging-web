@@ -1,10 +1,12 @@
-import { OBJECT } from "@/types";
+import { OBJECT, Option } from "@/types";
 
 export type Field = {
   name: string;
   label: string;
   apiField: string;
   type: string;
+  dropdown?: Option[];
+  loading?:boolean;
   value: string;
   placeholder?: string;
   required?: boolean;
@@ -28,6 +30,8 @@ export type FieldInputProps = {
   name: string;
   value: string;
   type: string;
+  dropdown?: Option[];
+  loading?:boolean;
   placeholder?: string;
   required?: boolean;
   pattern?: string;
@@ -38,7 +42,6 @@ export type FieldInputProps = {
   ) => void;
   className?: string;
   row?: number;
-//   isPhoneInput?:boolean;
 };
 
 export interface FormProps {

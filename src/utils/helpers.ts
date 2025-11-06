@@ -1,4 +1,4 @@
-import { API_BLOG_TYPE, PCR_API_PRODUCT_TYPE } from "@/types";
+import { API_BLOG_TYPE, PCR_API_PRODUCT_TYPE, REF } from "@/types";
 import React, { SyntheticEvent } from "react";
 import { toast, ToastClassName, ToastIcon } from "react-toastify";
 
@@ -57,6 +57,7 @@ export function convertDataToBlogList(data: API_BLOG_TYPE[]) {
 
 export const randInt = (min: number, max: number) =>
   Math.floor(Math.random() * (max - min + 1)) + min;
+
 export const randFloat = (min: number, max: number) =>
   Math.random() * (max - min) + min;
 
@@ -294,8 +295,7 @@ export function scrollToTabStart(tabEl: HTMLElement) {
   if (!parent) return;
   const parentRect = parent.getBoundingClientRect();
   const tabRect = tabEl.getBoundingClientRect();
-  const paddingLeft =
-    parseFloat(getComputedStyle(parent).paddingLeft) || 0;
+  const paddingLeft = parseFloat(getComputedStyle(parent).paddingLeft) || 0;
   const scrollLeft =
     parent.scrollLeft + (tabRect.left - parentRect.left) - paddingLeft;
   parent.scrollTo({ left: scrollLeft, behavior: "smooth" });
@@ -332,9 +332,7 @@ export function scrollTabIntoView(
 
     case "right":
       scrollLeft =
-        parent.scrollLeft +
-        (tabRect.right - parentRect.right) +
-        paddingRight;
+        parent.scrollLeft + (tabRect.right - parentRect.right) + paddingRight;
       break;
 
     default:
@@ -345,4 +343,41 @@ export function scrollTabIntoView(
     left: scrollLeft,
     behavior: "smooth",
   });
+}
+
+export function highLightMatch(label: string, query: string) {
+  if (!query) return { beforeMatch: label, match: "", afterMatch: "" };
+
+  const index = label.toLowerCase().indexOf(query.toLowerCase());
+  if (index === -1) return { beforeMatch: label, match: "", afterMatch: "" };
+
+  const beforeMatch = label.slice(0, index);
+  const match = label.slice(index, index + query.length);
+  const afterMatch = label.slice(index + query.length);
+
+  return {
+    beforeMatch,
+    match,
+    afterMatch,
+  };
+}
+
+export function handleScrollHelper<T = HTMLDivElement>(
+  // ref: RefObject<HTMLDivElement>,         // Type for the ref parameter
+  ref: REF<T>, // Type for the ref parameter
+  loadMoreFunction: () => void, // Type for the function to be executed
+  threshold: number = 0.8 // The threshold (default to 80%)
+) {
+  const current = ref.current as unknown as HTMLElement | null;
+  if (!current) return;
+
+  const scrollTop = current.scrollTop;
+  const scrollHeight = current.scrollHeight;
+  const clientHeight = current.clientHeight;
+  const scrollThreshold = scrollHeight * threshold; // Threshold percentage of scrollHeight
+
+  // If user has scrolled to the threshold or beyond, trigger the loadMoreFunction
+  if (scrollTop + clientHeight >= scrollThreshold) {
+    loadMoreFunction();
+  }
 }

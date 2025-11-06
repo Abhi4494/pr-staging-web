@@ -86,6 +86,7 @@ const FormV2: React.FC = (props: Props) => {
                       id={field.name}
                       name={field.name}
                       type={field.type}
+                      dropdown={field.dropdown}
                       value={formData[field.name]}
                       placeholder={field.placeholder || ""}
                       onChange={handleChange}
