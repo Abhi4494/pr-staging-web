@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useCallback } from "react";
+import { useRef, useState, useCallback, useEffect } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { InputChangeEvent, Option } from "@/types";
 import { handleScrollHelper, highLightMatch } from "@/utils/helpers";
@@ -34,7 +34,7 @@ function PriceTrendProductsInput(props: Props) {
     inputContainerclass = "phone-input-wrapper",
     inputClass = "focus:outline-none ml-0",
     placeholder = "Search product",
-    // value = "",
+    value = "",
     onChange,
     required = false,
     pattern,
@@ -60,7 +60,7 @@ function PriceTrendProductsInput(props: Props) {
     pageSize,
     setLoading,
     setTotalPages,
-    query:query
+    query: query,
   });
 
   const isProductsValid = Array.isArray(data) && data.length > 0;
@@ -129,6 +129,10 @@ function PriceTrendProductsInput(props: Props) {
     );
   }
 
+  useEffect(() => {
+    if (value === "") setDisplayValue("");
+  }, [value]);
+
   return (
     <div className={`relative ${className || ""}`}>
       <div
@@ -174,7 +178,9 @@ function PriceTrendProductsInput(props: Props) {
                       if (e.key === "Enter") handleDropDownChange(dropdown);
                     }}
                   >
-                    <span>{handleMatch(dropdown.label, displayValue.trim())}</span>
+                    <span>
+                      {handleMatch(dropdown.label, displayValue.trim())}
+                    </span>
                   </li>
                 ))}
 
