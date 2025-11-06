@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import React from "react";
+import Link from "next/link";
 const OurMethod = () => {
   return (
     <section className="w-full flex flex-col px-4 items-center py-[25px] md:py-[50px] justify-center our-method-new-sec">
@@ -21,14 +22,14 @@ const OurMethod = () => {
         />
       </div>
 
-      <a
+      <Link
         //  href="/procurement-resource-product-coverage"
         href="/methodology/price-trends"
         className=" mt-8 md:mt-10 bg-purple-1 text-white relative px-6 py-4  rounded-3xl flex items-center gap-2 hover:bg-purple-2 xl:text-[20px] text-base transition-colors"
       >
         View Detail Methodology
         <ArrowUpRight size={25} />
-      </a>
+      </Link>
     </section>
   );
 };
