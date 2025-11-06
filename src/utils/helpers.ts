@@ -1,4 +1,11 @@
-import { AnyFunction, API_BLOG_TYPE, FocusEvent, PCR_API_PRODUCT_TYPE, REF } from "@/types";
+import {
+  AnyFunction,
+  API_BLOG_TYPE,
+  FocusEvent,
+  Option,
+  PCR_API_PRODUCT_TYPE,
+  REF,
+} from "@/types";
 import React, { SyntheticEvent } from "react";
 import { toast, ToastClassName, ToastIcon } from "react-toastify";
 
@@ -393,4 +400,25 @@ export function handleBlurHelper<T = HTMLDivElement>(
   ) {
     fn(); // Execute the provided function when focus is lost
   }
+}
+
+// utils/helpers.ts
+
+export function sortDataByMatch(
+  data: Option[],
+  query: string,
+  sortBy?: "label" | "value" | "displayLabel" | "displayValue"
+): Option[] {
+  if (data.length === 0 || !query) return data;
+
+  const key = sortBy ? sortBy : "label";
+
+  return data.sort((a, b) => {
+    const matchA = a[key]?.toLowerCase().includes(query.toLowerCase());
+    const matchB = b[key]?.toLowerCase().includes(query.toLowerCase());
+    // If both or neither match, maintain original order
+    if (matchA === matchB) return 0;
+    // Otherwise, put matching items at the top
+    return matchA ? -1 : 1;
+  });
 }

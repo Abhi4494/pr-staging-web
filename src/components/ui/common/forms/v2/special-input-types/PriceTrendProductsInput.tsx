@@ -3,9 +3,14 @@
 import React, { useRef, useState, useCallback, useEffect } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { InputChangeEvent, Option } from "@/types";
-import { handleScrollHelper, highLightMatch } from "@/utils/helpers";
+import {
+  handleScrollHelper,
+  highLightMatch,
+  sortDataByMatch,
+} from "@/utils/helpers";
 import { useOutsideClickV2 } from "@/hooks/useOutsideClickV2";
 import { useFetchPriceTrendProducts } from "@/hooks/price-trends/usePriceTrendProduct";
+import CustomLoader from "../../../loader/LoaderV5";
 
 type Props = {
   id: string;
@@ -117,20 +122,6 @@ function PriceTrendProductsInput(props: Props) {
     setIsDropdownOpen(false);
   });
 
-  function handleMatch(label: string, query: string) {
-    const { beforeMatch, match, afterMatch } = highLightMatch(
-      label,
-      query.trim()
-    );
-    return (
-      <>
-        {beforeMatch}
-        <span className="bg-yellow-300">{match}</span>
-        {afterMatch}
-      </>
-    );
-  }
-
   useEffect(() => {
     if (value === "") setDisplayValue("");
   }, [value]);
@@ -144,6 +135,23 @@ function PriceTrendProductsInput(props: Props) {
       setIsDropdownOpen(false); // Close or hide the element when focus is lost
     }
   };
+
+  // Sort the data using the helper function
+  const sortedData = sortDataByMatch(data, query); // Call the helper function
+
+  function handleMatch(label: string, query: string) {
+    const { beforeMatch, match, afterMatch } = highLightMatch(
+      label,
+      query.trim()
+    );
+    return (
+      <>
+        {beforeMatch}
+        <span className="bg-yellow-300">{match}</span>
+        {afterMatch}
+      </>
+    );
+  }
 
   return (
     <div
@@ -183,7 +191,7 @@ function PriceTrendProductsInput(props: Props) {
           <ul className="bg-white divide-y divide-gray-4 px-2">
             {isProductsValid ? (
               <>
-                {data.map((dropdown: Option, index: number) => (
+                {sortedData.map((dropdown: Option, index: number) => (
                   <li
                     key={index}
                     className="flex gap-2 items-center p-2 hover:bg-gray-200 cursor-pointer"
@@ -200,8 +208,8 @@ function PriceTrendProductsInput(props: Props) {
                 ))}
 
                 {loading && (
-                  <li className="py-4 text-center text-gray-500 animate-pulse">
-                    Loading more...
+                  <li className="py-4 text-center text-gray-500 flex justify-center items-center">
+                    <CustomLoader width="30px" height="30px" />
                   </li>
                 )}
               </>
