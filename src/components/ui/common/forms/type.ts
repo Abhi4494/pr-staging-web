@@ -5,6 +5,7 @@ export type Field = {
   label: string;
   apiField: string;
   type: string;
+  captcha?: string;
   dropdown?: Option[];
   loading?:boolean;
   value: string;
@@ -29,6 +30,7 @@ export type FieldInputProps = {
   id: string;
   name: string;
   value: string;
+  captcha?: string;
   type: string;
   dropdown?: Option[];
   loading?:boolean;

@@ -15,7 +15,7 @@ type FormProviderProps = {
   buttonText: string;
   apiEndpoint: string;
   clearAfterSubmit?: boolean;
-  onSubmit?: (body: OBJECT) => Promise<unknown>; // Callback for success
+  onSubmit?: (body: OBJECT, ...args: unknown[]) => Promise<unknown>; // Callback for success
   style?: {
     defaultGridClass?: string;
     gridCols?: number;

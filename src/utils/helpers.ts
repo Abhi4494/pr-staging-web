@@ -423,6 +423,25 @@ export function sortDataByMatch(
   });
 }
 
-export function isArrayValidAndNotEmpty<T>(arr: T[] | undefined | null): arr is T[] {
+export function isArrayValidAndNotEmpty<T>(
+  arr: T[] | undefined | null
+): arr is T[] {
   return Array.isArray(arr) && arr.length > 0;
 }
+
+// Function to generate a random CAPTCHA token (string)
+export const generateCaptchaToken = (length: number = 7 ): string => {
+  // const length = 6; // Define the length of the CAPTCHA token
+  const characters =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  let captcha = "";
+
+  for (let i = 0; i < length; i++) {
+    captcha += characters.charAt(Math.floor(Math.random() * characters.length));
+  }
+
+  return captcha;
+};
+
+// Generate a CAPTCHA token
+export const captchaToken = generateCaptchaToken();

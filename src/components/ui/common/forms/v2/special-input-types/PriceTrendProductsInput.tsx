@@ -162,6 +162,11 @@ function PriceTrendProductsInput(props: Props) {
         className={`flex focus-within:outline-1 ${
           inputContainerclass || "p-4"
         } border-b`}
+        onClick={() => {
+          if (inputRef && inputRef.current) {
+            inputRef.current.focus();
+          }
+        }}
       >
         <input
           ref={inputRef}
@@ -179,7 +184,7 @@ function PriceTrendProductsInput(props: Props) {
           onFocus={() => setIsDropdownOpen(true)}
           onBlur={handleBlur}
         />
-        <button>{isDropdownOpen ? <ChevronUp /> : <ChevronDown />}</button>
+        <div>{isDropdownOpen ? <ChevronUp /> : <ChevronDown />}</div>
       </div>
 
       {isDropdownOpen && (

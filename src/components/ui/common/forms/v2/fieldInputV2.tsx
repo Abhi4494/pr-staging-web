@@ -4,6 +4,7 @@ import PhoneNumberInputV2 from "./input-types/PhoneNumberInput";
 import CountryInputV2 from "./input-types/CountryInput";
 import DropDownInput from "./input-types/DropDownInput";
 import PriceTrendProductsInput from "./special-input-types/PriceTrendProductsInput";
+import CaptchaInput from "./special-input-types/CaptchaInput";
 
 const FieldInputV2: React.FC<FieldInputProps> = (props) => {
   {
@@ -26,6 +27,7 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
     const isCountryInput = type === "country";
     const isDropDownInput = type === "dropdown";
     const isPriceTrendProducts = type === "price-trend-products";
+    const isCaptcha = type === "captcha";
 
     // Handle the change for both input and textarea
     const handleChange = (
@@ -110,6 +112,24 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
           name={name}
           value={value}
           dropdown={dropdown}
+          onChange={handleChange}
+          required={required}
+          pattern={pattern}
+          error={error}
+        />
+      );
+    }
+    
+    if (isCaptcha) {
+      return (
+        <CaptchaInput
+          inputContainerclass={className}
+          inputClass={"w-full"}
+          placeholder={placeholder}
+          id={id}
+          name={name}
+          value={value}
+          captcha={captcha || ""}
           onChange={handleChange}
           required={required}
           pattern={pattern}
