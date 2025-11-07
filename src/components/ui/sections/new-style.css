@@ -507,4 +507,14 @@
   border-radius: 16px;
   border: 0.8px solid #EAEEFE;
   background: linear-gradient(90deg, rgba(120, 71, 220, 0.1) 0%, rgba(80, 0, 184, 0.1) 100%);
+}
+
+.rp-banner-main {
+  background-image: url(/rp-banner.webp);
+  height: 432px;
+}
+@media only screen and (max-width: 1024px) {
+  .rp-banner-main {
+    height: auto;
+  }
 }/*# sourceMappingURL=new-style.css.map */
