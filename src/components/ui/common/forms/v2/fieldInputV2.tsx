@@ -129,7 +129,6 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
           id={id}
           name={name}
           value={value}
-          captcha={captcha || ""}
           onChange={handleChange}
           required={required}
           pattern={pattern}
