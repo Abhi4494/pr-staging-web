@@ -422,3 +422,7 @@ export function sortDataByMatch(
     return matchA ? -1 : 1;
   });
 }
+
+export function isArrayValidAndNotEmpty<T>(arr: T[] | undefined | null): arr is T[] {
+  return Array.isArray(arr) && arr.length > 0;
+}

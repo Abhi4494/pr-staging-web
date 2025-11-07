@@ -125,7 +125,7 @@ function PR_Header(props: Props) {
         },
         {
           label: "FAQs",
-          link: "/faqs",
+          link: "faqs",
           // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
           //   e.preventDefault();
           //   console.log("clicked");

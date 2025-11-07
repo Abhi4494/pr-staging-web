@@ -218,11 +218,19 @@ export interface API_Job_Roles {
   id: string;
   role_name: string;
 }
+
 export interface API_Job_Locations {
   id: string;
   location_name: string;
 }
+
 export interface API_Job_Departments {
   id: string;
   department_name: string;
+}
+
+export interface API_FAQs {
+  PCRFaqId: string;
+  FaqHeading: string;
+  FaqContent: string;
 }

@@ -1,68 +1,36 @@
 "use client";
+
 import React, { useState } from "react";
 import { HelpCircle, ChevronRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import { API_FAQs } from "@/interfaces";
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 
-const faqData = [
-  {
-    id: 1,
-    icon: ChevronRight,
-    question: "How do I find your office address ?",
-    answer: "For the address, please go to:",
-    link: { text: "Contact details", href: "/contact" },
-  },
-  {
-    id: 2,
-    icon: ChevronRight,
-    question: "How can I subscribe to your market updates and newsletters ?",
-    answer:
-      "You can subscribe to our market updates and newsletters by visiting our subscription page and entering your email address. You will receive regular updates about market trends, industry insights, and exclusive content.",
-  },
-  {
-    id: 3,
-    icon: ChevronRight,
-    question: "How can I get a sample of your products/services ?",
-    answer:
-      "To request a sample of our products or services, please contact our sales team through our website or email us directly. We will be happy to provide you with detailed information and samples based on your requirements.",
-  },
-  {
-    id: 4,
-    icon: ChevronRight,
-    question: "How do I contact Procurement Resource ?",
-    answer:
-      "You can contact Procurement Resource through multiple channels: email, phone, or by filling out the contact form on our website. Our team is available to assist you with any inquiries you may have.",
-  },
-  {
-    id: 5,
-    icon: ChevronRight,
-    question: "How do you gather the information ?",
-    answer:
-      "We gather information through comprehensive market research, industry reports, expert interviews, and data analysis from reliable sources. Our team ensures all information is verified and up-to-date before publication.",
-  },
-  {
-    id: 6,
-    icon: ChevronRight,
-    question: "How often do you update your Resource Centre?",
-    answer:
-      "Our Resource Centre is updated regularly with new reports, market insights, and industry analysis. We strive to provide the most current information to help you make informed business decisions.",
-  },
-  {
-    id: 7,
-    icon: ChevronRight,
-    question:
-      "How do I find out what coverage Procurement Resource offers on a commodity?",
-    answer:
-      "You can explore our comprehensive coverage by visiting our commodity database or using the search function on our website. Each commodity page provides detailed information about our research scope and available reports.",
-  },
-];
+interface Props {
+  apiFaqs: API_FAQs[];
+}
 
-const FaqAccordion = () => {
+const FaqAccordion = (props: Props) => {
+  const { apiFaqs } = props;
+
+  const faqs = isArrayValidAndNotEmpty(apiFaqs)
+    ? apiFaqs.map((faqs) => {
+        return {
+          id: faqs.PCRFaqId,
+          icon: ChevronRight,
+          question: faqs.FaqHeading,
+          answer: faqs.FaqContent,
+        };
+      })
+    : [];
+
   const [openIndex, setOpenIndex] = useState(0);
 
   const toggleAccordion = (index: number) => {
     setOpenIndex(openIndex === index ? -1 : index);
   };
 
+  console.log("FAQs data in Accordion:", apiFaqs);
   return (
     <section className="stn-pad-x bg-gray-1 py-6 md:py-12 space-y-4 md:space-y-8">
       <div className="heading-area text-center mx-auto">
@@ -82,14 +50,14 @@ const FaqAccordion = () => {
 
       <div className="w-full accordion-area  mx-auto">
         <div className="space-y-3 md:space-y-4">
-          {faqData.map((faq, index) => {
+          {faqs.map((faq, index) => {
             const IconComponent = faq.icon;
             const isOpen = openIndex === index;
 
             return (
               <div
                 key={faq.id}
-                className="bg-white rounded-lg border border-gray-4 overflow-hidden transition-all duration-300"
+                className="bg-white rounded-lg border border-gray-4 overflow-hidden transition-all duration-300 [&~a]:text-blue-1"
               >
                 {/* Accordion Header */}
                 <button
@@ -139,20 +107,10 @@ const FaqAccordion = () => {
                 >
                   <div className="px-4 md:px-5 pb-4 md:pb-5  pt-0">
                     <div className="pl-0 md:pl-16 ">
-                      <p className="text-sm border-t border-gray-4 md:text-base text-black-1 leading-relaxed pt-3 md:pt-5">
-                        {faq.answer}
-                        {faq.link && (
-                          <>
-                            {" "}
-                            <Link
-                              href={faq.link.href}
-                              className="text-blue-1 font-medium"
-                            >
-                              {faq.link.text}
-                            </Link>
-                          </>
-                        )}
-                      </p>
+                      <p
+                        className="text-sm border-t border-gray-4 md:text-base text-black-1 leading-relaxed pt-3 md:pt-5"
+                        dangerouslySetInnerHTML={{ __html: faq?.answer || "" }}
+                      ></p>
                     </div>
                   </div>
                 </div>
@@ -184,3 +142,74 @@ const FaqAccordion = () => {
 };
 
 export default FaqAccordion;
+
+{
+  /* {faq.answer} */
+}
+{
+  /* {faq.link && (
+      <>
+        {" "}
+        <Link
+          href={faq.link.href}
+          className="text-blue-1 font-medium"
+        >
+          {faq.link.text}
+        </Link>
+      </>
+    )} */
+}
+
+// const faqData = [
+//   {
+//     id: 1,
+//     icon: ChevronRight,
+//     question: "How do I find your office address ?",
+//     answer: "For the address, please go to:",
+//     link: { text: "Contact details", href: "/contact" },
+//   },
+//   {
+//     id: 2,
+//     icon: ChevronRight,
+//     question: "How can I subscribe to your market updates and newsletters ?",
+//     answer:
+//       "You can subscribe to our market updates and newsletters by visiting our subscription page and entering your email address. You will receive regular updates about market trends, industry insights, and exclusive content.",
+//   },
+//   {
+//     id: 3,
+//     icon: ChevronRight,
+//     question: "How can I get a sample of your products/services ?",
+//     answer:
+//       "To request a sample of our products or services, please contact our sales team through our website or email us directly. We will be happy to provide you with detailed information and samples based on your requirements.",
+//   },
+//   {
+//     id: 4,
+//     icon: ChevronRight,
+//     question: "How do I contact Procurement Resource ?",
+//     answer:
+//       "You can contact Procurement Resource through multiple channels: email, phone, or by filling out the contact form on our website. Our team is available to assist you with any inquiries you may have.",
+//   },
+//   {
+//     id: 5,
+//     icon: ChevronRight,
+//     question: "How do you gather the information ?",
+//     answer:
+//       "We gather information through comprehensive market research, industry reports, expert interviews, and data analysis from reliable sources. Our team ensures all information is verified and up-to-date before publication.",
+//   },
+//   {
+//     id: 6,
+//     icon: ChevronRight,
+//     question: "How often do you update your Resource Centre?",
+//     answer:
+//       "Our Resource Centre is updated regularly with new reports, market insights, and industry analysis. We strive to provide the most current information to help you make informed business decisions.",
+//   },
+//   {
+//     id: 7,
+//     icon: ChevronRight,
+//     question:
+//       "How do I find out what coverage Procurement Resource offers on a commodity?",
+//     answer:
+//       "You can explore our comprehensive coverage by visiting our commodity database or using the search function on our website. Each commodity page provides detailed information about our research scope and available reports.",
+//   },
+// ];
+
