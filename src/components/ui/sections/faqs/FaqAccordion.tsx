@@ -30,7 +30,6 @@ const FaqAccordion = (props: Props) => {
     setOpenIndex(openIndex === index ? -1 : index);
   };
 
-  console.log("FAQs data in Accordion:", apiFaqs);
   return (
     <section className="stn-pad-x bg-gray-1 py-6 md:py-12 space-y-4 md:space-y-8">
       <div className="heading-area text-center mx-auto">
@@ -108,7 +107,7 @@ const FaqAccordion = (props: Props) => {
                   <div className="px-4 md:px-5 pb-4 md:pb-5  pt-0">
                     <div className="pl-0 md:pl-16 ">
                       <p
-                        className="text-sm border-t border-gray-4 md:text-base text-black-1 leading-relaxed pt-3 md:pt-5"
+                        className="text-sm border-t border-gray-4 md:text-base text-black-1 leading-relaxed pt-3 md:pt-5 faq-content"
                         dangerouslySetInnerHTML={{ __html: faq?.answer || "" }}
                       ></p>
                     </div>

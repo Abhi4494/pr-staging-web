@@ -824,3 +824,7 @@
 .press-release-report-description ul{
   @apply font-normal text-base text-black-2 list-disc ml-5;
 }
+
+.faq-content p a{
+  @apply text-blue-1 capitalize;
+}
