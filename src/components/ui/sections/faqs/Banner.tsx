@@ -14,7 +14,7 @@ export const Banner = () => {
                             href="/"
                             separator={<span className={`mx-1 text-gray-2`}>/</span>}
                         />
-                        <BreadCrumb name="FaQs" isCurrent={true} />
+                        <BreadCrumb name="FAQs" isCurrent={true} />
                     </BreadCrumbs>
                 </div>
             </div>

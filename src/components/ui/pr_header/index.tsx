@@ -125,11 +125,11 @@ function PR_Header(props: Props) {
         },
         {
           label: "FAQs",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          link: "/faqs",
+          // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+          //   e.preventDefault();
+          //   console.log("clicked");
+          // },
         },
         {
           label: "Discussion Forum",
