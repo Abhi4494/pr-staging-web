@@ -17,7 +17,7 @@ const CONTACT_US_STYLE = {
 };
 
 const defaultInputStyle = {
-  labelClass: "flex gap-1 text-white",
+  labelClass: "flex gap-1 mb-1 text-white",
   // className: "p-2 rounded-[2px] bg-white/13 backdrop-blur-[2px]",
   inputClass:
     "p-2! text-white rounded-[2px] bg-white/13 backdrop-blur-[2px] w-full",
@@ -97,6 +97,24 @@ function ContactUs(props: Props) {
       style: {
         ...defaultInputStyle,
         containerClass: "col-span-full gap-1",
+      },
+    },
+        {
+      name: "captchaInput",
+      label: "Please enter the Captcha",
+      apiField: "CaptchaInput",
+      type: "captcha",
+      captcha: "",
+      placeholder: "Enter Captcha Code",
+      value: "",
+      required: true,
+      customValidator: (v: string) =>
+        v.trim() === "" ? "Captcha is required" : null,
+      parentClass: "captcha-blog-and-news",
+      style: {
+        ...defaultInputStyle,
+        inputClass: `border-0`,
+        containerClass:"tab-md:col-span-full",
       },
     },
   ];

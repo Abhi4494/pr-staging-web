@@ -880,3 +880,42 @@
   @apply bg-gray-1 border border-gray-4;
 }
 
+/* /cost-analysis/[[slug]]/requestsample */
+.captcha-requestsample > div {
+  @apply flex-wrap sm:flex-nowrap;
+}
+.captcha-requestsample .child-wrapper {
+  @apply bg-gray-4 border border-gray-4;
+}
+.captcha-requestsample .input-container {
+  @apply bg-gray-1 border border-gray-4;
+}
+
+/* /homepage/contact-form */
+.captcha-hompage-contact-form > div {
+  @apply flex-wrap sm:flex-nowrap;
+}
+.captcha-hompage-contact-form .child-wrapper {
+  @apply bg-transparent text-white border border-contact-form-border;
+}
+.captcha-hompage-contact-form .input-container {
+  @apply bg-transparent border border-contact-form-border;
+}
+.captcha-hompage-contact-form  button svg {
+  color: white;
+}
+
+/* /homepage/contact-form */
+.captcha-blog-and-news > div {
+  @apply flex-wrap md:flex-nowrap lg:flex-wrap;
+}
+.captcha-blog-and-news .child-wrapper {
+  @apply bg-transparent text-white border border-contact-form-border;
+}
+.captcha-blog-and-news .input-container {
+  @apply bg-white/13 text-white border border-contact-form-border;
+}
+.captcha-blog-and-news  button svg {
+  color: white;
+}
+

@@ -83,7 +83,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     apiField: "CaptchaInput",
     type: "captcha",
     captcha: "",
-    // placeholder: "Enter Captcha Code",
+    placeholder: "Enter Captcha Code",
     value: "",
     required: true,
     customValidator: (v: string) =>
