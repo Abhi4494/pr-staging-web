@@ -127,6 +127,7 @@ function SubscribeForm({ className }: Props) {
       style: {
         ...defaultInputStyle,
         inputClass: `border-0`,
+        containerClass:"tab-md:col-span-full",
       },
     },
   ];

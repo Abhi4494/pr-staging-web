@@ -834,11 +834,19 @@
   @apply border border-gray-5 bg-transparent;
 }
 
+.captcha-default > div {
+  @apply flex-wrap sm:flex-nowrap;
+}
+
 .captcha-default .input-container {
   @apply bg-white border border-gray-4;
 }
 
 /* priceindex/subscription */
+.captcha-priceindex-subscription > div {
+  @apply flex-wrap sm:flex-nowrap;
+}
+
 .captcha-priceindex-subscription .child-wrapper {
   @apply border border-gray-4 bg-gray-4;
 }
@@ -846,3 +854,29 @@
 .captcha-priceindex-subscription .input-container {
   @apply bg-gray-1 border border-gray-4;
 }
+
+/*price-trend-products/PriceTrendForm/ */
+.captcha-price-trend-form > div {
+  @apply flex-wrap lg:flex-nowrap;
+}
+.captcha-price-trend-form .child-wrapper {
+  @apply bg-transparent text-white border border-[#4E4E4E];
+}
+.captcha-price-trend-form .input-container {
+  @apply bg-transparent border border-[#4E4E4E] text-white;
+}
+.captcha-price-trend-form button svg {
+  color: white;
+}
+
+/* /contact-us/GetinTouch/ContactForm */
+.captcha-contact-us > div {
+  @apply flex-wrap lg:flex-nowrap;
+}
+.captcha-contact-us .child-wrapper {
+  @apply bg-gray-4 border border-gray-4;
+}
+.captcha-contact-us .input-container {
+  @apply bg-gray-1 border border-gray-4;
+}
+

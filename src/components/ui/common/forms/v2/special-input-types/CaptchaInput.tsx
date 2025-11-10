@@ -60,7 +60,7 @@ function CaptchaInput(props: Props) {
   return (
     <div ref={captchaContainer} className={`relative ${className || ""} group ${parentClass || ""}`}>
       <div
-        className={`flex gap-3 center `}
+        className={`flex gap-3 center`}
         onClick={() => {
           if (inputRef && inputRef.current) {
             inputRef.current.focus();
@@ -69,7 +69,7 @@ function CaptchaInput(props: Props) {
       >
         <div
           // className={`bg-amber-500 px-2 -ml-4 -my-2 rounded-l-lg flex items-center justify-center tracking-[2px] min-w-[120px]`}
-          className={`px-2 rounded-lg flex items-center justify-center tracking-[2px] min-w-[120px] select-none pointer-events-none child-wrapper`}
+          className={`px-2 py-2 md:py-auto rounded-lg flex items-center justify-center tracking-[2px] min-w-[120px] select-none pointer-events-none child-wrapper`}
         >
           {isCaptchaLoading ? <LoaderV6 dotBG="bg-gray-6" /> : challenge}
         </div>

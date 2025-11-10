@@ -88,6 +88,23 @@ function ContactForm() {
         rows: 4,
       },
     },
+    {
+      name: "captchaInput",
+      label: "Please enter the Captcha",
+      apiField: "CaptchaInput",
+      type: "captcha",
+      captcha: "",
+      placeholder: "Enter Captcha Code",
+      value: "",
+      required: true,
+      customValidator: (v: string) =>
+        v.trim() === "" ? "Captcha is required" : null,
+      parentClass: "captcha-contact-us",
+      style: {
+        inputClass: `border-0`,
+        containerClass:"col-span-full",
+      },
+    },
   ];
 
   const handleFormSubmit = async (body: OBJECT) => {

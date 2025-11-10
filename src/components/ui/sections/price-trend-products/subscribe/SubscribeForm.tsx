@@ -111,9 +111,11 @@ function SubscribeForm({ className }: Props) {
       required: true,
       customValidator: (v: string) =>
         v.trim() === "" ? "Captcha is required" : null,
+      parentClass: "captcha-priceindex-subscription",
       style: {
         ...defaultInputStyle,
         inputClass: `border-0`,
+        containerClass:"tab-md:col-span-full",
       },
     },
   ];

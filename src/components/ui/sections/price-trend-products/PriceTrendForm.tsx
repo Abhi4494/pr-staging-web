@@ -78,6 +78,25 @@ function PriceTrenForm() {
         rows: 4,
       },
     },
+    {
+      name: "captchaInput",
+      label: "Please enter the Captcha",
+      apiField: "CaptchaInput",
+      type: "captcha",
+      placeholder:"Enter Captcha Code",
+      captcha: "",
+      value: "",
+      required: true,
+      customValidator: (v: string) =>
+        v.trim() === "" ? "Captcha is required" : null,
+      parentClass: `captcha-price-trend-form`,
+      style: {
+        containerClass: "col-span-full",
+        labelClass: "block mb-1 text-white text-base font-light",
+        inputClass:
+          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      },
+    },
   ];
 
   const handleFormSubmit = async (body: OBJECT) => {
