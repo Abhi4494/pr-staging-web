@@ -37,26 +37,13 @@ function ImageComp({
           width={width ?? 500}
           height={height ?? 500}
           onError={() => {
-            console.log("errpr");
             setImgSrc(fallbackSrc);
-            // const target = e.target as HTMLImageElement;
-            // target.src = fallbackSrc;
           }}
           className={`${customImageClassName} ${defaultImageClassName} `}
-        />
+          />
       </div>
     </>
   );
 }
 
 export default ImageComp;
-
-//   onLoadingComplete={(result) => {
-//     if (result.naturalWidth === 0) {
-//       // Broken image
-//       setImgSrc(fallbackSrc);
-//     }
-//   }}
-
-
-//trial 

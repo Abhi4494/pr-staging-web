@@ -810,21 +810,39 @@
 }
 
 /* press release detail  */
-.press-release-report-description{
-  
+.press-release-report-description {
 }
-.press-release-report-description strong{
+.press-release-report-description strong {
   @apply font-medium text-lg text-black-1 wrap-anywhere;
 }
 
-.press-release-report-description p{
+.press-release-report-description p {
   @apply font-normal text-base text-black-2;
 }
 
-.press-release-report-description ul{
+.press-release-report-description ul {
   @apply font-normal text-base text-black-2 list-disc ml-5;
 }
 
-.faq-content p a{
+.faq-content p a {
   @apply text-blue-1 capitalize;
+}
+
+/* forms */
+/* default/captcha */
+.captcha-default .child-wrapper {
+  @apply border border-gray-5 bg-transparent;
+}
+
+.captcha-default .input-container {
+  @apply bg-white border border-gray-4;
+}
+
+/* priceindex/subscription */
+.captcha-priceindex-subscription .child-wrapper {
+  @apply border border-gray-4 bg-gray-4;
+}
+
+.captcha-priceindex-subscription .input-container {
+  @apply bg-gray-1 border border-gray-4;
 }

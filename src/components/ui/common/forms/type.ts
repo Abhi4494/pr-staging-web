@@ -15,6 +15,7 @@ export type Field = {
   customValidator?: (value: string) => string | null; // Custom validation function
   row?: number;
   countryCodeRequired?: boolean;
+  parentClass?:string;
   style?: {
     containerClass?: string;
     inputClass?: string;
@@ -38,6 +39,7 @@ export type FieldInputProps = {
   required?: boolean;
   pattern?: string;
   error?: string;
+  parentClass?:string;
   onChange?: (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     countryCode?: string

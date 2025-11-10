@@ -1,7 +1,8 @@
 "use client";
-import axios from "axios";
 import { RefreshCcw } from "lucide-react";
 import React from "react";
+import LoaderV6 from "../../../loader/LoaderV6";
+import { useFormContextV2 } from "../FormProviderv2";
 
 type Props = {
   id: string;
@@ -13,6 +14,7 @@ type Props = {
   inputClass?: string;
   placeholder?: string;
   value: string;
+  parentClass?:string;
   onChange: (
     e: React.ChangeEvent<HTMLInputElement>,
     countryCode?: string
@@ -26,9 +28,9 @@ function CaptchaInput(props: Props) {
   const {
     id,
     name,
-    captcha = "",
     className = "",
-    inputContainerclass = "phone-input-wrapper",
+    // inputContainerclass = "",
+    parentClass = "",
     inputClass = "focus:outline-none ml-0",
     placeholder = "Search product",
     value = "",
@@ -40,78 +42,64 @@ function CaptchaInput(props: Props) {
 
   const captchaContainer = React.useRef<HTMLDivElement | null>(null);
   const inputRef = React.useRef<HTMLInputElement | null>(null);
-
-  const [challenge, setChallenge] = React.useState<string>(captcha);
+  const [challenge, setChallenge] = React.useState<string>("");
+  const { captcha = "", handleCaptchaRefresh: handleRefresh } =
+    useFormContextV2() || {};
   const [spin, setSpin] = React.useState<boolean>(false);
-
-  async function fetchCaptcha() {
-    setSpin(true);
-    try {
-      const response = await axios.get("/api/captcha/generate");
-      const data = await response.data;
-      setChallenge(data.captchaText);
-    } catch (error) {
-      console.error("Error fetching CAPTCHA:", error);
-      setChallenge("");
-    } finally {
-      setSpin(false);
-    }
-    
-  }
-
-  React.useEffect(() => {
-    fetchCaptcha();
-  }, []);
+  const isCaptchaLoading = spin;
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange(e);
   };
 
+  // Ensure captcha only appears client-side
+  React.useEffect(() => {
+    setChallenge(captcha);
+  }, [captcha]);
+
   return (
-    <div ref={captchaContainer} className={`relative ${className || ""} group`}>
+    <div ref={captchaContainer} className={`relative ${className || ""} group ${parentClass || ""}`}>
       <div
-        className={`flex focus-within:outline-1 gap-3 center ${
-          inputContainerclass || "p-4"
-        } border-b`}
+        className={`flex gap-3 center `}
         onClick={() => {
           if (inputRef && inputRef.current) {
             inputRef.current.focus();
           }
         }}
       >
-        <div className="bg-amber-500 px-2 -ml-4 -my-2 rounded-l-lg flex items-center justify-center tracking-[2px] min-w-[120px]">
-          {challenge}
+        <div
+          // className={`bg-amber-500 px-2 -ml-4 -my-2 rounded-l-lg flex items-center justify-center tracking-[2px] min-w-[120px]`}
+          className={`px-2 rounded-lg flex items-center justify-center tracking-[2px] min-w-[120px] select-none pointer-events-none child-wrapper`}
+        >
+          {isCaptchaLoading ? <LoaderV6 dotBG="bg-gray-6" /> : challenge}
         </div>
         <button
+        type="button"
           className={`${spin ? "animate-spin" : ""}`}
-          onClick={() => fetchCaptcha()}
+          // onClick={() => fetchCaptcha()}
+          onClick={() => handleRefresh(500, setSpin)}
         >
           <RefreshCcw />
         </button>
-        <input
-          ref={inputRef}
-          id={id}
-          name={name}
-          type="text"
-          placeholder={placeholder}
-          className={`focus:outline-none ${inputClass || ""}`}
-          value={value}
-          onChange={handleInputChange}
-          required={required}
-          pattern={pattern}
-          aria-invalid={error ? "true" : "false"}
-          aria-describedby={error ? `${name}-error` : undefined}
-        />
+        <div className="px-4 py-2 w-full h-full focus-within:outline-1 rounded-lg input-container">
+          <input
+            ref={inputRef}
+            id={id}
+            name={name}
+            type="text"
+            placeholder={placeholder}
+            className={`focus:outline-none ${inputClass || ""}`}
+            value={value}
+            onChange={handleInputChange}
+            required={required}
+            pattern={pattern}
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={error ? `${name}-error` : undefined}
+          />
+        </div>
       </div>
     </div>
   );
 }
 
 export default CaptchaInput;
-
-//   const refreshToken = () => {
-//     //   console.log("wkdsm");
-//     const newToken = generateCaptchaToken();
-//     console.log(newToken, "newtoken");
-//     setChallenge(newToken);
-//   };

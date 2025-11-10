@@ -113,21 +113,22 @@ function SubscribeForm({ className }: Props) {
         containerClass: "col-span-full",
       },
     },
-    // {
-    //   name: "captchaInput",
-    //   label: "Please enter the text shown",
-    //   apiField: "CaptchaInput",
-    //   type: "captcha",
-    //   captcha:"",
-    //   value: "",
-    //   required: true,
-    //   customValidator: (v: string) =>
-    //     v.trim() === "" ? "Captcha is required" : null,
-    //   style: {
-    //     ...defaultInputStyle,
-    //     containerClass: "col-span-full",
-    //   },
-    // },
+    {
+      name: "captchaInput",
+      label: "Please enter the Captcha",
+      apiField: "CaptchaInput",
+      type: "captcha",
+      captcha:"",
+      value: "",
+      required: true,
+      customValidator: (v: string) =>
+        v.trim() === "" ? "Captcha is required" : null,
+      parentClass: `captcha-priceindex-subscription`,
+      style: {
+        ...defaultInputStyle,
+        inputClass: `border-0`,
+      },
+    },
   ];
 
   const handleFormSubmit = async (body: OBJECT) => {

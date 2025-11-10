@@ -20,6 +20,7 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
       error,
       onChange,
       className,
+      parentClass,
       row = 4,
     } = props;
     const isTextArea = type === "textarea";
@@ -119,10 +120,11 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
         />
       );
     }
-    
+
     if (isCaptcha) {
       return (
         <CaptchaInput
+        parentClass = {parentClass}
           inputContainerclass={className}
           inputClass={"w-full"}
           placeholder={placeholder}

@@ -3,10 +3,10 @@ import useCountryData, {
   AllCountryData,
   CountryData,
 } from "@/hooks/useCountryData";
-import { OBJECT } from "@/types";
+import { OBJECT, SetState } from "@/types";
 import React, { createContext, useContext, useState } from "react";
 import { Field } from "../type";
-import { handleNotify, removeKey } from "@/utils/helpers";
+import { generateCaptchaToken, handleNotify, removeKey } from "@/utils/helpers";
 
 type FormProviderProps = {
   children: React.ReactNode;
@@ -49,6 +49,11 @@ interface FormContextType extends Partial<FormProviderProps> {
   setSelectedCountryData: React.Dispatch<
     React.SetStateAction<CountryData | null>
   >;
+  captcha: string;
+  handleCaptchaRefresh: (
+    delay?: number,
+    fn?: SetState<boolean> | undefined
+  ) => void;
 }
 
 const FormContext = createContext<FormContextType | undefined>(undefined);
@@ -56,7 +61,7 @@ const FormContext = createContext<FormContextType | undefined>(undefined);
 export const FormProviderV2: React.FC<FormProviderProps> = ({
   children,
   isCountryDataNeeded,
-  fields,
+  fields:apiFields,
   buttonText,
   apiEndpoint,
   onSubmit,
@@ -71,18 +76,56 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     selectedCountryData,
     setSelectedCountryData,
   } = useCountryData(isCountryDataNeeded);
+
+  const defaultCaptchaField: Field = {
+    name: "captchaInput",
+    label: "Please enter the Captcha",
+    apiField: "CaptchaInput",
+    type: "captcha",
+    captcha: "",
+    // placeholder: "Enter Captcha Code",
+    value: "",
+    required: true,
+    customValidator: (v: string) =>
+      v.trim() === "" ? "Captcha is required" : null,
+    parentClass: `captcha-default`,
+    style: {
+      inputClass: `border-0`,
+      containerClass: `col-span-full`,
+
+    },
+  };
+
+  const fields: Field[] = apiFields.some((f) => f.type === "captcha")
+    ? apiFields
+    : [...apiFields, defaultCaptchaField];
+
   const [formData, setFormData] = useState<Record<string, string>>(
     fields.reduce(
       (acc, field) => ({ ...acc, [field.name]: field.value }),
       {} as Record<string, string>
     )
   );
+  const captchaToken = generateCaptchaToken();
+  const [captcha, setCaptcha] = useState<string>(captchaToken);
   const [loading, setLoading] = useState(false);
   const [validationErrors, setValidationErrors] = useState<
     Record<string, string>
   >({});
   const [error, setError] = useState<string | null>(null);
   const [showClearButton, setShowClearButton] = useState(false);
+
+  const handleCaptchaRefresh = (
+    delay: number = 500,
+    fn?: SetState<boolean>
+  ) => {
+    const captcha = generateCaptchaToken();
+    fn?.(true);
+    setTimeout(() => {
+      setCaptcha(captcha);
+      fn?.(false);
+    }, delay);
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -144,8 +187,19 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     if (!validate()) {
       return;
     }
+    if (captcha !== formData["captchaInput"]) {
+      handleNotify({
+        type: "error",
+        message: "Invalid Captcha!!! Try Again.",
+      });
+      handleCaptchaRefresh();
+      return;
+    }
 
     const apiBody = fields.reduce((acc, field) => {
+      // Skip captcha field
+      if (field.apiField === "captcha") return acc;
+
       if (field.countryCodeRequired && field.type === "phone") {
         return {
           ...acc,
@@ -177,6 +231,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     } finally {
       setLoading(false);
       setShowClearButton(true); // Show the "Clear Form" button
+      handleCaptchaRefresh();
     }
   };
 
@@ -205,6 +260,8 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
         setAllCountryData,
         selectedCountryData,
         setSelectedCountryData,
+        captcha,
+        handleCaptchaRefresh,
       }}
     >
       {children}

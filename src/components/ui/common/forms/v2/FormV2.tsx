@@ -100,6 +100,7 @@ const FormV2: React.FC = (props: Props) => {
                           ? `${field.name}-error`
                           : undefined
                       }
+                      parentClass={field.parentClass}
                       className={` px-4 py-2 ${
                         validationErrors[field.name] ? "border-red-500" : ""
                       } ${

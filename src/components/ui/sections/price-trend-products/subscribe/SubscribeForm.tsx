@@ -100,6 +100,22 @@ function SubscribeForm({ className }: Props) {
         containerClass: "col-span-full",
       },
     },
+    {
+      name: "captchaInput",
+      label: "Please enter the Captcha",
+      apiField: "CaptchaInput",
+      type: "captcha",
+      captcha: "",
+      // placeholder: "Enter Captcha Code",
+      value: "",
+      required: true,
+      customValidator: (v: string) =>
+        v.trim() === "" ? "Captcha is required" : null,
+      style: {
+        ...defaultInputStyle,
+        inputClass: `border-0`,
+      },
+    },
   ];
 
   const handleFormSubmit = async (body: OBJECT) => {
