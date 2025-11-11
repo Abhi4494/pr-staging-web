@@ -604,3 +604,12 @@
   border: 0.8px solid #EAEEFE;
   background: linear-gradient(90deg, rgba(120, 71, 220, 0.10) 0%, rgba(80, 0, 184, 0.10) 100%);
 }
+
+.rp-banner-main {
+  background-image: url(/rp-banner.webp);
+  height: 432px;
+
+  @media only screen and (max-width: 1024px) {
+    height: auto;
+  }
+}
