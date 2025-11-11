@@ -835,7 +835,7 @@
 }
 
 .captcha-default > div {
-  @apply flex-wrap sm:flex-nowrap;
+  @apply flex-wrap lg:flex-nowrap;
 }
 
 .captcha-default .input-container {

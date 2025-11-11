@@ -1,3 +1,5 @@
+import { ApiBody, ApiParams } from "@/types";
+
 export interface ApiResponse {
   data: ApiData;
 }
@@ -233,4 +235,83 @@ export interface API_FAQs {
   PCRFaqId: string;
   FaqHeading: string;
   FaqContent: string;
+}
+
+export interface API_Category {
+  CategoryId: string;
+  CategoryName: string;
+  Url: string;
+  Description: string;
+  CategoryImage: string;
+  CategoryIcon: string;
+  CanonicalUrl: string;
+  BreadCrumb: string;
+  MetaTags: string;
+  MetaKeywords: string;
+  MetaDescription: string;
+  sub_categories: SubCategory[];
+  marmanufacturing_plant_project_report: ManufacturingPlantProjectReport[];
+  price_trend_product_list: PriceTrendProduct[];
+  production_cost_report: ProductionCostReport[];
+  category_report: CategoryReport[];
+  forecasting_report: ForecastingReport[];
+}
+
+export interface SubCategory {
+  CategoryId: string;
+  CategoryName: string;
+  Url: string;
+}
+
+export interface ManufacturingPlantProjectReport {
+  ReportId: string;
+  Title: string;
+  Url: string;
+  ShortTitle: string;
+  ShortDescription: string;
+  Image: string;
+  ImageAltTag: string;
+}
+
+export interface PriceTrendProduct {
+  ProductID: string;
+  Name: string;
+  Url: string;
+}
+
+export interface ProductionCostReport {
+  PCReportID: string;
+  Name: string;
+  ShortName: string;
+  Url: string;
+}
+
+export interface CategoryReport {
+  // Add fields when data becomes available
+  // Right now using same fields as ManufacturingPlantProjectReport
+  ReportId: string;
+  Title: string;
+  Url: string;
+  ShortTitle: string;
+  ShortDescription: string;
+  Image: string;
+  ImageAltTag: string;
+}
+
+export interface ForecastingReport {
+  // Add fields when data becomes available
+  // Right now using same fields as ManufacturingPlantProjectReport
+  ReportId: string;
+  Title: string;
+  Url: string;
+  ShortTitle: string;
+  ShortDescription: string;
+  Image: string;
+  ImageAltTag: string;
+}
+
+export interface API_Req_Params {
+  body?: ApiBody;
+  params?: ApiParams;
+  signal?: AbortSignal;
 }

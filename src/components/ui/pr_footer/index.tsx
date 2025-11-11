@@ -33,7 +33,7 @@ function PR_Footer(props: Props) {
         : categories.slice(0, 4).map((category) => {
             return {
               linkText: category.CategoryName,
-              link: "#",
+              link: `industries/${category.Url}`,
             };
           }),
       // links: [

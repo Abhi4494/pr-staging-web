@@ -4,6 +4,7 @@ import React from "react";
 import { Category } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
 import { isEven } from "@/utils/helpers";
+import Link from "next/link";
 
 type Props = {
   categories: Category[];
@@ -34,13 +35,17 @@ const IndustriesGrid = (props: Props) => {
   };
 
   const blur = <div style={style} className=" absolute w-full h-full"></div>;
+  const link = (url: string) => `/industries/${url}`;
 
   return (
     <section className="stn-pad-x mb-0 py-[25px] md:py-[40px] space-y-6">
       <div className="grid gap-4 grid-cols-1 md:grid-cols-2 w-full">
         {/* Large main card */}
         {category1 && (
-          <div className="relative col-span-1 md:col-span-2 h-[370px] md:h-[400px] rounded-xl overflow-hidden">
+          <Link
+            href={link(category1.Url)}
+            className="relative col-span-1 md:col-span-2 h-[370px] md:h-[400px] rounded-xl overflow-hidden"
+          >
             {blur}
             <ImageComp
               src={category1.CategoryIcon}
@@ -61,12 +66,13 @@ const IndustriesGrid = (props: Props) => {
                 </p>
               )}
             </div>
-          </div>
+          </Link>
         )}
 
         {/* Left card */}
         {category2 && (
-          <div
+          <Link
+            href={link(category2.Url)}
             className="relative rounded-xl overflow-hidden" //h-[170px] md:h-[500px]
           >
             {blur}
@@ -89,13 +95,16 @@ const IndustriesGrid = (props: Props) => {
                 </p>
               )}
             </div>
-          </div>
+          </Link>
         )}
 
         {/* Right 2 stacked cards */}
         <div className="flex flex-col gap-4 md:h-full h-[340px]">
           {category3 && (
-            <div className="relative h-[85px] md:h-[400px] rounded-xl overflow-hidden flex-1">
+            <Link
+              href={link(category3.Url)}
+              className="relative h-[85px] md:h-[400px] rounded-xl overflow-hidden flex-1"
+            >
               {blur}
               <ImageComp
                 src={category3.CategoryIcon}
@@ -116,10 +125,13 @@ const IndustriesGrid = (props: Props) => {
                   </p>
                 )}
               </div>
-            </div>
+            </Link>
           )}
           {category4 && (
-            <div className="relative h-[85px] md:h-[400px] rounded-xl overflow-hidden flex-1">
+            <Link
+              href={link(category4.Url)}
+              className="relative h-[85px] md:h-[400px] rounded-xl overflow-hidden flex-1"
+            >
               {blur}
               <ImageComp
                 src={category4.CategoryIcon}
@@ -140,7 +152,7 @@ const IndustriesGrid = (props: Props) => {
                   </p>
                 )}
               </div>
-            </div>
+            </Link>
           )}
         </div>
       </div>
@@ -163,7 +175,8 @@ const IndustriesGrid = (props: Props) => {
                   : "col-span-4"
                 : "col-span-full";
             return (
-              <div
+              <Link
+                href={link(category.Url)}
                 key={index}
                 className={`relative col-span-1 md:${colClass} rounded-xl overflow-hidden relative h-[170px] md:h-[160px] lg:h-[300px]`}
               >
@@ -187,7 +200,7 @@ const IndustriesGrid = (props: Props) => {
                     </p>
                   )}
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
@@ -195,7 +208,11 @@ const IndustriesGrid = (props: Props) => {
 
       {lastCategory && (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
-          <div className="col-span-1 md:col-span-12 rounded-xl overflow-hidden relative h-[170px] md:h-[160px] lg:h-[300px]">
+          <Link
+            href={link(lastCategory.Url)}
+            className="col-span-1 md:col-span-12 rounded-xl overflow-hidden relative h-[170px] md:h-[160px] lg:h-[300px]"
+          >
+            {blur}
             <ImageComp
               src={lastCategory.CategoryIcon}
               alt={lastCategory.CategoryName}
@@ -214,7 +231,7 @@ const IndustriesGrid = (props: Props) => {
                 </p>
               )}
             </div>
-          </div>
+          </Link>
         </div>
       )}
     </section>

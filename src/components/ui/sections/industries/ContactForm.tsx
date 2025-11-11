@@ -16,7 +16,7 @@ function ContactForm() {
       customValidator: (value: string) =>
         value.trim() === "" ? "Full Name is required" : null,
       style: {
-        containerClass: "col-span-1",
+        containerClass: "col-span-full lg:col-span-1",
         inputClass:
           "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-6",
         labelClass: "block text-black-1 text-base mb-1",
@@ -33,7 +33,7 @@ function ContactForm() {
       customValidator: (value: string) =>
         !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
       style: {
-        containerClass: "col-span-1",
+        containerClass: "col-span-full lg:col-span-1",
         inputClass:
           "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-6",
         labelClass: "block text-black-1 text-base mb-1",

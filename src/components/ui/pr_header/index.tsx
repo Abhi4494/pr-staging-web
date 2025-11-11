@@ -57,7 +57,7 @@ function PR_Header(props: Props) {
         : categories.map((category) => {
             return {
               label: category.CategoryName,
-              link: "#",
+              link: `industries/${category.Url}`,
               onClick: function (
                 e: React.MouseEvent<HTMLLIElement, MouseEvent>
               ) {
@@ -66,8 +66,8 @@ function PR_Header(props: Props) {
               },
             };
           }),
-        },
-        {
+    },
+    {
       label: "Services",
       menuItems: [
         {
@@ -202,14 +202,14 @@ function PR_Header(props: Props) {
                 href="https://www.linkedin.com/company/procurement-resource-official"
                 className=" p-1 rounded-sm tab-sm:hidden"
                 aria-label="LinkedIn"
-                >
+              >
                 <Image
                   src="/in.svg"
                   width={22}
                   height={22}
                   alt="Social Media Icon of linkedin"
                   className=""
-                  />
+                />
               </a>
               <a className="tab-sm:hidden" aria-label="Call Support">
                 <Image
@@ -226,7 +226,7 @@ function PR_Header(props: Props) {
                     width={22}
                     height={22}
                     alt="Globe Icon for Language Selection"
-                    />
+                  />
                 </label>
                 <select id="language" name="language" className="text-black-2">
                   <option value="en">EN</option>
@@ -238,7 +238,7 @@ function PR_Header(props: Props) {
                   width={22}
                   height={22}
                   alt="Search Icon"
-                  />
+                />
               </Link>
             </div>
 
