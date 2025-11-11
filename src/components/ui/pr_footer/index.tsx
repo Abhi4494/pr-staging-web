@@ -146,7 +146,7 @@ function PR_Footer(props: Props) {
 
         {
           linkText: "Return/Refund Policy",
-          link: "#",
+          link: "return-policy",
         },
       ],
     },
