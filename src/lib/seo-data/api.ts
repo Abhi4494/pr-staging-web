@@ -1,5 +1,7 @@
-import { ApiBody } from "@/types";
+import { ApiBody, ApiParams } from "@/types";
 import prLocalClientApi from "../axios/prLocalClientApi";
+
+const msg = "error fetching seo data from api";
 
 export async function fetchMetadataFromAPI(
   pageSlug?: string,
@@ -18,5 +20,40 @@ export async function fetchMetadataFromAPI(
   } catch (error) {
     console.error("Error fetching metadata:", error);
     throw new Error("Failed to fetch metadata");
+  }
+}
+
+export async function fetchSeoData(
+  body: ApiBody,
+  params?: ApiParams,
+  signal?: AbortSignal
+) {
+  try {
+    const response = await prLocalClientApi.post(
+      "master/get-static-page-seo-details",
+      body,
+      {
+        params: {
+          ...params,
+        },
+        signal,
+      }
+    );
+
+    if (response.status === 200 && response.data !== undefined) {
+      return response.data;
+    }
+    // If status is not 200 or data is undefined
+    console.error("No data found or invalid response status:", response.status);
+    return null;
+  } catch (err) {
+    if (signal?.aborted) {
+      console.warn("Request was aborted");
+      return null;
+    }
+
+    // Log other errors
+    console.error(msg, err);
+    return null;
   }
 }
