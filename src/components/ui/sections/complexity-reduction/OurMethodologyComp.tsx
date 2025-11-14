@@ -4,12 +4,17 @@ import Image from 'next/image';
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
-const OurMethodologyComp= () => {
+interface OurMethodologyCompProps {
+  imageSrc: string;
+}
+
+const OurMethodologyComp= ({ imageSrc }: OurMethodologyCompProps) => {
     return (
         <section className="w-full px-4 stn-pad-x py-[25px] md:py-[50px] flex flex-col complex-our-method-gradient">
             <h2 className="text-xl md:text-2xl stn-h2 text-center text-[#ba99ff] font-normal mb-4">Our Methodology</h2>
             <Image
-                src="/complexity-reduction/method.webp"
+                // src="/complexity-reduction/method.webp"
+                  src={imageSrc}
                 alt="Transformation Banner"
                 width={960}
                 height={600}

@@ -75,7 +75,7 @@ const ComplexityReduction = () => {
       <ComplexityCarousel />
       <CaseStudyComplexity content={contentData} />
       <ScheduleaDemo/>
-      <OurMethodologyComp/>
+       <OurMethodologyComp imageSrc="/complexity-reduction/method.webp" />
       <ComplexityTestimonial />
       <ComplexityFaq />
     </div>
