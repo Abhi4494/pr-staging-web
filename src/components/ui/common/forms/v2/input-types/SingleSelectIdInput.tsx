@@ -92,7 +92,7 @@ function SingleSelectIdInput(props: Props) {
     );
   }
 
-  useOutsideClickV2(dropdownRef, () => {
+  useOutsideClickV2(dropdownInputRef, () => {
     setIsDropdownOpen(false);
   });
 
