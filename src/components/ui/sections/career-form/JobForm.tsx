@@ -158,7 +158,7 @@ function JobSubmitForm(props: Props) {
       type: "captcha",
       captcha: "",
       value: "",
-      required: false,
+      required: true,
       customValidator: (v: string) =>
         v.trim() === "" ? "Captcha is required" : null,
       parentClass: `captcha-priceindex-subscription`,
