@@ -5,6 +5,8 @@ import CountryInputV2 from "./input-types/CountryInput";
 import DropDownInput from "./input-types/DropDownInput";
 import PriceTrendProductsInput from "./special-input-types/PriceTrendProductsInput";
 import CaptchaInput from "./special-input-types/CaptchaInput";
+import UploadFileInput from "./input-types/UploadFileInput";
+import SingleSelectIdInput from "./input-types/SingleSelectIdInput";
 
 const FieldInputV2: React.FC<FieldInputProps> = (props) => {
   {
@@ -14,6 +16,7 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
       value,
       type,
       dropdown,
+      acceptedFiles = "",
       placeholder = "",
       required,
       pattern,
@@ -29,6 +32,8 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
     const isDropDownInput = type === "dropdown";
     const isPriceTrendProducts = type === "price-trend-products";
     const isCaptcha = type === "captcha";
+    const isUpload = type === "upload";
+    const isSingleSelectId = type === "single-select-id";
 
     // Handle the change for both input and textarea
     const handleChange = (
@@ -124,13 +129,48 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
     if (isCaptcha) {
       return (
         <CaptchaInput
-        parentClass = {parentClass}
+          parentClass={parentClass}
           inputContainerclass={className}
           inputClass={"w-full"}
           placeholder={placeholder}
           id={id}
           name={name}
           value={value}
+          onChange={handleChange}
+          required={required}
+          pattern={pattern}
+          error={error}
+        />
+      );
+    }
+
+    if (isUpload) {
+      return (
+        <UploadFileInput
+          inputContainerclass={className}
+          inputClass={"w-full"}
+          placeholder={placeholder}
+          acceptedFiles={acceptedFiles}
+          id={id}
+          name={name}
+          value={value}
+          onChange={handleChange}
+          required={required}
+          pattern={pattern}
+          error={error}
+        />
+      );
+    }
+    if (isSingleSelectId) {
+      return (
+        <SingleSelectIdInput
+          id={id}
+          name={name}
+          value={value}
+          inputContainerclass={className}
+          inputClass={"w-full"}
+          placeholder={placeholder}
+          dropdown={dropdown}
           onChange={handleChange}
           required={required}
           pattern={pattern}

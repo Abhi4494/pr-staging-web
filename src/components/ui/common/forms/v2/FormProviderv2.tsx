@@ -9,6 +9,10 @@ import { Field } from "../type";
 import { generateCaptchaToken, handleNotify, removeKey } from "@/utils/helpers";
 
 type FormProviderProps = {
+  // getFormFields?: SetState<Field[]>;
+  getFormData?: SetState<Record<string, string>>;
+  testing?: boolean;
+  isFieldsForceUpdate?: boolean;
   children: React.ReactNode;
   isCountryDataNeeded?: boolean;
   fields: Field[];
@@ -59,9 +63,12 @@ interface FormContextType extends Partial<FormProviderProps> {
 const FormContext = createContext<FormContextType | undefined>(undefined);
 
 export const FormProviderV2: React.FC<FormProviderProps> = ({
+  getFormData,
+  testing = false,
+  isFieldsForceUpdate = false,
   children,
   isCountryDataNeeded,
-  fields:apiFields,
+  fields: apiFields,
   buttonText,
   apiEndpoint,
   onSubmit,
@@ -92,9 +99,10 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     style: {
       inputClass: `border-0`,
       containerClass: `col-span-full`,
-
     },
   };
+
+  // console.log(apiFields, "api");
 
   const fields: Field[] = apiFields.some((f) => f.type === "captcha")
     ? apiFields
@@ -106,6 +114,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
       {} as Record<string, string>
     )
   );
+
   const captchaToken = generateCaptchaToken();
   const [captcha, setCaptcha] = useState<string>(captchaToken);
   const [loading, setLoading] = useState(false);
@@ -148,9 +157,9 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     const errors: Record<string, string> = {};
     // Add your validation logic (similar to the one in the parent component)
     fields.forEach((field) => {
-      const value = formData[field.name];
+      const value = String(formData[field.name]);
 
-      // Check if required field is filled
+      // // Check if required field is filled
       if (field.required && !value.trim()) {
         errors[field.name] = `${field.label} is required`;
       }
@@ -187,7 +196,8 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     if (!validate()) {
       return;
     }
-    if (captcha !== formData["captchaInput"]) {
+
+    if (captcha !== formData["captchaInput"] && !testing) {
       handleNotify({
         type: "error",
         message: "Invalid Captcha!!! Try Again.",
@@ -198,7 +208,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
 
     const apiBody = fields.reduce((acc, field) => {
       // Skip captcha field
-      if (field.apiField === "captcha") return acc;
+      if (field.type === "captcha") return acc;
 
       if (field.countryCodeRequired && field.type === "phone") {
         return {
@@ -234,6 +244,20 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
       handleCaptchaRefresh();
     }
   };
+
+  React.useEffect(() => {
+    if (!getFormData) return;
+    getFormData(formData);
+  }, [formData]);
+
+  React.useEffect(() => {
+    if (!isFieldsForceUpdate) return;
+    const updatedFormData = fields.reduce(
+      (acc, field) => ({ ...acc, [field.name]: field.value }),
+      {}
+    );
+    setFormData(updatedFormData);
+  }, [fields]);
 
   return (
     <FormContext.Provider

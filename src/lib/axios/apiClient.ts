@@ -30,4 +30,14 @@ export function createServiceClient(servicePath: string) {
     },
   });
 }
+
+export function createServiceClientWithoutSettingContent(servicePath: string) {
+  return axios.create({
+    baseURL: getServiceUrl(servicePath),
+    headers: {
+      "x-auth-token": `${apiKey}`,  // Send the x-auth-token in the header
+      // "Content-Type": "application/json",   // Optional: ensure the correct content type
+    },
+  });
+}
 // http://localhost:3000/industrial-products-list

@@ -430,7 +430,7 @@ export function isArrayValidAndNotEmpty<T>(
 }
 
 // Function to generate a random CAPTCHA token (string)
-export const generateCaptchaToken = (length: number = 7 ): string => {
+export const generateCaptchaToken = (length: number = 7): string => {
   // const length = 6; // Define the length of the CAPTCHA token
   const characters =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -445,3 +445,98 @@ export const generateCaptchaToken = (length: number = 7 ): string => {
 
 // Generate a CAPTCHA token
 export const captchaToken = generateCaptchaToken();
+
+// utils/fileValidators.ts
+
+/**
+ * Map extensions to their MIME types
+ */
+export function getAllowedMimeTypes(extensions: string[] | string): string[] {
+  const mimeMap: Record<string, string> = {
+    pdf: "application/pdf",
+    doc: "application/msword",
+    docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    rtf: "application/rtf",
+    odt: "application/vnd.oasis.opendocument.text",
+    txt: "text/plain",
+    png: "image/png",
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+  };
+
+  if (typeof extensions === "string") {
+    if (extensions.toLowerCase() in mimeMap) {
+      return [mimeMap[extensions.toLowerCase()]];
+    } else if (
+      ["all", "ALL", "All", "ALl", "AlL", "aLL", "alL", "aLl"].includes(
+        extensions
+      )
+    ) {
+      return Object.values(mimeMap);
+    } else {
+      return [];
+    }
+  }
+
+  return extensions
+    .map((ext) => mimeMap[ext.toLowerCase()])
+    .filter((type): type is string => Boolean(type));
+}
+
+/**
+ * Build a reusable validator for file inputs.
+ *
+ * @param extensions - allowed file extensions (e.g. ['pdf', 'doc', 'docx'])
+ * @param maxSizeMB - maximum file size in MB (default: 5)
+ * @param fieldLabel - label for clearer error messages
+ */
+export function createFileValidator(
+  extensions: string[],
+  maxSizeMB = 5,
+  fieldLabel = "file"
+) {
+  const allowedTypes = getAllowedMimeTypes(extensions);
+
+  return (value: FileList | string | null): string | null => {
+    if (!value || (typeof value === "string" && !value.trim())) {
+      return `Please upload your ${fieldLabel}`;
+    }
+
+    const file = value instanceof FileList ? value[0] : null;
+
+    if (file) {
+      if (!allowedTypes.includes(file.type)) {
+        return `Only ${extensions.join(", ")} files are allowed`;
+      }
+
+      if (file.size > maxSizeMB * 1024 * 1024) {
+        return `File size must be less than ${maxSizeMB}MB`;
+      }
+    }
+
+    return null;
+  };
+}
+
+/**
+ * Optional utility if you want to generate the `accept` attribute automatically.
+ */
+export function buildAcceptString(extensions: string[]): string {
+  return extensions.map((ext) => `.${ext}`).join(",");
+}
+
+export function objectToFormData(obj: Record<string, unknown>): FormData {
+  const formData = new FormData();
+
+  Object.entries(obj).forEach(([key, value]) => {
+    // If value is File or Blob, append directly
+    if (value instanceof File || value instanceof Blob) {
+      formData.append(key, value);
+    } else {
+      // Convert non-files to strings
+      formData.append(key, String(value));
+    }
+  });
+
+  return formData;
+}

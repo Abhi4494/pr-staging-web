@@ -7,15 +7,16 @@ export type Field = {
   type: string;
   captcha?: string;
   dropdown?: Option[];
-  loading?:boolean;
+  acceptedFiles?: string;
+  loading?: boolean;
   value: string;
   placeholder?: string;
   required?: boolean;
   pattern?: string; // For pattern validation (e.g., for email, password)
-  customValidator?: (value: string) => string | null; // Custom validation function
+  customValidator?: (value: string ) => string | null; // Custom validation function
   row?: number;
   countryCodeRequired?: boolean;
-  parentClass?:string;
+  parentClass?: string;
   style?: {
     containerClass?: string;
     inputClass?: string;
@@ -33,13 +34,14 @@ export type FieldInputProps = {
   value: string;
   captcha?: string;
   type: string;
+  acceptedFiles?: string;
   dropdown?: Option[];
-  loading?:boolean;
+  loading?: boolean;
   placeholder?: string;
   required?: boolean;
   pattern?: string;
   error?: string;
-  parentClass?:string;
+  parentClass?: string;
   onChange?: (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     countryCode?: string

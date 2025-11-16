@@ -4,7 +4,6 @@ import { ChevronRight } from "lucide-react";
 import Icon from "@/components/svgs";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import { API_Job_Listing } from "@/interfaces";
-import { preventDefault } from "@/utils/helpers";
 
 type Props = {
   jobs: API_Job_Listing[];
@@ -18,6 +17,7 @@ const JobCardsFromAPI = (props: Props) => {
       {areJobsAvailable ? (
         jobs.map((job, index) => {
           const {
+            CareerID,
             // job_role,
             job_department,
             location,
@@ -65,8 +65,11 @@ const JobCardsFromAPI = (props: Props) => {
 
                   {/* Right: Apply */}
                   <Link
-                    href={"#"}
-                    onClick={preventDefault}
+                    // href={"#"}
+                    href={{
+                      pathname: "/career-form",
+                      query: { careerId: CareerID },
+                    }}
                     className="link-custom text-base inline-flex items-center gap-3"
                   >
                     <span>Apply Now</span>

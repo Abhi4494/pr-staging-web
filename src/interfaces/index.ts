@@ -215,6 +215,9 @@ export interface API_Job_Listing {
   job_department: string;
   job_role: string;
   location: string;
+  job_department_id: string;
+  job_role_id: string;
+  location_id: string;
 }
 export interface API_Job_Roles {
   id: string;
@@ -315,3 +318,22 @@ export interface API_Req_Params {
   params?: ApiParams;
   signal?: AbortSignal;
 }
+
+export interface Career_Opportunity {
+  CareerID: string;
+  Name: string;
+  Description: string;
+  work_mode: string;
+  job_department: string;
+  job_department_id: number;
+  job_role: string;
+  job_role_id: number;
+  location: string;
+  location_id: number;
+}
+
+export interface PageProps {
+  params: Promise<{ slug: string }>;
+  searchParams:  Promise<Record<string, string | string[] | undefined>>;
+}
+

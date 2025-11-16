@@ -4,6 +4,10 @@ export type UrlParams = {
   params: Promise<{ slug: string }>;
 };
 
+export type UrlSearchParams = {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
+
 export type Children = React.ReactNode;
 export type REF<T = unknown> = React.RefObject<T>;
 export type SetState<T = unknown> = React.Dispatch<React.SetStateAction<T>>;

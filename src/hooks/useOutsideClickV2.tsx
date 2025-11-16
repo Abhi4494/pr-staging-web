@@ -10,7 +10,6 @@ export function useOutsideClickV2<T extends HTMLElement>(
   useEffect(() => {
     // This function handles clicks outside the element
     function handleClickOutside(event: MouseEvent | TouchEvent) {
-      console.log(ref.current && ref.current.contains(event.target as Node));
       if (ref.current && ref.current.contains(event.target as Node)) {
         return;
       } else {
