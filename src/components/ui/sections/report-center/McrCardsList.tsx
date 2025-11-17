@@ -1,0 +1,90 @@
+import { ArrowRight } from "lucide-react";
+import ImageComp from "../../common/defaults/ImageComp";
+import Link from "next/link";
+import { API_MCR_Reports_List_TYPE } from "@/types";
+import React from "react";
+
+interface Props {
+  reports: API_MCR_Reports_List_TYPE[];
+}
+
+function Card({ report }: { report: API_MCR_Reports_List_TYPE }) {
+  const style = {
+    boxShadow: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+  };
+
+  return (
+    <Link
+      href={`/reports/${report.Url}`}
+      style={style}
+      className="group bg-white rounded-lg p-4 border border-gray-4 hover:bg-gray-1  hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col"
+    >
+      <div className="relative w-full aspect-[2/1] flex items-center justify-center">
+        {/* Badges */}
+        <div className="absolute left-3 top-3 flex gap-2 z-10">
+          <span className="bg-blue-2 text-white text-xs font-medium px-2 py-1 rounded-sm  select-none">
+            Email Delivery
+          </span>
+        </div>
+        {report.discount_percent && (
+          <span className="absolute right-3 top-3 bg-trend-down text-white text-xs font-medium px-2 py-1 rounded-sm select-none z-10">
+            {report.discount_percent} Off
+          </span>
+        )}
+        {/* Image */}
+        <ImageComp
+          src={report.Image}
+          alt="Business Report"
+          customClassName="relative w-full h-full"
+          customImageClassName="absolute object-cover overflow-hidden rounded-md"
+          sizes="(max-width: 768px) 100vw, 33vw"
+        />
+      </div>
+      {/* Card content */}
+      <div className="flex flex-col flex-1  pt-4">
+        <div className="flex items-center gap-1 w-60 bg-gray-1 p-2 mb-2">
+          <span className="text-purple-1 font-medium text-[15px]">
+            Starting From
+          </span>
+          <span className="text-purple-1 font-medium text-[15px]">
+            Price: $ {Number(report.price).toFixed(2)}
+          </span>
+        </div>
+        <div className="text-lg font-medium leading-relaxed text-black mb-2">
+          <p> {report.ShortTitle}</p>
+        </div>
+        <div className="text-black-2 text-base leafing-relaxed mb-4 flex-1 line-clamp-3">
+          <p> {report.ShortDescription}</p>
+        </div>
+        <span
+          // href="#"
+          className="text-purple-2 font-medium text-base flex items-center group-hover:underline gap-1 mt-auto"
+        >
+          Read More
+          <ArrowRight className="ml-1 w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+function McrCardsList(props: Props) {
+  return (
+    <>
+      <section className="mb-0 md:space-y-8 space-y-4">
+        <div className="bg-gray-4 stn-pad-x py-4 leading-12">
+          <h2 className="md:text-3xl text-xl font-normal text-purple-2 pl-4 border-l border-dark-purple-1">
+            Manufacturing Plant Project Reports
+          </h2>
+        </div>
+        <div className="w-full stn-pad-x grid grid-cols-1 pb-8 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {props.reports.map((report, index) => {
+            return <Card key={index} report={report} />;
+          })}
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default McrCardsList;

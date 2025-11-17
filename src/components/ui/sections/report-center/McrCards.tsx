@@ -42,7 +42,7 @@ const McrCards = () => {
                 {reports.map((report, idx) => (
                     <div
                         key={report.id}
-                        className="mcr-card-image-bg rounded-xl p-4  hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col"
+                        className="mcr-card-image-bg rounded-xl p-4 border border-gray-4  hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col"
                     >
                         <div className="relative w-full aspect-[2/1] flex items-center justify-center">
                             {/* Badges */}

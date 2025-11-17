@@ -6,6 +6,7 @@ import { isArrayValidAndNotEmpty, preventDefault } from "@/utils/helpers";
 
 const MarketWeServe = () => {
   const {
+    Url,
     marmanufacturing_plant_project_report: mcr,
     price_trend_product_list: price_trend,
     production_cost_report: pcr,
@@ -92,8 +93,7 @@ const MarketWeServe = () => {
 
               {/* View All Button */}
               <Link
-                href={`#`}
-                onClick={preventDefault}
+                href={`/report-center/${Url}`}
                 className="inline-flex items-center justify-center"
               >
                 <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
