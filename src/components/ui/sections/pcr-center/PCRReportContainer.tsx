@@ -6,7 +6,6 @@ import NoSearchResults from "../../common/defaults/NoSearchResults";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 // import PCRReportList from "../pcr-reports-search/PCRReportList";
 import PCRCardsList from "./PCRCardsList";
-import PcrCards from "../report-center/PcrCards";
 
 interface IndustryWiseFilterReportsResponse {
   ok: boolean;
