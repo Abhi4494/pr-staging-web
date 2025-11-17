@@ -113,7 +113,7 @@ const Counter = ({ end, label }: CounterProps) => {
     useEffect(() => {
         if (!started) return;
         // let start = 0;
-        let start = Math.floor(end / 2);
+        const start = Math.floor(end / 2); 
         const duration = 1300;
         const startTime = performance.now();
 

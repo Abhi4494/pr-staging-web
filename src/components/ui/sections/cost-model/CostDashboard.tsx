@@ -1,6 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
-import { Zap, CheckCircle2, CheckCheck, Check } from 'lucide-react'
+import { Zap, Check } from 'lucide-react'
 
 const CostDashboard = () => {
     return (
