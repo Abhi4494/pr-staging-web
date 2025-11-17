@@ -48,7 +48,6 @@ function PCRReportContainer(props: Props) {
       <Banner breadcrumb={breadcrumb} />
       <Packaging image={image} description={description} />
       {isReportsValid}
-      <PcrCards/>
     </>
   );
 }
