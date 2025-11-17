@@ -540,3 +540,12 @@ export function objectToFormData(obj: Record<string, unknown>): FormData {
 
   return formData;
 }
+
+export function formatDate(dateString: string): string {
+  const date = new Date(dateString.split("-").reverse().join("-")); // Adjust for date format (DD-MM-YYYY)
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
