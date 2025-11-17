@@ -517,4 +517,45 @@
   .rp-banner-main {
     height: auto;
   }
+}
+
+.mcr-card-image-bg {
+  border-radius: 8px;
+  background: #FFF;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.cost-new {
+  border-radius: 0px 0px 12px 12px;
+  background: linear-gradient(0deg, #EAF0FF 0%, #FFF 95.64%);
+}
+
+.cost-new-btn {
+  border-radius: 8px;
+  background: linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%);
+  box-shadow: 1px 2px 8px 0 rgba(218, 218, 218, 0.25);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.cost-new-btn:hover {
+  background: linear-gradient(90deg, #AE0DFF 0%, #2100FF 100%);
+  box-shadow: 1px 2px 12px 0 rgba(218, 218, 218, 0.4);
+}
+
+.cost-blur-btn {
+  fill: var(--purple-1, #7847DC);
+  filter: drop-shadow(0 3.905px 133.405px #7847DC);
+  -webkit-backdrop-filter: blur(14.2515954971px);
+          backdrop-filter: blur(14.2515954971px);
+}
+
+.cost-bg {
+  background-color: rgba(215, 198, 245, 0.4392156863);
+}
+
+.cost-bg-new {
+  background-color: #f4ebff;
+}
+
+.cost-tr-new {
+  background: linear-gradient(180deg, rgba(231, 130, 219, 0.11) 0%, rgba(0, 47, 201, 0.1) 100%);
 }/*# sourceMappingURL=new-style.css.map */
