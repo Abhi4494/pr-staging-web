@@ -10,10 +10,9 @@ export async function generateMetadata() {
     page_name: "AllBlogs",
   };
 
-  // const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
   const response = await fetchSeoData(apiBody);
 
-  // const { price_trend_seo_data: seoData } = response.data;
+  if (response === null) return;
   if (response.statusCode !== 200) return;
 
   const seoData = response.data;

@@ -12,12 +12,45 @@ import { fetchPostProducts } from "@/lib/common/api";
 import { fetchCommodityDashboardApi } from "@/lib/homepage/api";
 import { fetchMCRReportsList } from "@/lib/mcr/api";
 import { fetchPostReportList } from "@/lib/pcr/api";
+import { fetchSeoData } from "@/lib/seo-data/api";
 import {
   API_COMMODITY_HOME_PAGE,
   API_MCR_Reports_List_TYPE,
   API_PCR_Reports_List_TYPE,
   API_Price_Trend_List_TYPE,
 } from "@/types";
+
+export async function generateMetadata() {
+  const apiBody = {
+    page_name: "HomePage",
+  };
+
+  const response = await fetchSeoData(apiBody);
+
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
+
+  const seoData = response.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+  };
+}
 
 export default async function Home() {
   let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };
