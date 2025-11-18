@@ -19,8 +19,8 @@ export const Banner = (props: Props) => {
               separator={<span className={`mx-1 text-gray-2`}>/</span>}
             />
             <BreadCrumb
-              name="Reports"
-              href="/reports"
+              name="Products"
+              href="/resource-center"
               separator={<span className={`mx-1 text-gray-2`}>/</span>}
             />
             <BreadCrumb

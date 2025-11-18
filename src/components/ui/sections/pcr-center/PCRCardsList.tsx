@@ -80,7 +80,7 @@ function PCRCardsList(props: Props) {
     <>
       <section className="mb-0 md:space-y-8 space-y-4">
         <div className="bg-gray-4 stn-pad-x py-4 leading-12">
-          <h2 className="md:text-3xl text-xl font-normal text-purple-2 pl-4 border-l border-dark-purple-1">
+          <h2 className="stn-h2 font-normal text-purple-2 pl-4 border-l border-dark-purple-1">
             Production Cost Reports
           </h2>
         </div>
