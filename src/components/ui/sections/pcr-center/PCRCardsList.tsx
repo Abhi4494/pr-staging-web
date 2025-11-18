@@ -1,4 +1,3 @@
-// import { FileDown } from "lucide-react";
 import ImageComp from "../../common/defaults/ImageComp";
 import Link from "next/link";
 import { API_PCR_Reports_List_TYPE } from "@/types";
@@ -10,9 +9,6 @@ interface Props {
 }
 
 function Card({ report }: { report: API_PCR_Reports_List_TYPE }) {
-  //   const style = {
-  //     boxShadow: "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
-  //   };
 
   const price = {
     old: Number(report.discount_percent) ? Number(report.price) : undefined,
