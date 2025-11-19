@@ -31,7 +31,6 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
   let headerValues = {};
   const counterReponse = await fetchCounterValues();
   if (
@@ -39,23 +38,27 @@ export default async function RootLayout({
     counterReponse.statusCode === 200 &&
     counterReponse.data
   ) {
-    headerValues = counterReponse.data
+    headerValues = counterReponse.data;
     // Object.assign(headerValues, counterReponse.data as API_COUNTER_TYPE);
   }
 
-    const response = await fetchCategories();
-    const categories = Array.isArray(response.data) ? response.data : [];
-    // const isCategoriesEmpty = categories.length === 0;
+  const response = await fetchCategories();
+  const categories =
+    response && Array.isArray(response.data) ? response.data : [];
+  // const isCategoriesEmpty = categories.length === 0;
   // const isHeaderValuesAvailable = Object.values(headerValues).length > 0;
 
   return (
     <html lang="en">
       <head></head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
-        <PR_Header headerValues={headerValues as API_COUNTER_TYPE} categories={categories} />
+        <PR_Header
+          headerValues={headerValues as API_COUNTER_TYPE}
+          categories={categories}
+        />
         <main className="space-y-[50px]">{children}</main>
         <PR_Footer categories={categories} />
-        <Toastify/>
+        <Toastify />
       </body>
     </html>
   );

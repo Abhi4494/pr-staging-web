@@ -184,7 +184,7 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
         id={name}
         name={name}
         type={type}
-        value={value}
+        value={value ?? ""}
         placeholder={placeholder}
         onChange={handleChange}
         required={required}
