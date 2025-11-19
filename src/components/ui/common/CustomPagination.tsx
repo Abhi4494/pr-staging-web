@@ -65,7 +65,7 @@ export default function CustomPagination({
   return (
     <div className="pagination flex flex-col md:flex-row justify-between gap-4 items-center">
       {/* Page Controls */}
-      <div className="flex gap-2 items-center">
+      <div className="flex gap-2 items-center mob-lg:flex-wrap mob-lg:justify-center">
         <button
           className="flex items-center gap-1 px-3 py-1 border border-gray-300 rounded disabled:opacity-40"
           disabled={totalPages === 1 || page === 1}
