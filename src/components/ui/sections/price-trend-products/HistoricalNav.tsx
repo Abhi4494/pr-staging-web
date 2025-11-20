@@ -9,6 +9,7 @@ import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import HistoricalPriceTrend from "./HistoricalPriceTrend";
 import RelatedReports from "./RelatedReports";
 import PriceTrenForm from "./PriceTrendForm";
+import Link from "next/link";
 
 const HistoricalNav = () => {
   const { otherDescription, historicalPriceTrend } = usePriceTrendProduct();
@@ -205,13 +206,14 @@ const HistoricalNav = () => {
               />
             </div>
 
-            <a
-              href="/procurement-resource-product-coverage"
+            <Link
+              // href="/procurement-resource-product-coverage"
+              href="/methodology/price-trends"
               className=" mt-8 md:mt-10 bg-purple-1 text-white relative px-6 py-4  rounded-3xl flex items-center gap-2 hover:bg-purple-2 xl:text-[20px] text-base transition-colors"
             >
               View Detail Methodology
               <ArrowUpRight size={25} />
-            </a>
+            </Link>
           </div>
         </div>
 
