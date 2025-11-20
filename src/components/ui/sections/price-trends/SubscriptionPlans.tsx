@@ -35,7 +35,7 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
             <p className="text-black-1 text-lg md:text-2xl font-medium mb-6">
               Still have any Questions
             </p>
-            <a
+            <Link
               href="/contact-us"
               className="inline-flex items-center stn-h3 text-purple-1 font-semibold  group"
             >
@@ -54,7 +54,7 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
               </span>
-            </a>
+            </Link>
           </div>
         </div>
 
