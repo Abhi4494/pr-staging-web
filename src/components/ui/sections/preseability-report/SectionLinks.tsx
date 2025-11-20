@@ -75,7 +75,7 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
     <>
       <section className="internal-nav-links mb-0 pb-4 sticky top-[76px] z-50 ">
         <div className="nav-links-group sec-nav-gradient px-[36px] tab-sm:px-4">
-          <div className="flex tab-lg:justify-between md:gap-2 overflow-x-auto scrollbar-hide truncate" //mob-md:flex-col
+          <div className="flex mob-xs:gap-2 tab-lg:justify-between md:gap-2 overflow-x-auto scrollbar-hide truncate" //mob-md:flex-col
           >
             {seclinks?.map((link) => (
               <a
