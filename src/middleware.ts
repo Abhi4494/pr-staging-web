@@ -26,9 +26,6 @@ export async function middleware(req: NextRequest) {
   const body = href.replace(origin, "https://procurement-resource.vercel.app");
 
   let redirectUrl: string | null = null;
-  console.log("origin v2: ", body);
-
-  console.log("wpefmkdc");
 
   try {
     // const response = await fetch(`${REDIRECT_API_URL}?url=${pathname}`);
