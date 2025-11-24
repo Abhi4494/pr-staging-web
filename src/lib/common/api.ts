@@ -137,3 +137,30 @@ export async function fetchClientLogos() {
     return "Error fetching Clients";
   }
 }
+
+export async function fetchRedirectUrl(name?: string) {
+  const bodyData = { old_url: name || "" };
+  try {
+    const response = await prLocalClientApi.post(
+      `master/get-redirect-url`,
+      bodyData
+    );
+
+    const errorCases =
+      response.status !== 200 ||
+      response.data === undefined ||
+      response.data.statusCode !== 200 ||
+      response.data.data === undefined;
+
+    if (!errorCases) {
+      return response.data;
+    }
+    // If status is not 200 or data is undefined
+    // console.error("No data found or invalid response status:", response.status);
+    return null;
+  } catch (err) {
+    // Log other errors
+    if (false) console.error("Error fetching Categories: ", err);
+    return null;
+  }
+}
