@@ -558,4 +558,9 @@
 
 .cost-tr-new {
   background: linear-gradient(180deg, rgba(231, 130, 219, 0.11) 0%, rgba(0, 47, 201, 0.1) 100%);
+}
+
+.new-cost-mid {
+  border-radius: 16px;
+  background: var(--linear-1, linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%));
 }/*# sourceMappingURL=new-style.css.map */

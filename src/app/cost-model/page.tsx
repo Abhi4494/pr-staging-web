@@ -6,6 +6,7 @@ import OurMethodologyComp from '@/components/ui/sections/complexity-reduction/Ou
 import AboutOurTool from '@/components/ui/sections/cost-model/AboutOurTool';
 import Banner from '@/components/ui/sections/cost-model/Banner';
 import CostDashboard from '@/components/ui/sections/cost-model/CostDashboard';
+import HighCards from '@/components/ui/sections/cost-model/HighCards';
 import OperationDash from '@/components/ui/sections/cost-model/OperationDash';
 import React from 'react'
 
@@ -68,6 +69,7 @@ const CostModel = () => {
         <div>
             <Banner />
             <AboutOurTool />
+            <HighCards/>
             <CostDashboard />
             <OperationDash />
             <CaseStudyComplexity content={contentData} />

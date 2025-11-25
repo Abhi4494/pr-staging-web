@@ -648,8 +648,8 @@
   backdrop-filter: blur(14.251595497131348px);
 }
 
-.cost-bg{
- background-color: #d7c6f570;
+.cost-bg {
+  background-color: #d7c6f570;
 }
 
 .cost-bg-new {
@@ -658,4 +658,9 @@
 
 .cost-tr-new {
   background: linear-gradient(180deg, rgba(231, 130, 219, 0.11) 0%, rgba(0, 47, 201, 0.10) 100%);
+}
+
+.new-cost-mid {
+  border-radius: 16px;
+  background: var(--linear-1, linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%));
 }
