@@ -118,7 +118,9 @@ function PlanCard({
             pathname: "/purchase/buymrrreport",
             query: { reportid, licenseid: lId },
           }}
-          className="block text-center w-full text-white py-2 rounded transition"
+          className={`block text-center w-full text-white py-2 rounded transition ${
+            reportid === "" ? "pointer-events-none opacity-55 cursor-not-allowed" : ""
+          }`}
         >
           Buy Now
         </Link>
@@ -146,7 +148,7 @@ function MCRPricingCard({
 
   // console.log(modifiedPlans, "ff");
 
-  const modifiedPlans : ModifiedPlan[] = plans.map((plan) => {
+  const modifiedPlans: ModifiedPlan[] = plans.map((plan) => {
     const pricingInfo = pricingToPlansType?.find(
       (p) => String(p.name).toLowerCase() === plan.name.toLowerCase()
     );

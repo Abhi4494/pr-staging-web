@@ -292,6 +292,10 @@ export default function MCRReportPricingDetails({
                           card.name === "Premium"
                             ? "shadow-prem-btn"
                             : "border-purple-1"
+                        } ${
+                          reportid === "" || card.lid === ""
+                            ? "pointer-events-none opacity-55 cursor-not-allowed"
+                            : ""
                         }`}
                       >
                         BUY NOW
