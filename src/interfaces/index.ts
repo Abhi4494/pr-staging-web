@@ -363,3 +363,12 @@ export interface CommonPricingPlan {
   TermAndConditions?: string | null;
   plan_rule: PlanRule[];
 }
+
+export interface BuyMrrReport {
+  ReportId: string;
+  Title: string;
+  Url: string;
+  Image: string;
+  ImageAltTag: string;
+  ClusterId: string;
+}

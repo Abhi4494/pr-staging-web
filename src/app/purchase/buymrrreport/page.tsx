@@ -1,22 +1,29 @@
-import { PageProps } from "@/interfaces";
+import CheckoutForm from "@/components/ui/sections/purchase/CheckoutForm";
+import { BuyMrrReport, PageProps } from "@/interfaces";
+import { fetchBuyMrrReport } from "@/lib/purchase/api";
+import { cnotout } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import React from "react";
 
 async function PaymentPage(props: PageProps) {
   const { reportid: reportId, licenseid: lId } = await props.searchParams;
 
-  if(true){
+  cnotout(lId);
+
+  const body = {
+    ReportId: reportId as string,
+  };
+
+  const response = await fetchBuyMrrReport(body);
+  if (!response) {
     notFound();
   }
 
+  const data :BuyMrrReport =  response.data;
+
   return (
     <>
-      <div>
-        <div>
-          <div>{reportId}</div>
-          <div>{lId}</div>
-        </div>
-      </div>
+      <CheckoutForm {...data} />
     </>
   );
 }
