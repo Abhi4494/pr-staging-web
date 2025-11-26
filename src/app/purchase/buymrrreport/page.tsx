@@ -1,15 +1,21 @@
 import { PageProps } from "@/interfaces";
+import { notFound } from "next/navigation";
 import React from "react";
 
 async function PaymentPage(props: PageProps) {
-  const { searchParams } = await props.searchParams;
+  const { reportid: reportId, licenseid: lId } = await props.searchParams;
 
-  console.log(searchParams, "vcsearch");
+  if(true){
+    notFound();
+  }
 
   return (
     <>
       <div>
-        <div>{searchParams}</div>
+        <div>
+          <div>{reportId}</div>
+          <div>{lId}</div>
+        </div>
       </div>
     </>
   );
