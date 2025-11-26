@@ -1,20 +1,21 @@
 "use client";
 
-import { PressReleaseDetailReport } from "@/interfaces";
+import { CommonPricingPlan, PressReleaseDetailReport } from "@/interfaces";
 import { createPropsContext } from "../../common/new_context_providers/PropsContextProvider";
 import PressReleaseDetailBanner from "./PressReleaseDetailBanner";
 import ReportDescription from "./ReportDescription";
 import NeedMoreHelpSection from "./NeedMoreHelpSection";
 // import PricingCard from "../../common/PricingCard";
 import MCRReportPricingDetails from "../mcr-reports-detail/MCRReportPricingDetails";
-import PricingCard from "./PricingCard";
+// import PricingCard from "./PricingCard";
 import SimilarReleases from "./SimilarReportSList";
+import MCRPricingCard from "../mcr-reports-detail/MCRPricingCard";
 // import NeedMoreHelpSection from "../../common/defaults/NeedMoreHelp";
 
 interface Props extends PressReleaseDetailReport {
   //   pressReleaseData: PressReleaseDetailReport;
   //   some?: string;
-  pricingData?: Record<string, string | number>[];
+  pricingData?: CommonPricingPlan[];
 }
 
 export const [PressReleaseDetailProvider, usePressReleaseDetaiProps] =
@@ -51,9 +52,14 @@ function PressReleaseDetailContainer(props: Props) {
               <div className="col-span-12 lg:col-span-4 xl:col-span-3 px-4 md:px-[36px] lg:pr-[36px] lg:pl-0">
                 <div className="lg:sticky top-0">
                   {isPricingPlansValid && (
-                    <PricingCard
-                      className="lg:relative!"
+                    // <PricingCard
+                    //   className="lg:relative!"
+                    //   pricingDetails={props.pricingData}
+                    // />
+                    <MCRPricingCard
+                      className="lg:relative! top-[0px]!"
                       pricingDetails={props.pricingData}
+                      reportid=""
                     />
                   )}
                   <SimilarReleases />
@@ -65,7 +71,10 @@ function PressReleaseDetailContainer(props: Props) {
         <NeedMoreHelpSection />
         {isPricingPlansValid && (
           <div className="mb-[50px]">
-            <MCRReportPricingDetails pricingDetails={props.pricingData} />
+            <MCRReportPricingDetails
+              reportid=""
+              pricingDetails={props.pricingData}
+            />
           </div>
         )}
       </PressReleaseDetailProvider>
