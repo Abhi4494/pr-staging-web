@@ -563,4 +563,84 @@
 .new-cost-mid {
   border-radius: 16px;
   background: var(--linear-1, linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%));
+}
+
+/* Circle animation */
+@keyframes circle-animation {
+  0% {
+    stroke-dasharray: 0, 100;
+  }
+  100% {
+    stroke-dasharray: 100, 0;
+  }
+}
+/* Checkmark animation */
+@keyframes checkmark-animation {
+  0% {
+    stroke-dasharray: 0, 100;
+  }
+  100% {
+    stroke-dasharray: 100, 0;
+  }
+}
+/* Circle animation for error */
+@keyframes circle-error-animation {
+  0% {
+    stroke-dasharray: 0, 100;
+  }
+  100% {
+    stroke-dasharray: 100, 0;
+  }
+}
+/* X animation for error */
+@keyframes error-cross-animation {
+  0% {
+    stroke-dasharray: 0, 100;
+  }
+  100% {
+    stroke-dasharray: 100, 0;
+  }
+}
+/* Success Circle Animation */
+.circle-animation {
+  stroke-dasharray: 0, 100;
+  stroke-dashoffset: 0;
+  animation: circle-animation 2s ease-out forwards;
+  /* Slow circle animation */
+}
+
+.checkmark-animation {
+  stroke-dasharray: 0, 100;
+  stroke-dashoffset: 0;
+  animation: checkmark-animation 2.5s ease-out forwards;
+  /* Slower checkmark animation */
+}
+
+/* Failure Circle Animation */
+.circle-error {
+  stroke-dasharray: 0, 100;
+  stroke-dashoffset: 0;
+  animation: circle-error-animation 2s ease-out forwards;
+  /* Slow circle error animation */
+}
+
+.error-cross {
+  stroke-dasharray: 0, 100;
+  stroke-dashoffset: 0;
+  animation: error-cross-animation 2.5s ease-out forwards;
+  /* Slow error X animation */
+}
+
+.checkmark-small {
+  transform: scale(0.75);
+  /* Reduce the size of the checkmark */
+  transform-origin: center;
+  /* Ensure scaling happens from the center */
+}
+
+.error-cross-small {
+  transform: scale(0.75);
+  /* Reduce the size of the X */
+  transform-origin: center;
+  /* Ensure scaling happens from the center */
 }/*# sourceMappingURL=new-style.css.map */
