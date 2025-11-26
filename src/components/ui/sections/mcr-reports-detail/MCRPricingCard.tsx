@@ -2,17 +2,31 @@
 
 import { Children } from "@/types";
 import PaymentCards from "../../common/PaymentCards";
+import { CommonPricingPlan } from "@/interfaces";
+import Link from "next/link";
 
 type Props = {
   className?: string;
   displayPayementMethods?: boolean;
-  pricingDetails?: Record<string, string | number>[];
+  pricingDetails?: CommonPricingPlan[];
   children?: Children;
+  reportid: string;
 };
 
 type Plan = {
   id: number;
   name: string;
+  price: number;
+  originalPrice?: number;
+  discount?: string;
+  colorFrom: string;
+  colorTo: string;
+};
+type ModifiedPlan = {
+  id: number;
+  name: string;
+  lId?: string;
+  cId?: string;
   price: number;
   originalPrice?: number;
   discount?: string;
@@ -62,6 +76,8 @@ function PlanCard({
   discount,
   originalPrice,
   price,
+  lId,
+  reportid,
   id,
 }: {
   id?: number;
@@ -69,6 +85,8 @@ function PlanCard({
   discount?: string;
   originalPrice?: number;
   price: number;
+  reportid: string;
+  lId: string;
 }) {
   return (
     <div
@@ -95,9 +113,15 @@ function PlanCard({
         </span>
       )}
       <div className="pricing-side-card-footer  rounded-b-lg">
-        <button className=" w-full text-white py-2 rounded transition">
+        <Link
+          href={{
+            pathname: "/purchase/buymrrreport",
+            query: { reportid, licenseid: lId },
+          }}
+          className="block text-center w-full text-white py-2 rounded transition"
+        >
           Buy Now
-        </button>
+        </Link>
       </div>
     </div>
   );
@@ -106,11 +130,14 @@ function PlanCard({
 function MCRPricingCard({
   className,
   displayPayementMethods = true,
+  reportid,
   pricingDetails,
   children,
 }: Props) {
   const pricingToPlansType = pricingDetails?.map((item) => ({
     id: item.LicenseId,
+    lId: item.LicenseId,
+    cId: item.ClusterId,
     name: item.Name,
     price: item.ClusterPrice,
     oldPrice: item.StrikePrice,
@@ -119,16 +146,18 @@ function MCRPricingCard({
 
   // console.log(modifiedPlans, "ff");
 
-  const modifiedPlans = plans.map((plan) => {
+  const modifiedPlans : ModifiedPlan[] = plans.map((plan) => {
     const pricingInfo = pricingToPlansType?.find(
       (p) => String(p.name).toLowerCase() === plan.name.toLowerCase()
     );
     return pricingInfo
       ? {
           ...plan,
+          lId: pricingInfo.lId,
+          cId: pricingInfo.cId,
           price: pricingInfo.price,
           originalPrice: Number(pricingInfo.oldPrice)
-            ? `${pricingInfo.oldPrice}`
+            ? Number(pricingInfo.oldPrice)
             : undefined,
           discount: Number(pricingInfo.discount)
             ? `${pricingInfo.discount} OFF`
@@ -136,8 +165,6 @@ function MCRPricingCard({
         }
       : plan;
   });
-
-  // console.log(modifiedPlans, pricingToPlansType);
 
   return (
     <>
@@ -153,13 +180,15 @@ function MCRPricingCard({
 
           <div className="lg:space-y-2 p-2 tab-lg:flex tab-sm:flex-col gap-2">
             {modifiedPlans.map(
-              ({ id, name, price, originalPrice, discount }) => (
+              ({ id, lId, name, price, originalPrice, discount }) => (
                 <PlanCard
                   key={name}
                   id={id}
+                  reportid={reportid}
+                  lId={lId || ""}
                   plan={name}
                   price={Number(price)}
-                  originalPrice={Number(originalPrice)}
+                  originalPrice={originalPrice}
                   discount={discount}
                 />
               )

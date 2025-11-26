@@ -3,37 +3,79 @@
 import Icon from "@/components/svgs";
 import Image from "next/image";
 import React, { useState } from "react";
-import { cardData, features } from "./ConstantsVariables";
+// import { cardData, features } from "./ConstantsVariables";
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import { CommonPricingPlan, PlanRule, SubFeature } from "@/interfaces";
+import Link from "next/link";
 
 type Props = {
   className?: string;
-  pricingDetails?: Record<string, string | number | unknown>[];
+  // pricingDetails?: Record<string, string | number | unknown>[];
+  pricingDetails?: CommonPricingPlan[];
   dynamicFeatures?: boolean;
   ref?: React.Ref<HTMLDivElement | null>;
+  reportid: string;
 };
 
-type PlanFeatures = {
-  AddOnCategoryTitle: string;
-  addon_subcategories: unknown[];
-};
+// type PlanFeatures = {
+//   AddOnCategoryTitle: string;
+//   addon_subcategories: unknown[];
+// };
+
+type PlanFeaturesV2 = PlanRule[];
 
 type FeaturesProps = {
-  // openIndex: number | null;
-  // setOpenIndex: React.Dispatch<SetStateAction<number | null>>;
+  openIndex: number | null;
+  setOpenIndex: React.Dispatch<React.SetStateAction<number | null>>;
   card: Record<string, unknown>;
 };
 
-function Features({ card }: FeaturesProps) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+// Function to check if a subfeature has children or subfeatures
+const hasSubFeatures = (subfeature: SubFeature) => {
+  return (
+    subfeature.mrr_key_sub_childfeatures &&
+    subfeature.mrr_key_sub_childfeatures.length > 0
+  );
+};
+
+function SubFeatures({ subFeatures }: { subFeatures: SubFeature[] }) {
+  return (
+    <ul>
+      {subFeatures.map((subFeature, index: number) => {
+        const { title, is_assigned, mrr_key_sub_childfeatures } = subFeature;
+        return (
+          <li key={index} className={`mb-1 flex items-center gap-2 ml-4`}>
+            {/* <span className="w-1 h-1 bg-black-1"></span> */}
+            <span className={`flex-1 ${!is_assigned && "text-trend-down"}`}>
+              {title}
+            </span>
+            {hasSubFeatures(subFeature) && (
+              <SubFeatures subFeatures={mrr_key_sub_childfeatures || []} />
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function FeaturesV2({ card, openIndex, setOpenIndex }: FeaturesProps) {
+  // const [openIndex, setOpenIndex] = useState<number | null>(null);
   return (
     <ul className="space-y-2 px-4 py-4 xl:p-6 xl:w-full">
-      {(card.planFeatures as PlanFeatures[]).map((feature, idx) => {
-        const { AddOnCategoryTitle: label, addon_subcategories: description } =
-          feature;
-        // const isIncluded = (card.planFeatures as PlanFeatures[]).some(
-        //   (c) => c.AddOnCategoryTitle === label
-        // );
+      {(card.planFeatures as PlanFeaturesV2).map((feature, idx) => {
+        const {
+          title: label,
+          mrr_key_subfeatures: description,
+          is_assigned,
+        } = feature;
+        const isIncluded = is_assigned;
         const hasChildItems = description.length > 0;
+
+        if (label === "Global Market Snapshot") {
+          console.log(card.name, is_assigned, "vcdr");
+        }
+
         return (
           <li
             key={idx}
@@ -44,7 +86,7 @@ function Features({ card }: FeaturesProps) {
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 xl:gap-6">
-                {true ? (
+                {isIncluded ? (
                   <Icon
                     name="tick"
                     className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-green-1 rounded-full"
@@ -75,14 +117,25 @@ function Features({ card }: FeaturesProps) {
               <div className="mt-2 text-sm text-black-2">
                 <ul>
                   {Array.isArray(description) ? (
-                    (description as { Title: string }[]).map(
+                    (description as SubFeature[]).map(
                       (desc, descIdx: number) => (
                         <li
                           key={descIdx}
-                          className="mb-1 flex items-center gap-2 ml-5 lg:ml-10"
+                          className="mb-1 flex flex-col gap-2 ml-5 lg:ml-10"
                         >
-                          <span className="w-1 h-1 bg-black-1"></span>
-                          <span className="flex-1">{desc?.Title}</span>
+                          <div className="flex items-center gap-2">
+                            <span className="w-1 h-1 bg-black-1"></span>
+                            <span
+                              className={`flex-1 ${
+                                !desc.is_assigned && "text-trend-down"
+                              }`}
+                            >
+                              {desc.title}
+                            </span>
+                          </div>
+                          <SubFeatures
+                            subFeatures={desc.mrr_key_sub_childfeatures || []}
+                          />
                         </li>
                       )
                     )
@@ -104,38 +157,35 @@ export default function MCRReportPricingDetails({
   pricingDetails,
   dynamicFeatures = true,
   ref = null,
+  reportid,
 }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const pricingToCardsType = pricingDetails?.map((item) => ({
-    id: item.LicenseId,
-    name: item.Name,
-    price: item.ClusterPrice,
-    oldPrice: item.StrikePrice,
-    discount: item.DiscountPercent,
-    planFeatures: item.plan_roule,
-  }));
+  console.log(pricingDetails, "mcrcard");
+  const isPricingDataValid = isArrayValidAndNotEmpty(pricingDetails);
 
-  const modifiedCardData = cardData.map((card) => {
-    const pricingInfo = pricingToCardsType?.find(
-      (c) => String(c.name).toLowerCase() === card.name.toLowerCase()
-    );
-    return pricingInfo
-      ? {
+  const pricingToCardsType = isPricingDataValid
+    ? pricingDetails.map((item) => ({
+        id: item.LicenseId,
+        lid: item.LicenseId,
+        cid: item.ClusterId,
+        name: item.Name,
+        price: item.ClusterPrice,
+        oldPrice: item.StrikePrice,
+        discount: item.DiscountPercent,
+        // planFeatures: item.plan_roule,
+        planFeatures: item.plan_rule,
+      }))
+    : [];
+
+  const modifiedCardDataV2 = isPricingDataValid
+    ? pricingToCardsType.map((card) => {
+        return {
           ...card,
-          price: `$${pricingInfo.price}`,
-          oldPrice: Number(pricingInfo.oldPrice)
-            ? `$${pricingInfo.oldPrice}`
-            : undefined,
-          discount: Number(pricingInfo.discount)
-            ? `${pricingInfo.discount} OFF`
-            : undefined,
-          planFeatures: pricingInfo.planFeatures,
-        }
-      : card;
-  });
-
-  // console.log("pricingToCardsType", modifiedCardData);
+          badge: card.name.toLowerCase() === "premium" ? "Most Popular" : "",
+        };
+      })
+    : [];
 
   return (
     <>
@@ -191,141 +241,72 @@ export default function MCRReportPricingDetails({
             </div>
 
             <div className="grid lg:grid-cols-3 gap-4 md:gap-8 lg:gap-6 mob-md:gap-6 lg:max-w-6xl md:max-w-[39rem] md:mx-auto">
-              {modifiedCardData.map((card, i) => (
-                <div
-                  key={i}
-                  className={`relative rounded-xl bg-gray-1 ${
-                    card.name === "Premium"
-                      ? "border border-black-i shadow-prem"
-                      : "bg-gray-1"
-                  }`}
-                >
+              {isPricingDataValid &&
+                modifiedCardDataV2.map((card, i: number) => (
                   <div
-                    className={`p-4 xl:p-6 pt-10 rounded-t-xl ${
+                    key={i}
+                    className={`relative rounded-xl bg-gray-1 ${
                       card.name === "Premium"
-                        ? "prem-card-header text-white"
-                        : "text-neutral-800"
+                        ? "border border-black-i shadow-prem"
+                        : "bg-gray-1"
                     }`}
                   >
-                    {card.badge && (
-                      <div className="absolute -top-3 md:-top-6 left-4 bg-yellow-1 text-black-1 p-1.5 xl:px-3 xl:py-2 rounded-lg">
-                        {card.badge}
-                      </div>
-                    )}
-                    {card.discount && (
-                      <div className="absolute top-2 right-2 bg-trend-down text-white text-sm px-2 xl:px-4 py-2 rounded-lg">
-                        {card.discount}
-                      </div>
-                    )}
-                    <h3 className="text-left text-2xl font-semibold mb-4">
-                      {card.name}
-                    </h3>
-                    <div className="flex gap-4 md:mb-4 xl:mb-6">
-                      {card.oldPrice && (
-                        <p className="text-trend-down text-left text-lg lg:text-2xl line-through">
-                          {card.oldPrice}
-                        </p>
-                      )}
-                      <p className="text-left text-2xl lg:text-3xl font-semibold">
-                        {card.price}
-                      </p>
-                    </div>
-                    {false && (
-                      <p
-                        className={`text-left text-sm mb-4 ${
-                          card.name === "Premium"
-                            ? "text-white"
-                            : "text-black-1"
-                        } ${
-                          card.expires
-                            ? "opacity-100"
-                            : "opacity-0 hidden lg:block"
-                        }`}
-                      >
-                        Offer Expires on: {card.expires}
-                      </p>
-                    )}
-                    <button
-                      className={`block w-full ${
-                        true ? "mt-4" : ""
-                      } px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
+                    <div
+                      className={`p-4 xl:p-6 pt-10 rounded-t-xl ${
                         card.name === "Premium"
-                          ? "shadow-prem-btn"
-                          : "border-purple-1"
+                          ? "prem-card-header text-white"
+                          : "text-neutral-800"
                       }`}
                     >
-                      BUY NOW
-                    </button>
+                      {card.badge && (
+                        <div className="absolute -top-3 md:-top-6 left-4 bg-yellow-1 text-black-1 p-1.5 xl:px-3 xl:py-2 rounded-lg">
+                          {card.badge}
+                        </div>
+                      )}
+                      {card.discount && (
+                        <div className="absolute top-2 right-2 bg-trend-down text-white text-sm px-2 xl:px-4 py-2 rounded-lg">
+                          {card.discount} OFF
+                        </div>
+                      )}
+                      <h3 className="text-left text-2xl font-semibold mb-4">
+                        {card.name}
+                      </h3>
+                      <div className="flex gap-4 md:mb-4 xl:mb-6">
+                        {card.oldPrice && (
+                          <p className="text-trend-down text-left text-lg lg:text-2xl line-through">
+                            {card.oldPrice}
+                          </p>
+                        )}
+                        <p className="text-left text-2xl lg:text-3xl font-semibold">
+                          {card.price}
+                        </p>
+                      </div>
+                      <Link
+                        href={{
+                          pathname: "/purchase/buymrrreport",
+                          query: { reportid, licenseid: card.lid },
+                        }}
+                        className={`block text-center w-full ${
+                          true ? "mt-4" : ""
+                        } px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
+                          card.name === "Premium"
+                            ? "shadow-prem-btn"
+                            : "border-purple-1"
+                        }`}
+                      >
+                        BUY NOW
+                      </Link>
+                    </div>
+
+                    {dynamicFeatures && (
+                      <FeaturesV2
+                        card={card}
+                        openIndex={openIndex}
+                        setOpenIndex={setOpenIndex}
+                      />
+                    )}
                   </div>
-
-                  {dynamicFeatures && <Features card={card} />}
-
-                  {!dynamicFeatures && (
-                    <ul className="space-y-2 px-4 py-4 xl:p-6 xl:w-full">
-                      {features.map((feature, idx) => (
-                        <li
-                          key={idx}
-                          className="pb-2 cursor-pointer"
-                          onClick={() =>
-                            setOpenIndex(openIndex === idx ? null : idx)
-                          }
-                        >
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2 xl:gap-6">
-                              {card.features[idx].isIncluded ? (
-                                <Icon
-                                  name="tick"
-                                  className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-green-1 rounded-full"
-                                />
-                              ) : (
-                                <Icon
-                                  name="cross"
-                                  className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-trend-down rounded-full"
-                                />
-                              )}
-                              <span className="text-blue-1">{feature}</span>
-                            </div>
-                            <span className="text-gray-500 lg:text-xl flex self-start">
-                              {/* {openIndex === idx ? "-" : "+"} */}
-                              <Icon
-                                name="circularChevronDown"
-                                className={`transition-all scale-[0.8] ${
-                                  openIndex === idx ? "rotate-180" : "rotate-0"
-                                }`}
-                              />
-                            </span>
-                          </div>
-
-                          {/* Shared Accordion Body */}
-                          {openIndex === idx && (
-                            <div className="mt-2 text-sm text-black-2">
-                              <ul>
-                                {Array.isArray(
-                                  card.features[idx]?.description
-                                ) ? (
-                                  card.features[idx].description.map(
-                                    (desc, descIdx) => (
-                                      <li
-                                        key={descIdx}
-                                        className="mb-1 flex items-center gap-2 ml-5 lg:ml-10"
-                                      >
-                                        <span className="w-1 h-1 bg-black-1"></span>
-                                        <span className="flex-1">{desc}</span>
-                                      </li>
-                                    )
-                                  )
-                                ) : (
-                                  <li>{`Details about ${feature}... (coming soon)`}</li>
-                                )}
-                              </ul>
-                            </div>
-                          )}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
+                ))}
             </div>
           </div>
         </div>
@@ -333,3 +314,105 @@ export default function MCRReportPricingDetails({
     </>
   );
 }
+
+// {!dynamicFeatures && (
+//   <ul className="space-y-2 px-4 py-4 xl:p-6 xl:w-full">
+//     {features.map((feature, idx) => (
+//       <li
+//         key={idx}
+//         className="pb-2 cursor-pointer"
+//         onClick={() =>
+//           setOpenIndex(openIndex === idx ? null : idx)
+//         }
+//       >
+//         <div className="flex items-center justify-between">
+//           <div className="flex items-center gap-2 xl:gap-6">
+//             {card.features[idx].isIncluded ? (
+//               <Icon
+//                 name="tick"
+//                 className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-green-1 rounded-full"
+//               />
+//             ) : (
+//               <Icon
+//                 name="cross"
+//                 className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-trend-down rounded-full"
+//               />
+//             )}
+//             <span className="text-blue-1">{feature}</span>
+//           </div>
+//           <span className="text-gray-500 lg:text-xl flex self-start">
+//             {/* {openIndex === idx ? "-" : "+"} */}
+//             <Icon
+//               name="circularChevronDown"
+//               className={`transition-all scale-[0.8] ${
+//                 openIndex === idx ? "rotate-180" : "rotate-0"
+//               }`}
+//             />
+//           </span>
+//         </div>
+
+//         {/* Shared Accordion Body */}
+//         {openIndex === idx && (
+//           <div className="mt-2 text-sm text-black-2">
+//             <ul>
+//               {Array.isArray(
+//                 card.features[idx]?.description
+//               ) ? (
+//                 card.features[idx].description.map(
+//                   (desc, descIdx) => (
+//                     <li
+//                       key={descIdx}
+//                       className="mb-1 flex items-center gap-2 ml-5 lg:ml-10"
+//                     >
+//                       <span className="w-1 h-1 bg-black-1"></span>
+//                       <span className="flex-1">{desc}</span>
+//                     </li>
+//                   )
+//                 )
+//               ) : (
+//                 <li>{`Details about ${feature}... (coming soon)`}</li>
+//               )}
+//             </ul>
+//           </div>
+//         )}
+//       </li>
+//     ))}
+//   </ul>
+// )}
+
+{
+  /* {false && (
+  <p
+    className={`text-left text-sm mb-4 ${
+      card.name === "Premium"
+        ? "text-white"
+        : "text-black-1"
+    } ${
+      card.expires
+        ? "opacity-100"
+        : "opacity-0 hidden lg:block"
+    }`}
+  >
+    Offer Expires on: {card.expires}
+  </p>
+)} */
+}
+
+// const modifiedCardData = cardData.map((card) => {
+//   const pricingInfo = pricingToCardsType?.find(
+//     (c) => String(c.name).toLowerCase() === card.name.toLowerCase()
+//   );
+//   return pricingInfo
+//     ? {
+//         ...card,
+//         price: `$${pricingInfo.price}`,
+//         oldPrice: Number(pricingInfo.oldPrice)
+//           ? `$${pricingInfo.oldPrice}`
+//           : undefined,
+//         discount: Number(pricingInfo.discount)
+//           ? `${pricingInfo.discount} OFF`
+//           : undefined,
+//         planFeatures: pricingInfo.planFeatures,
+//       }
+//     : card;
+// });

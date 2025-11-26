@@ -334,6 +334,32 @@ export interface Career_Opportunity {
 
 export interface PageProps {
   params: Promise<{ slug: string }>;
-  searchParams:  Promise<Record<string, string | string[] | undefined>>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
+export interface SubFeature {
+  id: string;
+  title: string;
+  is_assigned: boolean;
+  mrr_key_sub_childfeatures?: SubFeature[];
+}
+
+export interface PlanRule {
+  id: string;
+  title: string;
+  is_assigned: boolean;
+  mrr_key_subfeatures: SubFeature[];
+}
+
+export interface CommonPricingPlan {
+  mappingId: string;
+  LicenseId: string;
+  ClusterId: string;
+  ClusterPrice: number;
+  StrikePrice: number;
+  DiscountPercent: number;
+  Name: string;
+  Description: string; // HTML content or plain text
+  TermAndConditions?: string | null;
+  plan_rule: PlanRule[];
+}

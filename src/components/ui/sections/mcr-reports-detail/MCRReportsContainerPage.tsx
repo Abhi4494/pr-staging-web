@@ -14,6 +14,7 @@ import ErrorSec from "@/app/error-404/page";
 import KeyInsightsReports from "./KeyInsightsReports";
 import ReportFAQ from "../../common/ReportFAQ";
 import RenderPopUp from "../../common/popups";
+import { CommonPricingPlan } from "@/interfaces";
 
 type Props = {
   id: string;
@@ -23,7 +24,7 @@ type Props = {
   bannerData: Record<string, unknown>;
   tabsData: SectionLink[];
   reportSummary: TrustedHTML;
-  pricingData?: Record<string, unknown>[];
+  pricingData?: CommonPricingPlan[];
   similarReports?: Record<string, string>[];
   slug: string;
   tocContent: TrustedHTML;
@@ -180,8 +181,10 @@ function MCRReportsContainer({
               <div className="w-full col-span-12 lg:col-span-4 xl:col-span-3">
                 {isValidPricingData && (
                   <MCRPricingCard
+                  reportid={id}
                     pricingDetails={
-                      pricingData as Record<string, string | number>[]
+                      // pricingData as Record<string, string | number>[]
+                      pricingData
                     }
                     displayPayementMethods={activeTabPath !== "request-sample"}
                   >
@@ -217,7 +220,9 @@ function MCRReportsContainer({
         {isValidPricingData && (
           <MCRReportPricingDetails
             ref={pricingSectionRef as React.Ref<HTMLDivElement>}
-            pricingDetails={pricingData as Record<string, string | number>[]}
+            // pricingDetails={pricingData as Record<string, string | number>[]}
+            reportid={id}
+            pricingDetails={pricingData}
           />
         )}
         <OrderReport ref={howToOrderReportRef as React.Ref<HTMLDivElement>} />

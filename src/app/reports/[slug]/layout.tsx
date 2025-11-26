@@ -69,9 +69,13 @@ export default async function MCRReportDetailLayout({
     BreadCrumb: breadCrumb,
     KeyQuestion: reportSummaryfaqs,
     TableData: reportSummarytableData,
+    ClusterId: cId,
   } = data;
 
-  const pricingResponse = await fetchPostPricingDetails({ price_type: "MRR" });
+  const pricingResponse = await fetchPostPricingDetails({
+    price_type: "MRR",
+    ClusterId: cId || "",
+  });
   const pricingData = Array.isArray(pricingResponse) ? pricingResponse : [];
 
   const tocResponse = await fetchMCRReportTOC(body);
