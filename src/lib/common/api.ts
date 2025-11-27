@@ -164,3 +164,39 @@ export async function fetchRedirectUrl(name?: string) {
     return null;
   }
 }
+
+export async function fetchPostPricingDetailsV2(
+  body?: Record<string, string | number | boolean>,
+  params?: Record<string, string | number>
+) {
+  try {
+    const response = await prLocalClientApi.post(
+      "master/price-section",
+      { ...body },
+      {
+        params: {
+          ...params,
+        },
+      }
+    );
+
+    const errorCases =
+      response.status === 200 &&
+      response.data !== undefined &&
+      response.data.data !== undefined &&
+      Array.isArray(response.data.data) &&
+      response.data.data.length !== 0;
+
+    if (errorCases) {
+      return response.data;
+    }
+
+    // If status is not 200 or data is undefined
+    console.error("No data found or invalid response status:", response.status);
+    return null;
+  } catch (err) {
+    // Log other errors
+    console.error("Error fetching Categories: ", err);
+    return null;
+  }
+}

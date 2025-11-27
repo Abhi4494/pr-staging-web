@@ -5,6 +5,7 @@ import {
   Option,
   PCR_API_PRODUCT_TYPE,
   REF,
+  SetState,
 } from "@/types";
 import React, { SyntheticEvent } from "react";
 import { toast, ToastClassName, ToastIcon } from "react-toastify";
@@ -549,3 +550,45 @@ export function formatDate(dateString: string): string {
     day: "numeric",
   });
 }
+
+export function arrayToMap<T, K extends keyof T>(
+  array: T[],
+  key: K
+): Map<T[K], T> {
+  return new Map(array.map((item) => [item[key], item]));
+}
+
+export function calculatePercentage(amount: number, percent: number): number {
+  return (amount * percent) / 100;
+}
+
+export function subtract(a: number, b: number): number {
+  return Math.abs(a - b);
+}
+
+export const handleCaptchaRefresh = (
+  delay: number = 500,
+  setCaptcha: SetState<string>,
+  fn?: SetState<boolean>
+) => {
+  const captcha = generateCaptchaToken();
+  fn?.(true);
+  setTimeout(() => {
+    setCaptcha(captcha);
+    fn?.(false);
+  }, delay);
+};
+
+export function areAllFieldsFilled(obj: Record<string, unknown>): boolean {
+  // Iterate through the object and check if any field is empty
+  return Object.values(obj).every(value => value !== null && value !== undefined && value !== "");
+}
+
+export function areKeysFilled(obj: Record<string, unknown>, keys: string[]): boolean {
+  // Iterate through the provided keys and check if their values are not empty
+  return keys.every(key => {
+    const value = obj[key];
+    return value !== null && value !== undefined && value !== "";
+  });
+}
+

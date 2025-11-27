@@ -1,7 +1,15 @@
 import CheckoutForm from "@/components/ui/sections/purchase/CheckoutForm";
-import { BuyMrrReport, PageProps } from "@/interfaces";
+import {
+  BuyMrrReport,
+  CommonPricingPlan,
+  PageProps,
+  UserLicenseData,
+} from "@/interfaces";
+import {
+  fetchPostPricingDetailsV2,
+} from "@/lib/common/api";
 import { fetchBuyMrrReport } from "@/lib/purchase/api";
-import { cnotout } from "@/utils/helpers";
+import { cnotout, isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import React from "react";
 
@@ -14,16 +22,44 @@ async function PaymentPage(props: PageProps) {
     ReportId: reportId as string,
   };
 
-  const response = await fetchBuyMrrReport(body);
-  if (!response) {
+  const reportresponse = await fetchBuyMrrReport(body);
+
+  if (!reportresponse) {
     notFound();
   }
 
-  const data :BuyMrrReport =  response.data;
+  const data: BuyMrrReport = reportresponse.data;
+
+  const priceBody = {
+    price_type: "MRR",
+    ClusterId: data.ClusterId,
+  };
+  const pricingResponse = await fetchPostPricingDetailsV2(priceBody);
+  if (
+    pricingResponse.statusCode !== 200 ||
+    pricingResponse.data === undefined
+  ) {
+    notFound();
+  }
+  const pricingData: CommonPricingPlan[] = isArrayValidAndNotEmpty(
+    pricingResponse.data
+  )
+    ? pricingResponse.data
+    : [];
+  const userLicenseData: UserLicenseData[] = isArrayValidAndNotEmpty(
+    pricingResponse.user_license_data
+  )
+    ? pricingResponse.user_license_data
+    : [];
 
   return (
     <>
-      <CheckoutForm {...data} />
+      <CheckoutForm
+        {...data}
+        lId={lId as string}
+        priceData={pricingData}
+        userLicenseData={userLicenseData}
+      />
     </>
   );
 }

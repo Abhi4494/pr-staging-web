@@ -367,8 +367,16 @@ export interface CommonPricingPlan {
 export interface BuyMrrReport {
   ReportId: string;
   Title: string;
+  ShortTitle: string;
   Url: string;
   Image: string;
   ImageAltTag: string;
   ClusterId: string;
+}
+
+export interface UserLicenseData {
+  id: string;
+  name: string;
+  no_of_user: number | "Unlimited";
+  price: number;
 }
