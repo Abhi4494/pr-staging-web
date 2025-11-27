@@ -60,10 +60,10 @@ const CheckoutForm = (props: Props) => {
   const [selectedFormat, setSelectedFormat] = useState("Printable Format No");
 
   const initialFormFields = {
-    name: "john",
-    email: "john@gmail.com",
-    mobile: "9999555410",
-    company_name: "Imarc",
+    name: "",
+    email: "",
+    mobile: "",
+    company_name: "",
     ReportId: ReportId || "",
     LicenseId: lId || "",
     ClusterId: ClusterId || "",
