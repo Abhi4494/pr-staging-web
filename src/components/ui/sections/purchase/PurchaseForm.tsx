@@ -303,17 +303,9 @@ function PurchaseForm(props: Props) {
         <div className="flex justify-between flex-wrap lg:flex-nowrap items-center">
           <div
             className="flex items-center gap-2"
-            // onClick={() => {
-            //   if (captchaInputRef && captchaInputRef.current) {
-            //     captchaInputRef.current.focus();
-            //   }
-            // }}
           >
             <span
-              //   type="text"
-              //   value={captcha}
-              //   readOnly
-              className="px-4 py-2 rounded border border-dotted border-gray-4 bg-white text-center w-[120px]"
+              className="px-4 py-2 rounded border border-dotted border-gray-4 bg-white text-center w-[120px] select-none"
             >
               {spin ? (
                 <LoaderV6 className="justify-center" dotBG="bg-gray-6" />
