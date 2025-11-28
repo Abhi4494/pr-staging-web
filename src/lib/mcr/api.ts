@@ -23,6 +23,32 @@ export async function fetchMCRReportsList(
   }
 }
 
+export async function fetchMCRReportCommonDetails(
+  body?: ApiBody,
+  params?: ApiParams
+) {
+  try {
+    const response = await prLocalClientApi.post(
+      `report/mrr/report-details`,
+      body,
+      {
+        params: {
+          ...params,
+        },
+      }
+    );
+
+    if (response.status === 200 && !!response.data) {
+      return response.data;
+    }else{
+      return null
+    }
+  } catch (err) {
+    console.log(err);
+    return null;
+  }
+}
+
 export async function fetchMCRReportSummary(
   body?: ApiBody,
   params?: ApiParams
