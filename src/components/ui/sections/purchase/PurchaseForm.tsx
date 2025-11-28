@@ -200,9 +200,9 @@ function PurchaseForm(props: Props) {
   return (
     <form
       //   onSubmit={handleSubmit}
-      className="flex flex-col border p-4 rounded-md border-gray-4 gap-7"
+      className="flex flex-col border p-4 rounded-md border-gray-4 gap-7 @container"
     >
-      <div>
+      <div className="relative">
         <label htmlFor="name" className="block text-black-2 text-base mb-1">
           Full Name
         </label>
@@ -216,10 +216,10 @@ function PurchaseForm(props: Props) {
           onChange={handleChange}
           required
         />
-        {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
+        {errors.name && <p className="text-red-500 text-sm absolute top-full">{errors.name}</p>}
       </div>
 
-      <div>
+      <div className="relative">
         <label htmlFor="email" className="block text-black-2 text-base mb-1">
           Email
         </label>
@@ -233,14 +233,14 @@ function PurchaseForm(props: Props) {
           onChange={handleChange}
           required
         />
-        {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+        {errors.email && <p className="text-red-500 text-sm absolute top-full">{errors.email}</p>}
       </div>
 
-      <div ref={mobileContainerRef}>
+      <div ref={mobileContainerRef} className="relative">
         <label htmlFor="mobile" className="block text-black-2 text-base mb-1">
           Phone number
         </label>
-        <div className="flex gap-3 relative">
+        <div className="flex gap-3 relative flex-wrap @md:flex-nowrap">
           {/* Custom Country Code Dropdown */}
           <div className="relative">
             <button
@@ -252,6 +252,7 @@ function PurchaseForm(props: Props) {
                 src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${selectedCountryData?.iso2.toLowerCase()}.svg`}
                 alt={selectedCountryData?.name || ""}
                 style={{ width: "40px", height: "15px", marginRight: "8px" }}
+                customClassName="w-5"
               />
               <span className="chevron-down w-5">
                 {isDropdownOpen ? (
@@ -319,11 +320,11 @@ function PurchaseForm(props: Props) {
           )}
         </div>
         {errors.mobile && (
-          <p className="text-red-500 text-sm">{errors.mobile}</p>
+          <p className="text-red-500 text-sm mob-xs:text-xs truncate absolute top-full">{errors.mobile}</p>
         )}
       </div>
 
-      <div>
+      <div className="relative">
         <label htmlFor="company" className="block text-black-2 text-base mb-1">
           Company Name
         </label>
@@ -338,15 +339,15 @@ function PurchaseForm(props: Props) {
           required
         />
         {errors.company_name && (
-          <p className="text-red-500 text-sm">{errors.company_name}</p>
+          <p className="text-red-500 text-sm absolute top-full">{errors.company_name}</p>
         )}
       </div>
 
-      <div ref={captchaContainerRef}>
+      <div ref={captchaContainerRef} className="relative">
         <label htmlFor="captcha" className="block text-black-2 text-base mb-1">
           Enter Captcha
         </label>
-        <div className="flex justify-between flex-wrap lg:flex-nowrap items-center">
+        <div className="flex justify-between gap-2 flex-wrap @md:flex-nowrap items-center">
           <div className="flex items-center gap-2">
             <span className="px-4 py-2 rounded border border-dotted border-gray-4 bg-white text-center w-[120px] select-none">
               {spin ? (
@@ -364,7 +365,7 @@ function PurchaseForm(props: Props) {
             </button>
           </div>
 
-          <div className="relative flex bg-gray-1 flex-row items-center gap-2 rounded-md border border-gray-4 mt-3 xl:mt-0 lg:mt-3">
+          <div className="relative flex w-full bg-gray-1 flex-row items-center gap-2 rounded-md border border-gray-4 mt-3 @md:mt-0">
             <input
               ref={captchaInputRef}
               id="captcha"
@@ -373,13 +374,13 @@ function PurchaseForm(props: Props) {
               value={formFields.captcha}
               placeholder="Enter captcha"
               onChange={handleChange}
-              className="w-28 pl-1 text-center"
+              className="w-full mob-sm:w-full pl-1 text-left"
             />
             <div className="text-gray-2">|</div>
             <button
               type="button"
               disabled={captchVerified}
-              className={`text-blue-1 bg-transparent font-medium px-2 py-2 ml-2 rounded text-base border-r border-gray-4 disabled:bg-gray-400 disabled:opacity-55`}
+              className={`text-blue-1 ml-aut bg-transparent font-medium px-2 py-2 rounded text-base border-r border-gray-4 disabled:bg-gray-400 disabled:opacity-55`}
               onClick={handleCaptchaVerification}
             >
               Verify
@@ -387,7 +388,7 @@ function PurchaseForm(props: Props) {
           </div>
         </div>
         {errors.captcha && (
-          <p className="text-red-500 text-sm">{errors.captcha}</p>
+          <p className="text-red-500 text-sm absolute top-full">{errors.captcha}</p>
         )}
       </div>
     </form>

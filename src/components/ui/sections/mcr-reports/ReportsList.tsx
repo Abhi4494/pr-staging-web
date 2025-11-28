@@ -48,6 +48,7 @@ function MCRReportsList({ className, style, reportList }: Props) {
             return (
               <Link
                 key={report.id}
+                prefetch={true}
                 href={`/reports/${report.url}`}
                 className="p-4 bg-white rounded-lg overflow-hidden hover:shadow-lg transition flex flex-col"
                 style={reportBoxShadow}
