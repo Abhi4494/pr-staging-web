@@ -119,7 +119,7 @@ function PurchaseForm(props: Props) {
 
     if (!isAllAboveFieldsFilled) {
       handleNotify({
-        type: "info",
+        type: "error",
         message: "Please fill all above input fields first.",
       });
       handleCaptchaRefresh(500, setCaptcha, setSpin);
@@ -128,7 +128,7 @@ function PurchaseForm(props: Props) {
 
     if (formFields["captcha"] === "") {
       handleNotify({
-        type: "info",
+        type: "error",
         message: "Please enter captcha as shown",
       });
       handleCaptchaRefresh(500, setCaptcha, setSpin);

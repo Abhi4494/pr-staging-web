@@ -120,7 +120,7 @@ const CheckoutForm = (props: Props) => {
   ).toFixed(2);
 
   const subTotal = Number(
-    priceAfterDiscount + Number(selectedLicense?.price || 0)
+    Number(priceAfterDiscount) + Number(selectedLicense?.price || 0)
   ).toFixed(2);
 
   const discount = subtract(
@@ -164,7 +164,7 @@ const CheckoutForm = (props: Props) => {
     if (isValid) {
       if (!captchVerified) {
         handleNotify({
-          type: "info",
+          type: "error",
           message:
             "Please Enter & verify captcha as shown & then proceed with the payment",
         });
@@ -458,7 +458,7 @@ const CheckoutForm = (props: Props) => {
               </div>
               <button
                 onClick={handleProceed}
-                disabled={submitting}
+                disabled={submitting || !captchVerified}
                 className={`w-full mt-4 py-3 bg-purple-3 hover:bg-purple-4 text-white rounded-md text-lg font-normal flex items-center justify-center gap-2 transition ${
                   submitting ? "animate-pulse " : ""
                 } disabled:bg-gray-400`}
