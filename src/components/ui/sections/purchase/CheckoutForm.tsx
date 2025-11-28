@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ChevronDown, Calculator, Tag, Lock, ChevronUp } from "lucide-react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -172,21 +172,24 @@ const CheckoutForm = (props: Props) => {
     } else {
       handleNotify({
         type: "error",
-        message:
-          "Some error occurred with form details!!! Please try again.",
+        message: "Some error occurred with form details!!! Please try again.",
       });
       console.log("Error Submitting Form", formErrors);
     }
   };
+
+  useEffect(() => {
+    if (selectedPlan) setSelectedLicense(defaultUserLicenseData);
+  }, [selectedPlan]);
 
   const slides = Array.from({ length: 12 }, (_, i) => logos[i % 4]);
 
   return (
     <section className={`stn-pad-x py-6 md:py-12 mb-0 ${planGradient}`}>
       <div className="bg-white rounded-xl">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 px-6 bg-white rounded-xl items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 px-6 mob-sm:px-3 bg-white rounded-xl items-stretch">
           {/* Left Form */}
-          <div className="col-span-12 md:col-span-5 h-full">
+          <div className="col-span-12 lg:col-span-5 h-full">
             <div className="py-6 h-full flex flex-col">
               <h2 className="text-lg main-inter md:text-xl font-medium mb-2">
                 Enter Details
@@ -215,27 +218,34 @@ const CheckoutForm = (props: Props) => {
           </div>
 
           {/* Right Order Summary */}
-          <div className="col-span-12 md:col-span-7 h-full transition-all duration-300 py-6 flex flex-col">
+          <div className="col-span-12 lg:col-span-7 h-full transition-all duration-300 py-6 flex flex-col">
             <h2 className="text-lg main-inter md:text-xl font-medium mb-2">
               Order Summary
             </h2>
-            <div className="flex items-center md:item-start gap-3 rounded-md p-3 border border-gray-4 mb-2">
+            <div className="flex items-center md:item-start gap-3 rounded-md p-4 border border-gray-4 mb-2 @container">
               <Image
                 src="/report-sec-img.webp"
                 alt="Book"
                 width={100}
                 height={50}
-                className="rounded mr-3"
+                className="rounded mr-3 hidden @sm:block"
               />
               <div className="flex-1">
                 <div className="flex items-center flex-col md:flex-row justify-between gap-4 wrap">
-                  <div className="font-medium text-base leading-relaxed">
+                  <div className="font-medium text-base leading-relaxed flex">
+                    <Image
+                      src="/report-sec-img.webp"
+                      alt="Book"
+                      width={100}
+                      height={50}
+                      className="rounded mr-3 block @sm:hidden mob-xs:w-10 @sm:w-auto h-auto object-contain object-top-left"
+                    />
                     {/* Isopropyl Alcohol Production from Acetone from Heavy Oils */}
                     {ShortTitle}
                   </div>
 
                   {/* Plan Dropdown */}
-                  <div className="relative flex-shrink-0">
+                  <div className="relative flex-shrink-0 self-end md:self-center">
                     <button
                       onClick={() => {
                         setPlanOpen(!planOpen);
@@ -285,7 +295,7 @@ const CheckoutForm = (props: Props) => {
                   </div>
                 </div>
 
-                <div className="flex justify-between flex-col md:flex-row items-center my-4 wrap">
+                <div className="flex justify-between flex-col @sm:flex-row md:flex-row @sm:items-center my-4 wrap">
                   {/* <div className="text-base text-black-2">Quantity: 1 user</div> */}
                   <div className="text-base text-black-2">
                     Quantity: {selectedLicense?.no_of_user} user
@@ -304,13 +314,13 @@ const CheckoutForm = (props: Props) => {
               </div>
             </div>
 
-            <div className="rounded-md p-4 border border-gray-4">
+            <div className="rounded-md p-4 border border-gray-4 xl:mt-auto flex-grow flex flex-col justify-between">
               {/* License Dropdown */}
               <div className="mb-2">
                 <div className="flex relative justify-between items-center mb-3">
                   <button
                     onClick={() => setLicenseOpen(!licenseOpen)}
-                    className="relative flex items-center bg-white px-3 py-2 rounded border border-gray-4  text-base min-w-[200px] justify-between"
+                    className="relative flex items-center bg-white px-3 py-2 rounded border border-gray-4  text-base @sm:min-w-[200px] justify-between"
                   >
                     <span
                       className={
@@ -358,7 +368,7 @@ const CheckoutForm = (props: Props) => {
                 </div>
 
                 {/* Print Format Dropdown */}
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-center hidden">
                   <button
                     onClick={() => setFormatOpen(!formatOpen)}
                     className="relative flex items-center bg-white px-3 py-2 rounded border border-gray-4  text-base  min-w-[200px] justify-between"
@@ -429,7 +439,7 @@ const CheckoutForm = (props: Props) => {
               {/* Final Price and Proceed */}
               <div className="mt-3 flex justify-between items-center text-lg font-semibold">
                 <span>Final Price</span>
-                <span className="text-2xl text-black font-semibold">
+                <span className="text-2xl mob-sm:text-lg text-black font-semibold">
                   USD {subTotal}
                 </span>
               </div>
@@ -580,30 +590,79 @@ export default CheckoutForm;
             </form> */
 }
 
-    // // Validate Name
-    // if (!formFields.name) {
-    //   validationErrors.name = "Full Name is required.";
-    //   isValid = false;
-    // }
+// // Validate Name
+// if (!formFields.name) {
+//   validationErrors.name = "Full Name is required.";
+//   isValid = false;
+// }
 
-    // // Validate Email
-    // const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-    // if (!formFields.email || !emailPattern.test(formFields.email)) {
-    //   validationErrors.email = "Please enter a valid email.";
-    //   isValid = false;
-    // }
+// // Validate Email
+// const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+// if (!formFields.email || !emailPattern.test(formFields.email)) {
+//   validationErrors.email = "Please enter a valid email.";
+//   isValid = false;
+// }
 
-    // // Validate Phone
-    // const phonePattern = /^[0-9]{10}$/;
-    // if (!formFields.mobile || !phonePattern.test(formFields.mobile)) {
-    //   validationErrors.mobile = "Please enter a valid 10-digit phone number.";
-    //   isValid = false;
-    // }
+// // Validate Phone
+// const phonePattern = /^[0-9]{10}$/;
+// if (!formFields.mobile || !phonePattern.test(formFields.mobile)) {
+//   validationErrors.mobile = "Please enter a valid 10-digit phone number.";
+//   isValid = false;
+// }
 
-    // // Validate Name
-    // if (!formFields.company_name) {
-    //   validationErrors.company_name = "Company name is required.";
-    //   isValid = false;
-    // }
+// // Validate Name
+// if (!formFields.company_name) {
+//   validationErrors.company_name = "Company name is required.";
+//   isValid = false;
+// }
 
-    // setFormErrors(validationErrors);
+// setFormErrors(validationErrors);
+
+{
+  /* <button
+  onClick={() => {
+    setPlanOpen(!planOpen);
+  }}
+  className={`px-3 py-1.5 rounded text-white  border border-gray-4 text-base  flex items-center justify-between w-[120px] ${planGradient}`}
+>
+  <span
+    className={
+      selectedPlan?.Name === "" ? "" : "text-white"
+    }
+  >
+    {selectedPlan?.Name}
+  </span>
+  {!planOpen ? (
+    <ChevronDown className="ml-2 w-5 h-5 text-white" />
+  ) : (
+    <ChevronUp className="ml-2 w-5 h-5 text-white" />
+  )}
+</button>
+{planOpen && (
+  <div className="absolute w-full right-0 mt-2 w-32 bg-white shadow-lg rounded z-10  border border-gray-4">
+    {priceData.map((option) => (
+      <div
+        key={option.LicenseId}
+        onClick={() => {
+          setSelectedPlan(option);
+          setFormFields((prev) => {
+            return {
+              ...prev,
+              LicenseId: option.LicenseId,
+              mappingId: option.mappingId,
+            };
+          });
+          setPlanOpen(false);
+        }}
+        className={`px-4 py-2 hover:bg-gray-1 border-b border-gray-4 cursor-pointer text-sm ${
+          selectedPlan?.Name === option.Name
+            ? "text-purple-1 border-b bg-gray-1"
+            : "text-black"
+        }`}
+      >
+        {option.Name}
+      </div>
+    ))}
+  </div>
+)} */
+}
