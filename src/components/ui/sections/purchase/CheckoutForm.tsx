@@ -130,36 +130,8 @@ const CheckoutForm = (props: Props) => {
 
   // Handle form submission
   const handleProceed = async () => {
-    const validationErrors = initialFormErrors;
-    let isValid = true;
-
-    // Validate Name
-    if (!formFields.name) {
-      validationErrors.name = "Full Name is required.";
-      isValid = false;
-    }
-
-    // Validate Email
-    const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-    if (!formFields.email || !emailPattern.test(formFields.email)) {
-      validationErrors.email = "Please enter a valid email.";
-      isValid = false;
-    }
-
-    // Validate Phone
-    const phonePattern = /^[0-9]{10}$/;
-    if (!formFields.mobile || !phonePattern.test(formFields.mobile)) {
-      validationErrors.mobile = "Please enter a valid 10-digit phone number.";
-      isValid = false;
-    }
-
-    // Validate Name
-    if (!formFields.company_name) {
-      validationErrors.company_name = "Company name is required.";
-      isValid = false;
-    }
-
-    setFormErrors(validationErrors);
+    // const validationErrors = initialFormErrors;
+    const isValid = Object.values(formErrors).every((value) => value === "");
 
     if (isValid) {
       if (!captchVerified) {
@@ -198,6 +170,11 @@ const CheckoutForm = (props: Props) => {
         setFormFields(initialFormFields);
       }
     } else {
+      handleNotify({
+        type: "error",
+        message:
+          "Some error occurred with form details!!! Please try again.",
+      });
       console.log("Error Submitting Form", formErrors);
     }
   };
@@ -602,3 +579,31 @@ export default CheckoutForm;
               </div>
             </form> */
 }
+
+    // // Validate Name
+    // if (!formFields.name) {
+    //   validationErrors.name = "Full Name is required.";
+    //   isValid = false;
+    // }
+
+    // // Validate Email
+    // const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    // if (!formFields.email || !emailPattern.test(formFields.email)) {
+    //   validationErrors.email = "Please enter a valid email.";
+    //   isValid = false;
+    // }
+
+    // // Validate Phone
+    // const phonePattern = /^[0-9]{10}$/;
+    // if (!formFields.mobile || !phonePattern.test(formFields.mobile)) {
+    //   validationErrors.mobile = "Please enter a valid 10-digit phone number.";
+    //   isValid = false;
+    // }
+
+    // // Validate Name
+    // if (!formFields.company_name) {
+    //   validationErrors.company_name = "Company name is required.";
+    //   isValid = false;
+    // }
+
+    // setFormErrors(validationErrors);

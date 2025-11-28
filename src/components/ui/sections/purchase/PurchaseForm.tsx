@@ -68,8 +68,14 @@ function PurchaseForm(props: Props) {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
-    setErrors({});
+
     const { name, value } = e.target;
+    setErrors((prev) => {
+      return {
+        ...prev,
+        [name]: "",
+      };
+    });
     setFormFields((prev) => {
       return {
         ...prev,
@@ -108,6 +114,46 @@ function PurchaseForm(props: Props) {
   );
 
   function handleCaptchaVerification() {
+    const validationErrors = errors;
+    let isValid = true;
+
+    // Validate Name
+    if (!formFields.name.trim()) {
+      validationErrors.name = "Full Name is required.";
+      isValid = false;
+    }
+
+    // Validate Email
+    const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    if (!formFields.email || !emailPattern.test(formFields.email)) {
+      validationErrors.email = "Please enter a valid email.";
+      isValid = false;
+    }
+
+    // Validate Phone
+    const phonePattern = /^[0-9]{10}$/;
+    if (!formFields.mobile || !phonePattern.test(formFields.mobile)) {
+      validationErrors.mobile = "Please enter a valid 10-digit phone number.";
+      isValid = false;
+    }
+
+    // Validate Name
+    if (!formFields.company_name.trim()) {
+      validationErrors.company_name = "Company name is required.";
+      isValid = false;
+    }
+
+    setErrors(validationErrors);
+
+    if (!isValid) {
+      handleNotify({
+        type: "error",
+        message: "Please fill fields correctly as instructed",
+      });
+      handleCaptchaRefresh(500, setCaptcha, setSpin);
+      return;
+    }
+
     const fieldsNeedToBeFilled = removeKey(formFields, "captcha");
 
     const isAllAboveFieldsFilled = areKeysFilled(fieldsNeedToBeFilled, [
@@ -301,12 +347,8 @@ function PurchaseForm(props: Props) {
           Enter Captcha
         </label>
         <div className="flex justify-between flex-wrap lg:flex-nowrap items-center">
-          <div
-            className="flex items-center gap-2"
-          >
-            <span
-              className="px-4 py-2 rounded border border-dotted border-gray-4 bg-white text-center w-[120px] select-none"
-            >
+          <div className="flex items-center gap-2">
+            <span className="px-4 py-2 rounded border border-dotted border-gray-4 bg-white text-center w-[120px] select-none">
               {spin ? (
                 <LoaderV6 className="justify-center" dotBG="bg-gray-6" />
               ) : (
