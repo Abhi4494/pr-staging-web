@@ -1,6 +1,6 @@
 "use client";
 
-import { ReportDetails } from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
+import { ReportDetails } from "@/components/ui/sections/mcr-reports-detail-v2/MCRReportsContainerPage";
 import React from "react";
 
 function MCRReportPage({ params }: { params: Promise<{ slug: string }> }) {

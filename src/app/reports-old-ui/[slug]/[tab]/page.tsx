@@ -1,5 +1,5 @@
 "use client";
-import { ReportDetails } from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
+import { ReportDetails } from "@/components/ui/sections/mcr-reports-detail-v2/MCRReportsContainerPage";
 import RequestSample from "@/components/ui/sections/mcr-reports-detail/RequestSample";
 // import { fetchMCRReportTOC } from "@/lib/mcr/api";
 // import { ReportSummary } from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
