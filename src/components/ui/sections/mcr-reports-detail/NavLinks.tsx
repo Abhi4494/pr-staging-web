@@ -27,7 +27,7 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
   function handleScrollIntoView(idx: number) {
     linkRefs.current[idx].current?.scrollIntoView({
       behavior: "smooth", // Smooth scrolling
-      block: "center", // Center the tab vertically within the container
+      block: "nearest", // Center the tab vertically within the container
       inline: "center", // Center the tab horizontally
     });
   }
