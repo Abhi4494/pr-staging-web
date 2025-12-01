@@ -206,3 +206,7 @@ h6 {
 button {
   cursor: pointer;
 }
+
+.skeleton > div{
+  @apply bg-gray-5;
+}

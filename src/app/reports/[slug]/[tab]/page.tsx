@@ -1,34 +1,92 @@
 "use client";
+import NoSearchResults from "@/components/ui/common/defaults/NoSearchResults";
+import {
+  SkeletonContainer,
+  UlSkeleton,
+} from "@/components/ui/common/loader/LoaderV8";
 import { ReportDetails } from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
 import RequestSample from "@/components/ui/sections/mcr-reports-detail/RequestSample";
+import { fetchMCRReportTOC } from "@/lib/mcr/api";
 // import { fetchMCRReportTOC } from "@/lib/mcr/api";
 // import { ReportSummary } from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
 import React from "react";
 
 function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
   const { tab } = React.use(params);
-  if (false) console.log(tab);
+  // if (false) console.log(tab);
   const context = React.useContext(ReportDetails);
-  
+
+  const [reportToc, setReportToc] = React.useState<TrustedHTML | null>(null);
+  const [loading, setLoading] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!context) return;
+
+    const body = {
+      url: context.slug,
+    };
+    async function loadReportSummary() {
+      try {
+        setLoading(true);
+        const response = await fetchMCRReportTOC(body);
+        if (response && response.statusCode === 200) {
+          const { data } = response;
+          console.log(data, "tocvcres");
+          setReportToc(data.TableOfContent);
+        } else {
+          throw new Error("No Data Found");
+        }
+      } catch (err) {
+        setReportToc(null);
+        console.log(err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadReportSummary();
+  }, []);
+
   if (tab === "toc")
     return (
-  <>
+      <>
         <div className="mcr-report-toc rounded-xl border border-gray-4 bg-white p-6">
-          <div
-            dangerouslySetInnerHTML={{
-              __html: context?.tocContent as TrustedHTML,
-            }}
-            ></div>
+          {!loading ? (
+            reportToc ? (
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: reportToc || "",
+                  // __html: context?.tocContent as TrustedHTML,
+                }}
+              ></div>
+            ) : (
+              <div className="flex justify-center py-6 bg-gray-3">
+                <NoSearchResults placeholder="No Report table of content found for given criteria." />
+              </div>
+            )
+          ) : (
+            <>
+              <SkeletonContainer className="flex flex-col gap-2 space-y-4">
+                <UlSkeleton line={4} className="" ulHeading={true}>
+                  <UlSkeleton line={4}></UlSkeleton>
+                </UlSkeleton>
+                <UlSkeleton line={4} ulHeading={true}></UlSkeleton>
+                <UlSkeleton line={4} ulHeading={true}>
+                  <UlSkeleton line={4}></UlSkeleton>
+                </UlSkeleton>
+                  <UlSkeleton line={4} ulHeading={true}></UlSkeleton>
+                  <UlSkeleton line={4} ulHeading={true}></UlSkeleton>
+              </SkeletonContainer>
+            </>
+          )}
         </div>
       </>
     );
-    
-    if (tab === "request-sample") {
-      
-      return (
-        <>
-          <RequestSample className="rounded-xl border border-gray-4 bg-white p-6" />
-        
+
+  if (tab === "request-sample") {
+    return (
+      <>
+        <RequestSample className="rounded-xl border border-gray-4 bg-white p-6" />
       </>
     );
   }
@@ -36,25 +94,24 @@ function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
 
 export default ReportTab;
 
-
-
 // React.useEffect(() => {
-  //   if (!context || !context.slug || tab !== "toc") return;
-  
-  //   const body = {
-    //     url: context.slug,
-    //   };
-    //   async function loadTabData() {
-      //     const response = await fetchMCRReportTOC(body);
-      //     if (response.statusCode === 200 && typeof response !== "string") {
-        //       console.log(response.data, "fdc");
-        //       setTabContent(response.data.TableOfContent);
-        //     }
-        //   }
-        //   loadTabData();
-        // }, []);
-        
-        {/* <form
+//   if (!context || !context.slug || tab !== "toc") return;
+
+//   const body = {
+//     url: context.slug,
+//   };
+//   async function loadTabData() {
+//     const response = await fetchMCRReportTOC(body);
+//     if (response.statusCode === 200 && typeof response !== "string") {
+//       console.log(response.data, "fdc");
+//       setTabContent(response.data.TableOfContent);
+//     }
+//   }
+//   loadTabData();
+// }, []);
+
+{
+  /* <form
           onSubmit={handleSubmit}
           className="rounded-xl border border-gray-4  bg-white p-6"
           >
@@ -140,25 +197,26 @@ export default ReportTab;
   >
   Send Message
   </button>
-  </form> */}
-  // const handleChange = (
-    //   e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-    // ) => {
-      //   const { name, value } = e.target;
-      //   setFormData((prev) => ({ ...prev, [name]: value }));
-      // };
-      
-      // const handleSubmit = (e: React.FormEvent) => {
-        //   e.preventDefault();
-        //   console.log("Submitted", formData);
-        // };
-        // const [tabContent, setTabContent] = React.useState("");
-        // const [formData, setFormData] = React.useState({
-        //   fullName: "",
-        //   email: "",
-        //   mobile: "",
-        //   company: "",
-        //   country: "",
-        //   customization: "",
-        //   request: "",
-        // });
+  </form> */
+}
+// const handleChange = (
+//   e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+// ) => {
+//   const { name, value } = e.target;
+//   setFormData((prev) => ({ ...prev, [name]: value }));
+// };
+
+// const handleSubmit = (e: React.FormEvent) => {
+//   e.preventDefault();
+//   console.log("Submitted", formData);
+// };
+// const [tabContent, setTabContent] = React.useState("");
+// const [formData, setFormData] = React.useState({
+//   fullName: "",
+//   email: "",
+//   mobile: "",
+//   company: "",
+//   country: "",
+//   customization: "",
+//   request: "",
+// });

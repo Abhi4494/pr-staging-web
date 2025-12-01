@@ -1,5 +1,5 @@
 "use client";
-import { Children } from "@/types";
+import { Children, SetState } from "@/types";
 import Banner from "../../common/CustomBanner";
 import AdditionalLinks from "./AdditionalLinks";
 import NavLinks, { SectionLink } from "./NavLinks";
@@ -11,10 +11,13 @@ import { usePathname } from "next/navigation";
 import SimilarReportSList from "./SimilarReportsList";
 import NeedMoreHelpSection from "../../common/defaults/NeedMoreHelp";
 import ErrorSec from "@/app/error-404/page";
-import KeyInsightsReports from "./KeyInsightsReports";
-import ReportFAQ from "../../common/ReportFAQ";
 import RenderPopUp from "../../common/popups";
 import { CommonPricingPlan } from "@/interfaces";
+import ReportFAQ from "../../common/ReportFAQ";
+import KeyInsightsReports from "./KeyInsightsReports";
+import { ImageSkeleton, ParaSkeleton, SkeletonContainer } from "../../common/loader/LoaderV8";
+
+type SimilarReports = Record<string, string>[];
 
 type Props = {
   id: string;
@@ -23,29 +26,34 @@ type Props = {
   children?: Children;
   bannerData: Record<string, unknown>;
   tabsData: SectionLink[];
-  reportSummary: TrustedHTML;
   pricingData?: CommonPricingPlan[];
-  similarReports?: Record<string, string>[];
   slug: string;
-  tocContent: TrustedHTML;
-  reportSummaryfaqs: TrustedHTML;
-  reportSummarytableData: TrustedHTML;
+  // reportSummary: TrustedHTML;
+  // similarReports?: Record<string, string>[];
+  // tocContent: TrustedHTML;
+  // reportSummaryfaqs: TrustedHTML;
+  // reportSummarytableData: TrustedHTML;
 };
 
 type MCRReportContext = {
   id: string;
   reportName: string;
-  reportSummary?: TrustedHTML;
-  tocContent?: TrustedHTML;
-  similarReports?: Record<string, string>[];
+  // reportSummary?: TrustedHTML;
+  // tocContent?: TrustedHTML;
+  similarReports?: Record<string, string>[] | null;
+  setSimilarReports?: SetState<Record<string, string>[] | null>;
   activeTab?: string | null;
   setActiveTab?: React.Dispatch<React.SetStateAction<string | null>>;
   slug: string;
   tabsData: SectionLink[];
   handleHowToOrderReport?: () => void;
-  reportSummaryfaqs: TrustedHTML;
-  reportSummarytableData: TrustedHTML;
+  reportSummaryfaqs: TrustedHTML | null;
+  setReportSummaryfaqs: SetState<TrustedHTML | null>;
+  reportSummarytableData: TrustedHTML | null;
+  setReportSummarytableData: SetState<TrustedHTML | null>;
   handlePopUp: (popUpName: string) => void;
+  similarReportsloading?: boolean;
+  setSimilarReportsLoading?: SetState<boolean>;
 };
 
 export const ReportDetails = React.createContext<MCRReportContext | null>(null);
@@ -56,14 +64,14 @@ function MCRReportsContainer({
   bannerData,
   tabsData,
   children,
-  reportSummary,
   pricingData,
-  similarReports,
   slug,
-  tocContent,
-  reportSummaryfaqs,
-  reportSummarytableData,
-}: Props) {
+}: // reportSummary,
+// similarReports,
+// tocContent,
+// reportSummaryfaqs,
+// reportSummarytableData,
+Props) {
   // const [activeTab, setActiveTab] = React.useState<string | null>(null);
 
   const pathName = usePathname();
@@ -75,12 +83,20 @@ function MCRReportsContainer({
   const isReportSummaryTabActive = activeTabPath === slug;
 
   const isValidPricingData = pricingData && pricingData.length > 0;
-  const isValidTocData = !!tocContent;
+  // const isValidTocData = !!tocContent;
 
+  const [reportSummaryfaqs, setReportSummaryfaqs] =
+    React.useState<TrustedHTML | null>(null);
+  const [reportSummarytableData, setReportSummarytableData] =
+    React.useState<TrustedHTML | null>(null);
+  const [similarReports, setSimilarReports] =
+    React.useState<SimilarReports | null>(null);
   const pricingSectionRef = React.useRef<HTMLElement | null>(null);
   const howToOrderReportRef = React.useRef<HTMLElement | null>(null);
   const [popUpName, setPopUpName] = React.useState("");
   const [isOpen, setIsOpen] = React.useState(false);
+  const [similarReportsloading, setSimilarReportsLoading] =
+    React.useState(false);
 
   React.useEffect(() => {
     if (activeTabPath === "pricing-details") {
@@ -111,13 +127,13 @@ function MCRReportsContainer({
     );
   }
 
-  if (activeTabPath.toLowerCase() === "toc" && !isValidTocData) {
-    return (
-      <>
-        <ErrorSec />
-      </>
-    );
-  }
+  // if (activeTabPath.toLowerCase() === "toc" && !isValidTocData) {
+  //   return (
+  //     <>
+  //       <ErrorSec />
+  //     </>
+  //   );
+  // }
 
   if (
     activeTabPath.toLowerCase() === "pricing-details" &&
@@ -145,14 +161,19 @@ function MCRReportsContainer({
         value={{
           id,
           reportName,
-          reportSummary,
+          // reportSummary,
+          similarReportsloading,
+          setSimilarReportsLoading,
           similarReports,
+          setSimilarReports,
           slug,
-          tocContent,
+          // tocContent,
           tabsData,
           handleHowToOrderReport,
           reportSummaryfaqs,
+          setReportSummaryfaqs,
           reportSummarytableData,
+          setReportSummarytableData,
           handlePopUp: handlePopUpOpen,
         }}
       >
@@ -181,14 +202,36 @@ function MCRReportsContainer({
               <div className="w-full col-span-12 lg:col-span-4 xl:col-span-3">
                 {isValidPricingData && (
                   <MCRPricingCard
-                  reportid={id}
+                    reportid={id}
                     pricingDetails={
                       // pricingData as Record<string, string | number>[]
                       pricingData
                     }
                     displayPayementMethods={activeTabPath !== "request-sample"}
                   >
-                    {isReportSummaryTabActive && <SimilarReportSList />}
+                    {isReportSummaryTabActive && (
+                      <>
+                        {!similarReportsloading ? (
+                          similarReports && <SimilarReportSList />
+                        ) : (
+                          <>
+                            <SkeletonContainer
+                              paraClassName="space-y-2"
+                              className="p-2 rounded-lg flex gap-2"
+                              bg={"bg-gray-2"}
+                              line={2}
+                            >
+                              <ImageSkeleton h="full" className="mb-0!"/>
+                              <div className="w-full h-full">
+                                <ParaSkeleton className="w-1/2" />
+                                <ParaSkeleton />
+                                <ParaSkeleton />
+                              </div>
+                            </SkeletonContainer>
+                          </>
+                        )}
+                      </>
+                    )}
                   </MCRPricingCard>
                 )}
               </div>

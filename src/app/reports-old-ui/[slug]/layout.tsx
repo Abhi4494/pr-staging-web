@@ -1,4 +1,4 @@
-import MCRReportsContainer from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
+import MCRReportsContainer from "@/components/ui/sections/mcr-reports-detail-v2/MCRReportsContainerPage";
 import { fetchPostPricingDetails } from "@/lib/common/api";
 import { fetchMCRReportSummary, fetchMCRReportTOC } from "@/lib/mcr/api";
 import { UrlParams } from "@/types";

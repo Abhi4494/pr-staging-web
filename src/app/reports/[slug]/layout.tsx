@@ -1,6 +1,10 @@
 import MCRReportsContainer from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
 import { fetchPostPricingDetails } from "@/lib/common/api";
-import { fetchMCRReportSummary, fetchMCRReportTOC } from "@/lib/mcr/api";
+import {
+  fetchMCRReportCommonDetails,
+  // fetchMCRReportSummary,
+  // fetchMCRReportTOC,
+} from "@/lib/mcr/api";
 import { UrlParams } from "@/types";
 import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
 
@@ -14,7 +18,7 @@ export async function generateMetadata({ params }: UrlParams) {
     url: slug,
   };
   // const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
-  const response = await fetchMCRReportSummary(body);
+  const response = await fetchMCRReportCommonDetails(body);
 
   // const { price_trend_seo_data: seoData } = response.data;
   const seoData = response.data;
@@ -51,8 +55,10 @@ export default async function MCRReportDetailLayout({
     url: slug,
   };
 
-  const response = await fetchMCRReportSummary(body);
-  // if (response.statusCode !== 200) return ;
+  const response = await fetchMCRReportCommonDetails(body);
+
+  // const response = await fetchMCRReportSummary(body);
+  // // if (response.statusCode !== 200) return ;
   if (response.statusCode !== 200) return <ErrorPage />;
   const data = response.data;
 
@@ -65,10 +71,10 @@ export default async function MCRReportDetailLayout({
     Image: imageUrl,
     ImageAltTag: imageAltText,
     Description: description,
-    similar_report: similarReports,
+    // similar_report: similarReports,
     BreadCrumb: breadCrumb,
-    KeyQuestion: reportSummaryfaqs,
-    TableData: reportSummarytableData,
+    // KeyQuestion: reportSummaryfaqs,
+    // TableData: reportSummarytableData,
     ClusterId: cId,
   } = data;
 
@@ -78,7 +84,7 @@ export default async function MCRReportDetailLayout({
   });
   const pricingData = Array.isArray(pricingResponse) ? pricingResponse : [];
 
-  const tocResponse = await fetchMCRReportTOC(body);
+  // const tocResponse = await fetchMCRReportTOC(body);
 
   const pageData = {
     id,
@@ -123,7 +129,8 @@ export default async function MCRReportDetailLayout({
         label: "Table of Contents",
         href: `/reports/${slug}/toc`,
         tab: "toc",
-        isActive: tocResponse.statusCode === 200,
+        isActive: true,
+        // isActive: tocResponse.statusCode === 200,
       },
       {
         index: 3,
@@ -140,17 +147,17 @@ export default async function MCRReportDetailLayout({
         isActive: true,
       },
     ],
-    similarReports,
+    // similarReports,
     url,
     title,
     imageUrl,
     imageAltText,
     reportSummary: description,
     pricingData,
-    tocContent:
-      tocResponse.statusCode === 200 ? tocResponse.data.TableOfContent : "",
-    reportSummaryfaqs,
-    reportSummarytableData,
+    // tocContent:
+    //   tocResponse.statusCode === 200 ? tocResponse.data.TableOfContent : "",
+    // reportSummaryfaqs,
+    // reportSummarytableData,
   };
 
   return (
