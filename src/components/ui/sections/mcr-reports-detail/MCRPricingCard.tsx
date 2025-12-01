@@ -162,7 +162,7 @@ function MCRPricingCard({
             ? Number(pricingInfo.oldPrice)
             : undefined,
           discount: Number(pricingInfo.discount)
-            ? `${pricingInfo.discount} OFF`
+            ? `${pricingInfo.discount}% OFF`
             : undefined,
         }
       : plan;

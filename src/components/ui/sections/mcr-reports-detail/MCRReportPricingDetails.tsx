@@ -265,7 +265,7 @@ export default function MCRReportPricingDetails({
                       )}
                       {card.discount && (
                         <div className="absolute top-2 right-2 bg-trend-down text-white text-sm px-2 xl:px-4 py-2 rounded-lg">
-                          {card.discount} OFF
+                          {card.discount}% OFF
                         </div>
                       )}
                       <h3 className="text-left text-2xl font-semibold mb-4">
