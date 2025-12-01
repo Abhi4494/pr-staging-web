@@ -500,7 +500,17 @@
 }
 
 .mcr-report-summary ul {
-  @apply list-disc list-inside pl-4 leading-6 text-black-1;
+  @apply list-disc list-inside pl-4 leading-6 text-black-2;
+}
+
+.mcr-report-summary ul strong{
+  @apply text-black-1;
+}
+.mcr-report-summary h3{
+  @apply text-black-1 font-bold;
+}
+.mcr-report-summary br{
+  @apply hidden;
 }
 
 .mcr-report-summary table,
@@ -590,6 +600,7 @@
 .mcr-key-insights-table .table-area table td {
   padding: 14px 16px;
   font-size: 16px;
+  font-weight: bolder;
 }
 @media only screen and (max-width: 767px) {
   .mcr-key-insights-table .table-area table td {
