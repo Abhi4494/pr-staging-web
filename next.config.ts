@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   images: {
     domains: [
+      "api.claight.net",
       "adminportal.procurementresource.com",
       "www.procurementresource.com",
       "localhost",
