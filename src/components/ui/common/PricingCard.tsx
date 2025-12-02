@@ -112,7 +112,7 @@ function PricingCard({
           ...plan,
           price: pricingInfo.price,
           originalPrice: Number(pricingInfo.oldPrice)
-            ? `$${pricingInfo.oldPrice}`
+            ? `${pricingInfo.oldPrice}`
             : undefined,
           discount: Number(pricingInfo.discount)
             ? `${pricingInfo.discount} OFF`

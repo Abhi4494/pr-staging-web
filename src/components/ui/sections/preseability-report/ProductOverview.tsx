@@ -169,7 +169,7 @@ function ProductOverview({ productName, overview, pricingDetails }: props) {
                           <div className="flex items-baseline space-x-2">
                             {plan.originalPrice && (
                               <span className="line-through text-sm text-gray-5">
-                                ${plan.originalPrice}
+                                {plan.originalPrice}
                               </span>
                             )}
                             <span className="font-medium">${plan.price}</span>
