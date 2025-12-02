@@ -180,7 +180,7 @@ export default function UpdateCenter() {
                 return (
                   <SwiperSlide key={idx} className="">
                     <div className="flex gap-2 flex-col lg:flex-row">
-                      <div className="relative lg:w-1/2 w-full lg:h-auto h-60">
+                      <div className="relative lg:w-1/2 w-full lg:max-h-[225px] h-60">
                         <Image
                           src={p.image}
                           alt={p.type}
