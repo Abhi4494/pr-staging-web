@@ -4,12 +4,15 @@ import { useEffect, useRef, useState } from "react";
 export const useCounter = (
   start: number = 0,
   target: number,
-  duration: number
+  duration: number,
+  active: boolean,
 ): number => {
   const [count, setCount] = useState(start);
   const startTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
+    if (!active) return;
+
     const step = (timestamp: number) => {
       if (!startTimeRef.current) startTimeRef.current = timestamp;
       const progress = timestamp - startTimeRef.current;
@@ -25,7 +28,7 @@ export const useCounter = (
     };
 
     requestAnimationFrame(step);
-  }, [target, duration]);
+  }, [target, duration, active]);
 
   return count;
 };

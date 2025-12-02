@@ -10,6 +10,7 @@ interface CounterProps {
   duration?: number; // optional with default
   content?: string;
   className?: string;
+  active?: boolean;
 }
 
 const Counter: React.FC<CounterProps> = ({
@@ -18,8 +19,9 @@ const Counter: React.FC<CounterProps> = ({
   duration = 2000,
   content = "",
   className = "",
+  active = true,
 }) => {
-  const count = useCounter(start, target, duration);
+  const count = useCounter(start, target, duration, active);
 
   return (
     <p className={className}>

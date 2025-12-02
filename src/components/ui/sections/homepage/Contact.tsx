@@ -5,10 +5,17 @@ import Counter from "@/components/ui/common/Counter";
 import { fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
 import ContactForm from "./ContactForm";
+import { useInView } from "react-intersection-observer";
+import { round } from "@/utils/helpers";
 
 const ContactSection: React.FC = () => {
   const [counterValues, setCounterValues] =
     React.useState<API_COUNTER_TYPE | null>(null);
+
+  const { ref, inView } = useInView({
+    triggerOnce: true, // run only the first time it comes into view
+    threshold: 1, // how much of it must be visible
+  });
 
   React.useEffect(() => {
     fetchCounterValues()
@@ -37,17 +44,18 @@ const ContactSection: React.FC = () => {
                     We are proud to share some facts and figures with you:
                   </p>
 
-                  <div className="grid grid-cols-2 gap-6 text-left">
+                  <div ref={ref} className="grid grid-cols-2 gap-6 text-left">
                     {counterValues && (
                       <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                         <Counter
-                          // target={3133}
-                          target={counterValues.total_products ?? 3133}
+                          start={round(counterValues.total_products/2)}
+                          target={counterValues.total_products}
                           duration={4000}
                           content={"+"}
                           className={
                             "lg:text-[43px] md:text-[38px] text-[30px] font-normal"
                           }
+                          active={inView}
                         />
                         <p className="text-md mt-1 opacity-60">Our Products</p>
                       </div>
@@ -55,13 +63,14 @@ const ContactSection: React.FC = () => {
                     {counterValues && (
                       <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                         <Counter
-                          // target={79}
+                          start={round(counterValues.total_countries/2)}
                           target={counterValues.total_countries}
                           duration={4000}
                           content={"+"}
                           className={
                             "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
                           }
+                          active={inView}
                         />
                         <p className="text-md mt-1 opacity-60">
                           Countries We Serve
@@ -71,13 +80,14 @@ const ContactSection: React.FC = () => {
                     {counterValues && (
                       <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                         <Counter
-                          // target={1000}
+                          start={round(counterValues.happy_customers/2)}
                           target={counterValues.happy_customers}
                           duration={4000}
                           content={"+"}
                           className={
                             "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
                           }
+                          active={inView}
                         />
                         <p className="text-md mt-1 opacity-60">
                           Happy Customers
@@ -87,13 +97,14 @@ const ContactSection: React.FC = () => {
                     {counterValues && (
                       <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                         <Counter
-                          // target={80}
+                          start={round(counterValues.Subscriptions/2)}
                           target={counterValues.Subscriptions}
                           duration={4000}
                           content={"+"}
                           className={
                             "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
                           }
+                          active={inView}
                         />
                         <p className="text-md mt-1 opacity-60">Subscriptions</p>
                       </div>
@@ -123,7 +134,8 @@ const ContactSection: React.FC = () => {
 
 export default ContactSection;
 
-{/* <form className="space-y-4">
+{
+  /* <form className="space-y-4">
   <label htmlFor="Name" className="text-gray-5">
     Name
   </label>
@@ -157,4 +169,5 @@ export default ContactSection;
   >
     Send Message
   </button>
-</form> */}
+</form> */
+}

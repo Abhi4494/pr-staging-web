@@ -581,14 +581,29 @@ export const handleCaptchaRefresh = (
 
 export function areAllFieldsFilled(obj: Record<string, unknown>): boolean {
   // Iterate through the object and check if any field is empty
-  return Object.values(obj).every(value => value !== null && value !== undefined && value !== "");
+  return Object.values(obj).every(
+    (value) => value !== null && value !== undefined && value !== ""
+  );
 }
 
-export function areKeysFilled(obj: Record<string, unknown>, keys: string[]): boolean {
+export function areKeysFilled(
+  obj: Record<string, unknown>,
+  keys: string[]
+): boolean {
   // Iterate through the provided keys and check if their values are not empty
-  return keys.every(key => {
+  return keys.every((key) => {
     const value = obj[key];
     return value !== null && value !== undefined && value !== "";
   });
 }
 
+export const round = (value: number): number => Math.round(value);
+export const floor = (value: number): number => Math.floor(value);
+export const ceil = (value: number): number => Math.ceil(value);
+export const exponent = (base: number, power: number): number => {
+  return Math.pow(base, power);
+};
+export const fixed = (value: number, decimals?: number): string => {
+  if (Number.isNaN(value)) return "0.00";
+  return value.toFixed(decimals ?? 2);
+};
