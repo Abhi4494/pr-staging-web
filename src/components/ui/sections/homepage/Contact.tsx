@@ -14,7 +14,7 @@ const ContactSection: React.FC = () => {
 
   const { ref, inView } = useInView({
     triggerOnce: true, // run only the first time it comes into view
-    threshold: 1, // how much of it must be visible
+    threshold: 0.1, // how much of it must be visible
   });
 
   React.useEffect(() => {

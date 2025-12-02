@@ -15,33 +15,33 @@ import { useState } from "react";
 const bannerServices = [
   {
     index: 1,
-    name: "cost model",
-    img: "/banner-caro-service.webp",
+    name: "Complexity Reduction",
+    img: "/homepage/complexity-reduction.webp",
   },
   {
     index: 2,
-    name: "cost model",
-    img: "/banner-caro-service.webp",
+    name: "Cost Model",
+    img: "/homepage/cost-model.webp",
   },
   {
     index: 3,
-    name: "cost model",
-    img: "/banner-caro-service.webp",
+    name: "Procure 360",
+    img: "/homepage/procure-360.webp",
   },
   {
     index: 4,
-    name: "cost model",
-    img: "/banner-caro-service.webp",
+    name: "Sourcing Compass",
+    img: "/homepage/sourcing-compass.webp",
   },
   {
     index: 5,
-    name: "cost model",
-    img: "/banner-caro-service.webp",
+    name: "Spend Analytics",
+    img: "/homepage/spend-analytics.webp",
   },
   {
     index: 6,
-    name: "cost model",
-    img: "/banner-caro-service.webp",
+    name: "Sustainability",
+    img: "/homepage/sustainability.webp",
   },
 ];
 
