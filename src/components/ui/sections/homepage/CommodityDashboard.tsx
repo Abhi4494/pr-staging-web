@@ -283,7 +283,7 @@ export default function CommodityDashboard(props: Props) {
                                 {trendIcon}
                               </span>
                             </span>
-                            <span className="flex-shrink-0 w-20 text-right text-black-1 text-base whitespace-nowrap">
+                            <span className="flex-shrink-0 w-20 text-right text-base whitespace-nowrap">
                               {(item.price_index[0]?.NewPrice ?? 0).toFixed(2)}
                             </span>
                             <span className=" flex-shrink-0 w-20 text-right whitespace-nowrap">
@@ -385,7 +385,7 @@ export default function CommodityDashboard(props: Props) {
                             className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px]"
                           >
                             <span>View</span>
-                            <span>
+                            <span className="hidden">
                               <ArrowUpRight size={18} color={"#fff"} />
                             </span>
                           </Link>
