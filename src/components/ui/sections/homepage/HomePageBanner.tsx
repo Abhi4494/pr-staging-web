@@ -17,31 +17,37 @@ const bannerServices = [
     index: 1,
     name: "Complexity Reduction",
     img: "/homepage/complexity-reduction.webp",
+    // img: "/banner-caro-service.webp",
   },
   {
     index: 2,
     name: "Cost Model",
     img: "/homepage/cost-model.webp",
+    // img: "/banner-caro-service.webp",
   },
   {
     index: 3,
     name: "Procure 360",
     img: "/homepage/procure-360.webp",
+    // img: "/banner-caro-service.webp",
   },
   {
     index: 4,
     name: "Sourcing Compass",
     img: "/homepage/sourcing-compass.webp",
+    // img: "/banner-caro-service.webp",
   },
   {
     index: 5,
     name: "Spend Analytics",
     img: "/homepage/spend-analytics.webp",
+    // img: "/banner-caro-service.webp",
   },
   {
     index: 6,
     name: "Sustainability",
     img: "/homepage/sustainability.webp",
+    // img: "/banner-caro-service.webp",
   },
 ];
 
@@ -91,7 +97,9 @@ function HomePageBanner() {
           </div>
 
           {/* Carousel */}
-          <div className="carousel md:mr-[-36px] mob-sm:pb-4">
+          <div
+            className={`carousel md:mr-[-36px] mob-sm:pb-4 min-[1933px]:h-auto 2xl:h-[262px] xl:h-[251px] md:h-[200px] h-[213px] mob-xs:h-[161px]`} // desk-xl:h-auto xl:max-h-[262px] md:h-[200px] h-[213px] mob-xs:h-[161px] 
+          >
             <Swiper
               onSwiper={(swiper) => {
                 setIsBeginning(swiper.isBeginning);
