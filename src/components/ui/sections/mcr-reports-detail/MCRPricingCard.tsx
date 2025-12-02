@@ -97,13 +97,13 @@ function PlanCard({
     >
       <div className="p-4">
         <div className="mb-2 font-light">{plan}</div>
-        <div className="flex items-baseline space-x-2">
+        <div className="flex items-baseline space-x-2 lg:flex-nowrap md:flex-wrap">
           {!!originalPrice && (
-            <span className="line-through text-sm text-gray-5">
-              ${originalPrice}
+            <span className="line-through text-sm text-gray-5 lg:basis-auto md:basis-full">
+              ${originalPrice.toFixed(2)}
             </span>
           )}
-          <span className="font-medium">${price}</span>
+          <span className="font-medium">${price.toFixed(2)}</span>
           <span className="text-sm text-gray-5">Per month</span>
         </div>
       </div>
