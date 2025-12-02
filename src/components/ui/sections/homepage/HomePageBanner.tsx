@@ -98,7 +98,7 @@ function HomePageBanner() {
 
           {/* Carousel */}
           <div
-            className={`carousel md:mr-[-36px] mob-sm:pb-4 min-[1933px]:h-auto 2xl:h-[262px] xl:h-[251px] md:h-[200px] h-[213px] mob-xs:h-[161px]`} // desk-xl:h-auto xl:max-h-[262px] md:h-[200px] h-[213px] mob-xs:h-[161px] 
+            className={`carousel md:mr-[-36px] mob-sm:pb-4 min-[1933px]:h-auto 2xl:h-[262px] xl:h-[241px] md:h-[200px] h-[213px] mob-xs:h-[161px]`} // desk-xl:h-auto xl:max-h-[262px] md:h-[200px] h-[213px] mob-xs:h-[161px] 
           >
             <Swiper
               onSwiper={(swiper) => {
