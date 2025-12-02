@@ -146,7 +146,7 @@ export default function OurSolutions() {
                               {item.features.map((feature, i) => (
                                 <div
                                   key={i}
-                                  className="text-md text-purple-1 flex items-center gap-2"
+                                  className="text-md text-purple-1 flex items-center gap-2 hover:font-medium hover:cursor-pointer"
                                 >
                                   <span className="w-2 h-2 bg-purple-1 rounded-full"></span>
                                   {feature}
@@ -156,7 +156,7 @@ export default function OurSolutions() {
                             <div className="col-span-1 text-purple-1">
                               <Link href="#" className="link-btn flex" onClick={preventDefault}>
                                 <>Find Out More</>
-                                <span className="ml-2 bg-purple-2 transition-all p-1">
+                                <span className="ml-2 hidden bg-purple-2 transition-all p-1">
                                   <ChevronRight color={"#fff"} size={18} />
                                 </span>
                               </Link>
@@ -219,7 +219,7 @@ export default function OurSolutions() {
                           {item.features.map((feature, i) => (
                             <div
                               key={i}
-                              className="text-md text-purple-1 flex items-center gap-2 "
+                              className="text-md text-purple-1 flex items-center gap-2"
                             >
                               <span className="w-2 h-2 bg-purple-1 rounded-full"></span>
                               {feature}
@@ -229,7 +229,7 @@ export default function OurSolutions() {
                         <div className="col-span-1 text-purple-1 mt-4">
                           <Link href="#" className="link-btn flex" onClick={preventDefault}>
                             <>Find Out More</>
-                            <span className="ml-2 bg-purple-2 transition-all p-1">
+                            <span className="ml-2 hidden bg-purple-2 transition-all p-1">
                               <ChevronRight color={"#fff"} size={18} />
                             </span>
                           </Link>
