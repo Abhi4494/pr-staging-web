@@ -37,6 +37,7 @@ function ProductDetails({ productName, reportDetails }: props) {
         "PDF and Excel format through email (editable version in PPT/Word format of the report can also be provided on special request)",
     },
   };
+  if (false) console.log(data);
   return (
     <>
       {!!reportDetails && (
