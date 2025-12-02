@@ -253,6 +253,28 @@ export default function CommodityDashboard(props: Props) {
                   {/* Price List */}
                   <div className="overflow-x-auto scrollbar-hide px-4 py-2">
                     <div className="divide-y divide-gray-4 min-w-max ">
+                      {/* Table header */}
+                      <div className="flex gap-2 items-center py-3 text-left min-w-max text-black-1 font-medium text-sm">
+                        <span className="flex-shrink-0 flex-grow-1 flex truncate">
+                          {"Product"}
+                        </span>
+                        <span className="flex-shrink-0 w-14 flex justify-left whitespace-nowrap">
+                          {"%Change"}
+                        </span>
+                        <span className="flex-shrink-0 w-20 pl-8 whitespace-nowrap">
+                          {"Price"}
+                        </span>
+                        <span className=" flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+                          {"UOM"}
+                        </span>
+                        <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+                          {"Region"}
+                        </span>
+                        <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+                          {"Incoterm"}
+                        </span>
+                      </div>
+                      {/* Table Data */}
                       {activeCommodityPriceData.map((item, idx) => {
                         const trend = Number(item.cal_value);
                         const trendIcon =
@@ -264,7 +286,7 @@ export default function CommodityDashboard(props: Props) {
                               <ArrowUp size={15} color="var(--trend-down)" />
                             </span>
                           ) : (
-                            <span className="flex items-center gap-1 text-trend-up">
+                            <span className="flex -translate-x-2 items-center gap-1 text-trend-up">
                               {trend}
                               <ArrowDown size={15} color="var(--trend-up)" />
                             </span>
@@ -273,26 +295,26 @@ export default function CommodityDashboard(props: Props) {
                         return (
                           <div
                             key={idx}
-                            className="flex gap-2 items-center py-3 text-right min-w-max text-black-2 text-sm"
+                            className="flex gap-2 items-center py-3 text-left min-w-max text-black-2 text-sm"
                           >
-                            <span className="flex-shrink-0 flex-grow-1 flex truncate text-base text-left">
+                            <span className="flex-shrink-0 flex-grow-1 flex truncate">
                               {item.ProductName}
                             </span>
                             <span className="flex-shrink-0 w-14 flex justify-center whitespace-nowrap">
-                              <span className="flex justify-center w-1/2">
+                              <span className="flex justify-left w-1/2">
                                 {trendIcon}
                               </span>
                             </span>
-                            <span className="flex-shrink-0 w-20 text-right text-base whitespace-nowrap">
+                            <span className="flex-shrink-0 w-20 pl-8 whitespace-nowrap">
                               {(item.price_index[0]?.NewPrice ?? 0).toFixed(2)}
                             </span>
-                            <span className=" flex-shrink-0 w-20 text-right whitespace-nowrap">
+                            <span className=" flex-shrink-0 w-20 pl-6 whitespace-nowrap">
                               {item.Unit || "N/A"}
                             </span>
-                            <span className="flex-shrink-0 w-20 text-center whitespace-nowrap">
+                            <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
                               {item.Region || "N/A"}
                             </span>
-                            <span className="flex-shrink-0 w-20 whitespace-nowrap text-center">
+                            <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
                               {item.Incoterm || "N/A"}
                             </span>
                           </div>
