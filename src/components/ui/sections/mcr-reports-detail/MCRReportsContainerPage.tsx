@@ -15,7 +15,11 @@ import RenderPopUp from "../../common/popups";
 import { CommonPricingPlan } from "@/interfaces";
 import ReportFAQ from "../../common/ReportFAQ";
 import KeyInsightsReports from "./KeyInsightsReports";
-import { ImageSkeleton, ParaSkeleton, SkeletonContainer } from "../../common/loader/LoaderV8";
+import {
+  ImageSkeleton,
+  ParaSkeleton,
+  SkeletonContainer,
+} from "../../common/loader/LoaderV8";
 
 type SimilarReports = Record<string, string>[];
 
@@ -38,7 +42,6 @@ type Props = {
 type MCRReportContext = {
   id: string;
   reportName: string;
-  // reportSummary?: TrustedHTML;
   // tocContent?: TrustedHTML;
   similarReports?: Record<string, string>[] | null;
   setSimilarReports?: SetState<Record<string, string>[] | null>;
@@ -47,6 +50,10 @@ type MCRReportContext = {
   slug: string;
   tabsData: SectionLink[];
   handleHowToOrderReport?: () => void;
+  reportSummary: TrustedHTML | null;
+  setReportSummary: SetState<TrustedHTML | null>;
+  reportToc: TrustedHTML | null;
+  setReportToc: SetState<TrustedHTML | null>;
   reportSummaryfaqs: TrustedHTML | null;
   setReportSummaryfaqs: SetState<TrustedHTML | null>;
   reportSummarytableData: TrustedHTML | null;
@@ -84,13 +91,16 @@ Props) {
 
   const isValidPricingData = pricingData && pricingData.length > 0;
   // const isValidTocData = !!tocContent;
-
+  const [reportSummary, setReportSummary] = React.useState<TrustedHTML | null>(
+    null
+  );
   const [reportSummaryfaqs, setReportSummaryfaqs] =
     React.useState<TrustedHTML | null>(null);
   const [reportSummarytableData, setReportSummarytableData] =
     React.useState<TrustedHTML | null>(null);
   const [similarReports, setSimilarReports] =
     React.useState<SimilarReports | null>(null);
+  const [reportToc, setReportToc] = React.useState<TrustedHTML | null>(null);
   const pricingSectionRef = React.useRef<HTMLElement | null>(null);
   const howToOrderReportRef = React.useRef<HTMLElement | null>(null);
   const [popUpName, setPopUpName] = React.useState("");
@@ -161,11 +171,14 @@ Props) {
         value={{
           id,
           reportName,
-          // reportSummary,
+          reportSummary,
+          setReportSummary,
           similarReportsloading,
           setSimilarReportsLoading,
           similarReports,
           setSimilarReports,
+          reportToc,
+          setReportToc,
           slug,
           // tocContent,
           tabsData,
@@ -221,7 +234,7 @@ Props) {
                               bg={"bg-gray-2"}
                               line={2}
                             >
-                              <ImageSkeleton h="full" className="mb-0!"/>
+                              <ImageSkeleton h="full" className="mb-0!" />
                               <div className="w-full h-full">
                                 <ParaSkeleton className="w-1/2" />
                                 <ParaSkeleton />

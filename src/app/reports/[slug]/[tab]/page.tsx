@@ -16,7 +16,7 @@ function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
   // if (false) console.log(tab);
   const context = React.useContext(ReportDetails);
 
-  const [reportToc, setReportToc] = React.useState<TrustedHTML | null>(null);
+  // const [reportToc, setReportToc] = React.useState<TrustedHTML | null>(null);
   const [loading, setLoading] = React.useState(false);
 
   React.useEffect(() => {
@@ -26,18 +26,19 @@ function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
       url: context.slug,
     };
     async function loadReportSummary() {
+      if (context?.reportToc !== null) return;
       try {
         setLoading(true);
         const response = await fetchMCRReportTOC(body);
         if (response && response.statusCode === 200) {
           const { data } = response;
           console.log(data, "tocvcres");
-          setReportToc(data.TableOfContent);
+          context?.setReportToc(data.TableOfContent);
         } else {
           throw new Error("No Data Found");
         }
       } catch (err) {
-        setReportToc(null);
+        context?.setReportToc(null);
         console.log(err);
       } finally {
         setLoading(false);
@@ -52,10 +53,10 @@ function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
       <>
         <div className="mcr-report-toc rounded-xl border border-gray-4 bg-white p-6">
           {!loading ? (
-            reportToc ? (
+            context?.reportToc ? (
               <div
                 dangerouslySetInnerHTML={{
-                  __html: reportToc || "",
+                  __html: context?.reportToc || "",
                   // __html: context?.tocContent as TrustedHTML,
                 }}
               ></div>
@@ -74,8 +75,8 @@ function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
                 <UlSkeleton line={4} ulHeading={true}>
                   <UlSkeleton line={4}></UlSkeleton>
                 </UlSkeleton>
-                  <UlSkeleton line={4} ulHeading={true}></UlSkeleton>
-                  <UlSkeleton line={4} ulHeading={true}></UlSkeleton>
+                <UlSkeleton line={4} ulHeading={true}></UlSkeleton>
+                <UlSkeleton line={4} ulHeading={true}></UlSkeleton>
               </SkeletonContainer>
             </>
           )}

@@ -17,9 +17,9 @@ function MCRReportPage({ params }: { params: Promise<{ slug: string }> }) {
   // if (false) console.log(slug,"fdc");
   const context = React.useContext(ReportDetails);
 
-  const [reportSummary, setReportSummary] = React.useState<TrustedHTML | null>(
-    null
-  );
+  // const [reportSummary, setReportSummary] = React.useState<TrustedHTML | null>(
+  //   null
+  // );
   const [loading, setLoading] = React.useState(false);
 
   React.useEffect(() => {
@@ -27,13 +27,14 @@ function MCRReportPage({ params }: { params: Promise<{ slug: string }> }) {
       url: slug,
     };
     async function loadReportSummary() {
+      if(context?.reportSummary !== null) return;
       try {
         setLoading(true);
         context?.setSimilarReportsLoading?.(true);
         const response = await fetchMCRReportSummary(body);
         if (response && response.statusCode === 200) {
           const { data } = response;
-          setReportSummary(data.Description);
+          context?.setReportSummary(data.Description);
           context?.setReportSummaryfaqs(data.KeyQuestion);
           context?.setReportSummarytableData(data.TableData);
           context?.setSimilarReports?.(data.similar_report);
@@ -42,7 +43,7 @@ function MCRReportPage({ params }: { params: Promise<{ slug: string }> }) {
           throw new Error("No Data Found");
         }
       } catch (err) {
-        setReportSummary(null);
+        context?.setReportSummary(null);
         console.log(err);
       } finally {
         setLoading(false);
@@ -57,11 +58,11 @@ function MCRReportPage({ params }: { params: Promise<{ slug: string }> }) {
     <>
       <div className="mcr-report-summary">
         {!loading ? (
-          reportSummary ? (
+          context?.reportSummary ? (
             <div
               dangerouslySetInnerHTML={{
                 // __html: context?.reportSummary ?? "",
-                __html: reportSummary || "",
+                __html: context.reportSummary || "",
                 // ((description as Record<string, unknown>)
                 //   ?.reportSummary as TrustedHTML) ?? "",
               }}
