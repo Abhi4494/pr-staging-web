@@ -10,6 +10,7 @@ import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
 
 // import { generatePageMetaData } from "@/utils/api.helpers";
 import Image from "next/image";
+import ScrollToTop from "@/components/ui/common/defaults/ScrollToTop";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -162,6 +163,7 @@ export default async function MCRReportDetailLayout({
 
   return (
     <>
+    <ScrollToTop slug={slug}/>
       <MCRReportsContainer {...pageData} slug={slug}>
         {children}
       </MCRReportsContainer>
