@@ -258,7 +258,7 @@ export default function CommodityDashboard(props: Props) {
                         <span className="flex-shrink-0 flex-grow-1 flex truncate">
                           {"Product"}
                         </span>
-                        <span className="flex-shrink-0 w-14 flex justify-left whitespace-nowrap">
+                        <span className="flex-shrink-0 w-14 pl-[10px] flex justify-left whitespace-nowrap">
                           {"%Change"}
                         </span>
                         <span className="flex-shrink-0 w-20 pl-8 whitespace-nowrap">
