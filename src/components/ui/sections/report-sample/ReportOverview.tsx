@@ -85,7 +85,7 @@ function ReportOverview({
                   <button
                     key={label}
                     onClick={() => handleClick(id)}
-                    className={`capitalize px-4 py-3 ${classNames} ${
+                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${
                       activeTab ? "bg-purple-1 font-medium" : ""
                     }`}
                   >
