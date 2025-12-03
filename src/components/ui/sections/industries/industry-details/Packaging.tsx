@@ -7,7 +7,7 @@ import LoaderV7 from "@/components/ui/common/loader/LoaderV7";
 import ImageCompV2 from "@/components/ui/common/defaults/ImageCompV2";
 
 const Packaging = () => {
-  const { CategoryImage, Description } = useIndustryDetailProps();
+  const { CategoryName, CategoryImage, Description } = useIndustryDetailProps();
   const [isClient, setIsClient] = React.useState(false);
 
   React.useEffect(() => {
@@ -17,15 +17,17 @@ const Packaging = () => {
   return (
     <section className="stn-pad-x py-6 md:py-12">
       <div className="container mx-auto">
-        <h2 className="stn-h2 text-purple-1 mb-6 md:mb-4">Packaging</h2>
+        <h2 className="stn-h2 text-purple-1 mb-6 md:mb-4">
+          {CategoryName || ""}
+        </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Side - Image */}
-          <div className="order-2 lg:order-1 w-full">
-            <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
+          <div className="order-2 lg:order-1 w-full h-full">
+            <div className="relative w-full h-full aspect-[4/3] rounded-xl overflow-hidden">
               <ImageCompV2
                 // src="/industries/package.webp"
                 src={CategoryImage}
-                alt="Packaging - Food and Healthcare"
+                alt={CategoryName}
                 customClassName="w-full h-full"
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -44,7 +46,9 @@ const Packaging = () => {
                   dangerouslySetInnerHTML={{ __html: Description }}
                 />
               ) : (
-                <div className="w-full "><LoaderV7/></div> // Fallback content for SSR
+                <div className="w-full ">
+                  <LoaderV7 />
+                </div> // Fallback content for SSR
               )}
             </div>
           </div>

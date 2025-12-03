@@ -85,9 +85,9 @@ const MarketWeServe = () => {
 
         {isMCR && (
           <>
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 md:mb-6">
+            <div className="flex sm:items-center justify-between gap-4 mb-4 md:mb-6">
               {/* Title */}
-              <h3 className="text-xl md:text-2xl  font-medium text-black">
+              <h3 className="text-lg md:text-2xl  font-medium text-black">
                 Manufacturing Plant Project Reports
               </h3>
 
@@ -96,9 +96,9 @@ const MarketWeServe = () => {
                 href={`/report-center/${Url}`}
                 className="inline-flex items-center justify-center"
               >
-                <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
+                <span className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
                   View All
-                </button>
+                </span>
               </Link>
             </div>
 
@@ -152,11 +152,11 @@ const MarketWeServe = () => {
 
       {isPriceTrend && (
         <div className="stn-pad-x ind-gr py-4 md:py-6">
-          <div className="container mx-auto">
+          <div className="">
             {/* Header Section */}
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+            <div className="flex sm:items-center justify-between gap-4 mb-4">
               {/* Title */}
-              <h4 className="text-xl md:text-2xl  font-medium text-black">
+              <h4 className="text-lg md:text-2xl  font-medium text-black">
                 Price Trends
               </h4>
 
@@ -165,14 +165,14 @@ const MarketWeServe = () => {
                 href={`/price-trend-center/${Url}`}
                 className="inline-flex items-center justify-center"
               >
-                <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-white border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
+                <span className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-white border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
                   View All
-                </button>
+                </span>
               </Link>
             </div>
 
             {/* Price Trends Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3 md:gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 min-[90rem]:grid-cols-4 gap-3 md:gap-4">
               {priceTrendReportsData.map((item) => (
                 <Link
                   key={item.id}
@@ -193,9 +193,9 @@ const MarketWeServe = () => {
 
       {isPCR && (
         <div className="stn-pad-x">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 md:mb-6">
+          <div className="flex sm:items-center justify-between gap-4 mb-4 md:mb-6">
             {/* Title */}
-            <h3 className="text-xl md:text-2xl  font-medium text-black">
+            <h3 className="text-lg md:text-2xl  font-medium text-black">
               Production Cost Reports
             </h3>
 
@@ -204,9 +204,9 @@ const MarketWeServe = () => {
               href={`/pcr-center/${Url}`}
               className="inline-flex items-center justify-center"
             >
-              <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
+              <span className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
                 View All
-              </button>
+              </span>
             </Link>
           </div>
 
@@ -257,9 +257,9 @@ const MarketWeServe = () => {
 
       {isCategory && (
         <div className="stn-pad-x">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 md:mb-6">
+          <div className="flex sm:items-center justify-between gap-4 mb-4 md:mb-6">
             {/* Title */}
-            <h3 className="text-xl md:text-2xl  font-medium text-black">
+            <h3 className="text-lg md:text-2xl  font-medium text-black">
               Category Reports
             </h3>
 
@@ -269,9 +269,9 @@ const MarketWeServe = () => {
               onClick={preventDefault}
               className="inline-flex items-center justify-center"
             >
-              <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
+              <span className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
                 View All
-              </button>
+              </span>
             </Link>
           </div>
 
@@ -318,9 +318,9 @@ const MarketWeServe = () => {
 
       {isForecasting && (
         <div className="stn-pad-x">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 md:mb-6">
+          <div className="flex sm:items-center justify-between gap-4 mb-4 md:mb-6">
             {/* Title */}
-            <h3 className="text-xl md:text-2xl  font-medium text-black">
+            <h3 className="text-lg md:text-2xl  font-medium text-black">
               Forecasting Reports
             </h3>
 
@@ -330,9 +330,9 @@ const MarketWeServe = () => {
               onClick={preventDefault}
               className="inline-flex items-center justify-center"
             >
-              <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
+              <span className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
                 View All
-              </button>
+              </span>
             </Link>
           </div>
 
