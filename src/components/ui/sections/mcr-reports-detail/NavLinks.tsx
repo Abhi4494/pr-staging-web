@@ -142,7 +142,6 @@ export default NavLinks;
 
 //       const observer = new IntersectionObserver(
 //         (entries) => {
-//           // console.log(link, threshold);
 //           entries.forEach((entry) => {
 //             if (entry.isIntersecting) {
 //               setActiveSec(entry.target.id);

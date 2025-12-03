@@ -72,10 +72,6 @@ function FeaturesV2({ card, openIndex, setOpenIndex }: FeaturesProps) {
         const isIncluded = is_assigned;
         const hasChildItems = description.length > 0;
 
-        if (label === "Global Market Snapshot") {
-          console.log(card.name, is_assigned, "vcdr");
-        }
-
         return (
           <li
             key={idx}
@@ -161,7 +157,6 @@ export default function MCRReportPricingDetails({
 }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  console.log(pricingDetails, "mcrcard");
   const isPricingDataValid = isArrayValidAndNotEmpty(pricingDetails);
 
   const pricingToCardsType = isPricingDataValid

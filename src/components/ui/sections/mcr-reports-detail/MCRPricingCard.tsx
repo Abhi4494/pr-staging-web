@@ -146,8 +146,6 @@ function MCRPricingCard({
     discount: item.DiscountPercent,
   }));
 
-  // console.log(modifiedPlans, "ff");
-
   const modifiedPlans: ModifiedPlan[] = plans.map((plan) => {
     const pricingInfo = pricingToPlansType?.find(
       (p) => String(p.name).toLowerCase() === plan.name.toLowerCase()

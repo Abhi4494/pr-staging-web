@@ -46,7 +46,7 @@ function RenderPopUp({ popUpName, isOpen, setIsOpen }: Props) {
     };
   }, [isOpen]);
 
-  //   console.log(popUpName, "ff");
+
   function handleClose() {
     setIsOpen(false);
   }
