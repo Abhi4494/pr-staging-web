@@ -20,7 +20,7 @@ function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
 
   return (
     <>
-      <div className="container p-5 bg-gray-1 rounded-lg mb-[50px]">
+      <div className="p-5 bg-gray-1 rounded-lg mb-[50px]">
         <div className="flex flex-col md:flex-row space-y-4 justify-between md:items-center mb-6">
           <h4 className="text-2xl font-semibold md:mb-0">
             Read Other Blogs In This Category
@@ -76,7 +76,7 @@ function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
           {blogs.map((blog, index) => (
             <SwiperSlide key={index}>
               <Link href={blog.Url} className="group">
-                <div className="rounded border border-gray-4">
+                <div className="rounded border border-gray-4 md:h-[170px] min-[400px]:h-[194px] min-[350px]:h-[170px] h-[140px]">
                   <ImageComp
                     src={blog.CardImage}
                     width={500}
@@ -84,6 +84,7 @@ function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
                     alt={blog.Title}
                     className="w-full h-full rounded"
                     defaultClassName="w-full h-full"
+                    defaultImageClassName="w-full h-full 2xl:object-cover"
                   />
                 </div>
                 <div className="py-4">
