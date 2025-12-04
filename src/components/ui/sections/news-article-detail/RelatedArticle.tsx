@@ -13,12 +13,11 @@ import { useNewsArticleProps } from "./NewsArticleDetailContainer";
 import ImageComp from "../../common/defaults/ImageComp";
 import Link from "next/link";
 
-
 const RelatedArticle = () => {
-    const { relatedNewsArticles } = useNewsArticleProps();
-    
-    return (
-        <div className="stn-pad-x w-full bg-gray-1 rounded-lg py-8 md:py-12">
+  const { relatedNewsArticles } = useNewsArticleProps();
+
+  return (
+    <div className="stn-pad-x w-full bg-gray-1 rounded-lg py-8 md:py-12">
       <div className="border border-gray-4 rounded bg-white p-4 md:p-6">
         <div className="flex  flex-col md:flex-row space-y-4 justify-between md:items-center mb-6">
           <h4 className="text-2xl font-medium md:mb-0 capitalize">
@@ -34,18 +33,18 @@ const RelatedArticle = () => {
                 className="w-7 h-7 mob-lg:w-4 mob-lg:h-4 "
                 strokeWidth={1.5}
                 // color={"#7847dc"}
-                />
+              />
             </button>
             <button
               className={`swiper-button-next-blogs-1 rounded bg-gray-4 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer ${
-                  false ? "opacity-20 pointer-events-none" : ""
-                }`}
-                >
+                false ? "opacity-20 pointer-events-none" : ""
+              }`}
+            >
               <ArrowRight
                 className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
                 strokeWidth={1.5}
                 // color={"#7847dc"}
-                />
+              />
             </button>
           </div>
         </div>
@@ -53,29 +52,29 @@ const RelatedArticle = () => {
           spaceBetween={20}
           slidesPerView={4}
           navigation={{
-              prevEl: ".swiper-button-prev-blogs-1",
-              nextEl: ".swiper-button-next-blogs-1",
-            }}
-            breakpoints={{
-                0: {
-                    slidesPerView: 1,
-                },
-                768: {
-                    slidesPerView: 2,
-                },
-                1024: {
-                    slidesPerView: 3,
-                },
-                1280: {
-                    slidesPerView: 4,
-                },
-            }}
-            modules={[Navigation, Pagination, Autoplay]}
-            >
+            prevEl: ".swiper-button-prev-blogs-1",
+            nextEl: ".swiper-button-next-blogs-1",
+          }}
+          breakpoints={{
+            0: {
+              slidesPerView: 1,
+            },
+            768: {
+              slidesPerView: 2,
+            },
+            1024: {
+              slidesPerView: 3,
+            },
+            1280: {
+              slidesPerView: 4,
+            },
+          }}
+          modules={[Navigation, Pagination, Autoplay]}
+        >
           {relatedNewsArticles.map((article, index) => (
-              <SwiperSlide key={index}>
+            <SwiperSlide key={index}>
               <Link href={`${article.Url}`} className="group">
-                <div className="rounded border border-gray-4">
+                <div className="rounded border border-gray-4 md:h-[170px] min-[400px]:h-[194px] min-[350px]:h-[170px] h-[140px]">
                   <ImageComp
                     src={article.CardImage}
                     width={500}
@@ -83,9 +82,10 @@ const RelatedArticle = () => {
                     alt={article.Title}
                     className="w-full h-full rounded"
                     defaultClassName="w-full h-full"
-                    />
+                    defaultImageClassName="w-full h-full 2xl:object-cover"
+                  />
                 </div>
-                <div className="py-4">
+                <div className="pt-4">
                   <h5 className="text-lg text-purple-2 line-clamp-3 group-hover:underline">
                     {article.Title}
                   </h5>
