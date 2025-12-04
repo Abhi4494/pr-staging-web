@@ -80,10 +80,14 @@ export default function CommodityDashboard(props: Props) {
     }
   );
   const [activeCommodityTab, setActiveCommodityTab] = useState(
-    commodityPriceDatabase[0].category || null
+    isCommoditySectionPresent
+      ? commodityPriceDatabase[0].category || null
+      : null
   );
   const [activeCommodityPriceData, setActiveCommodityPriceData] = useState(
-    commodityPriceDatabase[0].ProductData || null
+    isCommoditySectionPresent
+      ? commodityPriceDatabase[0].ProductData || null
+      : null
   );
   const [activeReportTab, setActiveReportTab] = useState(
     reportList[0]?.reportTab || null
@@ -158,7 +162,7 @@ export default function CommodityDashboard(props: Props) {
     if (!commodityPriceDatabase.length || isHovered) return;
 
     let currentIndex = commodityPriceDatabase.findIndex(
-      (c) => c.category.CategoryName === activeCommodityTab.CategoryName
+      (c) => c.category.CategoryName === activeCommodityTab?.CategoryName
     );
 
     const interval = setInterval(() => {
@@ -218,7 +222,7 @@ export default function CommodityDashboard(props: Props) {
                       <div className="flex gap-4 mob-sm:gap-1 mb-4 ">
                         {commodityTabsApi.map((tab, index) => {
                           const activeCategoryName =
-                            activeCommodityTab.CategoryName;
+                            activeCommodityTab?.CategoryName;
                           const isActiveTab =
                             activeCategoryName === tab.CategoryName;
 
@@ -275,7 +279,7 @@ export default function CommodityDashboard(props: Props) {
                         </span>
                       </div>
                       {/* Table Data */}
-                      {activeCommodityPriceData.map((item, idx) => {
+                      {activeCommodityPriceData?.map((item, idx) => {
                         const trend = Number(item.cal_value);
                         const trendIcon =
                           trend === 0 ? (
