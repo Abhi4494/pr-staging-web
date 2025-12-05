@@ -12,23 +12,23 @@ const AboutUsSec = () => {
     total_industries,
   } = useAboutUsProps();
   const modifiedCardData = cardData.map((card) => {
-    if (card.title === "Experienced Team") {
+    if (card.id === 1) {
       return {
         ...card,
       };
     }
-    if (card.title === "Competent Experts") {
+    if (card.id === 2) {
       return {
         ...card,
       };
     }
-    if (card.title === "Industry Reports") {
+    if (card.id === 3) {
       return {
         ...card,
         value: total_pcr_reports + total_mrr_reports,
       };
     }
-    if (card.title === "Industry Domains") {
+    if (card.id === 4) {
       return {
         ...card,
         value: total_industries,
@@ -48,13 +48,12 @@ const AboutUsSec = () => {
       <div className="max-w-6xl mx-auto text-center mb-8">
         <h2 className="text-4xl stn-h2 text-purple-1 mb-4">About Us</h2>
         <p className="text-black-2 md:text-lg leading-relaxed">
-          At Torvalds Inc, we&apos;re dedicated to nurturing talent and
-          fostering professional journeys. Whether you&apos;re a seasoned expert
-          or just beginning, discover how we empower growth and cultivate
-          success.At Torvalds Inc, we&apos;re dedicated to nurturing talent and
-          fostering professional journeys. Whether you&apos;re a seasoned expert
-          or just beginning, discover how we empower growth and cultivate
-          success.
+          At Procurement Resource, you get research built for clarity and
+          accuracy. We specialise in cost models, detailed pricing data,
+          production cost breakdowns, and extensive manufacturing plant reports
+          across a wide range of commodities. Our workflow is designed to give
+          you reliable numbers, structured analysis, and practical insights you
+          can use without second-guessing.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -118,3 +117,13 @@ export default AboutUsSec;
 //     content: 'Our in-depth knowledge and experience enable us to deliver superior results.',
 //   },
 // ];
+
+{
+  /* At Torvalds Inc, we&apos;re dedicated to nurturing talent and
+fostering professional journeys. Whether you&apos;re a seasoned expert
+or just beginning, discover how we empower growth and cultivate
+success.At Torvalds Inc, we&apos;re dedicated to nurturing talent and
+fostering professional journeys. Whether you&apos;re a seasoned expert
+or just beginning, discover how we empower growth and cultivate
+success. */
+}
