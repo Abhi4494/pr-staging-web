@@ -16,9 +16,9 @@ const data = [
       "assessing revenue stability, profit margins, credit ratings, and debt exposure to predict supplier viability.",
     headed: "Our Mission",
     contentOne:
-      "We're dedicated to advancing our company and community sustainably for a brighter future.",
+      "We focus on delivering accurate cost models, pricing data, and production insights that help organisations make well-grounded decisions.",
     contentTwo:
-      "Our focus on growth is balanced by our dedication to the highest standards of business ethics, ensuring responsible and lasting success. We leverage our collective strength to navigate challenges, innovate, and thrive in a dynamic world.",
+      "Our mission is to provide clear, dependable intelligence that supports procurement, feasibility planning, and operational strategy. Every output is designed to simplify complexity and guide informed, confident action.",
   },
   {
     id: 2,
@@ -28,9 +28,9 @@ const data = [
       "identifying risks related to capacity constraints, labor issues, cybersecurity, and technological maturity.",
     headed: "Our Value",
     contentOne:
-      "We're dedicated to advancing our company and community sustainably for a brighter future.",
+      "We emphasise clarity, reliability, and careful analysis in every report, ensuring our research can be trusted across industries.",
     contentTwo:
-      "Our focus on growth is balanced by our dedication to the highest standards of business ethics, ensuring responsible and lasting success. We leverage our collective strength to navigate challenges, innovate, and thrive in a dynamic world.",
+      "Our work is built on verified data, transparent assumptions, and consistent methodologies. This commitment allows businesses to rely on our insights for planning, benchmarking, and sourcing.",
   },
   {
     id: 3,
@@ -40,9 +40,9 @@ const data = [
       "analyzing the impact of trade policies, sanctions, import/export restrictions, and local compliance risks.",
     headed: "Our Principles",
     contentOne:
-      "We're dedicated to advancing our company and community sustainably for a brighter future.",
+      "We work with discipline and technical rigour, producing research that reflects real market conditions and supports sound decision-making.",
     contentTwo:
-      "Our focus on growth is balanced by our dedication to the highest standards of business ethics, ensuring responsible and lasting success. We leverage our collective strength to navigate challenges, innovate, and thrive in a dynamic world.",
+      "Each study is grounded in structured methodology, validated inputs, and precise modelling. Our working principles ensure that our execution remains practical, accurate, and actionable for every user.",
   },
 ];
 
@@ -123,14 +123,14 @@ const OurCommitment = () => {
         {data.map((item) => (
           <SwiperSlide key={item.id}>
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10  items-center">
-              <div className="col-span-6">
-                <div className="rounded-xl overflow-hidden">
+              <div className="col-span-6 h-full">
+                <div className="rounded-xl overflow-hidden h-full">
                   <Image
                     src={item.image}
                     alt={item.title}
                     width={577}
                     height={486}
-                    className="h-auto w-full object-cover"
+                    className="md:max-lg:h-full h-auto w-full object-cover"
                     priority
                   />
                 </div>

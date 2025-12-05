@@ -10,7 +10,7 @@ const cardData = [
     number: '200+',
     label: 'EXPERT ANALYSTS',
     title: 'Experienced Team',
-    content: 'Our team comprises of 200+ analysts with an average experience of over 9 years.',
+    content: 'Analysts with strong technical grounding in cost structures, pricing dynamics, and manufacturing processes.',
     image: '/about/why-bg.png',
     badges: [
       { text: '9+ Years', color: 'why-small-btn' },
@@ -20,7 +20,7 @@ const cardData = [
   {
     icon: Award,
     title: 'Competent Experts',
-    content: '200+ analysts with average experience of 9 years and related proficiency.',
+    content: 'Researchers with long-standing exposure to global commodity markets and procurement workflows.',
     image: '/about/why-bg.png',
     stats: [
       { value: '98%', label: 'SUCCESS' },
@@ -30,7 +30,7 @@ const cardData = [
   {
     icon: Building2,
     title: 'Wide Industry Coverage',
-    content: 'Our team comprises of 200+ analysts with average experience of over 9 years.',
+    content: 'Extensive coverage across major sectors, supported by detailed data and consistent methodology.',
     image: '/about/why-bg.png',
     badge: { text: '50+ Industries', icon: true }
   },
@@ -39,7 +39,7 @@ const cardData = [
     number: '100K+',
     label: 'RECORDS AVAILABLE',
     title: 'Access to Databases',
-    content: 'Real-time secure access to comprehensive databases with 100K+ records.',
+    content: 'Direct access to organised, regularly updated datasets covering prices, costs, and production metrics.',
     image: '/about/why-bg.png',
   },
 ];

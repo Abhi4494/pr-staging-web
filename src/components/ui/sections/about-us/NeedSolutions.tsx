@@ -1,9 +1,9 @@
-import React from 'react'
+import React from "react";
 import { Phone, MapPin } from "lucide-react";
 import Image from "next/image";
 // import ContactForm from '../contact-us/ContactForm';
-import { useAboutUsProps } from './AboutUsContainer';
-import ContactForm from './ContactForm';
+import { useAboutUsProps } from "./AboutUsContainer";
+import ContactForm from "./ContactForm";
 
 const offices = [
   {
@@ -36,34 +36,39 @@ const offices = [
     phone: "+84-865-399-124",
   },
 
-   {
+  {
     country: "USA",
     flag: "/about/usa.webp",
-    address:
-      "30 North Gould Street, Sheridan, Wyoming, 82801 (US)",
+    address: "30 North Gould Street, Sheridan, Wyoming, 82801 (US)",
     phone: "+1-415-325-5166",
   },
 
-   {
+  {
     country: "India",
     flag: "/about/india.webp",
-    address:
-      "Level IV, C 130 Noida, Sector 2, 201301 (India)",
+    address: "Level IV, C 130 Noida, Sector 2, 201301 (India)",
     phone: "+91-123-456-7890",
   },
 ];
 
 const NeedSolutions = () => {
-  const {needSolutionsRef} = useAboutUsProps();
-    return (
-        <section ref={needSolutionsRef} className='stn-pad-x py-6 new-bg-need md:py-12 mb-0' id="need-solutions-sec">
-            <h2 className="text-center text-4xl stn-h2 mb-1 text-purple-1">Need Tailored Solutions?</h2>
-            <p className="text-center main-lora stn-h3 text-purple-1 mb-6">Contact Us</p>
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      
+  const { needSolutionsRef } = useAboutUsProps();
+  return (
+    <section
+      ref={needSolutionsRef}
+      className="stn-pad-x py-6 new-bg-need md:py-12 mb-0"
+      id="need-solutions-sec"
+    >
+      <h2 className="text-center text-4xl stn-h2 mb-1 text-purple-1">
+        Need Tailored Solutions?
+      </h2>
+      <p className="text-center main-lora stn-h3 text-purple-1 mb-6">
+        Contact Us
+      </p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* right sec */}
         <div className="col-span-1 flex  justify-between align-center h-full">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
             {offices.map((office) => (
               <div
                 key={office.country}
@@ -85,7 +90,9 @@ const NeedSolutions = () => {
                   <span className="inline-flex items-center justify-center border-1 border-gray-4 rounded-md h-8 w-8 mt-1 self-start">
                     <MapPin size={18} className="text-purple-1 w-30" />
                   </span>
-                  <span className="w-100 text-black-2 text-[13px]">{office.address}</span>
+                  <span className="w-100 text-black-2 text-[13px]">
+                    {office.address}
+                  </span>
                 </div>
                 <div className="flex  gap-2 text-purple-1 text-[13px] items-center">
                   <span className="inline-flex items-center justify-center border-1 border-gray-4 rounded-md h-8 w-8 self-start">
@@ -100,10 +107,10 @@ const NeedSolutions = () => {
           </div>
         </div>
 
-          {/* {left sec}  */}
+        {/* {left sec}  */}
         <div className="col-span-1 h-full">
-          <div className=" w-full flex flex-col justify-between align-center">
-            <div className="border border-gray-4 bg-white rounded-xl p-4 w-full">
+          <div className=" w-full flex flex-col justify-between align-center h-full">
+            <div className="border border-gray-4 bg-white rounded-xl p-4 w-full h-full">
               <h3 className="text-xl font-medium main-inter mb-1">
                 Quick Contact
               </h3>
@@ -111,13 +118,11 @@ const NeedSolutions = () => {
               {/* {form} */}
               <ContactForm />
             </div>
-
-           
           </div>
         </div>
       </div>
-        </section>
-    )
-}
+    </section>
+  );
+};
 
-export default NeedSolutions
+export default NeedSolutions;

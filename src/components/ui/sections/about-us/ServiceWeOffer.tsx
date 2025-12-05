@@ -1,59 +1,59 @@
-import React from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
-import { useAboutUsProps } from './AboutUsContainer';
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import { useAboutUsProps } from "./AboutUsContainer";
 
 interface ServiceCardProps {
-    title: string;
-    desc: string;
-    image: string;
-    link: string;
+  title: string;
+  desc: string;
+  image: string;
+  link: string;
+  className?:string;
 }
 
 const services: ServiceCardProps[] = [
-    {
-        title: "Category Compass",
-        image: "/about/category.webp", // Replace with your image path
-        desc: "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive...",
-        link: "category-compass",
-    },
-    {
-        title: "Commodity Compass",
-        image: "/about/commodity.webp",
-        desc: "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive...",
-        link: "/commodity-compass",
-    },
-    {
-
-        title: "Digital Solutions",
-        image: "/about/digital.webp",
-        desc: "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive...",
-        link: "/digital-solutions",
-    },
+  {
+    title: "Category Compass",
+    image: "/about/category.webp", // Replace with your image path
+    desc: "A structured view of industries and value chains to help you understand category behaviour and sourcing implications.",
+    link: "category-compass",
+  },
+  {
+    title: "Commodity Compass",
+    image: "/about/commodity.webp",
+    desc: "Clear, research-based profiles of commodities covering production routes, cost drivers, and market dynamics.",
+    link: "/commodity-compass",
+  },
+  {
+    title: "Digital Solutions",
+    image: "/about/digital.webp",
+    desc: "Integrated tools that organise cost, market, and supplier intelligence into accessible, easy-to-use digital workflows.",
+    link: "/digital-solutions",
+    className:"md:max-lg:translate-x-[50%]"
+  },
 ];
-
 
 const fullWidthCards: ServiceCardProps[] = [
-    {
-        title: "Data Analytics and Automation",
-        image: "/about/data.webp",
-        desc: "Leverage market intelligence with tailored reporting and action points for global scale enterprises.",
-        link: "/data-analytics-automation",
-    },
-    {
-        title: "Supplier Compass",
-        image: "/about/supplier.webp",
-        desc: "Transform business outcomes with advisory and implementation from industry-leading experts.",
-        link: "/supplier-compass",
-    },
+  {
+    title: "Data Analytics & Automation",
+    image: "/about/data.webp",
+    desc: "Dashboards and automated models that turn complex procurement data into timely, actionable insights.",
+    link: "/data-analytics-automation",
+  },
+  {
+    title: "Supplier Compass",
+    image: "/about/supplier.webp",
+    desc: "Concise intelligence on global suppliers—capabilities, locations, and certifications—to support sourcing decisions.",
+    link: "/supplier-compass",
+  },
 ];
 
-const ServiceCard = ({ title, desc, image, link }: ServiceCardProps) => {
+const ServiceCard = ({ title, desc, image, link, className="" }: ServiceCardProps) => {
 
     return (
         <div
-            className={`bg-gray-1 rounded-xl overflow-hidden border border-gray-4 transition-transform duration-200 hover:shadow-lg hover:-translate-y-1`}>
+            className={`${className} bg-gray-1 rounded-xl overflow-hidden border border-gray-4 transition-transform duration-200 hover:shadow-lg hover:-translate-y-1`}>
             <div className="relative h-[180px] sm:h-[200px] md:h-[160px] lg:h-[180px]">
                 <Image
                     src={image}
@@ -78,26 +78,37 @@ const ServiceCard = ({ title, desc, image, link }: ServiceCardProps) => {
 };
 
 const ServiceWeOffer = () => {
-    const {serviceWeOfferRef} = useAboutUsProps();
-    return (
-        <section ref={serviceWeOfferRef} className="stn-pad-x pb-6 md:pb-12 mb-0" id="services-we-offer-sec">
-            <h2 className="text-center text-4xl stn-h2 mb-8 text-purple-1">Service We Offer</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {services.map((item, idx) => (
-                    <ServiceCard {...item} key={idx} />
-                ))}
-            </div>
+  const { serviceWeOfferRef } = useAboutUsProps();
+  return (
+    <section
+      ref={serviceWeOfferRef}
+      className="stn-pad-x pb-6 md:pb-12 mb-0"
+      id="services-we-offer-sec"
+    >
+      <div className="max-w-6xl mx-auto text-center mb-8">
+        <h2 className="text-4xl stn-h2 mb-4 text-purple-1">
+          Our Procurement-Focused Services
+        </h2>
+        <p className="text-black-2 md:text-lg leading-relaxed">
+          A suite of procurement intelligence tools designed to support better
+          costing, sourcing, and decision-making.
+        </p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {services.map((item, idx) => (
+          <ServiceCard {...item} key={idx} />
+        ))}
+      </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-6 mt-6">
-                {fullWidthCards.map((card, idx) => (
-                    <div className="col-span-6" key={idx}>
-                        <ServiceCard {...card} />
-                    </div>
-                ))}
-
-            </div>
-        </section>
-    );
+      <div className="grid grid-cols-1 md:grid-cols-12 lg:grid-cols-12 gap-6 mt-6">
+        {fullWidthCards.map((card, idx) => (
+          <div className="col-span-6" key={idx}>
+            <ServiceCard {...card} />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 };
 
 export default ServiceWeOffer;

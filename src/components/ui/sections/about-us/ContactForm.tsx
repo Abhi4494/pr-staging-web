@@ -124,6 +124,7 @@ function ContactForm() {
         onSubmit={handleFormSubmit}
         isCountryDataNeeded={true} // Indicate that this field is a phone input
         style={{
+          defaultGridClass:"grid grid-cols-1 lg:grid-cols-2 gap-4 md:max-lg:space-y-4",
           gridCols: 2, // Single column for mobile, can be changed dynamically
           gap: 4, // Gap between fields
           SubmitbuttonClass:
