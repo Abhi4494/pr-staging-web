@@ -112,10 +112,12 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
       }
     } else {
       document.body.style.position = "";
+      document.body.style.overflowY = "";
     }
-
+    
     return () => {
       document.body.style.position = ""; // Cleanup when the component unmounts
+      document.body.style.overflowY = "";
     };
   }, [isOpen, searchTerm, searchResults]);
 
