@@ -98,7 +98,7 @@ function HomePageBanner() {
 
           {/* Carousel */}
           <div
-            className={`carousel md:mr-[-36px] mob-sm:pb-4 min-[1933px]:h-auto 2xl:h-[262px] xl:h-[241px] md:h-[200px] h-[213px] mob-xs:h-[161px]`} // desk-xl:h-auto xl:max-h-[262px] md:h-[200px] h-[213px] mob-xs:h-[161px] 
+            className={`carousel md:mr-[-36px] mob-sm:pb-4 `} //latest min-[1933px]:h-auto 2xl:h-[262px] xl:h-[241px] md:h-[200px] h-[213px] mob-xs:h-[161px] //old desk-xl:h-auto xl:max-h-[262px] md:h-[200px] h-[213px] mob-xs:h-[161px] 
           >
             <Swiper
               onSwiper={(swiper) => {
@@ -135,8 +135,8 @@ function HomePageBanner() {
                         <Image
                           alt={item.name}
                           src={item.img}
-                          width={500}
-                          height={500}
+                          width={431}
+                          height={216}
                           className="h-full w-full rounded-lg object-contain"
                         />
                       </div>
