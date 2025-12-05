@@ -18,6 +18,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 // import { IS_ENV_LOCAL } from "@/utils/helpers";
 import { loadIndustries } from "@/utils/api.helpers";
 import { PCR_API_PRODUCT_TYPE } from "@/types";
+import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 // import { fetchProducts } from "@/lib/pcr/api";
 
 // Constants
@@ -181,7 +182,8 @@ export default function IndustrialProductsCovered() {
           <div className="pb-[50px]">
             {loading ? (
               <div className="bg-gray-300 h-100 flex items-center justify-center">
-                Loading...
+                {/* Loading... */}
+                <CustomLoader />
               </div>
             ) : (
               <>

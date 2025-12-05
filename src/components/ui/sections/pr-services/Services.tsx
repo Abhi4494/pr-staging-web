@@ -6,35 +6,40 @@ const cards = [
     {
         title: "Category Compass",
         description:
-            "Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.",
+            // "Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.",
+            "Category Compass presents a structured view of industries, outlining their segments, value chains, and cost influences. It helps you understand how markets behave and where each commodity or supplier fits within the wider landscape.",
         image: "/services/ser-2.webp",
         button: "View More",
     },
     {
         title: "Commodity Compass",
         description:
-            "Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.",
+            // "Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.",
+            "Commodity Compass offers a clear, research-based profile of every commodity, detailing feedstocks, production routes, cost elements, and market trends. It enables a deeper understanding of pricing drivers and supply dynamics.",
         image: "/services/ser-1.webp",
         button: "View More",
     },
     {
-        title: "Supplier Compass",
+        title: "Supplier Compass ",
         description:
-            "Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.",
+            // "Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.",
+            "Supplier Compass provides an organised overview of global suppliers, capturing their capabilities, locations, certifications, and product portfolios. It supports informed comparison and selection aligned with technical and commercial needs.",
         image: "/services/ser-1.webp",
         button: "View More",
     },
     {
-        title: "Data Analytics & Automation",
+        title: "Data Analytics & Automation ",
           description:
-            "Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.",
+            // "Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.",
+            "Our analytics and automation tools structure complex datasets into clear, reliable outputs. By integrating pricing trends, cost components, and operational inputs into synchronised dashboards, they provide timely, organised intelligence without manual effort.",
         image: "/services/ser-1.webp",
         button: "View More",
     },
       {
         title: "Digital Solutions",
           description:
-            "Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.",
+            // "Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.",
+            "Our digital solutions provide a unified environment for accessing cost models, pricing intelligence, supplier information, and feasibility data. They streamline research workflows, ensure consistency across teams, and make technical and market insights readily accessible through organised, intuitive interfaces built for professional use.",
         image: "/services/ser-1.webp",
         button: "View More",
     },

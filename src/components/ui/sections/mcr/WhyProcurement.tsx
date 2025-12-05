@@ -45,7 +45,7 @@ export default function WhyProcurement() {
   return (
     <Section secRef={ref} className="bg-white py-[50px] lg:py-[80px]">
       <div className="mb-10">
-        <H2>Why Procurement Resources</H2>
+        <H2>Why Procurement Resource</H2>
         <p className="text-black-1 text-lg">Explore our features for you</p>
       </div>
 

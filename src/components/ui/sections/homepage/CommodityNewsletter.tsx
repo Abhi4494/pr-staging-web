@@ -16,7 +16,7 @@ const CommodityNewsletter = () => {
             <ul className="space-y-2 mb-6 text-black-1 text-sm">
               {Array(4)
                 .fill(
-                  "Get Latest News About Procurement Resources Subscribe for News"
+                  "Get Latest News About Procurement Resource Subscribe for News"
                 )
                 .map((item, index) => (
                   <li key={index}>

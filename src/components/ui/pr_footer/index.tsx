@@ -190,7 +190,7 @@ function PR_Footer(props: Props) {
           <div className="content-area">
             <p className="uppercase">Newsletter</p>
             <p>
-              Get Latest News About Procurement Resources Subscribe for News
+              Get Latest News About Procurement Resource Subscribe for News
             </p>
           </div>
           <div className="form-area">

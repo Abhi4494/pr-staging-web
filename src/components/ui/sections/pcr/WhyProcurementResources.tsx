@@ -46,7 +46,7 @@ const WhyProcurementResources = () => {
 
           <div className="mt-4">
             <h2 className="text-xl md:text-2xl stn-h2 font-normal text-purple-1 mb-2">
-              Why Procurement Resources
+              Why Procurement Resource
             </h2>
             <p className="text-base">Explore our features for you</p>
           </div>
