@@ -174,8 +174,8 @@ export default function IndustrialProductsCovered() {
                 />
               )
             : displayIndustry === "show" && (
-                <div className="p-6 text-center" style={INDUSTRY_BG}>
-                  Loading...
+                <div className="p-6 text-center flex justify-center" style={INDUSTRY_BG}>
+                  <CustomLoader/>
                 </div>
               )}
           <SearchSection isLoading={setLoading} />
