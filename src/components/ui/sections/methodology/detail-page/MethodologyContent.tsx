@@ -1,4 +1,9 @@
 import { MethodologyDescriptionData } from "../MethodologyData";
+import PCRDetailContent from "./pcr/PCRDetailContent";
+
+interface Props {
+  slug: string;
+}
 
 interface ContentSection {
   h3?: string;
@@ -11,9 +16,18 @@ interface ContentSection {
   }[];
 }
 
-function MethodologyContent() {
+function MethodologyContent(props: Props) {
+  const { slug } = props;
   const content = MethodologyDescriptionData;
   const { h2, first, second, third, fourth, Fifth, sixth } = content;
+
+  if (slug === "pcr") {
+    return (
+      <>
+        <PCRDetailContent />
+      </>
+    );
+  }
 
   return (
     <div className="space-y-4 md:space-y-7">

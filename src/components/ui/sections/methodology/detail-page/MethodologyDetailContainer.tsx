@@ -21,7 +21,7 @@ function MethodologyDetailContainer(props: Props) {
     <>
       <MethodologyDetailBanner {...props} />
       <section>
-        <div className="stn-pad-x my-[25px]">{<MethodologyContent />}</div>
+        <div className="stn-pad-x my-[25px]">{<MethodologyContent {...props}/>}</div>
       </section>
     </>
   );
