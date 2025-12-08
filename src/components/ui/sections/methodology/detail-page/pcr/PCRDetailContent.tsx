@@ -1,7 +1,7 @@
 function PCRDetailContent() {
   return (
     <>
-      <article className="space-y-4">
+      <div className="space-y-4">
         <h2 className="stn-h2 text-purple-1">
           Our Descriptive Methodology for Production Cost Reports (PCR){" "}
         </h2>
@@ -84,7 +84,7 @@ function PCRDetailContent() {
           costs, enabling users to understand key cost drivers, benchmark
           locations, and interpret pricing behaviour across global markets.
         </p>
-      </article>
+      </div>
     </>
   );
 }

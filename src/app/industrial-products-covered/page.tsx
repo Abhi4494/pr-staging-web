@@ -8,7 +8,7 @@ import BrowseIndustry, {
   Industry,
 } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import Coverage from "@/components/ui/sections/industrial-products-covered/Coverage";
-import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
+// import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
 import ProductDBBenefits from "@/components/ui/sections/industrial-products-covered/ProductDBBenefits";
 import ProductList from "@/components/ui/sections/industrial-products-covered/ProductList";
 import { SearchTermContext } from "@/contexts";
@@ -19,6 +19,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { loadIndustries } from "@/utils/api.helpers";
 import { PCR_API_PRODUCT_TYPE } from "@/types";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
+import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
 // import { fetchProducts } from "@/lib/pcr/api";
 
 // Constants
@@ -224,9 +225,9 @@ export default function IndustrialProductsCovered() {
 
         <MethodologySection
           imageUrl="/industrial-products-covered/methodology.webp"
-          onClick={() => console.log("clicked")}
+          path={"/methodology/pcr"}
           buttonText="View More"
-          description="Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan."
+          description="We deliver clear, reliable production cost assessments by combining validated primary data with comprehensive market analysis. Our transparent models provide a verified breakdown of all major cost components, from raw materials to labour. This data-driven approach is benchmarked to support your most informed investment and operational decisions."
         />
       </SearchTermContext.Provider>
     </div>
