@@ -35,8 +35,9 @@ function BrowseIndustry({
           <div className="col-span-12 sm:col-span-6 lg:col-span-full xl:col-span-6">
             <h2 className="stn-h2 text-purple-1">Browse by Industry</h2>
             <p className="text-black-2">
-              Procurement Resource&apos;s Production Cost Analysis Reports
-              examine costs associated with the{" "}
+              Explore Production Cost Reports across major sectors, each
+              offering clear insights into manufacturing routes and cost
+              components.{" "}
             </p>
           </div>
           {industryList && industryList.length > 0 ? (
