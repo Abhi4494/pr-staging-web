@@ -29,7 +29,7 @@ const caseStudies = [
     reverse: false,
   },
 ];
- 
+
 type CaseStudyBlockProps = {
   image: string;
   title: string;
@@ -37,7 +37,12 @@ type CaseStudyBlockProps = {
   reverse?: boolean;
 };
 
-const CaseStudyBlock: React.FC<CaseStudyBlockProps> = ({ image, title, description, reverse = false }) => {
+const CaseStudyBlock: React.FC<CaseStudyBlockProps> = ({
+  image,
+  title,
+  description,
+  reverse = false,
+}) => {
   return (
     <div className={`w-full pb-0 md:pt-10 md:pb-10 last:pb-0`}>
       <div
@@ -75,8 +80,10 @@ const CaseStudy = () => {
           Case Studies
         </h2>
         <p className="my-2 text-black-1">
-          Search for an Industrial Product and Check for Procurement Resource
-          Offerings
+          Our case studies highlight real project scenarios handled by our team,
+          showcasing practical outcomes and measurable results. Our analysts
+          bring experience from a wide range of assignments, giving each study
+          technical depth and industry relevance.
         </p>
       </div>
       <div>

@@ -40,9 +40,13 @@ const Banner = async () => {
         <div>
           <h1 className="stn-h1">Prefeasibility Reports</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
-            Stay ahead of the competition with our comprehensive press releases.
-            Become our partner to change insightful analysis to actionable
-            strategic decision that drive business growth
+            Our reports deliver end-to-end project evaluation, analysing
+            manufacturing processes, material flows, and complete cost
+            structures (capital/operational) to determine viability. We provide
+            technical specifications, precise production cost-breakups, and
+            detailed financial breakdowns covering raw materials, equipment,
+            labour, and financing, giving you complete visibility for informed
+            decision-making.
           </p>
         </div>
         <div>
@@ -53,12 +57,11 @@ const Banner = async () => {
           </BreadCrumbs>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-left text-white max-w-3xl my-4 md:my-8">
-
           {modifiedStats.map((item, index) => {
             return (
               <div
-              key={index}
-              className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]"
+                key={index}
+                className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]"
               >
                 <Counter
                   target={item.count as number}
@@ -78,7 +81,8 @@ const Banner = async () => {
 
 export default Banner;
 
-{/* <div className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]">
+{
+  /* <div className="bg-black/40 backdrop-blur-sm p-6 flex flex-col justify-center min-h-[138px]">
   <Counter
     target={3133}
     duration={4000}
@@ -106,4 +110,5 @@ export default Banner;
     className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
   />
   <p className="text-md mt-1 opacity-60">Industries</p>
-</div> */}
+</div> */
+}

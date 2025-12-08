@@ -19,27 +19,27 @@ const useCases: UseCase[] = [
   {
     // icon: <Globe className="text-purple-600 w-6 h-6" />,
     icon: <Icon name="reportUseCaseAnalytics" />,
-    title: "Multi-regional Cost Analyses",
+    title: "Multi-Regional Cost Analyses",
     description:
-      "At Procurement Resource our analysts are selected after they are assessed thoroughly on having required qualities so that they can work",
+      "Compare cross-border operational expenditures with standardized benchmarks for global expansion strategies.",
   },
   {
     icon: <Icon name="reportUseCaseStudy" />,
     title: "Feasibility Studies",
     description:
-      "At Procurement Resource our analysts are selected after they are assessed thoroughly on having required qualities so that they can work",
+      "Validate project viability using pre-modelled technical and financial parameters tailored to your industry.",
   },
   {
     icon: <Icon name="reportUseCaseInvestment" />,
     title: "Investment Analyses",
     description:
-      "At Procurement Resource our analysts are selected after they are assessed thoroughly on having required qualities so that they can work",
+      "Assess capital allocation scenarios with pre-integrated ROI frameworks and risk-weighted projections.",
   },
   {
     icon: <Icon name="reportUseCaseEvaluations" />,
-    title: "Techno-economic Evaluations",
+    title: "Techno-Economic Evaluations",
     description:
-      "At Procurement Resource our analysts are selected after they are assessed thoroughly on having required qualities so that they can work",
+      "Bridge engineering specs and financial outcomes with unified process-capacity-cost modelling.",
   },
 ];
 
@@ -52,11 +52,9 @@ function ReportUseCases({ className }: Props) {
         {/* Left: Image */}
         <div className="space-y-8">
           <div className="stn-pad-x">
-            <h2 className="stn-h2 text-purple-1">Use Our Report As</h2>
-            <p className="">
-              At Procurement Resource our analysts are selected after they are
-              assessed thoroughly on having required qualities so that they can.
-            </p>
+            <h2 className="stn-h2 text-purple-1">
+              Our rigorous and tailored reports cover you on:
+            </h2>
           </div>
           <Image
             src="/report-use-case.webp" // Replace with actual path

@@ -1,4 +1,3 @@
-"use-client";
 import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
 import Banner from "@/components/ui/sections/pcr/banner";
 import CaseStudy from "@/components/ui/sections/pcr/CaseStudy";
@@ -11,6 +10,7 @@ import ReportUseCases from "@/components/ui/sections/report-sample/ReportUseCase
 import React from "react";
 
 const Pcr = () => {
+
   return (
     <>
       <div className="space-y-[50px] bg-gray-1">
@@ -24,7 +24,7 @@ const Pcr = () => {
         <MethodologySection
           imageUrl="/industrial-products-covered/methodology.webp"
           buttonText="View More"
-          description="Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. "
+          description="We deliver clear, reliable production cost assessments by combining validated primary data with comprehensive market analysis. Our transparent models provide a verified breakdown of all major cost components, from raw materials to labour. This data-driven approach is benchmarked to support your most informed investment and operational decisions."
         />
       </div>
     </>
