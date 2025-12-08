@@ -10,27 +10,27 @@ import { useEffect, useState } from "react";
 const features = [
   {
     number: "01",
-    title: "Right People",
+    title: "Technical Expertise",
     description:
-      "Procurement Resources’ Production Cost Analysis Reports examine costs associated with the industrial production of a specified location-based product.",
+      "Our analysts specialise in process engineering, cost modelling, and market assessment, ensuring every report reflects accurate, industry-aligned methodology.",
   },
   {
     number: "02",
-    title: "Right Methodology",
+    title: "Structured Methodology",
     description:
-      "These reports provide in-depth insights into the cost factors influencing the manufacturing of consumer electronics across different regions.",
+      "Each study follows a disciplined framework covering process flow, raw materials, utilities, investment, operating costs, and full project economics.",
   },
   {
     number: "03",
-    title: "Right Support",
+    title: "Reliable Support",
     description:
-      "These reports provide in-depth insights into the cost factors influencing the manufacturing of consumer electronics across different regions.",
+      "From initial scoping to post-delivery discussions, our team provides consistent guidance to help you interpret results and apply insights effectively.",
   },
   {
     number: "04",
-    title: "Automotive Industry",
+    title: "Industry-Wide Coverage",
     description:
-      "The analysis covers production costs in the automotive sector, detailing the financial expenditures of various components and labor.",
+      "We deliver detailed plant project reports across chemicals, energy, food, pharmaceuticals, and other key manufacturing sectors, enabling cross-industry comparison and evaluation.",
   },
 ];
 
@@ -45,8 +45,8 @@ export default function WhyProcurement() {
   return (
     <Section secRef={ref} className="bg-white py-[50px] lg:py-[80px]">
       <div className="mb-10">
-        <H2>Why Procurement Resource</H2>
-        <p className="text-black-1 text-lg">Explore our features for you</p>
+        <H2>Why Procurement Resource is your trusted procurement intelligence firm</H2>
+        <p className="text-black-1 text-lg hidden">Explore our features for you</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">

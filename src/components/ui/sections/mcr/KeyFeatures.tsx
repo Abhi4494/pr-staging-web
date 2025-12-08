@@ -13,21 +13,42 @@ const Data = [
     id: 1,
     title: "cost structure breakdown",
     description:
-      "Lorem ipsum dolor sit amet consectetur. Congue dolor donec dolor fermentum aliquam eget scelerisque. Nunc viverra ut arcu rhoncus.",
+      "Detailed assessment of raw materials, utilities, labour, and overheads, supported by complete variable and fixed cost modelling.",
     imageSrc: "/mcr-images/image-card-1.webp",
   },
   {
     id: 2,
     title: "Regional Analysis",
     description:
-      "Lorem ipsum dolor sit amet consectetur. Congue dolor donec dolor fermentum aliquam eget scelerisque. Nunc viverra ut arcu rhoncus.",
+      "Evaluation of global and regional market behaviour, pricing trends, demand outlook, and competitive positioning relevant to the project.",
     imageSrc: "/mcr-images/image-card-2.webp",
   },
   {
     id: 3,
     title: "Investment details",
     description:
-      "Lorem ipsum dolor sit amet consectetur. Congue dolor donec dolor fermentum aliquam eget scelerisque. Nunc viverra ut arcu rhoncus.",
+      "Comprehensive breakdown of capital requirements including land, machinery, civil works, auxiliary systems, engineering charges, and working capital.",
+    imageSrc: "/mcr-images/image-card-3.webp",
+  },
+  {
+    id: 4,
+    title: "Process Flow & Technical Insights",
+    description:
+    "Clear mapping of the manufacturing route, process stages, operating parameters, and equipment specifications.",
+    imageSrc: "/mcr-images/image-card-1.webp",
+  },
+  {
+    id: 5,
+    title: "Project Economics",
+    description:
+      "Full financial evaluation covering income and expenditure projections, NPV, IRR, payback period, and profitability metrics.",
+    imageSrc: "/mcr-images/image-card-2.webp",
+  },
+  {
+    id: 6,
+    title: "Raw Material & Utility Requirements",
+    description:
+      "Specifications, consumption norms, sourcing considerations, and cost implications for all key inputs and utilities.",
     imageSrc: "/mcr-images/image-card-3.webp",
   },
 ];

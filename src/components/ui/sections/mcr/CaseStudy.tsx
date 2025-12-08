@@ -11,6 +11,7 @@ import { ArrowRight } from "lucide-react";
 
 type ContentType = {
   title: string;
+  description: string;
   navs: Array<{
     id: number;
     label: string;
@@ -32,16 +33,19 @@ type Props = {
 };
 
 function CaseStudy({ className, content }: Props) {
-  const { title, navs } = content;
+  const { title, description, navs } = content;
   const [navContent, setNavContent] = useState(navs);
   const [activeTab, setActiveTab] = useState(navs.find((nav) => nav.isActive));
   // const
   return (
     <>
       <Section className="mcr-case-study-gradient py-6 md:py-12 ">
-        <H2 color={"text-white"} className="capitalize text-center mb-5">
+        <H2 color={"text-white"} className="capitalize text-center mb-2">
           {title}
         </H2>
+        <p className="text-center text-white max-w-4xl mx-auto mb-5 leading-7 md:leading-8">
+          {description}
+        </p>
         <div className="space-y-10">
           <nav className="flex justify-center mt-4">
             <ul

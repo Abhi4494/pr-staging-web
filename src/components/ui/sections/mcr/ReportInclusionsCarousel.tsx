@@ -17,222 +17,168 @@ import Icon from "@/components/svgs";
 const reportInclusions = [
   {
     id: 1,
-    title: "Detail Process Flow 1",
+    title: "Market Overview",
     description:
-      "Evaluation of significant technical parameters along with process descriptions such as...",
+      "Global market performance, segmentation, regional analysis, price trends, and competitive landscape.",
     popOverContent: [
       {
         id: 1,
-        item: "Consumption of Raw Material",
+        item: "Regional supply and demand dynamics",
       },
       {
         id: 2,
-        item: "Product Creation",
+        item: "Competitive landscape and price trend analysis",
       },
       {
         id: 3,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 4,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 5,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 6,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 7,
-        item: "Description of the Manufacturing Facility",
+        item: "Market segmentation and growth drivers   ",
       },
     ],
     image: "/mcr-images/feature.webp",
   },
   {
     id: 2,
-    title: "Detail Process Flow 2",
+    title: "Executive Summary",
     description:
-      "Evaluation of significant technical parameters along with process descriptions such as...",
+      "Consolidated view of production costs, income and expenditure projections, and key profitability indicators.",
     popOverContent: [
       {
         id: 1,
-        item: "Consumption of Raw Material",
+        item: "Summarised Cost and Revenue Projections",
       },
       {
         id: 2,
-        item: "Product Creation",
+        item: "Key Profitability and Performance Indicators",
       },
       {
         id: 3,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 4,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 5,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 6,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 7,
-        item: "Description of the Manufacturing Facility",
+        item: "High-Level Financial Conclusions",
       },
     ],
     image: "/mcr-images/feature.webp",
   },
   {
     id: 3,
-    title: "Detail Process Flow 3",
+    title: "Detailed Process Flow",
     description:
-      "Evaluation of significant technical parameters along with process descriptions such as...",
+      "Manufacturing steps, process descriptions, flow diagrams, and technology-specific considerations.",
     popOverContent: [
       {
         id: 1,
-        item: "Consumption of Raw Material",
+        item: "Step-By-Step Manufacturing Operations",
       },
       {
         id: 2,
-        item: "Product Creation",
+        item: "Technology and Process Flow Diagrams",
       },
       {
         id: 3,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 4,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 5,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 6,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 7,
-        item: "Description of the Manufacturing Facility",
+        item: "Critical Operational Parameters",
       },
     ],
     image: "/mcr-images/feature.webp",
   },
   {
     id: 4,
-    title: "Detail Process Flow 4",
+    title: "Raw Material & Utilities Assessment",
     description:
-      "Evaluation of significant technical parameters along with process descriptions such as...",
+      "Raw material specifications, consumption norms, sourcing costs, and utility requirements with cost breakdowns.",
     popOverContent: [
       {
         id: 1,
-        item: "Consumption of Raw Material",
+        item: "Raw Material Specifications and Sourcing Analysis",
       },
       {
         id: 2,
-        item: "Product Creation",
+        item: "Utility Requirement and Consumption Norms",
       },
       {
         id: 3,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 4,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 5,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 6,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 7,
-        item: "Description of the Manufacturing Facility",
+        item: "Detailed Procurement Cost Breakdown",
       },
     ],
     image: "/mcr-images/feature.webp",
   },
   {
     id: 5,
-    title: "Detail Process Flow 5",
+    title: "Capital Investment Outline",
     description:
-      "Evaluation of significant technical parameters along with process descriptions such as...",
+      "Land, machinery, civil works, auxiliary equipment, engineering charges, contingency allocation, and working capital needs.",
     popOverContent: [
       {
         id: 1,
-        item: "Consumption of Raw Material",
+        item: "Land, Civil Works, and Core Machinery Costs",
       },
       {
         id: 2,
-        item: "Product Creation",
+        item: "Auxiliary Equipment and Engineering Charges",
       },
       {
         id: 3,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 4,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 5,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 6,
-        item: "Block Flow Diagram",
-      },
-      {
-        id: 7,
-        item: "Description of the Manufacturing Facility",
+        item: "Contingency and Working Capital Allocation",
       },
     ],
     image: "/mcr-images/feature.webp",
   },
   {
     id: 6,
-    title: "Detail Process Flow 6",
+    title: "Variable & Fixed Cost Structure",
     description:
-      "Evaluation of significant technical parameters along with process descriptions such as...",
+      "Raw material, utilities, labour, maintenance, overheads, depreciation, insurance, and financing cost analysis.",
     popOverContent: [
       {
         id: 1,
-        item: "Consumption of Raw Material",
+        item: "Raw Material, Utility, and Labour Cost Breakdown",
       },
       {
         id: 2,
-        item: "Product Creation",
+        item: "Maintenance, Overheads, and Insurance Analysis",
       },
       {
         id: 3,
-        item: "Block Flow Diagram",
+        item: "Depreciation and Financing Cost Appraisal",
+      },
+    ],
+    image: "/mcr-images/feature.webp",
+  },
+  {
+    id: 7,
+    title: "Project Economics",
+    description:
+      "Comprehensive financial evaluation including revenue projections, operating expenditure, NPV, IRR, and payback period.",
+    popOverContent: [
+      {
+        id: 1,
+        item: "Revenue and Operating Expenditure Projections ",
       },
       {
-        id: 4,
-        item: "Block Flow Diagram",
+        id: 2,
+        item: "NPV, IRR, and Payback Period Analysis",
       },
       {
-        id: 5,
-        item: "Block Flow Diagram",
+        id: 3,
+        item: "Comprehensive Profitability Assessment",
+      },
+    ],
+    image: "/mcr-images/feature.webp",
+  },
+  {
+    id: 8,
+    title: "Techno-Economic Parameters",
+    description:
+      "Core plant performance metrics, cost indicators, and capacity-based benchmarks.",
+    popOverContent: [
+      {
+        id: 1,
+        item: "Production Capacity and Yield Metrics",
       },
       {
-        id: 6,
-        item: "Block Flow Diagram",
+        id: 2,
+        item: "Cost Per Unit and Efficiency Indicators",
       },
       {
-        id: 7,
-        item: "Description of the Manufacturing Facility",
+        id: 3,
+        item: "Capacity-Based Benchmarking Data",
       },
     ],
     image: "/mcr-images/feature.webp",
@@ -313,7 +259,7 @@ export default function ReportInclusionsCarousel() {
                     </p>
                   </div>
                   <ul
-                    className={`text-sm md:text-base absolute bg-popover text-white text-left flex flex-col justify-between gap-4 px-4 py-8 ${
+                    className={`text-sm md:text-base absolute bg-popover text-white text-left flex flex-col justify-center gap-4 px-4 py-8 ${
                       reportIsHover && isActive
                         ? "inset-0 backdrop-blur-sm"
                         : "hidden"
@@ -321,7 +267,10 @@ export default function ReportInclusionsCarousel() {
                   >
                     {card.popOverContent.map(({ id, item }) => {
                       return (
-                        <li key={id} className="flex items-center gap-2">
+                        <li
+                          key={id}
+                          className="flex capitalize items-baseline gap-2"
+                        >
                           <Icon name="dot" />
                           <span>{item}</span>
                         </li>

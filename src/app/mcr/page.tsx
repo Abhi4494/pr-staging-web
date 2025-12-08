@@ -1,4 +1,3 @@
-import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
 import SearchSection from "@/components/ui/sections/mcr/SearchSection";
 import CaseStudy from "@/components/ui/sections/mcr/CaseStudy";
 import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
@@ -6,6 +5,7 @@ import MCRBanner from "@/components/ui/sections/mcr/Banner";
 import KeyFeatures from "@/components/ui/sections/mcr/KeyFeatures";
 import WhyProcurement from "@/components/ui/sections/mcr/WhyProcurement";
 import ReportInclusionsCarousel from "@/components/ui/sections/mcr/ReportInclusionsCarousel";
+import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
 
 function MCRHomePage() {
   const breadcrumbs = [
@@ -17,11 +17,13 @@ function MCRHomePage() {
 
   const bannerContent = {
     h1: "Plant Project Reports",
-    para: "Stay ahead of the competition with our comprehensive press releases. Become our partner to change insightful analysis to actionable strategic decision that drive business growth",
+    para: "Gain access to detailed, research-backed plant project reports that outline complete process flows, capital costs, operating expenses, and financial outcomes to support informed project planning and investment decisions.",
   };
 
   const caseStudyContent = {
-    title: "One solution for each use case",
+    title: "Real-World Case Studies Backed by Deep Procurement Intelligence",
+    description:
+      "These case studies reflect how organisations across sectors have used our insights, cost models, and market intelligence to address sourcing complexities, optimise costs, and strengthen decision-making.",
     navs: [
       {
         id: 1,
@@ -73,16 +75,17 @@ function MCRHomePage() {
         breadCrumbsList={breadcrumbs}
       />
       <SearchSection />
-      <ReportInclusionsCarousel/>
+      <ReportInclusionsCarousel />
       <CaseStudy content={caseStudyContent} />
       <MethodologySection
-        description="Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. "
+        description="Our Plant Project Report methodology combines process mapping, detailed cost analysis, and market research to evaluate project feasibility. It includes assessing raw material requirements, capital investments, and operating costs."
         buttonText="View More"
         bottomBgcolor="bg-gray-4"
+        path="/methodology/mcr"
       />
-        <KeyFeatures />
-        <WhyProcurement />
-        <OurClientsPcr />
+      <KeyFeatures />
+      <WhyProcurement />
+      <OurClientsPcr />
     </div>
   );
 }
