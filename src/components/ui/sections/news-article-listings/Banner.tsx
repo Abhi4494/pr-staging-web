@@ -78,6 +78,11 @@ const Banner = (props: Props) => {
             </div>
           </div>
 
+          <p className="max-w-2xl leading-7 my-3 md:my-4">
+            A detailed collection of research-backed articles and updates
+            covering commodity pricing, production shifts, regulatory changes,
+            and broader market dynamics.{" "}
+          </p>
           <div>
             {/* BreadCrumbs Component */}
             <BreadCrumbs className="py-2">

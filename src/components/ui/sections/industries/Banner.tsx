@@ -45,10 +45,12 @@ const Banner = (props: Props) => {
     <section className="mb-0 indus-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
         <div>
-          <h1 className="stn-h1">Industries We Serve</h1>
+          <h1 className="stn-h1">Industries We Cater To</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
-            Delivering comprehensive procurement solutions across diverse
-            sectors with specialized expertise and industry-specific insights.
+            With over 1,000 industrial products in our database, you&apos;ll find
+            detailed cost analyses tailored to your specific business needs.
+            Can&apos;t find your particular product? Contact our team - we&apos;ll develop
+            a custom solution to meet your exact requirements.
           </p>
         </div>
         <div>
