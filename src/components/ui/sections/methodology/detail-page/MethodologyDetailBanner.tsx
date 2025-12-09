@@ -2,18 +2,23 @@ import BreadCrumb, { BreadCrumbs } from "@/components/ui/common/BreadCrumbs";
 
 interface Props {
   slug: string;
+  h1Text: string;
 }
 
 function MethodologyDetailBanner(props: Props) {
-
-    const breadCrumb = props.slug==="mcr"?"Manufacture Plant Report":props.slug.split("-").join(" ")
+  const breadCrumb =
+    props.slug === "mcr"
+      ? "Manufacture Plant Report"
+      : props.slug.split("-").join(" ");
 
   return (
     <>
       <section className="mb-0">
         <div className="stn-pad-x pr-gradient-1 py-[25px]">
           <div>
-            <h1 className="stn-h1 text-white">Methodology</h1>
+            <h1 className="stn-h1 text-white">
+              {props.h1Text || "Methodology"}
+            </h1>
             <BreadCrumbs>
               <BreadCrumb
                 name="Home"
@@ -25,7 +30,11 @@ function MethodologyDetailBanner(props: Props) {
                 href="/methodology"
                 separator={<span className={`mx-1 text-gray-2`}>/</span>}
               />
-              <BreadCrumb name={breadCrumb} className="capitalize" isCurrent={true} />
+              <BreadCrumb
+                name={breadCrumb}
+                className="capitalize"
+                isCurrent={true}
+              />
             </BreadCrumbs>
           </div>
         </div>

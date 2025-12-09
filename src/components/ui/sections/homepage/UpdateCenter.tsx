@@ -92,8 +92,9 @@ export default function UpdateCenter() {
         <div className="heading-area text-center mb-8">
           <h2 className="stn-h2 font-medium text-purple-1 ">Update Center</h2>
           <p className="text-center text-gray-600 mx-auto">
-            Automate your workflow through a seamless and robust process and
-            gain both tangible and intangible benefits
+            Access regularly updated articles, news briefs, and analytical notes
+            designed to keep procurement and sourcing teams informed about
+            shifting markets and cost drivers.
           </p>
         </div>
         <div className="">

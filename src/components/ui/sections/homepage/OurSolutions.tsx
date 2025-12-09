@@ -15,7 +15,7 @@ const solutions = [
   {
     title: "Category Compass",
     description:
-      "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive efficient results for your business.",
+      "Category Compass provides a clear view of industries, their segments, and value chains. It helps you understand cost and supply influences and see how commodities or suppliers fit into wider sourcing strategies. ",
     features: [
       "Competitor Benchmarking",
       "Category Insights",
@@ -28,7 +28,7 @@ const solutions = [
   {
     title: "Market Monitor",
     description:
-      "Real-time market insights tailored for your procurement and sourcing decisions.",
+      "Our Market Monitor delivers real-time, research-backed insights to support procurement and sourcing decisions. It brings together price tracking, news analysis, forecasting models, and benchmark data to help you stay ahead of market shifts.",
     features: [
       "Price Tracking",
       "News Analysis",
@@ -40,7 +40,7 @@ const solutions = [
   {
     title: "Data Analytics and Automation",
     description:
-      "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive efficient results for your business.",
+      "Our data and automation tools organise complex datasets into clear insights, combining pricing trends, cost structures, and operational inputs through synchronised dashboards to deliver timely, well-structured intelligence.",
     features: [
       "Spend Analytics",
       "Complexity Reduction Program",
@@ -51,7 +51,7 @@ const solutions = [
   {
     title: "Supplier Compass",
     description:
-      "Maximize your team's potential with expert FTE services designed to enhance productivity, streamline operations, and drive efficient results for your business.",
+      "Supplier Compass provides clear intelligence on global suppliers, including their capabilities, locations, certifications, and strengths. It helps you compare options, assess risks, and choose partners aligned with technical and commercial needs.",
     features: [
       "Supplier Scouting",
       "Supplier Risk Assessment",

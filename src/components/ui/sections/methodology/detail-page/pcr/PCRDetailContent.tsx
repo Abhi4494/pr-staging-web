@@ -3,7 +3,7 @@ function PCRDetailContent() {
     <>
       <div className="space-y-4">
         <h2 className="stn-h2 text-purple-1">
-          Our Descriptive Methodology for Production Cost Reports (PCR){" "}
+          Our Descriptive Methodology
         </h2>
         <p className="text-black-2">
           Our Production Cost Reports are built on a disciplined analytical

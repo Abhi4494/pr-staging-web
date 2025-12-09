@@ -4,6 +4,13 @@ import Image from "next/image";
 import React from "react";
 
 const CommodityNewsletter = () => {
+  const customNewsLetter = [
+    "Fortnightly snapshots of key commodity price movements.",
+    "Commentaries on feedstock trends and market shifts.",
+    "Signals on cost pressures that matter for sourcing teams.",
+    "Stay subscribed to keep up with the latest procurement-relevant updates.",
+  ];
+
   return (
     <section className="commodity-newsletter-section xl:py-20">
       <div className="section-container flex justify-center">
@@ -14,17 +21,17 @@ const CommodityNewsletter = () => {
               Commodity Newsletter
             </h2>
             <ul className="space-y-2 mb-6 text-black-1 text-sm">
-              {Array(4)
-                .fill(
-                  "Get Latest News About Procurement Resource Subscribe for News"
-                )
-                .map((item, index) => (
-                  <li key={index}>
-                    <Link onClick={(e)=>e.preventDefault()} href={"/"} className="block md:w-max">
-                      {item}
-                    </Link>
-                  </li>
-                ))}
+              {customNewsLetter.map((item, index) => (
+                <li key={index}>
+                  <Link
+                    onClick={(e) => e.preventDefault()}
+                    href={"/"}
+                    className="block md:w-max"
+                  >
+                    {item}
+                  </Link>
+                </li>
+              ))}
             </ul>
             <div className="flex items-center px-4 overflow-hidden bg-white rounded-[40px] max-w-md placeholder:text-black-2">
               <input
@@ -48,7 +55,9 @@ const CommodityNewsletter = () => {
               className="w-full h-full rounded-r-xl tab-md:rounded-t-xl"
             />
             <div className="absolute bottom-10 left-10 text-white underline underline-offset-4">
-              <Link onClick={(e)=>e.preventDefault()} href={"/"}>View All Editions</Link>
+              <Link onClick={(e) => e.preventDefault()} href={"/"}>
+                View All Editions
+              </Link>
             </div>
           </div>
         </div>

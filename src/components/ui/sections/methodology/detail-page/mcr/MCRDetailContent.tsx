@@ -3,7 +3,7 @@ function MCRDetailContent() {
     <>
       <div className="space-y-4">
         <h2 className="stn-h2 text-purple-1">
-          Our Descriptive Methodology for Plant Project Reports
+          Our Descriptive Methodology
         </h2>
         <p className="text-black-2">
           Our Manufacturing Plant Reports use an extensive, engineering-oriented

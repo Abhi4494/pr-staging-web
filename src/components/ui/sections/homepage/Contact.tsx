@@ -37,18 +37,20 @@ const ContactSection: React.FC = () => {
                 <div className="left-blur-effect absolute"></div>
                 <div className="relative z-1000">
                   <h2 className="md:text-[30px] tab-sm:text-[25px] font-medium mb-6 leading-snug mb-4">
-                    Procurement Resource – Gives You Easy Access to Reliable,
-                    Relevant, and Latest Information
+                    Procurement Resource — Your Gateway to Reliable, Insightful,
+                    and Up-to-Date Intelligence
                   </h2>
                   <p className="mb-8 tab-sm:mb-4 text-gray-5">
-                    We are proud to share some facts and figures with you:
+                    Explore trusted data, research, and market insights designed
+                    to support informed sourcing and procurement decisions. Here
+                    are a few highlights from our work:
                   </p>
 
                   <div ref={ref} className="grid grid-cols-2 gap-6 text-left">
                     {counterValues && (
                       <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                         <Counter
-                          start={round(counterValues.total_products/2)}
+                          start={round(counterValues.total_products / 2)}
                           target={counterValues.total_products}
                           duration={4000}
                           content={"+"}
@@ -63,7 +65,7 @@ const ContactSection: React.FC = () => {
                     {counterValues && (
                       <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                         <Counter
-                          start={round(counterValues.total_countries/2)}
+                          start={round(counterValues.total_countries / 2)}
                           target={counterValues.total_countries}
                           duration={4000}
                           content={"+"}
@@ -80,7 +82,7 @@ const ContactSection: React.FC = () => {
                     {counterValues && (
                       <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                         <Counter
-                          start={round(counterValues.happy_customers/2)}
+                          start={round(counterValues.happy_customers / 2)}
                           target={counterValues.happy_customers}
                           duration={4000}
                           content={"+"}
@@ -97,7 +99,7 @@ const ContactSection: React.FC = () => {
                     {counterValues && (
                       <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                         <Counter
-                          start={round(counterValues.Subscriptions/2)}
+                          start={round(counterValues.Subscriptions / 2)}
                           target={counterValues.Subscriptions}
                           duration={4000}
                           content={"+"}
@@ -118,9 +120,14 @@ const ContactSection: React.FC = () => {
                 <div className="absolute right-blur-effect"></div>
                 <div className="p-6 rounded-md shadow-lg h-full relative ">
                   <h3 className="text-2xl font-medium mb-4">
-                    Our Team will be happy to assist you
+                    Our Team Is Here to Support You
                   </h3>
-                  <p className="text-gray-5 mb-6">We are just a text away</p>
+                  <p className="text-gray-5 mb-6">
+                    Reach out anytime — our team is here to support you with
+                    cost models, production cost reports, plant project studies,
+                    sourcing intelligence, and benchmarking insights tailored to
+                    your needs.{" "}
+                  </p>
                   <ContactForm />
                 </div>
               </div>

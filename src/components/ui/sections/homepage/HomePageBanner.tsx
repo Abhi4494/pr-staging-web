@@ -61,13 +61,13 @@ function HomePageBanner() {
         <div className="left-section pb-6">
           <h1 className="var-banner-heading leading-tight! font-body">
             <span className="block text-purple-header-span-1">
-              One Platform
+              One Platform for
             </span>{" "}
-            Infinite Procurement Intelligence
+            End-to-End Procurement Intelligence
           </h1>
           <p className="opacity-60 pt-2">
-            Explore Our Site of powerful procurement tools to drive smarter
-            sourcing and cost management
+            Costing insights, sourcing data, and market intelligence—all in one
+            place to power smarter procurement decisions.
           </p>
         </div>
         <div className="carousel-section relative">
@@ -98,7 +98,7 @@ function HomePageBanner() {
 
           {/* Carousel */}
           <div
-            className={`carousel md:mr-[-36px] mob-sm:pb-4 `} //latest min-[1933px]:h-auto 2xl:h-[262px] xl:h-[241px] md:h-[200px] h-[213px] mob-xs:h-[161px] //old desk-xl:h-auto xl:max-h-[262px] md:h-[200px] h-[213px] mob-xs:h-[161px] 
+            className={`carousel md:mr-[-36px] mob-sm:pb-4 `} //latest min-[1933px]:h-auto 2xl:h-[262px] xl:h-[241px] md:h-[200px] h-[213px] mob-xs:h-[161px] //old desk-xl:h-auto xl:max-h-[262px] md:h-[200px] h-[213px] mob-xs:h-[161px]
           >
             <Swiper
               onSwiper={(swiper) => {
