@@ -10,7 +10,7 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { useState } from "react";
+// import { useState } from "react";
 
 const bannerServices = [
   {
@@ -52,8 +52,8 @@ const bannerServices = [
 ];
 
 function HomePageBanner() {
-  const [isBeggining, setIsBeginning] = useState(false);
-  const [isEnd, setIsEnd] = useState(false);
+  // const [isBeggining, setIsBeginning] = useState(false);
+  // const [isEnd, setIsEnd] = useState(false);
 
   return (
     <section className="pr-homepage-banner-section stn-pad-x mb-5">
@@ -75,7 +75,7 @@ function HomePageBanner() {
           <div className="caro-nav-cont md:absolute w-full flex justify-center items-center gap-3 mb-4 tab-sm:mb-10 mob-md:mb-4">
             <button
               className={`swiper-button-prev-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer ${
-                isBeggining ? "opacity-20 pointer-events-none" : ""
+                false ? "opacity-20 pointer-events-none" : ""
               }`}
             >
               <ArrowLeft
@@ -86,7 +86,7 @@ function HomePageBanner() {
             <span className="text-gray-5">Our Digital Offerings</span>
             <button
               className={`swiper-button-next-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer ${
-                isEnd ? "opacity-20 pointer-events-none" : ""
+                false ? "opacity-20 pointer-events-none" : ""
               }`}
             >
               <ArrowRight
@@ -101,17 +101,18 @@ function HomePageBanner() {
             className={`carousel md:mr-[-36px] mob-sm:pb-4 `} //latest min-[1933px]:h-auto 2xl:h-[262px] xl:h-[241px] md:h-[200px] h-[213px] mob-xs:h-[161px] //old desk-xl:h-auto xl:max-h-[262px] md:h-[200px] h-[213px] mob-xs:h-[161px]
           >
             <Swiper
-              onSwiper={(swiper) => {
-                setIsBeginning(swiper.isBeginning);
-                setIsEnd(swiper.isEnd);
-              }}
-              onSlideChange={(swiper) => {
-                setIsBeginning(swiper.isBeginning);
-                const length = swiper.slides.length;
-                // console.log(length, swiper.activeIndex);
-                if (length - 3 === swiper.activeIndex) setIsEnd(true);
-                else setIsEnd(false);
-              }}
+              // onSwiper={(swiper) => {
+              //   // setIsBeginning(swiper.isBeginning);
+              //   // setIsEnd(swiper.isEnd);
+              // }}
+              // onSlideChange={(swiper) => {
+              //   // setIsBeginning(swiper.isBeginning);
+              //   // const length = swiper.slides.length;
+              //   // // console.log(length, swiper.activeIndex);
+              //   // if (length - 3 === swiper.activeIndex) setIsEnd(true);
+              //   // else setIsEnd(false);
+              // }}
+              loop={true}
               spaceBetween={30}
               slidesPerView={1}
               breakpoints={{
@@ -139,7 +140,7 @@ function HomePageBanner() {
                           // height={216}
                           fill
                           priority={true}
-                          quality={90}
+                          quality={100}
                           className="h-full w-full rounded-lg object-cover"
                         />
                       </div>
@@ -147,8 +148,8 @@ function HomePageBanner() {
                   </SwiperSlide>
                 );
               })}
-              <SwiperSlide className="tab-sm:hidden!"></SwiperSlide>
-              <SwiperSlide className="tab-sm:hidden!"></SwiperSlide>
+              {/* <SwiperSlide className="tab-sm:hidden!"></SwiperSlide>
+              <SwiperSlide className="tab-sm:hidden!"></SwiperSlide> */}
             </Swiper>
             <div className="custom-pagination mt-4 md:mt-6 flex justify-center gap-2 mob-sm:hidden"></div>
           </div>
