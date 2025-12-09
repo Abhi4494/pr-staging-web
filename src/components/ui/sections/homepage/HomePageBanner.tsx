@@ -131,13 +131,16 @@ function HomePageBanner() {
                 return (
                   <SwiperSlide key={idx}>
                     {item.img && (
-                      <div className=" rounded-lg md:border border-white/20">
+                      <div className="relative rounded-lg md:border border-white/20 aspect-[431/216]">
                         <Image
                           alt={item.name}
                           src={item.img}
-                          width={431}
-                          height={216}
-                          className="h-full w-full rounded-lg object-contain"
+                          // width={431}
+                          // height={216}
+                          fill
+                          priority={true}
+                          quality={90}
+                          className="h-full w-full rounded-lg object-cover"
                         />
                       </div>
                     )}
