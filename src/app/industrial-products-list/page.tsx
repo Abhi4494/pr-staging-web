@@ -179,8 +179,8 @@ function IndustrialProductsList() {
       >
         {" "}
         <p>
-          Click on a product below to check available reports. In case your
-          desired product is not available in the list.
+          Find cost and feasibility reports for any product. For unlisted items,
+          our team can assist on request.
           <Link href={"#"} className="pl-2 text-blue-1 font-bold">
             Contact Us
           </Link>

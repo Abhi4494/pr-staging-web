@@ -1,5 +1,6 @@
 import Link from "next/link";
 import React from "react";
+import CustomLoader from "../../common/loader/LoaderV5";
 
 type Product = {
   id: number;
@@ -53,9 +54,10 @@ function ProductsListSection({
                       );
                     })}
                     {hasMoreProducts && (
-                      <div ref={ref} className="col-span-full text-center pt-4">
+                      <div ref={ref} className="col-span-full text-center flex justify-center pt-4">
                         <div className="animate-pulse text-gray-500">
-                          Loading More Products....
+                          {/* Loading More Products.... */}
+                          <CustomLoader/>
                         </div>
                       </div>
                     )}

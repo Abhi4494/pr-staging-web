@@ -6,7 +6,8 @@ function bannerSection() {
       <section className="mb-0">
         <div className="stn-pad-x pr-gradient-1 py-[25px]">
           <div>
-            <h1 className="stn-h1 text-white">Industrial Products Covered</h1>
+            <h1 className="stn-h1 text-white">Our Production Cost Report Catalogue</h1>
+            <p className="text-gray-5 mb-2 opacity-90">Find product-specific cost reports instantly.</p>
             <BreadCrumbs>
               <BreadCrumb
                 name="Home"
