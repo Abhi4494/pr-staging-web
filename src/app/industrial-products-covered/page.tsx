@@ -171,11 +171,17 @@ export default function IndustrialProductsCovered() {
                   style={INDUSTRY_BG}
                   industryList={industryList}
                   onIndustrySelect={handleIndustryFilter}
+                  description={
+                    "Explore Production Cost Reports across major sectors, each offering clear insights into manufacturing routes and cost components."
+                  }
                 />
               )
             : displayIndustry === "show" && (
-                <div className="p-6 text-center flex justify-center" style={INDUSTRY_BG}>
-                  <CustomLoader/>
+                <div
+                  className="p-6 text-center flex justify-center"
+                  style={INDUSTRY_BG}
+                >
+                  <CustomLoader />
                 </div>
               )}
           <SearchSection isLoading={setLoading} />
@@ -188,8 +194,8 @@ export default function IndustrialProductsCovered() {
               </div>
             ) : (
               <>
-              <ProductList products={products} style={PRODUCT_BG} />
-              {totalPages === 0 && <div className="mb-[40px]"></div>}
+                <ProductList products={products} style={PRODUCT_BG} />
+                {totalPages === 0 && <div className="mb-[40px]"></div>}
               </>
             )}
 

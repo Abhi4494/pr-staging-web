@@ -1,4 +1,5 @@
 import { MethodologyDescriptionData } from "../MethodologyData";
+import MCRDetailContent from "./mcr/MCRDetailContent";
 import PCRDetailContent from "./pcr/PCRDetailContent";
 
 interface Props {
@@ -25,6 +26,13 @@ function MethodologyContent(props: Props) {
     return (
       <>
         <PCRDetailContent />
+      </>
+    );
+  }
+  if (slug === "mcr") {
+    return (
+      <>
+        <MCRDetailContent />
       </>
     );
   }

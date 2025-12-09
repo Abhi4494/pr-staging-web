@@ -12,17 +12,25 @@ import Section from "../../containers/Section";
 type Props = {
   searchTerm?: string;
   setSearchTerm?: React.Dispatch<SetStateAction<string>>;
-  isDataLoading?:boolean;
+  isDataLoading?: boolean;
 };
 
-function SearchSection({ searchTerm, setSearchTerm, isDataLoading=true }: Props) {
+function SearchSection({
+  searchTerm,
+  setSearchTerm,
+  isDataLoading = true,
+}: Props) {
   return (
     <Section
       className="bg-white border border-gray-4"
       containerClassName="md:py-15 py-6"
     >
       <div className="space-y-1">
-        <H2>Check Our Reports -Search by Report Title</H2>
+        <H2>Search Our Plant Project Reports</H2>
+        <p className="text-black-2 my-2">
+          Find detailed manufacturing studies by entering a product or report
+          title.
+        </p>
         <Row className="items-center gap-3 md:gap-0">
           <Col className="w-full">
             <Search
@@ -30,12 +38,14 @@ function SearchSection({ searchTerm, setSearchTerm, isDataLoading=true }: Props)
               searchTerm={searchTerm} // This should be managed by a state in the parent component
               handleChange={(value) => setSearchTerm?.(value)} // Replace with actual handler
               containerClassName="bg-white focus-within:outline outline-purple-1"
-              inputClassNames={`${isDataLoading?"pointer-events-none":""} w-full py-3`}
+              inputClassNames={`${
+                isDataLoading ? "pointer-events-none" : ""
+              } w-full py-3`}
               btnClassNames={`w-6/12 md:w-auto md:px-8`}
               //   resultComponent={<div>results</div>}
               //   noResultComponent={<NoSearchResults />}
               buttonType="link"
-              href={isDataLoading?"#loading-div":"#mcr-reports-filter-list"}
+              href={isDataLoading ? "#loading-div" : "#mcr-reports-filter-list"}
             />
           </Col>
         </Row>

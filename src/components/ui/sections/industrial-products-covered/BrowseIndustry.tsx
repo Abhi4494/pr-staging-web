@@ -1,5 +1,6 @@
 import { CSSProperties } from "react";
 import ImageComp from "../../common/defaults/ImageComp";
+import CustomLoader from "../../common/loader/LoaderV5";
 
 // types.ts
 export type Industry = {
@@ -16,6 +17,7 @@ type Props = {
   className?: string;
   style?: CSSProperties;
   onIndustrySelect: (id: number, name: string, value: boolean) => void;
+  description?: string;
 };
 
 function BrowseIndustry({
@@ -23,6 +25,7 @@ function BrowseIndustry({
   className,
   style,
   onIndustrySelect,
+  description = "",
 }: Props) {
   // const colSpan = industryList.length === 9 ? 8 : 6
 
@@ -34,11 +37,7 @@ function BrowseIndustry({
         <div className="relative z-1 stn-pad-x grid grid-cols-12 gap-4">
           <div className="col-span-12 sm:col-span-6 lg:col-span-full xl:col-span-6">
             <h2 className="stn-h2 text-purple-1">Browse by Industry</h2>
-            <p className="text-black-2">
-              Explore Production Cost Reports across major sectors, each
-              offering clear insights into manufacturing routes and cost
-              components.{" "}
-            </p>
+            <p className="text-black-2">{description}</p>
           </div>
           {industryList && industryList.length > 0 ? (
             industryList.map(
@@ -86,7 +85,9 @@ function BrowseIndustry({
               }
             )
           ) : (
-            <div className="p-4 text-center col-span-full">Loading...</div>
+            <div className="p-4 text-center col-span-full flex justify-center">
+              <CustomLoader />
+            </div>
           )}
         </div>
       </section>

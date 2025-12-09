@@ -8,13 +8,14 @@ import MCRReportsBanner from "@/components/ui/sections/mcr-reports/Banner";
 import SearchSection from "@/components/ui/sections/mcr-reports/SearchSection";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import ProductDBBenefits from "@/components/ui/sections/industrial-products-covered/ProductDBBenefits";
-import MethodologySection from "@/components/ui/sections/industrial-products-covered/MethodologySection";
 import MCRReportsList from "@/components/ui/sections/mcr-reports/ReportsList";
 import { useDebounce } from "@/hooks/useDebounce";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 // import { IS_ENV_LOCAL } from "@/utils/helpers";
 import { loadIndustries } from "@/utils/api.helpers";
 import { MCR_Report_Type } from "@/types";
+import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
+import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 
 //Constants
 const DEFAULT_PAGE_SIZE = 12;
@@ -148,13 +149,7 @@ function MCRReports() {
 
   useEffect(() => {
     fetchProductList(page, pageSize, activeIndustry, searchTerm);
-  }, [
-    page,
-    pageSize,
-    activeIndustry,
-    searchTerm,
-    fetchProductList,
-  ]);
+  }, [page, pageSize, activeIndustry, searchTerm, fetchProductList]);
 
   return (
     <>
@@ -169,13 +164,16 @@ function MCRReports() {
           industryList={industryList}
           onIndustrySelect={handleIndustryFilter}
           style={INDUSTRY_BG}
+          description={
+            "Explore plant project reports across multiple sectors, each offering structured process insights, cost breakdowns, and full project economics."
+          }
         />
         {loading ? (
           <div
             id="loading-div"
             className="bg-gray-300 h-100 flex items-center justify-center"
           >
-            Loading...
+            <CustomLoader/>
           </div>
         ) : (
           <div className="bg-gray-1 py-10">
@@ -204,11 +202,10 @@ function MCRReports() {
         <OurClientsPcr />
         <ProductDBBenefits className="bg-gray-1 py-[50px]" />
         <MethodologySection
-          bottomBgcolor={"bg-gray-4"}
-          imageUrl="/industrial-products-covered/methodology.webp"
-          onClick={() => console.log("clicked")}
+          description="Our Plant Project Report methodology combines process mapping, detailed cost analysis, and market research to evaluate project feasibility. It includes assessing raw material requirements, capital investments, and operating costs."
           buttonText="View More"
-          description="Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan."
+          bottomBgcolor="bg-gray-4"
+          path="/methodology/mcr"
         />
       </div>
     </>
