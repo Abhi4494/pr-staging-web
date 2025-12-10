@@ -139,7 +139,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             {/* Loop through client logos */}
             {clientLogos.map((logo, index) => (
               <SwiperSlide key={index}>
-                <div className="flex justify-center items-center min-h-[60px]">
+                <div className="flex justify-center items-center min-h-[60px] ">
                   <ImageComp
                     src={logo.Image as string}
                     alt={logo.Name ?? "No Image Available"}
