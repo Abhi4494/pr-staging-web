@@ -17,49 +17,121 @@ const solutions = [
     description:
       "Category Compass offers insights into industries, segments, and value chains, helping you understand cost influences and fit within sourcing strategies.",
     features: [
-      "Competitor Benchmarking",
-      "Category Insights",
-      "Should Cost Model",
-      "Regulatory Landscape",
-      "Supplier Landscape",
+      {
+        id: 1,
+        label: "Competitor Benchmarking",
+        url: "#",
+      },
+      {
+        id: 2,
+        label: "Category Insights",
+        url: "#",
+      },
+      {
+        id: 3,
+        label: "Should Cost Model",
+        url: "#",
+      },
+      {
+        id: 4,
+        label: "Regulatory Landscape",
+        url: "#",
+      },
+      {
+        id: 5,
+        label: "Supplier Landscape",
+        url: "#",
+      },
     ],
     image: "/our-sol-img-1.webp", // Replace with actual image paths
+    url: "category-compass",
   },
   {
     title: "Market Monitor",
     description:
       "Market Monitor provides real-time insights, including price tracking, news analysis, and forecasts, to support proactive procurement and sourcing decisions.",
     features: [
-      "Price Tracking",
-      "News Analysis",
-      "Forecasting Models",
-      "Benchmark Reports",
+      {
+        id: 1,
+        label: "Price Tracking",
+        url: "#",
+      },
+      {
+        id: 2,
+        label: "News Analysis",
+        url: "#",
+      },
+      {
+        id: 3,
+        label: "Forecasting Models",
+        url: "#",
+      },
+      {
+        id: 4,
+        label: "Benchmark Reports",
+        url: "#",
+      },
     ],
     image: "/our-sol-img-2.webp",
+    url: "#",
   },
   {
     title: "Data Analytics and Automation",
     description:
       "Market Monitor provides real-time insights, including price tracking, news analysis, and forecasts, to support proactive procurement and sourcing decisions.",
     features: [
-      "Spend Analytics",
-      "Complexity Reduction Program",
-      "Supplier Performance Dashboards",
+      {
+        id: 1,
+        label: "Spend Analytics",
+        url: "spend-analytics",
+      },
+      {
+        id: 2,
+        label: "Complexity Reduction Program",
+        url: "complexity-reduction",
+      },
+      {
+        id: 3,
+        label: "Supplier Performance Dashboards",
+        url: "#",
+      },
     ],
     image: "/our-sol-img-3.webp",
+    url: "data-analytics-automation",
   },
   {
     title: "Supplier Compass",
     description:
       "Supplier Compass offers insights on global suppliers' capabilities, locations, certifications, and strengths to help you assess risks and make informed sourcing decisions.",
     features: [
-      "Supplier Scouting",
-      "Supplier Risk Assessment",
-      "Supplier Benchmarking",
-      "Supplier Chain Disruptions",
-      "Supplier Landscape",
+      {
+        id: 1,
+        label: "Supplier Scouting",
+        url: "#",
+      },
+      {
+        id: 2,
+        label: "Supplier Risk Assessment",
+        url: "#",
+      },
+      {
+        id: 3,
+        label: "Supplier Benchmarking",
+        url: "#",
+      },
+      {
+        id: 4,
+        label: "Supplier Chain Disruptions",
+        url: "#",
+      },
+      {
+        id: 5,
+        label: "Supplier Landscape",
+        url: "#",
+      },
     ],
     image: "/our-sol-img-4.webp",
+    url: "supplier-compass",
   },
   // Add more cards as needed
 ];
@@ -133,7 +205,7 @@ export default function OurSolutions() {
                       {/* Right Section */}
                       {isActive && (
                         <div className="right-section basis-3/5 xl:m-2 xl:ml-0 ml-0 flex items-center bg-os-right p-6 min-h-[272px] ">
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
                             <div className="content col-span-3/5 xl:min-h-[190px]">
                               <h3 className="text-lg xl:text-2xl font-semibold text-purple-1 mb-2 overflow-auto xl:min-w-lg">
                                 {item.title}
@@ -144,17 +216,27 @@ export default function OurSolutions() {
                             </div>
                             <div className="features col-span-2/5 row-span-2 flex flex-col gap-4">
                               {item.features.map((feature, i) => (
-                                <div
+                                <Link
                                   key={i}
+                                  href={`/${feature.url}`}
+                                  onClick={() =>
+                                    feature.url === "#" && preventDefault
+                                  }
                                   className="text-md text-purple-1 flex items-center gap-2 hover:font-medium hover:cursor-pointer"
                                 >
                                   <span className="w-2 h-2 bg-purple-1 rounded-full"></span>
-                                  {feature}
-                                </div>
+                                  {feature.label}
+                                </Link>
                               ))}
                             </div>
                             <div className="col-span-1 text-purple-1">
-                              <Link href="#" className="link-btn flex" onClick={preventDefault}>
+                              <Link
+                                href={`/${item.url}`}
+                                className="link-btn flex"
+                                onClick={() =>
+                                  item.url === "#" && preventDefault
+                                }
+                              >
                                 <>Find Out More</>
                                 <span className="ml-2 hidden bg-purple-2 transition-all p-1">
                                   <ChevronRight color={"#fff"} size={18} />
@@ -217,17 +299,25 @@ export default function OurSolutions() {
                         </div>
                         <div className="features col-span-2/5 row-span-2 flex flex-col gap-2">
                           {item.features.map((feature, i) => (
-                            <div
+                            <Link
                               key={i}
+                              href={`/${feature.url}`}
+                              onClick={() =>
+                                feature.url === "#" && preventDefault
+                              }
                               className="text-md text-purple-1 flex items-center gap-2"
                             >
                               <span className="w-2 h-2 bg-purple-1 rounded-full"></span>
-                              {feature}
-                            </div>
+                              {feature.label}
+                            </Link>
                           ))}
                         </div>
                         <div className="col-span-1 text-purple-1 mt-4">
-                          <Link href="#" className="link-btn flex" onClick={preventDefault}>
+                          <Link
+                            href={`/${item.url}`}
+                            className="link-btn flex"
+                            onClick={() => item.url === "#" && preventDefault}
+                          >
                             <>Find Out More</>
                             <span className="ml-2 hidden bg-purple-2 transition-all p-1">
                               <ChevronRight color={"#fff"} size={18} />
