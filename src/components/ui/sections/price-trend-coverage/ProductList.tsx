@@ -1,5 +1,6 @@
 import { Price_Trend_Product_TYPE } from "@/types";
 import Link from "next/link";
+import CustomLoader from "../../common/loader/LoaderV5";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -30,7 +31,10 @@ function ProductList({ productList, isLoading }: Props) {
                       key={id}
                       className="text-center bg-white rounded border border-gray-4 industrial-product-card"
                     >
-                      <Link href={`/resource-center${link}`} className="p-2 block">
+                      <Link
+                        href={`/resource-center${link}`}
+                        className="p-2 block"
+                      >
                         {name}
                       </Link>
                     </div>
@@ -42,7 +46,9 @@ function ProductList({ productList, isLoading }: Props) {
                 </div>
               )
             ) : (
-              <div className="p-6 col-span-full text-center">Loading...</div>
+              <div className="p-6 col-span-full text-center flex justify-center">
+                <CustomLoader />
+              </div>
             )}
           </div>
         </div>
