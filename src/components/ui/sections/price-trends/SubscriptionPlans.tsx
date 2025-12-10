@@ -26,9 +26,12 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
         <div className="flex-1">
           <h2 className="stn-h2 text-purple-1 mb-4">Subscription Plans</h2>
           <p className="text-black-2 text-[15px] md:text-[18px] 2xl:text-lg leading-relaxed max-w-xl mb-10">
-            Throughout 2024, the Asian acetoin market experienced fluctuating
-            trends with regional variations. Q1 began with moderate price
-            increases driven by supply constraints from
+            Unlock full access to Procurement Resource price databases,
+            interactive charts, and short-term forecasts for thousands of
+            commodities starting at just $399. Compare prices across regions,
+            download historical data, and add analyst-backed insights to your
+            sourcing decisions with flexible plans that scale with your
+            portfolio size.
           </p>
 
           <div className="mt-10">

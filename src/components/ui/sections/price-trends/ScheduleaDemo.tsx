@@ -24,10 +24,11 @@ const ScheduleaDemo = ({ maxWidthClass = "max-w-6xl" }) => {
             <div className="p-3 complexity-demo  rounded-md">
               <h2 className="stn-h2 text-purple-1 mb-4">Schedule A Demo</h2>
               <p className="text-[15px] md:text-[17px] 2xl:text-lg leading-relaxed">
-                Struggling with too many SKUs, fragmented sourcing, or complex
-                packaging structures? Let our team walk you through how our
-                Complexity Intelligence Tool simplifies operations, reduces
-                costs, and improves visibility across your supply chain.
+                Experience how Procurement Resource transforms raw material
+                price data into clear, decisionready intelligence. In a live
+                walkthrough, our experts will showcase interactive price charts,
+                forecasting tools, and cost insights for your key commodities,
+                tailored to your workflows.
               </p>
             </div>
           </div>
@@ -43,7 +44,7 @@ const ScheduleaDemo = ({ maxWidthClass = "max-w-6xl" }) => {
               We are just a text away
             </p>
 
-            <ContactForm/>
+            <ContactForm />
           </div>
         </div>
       </div>
@@ -53,7 +54,8 @@ const ScheduleaDemo = ({ maxWidthClass = "max-w-6xl" }) => {
 
 export default ScheduleaDemo;
 
-{/* <form className="space-y-4">
+{
+  /* <form className="space-y-4">
   <div className="flex flex-col md:flex-row gap-4">
     <div className="w-full md:w-1/2">
       <label className="block mb-1 text-black-1 text-base font-normal">
@@ -104,4 +106,5 @@ export default ScheduleaDemo;
   >
     Send Message
   </button>
-</form> */}
+</form> */
+}
