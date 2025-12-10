@@ -197,7 +197,7 @@ const HistoricalNav = () => {
           <div className="w-full flex flex-col stn-pad-x items-center py-[25px] md:py-[50px] justify-center ">
             <div className="relative w-full h-auto">
               <Image
-                src="/price-trend-products/our-methodolgy.webp"
+                src="/price-trend-products/methodology-light-v2.webp"
                 alt="100% Authentic Report Gauge"
                 width={1200}
                 height={450}

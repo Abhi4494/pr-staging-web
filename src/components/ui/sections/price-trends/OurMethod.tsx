@@ -13,7 +13,7 @@ const OurMethod = () => {
 
       <div className="relative w-full h-auto">
         <Image
-          src="/price-trends/our-method.webp"
+          src="/price-trends/methodology-v2.webp"
           alt="100% Authentic Report Gauge"
           width={1200}
           height={450}
