@@ -15,7 +15,7 @@ const solutions = [
   {
     title: "Category Compass",
     description:
-      "Category Compass provides a clear view of industries, their segments, and value chains. It helps you understand cost and supply influences and see how commodities or suppliers fit into wider sourcing strategies. ",
+      "Category Compass offers insights into industries, segments, and value chains, helping you understand cost influences and fit within sourcing strategies.",
     features: [
       "Competitor Benchmarking",
       "Category Insights",
@@ -28,7 +28,7 @@ const solutions = [
   {
     title: "Market Monitor",
     description:
-      "Our Market Monitor delivers real-time, research-backed insights to support procurement and sourcing decisions. It brings together price tracking, news analysis, forecasting models, and benchmark data to help you stay ahead of market shifts.",
+      "Market Monitor provides real-time insights, including price tracking, news analysis, and forecasts, to support proactive procurement and sourcing decisions.",
     features: [
       "Price Tracking",
       "News Analysis",
@@ -40,7 +40,7 @@ const solutions = [
   {
     title: "Data Analytics and Automation",
     description:
-      "Our data and automation tools organise complex datasets into clear insights, combining pricing trends, cost structures, and operational inputs through synchronised dashboards to deliver timely, well-structured intelligence.",
+      "Market Monitor provides real-time insights, including price tracking, news analysis, and forecasts, to support proactive procurement and sourcing decisions.",
     features: [
       "Spend Analytics",
       "Complexity Reduction Program",
@@ -51,7 +51,7 @@ const solutions = [
   {
     title: "Supplier Compass",
     description:
-      "Supplier Compass provides clear intelligence on global suppliers, including their capabilities, locations, certifications, and strengths. It helps you compare options, assess risks, and choose partners aligned with technical and commercial needs.",
+      "Supplier Compass offers insights on global suppliers' capabilities, locations, certifications, and strengths to help you assess risks and make informed sourcing decisions.",
     features: [
       "Supplier Scouting",
       "Supplier Risk Assessment",
