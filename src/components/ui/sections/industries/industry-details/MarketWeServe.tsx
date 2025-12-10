@@ -177,10 +177,10 @@ const MarketWeServe = () => {
                 <Link
                   key={item.id}
                   href={`/resource-center/${item.link}`}
-                  className="block"
+                  className="group block"
                 >
-                  <div className="px-4 py-3  bg-white ind-box-con border border-gray-4 hover:border-purple-1/50 hover:shadow-md transition-all duration-200 cursor-pointer text-center">
-                    <span className="text-sm md:text-base font-normal text-black-1 hover:text-purple-1 transition-colors duration-200">
+                  <div className="px-4 py-3  bg-white ind-box-con border border-gray-4 group-hover:border-purple-1/50 group-hover:shadow-md transition-all duration-200 cursor-pointer text-center">
+                    <span className="text-sm md:text-base font-normal text-black-1 group-hover:text-purple-1 transition-colors duration-200">
                       {item.title}
                     </span>
                   </div>
