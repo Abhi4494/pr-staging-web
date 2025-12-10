@@ -14,6 +14,7 @@ import { loadIndustries, loadProducts } from "@/utils/api.helpers";
 import { Price_Trend_Product_TYPE } from "@/types";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 import { useDebounce } from "@/hooks/useDebounce";
+import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -135,8 +136,8 @@ function PriceTrendCoverage() {
               />
             )
           : displayIndustry === "show" && (
-              <div className="p-6 text-center" style={INDUSTRY_BG}>
-                Loading...
+              <div className="p-6 text-center flex justify-center" style={INDUSTRY_BG}>
+                <CustomLoader/>
               </div>
             )}
         <SearchSection searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
