@@ -146,7 +146,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
                     width={163}
                     height={101}
                     // className="object-contain"
-                    defaultClassName="flex justify-center items-center h-[60px]"
+                    defaultClassName="flex justify-center items-center h-[60px] drop-shadow-xl"
                     defaultImageClassName="w-full h-full object-contain"
                   />
                 </div>
