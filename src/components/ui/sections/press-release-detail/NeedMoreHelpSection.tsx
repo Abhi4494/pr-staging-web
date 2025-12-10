@@ -15,13 +15,12 @@ function NeedMoreHelpSection({
   footer1 = true,
   footer2 = false,
 }: Props) {
-
   return (
     <>
       <div className="bg-gray-1 stn-pad-x py-6">
         <div
           className="space-y-4"
-        //   style={innerDivStyle}
+          //   style={innerDivStyle}
         >
           <h3 className="stn-h3 text-purple-1 lg:mb-0">Need more help?</h3>
           <div className="flex flex-col lg:flex-row gap-4">
@@ -34,28 +33,30 @@ function NeedMoreHelpSection({
             >
               <ul className="list-disc pl-6 py-4 text-black-2 flex flex-col justify-between gap-4 h-full">
                 <li>
-                  We can tailor the report as per your unique requirements such
-                  as desired capacity, future expansion plans, product
-                  specifications, mode of financing, plant location, etc.
+                  Get plant-level economics customised to your capacity,
+                  technology route, location shortlist, financing assumptions,
+                  and expansion plans.
                 </li>
                 <li>
-                  We can also provide a flexible, easy-to-use, dynamic
-                  excel-based cost-model/ dashboard where you can change the
-                  inputs to get different outputs
+                  We offer interactive Excel cost models and dashboards so you
+                  can test scenarios on feedstock, utilities, prices, and
+                  margins in seconds.
                 </li>
                 <li>
-                  Speak to our highly skilled team of analysts for insights on
-                  the recent trends and innovations, industry best practices,
-                  key success and risk factors, product pricing, margins, return
-                  on investment, industry standards and regulations, etc.
+                  Work directly with expert Procurement Resource analysts for
+                  insights on recent market trends, technology shifts, best
+                  practices, key risks, pricing, margins, ROI, and relevant
+                  standards and regulations.
                 </li>
                 <li>
-                  Gain an unparalleled competitive advantage in your domain by
-                  understanding how to optimize your business operations and
-                  maximize profits
+                  Strengthen your competitive position by using these insights
+                  to optimise operations, sharpen sourcing strategies, and
+                  maximise profitability.
                 </li>
                 <li>
-                  For further assistance, please connect with our analysts
+                  For further assistance, share your requirements with our
+                  analysts using the options below, and we will quickly come
+                  back with tailored solutions and recommended next steps.
                 </li>
               </ul>
             </div>
@@ -132,7 +133,9 @@ function NeedMoreHelpSection({
                   </span>
                 </div>
                 <div className="flex flex-col xl:flex-col md:flex-row md:justify-between gap-2 bg-indigo-9 p-3 rounded-lg">
-                  <span className="flex gap-2 xl:w-auto lg:w-[13%] md:w-[20%]">APAC</span>
+                  <span className="flex gap-2 xl:w-auto lg:w-[13%] md:w-[20%]">
+                    APAC
+                  </span>
                   <span className="flex gap-2">
                     <Phone size={18} />
                     +91 8850629517

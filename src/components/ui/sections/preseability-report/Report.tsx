@@ -169,30 +169,31 @@ function Report({ productName, faqs, reportList }: props) {
                   <div className="left-area lg:w-1/2 w-full order-2 lg:order-1">
                     <ul className="list-disc pl-6 py-4 text-black-2 flex flex-col justify-between gap-4 h-full">
                       <li>
-                        We can tailor the report as per your unique requirements
-                        such as desired capacity, future expansion plans,
-                        product specifications, mode of financing, plant
-                        location, etc.
+                        Get plant-level economics customised to your capacity,
+                        technology route, location shortlist, financing
+                        assumptions, and expansion plans.
                       </li>
                       <li>
-                        We can also provide a flexible, easy-to-use, dynamic
-                        excel-based cost-model/ dashboard where you can change
-                        the inputs to get different outputs
+                        We offer interactive Excel cost models and dashboards so
+                        you can test scenarios on feedstock, utilities, prices,
+                        and margins in seconds.
                       </li>
                       <li>
-                        Speak to our highly skilled team of analysts for
-                        insights on the recent trends and innovations, industry
-                        best practices, key success and risk factors, product
-                        pricing, margins, return on investment, industry
-                        standards and regulations, etc.
+                        Work directly with expert Procurement Resource analysts
+                        for insights on recent market trends, technology shifts,
+                        best practices, key risks, pricing, margins, ROI, and
+                        relevant standards and regulations.
                       </li>
                       <li>
-                        Gain an unparalleled competitive advantage in your
-                        domain by understanding how to optimize your business
-                        operations and maximize profits
+                        Strengthen your competitive position by using these
+                        insights to optimise operations, sharpen sourcing
+                        strategies, and maximise profitability.
                       </li>
                       <li>
-                        For further assistance, please connect with our analysts
+                        For further assistance, share your requirements with our
+                        analysts using the options below, and we will quickly
+                        come back with tailored solutions and recommended next
+                        steps.
                       </li>
                     </ul>
                   </div>

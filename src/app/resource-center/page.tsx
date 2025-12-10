@@ -131,6 +131,7 @@ function PriceTrendCoverage() {
                 style={INDUSTRY_BG}
                 industryList={industryList}
                 onIndustrySelect={handleIndustryFilter}
+                description="Explore all industries we track and access price trends and market insights for thousands of products."
               />
             )
           : displayIndustry === "show" && (

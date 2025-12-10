@@ -152,11 +152,11 @@ export const DUMMYARTICLEDETAIL = {
 };
 
 export const features = [
-  "Keep your customers in the loop with live chat",
-  "Enhance user experience with customizable notifications",
-  "Increase engagement through personalized email updates",
-  "Build trust with transparent order tracking systems",
-  "Foster community with interactive social media features",
+  "Access independent price trends and market intelligence for thousands of raw materials.",
+  "Request customised production cost and prefeasibility reports for specific plants or locations.",
+  "Explore subscription dashboards for continuous tracking of prices, indices, and news.",
+  "Commission bespoke research on categories, suppliers, or trade flows tailored to your brief.",
+  // "Foster community with interactive social media features",
 ];
 
 export const DUMMYARTICLECONTENT = (

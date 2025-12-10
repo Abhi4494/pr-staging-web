@@ -28,11 +28,13 @@ const ProcurementBasement = () => {
 
           <div className="w-full lg:w-1/2 mt-6 lg:mt-0 p-5 lg:p-8 text-left">
             <p className="text-black-1 leading-relaxed text-base md:text-lg mb-6">
-              According to Procurement Resource, Acetoin prices will likely
-              follow feedstock cost trajectories and downstream industry
-              performance in the coming year. Regional supply-demand balances
-              will remain crucial determinants, with potential recovery
-              dependent on improvements in key end-use sectors.
+              Turn price intelligence into action with the Procurement Resource
+              Database. Log in or subscribe to unlock live price trends,
+              historical charts, supplier databases, cost curves, and
+              analyst-backed insights across chemicals, agriculture, energy,
+              packaging, and more. Use these tools to benchmark your contracts,
+              plan budgets with confidence, and stay ahead of market moves on
+              every product you buy.
             </p>
 
             <div className="flex items-center flex-wrap md:flex-none gap-4">

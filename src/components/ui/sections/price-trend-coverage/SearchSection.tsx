@@ -30,6 +30,7 @@ function SearchSection({  searchTerm, setSearchTerm }: Props) {
             <ProductListNote
               classNames="text-white"
               linkClassNames="text-gray-1 underline"
+              pText="Browse the products below to explore available price trend reports. In case you don’t find what you are looking for."
             />
           </div>
         </div>

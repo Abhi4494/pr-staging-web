@@ -5,16 +5,16 @@ function Coverage() {
         <div className="stn-pad-x space-y-2">
           <h2 className="stn-h2 text-purple-1">Coverage</h2>
           <p className="text-black-1 text-lg">
-            Search for an Industrial Product and Check for Procurement Resource
-            Offerings
+            Search and navigate our complete coverage that spans from raw
+            materials to end-use industries worldwide.
           </p>
           <p className="text-gray-6">
-            Procurement Resource&#39;s Production Cost Analysis Reports examine
-            costs associated with the industrial production of a specified
-            location-based plant and the continuing costs associated with its
-            daily operation. Our platform provides production cost reports and
-            prefeasibility reports for around 400+ products. The reports are
-            available in different versions according to the customers’ needs
+            Access price trends across chemicals, agriculture, food and
+            beverages, packaging, energy, metals, machinery, healthcare, and
+            more. From bulk commodities and feedstocks to specialty
+            intermediates and end-use materials, Procurement Resource maps the
+            full value chain, prices, value chains, and market intelligence for
+            thousands of products globally.
           </p>
         </div>
       </section>
