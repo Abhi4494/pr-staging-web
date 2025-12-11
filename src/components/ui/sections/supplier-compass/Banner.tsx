@@ -1,17 +1,16 @@
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 
-const Banner =  () => {
-    
+const Banner = () => {
   return (
     <section className="mb-0 supp-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
         <div>
           <h1 className="stn-h1">Supplier Compass</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
-            Stay ahead of the competition with our comprehensive press releases.
-            Become our partner to change insightful analysis to actionable
-            strategic decision that drive business growth
+            Organise complex procurement data into actionable insights through
+            automated dashboards and streamlined reporting. Our tools help you
+            make faster, more informed decisions with ease.
           </p>
         </div>
         <div>
@@ -20,18 +19,12 @@ const Banner =  () => {
             <BreadCrumb name="Reports" isCurrent={true} />
           </BreadCrumbs>
         </div>
-      
       </div>
     </section>
   );
 };
 
 export default Banner;
-
-
-
-
-
 
 // const SupplierBenchmark = () => {
 //     const prevRef = useRef(null);
@@ -133,4 +126,3 @@ export default Banner;
 // };
 
 // export default SupplierBenchmark;
-
