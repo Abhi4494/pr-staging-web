@@ -38,6 +38,7 @@ function Blog(blogContent: BlogContent) {
             height={500}
             alt={"background image for related blog"}
             className="w-full h-full object-cover rounded-[20px]"
+            unoptimized={true}
           />
         </div>
         <div className="relative z-1 flex flex-col justify-between h-full p-3 bg-black/40 rounded-[20px]" >
