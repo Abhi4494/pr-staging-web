@@ -9,6 +9,7 @@ import { Price_Trend_Product_TYPE } from "@/types";
 interface IndustryWiseFilterReportsResponse {
   ok: boolean;
   package: {
+    name: string;
     image: string;
     description: string;
     breadcrumb: string;
@@ -28,7 +29,7 @@ interface Props {
 function PriceTrendContainer(props: Props) {
   const {
     response: {
-      package: { image, description, breadcrumb },
+      package: { name, image, description, breadcrumb },
       productsData: products = [],
     },
   } = props;
@@ -46,7 +47,7 @@ function PriceTrendContainer(props: Props) {
   return (
     <>
       <Banner breadcrumb={breadcrumb} />
-      <Packaging image={image} description={description} />
+      <Packaging h2Text={name} image={image} description={description} />
       {isReportsValid}
     </>
   );

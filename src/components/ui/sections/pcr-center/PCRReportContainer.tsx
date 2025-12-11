@@ -10,6 +10,7 @@ import PCRCardsList from "./PCRCardsList";
 interface IndustryWiseFilterReportsResponse {
   ok: boolean;
   package: {
+    name: string;
     image: string;
     description: string;
     breadcrumb: string;
@@ -29,13 +30,16 @@ interface Props {
 function PCRReportContainer(props: Props) {
   const {
     response: {
-      package: { image, description, breadcrumb },
+      package: { name, image, description, breadcrumb },
       reportsData: reports,
     },
   } = props;
 
   const isReportsValid = isArrayValidAndNotEmpty(reports) ? (
-    <> <PCRCardsList reports={reports} /></>
+    <>
+      {" "}
+      <PCRCardsList reports={reports} />
+    </>
   ) : (
     <>
       <NoSearchResults className="text-center justify-center" />
@@ -45,7 +49,7 @@ function PCRReportContainer(props: Props) {
   return (
     <>
       <Banner breadcrumb={breadcrumb} />
-      <Packaging image={image} description={description} />
+      <Packaging h2Text={name} image={image} description={description} />
       {isReportsValid}
     </>
   );

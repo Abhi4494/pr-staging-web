@@ -21,6 +21,7 @@ const pageData = cache(async (args: API_Req_Params) => {
 
     const {
       CategoryId,
+      CategoryName: name,
       CategoryImage: image,
       Description: description,
       BreadCrumb: breadcrumb,
@@ -46,7 +47,7 @@ const pageData = cache(async (args: API_Req_Params) => {
 
     return {
       ok: true,
-      package: { image, description, breadcrumb },
+      package: { name, image, description, breadcrumb },
       body,
       reportsData: isPCRReportsErrorCase ? [] : pcrReportsResponse.data,
     };
