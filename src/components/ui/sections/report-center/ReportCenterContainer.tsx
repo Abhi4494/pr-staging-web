@@ -11,6 +11,7 @@ import NoSearchResults from "../../common/defaults/NoSearchResults";
 interface Props {
   ok: boolean;
   package: {
+    name:string;
     image: string;
     description: string;
     breadcrumb: string;
@@ -23,7 +24,7 @@ export const [IndustryReportsProvider, useIndustryReportsProvider] =
   createPropsContext<Props>();
 
 function ReportCenterContainer(props: Props) {
-  const { image, description, breadcrumb } = props.package;
+  const { name, image, description, breadcrumb } = props.package;
 
   const isReportsValid = isArrayValidAndNotEmpty(props.reportsData) ? (
     <>
@@ -39,7 +40,7 @@ function ReportCenterContainer(props: Props) {
     <>
       <IndustryReportsProvider {...props}>
         <Banner breadcrumb={breadcrumb} />
-        <Packaging image={image} description={description} />
+        <Packaging h2Text={name} image={image} description={description} />
         {isReportsValid}
       </IndustryReportsProvider>
     </>
