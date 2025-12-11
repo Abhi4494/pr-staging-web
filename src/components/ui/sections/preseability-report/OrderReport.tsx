@@ -12,45 +12,45 @@ type Props = {
 
 const steps: Step[] = [
   {
-    title: "Select Your license Type",
+    title: "Select Your License Type",
     description: [
-      "Review the available license options and choose the one that best fits your needs.",
+      "Review the available license options and choose the one that best fits your needs. Different licenses offer varying levels of access and usage rights, so make sure to pick the one that aligns with your requirements.",
       "If you're unsure which license is right for you, feel free to contact us for assistance.",
     ],
   },
   {
     title: "Click Buy Now",
     description: [
-      "Review the available license options and choose the one that best fits your needs.",
-      "If you're unsure which license is right for you, feel free to contact us for assistance.",
+      "Once you've selected your desired report and license, click the 'Buy Now' button. This will add the report to your cart. You will be directed to the registration page where you'll provide the necessary information to complete the purchase.",
+      "You'll have the chance to review your order and make adjustments, including updating your license or quantity, before proceeding to the next step.",
     ],
   },
   {
     title: "Complete Registration",
     description: [
-      "Review the available license options and choose the one that best fits your needs.",
-      "If you're unsure which license is right for you, feel free to contact us for assistance.",
+      "Enter your details for registration. This will include your name, email address, and any other necessary information. Creating an account allows you to easily manage your orders and gain access to future purchases or reports.",
+      "If you already have an account with us, simply log in to streamline the process.",
     ],
   },
   {
     title: "Choose Your Payment Method",
     description: [
-      "Review the available license options and choose the one that best fits your needs.",
-      "If you're unsure which license is right for you, feel free to contact us for assistance.",
+      "Select from a variety of secure payment options, including credit/debit cards, PayPal, or other available gateways. We ensure that all transactions are encrypted and processed securely.",
+      "After selecting your payment method, you will be redirected to a secure checkout page to complete your transaction.",
     ],
   },
   {
     title: "Confirm Your Purchase",
     description: [
-      "Review the available license options and choose the one that best fits your needs.",
-      "If you're unsure which license is right for you, feel free to contact us for assistance.",
+      "Once your payment is processed, you will receive an order confirmation email from sales@procurementresource.com confirming the dedicated project manger and delivery timelines.",
+      // "If you're unsure which license is right for you, feel free to contact us for assistance.",
     ],
   },
   {
     title: "Access Your Report",
     description: [
-      "Review the available license options and choose the one that best fits your needs.",
-      "If you're unsure which license is right for you, feel free to contact us for assistance.",
+      "The report will be delivered to you by the project manager within the specified timeline.",
+      "If you encounter any issues accessing your report, project manager would remain connected throughout the length of the project. The team shall assist you with post purchase analyst support for any queries or concerns from the deliverable (within the remit of the agreed scope of work).",
     ],
   },
 ];
@@ -79,14 +79,14 @@ function OrderReport({ ref }: Props) {
                     <div className="font-extralight flex-shrink-0 text-purple-4 rounded-full flex items-center justify-center text-2xl md:text-7xl mr-4">
                       {idx + 1}
                     </div>
-                    <p className="text-lg lg:text-2x text-black-1 basis-full">
+                    <p className="text-lg lg:text-2x text-black-1 basis-full capitalize">
                       {step.title}
                     </p>
                   </div>
                   {openStep === idx && (
                     <div className="bg-white p-4">
                       {openStep === idx && step.description && (
-                        <div className="mt-2 md:gap-4 tab-sm:space-y-2 text-purple-2 bg-white flex tab-sm:flex-col">
+                        <div className="mt-2 md:gap-4 tab-sm:space-y-2 text-purple-2 bg-white flex max-lg:flex-col">
                           {step.description.map((text, i) => (
                             <p
                               key={i}
