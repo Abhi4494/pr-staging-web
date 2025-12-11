@@ -29,7 +29,7 @@
   font-size: 18px;
 }
 
-ol {
+.blog-content ol {
   list-style-type: decimal;
   padding-left: 16px;
 }
