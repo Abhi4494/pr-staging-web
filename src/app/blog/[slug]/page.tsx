@@ -141,7 +141,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
             <div className="col-span-full xl:col-span-8 lg:col-span-8 space-y-4 w-full h-max">
               <ImageComp
                 // src={DUMMYBLOGDETAIL.mainImage}
-                src={blogDetail?.BannerImage || ""}
+                src={blogDetail?.CardImage || ""}
                 width={500}
                 height={500}
                 alt={blogDetail?.BannerAltTag || ""}
