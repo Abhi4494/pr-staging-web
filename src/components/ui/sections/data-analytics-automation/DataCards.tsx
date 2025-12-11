@@ -56,7 +56,7 @@ const DataCards = () => {
     {
       title: "Spend Analytics",
       description:
-        "Leverage competitive intelligence to refine sourcing strategies, optimize costs, and stay ahead in procurement negotiations.",
+        "Use data-driven insights to improve sourcing strategies, optimize costs, and strengthen supplier negotiations. Our Spend Analytics tool identifies savings opportunities and supports smarter procurement decisions.",
       imageSrc: "/data-analytics/spend-analytics.webp",
       linkHref: "/learn-more",
       linkLabel: "Learn More",
@@ -64,7 +64,7 @@ const DataCards = () => {
     {
       title: "Complexity Reduction Program",
       description:
-        "Leverage competitive intelligence to refine sourcing strategies, optimize costs, and stay ahead in procurement negotiations.",
+        "Our Complexity Reduction Program is designed to simplify procurement processes, reduce supply chain complexities, and optimize sourcing strategies. By identifying inefficiencies and streamlining decision-making, we help you cut unnecessary costs and improve supplier negotiations, resulting in a more agile and cost-effective procurement operation.",
       imageSrc: "/data-analytics/complexity-reduction-program.webp",
       linkHref: "/cost-analysis",
       linkLabel: "Learn More",

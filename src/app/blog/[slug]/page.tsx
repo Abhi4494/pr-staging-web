@@ -147,6 +147,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                 alt={blogDetail?.BannerAltTag || ""}
                 className="w-full h-auto object-cover rounded"
                 defaultClassName="w-full h-full " //max-h-[300px]
+                unoptimized={true}
               />
               <div className="flex  justify-between items-center">
                 <div className="flex flex-col md:flex-row gap-4 md:divide-x divide-gray-5 text-black-1">
