@@ -19,6 +19,7 @@ type Props = Nullable<{
   industryId: number;
   productName: string;
   url: string;
+  heading: string;
   analyticsDescription: TrustedHTML;
   otherDescription: TrustedHTML;
   category: unknown;
@@ -37,6 +38,7 @@ type PriceTrendProductDetailContext = Nullable<{
   industryId: number;
   productName: string;
   url: string;
+  heading: string;
   analyticsDescription: TrustedHTML;
   otherDescription: TrustedHTML;
   category: unknown;
@@ -67,6 +69,7 @@ function PriceTrendDetailContainer({
   industryId,
   productName,
   url,
+  heading,
   analyticsDescription,
   otherDescription,
   category,
@@ -87,6 +90,7 @@ function PriceTrendDetailContainer({
           industryId,
           productName,
           url,
+          heading,
           analyticsDescription,
           otherDescription,
           category,

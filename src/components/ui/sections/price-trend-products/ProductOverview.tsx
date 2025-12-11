@@ -70,10 +70,12 @@ function ProductOverview({ ref }: Props) {
                       <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
                         Chemical Formula
                       </div>
-                      <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
-                        {/* C4H8O2 */}
-                        {ChemicalFormula as string}
-                      </div>
+                      <div
+                        className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center"
+                        dangerouslySetInnerHTML={{
+                          __html: ChemicalFormula as TrustedHTML,
+                        }}
+                      ></div>
                     </div>
                   )}
                   {!!CASNumber && (
