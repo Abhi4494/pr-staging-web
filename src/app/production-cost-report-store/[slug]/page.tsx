@@ -16,6 +16,7 @@ import { fetchPostProductsDetail } from "@/lib/pcr/api";
 import { notFound } from "next/navigation";
 import LoaderV3 from "@/components/ui/common/loader/LoaderV3";
 import RenderPopUp from "@/components/ui/common/popups";
+import { splitAndJoin } from "@/utils/helpers";
 
 const seclinks = [
   {
@@ -56,7 +57,7 @@ function PreseabilityProductDetail({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = use(params);
-  const productName = slug.slice(0, 1).toUpperCase() + slug.slice(1);
+  // const productName = slug.slice(0, 1).toUpperCase() + slug.slice(1);
   const [productDetails, setProductDetails] = React.useState<
     Record<string, unknown>
   >({});
@@ -128,6 +129,8 @@ function PreseabilityProductDetail({
     setPopUpName(popUpName);
     setIsOpen(true);
   }
+
+  const productName = productDetails.name as string || splitAndJoin(slug);
 
   return (
     <>

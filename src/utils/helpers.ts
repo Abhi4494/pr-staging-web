@@ -607,3 +607,17 @@ export const fixed = (value: number, decimals?: number): string => {
   if (Number.isNaN(value)) return "0.00";
   return value.toFixed(decimals ?? 2);
 };
+
+export function capitalize(str: string, split: string = "-"): string {
+  return str
+    .split(split)
+    .map((t) => t.charAt(0).toUpperCase() + t.slice(1))
+    .join(" ");
+}
+export function splitAndJoin(
+  str: string,
+  split: string = "-",
+  join: string = ""
+): string {
+  return str.split(split).join(join);
+}
