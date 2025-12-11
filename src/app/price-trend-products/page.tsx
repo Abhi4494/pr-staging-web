@@ -22,6 +22,7 @@ const PriceTrendProducts = () => {
     industryId:0,
     productName: "name",
     url:"",
+    heading:"",
     analyticsDescription:"",
     otherDescription:"",
     category:null,
