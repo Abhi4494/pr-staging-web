@@ -21,9 +21,9 @@ function MCRHomePage() {
   };
 
   const caseStudyContent = {
-    title: "Real-World Case Studies Backed by Deep Procurement Intelligence",
+    title: "Real-World Plant Project Case Studies That Guide Strategic Decisions",
     description:
-      "These case studies reflect how organisations across sectors have used our insights, cost models, and market intelligence to address sourcing complexities, optimise costs, and strengthen decision-making.",
+      "These case studies highlight how our plant project reports have empowered organisations to navigate complex decisions, optimise plant setups, and drive cost efficiencies, ensuring they take the right path forward.",
     navs: [
       {
         id: 1,
@@ -31,9 +31,9 @@ function MCRHomePage() {
         isActive: true,
         href: "/case-study-1",
         content: {
-          header: "Industrial Product ",
+          header: " Linear Alkyl Benzene (LAB) - Manufacturing Plant Feasibility",
           description:
-            "Procurement Resource's Production Cost Analysis Reports examine costs associated with the industrial production of a specified location-based plant and the continuing costs associated with its daily operation. Our platform provides production cost reports and prefeasibility reports for around 400+ products. The reports are available in different versions according to the customers’ needs",
+            "Procurement Resource conducted a comprehensive plant project report for an FMCG company, evaluating the technical and economic feasibility of setting up a LAB production facility, leading to more informed strategic decisions.",
           image: "/mcr-images/case-study.webp",
           buttonText: "View More",
         },
@@ -44,9 +44,9 @@ function MCRHomePage() {
         isActive: false,
         href: "/case-study-1",
         content: {
-          header: "Case Study 2",
+          header: "FMCG Company - Manufacturing Cost Breakdown & Optimization",
           description:
-            "Procurement Resource's Production Cost Analysis Reports examine costs associated with the industrial production of a specified location-based plant and the continuing costs associated with its daily operation. Our platform provides production cost reports and prefeasibility reports for around 400+ products. The reports are available in different versions according to the customers’ needs",
+            "Procurement Resource provided a detailed manufacturing cost analysis for an FMCG company’s production line, identifying areas for cost optimization and helping them reduce costs by 15% while improving operational efficiency.",
           image: "/mcr-images/case-study.webp",
           buttonText: "View More",
         },
@@ -57,9 +57,22 @@ function MCRHomePage() {
         isActive: false,
         href: "/case-study-1",
         content: {
-          header: "Case Study 3",
+          header: "Fortified Staples & Premixes - Plant Setup Feasibility in India",
           description:
-            "Procurement Resource's Production Cost Analysis Reports examine costs associated with the industrial production of a specified location-based plant and the continuing costs associated with its daily operation. Our platform provides production cost reports and prefeasibility reports for around 400+ products. The reports are available in different versions according to the customers’ needs",
+            "Procurement Resource conducted a detailed plant feasibility study for a fortified staples facility in India, analyzing production requirements, cost structures, and supply chain dynamics to support the client’s long-term investment decisions.",
+          image: "/mcr-images/case-study.webp",
+          buttonText: "View More",
+        },
+      },
+      {
+        id: 4,
+        label: "case study 4",
+        isActive: false,
+        href: "/case-study-1",
+        content: {
+          header: "Optimizing LAB Procurement & Plant Setup for FMCG Company",
+          description:
+            "Procurement Resource helped an FMCG client optimize LAB procurement costs and assess plant setup feasibility. The study included cost breakdowns and operational insights, leading to 15% procurement savings and better supplier negotiations.",
           image: "/mcr-images/case-study.webp",
           buttonText: "View More",
         },
