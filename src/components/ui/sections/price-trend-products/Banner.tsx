@@ -4,13 +4,15 @@ import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 
 type Props = {
   productName?: string;
+  heading?: string;
+  seoData?: Record<string, string>;
 };
-const Banner = ({ productName }: Props) => {
+const Banner = ({ productName, heading, seoData }: Props) => {
   return (
     <section className="mb-0">
       <div className="stn-pad-x pr-gradient-1 py-[25px]">
         <div>
-          <h1 className="stn-h1 text-white">Product</h1>
+          <h1 className="stn-h1 text-white">{`${productName} ${heading}`}</h1>
           <BreadCrumbs>
             <BreadCrumb
               name="Home"
@@ -22,6 +24,7 @@ const Banner = ({ productName }: Props) => {
               classes="text-gray-2/100"
               href={"/resource-center"}
               name="Resource Center"
+              isCurrent={!(seoData?.BreadCrumb)}
             />
             <BreadCrumb name={productName??"Price trend Product Detail"} isCurrent={true} />
           </BreadCrumbs>

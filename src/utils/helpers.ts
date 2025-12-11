@@ -621,3 +621,8 @@ export function splitAndJoin(
 ): string {
   return str.split(split).join(join);
 }
+
+export function containsString(mainStr:string, searchStr:string):boolean {
+  return mainStr.includes(searchStr);
+}
+

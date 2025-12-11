@@ -31,6 +31,7 @@ type Props = Nullable<{
   testimonials?: TestimonialApiData[];
   clientLogos?: ClientLogos[];
   counterValues?: API_COUNTER_TYPE;
+  seoData?: Record<string, string>;
 }>;
 
 type PriceTrendProductDetailContext = Nullable<{
@@ -50,6 +51,7 @@ type PriceTrendProductDetailContext = Nullable<{
   testimonials: TestimonialApiData[];
   clientLogos: ClientLogos[];
   counterValues: API_COUNTER_TYPE;
+  seoData?: Record<string, string>;
 }>;
 
 const PriceTrendProduct =
@@ -81,6 +83,7 @@ function PriceTrendDetailContainer({
   testimonials = [],
   clientLogos = [],
   counterValues = null,
+  seoData,
 }: Props) {
   return (
     <>
@@ -102,9 +105,10 @@ function PriceTrendDetailContainer({
           testimonials,
           clientLogos,
           counterValues,
+          seoData
         }}
       >
-        <Banner productName={productName ?? ""} />
+        <Banner productName={productName ?? ""} heading={heading || ""} seoData={seoData || {}} />
         <PriceCarousel description={analyticsDescription ?? ""} />
         <ProcurementBasement />
         {/* <SubscriptionBanner /> */}

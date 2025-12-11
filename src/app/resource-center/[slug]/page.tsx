@@ -8,11 +8,14 @@ import {
 } from "@/lib/common/api";
 import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
 import { API_COUNTER_TYPE, UrlParams } from "@/types";
+import { containsString } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import React from "react";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
+
+  const isSlugValid = containsString(slug, "-price-trends");
 
   const apiBody = {
     url: slug,
@@ -20,7 +23,8 @@ export async function generateMetadata({ params }: UrlParams) {
   const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
   if (
     typeof response !== "object" ||
-    (response && response.statusCode !== 200)
+    (response && response.statusCode !== 200) ||
+    !isSlugValid
   ) {
     return {
       title: "Page Not Found",
@@ -71,6 +75,12 @@ const PriceTrendProducts = async ({
     url: slug,
   };
 
+  const isSlugValid = containsString(slug, "-price-trends");
+
+  if (!isSlugValid) {
+    notFound();
+  }
+
   const priceTrentApiResponse = {
     ProductID: null,
     CategoryID: null,
@@ -85,6 +95,7 @@ const PriceTrendProducts = async ({
     article_list: null,
     pcr_report_list: null,
     mrr_report_list: null,
+    price_trend_seo_data: null,
   };
 
   const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
@@ -112,6 +123,7 @@ const PriceTrendProducts = async ({
     article_list: articleList,
     pcr_report_list: pcrReportList,
     mrr_report_list: mcrreportList,
+    price_trend_seo_data: seoData,
   } = priceTrentApiResponse;
 
   // const commonHeadLine = `${name} Price Trend and Forecast `;
@@ -130,6 +142,7 @@ const PriceTrendProducts = async ({
     pcrReportList,
     mcrreportList,
     articleList,
+    seoData,
   };
 
   const testimonials: TestimonialApiData[] = [];

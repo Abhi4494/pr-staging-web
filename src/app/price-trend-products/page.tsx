@@ -31,6 +31,7 @@ const PriceTrendProducts = () => {
     pcrReportList:null,
     mcrreportList:null,
     articleList:null,
+    seoData:null,
   };
 
   return (
