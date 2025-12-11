@@ -8,6 +8,7 @@ import {
 } from "@/lib/common/api";
 import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
 import { API_COUNTER_TYPE, UrlParams } from "@/types";
+import { notFound } from "next/navigation";
 import React from "react";
 
 export async function generateMetadata({ params }: UrlParams) {
@@ -21,7 +22,22 @@ export async function generateMetadata({ params }: UrlParams) {
     typeof response !== "object" ||
     (response && response.statusCode !== 200)
   ) {
-    return;
+    return {
+      title: "Page Not Found",
+      description: "Page Not Found",
+      alternates: {
+        canonical: "/pagenotfound",
+      },
+      keywords: "Page Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+      other: {
+        "meta-tags": null,
+        breadcrumb: "Page Not Found",
+      },
+    };
   }
 
   const { price_trend_seo_data: seoData } = response.data;
@@ -78,6 +94,9 @@ const PriceTrendProducts = async ({
     response.data
   )
     Object.assign(priceTrentApiResponse, response.data);
+  else {
+    notFound();
+  }
 
   const {
     ProductID: id,

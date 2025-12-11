@@ -4,7 +4,7 @@ import // fetchIndustries,
 "@/lib/pcr/api";
 import { API_PRODUCT_TYPE, ApiBody, ApiParams } from "@/types";
 import { randInt } from "./helpers";
-import { fetchMetadataFromAPI } from "@/lib/seo-data/api";
+import { fetchMetadataFromAPI, fetchSeoData } from "@/lib/seo-data/api";
 
 const message = "Error Fetching Required Data!!! Please Try Again.";
 
@@ -220,3 +220,36 @@ export async function generatePageMetaData(pageSlug: string, body?: ApiBody) {
 //     },
 //   };
 // }
+
+export async function generate404Metadata() {
+  const apiBody = {
+    page_name: "PageNotFound",
+  };
+
+  const response = await fetchSeoData(apiBody);
+
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
+
+  const seoData = response.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: seoData.MetaTitle || "Page Not Found",
+    description: seoData.MetaDescription || "Page Not Found",
+    alternates: {
+      canonical: seoData.CanonicalUrl || "/pagenotfound",
+    },
+    keywords: seoData.MetaKeywords || "Page Not Found",
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags || null,
+      breadcrumb: seoData.BreadCrumb || "Page Not Found",
+    },
+  };
+}
+

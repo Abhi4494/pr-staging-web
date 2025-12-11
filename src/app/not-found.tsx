@@ -35,8 +35,8 @@ export async function generateMetadata() {
     },
     keywords: seoData.MetaKeywords || "Page Not Found",
     robots: {
-      index: seoData.IsIndex !== undefined ? !!seoData.IsIndex : true,
-      follow: seoData.IsFollow !== undefined ? !!seoData.IsFollow : true,
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
     },
     other: {
       "meta-tags": seoData.MetaTags || null,
