@@ -176,7 +176,7 @@ const MarketWeServe = () => {
               {priceTrendReportsData.map((item) => (
                 <Link
                   key={item.id}
-                  href={`/resource-center/${item.link}`}
+                  href={`/resource-center/${item.link}-price-trends`}
                   className="group block"
                 >
                   <div className="px-4 py-3  bg-white ind-box-con border border-gray-4 group-hover:border-purple-1/50 group-hover:shadow-md transition-all duration-200 cursor-pointer text-center">

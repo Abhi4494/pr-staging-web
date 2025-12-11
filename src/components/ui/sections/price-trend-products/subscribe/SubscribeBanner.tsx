@@ -21,7 +21,7 @@ const SubscribeBanner = () => {
             />
             <BreadCrumb
               classes="text-gray-2/70 capitalize"
-              href={`/resource-center/${slug}`}
+              href={`/resource-center/${slug}-price-trends`}
               name={productName}
             />
             <BreadCrumb name={breadcrumb} isCurrent={true} />
