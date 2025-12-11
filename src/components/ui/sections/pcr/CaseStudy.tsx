@@ -6,27 +6,35 @@ import React from "react";
 const caseStudies = [
   {
     id: 1,
-    title: "Case Study 1",
+    title: "Linear Alkyl Benzene (LAB) - Cost of Production (China)",
     image: "/pcr-images/image1.webp",
     description:
-      "Procurement Resource's Production Cost Analysis Reports examine costs associated with the industrial production of a specified location-based plant and the continuing costs associated with its daily operation. Our platform provides production cost reports and prefeasibility reports for around 400+ products. The reports are available in different versions according to the customers’ needs.",
+      "Procurement Resource benchmarked LAB production costs across key Chinese suppliers, identifying key cost components like raw materials and utilities. This led to a 20% cost reduction in supplier contracts.",
     reverse: false,
   },
   {
     id: 2,
-    title: "Case Study 2",
+    title: "FMCG Company - Digital Cost Models",
     image: "/pcr-images/image2.webp",
     description:
-      "Our custom market intelligence dashboards help procurement teams monitor pricing, supply-demand dynamics, and vendor performance. Through real-time visualizations and benchmarked KPIs, clients can optimize sourcing decisions and reduce procurement risk across their supplier network.",
+      "Procurement Resource developed real-time cost models for an FMCG company, providing continuous production cost insights. The solution resulted in a 15% cost reduction, saving $8 million annually.",
     reverse: true,
   },
   {
     id: 3,
-    title: "Case Study 3",
+    title: "Fortified Staples & Premixes - Market Landscape in India",
     image: "/pcr-images/image3.webp",
     description:
-      "We supported a Fortune 500 company with an end-to-end cost breakdown for setting up a new manufacturing plant in Southeast Asia. The analysis included raw material prices, CAPEX & OPEX projections, location comparison, and ROI simulations tailored to client-specific constraints.",
+      "Procurement Resource analyzed India's fortified staples market, evaluating production volumes and supplier capabilities. This helped the client refine fortification strategies and optimize procurement decisions.",
     reverse: false,
+  },
+  {
+    id: 4,
+    title: "Optimizing Linear Alkyl Benzene Procurement for FMCG Company",
+    image: "/pcr-images/image1.webp",
+    description:
+      "Procurement Resource helped an FMCG client optimize LAB procurement costs by benchmarking 20+ suppliers. This improved supplier negotiations and led to a 15% reduction in procurement costs.",
+    reverse: true,
   },
 ];
 
