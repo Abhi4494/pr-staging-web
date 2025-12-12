@@ -12,7 +12,8 @@ export const CommodityCompassData = {
       "Stay ahead of the competition with our comprehensive press releases. Become our partner to change insightful analysis to actionable strategic decision that drive business growth",
     breadcrumbsList: [
       { name: "home", href: "/", isCurrent: false },
-      { name: "Reports", isCurrent: true },
+      { name: "Service", href: "/service", isCurrent: false },
+      { name: "Commodity Compass", isCurrent: true },
     ],
     backgroundUrl: "",
     sectionClassName: "text-white ",

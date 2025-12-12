@@ -1,8 +1,7 @@
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 
-const Banner =  () => {
-    
+const Banner = () => {
   return (
     <section className="mb-0 dg-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
@@ -17,15 +16,13 @@ const Banner =  () => {
         <div>
           <BreadCrumbs className="py-2">
             <BreadCrumb href={"/"} name="Home" />
-            {/* <BreadCrumb href={"/"} name="Page" /> */}
-            <BreadCrumb name="Reports" isCurrent={true} />
+            <BreadCrumb href={"/service"} name="Service" />
+            <BreadCrumb name="Digital Solutions" isCurrent={true} />
           </BreadCrumbs>
         </div>
-      
       </div>
     </section>
   );
 };
 
 export default Banner;
-

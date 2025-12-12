@@ -16,7 +16,8 @@ const Banner = () => {
         <div>
           <BreadCrumbs className="py-2">
             <BreadCrumb href={"/"} name="Home" />
-            <BreadCrumb name="Reports" isCurrent={true} />
+            <BreadCrumb href={"/service"} name="Service" />
+            <BreadCrumb name="Supplier Compass" isCurrent={true} />
           </BreadCrumbs>
         </div>
       </div>

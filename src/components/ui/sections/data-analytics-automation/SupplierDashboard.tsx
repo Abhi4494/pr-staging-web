@@ -14,14 +14,14 @@ const SupplierDashboard = () => {
           </div>
 
           {/* Center: Image */}
-          <div className="xl:col-span-4 col-span-12">
-            <div className="rounded-xl overflow-hidden">
+          <div className="xl:col-span-4 col-span-12 h-full">
+            <div className="rounded-xl overflow-hidden h-full">
               <Image
                 src="/data-analytics/list.webp"
                 alt="Supplier performance dashboards preview"
                 width={404}
                 height={484}
-                className="h-auto w-full object-cover"
+                className="h-full w-full object-cover"
                 priority
               />
             </div>
