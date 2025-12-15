@@ -884,6 +884,18 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       />
     </svg>
   ),
+  methodTriangle: (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="31"
+      viewBox="0 0 24 31"
+      fill="none"
+      className="methodTriangle"
+    >
+      <path d="M0 0H23.9615V30.8077L11.125 14.976L0 0Z" fill="#44228A" />
+    </svg>
+  ),
 };
 
 const Icon: FC<IconProps> = ({ name, className }) => {

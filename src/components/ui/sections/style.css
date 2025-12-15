@@ -215,6 +215,29 @@
   }
 }
 
+@media (min-width: 768px) {
+  .tranform-cost {
+    background: linear-gradient(
+      90deg,
+      #320967 15.92%,
+      rgba(217, 217, 217, 0) 71.97%
+    );
+  }
+}
+@media (max-width: 767px) {
+  .tranform-cost {
+    background: #320967;
+  }
+}
+
+.methodology-cost {
+  border-radius: 4px 4px 4px 0;
+  border-top: 1px solid rgba(153, 153, 153, 0);
+  border-right: 1px solid rgba(153, 153, 153, 0);
+  border-bottom: 1px solid rgba(153, 153, 153, 0);
+  background: rgba(7, 1, 16, 0.24);
+}
+
 .my-swiper .swiper-wrapper {
   animation: smooth-scroll 30s linear infinite;
 }
@@ -296,6 +319,16 @@
 .pricing-side-card-footer {
   background: rgba(0, 0, 0, 0.39);
   backdrop-filter: blur(4.900000095367432px);
+}
+
+.cost-new-btn-v2 {
+  border-radius: 80px;
+  background: var(--linear-1, linear-gradient(90deg, #2100ff 0%, #ae0dff 100%));
+  box-shadow: 0 32px 64px -12px rgba(16, 24, 40, 0.14);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.cost-new-btn-v2:hover {
+  background: linear-gradient(90deg, #ae0dff 0%, #2100ff 100%);
 }
 
 .vc {
@@ -503,13 +536,13 @@
   @apply list-disc list-inside pl-4 leading-6 text-black-2;
 }
 
-.mcr-report-summary ul strong{
+.mcr-report-summary ul strong {
   @apply text-black-1;
 }
-.mcr-report-summary h3{
+.mcr-report-summary h3 {
   @apply text-black-1 font-bold;
 }
-.mcr-report-summary br{
+.mcr-report-summary br {
   @apply hidden;
 }
 
@@ -794,7 +827,6 @@
 
 /* pcr pages */
 
-
 @media only screen and (min-width: 1200px) {
   .pcr-key-insights-table .stn-pad-x {
     height: 920px;
@@ -883,7 +915,6 @@
     font-size: 14px;
   }
 }
-
 
 .pcr-product-report-detail h2 {
   @apply hidden;
@@ -1003,7 +1034,7 @@
 .captcha-hompage-contact-form .input-container {
   @apply bg-transparent border border-contact-form-border;
 }
-.captcha-hompage-contact-form  button svg {
+.captcha-hompage-contact-form button svg {
   color: white;
 }
 
@@ -1017,7 +1048,6 @@
 .captcha-blog-and-news .input-container {
   @apply bg-white/13 text-white border border-contact-form-border;
 }
-.captcha-blog-and-news  button svg {
+.captcha-blog-and-news button svg {
   color: white;
 }
-

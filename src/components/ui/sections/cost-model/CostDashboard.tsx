@@ -4,7 +4,7 @@ import { Zap, Check } from 'lucide-react'
 
 const CostDashboard = () => {
     return (
-        <section className="md:pl-9 py-10 md:py-16">
+        <section className="md:pl-9 pt-10 md:pt-16">
             <div className="w-full  mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2 md:gap-0 items-center">
                 {/* Left: Features/Uses (4 columns on lg+) */}
                 <div className="col-span-12 lg:col-span-5">
