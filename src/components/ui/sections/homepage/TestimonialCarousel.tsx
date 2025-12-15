@@ -7,7 +7,6 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import React from "react";
