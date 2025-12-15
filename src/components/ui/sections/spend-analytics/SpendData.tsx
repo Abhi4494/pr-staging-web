@@ -19,61 +19,61 @@ export const aboutData = [
 export const spendData = [
   {
     id: 1,
-    title: "Interactive Complexity Dashboards",
+    title: "Interactive Spend Dashboards",
     description:
-      "Visualize your supply chain complexity across SKU count, supplier mapping, material overlaps, and packaging types using real-time dashboards built in Power BI.",
+      "Track spend by supplier, category, region, and business unit with real-time visualizations powered by Power BI.",
     icon: "/spend-analytics/interactive.webp",
   },
   {
     id: 2,
     title: "Automated Data Integration",
     description:
-      "Utilizes robust Python-based ETL pipelines to unify and clean data across ERPs, procurement systems, and BOM files—enabling live complexity scoring with zero manual effort.",
+      "ETL pipelines unify data from ERP, invoices, and procurement systems—delivering accurate, cleansed, and categorized spend without manual effort.",
     icon: "/spend-analytics/automated.webp",
   },
   {
     id: 3,
-    title: "Advanced Complexity Scoring Models",
+    title: "Advanced Spend Classification",
     description:
-      "Applies weighted scoring to SKUs, materials, and suppliers based on volume, variability, strategic value, sourcing concentration and cost impact — helping prioritize high-effort, low return areas.",
+      "Uses AI-driven classification to assign spend into categories, sub-categories, and suppliers for improved reporting and benchmarking.",
     icon: "/spend-analytics/advanced.webp",
   },
   {
     id: 4,
-    title: "Variant Reduction Recommendations",
+    title: "Supplier & Category Insights",
     description:
-      "Identifies SKUs, materials, and packaging formats with low margin and high operational burden to provide data-driven recommendations for rationalization and portfolio simplification.",
+      "Benchmark supplier performance, evaluate category efficiency, and uncover opportunities for consolidation and negotiation.",
     icon: "/spend-analytics/supplier.webp",
   },
   {
     id: 5,
-    title: "Supplier & Material Mapping",
+    title: "Tail Spend Management",
     description:
-      "Maps the full flow from suppliers to finished products to detect overlaps, bottlenecks, and hidden inefficiencies across the supply chain.",
+      "Identify hidden spend across non-strategic suppliers and low-value transactions, helping regain control and reduce leakage.",
     icon: "/spend-analytics/tail.webp",
   },
 
   {
     id: 6,
-    title: "Supplier & Material Mapping",
+    title: "Compliance & Risk Tracking",
     description:
-      "Maps the full flow from suppliers to finished products to detect overlaps, bottlenecks, and hidden inefficiencies across the supply chain.",
+      "Monitor contract adherence, spot maverick buying, and flag potential supplier risks for proactive risk management.",
     icon: "/spend-analytics/compliance.webp",
   },
 
   {
     id: 7,
-    title: "Custom Views for Business Units",
+    title: "Scenario Modelling & Savings Forecast",
     description:
-      "Enable procurement, supply chain, R&D, and finance teams to each access function-specific dashboards for targeted decision support.",
+      "Simulate negotiation outcomes and sourcing strategies to estimate cost savings and performance improvements.",
     icon: "/spend-analytics/scenario.webp",
   },
 
   {
     id: 8,
-    title: "Flexible Deployment, Scalable Design",
+    title: "Flexible Deployment & Custom Views",
     description:
-      "Built to scale across product categories, sourcing models, and industries. Customizable to meet unique business needs—no matter the complexity level.",
+      "Enable procurement, finance, and strategy teams to access tailored views aligned with their decision-making needs.",
     icon: "/spend-analytics/deployment.webp",
   },
 ];
@@ -104,4 +104,43 @@ export const spendMethodology = [
     title: "Roadmap",
     subtitle: "Drive cost savings and smarter sourcing",
   },
+];
+
+export const spendSteps = [
+  {
+    title: "What is Spend Analytics?",
+    description: [
+      "Spend analytics is the process of collecting, cleaning, and analyzing procurement data to improve visibility, cut costs, and optimize supplier performance.",
+    ],
+  },
+  {
+    title: "Why is spend visibility important?",
+    description: [
+      "Without full visibility, organizations miss hidden costs, duplicate suppliers, and unmanaged tail spend. Our tool ensures 90%+ visibility across categories.",
+    ],
+  },
+  {
+    title: "How does the tool help in cost savings?",
+    description: [
+      "By identifying duplicate suppliers, contract leakages, and tail spend, the tool highlights 10-15% savings opportunities.",
+    ],
+  },
+  {
+    title: "Can it track supplier performance?",
+    description: [
+      "Yes. The tool benchmarks suppliers on cost, compliance, delivery, and risk factors—helping strengthen negotiations and relationships.",
+    ],
+  },
+  {
+    title: "Is it scalable for large organizations?",
+    description: [
+      "Absolutely. The Spend Analytics Tool is designed to integrate with multiple systems, scale across regions, and provide customizable views for different business units.",
+    ],
+  },
+  // {
+  //   title: "Why is Complexity Reduction Important for business performance?",
+  //   description: [
+  //     "Business complexity refers to operational burden caused by an excessive number of SKUs, raw materials, packaging types, and suppliers. These elements often create hidden inefficiencies, drive up procurement and inventory costs, and reduce supply chain agility. Our Complexity Reduction Tool identifies, scores, and visualizes these complexity drivers—enabling businesses to streamline operations, reduce waste, and focus on high-impact areas.",
+  //   ],
+  // },
 ];

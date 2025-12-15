@@ -9,7 +9,7 @@ function KeyFeatures() {
       <div className="stn-pad-x">
         {/* Heading */}
         <h2 className="text-xl md:text-2xl stn-h2 text-purple-1 font-normal mb-8">
-          Key Features of Our Complexity Tool
+          Key Features of Our Spend Analytics Tool
         </h2>
 
         {/* Carousel with background image */}

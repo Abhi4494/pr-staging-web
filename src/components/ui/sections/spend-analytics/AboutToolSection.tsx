@@ -10,7 +10,7 @@ function AboutToolSection() {
       <div className="stn-pad-x space-y-8 md:space-y-12">
         <div className="flex flex-col md:flex-row gap-4 md:gap-0 justify-between">
           <div className="basis-[40%]">
-            <h2 className="stn-h2 text-purple-1">About Our Tool Section</h2>
+            <h2 className="stn-h2 text-purple-1">Spend Analytics Tool - Unlock Smarter Spend Decisions</h2>
           </div>
           <div className="space-y-6 text-black-1 basis-[60%]">
             <p>
@@ -19,7 +19,7 @@ function AboutToolSection() {
               category data into one interactive dashboard. By using advanced
               data models and automated integration, the tool highlights cost
               drivers, savings opportunities, supplier risks, and compliance
-              gaps. 
+              gaps.
             </p>
             <p>
               Whether you want to cut costs, benchmark suppliers, or optimize

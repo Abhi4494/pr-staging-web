@@ -21,12 +21,13 @@ const OurMethodologySpend = () => {
       <div className="h-full w-full grid md:grid-cols-2 items-center justify-between py-[25px] md:py-[50px]">
         <div className="col-span-1 md:bg-white/10 px-4 md:px-8 pb-8 md:py-8 md:mr-4">
           <h2 className="stn-h2 text-left text-white font-normal mb-4">
-            Our Methodology
+            Our Methodology for Spend Analytics
           </h2>
           <p className="text-gray-2">
-            Unify ERP, invoice, and supplier data, Unify ERP, invoice, and
-            supplier dataUnify ERP, invoice, and supplier dataUnify ERP,
-            invoice, and supplier dataUnify ERP,
+            Our methodology consolidates and cleans spend data across systems,
+            builds clear visibility dashboards, identifies savings and risk
+            opportunities, and delivers actionable roadmaps for cost reduction
+            and supplier optimisation.
           </p>
         </div>
         <div className="col-span-1 stn-pad-x flex flex-col gap-4 mt-4">

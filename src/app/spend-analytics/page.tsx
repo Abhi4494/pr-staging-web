@@ -4,16 +4,18 @@ import React from "react";
 // import AboutToolSection from '@/components/ui/sections/complexity-reduction/AboutToolSection';
 // import TransformOperation from '@/components/ui/sections/complexity-reduction/TransformOperation';
 // import ComplexityCarousel from '@/components/ui/sections/complexity-reduction/ComplexityCarousel';
+// import OurMethodologyComp from "@/components/ui/sections/complexity-reduction/OurMethodologyComp";
+// import ComplexityFaq from "@/components/ui/sections/complexity-reduction/ComplexityFaq";
+// import CommonFaq from "@/components/ui/common/faqs";
 import CaseStudyComplexity from "@/components/ui/sections/complexity-reduction/CaseStudyComplexity";
 import ScheduleaDemo from "@/components/ui/sections/complexity-reduction/ScheduleaDemo";
-// import OurMethodologyComp from "@/components/ui/sections/complexity-reduction/OurMethodologyComp";
 import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
-import ComplexityFaq from "@/components/ui/sections/complexity-reduction/ComplexityFaq";
 import Banner from "@/components/ui/sections/spend-analytics/Banner";
 import AboutToolSection from "@/components/ui/sections/spend-analytics/AboutToolSection";
 import KeyFeatures from "@/components/ui/sections/spend-analytics/KeyFeatures";
 import OurMethodologySpend from "@/components/ui/sections/spend-analytics/OurMethodologySpend";
 import AchieveSection from "@/components/ui/sections/spend-analytics/AchieveSection";
+import SpendFaq from "@/components/ui/sections/spend-analytics/SpendFaqs";
 
 const contentData = {
   title: "Case Studies",
@@ -24,10 +26,10 @@ const contentData = {
       isActive: true,
       href: "/complexity-reduction/overview",
       content: {
-        header: "Complexity Intelligence",
-        subDescription: "Turning Complexity into Competitive Advantage",
+        header: "Unified Spend Visibility Driving Cost Savings",
+        subDescription: "",
         description: [
-          "Faced with rising inefficiencies from an expanding SKU portfolio, fragmented sourcing processes, and inconsistent supplier performance, the client turned to our Complexity Reduction Tool. We analysed key complexity drivers across SKUs, raw materials, packaging, and suppliers to uncover hidden inefficiencies and drive measurable savings",
+          "A client was facing challenges because their spend data was scattered across multiple systems, making it difficult to see where the money was going and identify savings opportunities. Our tool brought all this data together in one place, organized it into clear categories, and highlighted the main cost drivers. As a result, the client achieved over 90% spend visibility, identified 12% potential cost savings, and gained stronger leverage during supplier negotiations.",
         ],
         image: "/mcr-images/case-study.webp",
         buttonText: "View More",
@@ -39,10 +41,10 @@ const contentData = {
       isActive: false,
       href: "/complexity-reduction/impact",
       content: {
-        header: "Supplier Complexity & Performance Benchmarking",
+        header: "Supplier Consolidation & Risk Management",
         subDescription: "",
         description: [
-          "The client struggled with inconsistent supplier evaluation, leading to sourcing inefficiencies and increased risk. Using our Complexity Reduction Tool, we built a performance benchmarking system across delivery, quality, cost, and compliance, supported by interactive dashboards and key KPIs like OTIF and defect rates.",
+          "The client was dealing with too many small vendors, which led to inefficiencies and increased risk. Using our dashboard, we conducted supplier benchmarking and tail spend analysis to identify areas for improvement. This helped the client reduce their vendors by 25%, improve compliance, and build stronger relationships with key strategic suppliers.",
         ],
         image: "/mcr-images/case-study.webp",
         buttonText: "View More",
@@ -55,11 +57,11 @@ const contentData = {
       isActive: false,
       href: "/complexity-reduction/overview",
       content: {
-        header: "Product Portfolio Complexity",
-        subDescription: "Streamlining for Focus and Growth",
+        header: "Cost Optimization Webtool for Supply Chain",
+        subDescription: "",
         description: [
-          "A global manufacturer facing SKU overload used our Complexity Reduction Tool to streamline its product portfolio. We scored SKUs on complexity vs. performance and identified low-value, high-effort items through detailed analysis and rationalization modelling.",
-          "This led to a 28% SKU reduction, 15% improvement in production scheduling, and 20% lower inventory costs—helping the client simplify operations, reduce waste, and stay focused on high-impact growth.",
+          "The client faced challenges in managing complex supplier-processor-factory allocations while trying to keep overall supply chain costs low. To solve this, we built a web tool that combines cost modeling, solver-based optimization, and interactive dashboards for easy scenario analysis and trend tracking. This helped identify the most cost-effective routes, optimize allocations within given constraints, reduce total spend, and deliver valuable insights to support better procurement decisions.",
+          // "This led to a 28% SKU reduction, 15% improvement in production scheduling, and 20% lower inventory costs—helping the client simplify operations, reduce waste, and stay focused on high-impact growth.",
         ],
 
         image: "/mcr-images/case-study.webp",
@@ -71,7 +73,7 @@ const contentData = {
 
 const SpendAnalytics = () => {
   return (
-    <div className="mb-[50px]">
+    <div className="">
       <Banner />
       <AboutToolSection />
       {/* <TransformOperation /> */}
@@ -82,7 +84,7 @@ const SpendAnalytics = () => {
       <ScheduleaDemo />
       <OurMethodologySpend />
       <ComplexityTestimonial />
-      <ComplexityFaq />
+      <SpendFaq />
     </div>
   );
 };
