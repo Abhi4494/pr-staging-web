@@ -35,6 +35,7 @@ const AboutOurTool = () => {
             alt="About Our Tool"
             width={929}
             height={293}
+            unoptimized={true}
             className="w-full h-auto"
           />
         </div>

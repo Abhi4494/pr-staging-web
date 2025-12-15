@@ -80,6 +80,7 @@ const OperationDash = () => {
             alt="Transformation Banner"
             width={1186}
             height={651}
+            unoptimized={true}
             className="w-full  h-full object-contain object-center"
           />
         </div>

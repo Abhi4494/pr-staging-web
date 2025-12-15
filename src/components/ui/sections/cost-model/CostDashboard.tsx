@@ -44,6 +44,7 @@ const CostDashboard = () => {
                             width={755}
                             height={554}
                             className="object-cover w-full h-auto"
+                            unoptimized={true}
                             priority
                         />
                     </div>
