@@ -136,7 +136,7 @@ function PR_Footer(props: Props) {
         },
         {
           linkText: "Subscriptions",
-          link: "#",
+          link: "priceindex/subscription",
         },
 
         {
