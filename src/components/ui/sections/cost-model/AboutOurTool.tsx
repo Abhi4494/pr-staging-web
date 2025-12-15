@@ -35,7 +35,6 @@ const AboutOurTool = () => {
             alt="About Our Tool"
             width={929}
             height={293}
-            layout="responsive"
             className="w-full h-auto"
           />
         </div>
