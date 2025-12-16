@@ -44,7 +44,8 @@ const OurMethodologyComp = ({ imageSrc }: OurMethodologyCompProps) => {
         Our Methodology
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-12 mt-6">
-        <div className="col-span-5">
+        {/* <div className="col-span-5"> */}
+        <div className="col-span-full">
           <Image
             // src="/complexity-reduction/method.webp"
             src={imageSrc}
@@ -52,10 +53,11 @@ const OurMethodologyComp = ({ imageSrc }: OurMethodologyCompProps) => {
             width={500}
             height={500}
             unoptimized={true}
-            className="max-md:hidden w-full h-full object-cover object-bottom mix-blend-color-dodge translate-y-[25px] md:transalte-y-[50px] -ml-4 md:-ml-[36px]"
+            className="w-full h-full"
+            // className="max-md:hidden w-full h-full object-cover object-bottom mix-blend-color-dodge translate-y-[25px] md:transalte-y-[50px] -ml-4 md:-ml-[36px]"
           />
         </div>
-        <div className="col-span-7 w-full h-full">
+        <div className="col-span-7 w-full h-full hidden">
           <div className="w-full h-full flex flex-col justify-evenly text-left space-y-6">
             {list.map((item, index) => {
               return (

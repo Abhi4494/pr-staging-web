@@ -94,8 +94,9 @@ const CaseStudyComplexity = ({ className, content }: Props) => {
                     <p
                       key={idx}
                       className="leading-8 text-base md:text-[17px] 2xl:text-lg mb-3"
+                      dangerouslySetInnerHTML={{__html: para}}
                     >
-                      {para}
+                      {/* {para} */}
                     </p>
                   ))}
 
