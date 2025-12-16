@@ -133,6 +133,40 @@ const solutions = [
     image: "/our-sol-img-4.webp",
     url: "supplier-compass",
   },
+  {
+    title: "Lorem Ipsum",
+    description:
+      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sint esse illum eos iure obcaecati, ducimus deserunt praesentium, nisi fugit delectus at consequuntur totam optio accusantium, rem porro mollitia commodi enim!",
+    features: [
+      {
+        id: 1,
+        label: "Lorem",
+        url: "#",
+      },
+      {
+        id: 2,
+        label: "Ipsum",
+        url: "#",
+      },
+      {
+        id: 3,
+        label: "Dolor Sit",
+        url: "#",
+      },
+      {
+        id: 4,
+        label: "Consectetur",
+        url: "#",
+      },
+      {
+        id: 5,
+        label: "Adipisicing",
+        url: "#",
+      },
+    ],
+    image: "/our-sol-img-5.webp",
+    url: "#",
+  },
   // Add more cards as needed
 ];
 
@@ -196,7 +230,7 @@ export default function OurSolutions() {
                             alt={item.title}
                             width={500}
                             height={500}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover rounded-lg"
                           />
                         </div>
                         {/* <div className="flex flex-col rounded-xl overflow-hidden">

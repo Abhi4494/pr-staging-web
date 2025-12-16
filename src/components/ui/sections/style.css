@@ -115,13 +115,16 @@
 }
 
 .bottom-card-1 {
-  @apply z-2 xl:scale-80 xl:translate-x-[-20%] opacity-80;
+  @apply z-2 xl:scale-80 xl:translate-x-[-18%] opacity-80;
 }
 .bottom-card-2 {
-  @apply z-1 xl:scale-70 xl:translate-x-[-35%] opacity-50;
+  @apply z-1 xl:scale-70 xl:translate-x-[-32%] opacity-50;
 }
 .bottom-card-3 {
-  @apply z-0 xl:scale-60 xl:translate-x-[-46%] opacity-20;
+  @apply z-0 xl:scale-60 xl:translate-x-[-42%] opacity-20;
+}
+.bottom-card-4 {
+  @apply z-0 xl:scale-50 xl:translate-x-[-48%] opacity-10;
 }
 
 .pr-homepage-banner-section {
