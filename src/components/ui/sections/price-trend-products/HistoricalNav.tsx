@@ -236,12 +236,12 @@ const HistoricalNav = () => {
                       Schedule A Demo
                     </h2>
                     <p className="text-[15px] text-white md:text-[17px] 2xl:text-lg leading-relaxed font-light text-justify">
-                      According to Procurement Resource, Acetoin prices will
-                      likely follow feedstock cost trajectories and downstream
-                      industry performance in the coming year. Regional
-                      supply-demand balances will remain crucial determinants,
-                      with potential recovery dependent on improvements in key
-                      end-use sectors.
+                      Experience how Procurement Resource transforms raw
+                      material price data into clear, decision ready
+                      intelligence. In a live walkthrough, our experts will
+                      showcase interactive price charts, forecasting tools, and
+                      cost insights for your key commodities, tailored to your
+                      workflows.
                     </p>
                   </div>
                 </div>
@@ -292,8 +292,8 @@ const HistoricalNav = () => {
                   },
                 ].map(({ region, phone, email }) => (
                   <div
-                  key={region}
-                  className="border border-gray-4 bg-white/70 backdrop-blur-[2px] rounded-md px-4 py-3 flex-1 min-w-[220px]"
+                    key={region}
+                    className="border border-gray-4 bg-white/70 backdrop-blur-[2px] rounded-md px-4 py-3 flex-1 min-w-[220px]"
                   >
                     <p className="text-purple-3 font-medium text-lg">
                       {region}
@@ -412,10 +412,10 @@ export default HistoricalNav;
               </div>
               </div>
               </div> */
-            }
-            
-            {
-              /* <div ref={sectionRefs[2]}>
+}
+
+{
+  /* <div ref={sectionRefs[2]}>
   <div className=" bg-gray-4 stn-pad-x py-3">
     <h4 className=" px-4 text-lg md:text-4xl font-normal! text-purple-2 text-left border-l-2 border-purple-2">
     {" "}
@@ -563,37 +563,37 @@ export default HistoricalNav;
             </div>
             </div>
             </div> */
-          }
-          
-          // <div ref={sectionRefs[5]}>
-          //   <div className="main-order-report-sec stn-pad-x  py-10 bg-white">
-          //     <h2 className="text-purple-1 font-light stn-h2  mb-8">
-          //       Related Reports
-          //     </h2>
-          
-          //     <div className="space-y-6">
-          //       {/* Card 1 */}
-          //       <div className="bg-white border border-gray-4 rounded-xl shadow-sm hover:shadow-md transition">
-          //         <div className="pt-6 pl-6 bg-gradient-to-b from-white to-indigo-50 md:rounded-br-4xl w-full md:max-w-xl">
-          //           <h3 className="md:text-2xl font-medium main-inter text-lg text-purple-1 pb-4">
-          //             Indium Acetate Production Cost Report 2025
-          //           </h3>
-          //         </div>
-          //         <div className="px-6 pb-6">
-          //           <p className="text-black-1 my-4 text-base leading-relaxed">
-          //             Acetoin prices are expected to be influenced by the trends
-          //             in feedstock costs and the performance of industries that
-          //             utilize this chemical. As market dynamics shift, these
-          //             factors will play a crucial role in determining pricing
-          //             strategies.
-          //           </p>
-          
-          //           <div className="flex flex-col justify-end md:flex-row gap-3 mt-4 md:mt-0 shrink-0">
-          //             <button className="flex  items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition">
-          //               <Download className="h-5 w-5 mr-2" />
-          //               Download Free Sample
-          //             </button>
-          //             <button className="bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition">
+}
+
+// <div ref={sectionRefs[5]}>
+//   <div className="main-order-report-sec stn-pad-x  py-10 bg-white">
+//     <h2 className="text-purple-1 font-light stn-h2  mb-8">
+//       Related Reports
+//     </h2>
+
+//     <div className="space-y-6">
+//       {/* Card 1 */}
+//       <div className="bg-white border border-gray-4 rounded-xl shadow-sm hover:shadow-md transition">
+//         <div className="pt-6 pl-6 bg-gradient-to-b from-white to-indigo-50 md:rounded-br-4xl w-full md:max-w-xl">
+//           <h3 className="md:text-2xl font-medium main-inter text-lg text-purple-1 pb-4">
+//             Indium Acetate Production Cost Report 2025
+//           </h3>
+//         </div>
+//         <div className="px-6 pb-6">
+//           <p className="text-black-1 my-4 text-base leading-relaxed">
+//             Acetoin prices are expected to be influenced by the trends
+//             in feedstock costs and the performance of industries that
+//             utilize this chemical. As market dynamics shift, these
+//             factors will play a crucial role in determining pricing
+//             strategies.
+//           </p>
+
+//           <div className="flex flex-col justify-end md:flex-row gap-3 mt-4 md:mt-0 shrink-0">
+//             <button className="flex  items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition">
+//               <Download className="h-5 w-5 mr-2" />
+//               Download Free Sample
+//             </button>
+//             <button className="bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition">
 //               View More
 //             </button>
 //           </div>
@@ -630,7 +630,8 @@ export default HistoricalNav;
 //   </div>
 // </div>
 
-{/* <form className="space-y-4">
+{
+  /* <form className="space-y-4">
   <div className="flex flex-col md:flex-row gap-4">
     <div className="w-full md:w-1/2">
       <label className="block mb-1 text-white text-base font-light">
@@ -681,4 +682,5 @@ export default HistoricalNav;
   >
     Send Message
   </button>
-</form> */}
+</form> */
+}

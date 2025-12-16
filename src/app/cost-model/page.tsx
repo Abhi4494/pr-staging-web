@@ -2,12 +2,13 @@
 import CaseStudyComplexity from "@/components/ui/sections/complexity-reduction/CaseStudyComplexity";
 import ComplexityFaq from "@/components/ui/sections/complexity-reduction/ComplexityFaq";
 import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
-import OurMethodologyComp from "@/components/ui/sections/complexity-reduction/OurMethodologyComp";
+// import OurMethodologyComp from "@/components/ui/sections/complexity-reduction/OurMethodologyComp";
 import AboutOurTool from "@/components/ui/sections/cost-model/AboutOurTool";
 import Banner from "@/components/ui/sections/cost-model/Banner";
 import CostDashboard from "@/components/ui/sections/cost-model/CostDashboard";
 // import HighCards from "@/components/ui/sections/cost-model/HighCards";
 import OperationDash from "@/components/ui/sections/cost-model/OperationDash";
+import OurMethodologyCost from "@/components/ui/sections/cost-model/OurMethodologyCost";
 import React from "react";
 
 const contentData = {
@@ -73,7 +74,7 @@ const CostModel = () => {
       <OperationDash />
       <CostDashboard />
       <CaseStudyComplexity content={contentData} />
-      <OurMethodologyComp imageSrc={"/cost-model/our-methodology.png"} />
+      <OurMethodologyCost imageSrc={"/cost-model/our-methodology.png"} />
       <ComplexityTestimonial />
       <ComplexityFaq />
     </div>

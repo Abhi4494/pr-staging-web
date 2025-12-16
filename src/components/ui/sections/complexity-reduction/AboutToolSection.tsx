@@ -62,19 +62,22 @@ const AboutToolSection = () => {
           </h2>
           <p className="text-base md:text-[17px] 2xl:text-lg leading-relaxed mb-4">
             Our Complexity Reduction Tool helps organizations uncover hidden
-            inefficiencies across their supply chains by visualizing SKU
-            complexity, material duplication, packaging variation, and supplier
-            fragmentation. By combining automated data integration with advanced
-            scoring models, the tool quantifies the impact of these drivers and
-            supports rationalization strategies that reduce cost, improve
-            process efficiency, and enhance supply resilience.
+            inefficiencies across their supply chains by visualizing{" "}
+            <strong>
+              SKU complexity, material duplication, packaging variation, and
+              supplier fragmentation
+            </strong>
+            . By combining automated data integration with advanced scoring
+            models, the tool quantifies the impact of these drivers and supports
+            rationalization strategies that reduce cost, improve process
+            efficiency, and enhance supply resilience.
           </p>
           <p className="text-base md:text-[17px] 2xl:text-lg leading-relaxed">
-            Whether you&apos;re managing a high-volume product portfolio,
-            sourcing from multiple suppliers, or optimizing procurement
-            processes, our tool transforms complex data into clear, actionable
-            insights — empowering faster, smarter, and more data-driven
-            decisions across team.
+            Whether you&apos;re managing a high-volume product portfolio, sourcing
+            from multiple suppliers , or optimizing procurement processes, our
+            tool transforms <strong>complex data into clear, actionable insights</strong>
+            —empowering faster, smarter, and more data-driven decisions across
+            team.
           </p>
         </div>
       </div>

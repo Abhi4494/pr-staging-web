@@ -10,37 +10,43 @@ const steps: Step[] = [
   {
     title: "What is Business Complexity?",
     description: [
-      "Business complexity refers to operational burden caused by an excessive number of SKUs, raw materials, packaging types, and suppliers. These elements often create hidden inefficiencies, drive up procurement and inventory costs, and reduce supply chain agility. Our Complexity Reduction Tool identifies, scores, and visualizes these complexity drivers—enabling businesses to streamline operations, reduce waste, and focus on high-impact areas.",
+      "<strong>Business complexity</strong> refers to operational burden caused by an excessive number of <strong>SKUs, raw materials, packaging types, and suppliers</strong>. These elements often create hidden inefficiencies, drive up procurement and inventory costs, and reduce supply chain agility. Our <strong>Complexity Reduction Tool</strong> identifies, scores, and visualizes these complexity drivers—enabling businesses to streamline operations, reduce waste, and focus on high-impact areas.",
     ],
   },
   {
     title: "What is SKU Complexity",
     description: [
-      "Business complexity refers to operational burden caused by an excessive number of SKUs, raw materials, packaging types, and suppliers. These elements often create hidden inefficiencies, drive up procurement and inventory costs, and reduce supply chain agility. Our Complexity Reduction Tool identifies, scores, and visualizes these complexity drivers—enabling businesses to streamline operations, reduce waste, and focus on high-impact areas.",
+      "SKU complexity arises when there are too many product variants with minimal differentiation or value contribution. This can strain production planning, inventory management, and supplier coordination. Our tool analyses SKUs based on volume, frequency, margin, and demand variability—enabling organizations to rationalize portfolios and reduce cost without sacrificing performance.",
     ],
   },
   {
     title: "What causes Raw Material Complexity?",
     description: [
-      "Business complexity refers to operational burden caused by an excessive number of SKUs, raw materials, packaging types, and suppliers. These elements often create hidden inefficiencies, drive up procurement and inventory costs, and reduce supply chain agility. Our Complexity Reduction Tool identifies, scores, and visualizes these complexity drivers—enabling businesses to streamline operations, reduce waste, and focus on high-impact areas.",
+      "<strong>Raw material complexity</strong> results from the use of multiple, overlapping or unnecessary materials across product lines, increasing <strong>sourcing, inventory, logistics and compliance costs</strong>. Our Complexity tool consolidates material data across SKUs, flags redundancies, and recommends <strong>material standardization strategies</strong> to improve procurement efficiency and reduce operational risk.",
     ],
   },
   {
     title: "How does packaging complexity impact supply chain operations?",
     description: [
-      "Business complexity refers to operational burden caused by an excessive number of SKUs, raw materials, packaging types, and suppliers. These elements often create hidden inefficiencies, drive up procurement and inventory costs, and reduce supply chain agility. Our Complexity Reduction Tool identifies, scores, and visualizes these complexity drivers—enabling businesses to streamline operations, reduce waste, and focus on high-impact areas.",
+      "<strong>Packaging complexity</strong> occurs when too many format types, sizes, or custom components disrupt production efficiency, increased warehousing space, and inconsistent customer experience. We assess packaging usage patterns, performance, and volume to highlight low-impact or redundant formats that can be simplified to improve planning, reduce costs, and enhance sustainability.",
     ],
   },
   {
     title: "What is Supplier Complexity and how is it managed?",
     description: [
-      "Business complexity refers to operational burden caused by an excessive number of SKUs, raw materials, packaging types, and suppliers. These elements often create hidden inefficiencies, drive up procurement and inventory costs, and reduce supply chain agility. Our Complexity Reduction Tool identifies, scores, and visualizes these complexity drivers—enabling businesses to streamline operations, reduce waste, and focus on high-impact areas.",
+      "<strong>Supplier complexity</strong> results from managing too many vendors, inconsistent performance, or overlapping sourcing relationships, leading to challenges in contract management, risk mitigation and cost control. By performing <strong>supplier performance benchmarking using</strong> our tool, we evaluate delivery, quality, cost, and compliance metrics to evaluate suppliers and recommend rationalization or strategic sourcing decisions.",
     ],
   },
   {
     title: "Why is Complexity Reduction Important for business performance?",
     description: [
-      "Business complexity refers to operational burden caused by an excessive number of SKUs, raw materials, packaging types, and suppliers. These elements often create hidden inefficiencies, drive up procurement and inventory costs, and reduce supply chain agility. Our Complexity Reduction Tool identifies, scores, and visualizes these complexity drivers—enabling businesses to streamline operations, reduce waste, and focus on high-impact areas.",
+      "Excessive complexity slows down decision-making, increases operational costs, and reduces organisational responsiveness. Complexity reduction helps improve supply chain efficiency, increase resilience, and unlock measurable cost savings. Our tool enables this by converting fragmented operational data into clear visibility, quantified impact, and targeted simplification strategies for long-term business growth.",
+    ],
+  },
+  {
+    title: "What role does data taxonomy play in complexity analysis?",
+    description: [
+      "A consistent data taxonomy ensures that SKUs, materials, packaging, and supplier data are categorized and analysed correctly. This enables accurate scoring, segmentation, and cross-functional alignment in complexity reduction efforts.",
     ],
   },
 ];
@@ -80,8 +86,9 @@ const ComplexityFaq = () => {
                           <p
                             key={i}
                             className=" border border-indigo-100 p-3 rounded-xl"
+                            dangerouslySetInnerHTML={{ __html: text }}
                           >
-                            {text}
+                            {/* {text} */}
                           </p>
                         ))}
                       </div>
@@ -98,3 +105,10 @@ const ComplexityFaq = () => {
 };
 
 export default ComplexityFaq;
+
+// <p
+//   key={i}
+//   className=" border border-indigo-100 p-3 rounded-xl"
+// >
+//   {text}
+// </p>
