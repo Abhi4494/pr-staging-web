@@ -17,6 +17,7 @@ import { notFound } from "next/navigation";
 import LoaderV3 from "@/components/ui/common/loader/LoaderV3";
 import RenderPopUp from "@/components/ui/common/popups";
 import { splitAndJoin } from "@/utils/helpers";
+import { PCRPricingPlan } from "@/interfaces";
 
 const seclinks = [
   {
@@ -164,7 +165,7 @@ function PreseabilityProductDetail({
       />
       <PricingDetails
         pricingDetails={
-          productDetails.pricingDetails as Record<string, string | number>[]
+          productDetails.pricingDetails as PCRPricingPlan[]
         }
         dynamicFeatures={!!productDetails.pricingDetails}
       />

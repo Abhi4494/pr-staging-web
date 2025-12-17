@@ -380,3 +380,31 @@ export interface UserLicenseData {
   no_of_user: number | "Unlimited";
   price: number;
 }
+
+export interface PCRSubFeature {
+  AddOnSubCategoryID: string;
+  Title: string;
+  is_assigned: boolean;
+  pcr_key_sub_childfeatures?: PCRSubFeature[];
+}
+
+export interface PCRPlanRule {
+  AddOnCategoryID: string;
+  AddOnCategoryTitle: string;
+  is_assigned: boolean;
+  addon_subcategories: PCRSubFeature[];
+}
+
+
+export interface PCRPricingPlan {
+  mappingId: string;
+  LicenseId: string;
+  ClusterId: string;
+  ClusterPrice: number;
+  StrikePrice: number;
+  DiscountPercent: number;
+  Name: string;
+  Description: string; // HTML content or plain text
+  TermAndConditions?: string | null;
+  plan_rule: PCRPlanRule[];
+}

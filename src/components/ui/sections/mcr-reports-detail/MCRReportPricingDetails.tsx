@@ -269,11 +269,11 @@ export default function MCRReportPricingDetails({
                       <div className="flex gap-4 md:mb-4 xl:mb-6">
                         {card.oldPrice && (
                           <p className="text-trend-down text-left text-lg lg:text-2xl line-through">
-                            {card.oldPrice}
+                            ${card.oldPrice}
                           </p>
                         )}
                         <p className="text-left text-2xl lg:text-3xl font-semibold">
-                          {card.price}
+                          ${card.price}
                         </p>
                       </div>
                       <Link
