@@ -374,6 +374,21 @@ export interface BuyMrrReport {
   ClusterId: string;
 }
 
+export interface BuyPcrProduct {
+  ProductID: string;
+  Name: string;
+  Url: string;
+}
+
+export interface BuyPcrReport {
+  PCReportID: string;
+  Name: string;
+  ShortName: string;
+  ShortDescription:string;
+  Url: string;
+  ClusterId: string;
+}
+
 export interface UserLicenseData {
   id: string;
   name: string;
@@ -394,7 +409,6 @@ export interface PCRPlanRule {
   is_assigned: boolean;
   addon_subcategories: PCRSubFeature[];
 }
-
 
 export interface PCRPricingPlan {
   mappingId: string;

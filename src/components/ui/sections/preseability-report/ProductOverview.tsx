@@ -1,91 +1,101 @@
 import { cn } from "@/utils/helpers";
 import Image from "next/image";
+import PCRPricingCard from "./PCRPricingCard";
+import { PCRPricingPlan } from "@/interfaces";
 // import { CreditCard, DollarSign } from "lucide-react";
 
 type props = {
   productName: string;
+  productId: string;
   overview?: string | TrustedHTML;
-  pricingDetails?: Record<string, string | number>[];
+  pricingDetails?: PCRPricingPlan[];
 };
 
-type Plan = {
-  id: number;
-  name: string;
-  price: number;
-  originalPrice?: number;
-  discount?: string;
-  colorFrom: string;
-  colorTo: string;
-};
+// type Plan = {
+//   id: number;
+//   name: string;
+//   price: number;
+//   originalPrice?: number;
+//   discount?: string;
+//   colorFrom: string;
+//   colorTo: string;
+// };
 
-const plans: Plan[] = [
-  {
-    id: 1,
-    name: "Basic",
-    price: 2699,
-    colorFrom: "from-purple-500",
-    colorTo: "to-indigo-600",
-  },
-  {
-    id: 2,
-    name: "Premium",
-    price: 2699,
-    originalPrice: 2899,
-    discount: "15% OFF",
-    colorFrom: "from-indigo-600",
-    colorTo: "to-blue-600",
-  },
-  {
-    id: 3,
-    name: "Enterprise",
-    price: 4799,
-    originalPrice: 5999,
-    discount: "20% OFF",
-    colorFrom: "from-red-500",
-    colorTo: "to-blue-500",
-  },
-];
+// const plans: Plan[] = [
+//   {
+//     id: 1,
+//     name: "Basic",
+//     price: 2699,
+//     colorFrom: "from-purple-500",
+//     colorTo: "to-indigo-600",
+//   },
+//   {
+//     id: 2,
+//     name: "Premium",
+//     price: 2699,
+//     originalPrice: 2899,
+//     discount: "15% OFF",
+//     colorFrom: "from-indigo-600",
+//     colorTo: "to-blue-600",
+//   },
+//   {
+//     id: 3,
+//     name: "Enterprise",
+//     price: 4799,
+//     originalPrice: 5999,
+//     discount: "20% OFF",
+//     colorFrom: "from-red-500",
+//     colorTo: "to-blue-500",
+//   },
+// ];
 
-const paymentMethods = [
-  { name: "Mastercard", src: "/mastercard.svg" },
-  { name: "Wire", src: "/wire.svg" },
-  { name: "VISA", src: "/visa.svg" },
-  { name: "Stripe", src: "/stripe.svg" },
-];
+// const paymentMethods = [
+//   { name: "Mastercard", src: "/mastercard.svg" },
+//   { name: "Wire", src: "/wire.svg" },
+//   { name: "VISA", src: "/visa.svg" },
+//   { name: "Stripe", src: "/stripe.svg" },
+// ];
 
-function ProductOverview({ productName, overview, pricingDetails }: props) {
-
+function ProductOverview({
+  productId,
+  productName,
+  overview,
+  pricingDetails,
+}: props) {
   function OverView() {
     return (
       <p
-        className={`leading-8 ${cn("h2",["text-purple-2 stn-h2 bg-gray-4"])}`}
+        className={`leading-8 ${cn("h2", ["text-purple-2 stn-h2 bg-gray-4"])}`}
         dangerouslySetInnerHTML={{ __html: overview ?? "" }}
       />
     );
   }
 
-  const pricingToPlansType = pricingDetails?.map((item) => ({
-    id: item.LicenseId,
-    name: item.Name,
-    price: item.ClusterPrice,
-    oldPrice: item.StrikePrice,
-    discount: item.DiscountPercent,
-  }));
+  // const pricingToPlansType = pricingDetails?.map((item) => ({
+  //   id: item.LicenseId,
+  //   name: item.Name,
+  //   price: item.ClusterPrice,
+  //   oldPrice: item.StrikePrice,
+  //   discount: item.DiscountPercent,
+  // }));
 
-  const modifiedPlans = plans.map((plan) => {
-    const pricingInfo = pricingToPlansType?.find((p) => String(p.name).toLowerCase() === plan.name.toLowerCase());
-    return pricingInfo
-      ? {
-          ...plan,
-          price: pricingInfo.price,
-          originalPrice: Number(pricingInfo.oldPrice)
-            ? `$${pricingInfo.oldPrice}`
-            : undefined,
-          discount: Number(pricingInfo.discount)
-            ? `${pricingInfo.discount} OFF`
-            : undefined,
-        }: plan;
-  });
+  // const modifiedPlans = plans.map((plan) => {
+  //   const pricingInfo = pricingToPlansType?.find(
+  //     (p) => String(p.name).toLowerCase() === plan.name.toLowerCase()
+  //   );
+  //   return pricingInfo
+  //     ? {
+  //         ...plan,
+  //         price: pricingInfo.price,
+  //         originalPrice: Number(pricingInfo.oldPrice)
+  //           ? `$${pricingInfo.oldPrice}`
+  //           : undefined,
+  //         discount: Number(pricingInfo.discount)
+  //           ? `${pricingInfo.discount} OFF`
+  //           : undefined,
+  //       }
+  //     : plan;
+  // });
 
   return (
     <>
@@ -150,85 +160,11 @@ function ProductOverview({ productName, overview, pricingDetails }: props) {
               </div>
             </div>
             <div className="col-span-12 lg:col-span-4 xl:col-span-3 lg:mx-4 tab-lg:px-[36px] tab-sm:px-4 mt-0 ">
-              <div className="lg:w-fit lg:mx-auto rounded-lg space-y-3 lg:sticky top-[140px]">
-                <div className=" bg-gray-4 rounded-lg">
-                  <div className="pricing-side-card-header rounded-t-lg p-4 mb-1">
-                    <p className="text-center text-lg text-white">
-                      Choose What&apos;s Right for You
-                    </p>
-                  </div>
-
-                  <div className="lg:space-y-2 p-2 tab-lg:flex tab-sm:flex-col gap-2">
-                    {modifiedPlans.map((plan) => (
-                      <div
-                        key={plan.name}
-                        className={`rounded-lg flex-1 text-white pricing-side-card-${plan.id} relative`}
-                      >
-                        <div className="p-4">
-                          <div className="mb-2 font-light">{plan.name}</div>
-                          <div className="flex items-baseline space-x-2">
-                            {plan.originalPrice && (
-                              <span className="line-through text-sm text-gray-5">
-                                {plan.originalPrice}
-                              </span>
-                            )}
-                            <span className="font-medium">${plan.price}</span>
-                            <span className="text-sm text-gray-5">
-                              Per month
-                            </span>
-                          </div>
-                        </div>
-                        {plan.discount && (
-                          <span className="absolute top-2 right-2 bg-white/20 text-xs text-white px-2 py-0.5 rounded">
-                            {plan.discount}
-                          </span>
-                        )}
-                        <div className="pricing-side-card-footer  rounded-b-lg">
-                          <button className=" w-full text-white py-2 rounded transition">
-                            Buy Now
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <a
-                    href="#pricing-details-section"
-                    className="block text-center text-blue-1 mt-1 cursor-pointer pb-2"
-                  >
-                    View Full Comparison
-                  </a>
-                </div>
-
-                <div className="bg-gray-4 rounded-lg p-2">
-                  <div className="">
-                    <p className="text-center font-medium text-black-1 mb-2">
-                      Pay Via
-                    </p>
-                    <div className="grid grid-cols-2 tab-lg:grid-cols-4 tab-sm:grid-cols-2 gap-2">
-                      {paymentMethods.map((method) => (
-                        <div
-                          key={method.name}
-                          className="p-3 rounded flex justify-center items-center h-[65px] bg-white"
-                        >
-                          {method.src ? (
-                            <Image
-                              src={method.src}
-                              width={500}
-                              height={500}
-                              alt={method.name}
-                              className={`w-18 h-full `}
-                            />
-                          ) : (
-                            <span className="text-sm font-medium text-blue-700">
-                              {method.name}
-                            </span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <PCRPricingCard
+                productId={productId}
+                pricingDetails={pricingDetails}
+                displayPayementMethods={true}
+              />
             </div>
           </div>
         </div>
@@ -238,3 +174,85 @@ function ProductOverview({ productName, overview, pricingDetails }: props) {
 }
 
 export default ProductOverview;
+
+{
+  /* <div className="lg:w-fit lg:mx-auto rounded-lg space-y-3 lg:sticky top-[140px]">
+<div className=" bg-gray-4 rounded-lg">
+  <div className="pricing-side-card-header rounded-t-lg p-4 mb-1">
+    <p className="text-center text-lg text-white">
+      Choose What&apos;s Right for You
+    </p>
+  </div>
+
+  <div className="lg:space-y-2 p-2 tab-lg:flex tab-sm:flex-col gap-2">
+    {modifiedPlans.map((plan) => (
+      <div
+        key={plan.name}
+        className={`rounded-lg flex-1 text-white pricing-side-card-${plan.id} relative`}
+      >
+        <div className="p-4">
+          <div className="mb-2 font-light">{plan.name}</div>
+          <div className="flex items-baseline space-x-2">
+            {plan.originalPrice && (
+              <span className="line-through text-sm text-gray-5">
+                {plan.originalPrice}
+              </span>
+            )}
+            <span className="font-medium">${plan.price}</span>
+            <span className="text-sm text-gray-5">
+              Per month
+            </span>
+          </div>
+        </div>
+        {plan.discount && (
+          <span className="absolute top-2 right-2 bg-white/20 text-xs text-white px-2 py-0.5 rounded">
+            {plan.discount}
+          </span>
+        )}
+        <div className="pricing-side-card-footer  rounded-b-lg">
+          <button className=" w-full text-white py-2 rounded transition">
+            Buy Now
+          </button>
+        </div>
+      </div>
+    ))}
+  </div>
+  <a
+    href="#pricing-details-section"
+    className="block text-center text-blue-1 mt-1 cursor-pointer pb-2"
+  >
+    View Full Comparison
+  </a>
+</div>
+
+<div className="bg-gray-4 rounded-lg p-2">
+  <div className="">
+    <p className="text-center font-medium text-black-1 mb-2">
+      Pay Via
+    </p>
+    <div className="grid grid-cols-2 tab-lg:grid-cols-4 tab-sm:grid-cols-2 gap-2">
+      {paymentMethods.map((method) => (
+        <div
+          key={method.name}
+          className="p-3 rounded flex justify-center items-center h-[65px] bg-white"
+        >
+          {method.src ? (
+            <Image
+              src={method.src}
+              width={500}
+              height={500}
+              alt={method.name}
+              className={`w-18 h-full `}
+            />
+          ) : (
+            <span className="text-sm font-medium text-blue-700">
+              {method.name}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+</div> */
+}

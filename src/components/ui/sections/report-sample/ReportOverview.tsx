@@ -2,7 +2,8 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import React, { ReactNode } from "react";
-import PricingCard from "../../common/PricingCard";
+import PCRPricingCard from "../preseability-report/PCRPricingCard";
+import { PCRPricingPlan } from "@/interfaces";
 
 type tab = {
   id: number;
@@ -19,7 +20,7 @@ type Props = {
   // handleTabClick?: (buttonText: string) => void;
   report?: Record<string, unknown>;
   slug?: string;
-  pricingDetails?: Record<string, string | number>[];
+  pricingDetails?: PCRPricingPlan[];
 };
 
 export const ActiveTabContext = React.createContext<{
@@ -45,7 +46,7 @@ function ReportOverview({
   };
 
   const pathName = usePathname();
-  const activeTabPath = pathName.split("/").splice(-1)[0];
+  // const activeTabPath = pathName.split("/").splice(-1)[0];
   const router = useRouter(); // Get the router object
 
   const handleTabClick = (buttonText: string) => {
@@ -97,10 +98,12 @@ function ReportOverview({
             {children}
           </div>
           <div className="col-span-12 lg:col-span-4 xl:col-span-3 tab-lg:px-[36px] tab-sm:px-4 mt-0">
-            <PricingCard
-              pricingDetails={pricingDetails}
-              displayPayementMethods={activeTabPath === slug}
-            />
+            <PCRPricingCard
+                reportId={report?.id as string}
+                className="top-0!"
+                pricingDetails={pricingDetails}
+                displayPayementMethods={true}
+              />
           </div>
         </div>
       </ActiveTabContext.Provider>

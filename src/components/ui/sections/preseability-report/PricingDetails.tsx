@@ -43,7 +43,11 @@ function SubFeatures({ subFeatures }: { subFeatures: PCRSubFeature[] }) {
   return (
     <ul>
       {subFeatures.map((subFeature, index: number) => {
-        const { Title:title, is_assigned, pcr_key_sub_childfeatures } = subFeature;
+        const {
+          Title: title,
+          is_assigned,
+          pcr_key_sub_childfeatures,
+        } = subFeature;
         return (
           <li key={index} className={`mb-1 flex items-center gap-2 ml-4`}>
             {/* <span className="w-1 h-1 bg-black-1"></span> */}
@@ -153,8 +157,8 @@ export default function PricingDetails({
   className,
   pricingDetails,
   dynamicFeatures = true,
-  reportId="",
-  productId="",
+  reportId = "",
+  productId = "",
 }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -294,24 +298,37 @@ export default function PricingDetails({
                       </p>
                     </div>
                     <Link
-                        href={{
-                          pathname: "/purchase/buypcreport",
-                          query: {  reportid : productId || reportId, licenseid: card.lid },
-                        }}
-                        className={`block text-center w-full ${
-                          true ? "mt-4" : ""
-                        } px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
-                          card.name === "Premium"
-                            ? "shadow-prem-btn"
-                            : "border-purple-1"
-                        } ${
-                          productId === "" || reportId === "" || card.lid === ""
-                            ? "pointer-events-none opacity-55 cursor-not-allowed"
-                            : ""
-                        }`}
-                      >
-                        BUY NOW
-                      </Link>
+                      href={{
+                        pathname: !!productId
+                          ? "/purchase/BuyProduct"
+                          : !!reportId
+                          ? "/purchase/buypcrreport"
+                          : "#",
+                        query: {
+                          [`${
+                            !!productId
+                              ? "ProductId"
+                              : !!reportId
+                              ? "reportid"
+                              : ""
+                          }`]: productId || reportId,
+                          LicenseId: card.lid,
+                        },
+                      }}
+                      className={`block text-center w-full ${
+                        true ? "mt-4" : ""
+                      } px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
+                        card.name === "Premium"
+                          ? "shadow-prem-btn"
+                          : "border-purple-1"
+                      } ${
+                        (productId !== "" || reportId !== "") && card.lid !== ""
+                          ? ""
+                          : "pointer-events-none opacity-55 cursor-not-allowed"
+                      }`}
+                    >
+                      BUY NOW
+                    </Link>
                   </div>
 
                   {dynamicFeatures && (
@@ -331,7 +348,7 @@ export default function PricingDetails({
   );
 }
 
-  // {
+// {
 //   <p
 //     className={`hidden text-left text-sm mb-4 ${
 //       card.name === "Premium"

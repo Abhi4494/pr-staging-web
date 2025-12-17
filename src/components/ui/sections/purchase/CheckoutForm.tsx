@@ -168,6 +168,7 @@ const CheckoutForm = (props: Props) => {
       } finally {
         setSubmitting(false);
         setFormFields(initialFormFields);
+        setCaptchaVerfied(false);
       }
     } else {
       handleNotify({

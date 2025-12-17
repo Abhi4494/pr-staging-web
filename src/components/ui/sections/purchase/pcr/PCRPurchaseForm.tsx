@@ -1,0 +1,400 @@
+"use client";
+import { AllCountryData, CountryData } from "@/hooks/useCountryData";
+import { SetState } from "@/types";
+import React, { useEffect, useRef, useState } from "react";
+// import ImageComp from "../../common/defaults/ImageComp";
+import {
+  areKeysFilled,
+  handleCaptchaRefresh,
+  handleNotify,
+  isArrayValidAndNotEmpty,
+  removeKey,
+} from "@/utils/helpers";
+import useOutsideClick from "@/hooks/useOutsideClick";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import ImageComp from "@/components/ui/common/defaults/ImageComp";
+import LoaderV6 from "@/components/ui/common/loader/LoaderV6";
+// import LoaderV6 from "../../common/loader/LoaderV6";
+
+interface Props {
+  formFields: Record<string, string>;
+  setFormFields: SetState<Record<string, string>>;
+  errors: Record<string, string>;
+  setErrors: SetState<Record<string, string>>;
+  selectedCountryCode: string;
+  setSelectedCountryCode: SetState<string>;
+  allCountryData: AllCountryData;
+  selectedCountryData: CountryData | null;
+  setSelectedCountryData: SetState<CountryData | null>;
+  captcha: string;
+  setCaptcha: SetState<string>;
+  captchVerified: boolean;
+  setCaptchaVerfied: SetState<boolean>;
+  spin: boolean;
+  setSpin: SetState<boolean>;
+  defaultCaptcha: string;
+}
+
+function PCRPurchaseForm(props: Props) {
+  const {
+    formFields,
+    setFormFields,
+    errors,
+    setErrors,
+    selectedCountryCode,
+    setSelectedCountryCode,
+    allCountryData,
+    selectedCountryData,
+    setSelectedCountryData,
+    captcha,
+    setCaptcha,
+    captchVerified,
+    setCaptchaVerfied,
+    spin,
+    setSpin,
+    defaultCaptcha,
+  } = props;
+  const mobileContainerRef = useRef<HTMLDivElement | null>(null);
+  const captchaContainerRef = React.useRef<HTMLDivElement | null>(null);
+  const captchaInputRef = React.useRef<HTMLInputElement | null>(null);
+  //   const [errors, setErrors] = useState(formFields);
+  // State for handling dropdown visibility and selected country
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  // const [spin, setSpin] = React.useState<boolean>(false);
+
+  useEffect(() => {
+    setCaptcha(defaultCaptcha);
+  }, []);
+  // Handle input changes
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+
+    const { name, value } = e.target;
+    setErrors((prev) => {
+      return {
+        ...prev,
+        [name]: "",
+      };
+    });
+    setFormFields((prev) => {
+      return {
+        ...prev,
+        [name]: value,
+      };
+    });
+  };
+
+  // Toggle dropdown visibility
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+    // setIsDropdownOpen((prevState) => !prevState);
+    setSearchQuery("");
+  };
+
+  useOutsideClick(mobileContainerRef, () => {
+    setIsDropdownOpen(false);
+    setSearchQuery("");
+  });
+
+  // Handle country selection
+  const handleCountrySelect = (dialCodePlus: string, iso2: string) => {
+    setSelectedCountryCode(dialCodePlus);
+    const newCountry =
+      allCountryData.find((country) => country.iso2 === iso2) || null;
+    setSelectedCountryData(newCountry);
+    setIsDropdownOpen(false);
+  };
+
+  // Filter countries based on the search query
+  const filteredCountries = allCountryData.filter(
+    (country) =>
+      country.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      country.dialCode.includes(searchQuery) ||
+      country.dialCodePlus.includes(searchQuery)
+  );
+
+  function handleCaptchaVerification() {
+    const validationErrors = errors;
+    let isValid = true;
+
+    // Validate Name
+    if (!formFields.name.trim()) {
+      validationErrors.name = "Full Name is required.";
+      isValid = false;
+    }
+
+    // Validate Email
+    const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+    if (!formFields.email || !emailPattern.test(formFields.email)) {
+      validationErrors.email = "Please enter a valid email.";
+      isValid = false;
+    }
+
+    // Validate Phone
+    const phonePattern = /^[0-9]{10}$/;
+    if (!formFields.mobile || !phonePattern.test(formFields.mobile)) {
+      validationErrors.mobile = "Please enter a valid 10-digit phone number.";
+      isValid = false;
+    }
+
+    // Validate Name
+    if (!formFields.company_name.trim()) {
+      validationErrors.company_name = "Company name is required.";
+      isValid = false;
+    }
+
+    setErrors(validationErrors);
+
+    if (!isValid) {
+      handleNotify({
+        type: "error",
+        message: "Please fill fields correctly as instructed",
+      });
+      handleCaptchaRefresh(500, setCaptcha, setSpin);
+      return;
+    }
+
+    const fieldsNeedToBeFilled = removeKey(formFields, "captcha");
+
+    const isAllAboveFieldsFilled = areKeysFilled(fieldsNeedToBeFilled, [
+      "name",
+      "email",
+      "mobile",
+      "company_name",
+    ]);
+
+    if (!isAllAboveFieldsFilled) {
+      handleNotify({
+        type: "error",
+        message: "Please fill all above input fields first.",
+      });
+      handleCaptchaRefresh(500, setCaptcha, setSpin);
+      return;
+    }
+
+    if (formFields["captcha"] === "") {
+      handleNotify({
+        type: "error",
+        message: "Please enter captcha as shown",
+      });
+      handleCaptchaRefresh(500, setCaptcha, setSpin);
+      return;
+    }
+
+    if (captcha === formFields.captcha) {
+      handleNotify({
+        type: "success",
+        message: "Captcha Verified!!! You can proceed",
+      });
+      setCaptchaVerfied(true);
+    } else {
+      setCaptchaVerfied(false);
+      handleNotify({
+        type: "error",
+        message: "Invalid Captcha!!! Try Again.",
+      });
+      handleCaptchaRefresh(500, setCaptcha, setSpin);
+    }
+  }
+
+  return (
+    <form
+      //   onSubmit={handleSubmit}
+      className="flex flex-col border p-4 rounded-md border-gray-4 gap-7 @container"
+    >
+      <div className="relative">
+        <label htmlFor="name" className="block text-black-2 text-base mb-1">
+          Full Name
+        </label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          className="px-4 py-2 border rounded-md bg-gray-1 border-gray-4 w-full focus:outline-gray-2"
+          placeholder="Full name i.e John Doe"
+          value={formFields.name}
+          onChange={handleChange}
+          required
+        />
+        {errors.name && <p className="text-red-500 text-sm absolute top-full">{errors.name}</p>}
+      </div>
+
+      <div className="relative">
+        <label htmlFor="email" className="block text-black-2 text-base mb-1">
+          Email
+        </label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          className="px-4 py-2 border rounded-md bg-gray-1 border-gray-4 w-full focus:outline-gray-2"
+          placeholder="Email id i.e John.doe@mail.com"
+          value={formFields.email}
+          onChange={handleChange}
+          required
+        />
+        {errors.email && <p className="text-red-500 text-sm absolute top-full">{errors.email}</p>}
+      </div>
+
+      <div ref={mobileContainerRef} className="relative">
+        <label htmlFor="mobile" className="block text-black-2 text-base mb-1">
+          Phone number
+        </label>
+        <div className="flex gap-3 relative flex-wrap @md:flex-nowrap">
+          {/* Custom Country Code Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={toggleDropdown}
+              className="flex items-center gap-1 px-4 py-2 border rounded-md bg-gray-1 border-gray-4 cursor-pointer"
+            >
+              <ImageComp
+                src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${selectedCountryData?.iso2.toLowerCase()}.svg`}
+                alt={selectedCountryData?.name || ""}
+                style={{ width: "40px", height: "15px", marginRight: "8px" }}
+                customClassName="w-5"
+              />
+              <span className="chevron-down w-5">
+                {isDropdownOpen ? (
+                  <ChevronUp className="w-full w-5 text-black" />
+                ) : (
+                  <ChevronDown className="w-full w-5 text-black" />
+                )}
+              </span>
+              <span>{selectedCountryCode}</span>
+            </button>
+          </div>
+
+          {/* Mobile Number Input */}
+          <input
+            type="text"
+            id="mobile"
+            name="mobile"
+            className="border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2"
+            placeholder="Mobile no. i.e 9999555410"
+            value={formFields.mobile}
+            onChange={handleChange}
+            required
+          />
+          {isDropdownOpen && (
+            <div className="absolute top-full z-10 bg-white border rounded-md shadow-md mt-1 w-full max-h-60 overflow-auto">
+              {/* Search Input */}
+              <div className="p-2 sticky top-0 bg-white">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search for a country"
+                  className="w-full pl-2 p-1 border border-gray-300 rounded-md"
+                />
+              </div>
+              {isArrayValidAndNotEmpty(filteredCountries) ? (
+                filteredCountries.map((country, index) => (
+                  <button
+                    type="button"
+                    key={index}
+                    onClick={() =>
+                      handleCountrySelect(country.dialCodePlus, country.iso2)
+                    }
+                    className="flex w-full gap-2 items-center p-2 hover:bg-gray-200 cursor-pointer"
+                  >
+                    <ImageComp
+                      src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${country.iso2.toLowerCase()}.svg`}
+                      alt={country.name || ""}
+                      style={{
+                        width: "20px",
+                        height: "15px",
+                        marginRight: "8px",
+                      }}
+                    />
+                    <span>{country.name}</span>
+                    <span>{country.dialCodePlus}</span>
+                  </button>
+                ))
+              ) : (
+                <div className="flex gap-2 items-center p-2 hover:bg-gray-200 cursor-pointer">
+                  <span>No Country Code Found</span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+        {errors.mobile && (
+          <p className="text-red-500 text-sm mob-xs:text-xs truncate absolute top-full">{errors.mobile}</p>
+        )}
+      </div>
+
+      <div className="relative">
+        <label htmlFor="company" className="block text-black-2 text-base mb-1">
+          Company Name
+        </label>
+        <input
+          type="text"
+          id="company"
+          name="company_name"
+          className="border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2"
+          placeholder="Company name i.e Imarc"
+          value={formFields.company_name}
+          onChange={handleChange}
+          required
+        />
+        {errors.company_name && (
+          <p className="text-red-500 text-sm absolute top-full">{errors.company_name}</p>
+        )}
+      </div>
+
+      <div ref={captchaContainerRef} className="relative">
+        <label htmlFor="captcha" className="block text-black-2 text-base mb-1">
+          Enter Captcha
+        </label>
+        <div className="flex justify-between gap-2 flex-wrap @md:flex-nowrap items-center">
+          <div className="flex items-center gap-2">
+            <span className="px-4 py-2 rounded border border-dotted border-gray-4 bg-white text-center w-[120px] select-none">
+              {spin ? (
+                <LoaderV6 className="justify-center" dotBG="bg-gray-6" />
+              ) : (
+                captcha
+              )}
+            </span>
+            <button
+              type="button"
+              className="rounded bg-purple-1 text-white px-4 py-2 flex items-center"
+              onClick={() => handleCaptchaRefresh(500, setCaptcha, setSpin)}
+            >
+              <span className={`${spin ? "animate-spin " : ""}`}>&#8635;</span>
+            </button>
+          </div>
+
+          <div className="relative flex w-full bg-gray-1 flex-row items-center gap-2 rounded-md border border-gray-4 mt-3 @md:mt-0">
+            <input
+              ref={captchaInputRef}
+              id="captcha"
+              type="text"
+              name="captcha"
+              value={formFields.captcha}
+              placeholder="Enter captcha"
+              onChange={handleChange}
+              className="w-full mob-sm:w-full pl-1 text-left"
+            />
+            <div className="text-gray-2">|</div>
+            <button
+              type="button"
+              disabled={captchVerified}
+              className={`text-blue-1 ml-aut bg-transparent font-medium px-2 py-2 rounded text-base border-r border-gray-4 disabled:bg-gray-400 disabled:opacity-55`}
+              onClick={handleCaptchaVerification}
+            >
+              Verify
+            </button>
+          </div>
+        </div>
+        {errors.captcha && (
+          <p className="text-red-500 text-sm absolute top-full">{errors.captcha}</p>
+        )}
+      </div>
+    </form>
+  );
+}
+
+export default PCRPurchaseForm;

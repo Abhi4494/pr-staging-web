@@ -107,6 +107,7 @@ export default async function Layout({
           <ReportFAQ productName={productName} className="py-[50px]" />
         </section>
         <PricingDetails
+          reportId={reportDetail.id as string}
           pricingDetails={pricingDetails}
           className={"bg-white mb-0 py-[50px] md:mx-[-20px] lg:mx-none "}
         />

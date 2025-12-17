@@ -89,3 +89,89 @@ export async function fetchBuyMrrReportForm(
     }
   }
 }
+
+export async function fetchBuyPcrReport(
+  body?: ApiBody,
+  params?: ApiParams,
+  signal?: AbortSignal
+) {
+  try {
+    const response = await prLocalClientApi.post(
+      "report/pcr/buy-report-summary",
+      body,
+      {
+        params: {
+          ...params,
+        },
+        signal,
+      }
+    );
+
+    const errorCases =
+      response.status !== 200 ||
+      response.data === undefined ||
+      response.data.statusCode !== 200 ||
+      response.data.data === undefined;
+
+    if (!errorCases) {
+      return response.data;
+    }
+    // If status is not 200 or data is undefined
+    console.error("No data found or invalid response status:", response.status);
+    return null;
+  } catch (err) {
+    if (signal?.aborted) {
+      console.warn("Request was aborted");
+      return null;
+    }
+
+    // Log other errors
+    console.error(msg, err);
+    return null;
+  }
+}
+
+export async function fetchBuyPcrReportForm(
+  body?: ApiBody,
+  params?: ApiParams,
+  signal?: AbortSignal
+) {
+
+  try {
+    const response = await prLocalClientApi.post("report/pcr/generate-report-stripe-intent",
+      body,
+      {
+        params: {
+          ...params,
+        },
+        signal,
+      }
+    );
+    // return response.data;
+    // Check if the response was successful
+    if (response && response.status === 200) {
+      return response.data;
+    } else {
+      console.log(response, "error response");
+      throw new Error("Failed to submit form. Please try again.");
+    }
+  } catch (err) {
+    if (
+      err &&
+      typeof err === "object" &&
+      "response" in err &&
+      err.response &&
+      typeof err.response === "object" &&
+      "data" in err.response &&
+      err.response.data &&
+      typeof err.response.data === "object" &&
+      "message" in err.response.data &&
+      err.response.data.message
+    ) {
+      console.log(err.response.data, "error response");
+      throw new Error(String(err.response.data.message || "An error occurred"));
+    } else {
+      throw err;
+    }
+  }
+}

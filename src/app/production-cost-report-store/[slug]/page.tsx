@@ -146,10 +146,11 @@ function PreseabilityProductDetail({
       <ExtLinks handleHowToOrderReport={handleHowToOrderReport} handlePopUpOpen={handlePopUpOpen} />
       <SectionLinks seclinks={seclinks} />
       <ProductOverview
+      productId={productDetails.id as string}
         productName={productName}
         overview={productDetails.productOverview as string | TrustedHTML}
         pricingDetails={
-          productDetails.pricingDetails as Record<string, string | number>[]
+          productDetails.pricingDetails as PCRPricingPlan[]
         }
       />
       <ProductDetails
@@ -164,6 +165,7 @@ function PreseabilityProductDetail({
         faqs={productDetails.keyQuestions as string | TrustedHTML}
       />
       <PricingDetails
+      productId={productDetails.id as string}
         pricingDetails={
           productDetails.pricingDetails as PCRPricingPlan[]
         }
