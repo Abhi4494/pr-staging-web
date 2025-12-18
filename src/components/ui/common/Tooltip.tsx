@@ -1,7 +1,7 @@
 import React, { ReactNode } from "react";
 
 interface TooltipProps {
-//   className: string;
+  //   className: string;
   text: string;
   children: ReactNode;
 }

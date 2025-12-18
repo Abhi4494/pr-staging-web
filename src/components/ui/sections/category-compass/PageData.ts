@@ -1,3 +1,6 @@
+import { Category } from "@/interfaces";
+import { fetchCategories } from "@/lib/common/api";
+
 const constantVariables = {
   imageCommonUrl: "/category-compass/",
   altText: "",
@@ -18,7 +21,7 @@ export const categoryCompassData = {
       "Stay ahead of the competition with data-driven category intelligence, partner with us to transform insights into actionable sourcing and negotiation strategies.",
     breadcrumbsList: [
       { name: "home", href: "/", isCurrent: false },
-      { name: "Service", href:"/service", isCurrent: false },
+      { name: "Service", href: "/service", isCurrent: false },
       { name: "Category Compass", isCurrent: true },
     ],
     backgroundUrl: "",
@@ -119,77 +122,16 @@ export const categoryCompassData = {
     h2Text: "Industries we served",
     paraText:
       "Gain valuable insights with our customizable reports, tailored to your industry needs and designed to drive informed business",
-    carouselData: [
-      {
-        id: 1,
-        type: "card",
-        imageUrl: `${constantVariables.imageCommonUrl}slider06.webp`,
-        altText: "",
-        text: constantVariables.carouselCommonText,
-      },
-      {
-        id: 2,
-        type: "card",
-        imageUrl: `${constantVariables.imageCommonUrl}slider07.webp`,
-        altText: "",
-        text: constantVariables.carouselCommonText,
-      },
-      {
-        id: 3,
-        type: "card",
-        imageUrl: `${constantVariables.imageCommonUrl}slider08.webp`,
-        altText: "",
-        text: constantVariables.carouselCommonText,
-      },
-      {
-        id: 4,
-        type: "card",
-        imageUrl: `${constantVariables.imageCommonUrl}slider09.webp`,
-        altText: "",
-        text: constantVariables.carouselCommonText,
-      },
-      {
-        id: 5,
-        type: "card",
-        imageUrl: `${constantVariables.imageCommonUrl}slider10.webp`,
-        altText: "",
-        text: constantVariables.carouselCommonText,
-      },
-      {
-        id: 6,
-        type: "card",
-        imageUrl: `${constantVariables.imageCommonUrl}slider01.webp`,
-        altText: "",
-        text: constantVariables.carouselCommonText,
-      },
-      {
-        id: 7,
-        type: "card",
-        imageUrl: `${constantVariables.imageCommonUrl}slider02.webp`,
-        altText: "",
-        text: constantVariables.carouselCommonText,
-      },
-      {
-        id: 8,
-        type: "card",
-        imageUrl: `${constantVariables.imageCommonUrl}slider03.webp`,
-        altText: "",
-        text: constantVariables.carouselCommonText,
-      },
-      {
-        id: 9,
-        type: "card",
-        imageUrl: `${constantVariables.imageCommonUrl}slider04.webp`,
-        altText: "",
-        text: constantVariables.carouselCommonText,
-      },
-      {
-        id: 10,
-        type: "card",
-        imageUrl: `${constantVariables.imageCommonUrl}slider05.webp`,
-        altText: "",
-        text: constantVariables.carouselCommonText,
-      },
-    ],
+    carouselData: ((await fetchCategories()).data as Category[]).map(
+      (category) => {
+        return {
+          id: Number(category.CategoryId),
+          type: "card",
+          imageUrl: category.CategoryIcon,
+          altText: category.CategoryName,
+          text: category.CategoryName,
+        };
+      }
+    ),
   },
 };

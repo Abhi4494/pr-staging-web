@@ -7,6 +7,7 @@ import { Autoplay, FreeMode } from "swiper/modules";
 import React from "react";
 // import type { Swiper as SwiperType } from "swiper";
 import Image from "next/image";
+import ToolTip from "../../common/tooltips/v1/TooltipV1";
 
 type Props = {
   swiperClassName?: string;
@@ -14,13 +15,13 @@ type Props = {
     id: number;
     type: string;
     imageUrl: string;
-    altText:string;
+    altText: string;
     text: string;
   }[];
 };
 
 function CustomCarousel({ swiperClassName, carouselData }: Props) {
-//   console.log(carouselData,"");
+  //   console.log(carouselData,"");
 
   return (
     <>
@@ -46,7 +47,7 @@ function CustomCarousel({ swiperClassName, carouselData }: Props) {
             const {imageUrl, altText, text} = data;
             return (
               <SwiperSlide key={index} className="flex! justify-center">
-                <div className="text-white bg-white/10 rounded-lg p-2 space-y-2 h-full">
+                <div className="group text-white bg-white/10 rounded-lg p-2 space-y-2 h-full">
                   <div className="h-[150px]">
                     <Image
                       src={imageUrl}
@@ -56,8 +57,13 @@ function CustomCarousel({ swiperClassName, carouselData }: Props) {
                       className="w-full h-full object-cover transition duration-300"
                     />
                   </div>
-                  <div>
-                    <p className="text-gray-5">{text}</p>
+                  <div className="relative">
+                    <p className="text-gray-5 line-clamp-1">{text}</p>
+                    <ToolTip
+                      customClass="z-1"
+                      placement="top"
+                      label={`${text}`}
+                    />
                   </div>
                 </div>
               </SwiperSlide>
