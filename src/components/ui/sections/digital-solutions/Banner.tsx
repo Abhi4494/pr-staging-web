@@ -8,9 +8,11 @@ const Banner = () => {
         <div>
           <h1 className="stn-h1">Digital Solutions</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
-            Stay ahead of the competition with our comprehensive press releases.
-            Become our partner to change insightful analysis to actionable
-            strategic decision that drive business growth
+            Our Digital Solutions convert complex procurement and cost
+            intelligence into structured, usable digital formats. We build
+            always-on cost models, price trackers, and procurement dashboards
+            that help teams monitor inputs, benchmark suppliers, evaluate
+            scenarios, and support negotiations with confidence.
           </p>
         </div>
         <div>
