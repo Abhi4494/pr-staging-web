@@ -15,7 +15,7 @@ export const categoryCompassData = {
   bannerData: {
     h1text: "Category Compass",
     paraText:
-      "Stay ahead of the competition with our comprehensive press releases. Become our partner to change insightful analysis to actionable strategic decision that drive business growth",
+      "Stay ahead of the competition with data-driven category intelligence, partner with us to transform insights into actionable sourcing and negotiation strategies.",
     breadcrumbsList: [
       { name: "home", href: "/", isCurrent: false },
       { name: "Service", href:"/service", isCurrent: false },
@@ -49,7 +49,7 @@ export const categoryCompassData = {
         content: {
           h2text: "Category Insights",
           paraText:
-            "Leverage competitive intelligence to refine sourcing strategies, optimize costs, and stay ahead in procurement negotiations.",
+            "Stay ahead of market shifts with category-level views on demand, pricing, margins, and risk drivers across your key commodities.",
         },
       },
       {
@@ -59,7 +59,7 @@ export const categoryCompassData = {
         content: {
           h2text: "Should Cost Model",
           paraText:
-            "Assess supplier performance based on quality, reliability, and sustainability metrics to foster better partnerships.",
+            "Build AI-enabled Should cost models that break down raw materials, conversion costs, overheads, and margins so you canz benchmark supplier quotes and negotiate with data-backed confidence.",
         },
       },
       {
@@ -69,7 +69,7 @@ export const categoryCompassData = {
         content: {
           h2text: "Regulatory Landscape",
           paraText:
-            "Leverage competitive intelligence to refine sourcing strategies, optimize costs, and stay ahead in procurement negotiations.",
+            "Use forward-looking regulatory intelligence to anticipate disruptions, adjust sourcing strategies, and stay compliant in priority markets.",
         },
       },
       {
@@ -79,7 +79,7 @@ export const categoryCompassData = {
         content: {
           h2text: "Packaging Consulting",
           paraText:
-            "Develop comprehensive risk management frameworks to mitigate supply chain disruptions and ensure business continuity.",
+            "Optimise  packaging categories with insights on materials, formats, and suppliers to balance cost, performance, and sustainability.",
         },
       },
     ],
@@ -87,7 +87,7 @@ export const categoryCompassData = {
   IntroductionSectionData: {
     h2Text: "Introduction",
     paraText:
-      "Gain valuable insights with our customizable reports, tailored to your industry needs and designed to drive informed business decisions for optimal success",
+      "Unlock a structured view of your categories with customised analyses on prices, suppliers, and risk drivers, tailored to your industry's realities and decision cycles.",
     counters: [
       {
         id: 1,

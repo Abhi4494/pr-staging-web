@@ -9,7 +9,7 @@ export const CommodityCompassData = {
   bannerData: {
     h1text: "Commodity Compass",
     paraText:
-      "Stay ahead of the competition with our comprehensive press releases. Become our partner to change insightful analysis to actionable strategic decision that drive business growth",
+      "A dedicated hub for commodity price trends, macro drivers, and disruption alerts across energy, chemicals, Agri, metals, and packaging. Equip procurement teams with timely, research-backed signals to plan spend, hedge exposure, and negotiate from a position of strength.",
     breadcrumbsList: [
       { name: "home", href: "/", isCurrent: false },
       { name: "Service", href: "/service", isCurrent: false },
@@ -85,7 +85,7 @@ export const CommodityCompassData = {
         content: {
           h2text: "Inflation Forecasting",
           paraText:
-            "Leverage competitive intelligence to refine sourcing strategies, optimize costs, and stay ahead in procurement negotiations.",
+            "Use forward-looking indices and scenarios to plan budgets, time contracts, and protect margins in volatile markets.",
         },
       },
       {
@@ -95,7 +95,7 @@ export const CommodityCompassData = {
         content: {
           h2text: "Impact Assessment Reports",
           paraText:
-            "Leverage competitive intelligence to refine sourcing strategies, optimize costs, and stay ahead in procurement negotiations.",
+            "Use scenario-based impact reports to stress test budgets, reprioritize sourcing plans, and brief stakeholders with clear, data-backed actions.",
         },
       },
     ],
@@ -103,7 +103,7 @@ export const CommodityCompassData = {
   marketWeServeData: {
     h2Text: "Markets we covered",
     paraText:
-      "Gain valuable insights with our customizable reports, tailored to your industry needs and designed to drive informed business",
+      "Gain commodity intelligence across agriculture, food, chemicals, energy, metals, packaging, and other core industrial markets.",
     carouselData: [
       {
         id: 1,

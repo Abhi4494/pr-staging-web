@@ -76,9 +76,9 @@ function CommodityNewsletter({ fileUrl }: Props) {
               <h2 className="text-purple-1 stn-h2-v2">Commodity Newsletter</h2>
               <div className="space-y-2">
                 <p className="text-black-2">
-                  Leverage competitive intelligence to refine sourcing
-                  strategies, optimize costs, and stay ahead in procurement
-                  negotiations.
+                  Receive concise, research-backed updates on inflation trends,
+                  market dynamics, and key price moves across your priority
+                  commodities.
                 </p>
               </div>
               <div className="space-y-2">

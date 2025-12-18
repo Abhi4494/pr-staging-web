@@ -79,9 +79,9 @@ const Banner = (props: Props) => {
           </div>
 
           <p className="max-w-2xl leading-7 my-3 md:my-4">
-            A detailed collection of research-backed articles and updates
-            covering commodity pricing, production shifts, regulatory changes,
-            and broader market dynamics.{" "}
+            A regularly updated stream of market news and analytical articles
+            delivering insights into commodity pricing, price volatility,
+            regulatory shifts, and global market developments.
           </p>
           <div>
             {/* BreadCrumbs Component */}

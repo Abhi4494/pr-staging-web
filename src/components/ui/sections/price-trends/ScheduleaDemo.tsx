@@ -25,7 +25,7 @@ const ScheduleaDemo = ({ maxWidthClass = "max-w-6xl" }) => {
               <h2 className="stn-h2 text-purple-1 mb-4">Schedule A Demo</h2>
               <p className="text-[15px] md:text-[17px] 2xl:text-lg leading-relaxed">
                 Experience how Procurement Resource transforms raw material
-                price data into clear, decision ready intelligence. In a live
+                price data into clear, decision-ready intelligence. In a live
                 walkthrough, our experts will showcase interactive price charts,
                 forecasting tools, and cost insights for your key commodities,
                 tailored to your workflows.

@@ -75,7 +75,7 @@ export default function ProductList({ products, style }: Props) {
                           className="flex border-2 border-white bg-white/52 rounded-lg shadow-product-list p-2"
                         >
                           <Link
-                            href={`/${Url}`}
+                            href={`/cost-analysis/${Url}`}
                             className="flex items-center gap-2"
                           >
                             <Icon name="documentDesc" className="" />
