@@ -1,6 +1,7 @@
 import { MethodologyDescriptionData } from "../MethodologyData";
 import MCRDetailContent from "./mcr/MCRDetailContent";
 import PCRDetailContent from "./pcr/PCRDetailContent";
+import PriceTrendDetailContent from "./price-trends/PriceTrendDetailContent";
 
 interface Props {
   slug: string;
@@ -33,6 +34,13 @@ function MethodologyContent(props: Props) {
     return (
       <>
         <MCRDetailContent />
+      </>
+    );
+  }
+  if (slug === "price-trends") {
+    return (
+      <>
+        <PriceTrendDetailContent />
       </>
     );
   }

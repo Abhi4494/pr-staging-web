@@ -16,16 +16,24 @@ interface Props {
 }
 
 function MethodologyDetailContainer(props: Props) {
+  const { slug } = props;
 
-  const {slug} = props;
-
-  const h1Text = slug==="mcr"?"Descriptive Methodology for Plant Project Reports":slug==="pcr"?"Descriptive Methodology for Production Cost Reports":"Methodology";
+  const h1Text =
+    slug === "mcr"
+      ? "Descriptive Methodology for Plant Project Reports"
+      : slug === "pcr"
+      ? "Descriptive Methodology for Production Cost Reports"
+      : slug === "price-trends"
+      ? "Descriptive Methodology for Price Trends"
+      : "Methodology";
 
   return (
     <>
       <MethodologyDetailBanner {...props} h1Text={h1Text} />
       <section>
-        <div className="stn-pad-x my-[25px]">{<MethodologyContent {...props}/>}</div>
+        <div className="stn-pad-x my-[25px]">
+          {<MethodologyContent {...props} />}
+        </div>
       </section>
     </>
   );
