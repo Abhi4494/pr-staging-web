@@ -4,7 +4,7 @@ export const MethodologyCardsData = [
     image: "/methodology/price-trend.webp",
     title: "Price trends",
     description:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
+      "We collect real-time price data from verified sources, including manufacturers, traders, and importers. Our independent pricing model ensures accurate, unbiased assessments, with cross-verified and standardized data for clear trend analysis. We examine value chains and trade flows to explain price fluctuations and provide reliable forecasts to guide procurement decisions.",
     buttonLabel: "View More",
     link: "/methodology/price-trends",
   },
@@ -13,25 +13,25 @@ export const MethodologyCardsData = [
     image: "/methodology/procure360.webp",
     title: "Procure360",
     description:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
+      "We consolidate and analyze global trade data to provide clear, actionable insights into price trends, supplier performance, and market dynamics. By integrating data from multiple sources, we enable precise supplier benchmarking, identify new sourcing opportunities, and help you make informed procurement decisions tailored to your specific regional and market needs.",
     buttonLabel: "View More",
     link: "/methodology/procure360",
   },
   {
     id: 3,
     image: "/methodology/mcr.webp",
-    title: "Manufacture Plant Report",
+    title: "Manufacturing Plant Report",
     description:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
+      "We begin by defining project objectives and scoping key cost components across regions. Our team conducts extensive primary and secondary research, gathering insights on raw materials, utilities, equipment, and capital investments. Through process mapping and detailed cost modelling, we assess both variable and fixed costs, ensuring a comprehensive financial evaluation. The result is a data-driven report that provides a clear view of plant setup requirements, cost structure, and long-term viability, enabling informed decision-making.",
     buttonLabel: "View More",
     link: "/methodology/mcr",
   },
   {
     id: 4,
     image: "/methodology/mcr.webp",
-    title: "Procurement Resource",
+    title: "Production Cost Report",
     description:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
+      "We start by defining the scope and identifying key cost drivers within the production process. Our team combines primary research (such as supplier quotes and market insights) with secondary data on material trends, utilities, and labor costs. Using this data, we build detailed cost models, covering everything from raw materials to overheads. We then provide actionable insights and benchmarks that allow you to assess cost competitiveness, optimize sourcing strategies, and make more informed procurement decisions.",
     buttonLabel: "View More",
     link: "/methodology/procurement-resource",
   },
@@ -40,16 +40,16 @@ export const MethodologyCardsData = [
     image: "/methodology/mcr.webp",
     title: "Forecasting",
     description:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
+      "We begin by analyzing seasonality trends and the latest market drivers for your chosen commodities. Our team reviews multiple data sources, including industry reports, market developments, and price movements across regions. Using this data, we create detailed forecasts that align with market trends, providing you with accurate predictions to support informed sourcing and procurement decisions.",
     buttonLabel: "View More",
     link: "/methodology/forecasting",
   },
   {
     id: 6,
     image: "/methodology/sustainability.webp",
-    title: "Sustainability Page",
+    title: "Sustainability Page Tracker",
     description:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
+      "Through our sustainability tracker, we thoroughly analyze ESG initiatives by reviewing sustainability and ESG reports of various organizations across a multitude of industries. Our team evaluates their ESG metrics, comparing them against industry standards and best practices. By examining annual reports and tracking sustainability performance, we provide you with a clear view of how well their supply chain aligns with environmental, social, and governance goals, helping you make data-backed, responsible sourcing decisions.",
     buttonLabel: "View More",
     link: "/methodology/sustainability",
   },
@@ -58,7 +58,7 @@ export const MethodologyCardsData = [
     image: "/methodology/complexityreduction.webp",
     title: "Complexity Reduction",
     description:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
+      "The process begins with identifying inefficiencies across procurement and supply chain operations, including SKU structures, packaging formats, raw materials, and supplier performance. Key cost drivers and operational bottlenecks are analysed and visualised to highlight areas of complexity. These insights support simplified workflows, clearer decision-making, improved sourcing strategies, and sustained procurement efficiency gains.",
     buttonLabel: "View More",
     link: "/methodology/complexity-reduction",
   },
@@ -67,16 +67,16 @@ export const MethodologyCardsData = [
     image: "/methodology/digitalcostmodel.webp",
     title: "Digital Cost Model Page",
     description:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
+      "Dynamic, real-time digital cost models are built by integrating detailed cost components including raw materials, utilities, labour, and overheads. Historical data, market movements, and supplier inputs are combined to ensure continuously updated and accurate cost forecasting. These models support scenario analysis, evaluation of sourcing strategies, and informed decision-making to optimise procurement and control costs over time.",
     buttonLabel: "View More",
     link: "/methodology/digital-cost-model",
   },
   {
     id: 9,
     image: "/methodology/digitalcostmodel.webp",
-    title: "Packaging Consultancy",
+    title: "Sourcing Compass",
     description:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan.",
+      "Sourcing Compass provides a structured landed-cost evaluation by converting global price quotations across incoterms into comparable sourcing benchmarks. It captures duties, freight, inland logistics, port charges, taxes, and regional cost variations to identify true cost drivers. By mapping routes, origins, suppliers, and logistics layers, it enables accurate comparison of sourcing options and identification of the most cost-effective procurement locations.",
     buttonLabel: "View More",
     link: "/methodology/packaging-consultancy",
   },
