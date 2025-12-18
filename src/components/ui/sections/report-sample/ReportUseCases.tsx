@@ -7,6 +7,8 @@ import Icon from "@/components/svgs";
 
 type Props = {
   className?: string;
+  useCasesProps?: UseCase[];
+  h2Text?: string;
 };
 
 type UseCase = {
@@ -21,25 +23,25 @@ const useCases: UseCase[] = [
     icon: <Icon name="reportUseCaseAnalytics" />,
     title: "Multi-Regional Cost Analyses",
     description:
-      "Compare cross-border operational expenditures with standardized benchmarks for global expansion strategies.",
+      "Compare plant and operation costs across regions with a consistent layout for standardized benchmarks for global expansion frameworks.",
   },
   {
     icon: <Icon name="reportUseCaseStudy" />,
     title: "Feasibility Studies",
     description:
-      "Validate project viability using pre-modelled technical and financial parameters tailored to your industry.",
+      "Validate project viability with pre-built technical templates and financial assumptions calibrated to your industry.",
   },
   {
     icon: <Icon name="reportUseCaseInvestment" />,
     title: "Investment Analyses",
     description:
-      "Assess capital allocation scenarios with pre-integrated ROI frameworks and risk-weighted projections.",
+      "Prioritise projects with side-by-side capital, return, and risk metrics aligned to your internal investment thresholds.",
   },
   {
     icon: <Icon name="reportUseCaseEvaluations" />,
     title: "Techno-Economic Evaluations",
     description:
-      "Bridge engineering specs and financial outcomes with unified process-capacity-cost modelling.",
+      "Link process engineering data with fullchain economics to understand margins, breakeven points, and sensitivities.",
   },
 ];
 
@@ -53,7 +55,7 @@ function ReportUseCases({ className }: Props) {
         <div className="space-y-8">
           <div className="stn-pad-x">
             <h2 className="stn-h2 text-purple-1">
-              Our rigorous and tailored reports cover you on:
+              Our customized rigorous reports help you decide on:
             </h2>
           </div>
           <Image

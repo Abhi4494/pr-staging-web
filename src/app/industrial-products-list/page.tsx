@@ -179,8 +179,7 @@ function IndustrialProductsList() {
       >
         {" "}
         <p>
-          Find cost and feasibility reports for any product. For unlisted items,
-          our team can assist on request.
+          Find detailed production cost and feasibility reports for the listed products, and for unlisted products, our team can assist on request.
           <Link href={"#"} className="pl-2 text-blue-1 font-bold">
             Contact Us
           </Link>
