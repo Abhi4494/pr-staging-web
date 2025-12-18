@@ -7,15 +7,16 @@ import React from "react";
 // import OurMethodologyComp from "@/components/ui/sections/complexity-reduction/OurMethodologyComp";
 // import ComplexityFaq from "@/components/ui/sections/complexity-reduction/ComplexityFaq";
 // import CommonFaq from "@/components/ui/common/faqs";
+// import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
 import CaseStudyComplexity from "@/components/ui/sections/complexity-reduction/CaseStudyComplexity";
 import ScheduleaDemo from "@/components/ui/sections/complexity-reduction/ScheduleaDemo";
-import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
 import Banner from "@/components/ui/sections/spend-analytics/Banner";
 import AboutToolSection from "@/components/ui/sections/spend-analytics/AboutToolSection";
 import KeyFeatures from "@/components/ui/sections/spend-analytics/KeyFeatures";
 import OurMethodologySpend from "@/components/ui/sections/spend-analytics/OurMethodologySpend";
 import AchieveSection from "@/components/ui/sections/spend-analytics/AchieveSection";
 import SpendFaq from "@/components/ui/sections/spend-analytics/SpendFaqs";
+import StaticTestimonial from "@/components/ui/common/testimonials/StaticTestimonials";
 
 const contentData = {
   title: "Case Studies",
@@ -71,6 +72,36 @@ const contentData = {
   ],
 };
 
+const testimonials = [
+  {
+    id: 1,
+    name: "Procurement Director",
+    role: "FMCG Company",
+    image: "/homepage/testimonial_generic.webp",
+    date: "15 January 2025",
+    message:
+      "Our spend data was scattered across systems, making reporting slow and incomplete. With the Spend Analytics Tool, we gained a single source of truth, cut unmanaged spend by 20%, and identified savings worth 10% of our indirect spend. It has transformed supplier negotiations for us.",
+  },
+  {
+    id: 2,
+    name: "CFO",
+    role: "Global Manufacturing Firm",
+    image: "/homepage/testimonial_generic.webp",
+    date: "22 February 2025",
+    message:
+      "Earlier, spend reporting took weeks and was unreliable. Now we have real-time visibility, accurate supplier data, and faster forecasting. We reduced reporting time to days and unlocked 15% savings in indirect categories.",
+  },
+  {
+    id: 3,
+    name: "Head of Strategic Sourcing",
+    role: "Consumer Goods Company",
+    image: "/homepage/testimonial_generic.webp",
+    date: "30 March 2025",
+    message:
+      "We lacked clarity on supplier performance and overlaps. The tool helped us consolidate vendors, improve compliance, and strengthen negotiations. Today, we focus on high-value suppliers while reducing risk and cost.",
+  },
+];
+
 const SpendAnalytics = () => {
   return (
     <div className="">
@@ -83,7 +114,8 @@ const SpendAnalytics = () => {
       <CaseStudyComplexity content={contentData} />
       <ScheduleaDemo />
       <OurMethodologySpend />
-      <ComplexityTestimonial />
+      {/* <ComplexityTestimonial /> */}
+      <StaticTestimonial testimonials={testimonials} />
       <SpendFaq />
     </div>
   );
