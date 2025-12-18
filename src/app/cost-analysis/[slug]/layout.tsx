@@ -60,13 +60,15 @@ export default async function Layout({
     reportDetail: Record<string, unknown>;
   };
 
+  const { seoData, reportDetail } = response;
+
   const pricingBody = {
     price_type: "PCR", //Pass "PCR" or "MRR"
+    ClusterId: reportDetail.cid as string,
   };
 
   const pricingDetails = await fetchPostPricingDetails(pricingBody);
 
-  const { seoData, reportDetail } = response;
   if (false) console.log(seoData, "seoData");
   const navTabsList = [
     {

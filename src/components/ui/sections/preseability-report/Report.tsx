@@ -69,10 +69,9 @@ function Report({ productName, faqs, reportList }: props) {
       url: report.Url,
       details: report.details,
       price: {
-        old: Number(report.discount_percent) ? Number(report.price) : undefined,
-        current: Number(report.discount_percent)
-          ? (Number(report.price) * Number(report.discount_percent)) / 100
-          : Number(report.price),
+        strikeprice:Number(report.StrikePrice),
+        discount: Number(report.discount_percent),
+        current: Number(report.price),
       },
       tag: "Basic Report From",
     })) || [];
@@ -124,13 +123,13 @@ function Report({ productName, faqs, reportList }: props) {
                             {report.tag}
                           </span>
                           <div className="">
-                            {report.price.old && (
+                            {report.price.strikeprice && (
                               <span className="line-through text-trend-down mr-1">
-                                {Number(report.price.old).toFixed(2)}
+                                ${Number(report.price.strikeprice).toFixed(2)}
                               </span>
                             )}
                             <span className="text-black-1">
-                              {report.price.current
+                              ${report.price.current
                                 ? report.price.current.toFixed(2)
                                 : "price not available"}
                             </span>

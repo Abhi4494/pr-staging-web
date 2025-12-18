@@ -95,6 +95,7 @@ export async function fetchPostProductReportSummary(
 
     const {
       PCReportID: id,
+      ClusterId:cid,
       CategoryID: Industry,
       CountryID: countryId,
       Quater: quarter,
@@ -118,6 +119,7 @@ export async function fetchPostProductReportSummary(
     return {
       reportDetail: {
         id,
+        cid,
         Industry,
         countryId,
         quarter,
