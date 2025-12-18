@@ -123,7 +123,7 @@ function Report({ productName, faqs, reportList }: props) {
                             {report.tag}
                           </span>
                           <div className="">
-                            {report.price.strikeprice && (
+                            {!!report.price.strikeprice && (
                               <span className="line-through text-trend-down mr-1">
                                 ${Number(report.price.strikeprice).toFixed(2)}
                               </span>
