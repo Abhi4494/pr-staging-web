@@ -4,42 +4,41 @@ import Image from "next/image";
 // import { Disc } from "lucide-react";
 
 const OperationDash = () => {
-
   const list = [
     {
       id: 1,
-      title: "Export Multiple Products",
-      desc: "Standardised format and size variants",
+      title: "Full Cost Breakdown",
+      desc: "Clear visibility across all cost components",
     },
     {
       id: 2,
-      title: "Access Global Data",
-      desc: "Standardised format and size variants",
+      title: "Historical Cost Progression",
+      desc: "Track cost movements over time",
     },
     {
       id: 3,
-      title: "Industry Approved Grades",
-      desc: "Standardised format and size variants",
+      title: "Sensitivity & Scenario Analysis",
+      desc: "Test assumptions and cost drivers",
     },
     {
       id: 4,
-      title: "Multiple Time Periods",
-      desc: "Standardised format and size variants",
+      title: "Editable Simulator",
+      desc: "Adjust inputs and recalculate instantly",
     },
     {
       id: 5,
-      title: "Editable Stimulator",
-      desc: "Standardised format and size variants",
+      title: "Multi-Product & Process View",
+      desc: "Compare products, grades, routes",
     },
     {
       id: 6,
-      title: "Refresh",
-      desc: "Standardised format and size variants",
+      title: "Global Cost Benchmarks",
+      desc: "Evaluate costs across regions",
     },
     {
       id: 7,
-      title: "Various Process",
-      desc: "Standardised format and size variants",
+      title: "Digital Repository & Version Control",
+      desc: "Centralized, auditable cost models",
     },
   ];
 
@@ -48,10 +47,10 @@ const OperationDash = () => {
       <h2 className="text-xl md:text-2xl stn-h2 text-center text-purple-1 font-normal mb-4 md:mb-12">
         {" "}
         <span className="font-normal bg-purple-1 px-2 py-1 mr-2 text-white">
-          Transform your operations
+          Bring clarity to production costs
         </span>
-        with our tool—helping you optimize costs, streamline processes, and
-        achieve up to 3X savings
+        — compare scenarios, validate suppliers, and drive stronger cost
+        decisions with one unified digital model.
       </h2>
       <div className="relative">
         <ul className="list-disc sm:pl-9 px-4 relative w-full md:w-fit text-white z-3 divide-y-1 divide-white py-6 sm:py-16">

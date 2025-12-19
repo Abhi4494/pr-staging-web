@@ -18,6 +18,7 @@ type ContentType = {
       header: string;
       subDescription?: string;
       description: string[];
+      desClass?:string;
       image: string;
       buttonText: string;
       icon?: React.ElementType;
@@ -93,7 +94,7 @@ const CaseStudyComplexity = ({ className, content }: Props) => {
                   activeTab.content.description.map((para, idx) => (
                     <p
                       key={idx}
-                      className="leading-8 text-base md:text-[17px] 2xl:text-lg mb-3"
+                      className={`leading-8 text-base md:text-[17px] 2xl:text-lg mb-3 ${activeTab.content.desClass || ""}`}
                       dangerouslySetInnerHTML={{__html: para}}
                     >
                       {/* {para} */}

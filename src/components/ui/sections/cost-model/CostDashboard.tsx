@@ -17,17 +17,17 @@ const CostDashboard = () => {
               </div>
 
               <span className="mb-1 text-xl md:text-3xl font-semibold text-black-1">
-                Uses Of Our Dashboard
+                What Procurement Teams Gain
               </span>
             </div>
             <ul className="mt-2 space-y-4">
               {[
-                "Keep your customers in the loop with live chat",
-                "Embed help articles right on your website",
-                "Customers never have to leave the page",
-                "Users enjoy a seamless shopping experience.",
-                "Enhanced navigation keeps customers engaged.",
-                "Quick access to support improves satisfaction.",
+                "Transparent, production-grade should-cost models for priority categories",
+                "Stronger negotiation positions with defensible cost breakdowns",
+                "Faster pricing decisions when markets move",
+                "Shared view of costs across procurement, finance, operations, and leadership",
+                "A living cost repository instead of scattered spreadsheets and email threads",
+                // "Quick access to support improves satisfaction.",
               ].map((text, i) => (
                 <li key={i} className="flex items-start gap-2">
                   <Check className="mt-0.5 cost-bg p-1 rounded-full flex items-center justify-center text-purple-1 w-6 h-6 flex-shrink-0" />

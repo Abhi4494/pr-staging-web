@@ -14,8 +14,8 @@ function CategoryCompassPageContainer() {
     <div className="bg-gray-1 space-y-[50px]">
       <Banner {...bannerData} />
       <CategoryList {...CategoryListData} />
-      <Introduction {...IntroductionSectionData}/>
       <IndustriesWeServe {...IndustriesWeServeData} />
+      <Introduction {...IntroductionSectionData}/>
     </div>
     </>
   );

@@ -4,22 +4,20 @@ import Link from "next/link";
 
 import {
   //  Play, Pause,
-   ArrowUpRight } from "lucide-react";
+  ArrowUpRight,
+} from "lucide-react";
 // import { useEffect, useRef, useState } from "react";
 
 const AboutOurTool = () => {
-
   return (
     <section>
       <div className="stn-pad-x text-center cost-new pt-10 md:pt-16">
         <h2 className="stn-h2 text-purple-1  mb-4">About Our Tool</h2>
         <p className="text-black-2  text-base md:text-lg leading-relaxed mb-6 md:mb-10">
-          Our Complexity Tool is a powerful analytics solution designed to help
-          organizations uncover hidden inefficiencies across products,
-          packaging, raw materials, and suppliers. Built on a foundation of
-          real-world business cases, the tool visualizes complexity drivers,
-          quantifies their impact, and highlights actionable opportunities for
-          simplification and cost reduction
+          The Digital Cost Model offers a clear view of how supplier prices are
+          built, converting engineering and financial inputs into interactive
+          cost breakdowns. It supports should-cost analysis, scenario
+          comparison, and stronger negotiation decisions.
         </p>
         <div className="flex justify-center items-center leading-relaxed mb-6 md:mb-10">
           <Link href="/schedule-demo" className="w-fit cost-new-btn-v2">

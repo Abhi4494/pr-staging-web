@@ -16,7 +16,7 @@ type Props = {
 function Introduction({ h2Text, paraText, counters }: Props) {
   return (
     <section>
-      <div className="stn-pad-x space-y-4">
+      <div className="stn-pad-x space-y-4 mb-[50px]">
         <div>
           <h2 className="stn-h2 text-purple-1">{h2Text}</h2>
           <p className="text-black-2">{paraText}</p>
