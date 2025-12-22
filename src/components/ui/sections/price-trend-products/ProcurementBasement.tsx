@@ -69,8 +69,8 @@ export default ProcurementBasement;
 
 const content = {
   navs: [
-    { id: 1, label: "Historical Price Trends", isActive: true, href: "#" },
-    { id: 2, label: "Analysis Covered", isActive: false, href: "#" },
+    { id: 1, label: "Historical Price Trends", isActive: false, href: "#" },
+    { id: 2, label: "Analysis Covered", isActive: true, href: "#" },
     { id: 3, label: "Region Covered", isActive: false, href: "#" },
   ],
 };
