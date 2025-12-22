@@ -54,6 +54,12 @@ const anchorTitles = [
     url: "#",
     show: false,
   },
+  {
+    id: 7,
+    label: "Digital Cost Model",
+    url: "/cost-model",
+    show: true,
+  },
 ];
 
 function AnchorGroup() {
@@ -114,18 +120,18 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
       document.body.style.position = "";
       document.body.style.overflowY = "";
     }
-    
+
     return () => {
       document.body.style.position = ""; // Cleanup when the component unmounts
       document.body.style.overflowY = "";
     };
   }, [isOpen, searchTerm, searchResults]);
 
-  const debounceResults = useDebounce(async () => {
+  const debounceResults = useDebounce(async (value: string) => {
     setLoading(true);
     setErrorMsg(""); // Reset error message before fetching
     const apiBody = {
-      search_text: searchTerm,
+      search_text: value,
     };
     const apiParams = {};
     const controller = new AbortController();
@@ -254,9 +260,9 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             placeholder="Search for reports, news & articles"
             className="md:pl-6 pl-2 w-full focus:outline-none"
             onChange={(e) => {
-              setSearchTerm(e.target.value);
-              setLoading(true);
-              debounceResults();
+              const value = e.target.value;
+              setSearchTerm(value);
+              debounceResults(value);
             }}
             value={searchTerm}
           />

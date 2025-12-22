@@ -148,6 +148,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
                     // className="object-contain"
                     defaultClassName="flex justify-center items-center h-[60px]"
                     defaultImageClassName="w-full h-full object-contain"
+                    customClassName="invert sepia saturate-[700%] hue-rotate-[235deg] brightness-[90%]"
                   />
                 </div>
               </SwiperSlide>
