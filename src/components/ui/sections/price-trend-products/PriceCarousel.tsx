@@ -95,12 +95,20 @@ export default PriceCarousel;
 const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   const { clientLogos, testimonials } = usePriceTrendProduct();
 
+  const style = {
+    background:
+      "var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2C0065 97.83%))",
+  };
+
   return (
     <div className="main-swiper space-y-8 sticky top-0">
       {clientLogos && clientLogos.length > 0 && (
-        <div className="bg-white h-fit border rounded-lg  p-2 md:p-4 border-gray-4">
+        <div
+          style={style}
+          className="bg-white h-fit border rounded-xl  p-2 md:p-4 border-gray-4"
+        >
           <div className="flex items-center justify-between w-full mb-4">
-            <h3 className="text-2xl md:text-3xl  font-light text-purple-1">
+            <h3 className="text-2xl md:text-3xl  font-light text-white">
               Our Clients
             </h3>
             {/* Custom Pagination */}
@@ -148,7 +156,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
                     // className="object-contain"
                     defaultClassName="flex justify-center items-center h-[60px]"
                     defaultImageClassName="w-full h-full object-contain"
-                    customClassName="invert sepia saturate-[700%] hue-rotate-[235deg] brightness-[90%]"
+                    customClassName="sepia saturate-[700%] hue-rotate-[235deg] brightness-[90%]"
                   />
                 </div>
               </SwiperSlide>
@@ -221,7 +229,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
 
           <div className="flex items-center justify-center w-full mt-4">
             <div className="w-[40%] sm:w-[50%] md:w-[45%] lg:w-[50%] 2xl:w-[60%]">
-              <div className="custom-pagination-new-caro-2 flex items-center justify-center space-x-2 bg-new-bor rounded-full" />
+              <div className="custom-pagination-new-caro-2 flex items-center justify-center space-x-2 rounded-full" />
             </div>
           </div>
         </div>
