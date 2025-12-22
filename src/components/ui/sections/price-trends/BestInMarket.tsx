@@ -13,7 +13,8 @@ const swiperSlides = [
   { title: "Custom-Built for Procurement" },
 ];
 
-const backDrop = "before:absolute before:z-0 before:inset-0 before:backdrop-brightness-50 before:rounded-xl";
+const backDrop =
+  "before:absolute before:z-0 before:inset-0 before:backdrop-brightness-50 before:rounded-xl";
 
 const BestInMarket = () => {
   return (
@@ -36,8 +37,8 @@ const BestInMarket = () => {
           >
             {swiperSlides.map((item, idx) => (
               <SwiperSlide key={idx}>
-                <div className="w-full  flex items-center justify-start p-6 md:p-6">
-                  <h2 className="text-white stn-h2 font-semibold max-w-[370px] leading-tight">
+                <div className="w-full flex items-center justify-start p-6 md:p-6">
+                  <h2 className="text-white stn-h2 font-semibold leading-tight">
                     {item.title}
                   </h2>
                 </div>
@@ -53,28 +54,40 @@ const BestInMarket = () => {
         <div className="price-trends-gradient-best-in-market rounded-xl p-6 text-white flex flex-col justify-center ">
           <p className="text-2xl font-medium mb-2">Sharp, Strategic Insights</p>
           <p className="">
-            Know what&apos;s driving prices and where markets are headed  
+            Know what&apos;s driving prices and where markets are headed
           </p>
         </div>
 
         {/* BOTTOM BLOCK GRID */}
         <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Card 1 - Latest Tech */}
-          <div className={`relative rounded-xl min-h-80  bg-[url('/price-trends/latest.webp')] bg-cover bg-bottom-right  text-white p-6 ${backDrop}`}>
-            <p className="text-2xl font-medium mb-2 relative z-1">Procurement-Ready Tools</p>
-            <p className="mb-4 relative z-1">
+          <div
+            className={`relative rounded-xl min-h-80  bg-[url('/price-trends/latest.webp')] bg-cover bg-bottom-right  text-white p-6 ${backDrop}`}
+          >
+            <p className="text-2xl font-medium mb-2 relative z-1">
+              Procurement-Ready Tools
+            </p>
+            <p className="text-lg mb-4 relative z-1 xl:w-1/2 max-sm:min-[375px]:w-1/2">
               Built for sourcing teams — with customization, multi-currency
               views, and expert support.
             </p>
           </div>
 
           {/* Card 2 - Chart/Graph */}
-          <div className="rounded-xl  min-h-80 bg-[url('/price-trends/dashbaord.webp')] relative  bg-cover bg-center p-6"></div>
+          <div className="rounded-xl min-h-80 bg-[url('/price-trends/dashbaord.webp')] relative  bg-cover bg-center p-6"></div>
 
           {/* Card 3 - Stats */}
-          <div className={`relative min-h-80 bg-[url('/price-trends/accurate.webp')]  bg-cover bg-bottom-right rounded-xl text-white p-6 ${backDrop}`}>
-            <p className="text-2xl font-medium mb-2 relative z-1">Verified Stats</p>
-            <p className="mb-4 relative z-1">Sourced from manufacturers, traders, on the ground, and validated by analysts.</p>
+          <div
+            className={`relative min-h-80 bg-[url('/price-trends/accurate.webp')]  bg-cover bg-bottom-right rounded-xl text-white p-6 ${backDrop}`}
+          >
+            <p className="text-2xl font-medium mb-2 relative z-1">
+              Verified Stats
+            </p>
+            <p className="text-lg mb-4 relative z-1 xl:w-1/2 max-sm:min-[375px]:w-3/4">
+              Sourced directly from manufacturers, traders, and on-ground market
+              participants, then validated by analysts for accuracy and
+              consistency.
+            </p>
           </div>
         </div>
       </div>
