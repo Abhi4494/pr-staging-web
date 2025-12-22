@@ -16,6 +16,7 @@ export interface ApiData {
 
 // cost_report & PriceTrends share the same shape
 export interface CostReportItem {
+  id:string;
   name: string;
   ProductID: string;
   Name: string;
@@ -26,6 +27,7 @@ export type PriceTrendItem = CostReportItem;
 
 // Reports have a slightly different structure
 export interface ReportItem {
+  id:string;
   name: string;
   PCReportID: string;
   Name: string;
@@ -35,6 +37,7 @@ export interface ReportItem {
 
 // IndustryReports have Title and ShortTitle instead
 export interface IndustryReportItem {
+  id:string;
   name: string;
   ReportId: string;
   Title: string;
@@ -44,6 +47,7 @@ export interface IndustryReportItem {
 
 // NewsArticlesList
 export interface NewsArticleItem {
+  id:string;
   name: string;
   ArticleID: string;
   Title: string;

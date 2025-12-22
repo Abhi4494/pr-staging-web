@@ -56,8 +56,8 @@ const anchorTitles = [
   },
   {
     id: 7,
-    label: "Digital Cost Model",
-    url: "/cost-model",
+    label: "Digital Tool",
+    url: "/digital-solutions",
     show: true,
   },
 ];
@@ -146,6 +146,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
     try {
       const response = await fetchWebSearch(apiBody, apiParams, signal);
       if (response && response.statusCode === 200 && response.data) {
+        setErrorMsg("");
         const results: ApiData = response.data;
         const {
           cost_report: costReport = [],
@@ -161,6 +162,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             title: "PCR Products",
             data: (costReport ?? []).map((data: CostReportItem) => ({
               ...data,
+              id:data.ProductID,
               name: data.Name,
             })),
             prefix: "production-cost-report-store",
@@ -170,6 +172,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             title: "PCR Reports",
             data: (reports ?? []).map((data: ReportItem) => ({
               ...data,
+              id:data.PCReportID,
               name: data.Name,
             })),
             prefix: "cost-analysis",
@@ -179,6 +182,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             title: "MCR",
             data: (indReports ?? []).map((data: IndustryReportItem) => ({
               ...data,
+              id:data.ReportId,
               name: data.Title,
             })),
             prefix: "reports",
@@ -188,6 +192,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             title: "Price Trends",
             data: (priceTrend ?? []).map((data: PriceTrendItem) => ({
               ...data,
+              id:data.ProductID,
               name: data.Name,
             })),
             prefix: "resource-center",
@@ -207,6 +212,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             title: "News & Articles",
             data: (newsArticles ?? []).map((data: NewsArticleItem) => ({
               ...data,
+              id:data.ArticleID,
               name: data.Title,
             })),
             prefix: "news-and-articles",
@@ -225,7 +231,6 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
         (err as { name?: string }).name !== "AbortError"
       ) {
         console.error("Error fetching search results:", err);
-        setLoading(false);
         setErrorMsg("An error occurred while fetching the data.");
       }
     } finally {
@@ -309,7 +314,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
                     ) : (
                       result.data.map((item) => (
                         <li
-                          key={item.name}
+                          key={item.id}
                           className="text-purple-1 text-sm hover:text-purple-2 cursor-pointer"
                         >
                           <Link href={`/${result.prefix}/${item.Url}`}>
