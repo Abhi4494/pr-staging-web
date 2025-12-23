@@ -215,7 +215,7 @@ const ProductSearch = () => {
           </div>
 
           <Link
-            href={"/industrial-products-covered"}
+            href={"/products/industrial-products-covered"}
             className="flex items-center justify-center w-full sm:w-[250px] h-[58px] border border-indigo-400 text-indigo-700 rounded-xl hover:bg-indigo-50 transition"
           >
             {/* View All Reports */}

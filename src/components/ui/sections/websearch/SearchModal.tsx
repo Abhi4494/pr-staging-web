@@ -21,7 +21,7 @@ const anchorTitles = [
   {
     id: 1,
     label: "PCR Products",
-    url: "/industrial-products-covered",
+    url: "/products/industrial-products-covered",
     show: true,
   },
   {

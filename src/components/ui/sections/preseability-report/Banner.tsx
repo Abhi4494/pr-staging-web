@@ -25,7 +25,7 @@ function PreseabilityReportBanner({ productName }: props) {
                 1,1-Difluoroethane production, 1,1-Difl...
               </p> */}
               <Link
-                href="/industrial-products-covered"
+                href="/products/industrial-products-covered"
                 className="py-3 px-5 relative z-50 font-light text-white inline-block mb-6 bg-white/16 hover:bg-white hover:text-black border border-white rounded-xl"
                 >
                 View All Reports
