@@ -151,7 +151,7 @@ const ProductSearch = () => {
                 }}
               />
               <Link
-                href={`/pcrsearch/${searchTerm}`}
+                href={`/search/${searchTerm}`}
                 className={`${
                   searchTerm.length >= 3
                     ? ""

@@ -27,7 +27,7 @@ const anchorTitles = [
   {
     id: 2,
     label: "PCR Reports",
-    url: "/pcrsearch",
+    url: "/cost-analysis",
     show: true,
   },
   {
