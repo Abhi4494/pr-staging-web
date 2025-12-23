@@ -7,7 +7,7 @@ export async function GET(req: Request) {
   const temp = new URL(req.url);
 
   const { pathname } = temp;
-  console.log(pathname, "sdfvd");
+  // console.log(pathname, "sdfvd");
 
   try {
     if (pathname.split(".").at(-1) !== "xml") {

@@ -1,7 +1,7 @@
 import React from "react";
 // import { useSearch } from "../../common/new_context_providers/SearchContext";
 import PCRReport from "./PCRReportListItem";
-import Link from "next/link";
+// import Link from "next/link";
 
 export type PCRReportListType = {
   id: number;
@@ -40,15 +40,15 @@ function PCRReportList({reportsList}:Props) {
           {(reportsList??[]).map((report, index, arr) => {
             const lastItem = arr.length - 1;
             return (
-              <Link
-                href={`/cost-analysis/${report.url}`}
+              <div
+                // href={`/cost-analysis/${report.url}`}
                 key={index}
                 className={`${
                   lastItem !== index ? "border-b border-gray-4" : ""
                 } block p-[32px_12px]`}
               >
                 <PCRReport report = {report} />
-              </Link>
+              </div>
             );
           })}
         </div>
