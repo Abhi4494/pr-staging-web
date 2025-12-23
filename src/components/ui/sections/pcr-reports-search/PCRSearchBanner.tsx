@@ -9,7 +9,7 @@ function PCRSearchBanner() {
   return (
     <>
       <Banner
-      sectionClassName={"pr-gradient-1 text-white mb-0"}
+        sectionClassName={"pr-gradient-1 text-white mb-0"}
         defaultPadding={false}
         h1text="Reports"
         breadcrumbsList={breadcrumbsList}
