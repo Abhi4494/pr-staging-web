@@ -6,6 +6,7 @@ import { fetchPostReportList } from "@/lib/pcr/api";
 import { API_PCR_Reports_List_TYPE } from "@/types";
 import CustomPagination from "../../common/CustomPagination";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
+import CustomLoader from "../../common/loader/LoaderV5";
 
 type Props = {
   slug: string;
@@ -102,10 +103,11 @@ function PCRReportsContainer({ slug }: Props) {
         "name" in error &&
         (error as { name?: string }).name !== "AbortError"
       ) {
-        return
+        return;
       }
       setMessage("Error Loading Reports!!! Please Try Again");
       setIsLoading(false);
+      setTotalPages(0);
       console.error("Failed to fetch report list:", error);
     }
   }
@@ -124,6 +126,7 @@ function PCRReportsContainer({ slug }: Props) {
       return;
     // Set loading state before making the API call
     setIsLoading(true);
+    setTotalPages(0);
     // Call the async function
     timeoutRef.current = setTimeout(() => {
       loadReportList(searchTerm, 1, pageSize);
@@ -147,33 +150,39 @@ function PCRReportsContainer({ slug }: Props) {
     <>
       <ReportSearch />
       {isLoading ? (
-        <div className="stn-pad-x py-6 text-center m-[100px_0_100px]">Loading Reports...</div>
+        <div className="stn-pad-x py-6 text-center flex items-center justify-center m-[100px_0_100px]">
+          <CustomLoader />
+        </div>
       ) : pcrReportList && pcrReportList.length > 0 ? (
         <>
           <PCRReportList reportsList={pcrReportList} />
-          <div className="flex justify-center mt-5 mb-[50px]">
-            <CustomPagination
-              page={page ?? 1}
-              pageSize={pageSize ?? DEFAULT_PAGE_SIZE}
-              totalPages={totalPages ?? 1}
-              onPageChange={(newPage) => {
-                setIsLoading(true);
-                setPage(newPage);
-              }}
-              onPageSizeChange={(newSize) => {
-                setIsLoading(true);
-                setPageSize(newSize);
-                setPage(1);
-              }}
-            />
-          </div>
         </>
       ) : message === "" ? (
         <div className="m-[100px_0_100px] flex justify-center">
           <NoSearchResults />
         </div>
       ) : (
-        <div className="stn-pad-x m-[100px_0_100px] py-6 text-center text-red-500">{message}</div>
+        <div className="stn-pad-x m-[100px_0_100px] py-6 text-center text-red-500">
+          {message}
+        </div>
+      )}
+      {totalPages !== 0 && (
+        <div className="flex justify-center mt-5 mb-[50px]">
+          <CustomPagination
+            page={page ?? 1}
+            pageSize={pageSize ?? DEFAULT_PAGE_SIZE}
+            totalPages={totalPages ?? 1}
+            onPageChange={(newPage) => {
+              setIsLoading(true);
+              setPage(newPage);
+            }}
+            onPageSizeChange={(newSize) => {
+              setIsLoading(true);
+              setPageSize(newSize);
+              setPage(1);
+            }}
+          />
+        </div>
       )}
     </>
   );
