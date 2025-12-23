@@ -51,7 +51,7 @@ function NewsArticleDetailContainer(props: Props) {
                   <div className="position relative overflow-hidden">
                     <ImageComp
                       //   src={DUMMYARTICLEDETAIL.mainImage}
-                      src={props.BannerImage + "dj"}
+                      src={props.BannerImage}
                       width={500}
                       height={500}
                       alt="Blog Detail Image"
