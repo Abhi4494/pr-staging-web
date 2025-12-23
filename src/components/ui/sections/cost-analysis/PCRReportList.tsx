@@ -11,18 +11,31 @@ export type PCRReportListType = {
   date: string;
   tags: string[];
 };
+export type CostAnalysisReportListType = {
+  id: number;
+  name: string;
+  description: string;
+  url: string;
+  quater: string;
+  date?: string;
+  tags: {name:string, url:string}[];
+  country:{name:string};
+  price: string;
+  strikePrice:string;
+  discount: string;
+};
 
 type Props = {
-  reportsList: PCRReportListType[];
+  reportsList: CostAnalysisReportListType[];
 }
 
 function PCRReportList({reportsList}:Props) {
   // const { searchTerm } = useSearch();
-  console.log(reportsList,"ff")
+  // console.log(reportsList,"ff")
 
   return (
     <>
-      <section className="mb-0">
+      <section className="mb-0 mt-5">
         <div className="bg-white stn-pad-x">
           {(reportsList??[]).map((report, index, arr) => {
             const lastItem = arr.length - 1;

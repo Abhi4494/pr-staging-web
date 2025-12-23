@@ -197,6 +197,10 @@ export type API_PCR_Reports_List_TYPE = {
   Quater: string;
   price: string;
   discount_percent: string;
+  ClusterId: "1";
+  StrikePrice: "0.00";
+  category_data: { CategoryName: string; Url: string };
+  country_data: { CountryName: string };
 };
 
 export type API_MCR_Reports_List_TYPE = {

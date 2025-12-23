@@ -1,6 +1,6 @@
 import React from "react";
 import { useSearch } from "../../common/new_context_providers/SearchContext";
-import PCRReportList, { PCRReportListType } from "./PCRReportList";
+import PCRReportList, { CostAnalysisReportListType } from "./PCRReportList";
 import ReportSearch from "./ReportSearch";
 import { fetchPostReportList } from "@/lib/pcr/api";
 import { API_PCR_Reports_List_TYPE } from "@/types";
@@ -18,9 +18,9 @@ function CostAnalysisContainer({ slug = "" }: Props) {
   const { searchTerm, handleStringSearchChange } = useSearch();
   const [isLoading, setIsLoading] = React.useState(true);
   const [message, setMessage] = React.useState("");
-  const [pcrReportList, setPCRReportList] = React.useState<PCRReportListType[]>(
-    []
-  );
+  const [pcrReportList, setPCRReportList] = React.useState<
+    CostAnalysisReportListType[]
+  >([]);
   const [page, setPage] = React.useState(1);
   const [pageSize, setPageSize] = React.useState(DEFAULT_PAGE_SIZE);
   const [totalPages, setTotalPages] = React.useState(0);
@@ -73,21 +73,31 @@ function CostAnalysisContainer({ slug = "" }: Props) {
       // Map and modify the fetched data
       const modifiedReportListData = (data as API_PCR_Reports_List_TYPE[]).map(
         (d: API_PCR_Reports_List_TYPE) => {
-          const formattedDate = new Date("16-09-2023").toLocaleDateString(
-            "en-US",
-            {
-              year: "numeric",
-              month: "short",
-              day: "numeric",
-            }
-          );
+          // const formattedDate = new Date("16-09-2023").toLocaleDateString(
+          //   "en-US",
+          //   {
+          //     year: "numeric",
+          //     month: "short",
+          //     day: "numeric",
+          //   }
+          // );
           return {
             id: d.PCReportID,
             name: d.ShortName,
             description: d.ShortDescription,
             url: d.Url,
-            tags: ["agriculture", "chemical"],
-            date: formattedDate,
+            tags: [
+              {
+                name: d.category_data.CategoryName,
+                url: d.category_data.Url,
+              },
+            ],
+            country: { name: d.country_data.CountryName },
+            quater: d.Quater,
+            price: d.price,
+            strikePrice: d.StrikePrice,
+            discount: d.discount_percent,
+            // date: formattedDate,
           };
         }
       );
