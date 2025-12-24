@@ -16,7 +16,7 @@ export interface ApiData {
 
 // cost_report & PriceTrends share the same shape
 export interface CostReportItem {
-  id:string;
+  id: string;
   name: string;
   ProductID: string;
   Name: string;
@@ -27,7 +27,7 @@ export type PriceTrendItem = CostReportItem;
 
 // Reports have a slightly different structure
 export interface ReportItem {
-  id:string;
+  id: string;
   name: string;
   PCReportID: string;
   Name: string;
@@ -37,7 +37,7 @@ export interface ReportItem {
 
 // IndustryReports have Title and ShortTitle instead
 export interface IndustryReportItem {
-  id:string;
+  id: string;
   name: string;
   ReportId: string;
   Title: string;
@@ -47,7 +47,7 @@ export interface IndustryReportItem {
 
 // NewsArticlesList
 export interface NewsArticleItem {
-  id:string;
+  id: string;
   name: string;
   ArticleID: string;
   Title: string;
@@ -388,7 +388,7 @@ export interface BuyPcrReport {
   PCReportID: string;
   Name: string;
   ShortName: string;
-  ShortDescription:string;
+  ShortDescription: string;
   Url: string;
   ClusterId: string;
 }
@@ -425,4 +425,48 @@ export interface PCRPricingPlan {
   Description: string; // HTML content or plain text
   TermAndConditions?: string | null;
   plan_rule: PCRPlanRule[];
+}
+
+export interface HashTagList {
+  id: number;
+  TagName: string;
+  TagUrl: string;
+  count: number;
+}
+
+export interface HashTagNewsShortDetail {
+  id: number;
+  name: string;
+  breadcrumb: string;
+  url: string;
+  description: string;
+  totalArticles:number;
+}
+export interface HashTagArticle {
+  ArticleID: string;
+  Title: string;
+  ArticleType: string;
+  Url: string;
+  ShortDescription: string;
+  CardImage: string;
+  BannerImage: string;
+  PublishedDate: string;
+}
+
+export interface HashTagNewsDetail {
+  id: number;
+  TagName: string;
+  IsFollow: boolean;
+  IsIndex: boolean;
+  CreatedBy: string;
+  MetaTitle: string;
+  MetaDescription: string;
+  MetaKeywords: string;
+  MetaTags: string | null;
+  CanonicalUrl: string;
+  BreadCrumb: string;
+  TagUrl: string;
+  MetaScripts: string | null;
+  ShortDescription: string;
+  tag_articles: HashTagArticle[];
 }

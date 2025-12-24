@@ -1,3 +1,4 @@
+import { capitalize } from "@/utils/helpers";
 import Banner from "../../common/CustomBanner";
 import Search from "../../common/Search";
 import { useNewsArticalHashTagProps } from "./NewsArticleHashTagContainer";
@@ -27,12 +28,15 @@ function RightSection() {
 }
 
 function HashtagBanner() {
-  const { tag } = useNewsArticalHashTagProps();
+  const { hashTag, slug } = useNewsArticalHashTagProps();
 
   const breadcrumbs = [
     { name: "Home", href: "/", isCurrent: false },
     { name: "News and Articles", href: "/news-and-articles", isCurrent: false },
-    { name: tag.CategoryName, isCurrent: true },
+    {
+      name: hashTag.breadcrumb || hashTag.name || capitalize(slug),
+      isCurrent: true,
+    },
   ];
 
   return (

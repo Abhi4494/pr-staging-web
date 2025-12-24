@@ -1,6 +1,10 @@
 "use client";
 
-import { Category, NewsArticle } from "@/interfaces";
+import {
+  HashTagArticle,
+  HashTagNewsDetail,
+  HashTagNewsShortDetail,
+} from "@/interfaces";
 import { REF, SetState } from "@/types";
 import { createPropsContext } from "../../common/new_context_providers/PropsContextProvider";
 import { useRef, useState } from "react";
@@ -11,7 +15,9 @@ import CustomPagination from "../../common/CustomPagination";
 
 type Props = {
   slug: string;
-  tag: Category;
+  tag?: HashTagNewsDetail | null;
+  hashTag: HashTagNewsShortDetail;
+  totalArticles?: number;
 };
 
 type AdditionalProps = {
@@ -25,7 +31,7 @@ type AdditionalProps = {
   setPageSize: SetState<number>;
   totalPages: number;
   setTotalPages: SetState<number>;
-  data: NewsArticle[];
+  data: HashTagArticle[];
   newsArticleTagRef: REF<HTMLDivElement | null>;
   handleNewsArticleTagRef: (action: string) => void;
 };
@@ -66,8 +72,10 @@ function NewsArticleHashTagContainer(props: Props) {
     setLoading: setIsLoading,
     setTotalPages,
     query: searchTerm,
-    tagId: props.tag.CategoryId,
   });
+
+  const showPagination =
+    !props.totalArticles || props.totalArticles > DEFAULT_PAGE_SIZE;
 
   return (
     <>
@@ -90,8 +98,8 @@ function NewsArticleHashTagContainer(props: Props) {
         }}
       >
         <HashtagBanner />
-        <NewsArticleTagList />
-        {totalPages !== 0 && (
+        <NewsArticleTagList className={!showPagination ? "mb-12" : ""} />
+        {totalPages !== 0 && showPagination && (
           <div className="flex justify-center items-center py-6">
             <CustomPagination
               page={page}

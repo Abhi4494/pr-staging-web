@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { SetState } from "@/types";
 import { useDebounce } from "../useDebounce";
-import { NewsArticle } from "@/interfaces";
-import { fetchNewsAndArticles } from "@/lib/news-and-articles/api";
+import { HashTagArticle } from "@/interfaces";
+// import { fetchNewsAndArticles } from "@/lib/news-and-articles/api";
+import { fetchNewsTagDetail } from "@/lib/common/api";
 
 // Hook parameters interface
 interface UseFetchProductsParams {
@@ -12,7 +13,6 @@ interface UseFetchProductsParams {
   setLoading: SetState<boolean>;
   setTotalPages: SetState<number>;
   query: string;
-  tagId: string;
 }
 
 interface UseFetchProductsResult<T> {
@@ -26,9 +26,8 @@ export function useHashTagNewsArticle({
   setLoading,
   setTotalPages,
   query,
-  tagId,
-}: UseFetchProductsParams): UseFetchProductsResult<NewsArticle> {
-  const [data, setData] = useState<NewsArticle[]>([]);
+}: UseFetchProductsParams): UseFetchProductsResult<HashTagArticle> {
+  const [data, setData] = useState<HashTagArticle[]>([]);
   const controllerRef = useRef<AbortController | null>(null);
 
   const fetchProducts = useCallback(
@@ -50,17 +49,17 @@ export function useHashTagNewsArticle({
           limit: currentPageSize,
         };
         const apiBody = {
+          TagUrl: "gold",
           search_text: query,
-          CategoryID: tagId,
-          ArticleType: "",
         };
 
-        const response = await fetchNewsAndArticles(apiBody, apiParams, signal);
+        const response = await fetchNewsTagDetail(apiBody, apiParams, signal);
 
         if (signal.aborted) return;
 
         if (response && response.statusCode === 200) {
-          setData(response.data);
+          const articlesList = response.data.tag_articles;
+          setData(articlesList);
           setTotalPages(response.totalPages);
         } else {
           setData([]);

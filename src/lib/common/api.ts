@@ -200,3 +200,96 @@ export async function fetchPostPricingDetailsV2(
     return null;
   }
 }
+
+export async function fetchTagsList(
+  body: ApiBody,
+  params?: ApiParams,
+  signal?: AbortSignal
+) {
+  try {
+    const response = await prLocalClientApi.post("master/tag/list", body, {
+      params: {
+        ...params,
+      },
+      signal,
+    });
+
+    if (response.status === 200 && response.data !== undefined) {
+      return response.data;
+    }
+    // If status is not 200 or data is undefined
+    console.error("No data found or invalid response status:", response.status);
+    return null;
+  } catch (err) {
+    if (signal?.aborted) {
+      console.warn("Request was aborted");
+      return null;
+    }
+
+    // Log other errors
+    console.error("Error fetching Data!", err);
+    return null;
+  }
+}
+
+export async function fetchNewsTagDetail(
+  body: ApiBody,
+  params?: ApiParams,
+  signal?: AbortSignal
+) {
+  try {
+    const response = await prLocalClientApi.post("master/tag/details", {...body, tag_for:"News"}, {
+      params: {
+        ...params,
+      },
+      signal,
+    });
+
+    if (response.status === 200 && response.data !== undefined) {
+      return response.data;
+    }
+    // If status is not 200 or data is undefined
+    console.error("No data found or invalid response status:", response.status);
+    return null;
+  } catch (err) {
+    if (signal?.aborted) {
+      console.warn("Request was aborted");
+      return null;
+    }
+
+    // Log other errors
+    console.error("Error fetching Data!", err);
+    return null;
+  }
+}
+
+export async function fetchBlogTagDetail(
+  body: ApiBody,
+  params?: ApiParams,
+  signal?: AbortSignal
+) {
+  try {
+    const response = await prLocalClientApi.post("master/tag/details",  {...body, tag_for:"Blog"}, {
+      params: {
+        ...params,
+      },
+      signal,
+    });
+
+    if (response.status === 200 && response.data !== undefined) {
+      return response.data;
+    }
+    // If status is not 200 or data is undefined
+    console.error("No data found or invalid response status:", response.status);
+    return null;
+  } catch (err) {
+    if (signal?.aborted) {
+      console.warn("Request was aborted");
+      return null;
+    }
+
+    // Log other errors
+    console.error("Error fetching Data!", err);
+    return null;
+  }
+}

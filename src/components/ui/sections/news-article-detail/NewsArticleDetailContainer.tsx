@@ -10,11 +10,11 @@ import { CheckCircle } from "lucide-react";
 import RelatedArticle from "@/components/ui/sections/news-article-detail/RelatedArticle";
 import { features } from "./NewsArticleStaticData";
 import { createPropsContext } from "../../common/new_context_providers/PropsContextProvider";
-import { Article, Category } from "@/interfaces";
+import { Article, HashTagList } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
 import { wrapTagWithContainer } from "@/utils/helpers";
 
-type Props = Article  & { tags: Category[] };
+type Props = Article  & { tags: HashTagList[] };
 
 const FeaturesList = () => (
   <div className="p-4 border border-gray-4 rounded bg-white flex ">

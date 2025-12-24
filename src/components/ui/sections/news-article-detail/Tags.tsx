@@ -15,10 +15,10 @@ function Tags() {
         <div className="grid  md:grid-cols-2 gap-3">
           {category.map((tag, index) => {
             // console.log(tag);
-            const name = tag.CategoryName.replace(/ /g, "").replace(/,/g, "");
+            const name = tag.TagName;
             return (
               <Link
-                href={`/news-and-articles/${tag.Url}`}
+                href={`/news-and-articles/tag/${tag.TagUrl}`}
                 key={index}
                 className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 mob-md:overflow-hidden"
               >

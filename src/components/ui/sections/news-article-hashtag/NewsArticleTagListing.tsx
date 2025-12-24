@@ -3,17 +3,24 @@ import LoaderV3 from "../../common/loader/LoaderV3";
 import { useNewsArticalHashTagProps } from "./NewsArticleHashTagContainer";
 import NewsArticleTagCard from "./NewsArticleTagCard";
 
-function NewsArticleTagList() {
-  const { isLoading, data, tag, newsArticleTagRef } =
+interface Props {
+  className?: string;
+}
+
+function NewsArticleTagList({className}:Props) {
+  const { isLoading, data, hashTag, newsArticleTagRef } =
     useNewsArticalHashTagProps();
 
   const isDataTypeRight = Array.isArray(data) && data.length > 0;
 
   return (
     <>
-      <section ref={newsArticleTagRef}>
+      <section ref={newsArticleTagRef} className={`${className || ""}`}>
         <div className="stn-pad-x">
-          <h2 className="text-purple-1 stn-h2 mb-6">#{tag.CategoryName}</h2>
+          <h2 className="text-purple-1 stn-h2 mb-1">#{hashTag.name}</h2>
+          {!!hashTag.description && (
+            <p className="mb-6">{hashTag.description}</p>
+          )}
           {isLoading ? (
             <>
               <div className="h-[300px] w-full">

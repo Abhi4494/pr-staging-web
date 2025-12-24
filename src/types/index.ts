@@ -1,7 +1,7 @@
 // common types
 
-export type UrlParams = {
-  params: Promise<{ slug: string }>;
+export type UrlParams<T extends string = 'slug'> = {
+  params: Promise<{ [key in T]: string }>;
 };
 
 export type UrlSearchParams = {
