@@ -1,7 +1,8 @@
-import { fetchQuickFormAPI } from "@/lib/forms/api";
+import { fetchFormDataAPI } from "@/lib/forms/api";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { OBJECT } from "@/types";
+import { objectToFormData } from "@/utils/helpers";
 
 function ContactForm() {
   const fields = [
@@ -73,6 +74,37 @@ function ContactForm() {
       },
     },
     {
+      name: "designation",
+      label: "Designation",
+      apiField: "designation",
+      type: "text",
+      placeholder: "Your Designation",
+      value: "",
+      required: false,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
+        labelClass: "block text-black-1 text-lg mb-1",
+      },
+    },
+    {
+      name: "document",
+      label: "Upload Document",
+      apiField: "upload_document",
+      type: "upload",
+      placeholder: "Upload Your Document",
+      value: "",
+      required: false,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
+        labelClass: "block text-black-1 text-lg mb-1",
+        showClearButton: false,
+      },
+    },
+    {
       name: "message",
       label: "Message",
       apiField: "Message",
@@ -111,7 +143,8 @@ function ContactForm() {
     // Handle form submission
     // cout(body, "Submitting form with body:");
     //   body[`ReportId`] = String(report?.id ?? 0);
-    await fetchQuickFormAPI("contact", body);
+    const newBody = objectToFormData(body);
+    await fetchFormDataAPI("contact", newBody);
     // return response;
   };
 

@@ -2,7 +2,8 @@
 import { OBJECT } from "@/types";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
-import { fetchQuickFormAPI } from "@/lib/forms/api";
+import { fetchFormDataAPI } from "@/lib/forms/api";
+import { objectToFormData } from "@/utils/helpers";
 
 type Props = {
   xs?: number;
@@ -120,7 +121,9 @@ function ContactUs(props: Props) {
   ];
 
   const handleFormSubmit = async (body: OBJECT) => {
-    await fetchQuickFormAPI("contact", body);
+    // await fetchQuickFormAPI("contact", body);
+        const newBody = objectToFormData(body);
+        await fetchFormDataAPI("contact", newBody);
   };
 
   return (

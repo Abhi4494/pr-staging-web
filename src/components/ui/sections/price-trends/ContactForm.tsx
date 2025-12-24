@@ -1,7 +1,8 @@
-import { fetchQuickFormAPI } from "@/lib/forms/api";
+import { fetchFormDataAPI } from "@/lib/forms/api";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { OBJECT } from "@/types";
+import { objectToFormData } from "@/utils/helpers";
 
 function ContactForm() {
   const fields = [
@@ -94,7 +95,9 @@ function ContactForm() {
     // Handle form submission
     // cout(body, "Submitting form with body:");
     //   body[`ReportId`] = String(report?.id ?? 0);
-    await fetchQuickFormAPI("contact", body);
+    // await fetchQuickFormAPI("contact", body);
+        const newBody = objectToFormData(body);
+        await fetchFormDataAPI("contact", newBody);
     // return response;
   };
 

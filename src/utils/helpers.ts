@@ -530,6 +530,7 @@ export function objectToFormData(obj: Record<string, unknown>): FormData {
   const formData = new FormData();
 
   Object.entries(obj).forEach(([key, value]) => {
+    if (value === undefined || value === null) return;
     // If value is File or Blob, append directly
     if (value instanceof File || value instanceof Blob) {
       formData.append(key, value);
@@ -622,7 +623,20 @@ export function splitAndJoin(
   return str.split(split).join(join);
 }
 
-export function containsString(mainStr:string, searchStr:string):boolean {
+export function containsString(mainStr: string, searchStr: string): boolean {
   return mainStr.includes(searchStr);
 }
 
+export function convertObjectToFormData(obj: Record<string, unknown>) {
+  const formDataObject = new FormData();
+  // Loop over each key-value pair in the body object
+  for (const key in obj) {
+    const value = obj[key];
+    if (value instanceof File || value instanceof Blob) {
+      formDataObject.append(key, value);
+    } else {
+      formDataObject.append(key, String(value));
+    }
+  }
+  return formDataObject;
+}
