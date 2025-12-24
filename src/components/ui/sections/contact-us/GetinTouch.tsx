@@ -40,7 +40,7 @@ const offices = [
 const GetinTouch = () => {
   return (
     <section className="stn-pad-x  md:py-[50px] py-[25px]">
-      <h2 className="text-xl md:text-2xl stn-h2 text-purple-1 px-2 font-normal mb-3 capitalize">
+      <h2 className="text-xl md:text-2xl stn-h2 text-purple-1 font-normal mb-3 capitalize">
         {/* Let&apos;s get in touch */}
         Connect with us to support smarter procurement decisions.
       </h2>
@@ -104,7 +104,7 @@ const GetinTouch = () => {
           </div>
         </div>
         {/* right sec */}
-        <div className="col-span-1 flex flex-col justify-between align-center">
+        <div className="col-span-1 flex flex-col align-center">
           {/* Map Image - update the src to your actual map image path */}
           <div className="w-full bg-white rounded-xl border border-gray-4  p-4  mb-3">
             <Image
