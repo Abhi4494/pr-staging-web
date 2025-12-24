@@ -410,7 +410,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
             <div className="col-span-full xl:col-span-4 lg:col-span-4">
               <div className="sticky top-0 space-y-4">
                 {/* <RelatedBlogs relatedBlogs={RELATEDBLOGS as BlogContent[]} /> */}
-                {TAGS && TAGS.length !== 0 && <Tags tags={TAGS} />}
+                {TAGS && TAGS.length !== 0 && <Tags tags={undefined} />}
                 <ContactUs />
               </div>
             </div>
