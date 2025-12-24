@@ -1,7 +1,7 @@
 import NewsArticleDetailContainer from "@/components/ui/sections/news-article-detail/NewsArticleDetailContainer";
 // import NewsArticleHashTagContainer from "@/components/ui/sections/news-article-hashtag/NewsArticleHashTagContainer";
-import { Article, Category } from "@/interfaces";
-import { fetchCategories, fetchTagsList } from "@/lib/common/api";
+import { Article } from "@/interfaces";
+import {  fetchTagsList } from "@/lib/common/api";
 import { fetchNewsArticleDetail } from "@/lib/news-and-articles/api";
 import { UrlParams } from "@/types";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
@@ -53,25 +53,22 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
     article = response.data as Article;
   }
 
-  const tagsResponse = await fetchCategories();
-  const tagsResponse2 = await fetchTagsList({
+  const tagsResponse = await fetchTagsList({
     tag_for: "News", // Blog or News
   });
 
   const isTagResponseValid =
-    tagsResponse2.statusCode === 200 && tagsResponse2.data !== undefined;
+    tagsResponse.statusCode === 200 && tagsResponse.data !== undefined;
 
   const tagsList =
-    isTagResponseValid && isArrayValidAndNotEmpty(tagsResponse2.data)
-      ? tagsResponse2.data
+    isTagResponseValid && isArrayValidAndNotEmpty(tagsResponse.data)
+      ? tagsResponse.data
       : null;
 
-  const tags = !!tagsResponse.data ? tagsResponse.data : null;
 
-  const validTag =
-    tags.length > 0 ? tags.find((d: Category) => d.Url === slug) : null;
 
-  if (!(!!article || !!validTag)) notFound();
+
+  if (!(!!article)) notFound();
 
   return (
     <>

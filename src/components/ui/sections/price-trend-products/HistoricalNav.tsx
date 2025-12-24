@@ -237,11 +237,13 @@ const HistoricalNav = () => {
                     </h2>
                     <p className="text-[15px] text-white md:text-[17px] 2xl:text-lg leading-relaxed font-light text-justify">
                       Experience how Procurement Resource transforms raw
-                      material price data into clear, decision-ready
-                      intelligence. In a live walkthrough, our experts will
-                      showcase interactive price charts, forecasting tools, and
-                      cost insights for your key commodities, tailored to your
-                      workflows.
+                      material price data into clear, decision ready
+                      intelligence. Optimise your performance with reliable,
+                      expert market data and analysis. Schedule your demo today
+                      to experience a live walk-through where our experts will
+                      showcase interactive price charts, forecasted prices, and
+                      insights driving the prices for your key commodities,
+                      tailored to your workflows. Contact us now!
                     </p>
                   </div>
                 </div>

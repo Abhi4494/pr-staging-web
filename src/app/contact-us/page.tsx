@@ -1,7 +1,7 @@
-import Banner from '@/components/ui/sections/contact-us/Banner';
-import GetinTouch from '@/components/ui/sections/contact-us/GetinTouch';
-import { fetchSeoData } from '@/lib/seo-data/api';
-import React from 'react'
+import Banner from "@/components/ui/sections/contact-us/Banner";
+import GetinTouch from "@/components/ui/sections/contact-us/GetinTouch";
+import { fetchSeoData } from "@/lib/seo-data/api";
+import React from "react";
 
 export async function generateMetadata() {
   const apiBody = {
@@ -36,12 +36,12 @@ export async function generateMetadata() {
 }
 
 const ContactUs = () => {
-    return (
-        <>
-            <Banner />
-            <GetinTouch/>
-        </>
-    )
-}
+  return (
+    <>
+      <Banner />
+      <GetinTouch />
+    </>
+  );
+};
 
-export default ContactUs
+export default ContactUs;

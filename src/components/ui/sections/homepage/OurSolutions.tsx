@@ -134,38 +134,38 @@ const solutions = [
     url: "supplier-compass",
   },
   {
-    title: "Lorem Ipsum",
+    title: "Digital Solutions",
     description:
-      "Lorem, ipsum dolor sit amet consectetur adipisicing elit. Sint esse illum eos iure obcaecati, ducimus deserunt praesentium, nisi fugit delectus at consequuntur totam optio accusantium, rem porro mollitia commodi enim!",
+      "Our digital solutions turn complex procurement data into clear dashboards that support faster, more confident sourcing and cost decisions.",
     features: [
       {
         id: 1,
-        label: "Lorem",
+        label: "Pricing Dashboard",
         url: "#",
       },
       {
         id: 2,
-        label: "Ipsum",
-        url: "#",
+        label: "Digital cost mode",
+        url: "cost-model",
       },
       {
         id: 3,
-        label: "Dolor Sit",
+        label: "Sourcing",
         url: "#",
       },
       {
         id: 4,
-        label: "Consectetur",
+        label: "Procure 360",
         url: "#",
       },
       {
         id: 5,
-        label: "Adipisicing",
+        label: "Sustainability Tracker",
         url: "#",
       },
     ],
     image: "/our-sol-img-5.webp",
-    url: "#",
+    url: "digital-solutions",
   },
   // Add more cards as needed
 ];
