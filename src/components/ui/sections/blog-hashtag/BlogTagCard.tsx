@@ -20,7 +20,7 @@ function BlogTagCard({
   return (
     <>
       <Link
-        href={`/blog/${url}`}
+        href={`/blogs/${url}`}
         className={`blog-${id} p-3 bg-gray-1 border border-gray-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-start rounded`}
       >
         <div className="lg:col-span-2 md:col-span-4">

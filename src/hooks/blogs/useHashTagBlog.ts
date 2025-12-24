@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { API_BLOG_TYPE, SetState } from "@/types";
+import { SetState } from "@/types";
 import { useDebounce } from "../useDebounce";
-import { fetchBlogsList } from "@/lib/blog-listings/api";
+import { HashTagBlog } from "@/interfaces";
+import { fetchBlogTagDetail } from "@/lib/common/api";
 
 // Hook parameters interface
 interface UseFetchProductsParams {
@@ -11,7 +12,7 @@ interface UseFetchProductsParams {
   setLoading: SetState<boolean>;
   setTotalPages: SetState<number>;
   query: string;
-  tagId: string;
+  tagUrl:string;
 }
 
 interface UseFetchProductsResult<T> {
@@ -25,9 +26,9 @@ export function useFetchTagBlogs({
   setLoading,
   setTotalPages,
   query,
-  tagId,
-}: UseFetchProductsParams): UseFetchProductsResult<API_BLOG_TYPE> {
-  const [data, setData] = useState<API_BLOG_TYPE[]>([]);
+  tagUrl,
+}: UseFetchProductsParams): UseFetchProductsResult<HashTagBlog> {
+  const [data, setData] = useState<HashTagBlog[]>([]);
   const controllerRef = useRef<AbortController | null>(null);
 
   const fetchProducts = useCallback(
@@ -47,16 +48,19 @@ export function useFetchTagBlogs({
         const apiParams = {
           page: currentPage,
           limit: currentPageSize,
+        };
+        const apiBody = {
+          TagUrl: tagUrl,
           search_text: query,
-          CategoryID: tagId,
         };
 
-        const response = await fetchBlogsList(apiParams, signal);
+        const response = await fetchBlogTagDetail(apiBody, apiParams, signal);
 
         if (signal.aborted) return;
 
         if (response && response.statusCode === 200) {
-          setData(response.data);
+          const blogList = response.data.tag_articles;
+          setData(blogList);
           setTotalPages(response.totalPages);
         } else {
           setData([]);

@@ -1,5 +1,6 @@
 import NoSearchResults from "../../common/defaults/NoSearchResults";
-import LoaderV3 from "../../common/loader/LoaderV3";
+// import LoaderV3 from "../../common/loader/LoaderV3";
+import CustomLoader from "../../common/loader/LoaderV5";
 import { useNewsArticalHashTagProps } from "./NewsArticleHashTagContainer";
 import NewsArticleTagCard from "./NewsArticleTagCard";
 
@@ -23,8 +24,8 @@ function NewsArticleTagList({className}:Props) {
           )}
           {isLoading ? (
             <>
-              <div className="h-[300px] w-full">
-                <LoaderV3 />
+              <div className="h-[300px] w-full flex items-center justify-center">
+                <CustomLoader/>
               </div>
             </>
           ) : !isDataTypeRight ? (

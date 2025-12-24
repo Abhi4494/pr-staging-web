@@ -175,7 +175,7 @@ export default function UpdateCenter() {
               {swiperList.map((p, idx) => {
                 const url =
                   p.type === "Blogs"
-                    ? `/blog/${p.url}`
+                    ? `/blogs/${p.url}`
                     : `/news-and-articles/${p.url}`;
 
                 return (

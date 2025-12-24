@@ -1,6 +1,7 @@
 // import CustomPagination from "../../common/CustomPagination";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
-import LoaderV3 from "../../common/loader/LoaderV3";
+// import LoaderV3 from "../../common/loader/LoaderV3";
+import CustomLoader from "../../common/loader/LoaderV5";
 import { useBlogHashTagProps } from "./BlogHashtagContainer";
 import BlogTagCard from "./BlogTagCard";
 
@@ -24,22 +25,27 @@ export type Blogtag = {
 //   handlePageSizeChange?: (newSize: number) => void;
 // };
 
-function BlogTagList() {
-  const { isLoading, data, tag, blogTagRef } = useBlogHashTagProps();
+interface Props {
+  className?: string;
+}
+
+function BlogTagList({ className }: Props) {
+  const { isLoading, data, hashTag, blogTagRef } = useBlogHashTagProps();
 
   const isDataTypeRight = Array.isArray(data) && data.length > 0;
 
-  console.log(data);
-
   return (
     <>
-      <section ref={blogTagRef}>
+      <section ref={blogTagRef} className={`${className || ""}`}>
         <div className="stn-pad-x">
-          <h2 className="text-purple-1 stn-h2 mb-6">#{tag.CategoryName}</h2>
+          <h2 className="text-purple-1 stn-h2 mb-6">#{hashTag.name}</h2>
+          {!!hashTag.description && (
+            <p className="mb-6">{hashTag.description}</p>
+          )}
           {isLoading ? (
             <>
-              <div className="h-[300px] w-full">
-                <LoaderV3 />
+              <div className="h-[300px] w-full flex items-center justify-center">
+                <CustomLoader/>
               </div>
             </>
           ) : !isDataTypeRight ? (

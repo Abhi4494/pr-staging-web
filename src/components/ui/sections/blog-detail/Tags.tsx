@@ -1,9 +1,10 @@
 import Link from "next/link";
 import React from "react";
 import ToolTip from "../../common/tooltips/v1/TooltipV1";
+import { HashTagList } from "@/interfaces";
 
 type Props = {
-  tags?: { id: string; name: string; url: string }[];
+  tags?: HashTagList[];
 };
 
 function Tags({ tags }: Props) {
@@ -19,11 +20,11 @@ function Tags({ tags }: Props) {
         </h4>
         <div className="grid md:grid-cols-2 gap-3">
           {tags.map((tag, index) => {
-            const hashTag = tag.name.replace(/ /g, "").replace(/,/g, "");
+            const hashTag = tag.TagName;
             return (
               <Link
                 key={index}
-                href={`/blogs/${tag.url}`}
+                href={`/blogs/tag/${tag.TagUrl}`}
                 className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 mob-md:overflow-hidden"
               >
                 {/* #{tag.name} */}

@@ -20,7 +20,7 @@ import { notFound } from "next/navigation";
 //       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
 //     date: "2023-10-01",
 //     blogBgImage: "/news-article/blog-card.webp",
-//     Url: "/blog/1",
+//     Url: "/blogs/1",
 //   },
 //   {
 //     id: 2,
@@ -29,7 +29,7 @@ import { notFound } from "next/navigation";
 //       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
 //     date: "2023-10-01",
 //     blogBgImage: "/news-article/blog-card.webp",
-//     Url: "/blog/2",
+//     Url: "/blogs/2",
 //   },
 //   {
 //     id: 3,
@@ -38,7 +38,7 @@ import { notFound } from "next/navigation";
 //       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
 //     date: "2023-10-01",
 //     blogBgImage: "/news-article/blog-card.webp",
-//     Url: "/blog/3",
+//     Url: "/blogs/3",
 //   },
 //   {
 //     id: 4,
@@ -47,7 +47,7 @@ import { notFound } from "next/navigation";
 //       "Market research is the process of trying to understand or analyze the market concerning a particular good or service, with the intention of trying to forecast the audience's response to a good or service.",
 //     date: "2023-10-01",
 //     blogBgImage: "/news-article/blog-card.webp",
-//     Url: "/blog/4",
+//     Url: "/blogs/4",
 //   },
 // ];
 

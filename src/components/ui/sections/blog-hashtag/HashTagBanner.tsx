@@ -1,3 +1,4 @@
+import { capitalize } from "@/utils/helpers";
 import Banner from "../../common/CustomBanner";
 import Search from "../../common/Search";
 import { useBlogHashTagProps } from "./BlogHashtagContainer";
@@ -26,12 +27,15 @@ function RightSection() {
 }
 
 function HashtagBanner() {
-  const { tag } = useBlogHashTagProps();
+  const { hashTag, slug } = useBlogHashTagProps();
 
   const breadcrumbs = [
     { name: "Home", href: "/", isCurrent: false },
     { name: "Blogs", href: "/blogs", isCurrent: false },
-    { name: tag.CategoryName, isCurrent: true },
+    {
+      name: hashTag.breadcrumb || hashTag.name || capitalize(slug),
+      isCurrent: true,
+    },
   ];
 
   return (

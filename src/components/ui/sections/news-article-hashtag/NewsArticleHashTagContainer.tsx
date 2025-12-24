@@ -72,6 +72,7 @@ function NewsArticleHashTagContainer(props: Props) {
     setLoading: setIsLoading,
     setTotalPages,
     query: searchTerm,
+    tagUrl: props.slug
   });
 
   const showPagination =

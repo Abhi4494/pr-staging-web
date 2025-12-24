@@ -13,6 +13,7 @@ interface UseFetchProductsParams {
   setLoading: SetState<boolean>;
   setTotalPages: SetState<number>;
   query: string;
+  tagUrl: string;
 }
 
 interface UseFetchProductsResult<T> {
@@ -26,6 +27,7 @@ export function useHashTagNewsArticle({
   setLoading,
   setTotalPages,
   query,
+  tagUrl,
 }: UseFetchProductsParams): UseFetchProductsResult<HashTagArticle> {
   const [data, setData] = useState<HashTagArticle[]>([]);
   const controllerRef = useRef<AbortController | null>(null);
@@ -49,7 +51,7 @@ export function useHashTagNewsArticle({
           limit: currentPageSize,
         };
         const apiBody = {
-          TagUrl: "gold",
+          TagUrl: tagUrl,
           search_text: query,
         };
 

@@ -2,7 +2,8 @@
 
 import CustomPagination from "@/components/ui/common/CustomPagination";
 // import Error1 from "@/components/ui/common/error/Error1";
-import Loader1 from "@/components/ui/common/loader/Loader1";
+// import Loader1 from "@/components/ui/common/loader/Loader1";
+import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import BlogListingBanner from "@/components/ui/sections/blog-listings/Banner";
 import BlogList from "@/components/ui/sections/blog-listings/BlogList";
 import { fetchBlogsList } from "@/lib/blog-listings/api";
@@ -82,7 +83,9 @@ function BlogListing() {
             handlePageSizeChange={handlePageSizeChange}
           />
         ) : (
-          <Loader1 className="h-[60vh] flex items-center justify-center" />
+          <div className="h-[60vh] flex items-center justify-center" >
+            <CustomLoader/>
+          </div>
         )}
         {totalPages !== 0 && (
           <div className="flex justify-center items-center py-4">

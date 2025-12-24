@@ -440,8 +440,9 @@ export interface HashTagNewsShortDetail {
   breadcrumb: string;
   url: string;
   description: string;
-  totalArticles:number;
+  totalArticles: number;
 }
+
 export interface HashTagArticle {
   ArticleID: string;
   Title: string;
@@ -454,6 +455,43 @@ export interface HashTagArticle {
 }
 
 export interface HashTagNewsDetail {
+  id: number;
+  TagName: string;
+  IsFollow: boolean;
+  IsIndex: boolean;
+  CreatedBy: string;
+  MetaTitle: string;
+  MetaDescription: string;
+  MetaKeywords: string;
+  MetaTags: string | null;
+  CanonicalUrl: string;
+  BreadCrumb: string;
+  TagUrl: string;
+  MetaScripts: string | null;
+  ShortDescription: string;
+  tag_articles: HashTagArticle[];
+}
+
+export interface HashTagBlogShortDetail {
+  id: number;
+  name: string;
+  breadcrumb: string;
+  url: string;
+  description: string;
+  totalBlogs: number;
+}
+
+export interface HashTagBlog {
+  BlogID: number;
+  Title: string;
+  Url: string;
+  ShortDescription: string;
+  CardImage: string;
+  BannerImage: string;
+  PublishedDate: string;
+}
+
+export interface HashTagBlogsDetail {
   id: number;
   TagName: string;
   IsFollow: boolean;

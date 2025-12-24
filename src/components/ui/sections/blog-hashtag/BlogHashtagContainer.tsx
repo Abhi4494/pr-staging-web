@@ -5,13 +5,15 @@ import { createPropsContext } from "../../common/new_context_providers/PropsCont
 import BlogTagList from "./BlogTagListing";
 import HashtagBanner from "./HashTagBanner";
 import { useFetchTagBlogs } from "@/hooks/blogs/useHashTagBlog";
-import { Category } from "@/interfaces";
-import { API_BLOG_TYPE, REF, SetState } from "@/types";
+import { HashTagBlog, HashTagBlogsDetail, HashTagBlogShortDetail } from "@/interfaces";
+import { REF, SetState } from "@/types";
 import CustomPagination from "../../common/CustomPagination";
 
 type Props = {
   slug: string;
-  tag: Category;
+  tag?: HashTagBlogsDetail | null;
+  hashTag: HashTagBlogShortDetail;
+  totalBlogs?: number;
 };
 
 type AdditionalProps = {
@@ -25,7 +27,7 @@ type AdditionalProps = {
   setPageSize: SetState<number>;
   totalPages: number;
   setTotalPages: SetState<number>;
-  data: API_BLOG_TYPE[];
+  data: HashTagBlog[];
   blogTagRef: REF<HTMLDivElement | null>;
   handleBlogTagRef: (action: string) => void;
 };
@@ -67,8 +69,11 @@ function BlogHashtagContainer(props: Props) {
     setLoading: setIsLoading,
     setTotalPages,
     query: searchTerm,
-    tagId: props.tag.CategoryId,
+    tagUrl: props.slug
   });
+
+    const showPagination =
+    !props.totalBlogs || props.totalBlogs > DEFAULT_PAGE_SIZE;
 
   return (
     <>
@@ -91,8 +96,8 @@ function BlogHashtagContainer(props: Props) {
         }}
       >
         <HashtagBanner />
-        <BlogTagList />
-        {totalPages !== 0 && (
+        <BlogTagList className={!showPagination ? "mb-12" : ""} />
+        {totalPages !== 0 && showPagination && (
           <div className="flex justify-center items-center py-6">
             <CustomPagination
               page={page}
