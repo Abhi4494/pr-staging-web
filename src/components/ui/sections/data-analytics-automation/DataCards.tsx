@@ -58,7 +58,7 @@ const DataCards = () => {
       description:
         "Use data-driven insights to improve sourcing strategies, optimize costs, and strengthen supplier negotiations. Our Spend Analytics tool identifies savings opportunities and supports smarter procurement decisions.",
       imageSrc: "/data-analytics/spend-analytics.webp",
-      linkHref: "/learn-more",
+      linkHref: "/spend-analytics",
       linkLabel: "Learn More",
     },
     {
@@ -66,7 +66,7 @@ const DataCards = () => {
       description:
         "Our Complexity Reduction Program is designed to simplify procurement processes, reduce supply chain complexities, and optimize sourcing strategies. By identifying inefficiencies and streamlining decision-making, we help you cut unnecessary costs and improve supplier negotiations, resulting in a more agile and cost-effective procurement operation.",
       imageSrc: "/data-analytics/complexity-reduction-program.webp",
-      linkHref: "/cost-analysis",
+      linkHref: "/complexity-reduction",
       linkLabel: "Learn More",
     },
   ];
