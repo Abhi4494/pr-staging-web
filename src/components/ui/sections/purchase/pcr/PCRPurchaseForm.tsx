@@ -70,7 +70,6 @@ function PCRPurchaseForm(props: Props) {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) => {
-
     const { name, value } = e.target;
     setErrors((prev) => {
       return {
@@ -218,7 +217,11 @@ function PCRPurchaseForm(props: Props) {
           onChange={handleChange}
           required
         />
-        {errors.name && <p className="text-red-500 text-sm absolute top-full">{errors.name}</p>}
+        {errors.name && (
+          <p className="text-red-500 text-sm absolute top-full">
+            {errors.name}
+          </p>
+        )}
       </div>
 
       <div className="relative">
@@ -235,7 +238,11 @@ function PCRPurchaseForm(props: Props) {
           onChange={handleChange}
           required
         />
-        {errors.email && <p className="text-red-500 text-sm absolute top-full">{errors.email}</p>}
+        {errors.email && (
+          <p className="text-red-500 text-sm absolute top-full">
+            {errors.email}
+          </p>
+        )}
       </div>
 
       <div ref={mobileContainerRef} className="relative">
@@ -322,7 +329,9 @@ function PCRPurchaseForm(props: Props) {
           )}
         </div>
         {errors.mobile && (
-          <p className="text-red-500 text-sm mob-xs:text-xs truncate absolute top-full">{errors.mobile}</p>
+          <p className="text-red-500 text-sm mob-xs:text-xs truncate absolute top-full">
+            {errors.mobile}
+          </p>
         )}
       </div>
 
@@ -341,7 +350,9 @@ function PCRPurchaseForm(props: Props) {
           required
         />
         {errors.company_name && (
-          <p className="text-red-500 text-sm absolute top-full">{errors.company_name}</p>
+          <p className="text-red-500 text-sm absolute top-full">
+            {errors.company_name}
+          </p>
         )}
       </div>
 
@@ -390,7 +401,9 @@ function PCRPurchaseForm(props: Props) {
           </div>
         </div>
         {errors.captcha && (
-          <p className="text-red-500 text-sm absolute top-full">{errors.captcha}</p>
+          <p className="text-red-500 text-sm absolute top-full">
+            {errors.captcha}
+          </p>
         )}
       </div>
     </form>

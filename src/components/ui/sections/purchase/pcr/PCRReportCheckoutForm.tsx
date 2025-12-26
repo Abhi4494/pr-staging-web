@@ -319,7 +319,11 @@ const PCRReportCheckoutForm = (props: Props) => {
                       {/* USD 2,699 */}
                       USD {priceAfterDiscount}
                     </span>
-                    <span className="line-through text-red text-base">
+                    <span
+                      className={`line-through text-red text-base ${
+                        Number(priceBeforeDiscount) === 0 ? "hidden" : ""
+                      }`}
+                    >
                       {/* USD 3,200 */}
                       USD {priceBeforeDiscount}
                     </span>
