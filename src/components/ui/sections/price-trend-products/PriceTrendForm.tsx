@@ -103,7 +103,7 @@ function PriceTrenForm() {
     // Handle form submission
     // cout(body, "Submitting form with body:");
     body[`ProductId`] = String(id ?? 0);
-    await fetchQuickFormAPI("pcrreport", body);
+    await fetchQuickFormAPI("requestpt", body);
     // return response;
   };
   return (
