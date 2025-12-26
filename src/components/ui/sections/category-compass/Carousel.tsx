@@ -60,7 +60,8 @@ function CustomCarousel({ swiperClassName, carouselData }: Props) {
                   <div className="relative">
                     <p className="text-gray-5 line-clamp-1">{text}</p>
                     <ToolTip
-                      customClass="z-1"
+                      customClass="z-1 translate-x-0 left-0!"
+                      tipClass="translate-x-0 -left-2"
                       placement="top"
                       label={`${text}`}
                     />

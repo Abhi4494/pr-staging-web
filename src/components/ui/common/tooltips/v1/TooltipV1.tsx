@@ -10,6 +10,7 @@ type Props = {
   defaultStyle?: string;
   defaultTheme?: string;
   customClass?: string;
+  tipClass?: string;
   body?: Placement;
   tip?: Placement;
   placement: Placement;
@@ -23,6 +24,7 @@ function ToolTip(props: Props) {
     defaultStyle = "absolute w-max max-w-xs px-3 py-1.5 text-sm rounded shadow-lg opacity-100 pointer-events-none",
     defaultTheme = "bg-gray-700 text-white",
     customClass,
+    tipClass = "",
     parentClass,
     placement,
   } = props;
@@ -68,7 +70,7 @@ function ToolTip(props: Props) {
           <span
             className={`absolute w-0 h-0 border-4 border-transparent ${
               tipPlacements[placement || "top"]
-            }`}
+            } ${tipClass || ""}`}
           ></span>
         </div>
       )}
