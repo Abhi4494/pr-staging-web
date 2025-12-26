@@ -2,12 +2,15 @@ import React from "react";
 import Banner from "../../common/CustomBanner";
 import CategoryList from "./CategoryList";
 import { categoryCompassData } from "./PageData";
-import Introduction from "./IntroductionSection";
+// import Introduction from "./IntroductionSection";
 import IndustriesWeServe from "./IndustriesWeServedSection";
+import ContactUsSec from "./ContactUsSec";
 
 function CategoryCompassPageContainer() {
 
-  const { bannerData, CategoryListData, IntroductionSectionData, IndustriesWeServeData } = categoryCompassData;
+  const { bannerData, CategoryListData, 
+    // IntroductionSectionData,
+     IndustriesWeServeData } = categoryCompassData;
 
   return (
     <>
@@ -15,7 +18,8 @@ function CategoryCompassPageContainer() {
       <Banner {...bannerData} />
       <CategoryList {...CategoryListData} />
       <IndustriesWeServe {...IndustriesWeServeData} />
-      <Introduction {...IntroductionSectionData}/>
+      {/* <Introduction {...IntroductionSectionData}/> */}
+      <ContactUsSec/>
     </div>
     </>
   );

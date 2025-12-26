@@ -106,14 +106,14 @@ const GetinTouch = () => {
         {/* right sec */}
         <div className="col-span-1 flex flex-col align-center">
           {/* Map Image - update the src to your actual map image path */}
-          <div className="w-full bg-white rounded-xl border border-gray-4  p-4  mb-3">
+          <div className="w-full h-full bg-white rounded-xl border border-gray-4  p-4  mb-3">
             <Image
               src="/contact/map.webp"
               alt="World Map"
               width={600}
               height={250}
               layout="responsive"
-              className="rounded-md object-contain"
+              className="h-full rounded-md object-contain"
               priority
             />
           </div>

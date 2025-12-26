@@ -112,6 +112,7 @@ function ContactForm() {
       placeholder: "Mention Your Required Product and Region",
       value: "",
       required: false,
+      row:2,
       style: {
         containerClass: "col-span-full",
         inputClass:
