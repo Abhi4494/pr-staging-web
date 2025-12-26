@@ -19,12 +19,6 @@ export async function fetchQuickFormAPI(
 ) {
   if (apiEndpoint.trim() === "") throw new Error("API endpoint is required");
 
-  //   console.log(body, typeof body , "lsfdnvw")
-
-  //   for (let [key, value] of (body as FormData).entries()) {
-  //   console.log(`${key}: ${value} lsfdnvw`);
-  // }
-
   try {
     const response = await prLocalClientApi.post(
       `/${
@@ -75,12 +69,6 @@ export async function fetchFormDataAPI(
   signal?: AbortSignal
 ) {
   if (apiEndpoint.trim() === "") throw new Error("API endpoint is required");
-
-  //   console.log(body, typeof body , "lsfdnvw")
-
-  //   for (let [key, value] of (body as FormData).entries()) {
-  //   console.log(`${key}: ${value} lsfdnvw`);
-  // }
 
   try {
     const response = await prClientApiV2.post(

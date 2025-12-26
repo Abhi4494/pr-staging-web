@@ -13,7 +13,6 @@ import React from "react";
 
 function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
   const { tab } = React.use(params);
-  // if (false) console.log(tab);
   const context = React.useContext(ReportDetails);
 
   // const [reportToc, setReportToc] = React.useState<TrustedHTML | null>(null);
@@ -32,7 +31,6 @@ function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
         const response = await fetchMCRReportTOC(body);
         if (response && response.statusCode === 200) {
           const { data } = response;
-          console.log(data, "tocvcres");
           context?.setReportToc(data.TableOfContent);
         } else {
           throw new Error("No Data Found");

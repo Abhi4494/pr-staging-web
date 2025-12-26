@@ -117,8 +117,6 @@ function PricingCard({
     discount: item.DiscountPercent,
   }));
 
-  // console.log(modifiedPlans, "ff");
-
   const modifiedPlans = plans.map((plan) => {
     const pricingInfo = pricingToPlansType?.find(
       (p) => String(p.name).toLowerCase() === plan.name.toLowerCase()
@@ -136,8 +134,6 @@ function PricingCard({
         }
       : undefined;
   });
-
-  // console.log(modifiedPlans, pricingToPlansType);
 
   const isAnyPlanValid =
     modifiedPlans.every((plan) => plan !== undefined) && pricingDetails;

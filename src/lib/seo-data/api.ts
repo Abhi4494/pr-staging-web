@@ -14,8 +14,6 @@ export async function fetchMetadataFromAPI(
       ? await prLocalClientApi.post(`/${pageSlug ?? ""}`, body) // POST request if body is provided
       : await prLocalClientApi.get(`/${pageSlug ?? ""}`); // GET request if no body is provided
 
-    // console.log(response.data);
-
     return response.data; // Return the data from the response
   } catch (error) {
     console.error("Error fetching metadata:", error);

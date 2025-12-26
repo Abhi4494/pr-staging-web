@@ -20,11 +20,6 @@ function ProductOverview({ ref }: Props) {
     "{{PRICE_TREND_PRODUCT_DETAIL}}"
   )[1];
 
-//   console.log(
-//     (otherDescription as string).split("{{PRICE_TREND_PRODUCT_DETAIL}}"),
-//     "rkwn"
-//   );
-
   if (!!priceTrendProductDetail) {
     const {
       // product_id: id,

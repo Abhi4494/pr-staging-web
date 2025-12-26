@@ -71,8 +71,6 @@ const ArticleCard = (props: Props) => {
       ? latestNews.slice(LATEST_NEWS_CARO + 1, LATEST_NEWS_CARO + 2)[0]
       : null;
 
-  // console.log(activeCategory, "ff");
-
   const debounceNewsAndArticles = useDebounce(
     async (
       currentPage: number,
@@ -142,10 +140,6 @@ const ArticleCard = (props: Props) => {
       </>
     );
   }
-
-  // if (newsList && newsList.length > SHOW_LATEST_NEWS) {
-  //   console.log(carouselNews, "caro");
-  // }
 
   return (
     <section className=" py-[25px] md:py-[50px] space-y text-white">

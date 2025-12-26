@@ -15,9 +15,6 @@ type Props = {
 function IndustriesWeServe({ h2Text, paraText, carouselData }: Props) {
   if (false) console.log(carouselData);
 
-//   const carousel1Data = carouselData.slice(0,6);
-//   const carousel2Data = carouselData.slice(6,10);
-
   return (
     <>
       <section className="mb-[50px]">

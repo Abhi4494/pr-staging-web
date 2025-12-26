@@ -72,7 +72,6 @@
 //     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
 //     code: string = ""
 //   ) => {
-//     console.log(e);
 //     const { name, value } = e.target;
 //     const field = fields.find((f) => f.name === name);
 //     if (field?.type === "phone") {

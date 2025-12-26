@@ -35,9 +35,7 @@ export default function UpdateCenter() {
   React.useEffect(() => {
     async function loadPosts() {
       const newsResponse = await fetchNewsAndArticles();
-      // console.log(newsResponse);
       const blogsResponse = await fetchBlogsList();
-      // console.log(blogsResponse);
 
       if (newsResponse.statusCode !== 200 || blogsResponse.statusCode !== 200) {
         setSwiperList(null);
@@ -79,8 +77,6 @@ export default function UpdateCenter() {
     }
     loadPosts();
   }, []);
-
-  // console.log(swiperList);
 
   if (swiperList === null) {
     return null;

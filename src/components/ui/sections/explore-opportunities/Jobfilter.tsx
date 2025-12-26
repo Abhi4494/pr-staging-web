@@ -63,8 +63,6 @@ const Jobfilter = (props: Props) => {
     setLoading,
   });
 
-  console.log(apiDepartmentsMenu, "api");
-
   const openModal = (title: string) => {
     setModal({ open: true, title });
     if (title === "Roles") {
@@ -193,8 +191,6 @@ const Jobfilter = (props: Props) => {
 
 
 export default Jobfilter;
-
-// console.log(data);
 
 // const seenRoles = new Set<string>();
 // const roleMenu = props.jobs?.reduce((acc: Option[], job) => {

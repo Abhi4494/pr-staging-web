@@ -205,8 +205,6 @@ function MCRReports() {
     fetchProductList(page, pageSize, activeIndustry);
   }, [page, pageSize, activeIndustry, fetchProductList]);
 
-  console.log(mcrReports, "fwsd");
-
   return (
     <>
       <div className="">

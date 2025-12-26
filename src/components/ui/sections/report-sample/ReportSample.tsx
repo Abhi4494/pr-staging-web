@@ -30,7 +30,6 @@ function ReportSample({ className }: Props) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Submitted", formData);
     // Add your submission logic here
   };
 

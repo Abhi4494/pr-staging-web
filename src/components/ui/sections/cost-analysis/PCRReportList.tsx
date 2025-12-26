@@ -30,8 +30,6 @@ type Props = {
 }
 
 function PCRReportList({reportsList}:Props) {
-  // const { searchTerm } = useSearch();
-  // console.log(reportsList,"ff")
 
   return (
     <>

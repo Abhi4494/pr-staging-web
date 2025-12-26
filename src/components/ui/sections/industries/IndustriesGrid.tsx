@@ -25,9 +25,6 @@ const IndustriesGrid = (props: Props) => {
   const rowCategories = lastCategory
     ? restOfCategories.slice(0, restOfCategories.length - 1) || null
     : restOfCategories || null;
-  // console.log(rowCategories);
-
-  // console.log(categories.length, "lenght");
 
   const style = {
     background:

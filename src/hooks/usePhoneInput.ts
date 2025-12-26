@@ -52,7 +52,7 @@ const usePhoneInput = (isNeeded = true) => {
       const handleInput = () => {
         // const value = inputEl.value;
         // iti.setNumber("1232");
-        console.log(allCountryData, "input value");
+        if(false) console.log(allCountryData, "input value");
         // // Sync the value manually with the component state (this ensures React control)
         // if (inputEl) {
         //   inputEl.value = iti.getNumber(); // Ensure the formatted number is displayed

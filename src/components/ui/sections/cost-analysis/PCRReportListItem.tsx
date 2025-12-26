@@ -20,7 +20,6 @@ function PCRReport({ report }: Props) {
     strikePrice,
     discount,
   } = report;
-  console.log(report, "ffda");
 
   return (
     <>

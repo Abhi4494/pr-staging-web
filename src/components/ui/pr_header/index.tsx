@@ -13,7 +13,6 @@ type Props = {
 };
 
 function PR_Header(props: Props) {
-  //   console.log("PR_Header styles", styles.valueOf());
   const { headerValues, categories } = props;
 
   const isCategoriesEmpty = categories.length === 0;
@@ -112,7 +111,6 @@ function PR_Header(props: Props) {
           link: "blogs",
           // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
           //   e.preventDefault();
-          //   console.log("clicked");
           // },
         },
         {
@@ -120,7 +118,6 @@ function PR_Header(props: Props) {
           link: "news-and-articles",
           // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
           //   e.preventDefault();
-          //   console.log("clicked");
           // },
         },
         {
@@ -128,7 +125,6 @@ function PR_Header(props: Props) {
           link: "faqs",
           // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
           //   e.preventDefault();
-          //   console.log("clicked");
           // },
         },
         {
@@ -306,7 +302,6 @@ export default PR_Header;
 //       e: React.MouseEvent<HTMLLIElement, MouseEvent>
 //     ) {
 //       e.preventDefault();
-//       console.log("clicked");
 //     },
 //   },
 //   {
@@ -316,7 +311,6 @@ export default PR_Header;
 //       e: React.MouseEvent<HTMLLIElement, MouseEvent>
 //     ) {
 //       e.preventDefault();
-//       console.log("clicked");
 //     },
 //   },
 //   {
@@ -326,7 +320,6 @@ export default PR_Header;
 //       e: React.MouseEvent<HTMLLIElement, MouseEvent>
 //     ) {
 //       e.preventDefault();
-//       console.log("clicked");
 //     },
 //   },
 //   {
@@ -336,7 +329,6 @@ export default PR_Header;
 //       e: React.MouseEvent<HTMLLIElement, MouseEvent>
 //     ) {
 //       e.preventDefault();
-//       console.log("clicked");
 //     },
 //   },
 //   {
@@ -346,7 +338,6 @@ export default PR_Header;
 //       e: React.MouseEvent<HTMLLIElement, MouseEvent>
 //     ) {
 //       e.preventDefault();
-//       console.log("clicked");
 //     },
 //   },
 //   {
@@ -356,7 +347,6 @@ export default PR_Header;
 //       e: React.MouseEvent<HTMLLIElement, MouseEvent>
 //     ) {
 //       e.preventDefault();
-//       console.log("clicked");
 //     },
 //   },
 //   {
@@ -366,7 +356,6 @@ export default PR_Header;
 //       e: React.MouseEvent<HTMLLIElement, MouseEvent>
 //     ) {
 //       e.preventDefault();
-//       console.log("clicked");
 //     },
 //   },
 //   {
@@ -376,7 +365,6 @@ export default PR_Header;
 //       e: React.MouseEvent<HTMLLIElement, MouseEvent>
 //     ) {
 //       e.preventDefault();
-//       console.log("clicked");
 //     },
 //   },
 //   {
@@ -386,7 +374,6 @@ export default PR_Header;
 //       e: React.MouseEvent<HTMLLIElement, MouseEvent>
 //     ) {
 //       e.preventDefault();
-//       console.log("clicked");
 //     },
 //   },
 // ]

@@ -40,7 +40,7 @@ export default function CommodityDashboard(props: Props) {
     commodityData: { CommodityPriceDatabase: commodityPriceDatabase = [] },
     reportData,
   } = props;
-  // console.log(commodityPriceDatabase, "wkjfdn");
+
   const isCommoditySectionPresent = commodityPriceDatabase.length > 0;
   const isReportSectionPresent = Object.values(reportData).some(
     (report) => report.length > 0

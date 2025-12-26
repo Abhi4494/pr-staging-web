@@ -21,8 +21,6 @@ function Blog(blogContent: BlogContent) {
     day: "numeric",
   });
 
-  // console.log(backgroundImageStyle,"ff");
-
   return (
     <>
       <Link

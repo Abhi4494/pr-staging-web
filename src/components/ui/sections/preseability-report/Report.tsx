@@ -92,7 +92,6 @@ function Report({ productName, faqs, reportList }: props) {
                 {productName} Production Cost Processes with Cost Analysis
               </p>
               {modifiedReportList.map((report, id) => {
-                //   console.log(report.imageUrl);
                 return (
                   <div
                     key={id}
@@ -247,7 +246,6 @@ export default Report;
 //   );
 // }
 
-// console.log(reportList);
 {
   /* Cost Report Details */
 }

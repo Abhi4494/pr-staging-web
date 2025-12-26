@@ -6,7 +6,6 @@ import Link from "next/link";
 function SimilarReleases() {
   const { similar_press_releases: releases } = usePressReleaseDetaiProps();
 
-  console.log(releases);
   return (
     <>
       <div className="bg-gray-4 p-2 mt-3">

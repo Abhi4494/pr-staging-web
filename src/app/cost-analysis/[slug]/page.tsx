@@ -52,8 +52,6 @@ export default Page;
     // const pricingDetails = await fetchPostPricingDetails(pricingBody);
     
     // const { seoData,reportDetail } = response;
-    // if(true) console.log(seoData,"seoData");
-    // console.log(reportDetail,"seoData");
     
     // Check if meta data is available
     // const isMetaDataAvailable = seoData && Object.values(seoData).length > 0;

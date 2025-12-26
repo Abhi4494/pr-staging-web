@@ -203,8 +203,6 @@ export default function PricingDetails({
   //     : card;
   // });
 
-  // console.log("pricingToCardsType", pricingToCardsType);
-
   return (
     <>
       <section

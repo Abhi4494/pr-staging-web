@@ -68,8 +68,6 @@ async function BlogHashTagPage({ params }: UrlParams<"tag">) {
     totalBlogs,
   };
 
-  console.log(data, totalBlogs, "yo")
-
   return (
     <>
       <div>

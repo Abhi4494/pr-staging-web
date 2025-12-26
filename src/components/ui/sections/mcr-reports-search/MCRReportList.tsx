@@ -18,8 +18,6 @@ type Props = {
 };
 
 function MCRReportList({ reportsList }: Props) {
-  // const { searchTerm } = useSearch();
-  // console.log(reportsList, "ff");
 
   return (
     <>

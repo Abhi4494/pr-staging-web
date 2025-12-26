@@ -310,7 +310,6 @@ function BLOGCONTENT({ content }: { content: string }) {
 async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   // const [blogDetail, setBlogDetail] = React.useState(DUMMYBLOGDETAIL);
   const { slug } = await params;
-  // console.log(slug,"slug")
 
   const response = await fetchBlogDetails(slug);
 

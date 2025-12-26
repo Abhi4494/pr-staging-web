@@ -14,8 +14,6 @@ import Link from "next/link";
 const HistoricalNav = () => {
   const { otherDescription, historicalPriceTrend } = usePriceTrendProduct();
 
-  //   console.log((analyticsDescription as string).split("Price Chart Data"),"price");
-
   //   const [openIndex, setOpenIndex] = useState(0);
   const [activeTab, setActiveTab] = useState(1);
   const [isHandleScrollClicked, setIsHandleScrollClicked] = useState(false);

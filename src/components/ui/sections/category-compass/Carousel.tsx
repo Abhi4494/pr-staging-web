@@ -21,7 +21,6 @@ type Props = {
 };
 
 function CustomCarousel({ swiperClassName, carouselData }: Props) {
-  //   console.log(carouselData,"");
 
   return (
     <>

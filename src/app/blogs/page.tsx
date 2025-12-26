@@ -52,7 +52,6 @@ function BlogListing() {
     }).then((res) => {
       // setError("");
       if (res.statusCode === 200) {
-        // console.log(res, "res");
         const { data, totalPages } = res;
         const convertedData = convertDataToBlogList(data);
         setIsloading(false);

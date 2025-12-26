@@ -14,7 +14,6 @@ function Tags() {
         </h4>
         <div className="grid  md:grid-cols-2 gap-3">
           {category.map((tag, index) => {
-            // console.log(tag);
             const name = tag.TagName;
             return (
               <Link

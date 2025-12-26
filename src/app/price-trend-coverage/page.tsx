@@ -118,8 +118,6 @@ function PriceTrendCoverage() {
     fetchPriceTrendProducts(page, pageSize, activeIndustry, searchTerm);
   }, [activeIndustry, searchTerm, page, pageSize]);
 
-  // console.log(industryList,"vc");
-
   return (
     <>
       <div>

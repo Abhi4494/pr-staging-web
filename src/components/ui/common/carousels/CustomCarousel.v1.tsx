@@ -152,8 +152,6 @@ function CustomCarousel<T>({
 
   const [leftArrow, rightArrow, vertical] = arrowPositionClasses[arrowPosition];
 
-  // console.log(indicaters.length,"ff")
-
   return (
     <div className={`relative overflow-hidden ${className}`}>
       {/* Slides */}

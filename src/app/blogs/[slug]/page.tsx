@@ -82,7 +82,6 @@ function BLOGCONTENT({ content }: { content?: string }) {
 async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   // const [blogDetail, setBlogDetail] = React.useState(DUMMYBLOGDETAIL);
   const { slug } = await params;
-  // console.log(slug,"slug")
 
   let blogDetail: Blog | undefined = undefined;
 
@@ -91,7 +90,6 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   if (response && response.statusCode === 200 && response.data) {
     blogDetail = response.data;
     // Object.assign(blogDetail, response.data);
-    // console.log(blogDetail, "ser");
   }
 
   const tagsResponse2 = await fetchTagsList({

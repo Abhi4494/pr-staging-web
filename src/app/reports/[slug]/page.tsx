@@ -14,7 +14,6 @@ import React from "react";
 
 function MCRReportPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = React.use(params);
-  // if (false) console.log(slug,"fdc");
   const context = React.useContext(ReportDetails);
 
   // const [reportSummary, setReportSummary] = React.useState<TrustedHTML | null>(
@@ -38,7 +37,6 @@ function MCRReportPage({ params }: { params: Promise<{ slug: string }> }) {
           context?.setReportSummaryfaqs(data.KeyQuestion);
           context?.setReportSummarytableData(data.TableData);
           context?.setSimilarReports?.(data.similar_report);
-          // console.log(data.TableData, "vcres");
         } else {
           throw new Error("No Data Found");
         }

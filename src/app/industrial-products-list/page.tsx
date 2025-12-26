@@ -221,7 +221,6 @@ export default IndustrialProductsList;
 // }, 500);
 
 // useEffect(() => {
-//   console.log("Page changed to: ", page);
 // }, [page]);
 
 // const Products: Product[] = [

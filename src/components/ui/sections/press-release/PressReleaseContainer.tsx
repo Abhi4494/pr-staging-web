@@ -74,8 +74,6 @@ function PressReleaseContainer() {
     setTotalPages,
   });
 
-  console.log(data);
-
   return (
     <>
       <PressReleaseProvider

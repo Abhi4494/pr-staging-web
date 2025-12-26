@@ -49,7 +49,6 @@ export function convertDataToProductTypeData(data: PCR_API_PRODUCT_TYPE[]) {
 
 export function convertDataToBlogList(data: API_BLOG_TYPE[]) {
   const convertedData = data.map((d: API_BLOG_TYPE) => {
-    // console.log(d, "d");
     return {
       id: d.BlogID,
       headline: d.Title,

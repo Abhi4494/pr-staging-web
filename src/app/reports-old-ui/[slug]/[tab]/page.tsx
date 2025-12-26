@@ -47,7 +47,6 @@ export default ReportTab;
     //   async function loadTabData() {
       //     const response = await fetchMCRReportTOC(body);
       //     if (response.statusCode === 200 && typeof response !== "string") {
-        //       console.log(response.data, "fdc");
         //       setTabContent(response.data.TableOfContent);
         //     }
         //   }
@@ -150,7 +149,6 @@ export default ReportTab;
       
       // const handleSubmit = (e: React.FormEvent) => {
         //   e.preventDefault();
-        //   console.log("Submitted", formData);
         // };
         // const [tabContent, setTabContent] = React.useState("");
         // const [formData, setFormData] = React.useState({

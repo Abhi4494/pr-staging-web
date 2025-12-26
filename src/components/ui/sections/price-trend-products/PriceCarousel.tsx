@@ -41,7 +41,6 @@ type Props = {
 
 // main===com===
 const PriceCarousel = ({ description }: Props) => {
-  // console.log(description, "des");
 
   const { clientLogos, testimonials } = usePriceTrendProduct();
 

@@ -32,7 +32,6 @@ export default Client;
 //     commodityData: { CommodityPriceDatabase: commodityPriceDatabase = [] },
 //   } = props;
 
-//   // console.log(commodityPriceDatabase, "dc");
 
 //   const swiperArray = commodityPriceDatabase
 //     .map((data) => {
@@ -83,7 +82,6 @@ export default Client;
 //     })
 //     .filter((product) => !!product.price);
 
-//   console.log(swiperArray, "vc");
 
 //   return (
 //     <section className="w-full px-4 stn-pad-x py-[25px] md:py-[50px] flex flex-col">

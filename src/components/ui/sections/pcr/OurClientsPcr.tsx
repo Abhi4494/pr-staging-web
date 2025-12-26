@@ -15,13 +15,7 @@ export type ClientLogos = {
 };
 
 const OurClientsPcr = () => {
-  // const clients = Array.from({ length: CLIENT_COUNT });
-
   const [clientLogos, setClientLogos] = React.useState<ClientLogos[]>([]);
-
-  // const response = React.use(fetchClientLogos());
-
-  // console.log(response);
 
   React.useEffect(() => {
     async function loadClientsLogos() {
