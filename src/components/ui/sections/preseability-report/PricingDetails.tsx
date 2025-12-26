@@ -280,7 +280,11 @@ export default function PricingDetails({
                       </div>
                     )}
                     {card.discount && (
-                      <div className="absolute top-2 right-2 bg-trend-down text-white text-sm px-2 xl:px-4 py-2 rounded-lg">
+                      <div
+                        className={`absolute top-2 right-2 bg-trend-down text-white text-sm px-2 xl:px-4 py-2 rounded-lg  ${
+                          Number(card.discount) === 0 ? "hidden" : ""
+                        }`}
+                      >
                         {card.discount}% OFF
                       </div>
                     )}
@@ -289,7 +293,11 @@ export default function PricingDetails({
                     </h3>
                     <div className="flex gap-4 mb-2 md:mb-4 xl:mb-6">
                       {card.oldPrice && (
-                        <p className="text-trend-down text-left text-lg lg:text-2xl line-through">
+                        <p
+                          className={`text-trend-down text-left text-lg lg:text-2xl line-through ${
+                            Number(card.oldPrice) === 0 ? "hidden" : ""
+                          }`}
+                        >
                           ${card.oldPrice}
                         </p>
                       )}
