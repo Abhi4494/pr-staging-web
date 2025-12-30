@@ -3,9 +3,14 @@
 import BreadCrumb, { BreadCrumbs } from "@/components/ui/common/BreadCrumbs";
 import React from "react";
 import { usePriceTrendSubscribe } from "./SubscribeContainer";
+import { containsString } from "@/utils/helpers";
 
 const SubscribeBanner = () => {
   const { productName, breadcrumb, slug } = usePriceTrendSubscribe();
+
+  const url = containsString(slug, "-price-trends")
+    ? slug
+    : slug + "-price-trends";
 
   return (
     <section className="mb-0">
@@ -21,7 +26,7 @@ const SubscribeBanner = () => {
             />
             <BreadCrumb
               classes="text-gray-2/70 capitalize"
-              href={`/resource-center/${slug}`}
+              href={`/resource-center/${url}`}
               name={productName}
             />
             <BreadCrumb name={breadcrumb} isCurrent={true} />
