@@ -115,7 +115,7 @@ function SubscribeForm({ className }: Props) {
       style: {
         ...defaultInputStyle,
         inputClass: `border-0`,
-        containerClass:"tab-md:col-span-full",
+        containerClass: "tab-md:col-span-full",
       },
     },
   ];
@@ -134,9 +134,10 @@ function SubscribeForm({ className }: Props) {
             Price, News, Chart
           </h2>
           <p className="text-black-2">
-            Procurement Resource provides latest 2-Hydroxypropanoic Acid prices
-            and a graphing tool to track prices over time, compare prices across
-            countries, and customize price data.{" "}
+            Procurement Resource delivers up-to-date {productName}{" "}
+            price assessments through a SaaS platform that lets you track
+            markets by region, grade, currency, and more. For customized
+            dashboards or additional details, contact our team.{" "}
             <Link href={"#"} className="hidden text-blue-1">
               {" "}
               Read More
