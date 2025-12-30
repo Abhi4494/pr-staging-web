@@ -43,7 +43,7 @@ const ProcurementBasement = () => {
 
             <div className="flex items-center flex-wrap md:flex-none gap-4">
               <Link
-                href={"login"}
+                href={"/login"}
                 className="text-center flex-1 bg-purple-1 text-white px-6 py-4 rounded-full font-medium hover:bg-purple-2 transition ease-in-out"
               >
                 Login
