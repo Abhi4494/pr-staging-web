@@ -2,8 +2,10 @@
 import React, { useState } from "react";
 
 interface Step {
+  id?:number;
   title: string;
   description?: string[];
+  desClassName?:string;
 }
 
 interface Props {
@@ -17,7 +19,7 @@ const CommonFaq = (props: Props) => {
       <div className="or-container bg-white stn-pad-x md:py-12 py-6">
         <div className="or-header mb-4">
           <h2 className="stn-h2 font-normal! text-purple-1">
-            Frequently Asked Questions 
+            Frequently Asked Questions
           </h2>
         </div>
         <div className="space-y-4">
@@ -40,7 +42,7 @@ const CommonFaq = (props: Props) => {
                 {openStep === idx && (
                   <div className="bg-white p-4">
                     {openStep === idx && step.description && (
-                      <div className="mt-2 md:gap-4 tab-sm:space-y-2 text-purple-2 bg-white flex tab-sm:flex-col">
+                      <div className={`mt-2 md:gap-4 tab-sm:space-y-2 text-purple-2 bg-white flex tab-sm:flex-col ${step.desClassName || ""}`}>
                         {step.description.map((text, i) => (
                           <p
                             key={i}
