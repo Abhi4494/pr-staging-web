@@ -5,9 +5,13 @@ import { useState } from "react";
 import Button from "../../common/Button";
 import Counter from "../../common/Counter";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
+import Link from "next/link";
 
 // main===comp====
 const ProcurementBasement = () => {
+
+  const { url } = usePriceTrendProduct();
+
   return (
     <section className="w-full new-bg-for-proc-base  px-4 stn-pad-x py-[25px] md:py-[50px]">
       <div className="pb-10 px-4 text-center rounded-md">
@@ -38,12 +42,18 @@ const ProcurementBasement = () => {
             </p>
 
             <div className="flex items-center flex-wrap md:flex-none gap-4">
-              <button className="flex-1 bg-purple-1 text-white px-6 py-4 rounded-full font-medium hover:bg-purple-2 transition ease-in-out">
+              <Link
+                href={"login"}
+                className="text-center flex-1 bg-purple-1 text-white px-6 py-4 rounded-full font-medium hover:bg-purple-2 transition ease-in-out"
+              >
                 Login
-              </button>
-              <button className="flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium  transition hover:bg-purple-1 hover:text-white  ease-in-out">
+              </Link>
+              <Link
+                href={`${url}-price-trends/pricerequest`}
+                className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium  transition hover:bg-purple-1 hover:text-white  ease-in-out"
+              >
                 Subscribe
-              </button>
+              </Link>
             </div>
 
             {/* <p className="text-base text-black-2 mt-4">

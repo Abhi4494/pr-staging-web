@@ -26,7 +26,7 @@ async function Subscribe({ params }: UrlParams) {
     <>
       <SubscribeContainer
         id={response?.data?.ProductID || NaN}
-        productName={response?.data?.name || slug.split("-").join(" ")}
+        productName={response?.data?.Name || slug.split("-").join(" ")}
         slug={slug}
       />
     </>
