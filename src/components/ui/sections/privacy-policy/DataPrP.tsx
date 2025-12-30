@@ -10,7 +10,7 @@ const DataPrP = () => {
         </h2>
         {/* New Content Start */}
         <div>
-          <h3 className="md:text-3xl text-xl text-purple-1 mb-6">
+          <h3 className="md:text-3xl text-xl text-purple-1 mb-6 hidden">
             Home / Privacy Policy
           </h3>
 
