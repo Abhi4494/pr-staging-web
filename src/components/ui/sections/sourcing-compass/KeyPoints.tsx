@@ -56,7 +56,7 @@ function KeyPoints() {
       <section>
         <div className="py-[25px] md:py-[50px] stn-pad-x sourcing-compass-key">
           <div className="flex justify-between mb-12">
-            <h2 className="stn-h2 text-white">Key Points of Our Procure 360</h2>
+            <h2 className="stn-h2 text-white">Tool Capabilities</h2>
             <div className="relative flex items-center justify-center gap-4">
               <div className="key-button-prev bg-white p-3 rounded cursor-pointer">
                 <MoveLeft className="text-purple-1 size-4" />

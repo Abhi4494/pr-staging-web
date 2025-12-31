@@ -8,6 +8,7 @@ import OurFeatures from "@/components/ui/sections/sourcing-compass/OurFeatures";
 import OurMethodology from "@/components/ui/sections/sourcing-compass/OurMethodology";
 import ScheduleADemoSC from "@/components/ui/sections/sourcing-compass/ScheduleADemoSC";
 import Statistics from "@/components/ui/sections/sourcing-compass/Statistics";
+import UseCases from "@/components/ui/sections/sourcing-compass/UseCases";
 
 const testimonials = [
   {
@@ -118,6 +119,7 @@ function SourcingCompassPage() {
       <KeyPoints />
       <Statistics />
       <OurFeatures />
+      <UseCases/>
       <CaseStudySourcingCompass />
       <ScheduleADemoSC />
       <OurMethodology/>

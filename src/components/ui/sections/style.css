@@ -585,7 +585,15 @@
   @apply list-disc list-inside pl-4 leading-6 text-black-2;
 }
 
+.mcr-report-summary ol {
+  @apply list-disc list-inside pl-4 leading-6 text-black-2;
+}
+
 .mcr-report-summary ul strong {
+  @apply text-black-1;
+}
+
+.mcr-report-summary ol strong {
   @apply text-black-1;
 }
 .mcr-report-summary h3 {
