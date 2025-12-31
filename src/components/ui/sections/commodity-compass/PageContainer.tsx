@@ -66,8 +66,8 @@ function PageContainer() {
           })}
         </SwiperCarousel>
       </div>
-      <CommodityList {...commodityListData} />
       <CommodityNewsletter fileUrl="/pdfs/dummy.pdf"/>
+      <CommodityList {...commodityListData} />
       <MarketWeServe {...marketWeServeData} />
     </>
   );

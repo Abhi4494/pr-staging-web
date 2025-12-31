@@ -454,9 +454,18 @@
 }
 
 .sourcing-compass-features {
-  background: url('/sourcing-compass/our-feature-bg-blend.webp') lightgray -293px -90.562px / 144.394% 115.158% no-repeat;
-mix-blend-mode: overlay;
-    /* background: url('/sourcing-compass/our-feature-bg.webp'); */
+  background: url("/sourcing-compass/our-feature-bg-blend.webp") no-repeat;
+  background-size: cover;
+  mix-blend-mode: overlay;
+  /* background: url('/sourcing-compass/our-feature-bg.webp'); */
+  /* mix-blend-mode:overlay; */
+}
+
+.sourcing-compass-methodology {
+  background: url("/sourcing-compass/methodology.webp") no-repeat;
+  background-size: contain;
+  background-position: center bottom;
+  /* background: url('/sourcing-compass/our-feature-bg.webp'); */
   /* mix-blend-mode:overlay; */
 }
 

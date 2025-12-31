@@ -25,7 +25,7 @@ function Statistics() {
   return (
     <>
       <section>
-        <div className="stn-pad-x py-10 flex justify-around lg:justify-between gap-4 flex-wrap">
+        <div className="stn-pad-x lg:py-10 flex justify-around lg:justify-between gap-4 flex-wrap">
           {stats.map((stat, index) => {
             return (
               <div key={index} className="lg:flex-1 flex flex-col text-center">

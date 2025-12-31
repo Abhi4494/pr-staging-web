@@ -1,11 +1,12 @@
-import CaseStudy from "@/components/ui/common/case-study/CaseStudy";
 import CommonFaq from "@/components/ui/common/faqs/Index";
-import ScheduleADemo from "@/components/ui/common/schedule-demo/ScheduleADemo";
 import StaticTestimonial from "@/components/ui/common/testimonials/StaticTestimonials";
 import AboutOurTool from "@/components/ui/sections/sourcing-compass/AboutOurTool";
 import SourcingCompassBanner from "@/components/ui/sections/sourcing-compass/banner";
+import CaseStudySourcingCompass from "@/components/ui/sections/sourcing-compass/CaseStudy";
 import KeyPoints from "@/components/ui/sections/sourcing-compass/KeyPoints";
 import OurFeatures from "@/components/ui/sections/sourcing-compass/OurFeatures";
+import OurMethodology from "@/components/ui/sections/sourcing-compass/OurMethodology";
+import ScheduleADemoSC from "@/components/ui/sections/sourcing-compass/ScheduleADemoSC";
 import Statistics from "@/components/ui/sections/sourcing-compass/Statistics";
 
 const testimonials = [
@@ -117,8 +118,9 @@ function SourcingCompassPage() {
       <KeyPoints />
       <Statistics />
       <OurFeatures />
-      <CaseStudy />
-      <ScheduleADemo />
+      <CaseStudySourcingCompass />
+      <ScheduleADemoSC />
+      <OurMethodology/>
       <StaticTestimonial className="py-15" testimonials={testimonials} />
       <CommonFaq steps={steps} />
       {/* <div>key</div>

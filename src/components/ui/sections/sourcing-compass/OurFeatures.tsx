@@ -54,10 +54,10 @@ function OurFeatures() {
 
   return (
     <>
-      <section className="">
-        <div className="sourcing-compass-features stn-pad-x pt-8">
+      <section className="overflow-hidden sourcing-compass-features">
+        <div className="overflow-hidden stn-pad-x pt-8">
           <h2 className="stn-h2 text-purple-1 mb-4">Our Features</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3 mb-9">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
             {features.map((feature, index) => {
               const { title, description } = feature;
               return (
@@ -73,6 +73,7 @@ function OurFeatures() {
           <ImageComp
             src={"/sourcing-compass/our-feature.webp"}
             alt="Sourcing compass dashboard"
+            customClassName="translate-y-10 px-14"
           />
         </div>
       </section>

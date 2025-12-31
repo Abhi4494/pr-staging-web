@@ -76,9 +76,11 @@ function CommodityNewsletter({ fileUrl }: Props) {
               <h2 className="text-purple-1 stn-h2-v2">Commodity Newsletter</h2>
               <div className="space-y-2">
                 <p className="text-black-2">
-                  Receive concise, research-backed updates on inflation trends,
-                  market dynamics, and key price moves across your priority
-                  commodities.
+                  Stay ahead with timely, in-depth updates on inflation trends,
+                  market shifts, and price movements across key commodities. Our
+                  newsletter provides real-time insights into your priority
+                  commodities, helping you track market dynamics and make
+                  informed procurement decisions.
                 </p>
               </div>
               <div className="space-y-2">
