@@ -3,6 +3,7 @@ import prLocalClientApi from "../axios/prLocalClientApi";
 import prClientApiV2 from "../axios/prApiClientWithoutContent";
 
 const APIFORMENDPOINTS = {
+  pcrproduct: "form/request-sample/pcr/product",
   pcrreport: "form/request-sample/pcr/report",
   footernewsletter: "form/newsletter/subscribe",
   contact: "form/contact-us-submit",

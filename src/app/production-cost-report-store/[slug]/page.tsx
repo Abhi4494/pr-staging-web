@@ -140,6 +140,8 @@ function PreseabilityProductDetail({
           popUpName={popUpName}
           isOpen={isOpen}
           setIsOpen={setIsOpen}
+          apiEndPoint="pcrproduct"
+          productId={productDetails.id as string}
         />
       )}
       <PreseabilityReportBanner productName={productName} />

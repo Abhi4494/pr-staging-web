@@ -195,6 +195,8 @@ Props) {
             popUpName={popUpName}
             isOpen={isOpen}
             setIsOpen={setIsOpen}
+            apiEndPoint="requestmrr"
+            reportId={id}
           />
         )}
         <Banner {...bannerData} />

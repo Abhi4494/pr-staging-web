@@ -9,6 +9,9 @@ type Props = {
   popUpName: string;
   isOpen: boolean;
   setIsOpen: SetState<boolean>;
+  apiEndPoint?: string;
+  productId?: string;
+  reportId?: string;
 };
 
 const PopUpList = [
@@ -26,7 +29,14 @@ const PopUpList = [
   },
 ];
 
-function RenderPopUp({ popUpName, isOpen, setIsOpen }: Props) {
+function RenderPopUp({
+  popUpName,
+  isOpen,
+  setIsOpen,
+  apiEndPoint,
+  productId,
+  reportId,
+}: Props) {
   // Effect to manage overflow and scroll-gutter
   React.useEffect(() => {
     if (isOpen) {
@@ -46,7 +56,6 @@ function RenderPopUp({ popUpName, isOpen, setIsOpen }: Props) {
     };
   }, [isOpen]);
 
-
   function handleClose() {
     setIsOpen(false);
   }
@@ -60,9 +69,7 @@ function RenderPopUp({ popUpName, isOpen, setIsOpen }: Props) {
   return (
     <>
       {isOpen && isValidPopUp && (
-        <div
-          className="fixed z-99 top-0 left-0 w-full h-full bg-black/70 flex items-center justify-center"
-        >
+        <div className="fixed z-99 top-0 left-0 w-full h-full bg-black/70 flex items-center justify-center">
           <div className="m-4 absolute h-[500px] overflow-y-auto scrollbar-hide rounded-2xl shadow-lg">
             <button
               className="absolute  bg-white right-1 top-1 border border-purple-1 rounded-full hover:scale-105"
@@ -73,17 +80,29 @@ function RenderPopUp({ popUpName, isOpen, setIsOpen }: Props) {
             <>
               {popUpName === "request-customisation" && (
                 <>
-                  <RequestCustomisation />
+                  <RequestCustomisation
+                    apiEndPoint={apiEndPoint}
+                    ProductId={productId}
+                    ReportId={reportId}
+                  />
                 </>
               )}
               {popUpName === "ask-an-analyst" && (
                 <>
-                  <AskOurAnalyst />
+                  <AskOurAnalyst
+                    apiEndPoint={apiEndPoint}
+                    ProductId={productId}
+                    ReportId={reportId}
+                  />
                 </>
               )}
               {popUpName === "inquiry-before-buying" && (
                 <>
-                  <InquiryBeforeBuying />
+                  <InquiryBeforeBuying
+                    apiEndPoint={apiEndPoint}
+                    ProductId={productId}
+                    ReportId={reportId}
+                  />
                 </>
               )}
             </>

@@ -84,7 +84,11 @@ function ExtLinks({ handleHowToOrderReport, handlePopUpOpen }: Props) {
           >
             {links.map((link, idx) => {
               return (
-                <div key={idx} ref={linkRefs.current[idx]}>
+                <div
+                  key={idx}
+                  ref={linkRefs.current[idx]}
+                  className={`${idx === 0 ? "hidden" : ""}`}
+                >
                   <ButtonItem
                     // key={idx}
                     type={link.type}

@@ -1,6 +1,143 @@
+"use client";
 import { ChartColumn, CircleHelp, Mail, Send, UserRound } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import LoaderV6 from "../loader/LoaderV6";
+import {
+  generateCaptchaToken,
+  handleCaptchaRefresh,
+  handleNotify,
+  removeKey,
+} from "@/utils/helpers";
+import { fetchQuickFormAPI } from "@/lib/forms/api";
 
-function AskOurAnalyst() {
+interface Props {
+  ProductId?: string;
+  ReportId?: string;
+  apiEndPoint?: string;
+}
+
+function AskOurAnalyst(props: Props) {
+  
+  const { ProductId = "", ReportId = "", apiEndPoint = "" } = props;
+
+  const initialFormData = {
+    Name: "",
+    Email: "",
+    SpecificRequest: "",
+    captcha: "",
+  };
+  const captchaToken = generateCaptchaToken();
+
+  const [formData, setFormData] =
+    useState<Record<string, string>>(initialFormData);
+  const [validationErrors, setValidationErrors] = useState<
+    Record<string, string>
+  >({});
+  // const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [captcha, setCaptcha] = useState("");
+  const [spin, setSpin] = React.useState<boolean>(false);
+  const captchaContainerRef = React.useRef<HTMLDivElement | null>(null);
+  const captchaInputRef = React.useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    setCaptcha(captchaToken);
+  }, []);
+
+  const validate = (): boolean => {
+    // Perform validation logic here
+    const errors: Record<string, string> = {};
+
+    // Name validation
+    if (!formData.Name.trim()) {
+      errors.Name = "Full name is required.";
+    }
+
+    // Email validation
+    if (!formData.Email.trim()) {
+      errors.Email = "Email is required.";
+    } else if (!/\S+@\S+\.\S+/.test(formData.Email)) {
+      errors.Email = "Please enter a valid email address.";
+    }
+
+    // Request validation
+    if (!formData.SpecificRequest.trim()) {
+      errors.SpecificRequest = "Please enter your question or request.";
+    }
+
+    setValidationErrors(errors);
+    return Object.keys(errors).length === 0;
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+
+    // Validate form data
+    if (!validate()) {
+      return;
+    }
+
+    const isValid = Object.values(validationErrors).every(
+      (value) => value === ""
+    );
+
+    if (isValid) {
+      if (captcha !== formData.captcha) {
+        handleNotify({
+          type: "error",
+          message: "Invalid Captcha!!! Try Again.",
+        });
+        handleCaptchaRefresh(300, setCaptcha, setSpin);
+        return;
+      }
+      setSubmitting(true);
+
+      const body = {
+        ...removeKey(formData, "captcha"),
+      };
+      const apiBody =
+        ProductId !== ""
+          ? { ...body, ProductId: ProductId }
+          : ReportId !== ""
+          ? { ...body, ReportId: ReportId }
+          : { ...body };
+      try {
+        // body[`ReportId`] = String(context?.id ?? 0);
+        if (apiEndPoint == "") throw new Error("No End Point");
+        await fetchQuickFormAPI(apiEndPoint, apiBody);
+        handleNotify({
+          type: "success",
+          message: "Form submitted successfully!",
+        });
+        setFormData(initialFormData);
+      } catch (err) {
+        handleNotify({
+          type: "error",
+          message:
+            "Some error occurred while submitting details!!! Please try again.",
+        });
+        console.log(err);
+        // setError(err instanceof Error ? err.message : "An error occurred");
+      } finally {
+        setSubmitting(false);
+        handleCaptchaRefresh(300, setCaptcha, setSpin);
+      }
+    } else {
+      handleNotify({
+        type: "error",
+        message: "Some error occurred with form details!!! Please try again.",
+      });
+      console.log("Error Submitting Form", validationErrors);
+    }
+  };
+
   return (
     <div>
       {/* =====poupup ==2  */}
@@ -18,24 +155,32 @@ function AskOurAnalyst() {
           analysts
         </p>
 
-        <form className="w-full flex flex-col gap-4">
-          <div>
+        <form className="w-full flex flex-col gap-7" onSubmit={handleSubmit}>
+          <div className="relative">
             <label
-              htmlFor="email"
+              htmlFor="name"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
             >
               <UserRound className="text-purple-1" size={16} />
               Full Name
             </label>
             <input
-              type="email"
-              id="email"
+              type="name"
+              id="name"
+              name="Name"
               required
               placeholder="Enter your full name.."
               className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.Name}
+              onChange={handleChange}
             />
+            {validationErrors.Name && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.Name}
+              </span>
+            )}
           </div>
-          <div>
+          <div className="relative">
             <label
               htmlFor="email"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
@@ -46,12 +191,20 @@ function AskOurAnalyst() {
             <input
               type="email"
               id="email"
+              name="Email"
               required
               placeholder="your.email@company.com"
               className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.Email}
+              onChange={handleChange}
             />
+            {validationErrors.Email && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.Email}
+              </span>
+            )}
           </div>
-          <div>
+          <div className="relative">
             <label
               htmlFor="request"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
@@ -61,18 +214,75 @@ function AskOurAnalyst() {
             </label>
             <textarea
               id="request"
-              rows={4}
+              name="SpecificRequest"
+              rows={2}
               required
               placeholder="What insights or analysis would you like our team to provide? Please be as specific as possible..."
               className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.SpecificRequest}
+              onChange={handleChange}
             />
+            {validationErrors.SpecificRequest && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.SpecificRequest}
+              </span>
+            )}
+          </div>
+          <div ref={captchaContainerRef} className="relative">
+            <label
+              htmlFor="captcha"
+              className="block text-black-2 text-base mb-1"
+            >
+              Enter Captcha
+            </label>
+            <div className="flex justify-between gap-2 flex-wrap @md:flex-nowrap items-center">
+              <div className="flex items-center gap-2">
+                <span className="px-4 py-2 rounded border border-dotted border-gray-4 bg-white text-center w-[120px] select-none">
+                  {spin ? (
+                    <LoaderV6 className="justify-center" dotBG="bg-gray-6" />
+                  ) : (
+                    captcha
+                  )}
+                </span>
+                <button
+                  type="button"
+                  className="rounded bg-purple-1 text-white px-4 py-2 flex items-center"
+                  onClick={() => handleCaptchaRefresh(500, setCaptcha, setSpin)}
+                >
+                  <span className={`${spin ? "animate-spin " : ""}`}>
+                    &#8635;
+                  </span>
+                </button>
+              </div>
+
+              <div className="relative flex w-full bg-gray-1 flex-row items-center gap-2 rounded-md border border-gray-4 mt-3 @md:mt-0">
+                <input
+                  ref={captchaInputRef}
+                  id="captcha"
+                  type="text"
+                  name="captcha"
+                  value={formData.captcha}
+                  placeholder="Enter captcha"
+                  onChange={handleChange}
+                  className="w-full mob-sm:w-full pl-1 text-left"
+                />
+                <div className="text-gray-2">|</div>
+              </div>
+            </div>
+            {validationErrors.captcha && (
+              <p className="text-red-500 text-sm absolute top-full">
+                {validationErrors.captcha}
+              </p>
+            )}
           </div>
           <button
             type="submit"
-            className="mt-1 py-3 rounded-md bg-[linear-gradient(135deg,_#615FFF_0%,_#AD46FF_50%,_#F6339A_100%)] text-white font-normal flex items-center justify-center gap-2 text-base shadow shadow-purple-200 hover:from-[#4677d6] hover:to-[#9820fe] transition"
+            className={`mt-1 py-3 rounded-md bg-[linear-gradient(135deg,_#615FFF_0%,_#AD46FF_50%,_#F6339A_100%)] text-white font-normal flex items-center justify-center gap-2 text-base shadow shadow-purple-200 hover:from-[#4677d6] hover:to-[#9820fe] transition ${
+              submitting ? "animate-pulse " : ""
+            } disabled:bg-gray-400 disabled:opacity-55`}
           >
             <Send size={18} />
-            Send Request
+            {submitting ? "Submitting..." : "Send Request"}
           </button>
         </form>
       </div>
