@@ -8,9 +8,9 @@ const Banner = () => {
         <div>
           <h1 className="stn-h1">Supplier Compass</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
-            Organise complex procurement data into actionable insights through
-            automated dashboards and streamlined reporting. Our tools help you
-            make faster, more informed decisions with ease.
+            Gain insights into suppliers by analysing performance, capacity,
+            certifications, and risks. Optimize sourcing strategies and enhance
+            procurement efficiency with data-driven decisions.
           </p>
         </div>
         <div>

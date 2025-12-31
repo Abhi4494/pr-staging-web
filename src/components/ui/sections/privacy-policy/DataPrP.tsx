@@ -5,7 +5,7 @@ const DataPrP = () => {
   return (
     <section className="stn-pad-x md:py-[50px] py-[25px]">
       <div className="space-y-6 text-justify">
-        <h2 className="text-xl md:text-2xl stn-h2 text-purple-1 font-normal">
+        <h2 className="text-xl md:text-2xl stn-h2 text-purple-1 font-normal hidden">
           Privacy Policy
         </h2>
         {/* New Content Start */}
