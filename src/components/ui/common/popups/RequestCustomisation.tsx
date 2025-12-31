@@ -5,7 +5,7 @@ import {
   handleNotify,
   removeKey,
 } from "@/utils/helpers";
-import { Mail, MessageSquare, Send, Sparkles, UserRound } from "lucide-react";
+import { Mail, MessageSquare, Send, ShieldAlert, Sparkles, UserRound } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import LoaderV6 from "../loader/LoaderV6";
 
@@ -212,7 +212,7 @@ function RequestCustomisation(props: Props) {
             <textarea
               id="request"
               name="SpecificRequest"
-              rows={2}
+              rows={3}
               required
               placeholder="Describe your customization needs in detail..."
               className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
@@ -223,8 +223,9 @@ function RequestCustomisation(props: Props) {
           <div ref={captchaContainerRef} className="relative">
             <label
               htmlFor="captcha"
-              className="block text-black-2 text-base mb-1"
+              className="flex items-center gap-2 font-medium text-black-1 text-sm mb-1"
             >
+              <ShieldAlert className="text-purple-1" size={16} />
               Enter Captcha
             </label>
             <div className="flex justify-between gap-2 flex-wrap @md:flex-nowrap items-center">
@@ -256,7 +257,7 @@ function RequestCustomisation(props: Props) {
                   value={formData.captcha}
                   placeholder="Enter captcha"
                   onChange={handleChange}
-                  className="w-full mob-sm:w-full pl-1 text-left"
+                  className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
                 />
                 <div className="text-gray-2">|</div>
               </div>

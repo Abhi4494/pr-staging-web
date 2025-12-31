@@ -1,5 +1,12 @@
 "use client";
-import { ChartColumn, CircleHelp, Mail, Send, UserRound } from "lucide-react";
+import {
+  ChartColumn,
+  CircleHelp,
+  Mail,
+  Send,
+  ShieldAlert,
+  UserRound,
+} from "lucide-react";
 import React, { useEffect, useState } from "react";
 import LoaderV6 from "../loader/LoaderV6";
 import {
@@ -17,7 +24,6 @@ interface Props {
 }
 
 function AskOurAnalyst(props: Props) {
-  
   const { ProductId = "", ReportId = "", apiEndPoint = "" } = props;
 
   const initialFormData = {
@@ -215,7 +221,7 @@ function AskOurAnalyst(props: Props) {
             <textarea
               id="request"
               name="SpecificRequest"
-              rows={2}
+              rows={3}
               required
               placeholder="What insights or analysis would you like our team to provide? Please be as specific as possible..."
               className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
@@ -231,8 +237,9 @@ function AskOurAnalyst(props: Props) {
           <div ref={captchaContainerRef} className="relative">
             <label
               htmlFor="captcha"
-              className="block text-black-2 text-base mb-1"
+              className="flex items-center gap-2 font-medium text-black-1 text-sm mb-1"
             >
+              <ShieldAlert className="text-purple-1" size={16} />
               Enter Captcha
             </label>
             <div className="flex justify-between gap-2 flex-wrap @md:flex-nowrap items-center">
@@ -264,7 +271,7 @@ function AskOurAnalyst(props: Props) {
                   value={formData.captcha}
                   placeholder="Enter captcha"
                   onChange={handleChange}
-                  className="w-full mob-sm:w-full pl-1 text-left"
+                  className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
                 />
                 <div className="text-gray-2">|</div>
               </div>
