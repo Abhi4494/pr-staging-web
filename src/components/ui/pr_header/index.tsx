@@ -70,36 +70,49 @@ function PR_Header(props: Props) {
       label: "Services",
       menuItems: [
         {
-          label: "Market Intelligence",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          // label: "Market Intelligence",
+          label: "Category Compass",
+          link: "category-compass",
+          // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+          //   e.preventDefault();
+          //   console.log("clicked");
+          // },
         },
         {
-          label: "Category Insights",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          // label: "Category Insights",
+          label: "Commodity Compass",
+          link: "commodity-compass",
+          // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+          //   e.preventDefault();
+          //   console.log("clicked");
+          // },
         },
         {
-          label: "Procurement Analytics",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          // label: "Procurement Analytics",
+          label: "Supplier Compass",
+          link: "supplier-compass",
+          // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+          //   e.preventDefault();
+          //   console.log("clicked");
+          // },
         },
         {
-          label: "Supply Chain Intelligence",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          // label: "Supply Chain Intelligence",
+          label: "Data Analytics & Automation",
+          link: "data-analytics-automation",
+          // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+          //   e.preventDefault();
+          //   console.log("clicked");
+          // },
+        },
+              {
+          // label: "Supply Chain Intelligence",
+          label: "Digital Solutions",
+          link: "digital-solutions",
+          // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+          //   e.preventDefault();
+          //   console.log("clicked");
+          // },
         },
       ],
     },
