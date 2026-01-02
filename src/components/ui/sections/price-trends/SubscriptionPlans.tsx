@@ -25,7 +25,7 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
         {/* LEFT */}
         <div className="flex-1">
           <h2 className="stn-h2 text-purple-1 mb-4">Subscription Plans</h2>
-          <p className="text-black-2 text-[15px] md:text-[18px] 2xl:text-lg leading-relaxed max-w-xl mb-10">
+          <p className="text-black-2 text-[15px] md:text-[18px] 2xl:text-lg leading-relaxed lg:max-w-xl mb-10">
             Unlock full access to Procurement Resource price databases,
             interactive charts, and short-term forecasts for thousands of
             commodities starting at just $399. Compare prices across regions,
@@ -84,14 +84,14 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
           </div>
 
           {/* Pricing Card */}
-          <div className="price-trends-subs p-4 md:p-6   flex flex-col md:flex-row items-start gap-4 md:gap-6 relative overflow-hidden">
+          <div className="price-trends-subs p-4 md:p-6 flex flex-col md:flex-row items-start gap-4 md:gap-6 relative overflow-hidden">
             {/* LEFT: Pricing Info */}
-            <div className="flex-1 w-full md:min-w-[240px]">
+            <div className="my-auto flex-1 w-full md:min-w-[240px]">
               <h3 className="text-neutral-800 main-inter font-semibold text-lg md:text-[22px] mb-3">
                 Price Index Per Region
               </h3>
-              <p className="text-purple-1 text-xl mb-2">Starting From</p>
-              <p className="font-bold stn-h3 text-purple-1 mb-3 md:mb-10">
+              <p className="hidden text-purple-1 text-xl mb-2">Starting From</p>
+              <p className="hidden font-bold stn-h3 text-purple-1 mb-3 md:mb-10">
                 $399{" "}
                 <sub className="text-black-2 text-base main-inter font-medium">
                   Onwards
