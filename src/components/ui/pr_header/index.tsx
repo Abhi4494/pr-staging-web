@@ -220,14 +220,14 @@ function PR_Header(props: Props) {
                   className=""
                 />
               </a>
-              <a className="tab-sm:hidden" aria-label="Call Support">
+              <Link href="/contact-us" className="tab-sm:hidden" aria-label="Call Support">
                 <Image
                   src="/call.svg"
                   width={22}
                   height={22}
                   alt="Call Support Icon"
                 />
-              </a>
+              </Link>
               <button className="language-selector flex">
                 <label htmlFor="language" className="visually-hidden">
                   <Image
