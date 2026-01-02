@@ -28,7 +28,7 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
           <p className="text-black-2 text-[15px] md:text-[18px] 2xl:text-lg leading-relaxed lg:max-w-xl mb-10">
             Unlock full access to Procurement Resource price databases,
             interactive charts, and short-term forecasts for thousands of
-            commodities starting at just $399. Compare prices across regions,
+            commodities. Compare prices across regions,
             download historical data, and add analyst-backed insights to your
             sourcing decisions with flexible plans that scale with your
             portfolio size.

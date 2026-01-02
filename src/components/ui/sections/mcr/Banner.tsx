@@ -24,6 +24,9 @@ async function MCRBanner({ content, breadCrumbsList, stats }: Props) {
     Object.keys(response.data).length > 0
   ) {
     const { data } = response;
+
+    console.log(data, "")
+
     modifiedStats = [
       {
         id: 1,

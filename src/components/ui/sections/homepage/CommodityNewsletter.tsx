@@ -89,7 +89,7 @@ const CommodityNewsletter = () => {
               className="w-full h-full rounded-r-xl tab-md:rounded-t-xl"
             />
             <div className="absolute bottom-10 left-10 text-white underline underline-offset-4">
-              <Link onClick={(e) => e.preventDefault()} href={"/"}>
+              <Link onClick={(e) => e.preventDefault()} href={"/"} className="text-gray-400 cursor-not-allowed">
                 View All Editions
               </Link>
             </div>
