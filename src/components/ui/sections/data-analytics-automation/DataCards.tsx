@@ -62,9 +62,9 @@ const DataCards = () => {
       linkLabel: "Learn More",
     },
     {
-      title: "Complexity Reduction Program",
+      title: "Complexity Reduction Tool",
       description:
-        "Our Complexity Reduction Program is designed to simplify procurement processes, reduce supply chain complexities, and optimize sourcing strategies. By identifying inefficiencies and streamlining decision-making, we help you cut unnecessary costs and improve supplier negotiations, resulting in a more agile and cost-effective procurement operation.",
+        "Our Complexity Reduction Tool is designed to simplify procurement processes, reduce supply chain complexities, and optimize sourcing strategies. By identifying inefficiencies and streamlining decision-making, we help you cut unnecessary costs and improve supplier negotiations, resulting in a more agile and cost-effective procurement operation.",
       imageSrc: "/data-analytics/complexity-reduction-program.webp",
       linkHref: "/complexity-reduction",
       linkLabel: "Learn More",

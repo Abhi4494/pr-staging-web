@@ -1,5 +1,5 @@
 "use client";
-import { Search, X } from "lucide-react";
+import { ChevronUp, Search, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import { fetchWebSearch } from "@/lib/websearch/api";
@@ -15,6 +15,7 @@ import {
 import { useDebounce } from "@/hooks/useDebounce";
 import Link from "next/link";
 import LoaderV3 from "../../common/loader/LoaderV3";
+import Button from "../../common/Button";
 // import Loader from "../../common/Loader";  // Assuming you have a Loader component
 
 const anchorTitles = [
@@ -22,7 +23,7 @@ const anchorTitles = [
     id: 1,
     label: "PCR Products",
     url: "/products/industrial-products-covered",
-    show: true,
+    show: false,
   },
   {
     id: 2,
@@ -162,7 +163,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             title: "PCR Products",
             data: (costReport ?? []).map((data: CostReportItem) => ({
               ...data,
-              id:data.ProductID,
+              id: data.ProductID,
               name: data.Name,
             })),
             prefix: "production-cost-report-store",
@@ -172,7 +173,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             title: "PCR Reports",
             data: (reports ?? []).map((data: ReportItem) => ({
               ...data,
-              id:data.PCReportID,
+              id: data.PCReportID,
               name: data.Name,
             })),
             prefix: "cost-analysis",
@@ -182,7 +183,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             title: "MCR",
             data: (indReports ?? []).map((data: IndustryReportItem) => ({
               ...data,
-              id:data.ReportId,
+              id: data.ReportId,
               name: data.Title,
             })),
             prefix: "reports",
@@ -192,7 +193,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             title: "Price Trends",
             data: (priceTrend ?? []).map((data: PriceTrendItem) => ({
               ...data,
-              id:data.ProductID,
+              id: data.ProductID,
               name: data.Name,
             })),
             prefix: "resource-center",
@@ -212,7 +213,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             title: "News & Articles",
             data: (newsArticles ?? []).map((data: NewsArticleItem) => ({
               ...data,
-              id:data.ArticleID,
+              id: data.ArticleID,
               name: data.Title,
             })),
             prefix: "news-and-articles",
@@ -237,6 +238,9 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
       setLoading(false);
     }
   }, 300);
+
+  const removedResults = ["PCR Products", "News Letters"];
+  const grid = Math.abs(Number(searchResults?.length) - removedResults.length);
 
   return (
     <section className="absolute h-full top-0 left-0 w-full z-9999 bg-white flex stn-pad-x">
@@ -286,7 +290,11 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
         {searchTerm === "" ? (
           <AnchorGroup />
         ) : (
-          <div className="mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-6">
+          <div
+            className={`mx-auto grid grid-cols-1 sm:grid-cols-${Math.floor(
+              grid / 2
+            )} md:grid-cols-${Math.ceil(grid / 2)} xl:grid-cols-${grid} gap-6`}
+          >
             {loading ? (
               <>
                 <div className="col-span-full scale-50 origin-top flex justify-center">
@@ -297,9 +305,19 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
               <>
                 <NoSearchResults className="col-span-full truncate md:items-center md:justify-center h-40" />
               </>
-            ) : searchResults ? (
+            ) : searchResults &&
+              searchResults.some(
+                (result) =>
+                  !removedResults.includes(result.title) &&
+                  result.data.length > 0
+              ) ? (
               searchResults.map((result) => (
-                <div key={result.id} className="">
+                <div
+                  key={result.id}
+                  className={`mb-[50px] ${
+                    removedResults.includes(result.title) ? "hidden" : ""
+                  }`}
+                >
                   <div className="flex items-center mb-2">
                     <h3 className="font-medium text-black text-lg">
                       {result.title}
@@ -312,16 +330,26 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
                         className="flex-col pl-0"
                       />
                     ) : (
-                      result.data.map((item) => (
-                        <li
-                          key={item.id}
-                          className="text-purple-1 text-sm hover:text-purple-2 cursor-pointer"
-                        >
-                          <Link href={`/${result.prefix}/${item.Url}`}>
-                            {item.name}
-                          </Link>
-                        </li>
-                      ))
+                      <>
+                        {result.data.slice(0, 6).map((item) => (
+                          <li
+                            key={item.id}
+                            className="text-purple-1 text-sm hover:text-purple-2 cursor-pointer"
+                          >
+                            <Link href={`/${result.prefix}/${item.Url}`}>
+                              {item.name}
+                            </Link>
+                          </li>
+                        ))}
+                        <Button
+                          link={`/${result.prefix}`}
+                          className="flex gap-1 w-fit group"
+                          label={"View All"}
+                          labelclassName={"capitalize text-purple-1"}
+                          Icon={ChevronUp}
+                          iconClassNames="rotate-90 bg-purple-2 text-white scale-90 transition-transform group-hover:translate-x-3"
+                        />
+                      </>
                     )}
                   </ul>
                 </div>
@@ -329,7 +357,12 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             ) : searchResults === null || searchTerm === "" ? (
               <AnchorGroup />
             ) : (
-              <NoSearchResults defaultClass={false} className="flex-col pl-0" />
+              <div className="col-span-full flex justify-center">
+                <NoSearchResults
+                  defaultClass={false}
+                  className="flex-col pl-0"
+                />
+              </div>
             )}
           </div>
         )}

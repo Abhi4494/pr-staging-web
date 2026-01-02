@@ -42,7 +42,7 @@ const MarketWeServe = () => {
     : [];
 
   const pcrReportsData = isPCR
-    ? pcr.map((data) => {
+    ? (pcr.length > 6 ? pcr.slice(0, 6) : pcr).map((data) => {
         return {
           id: data.PCReportID,
           title: data.ShortName,

@@ -30,7 +30,7 @@ function InfoCard({
         >
           {/* {description} */}
         </p>
-        <Link
+        {linkHref !=="#" && <Link
           href={linkHref}
           className="flex items-center gap-2 text-purple-2 text-lg font-medium group w-max mt-2 border-b border-bg-purple-2 py-1"
         >
@@ -38,7 +38,7 @@ function InfoCard({
           <span className="inline-flex bg-purple-2 rounded-xs text-white transition-transform duration-300 group-hover:translate-x-2">
             <ChevronRight size={19} />
           </span>
-        </Link>
+        </Link>}
       </div>
       <div className="flex-1 flex justify-center xl:justify-end items-center w-full">
         <Image
@@ -59,32 +59,32 @@ const DgInforCard = () => {
     <section className="stn-pad-x py-[25px] md:py-[50px]">
       <div className="flex flex-col gap-2 md:gap-4 w-full">
         <InfoCard
-          title="Price Database"
+          title="Price Dashboard"
           description="Our Price Database covers an extensive portfolio of 1,000+ products across 9+ industries, offering region-specific pricing intelligence tailored to your needs. You can track commodity and input prices across selected geographies on a daily, weekly, or quarterly basis, helping you monitor movements, compare trends, and plan procurement with greater accuracy."
           imageSrc="/digital/ds01.webp"
-          linkHref="/learn-more"
+          linkHref="/price-trends"
           linkLabel="Learn More"
         />
         <InfoCard
           title="Procure360"
           description="<strong>Procure360</strong> is a trade intelligence platform that provides clear visibility into global sourcing, pricing, and supplier dynamics using detailed customs and shipment data. It enables procurement teams to benchmark prices, track material flows, identify alternative suppliers and origins, and analyse competitor sourcing patterns. By converting complex trade data into actionable insights, Procure360 supports stronger sourcing decisions, risk management, and cost optimisation."
           imageSrc="/digital/ds02.webp"
-          linkHref="/cost-analysis"
+          linkHref="#"
           linkLabel="Learn More"
         />
         <InfoCard
           title="Digital Should Cost Model"
           description="Our Digital Should Cost Models translate detailed production cost structures into live, usable tools. Built using validated raw material prices, utilities, labour, overheads, and regional inputs, these models allow teams to test scenarios, benchmark suppliers, and support negotiations with clear, transparent cost logic that updates as market conditions change."
           imageSrc="/digital/ds03.webp"
-          linkHref="/procurement-intelligence"
+          linkHref="/cost-model"
           linkLabel="Learn More"
         />
 
         <InfoCard
-          title="Sourcing Compass (FOB to DDP Converter)"
+          title="Sourcing Compass"
           description="Sourcing Compass is designed to bring clarity to complex sourcing decisions by consolidating pricing, tariffs, freight, inland logistics, duties, and taxes into a single landed-cost view. It helps procurement teams compare suppliers, routes, ports, and incoterms on a like-for-like basis, identify hidden cost drivers, and pinpoint the most cost-effective sourcing options across regions. By translating fragmented logistics and pricing inputs into structured cost intelligence, it supports confident sourcing decisions and stronger supplier negotiations."
           imageSrc="/digital/ds04.webp"
-          linkHref="/procurement-intelligence"
+          linkHref="/sourcing-compass"
           linkLabel="Learn More"
         />
 
@@ -92,7 +92,7 @@ const DgInforCard = () => {
           title="Sustainability Tracker"
           description="Sustainability Tracker helps procurement teams monitor sustainability practices across suppliers, sourcing routes, and manufacturing stages. It provides visibility into supplier compliance, process-level sustainability indicators, and value chain alignment with environmental and regulatory standards, enabling informed sourcing decisions and ongoing monitoring of sustainability performance across the supply base."
           imageSrc="/digital/ds05.webp"
-          linkHref="/procurement-intelligence"
+          linkHref="#"
           linkLabel="Learn More"
         />
       </div>
