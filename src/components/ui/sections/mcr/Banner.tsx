@@ -25,8 +25,6 @@ async function MCRBanner({ content, breadCrumbsList, stats }: Props) {
   ) {
     const { data } = response;
 
-    console.log(data, "")
-
     modifiedStats = [
       {
         id: 1,
