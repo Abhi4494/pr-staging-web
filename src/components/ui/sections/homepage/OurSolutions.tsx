@@ -150,8 +150,8 @@ const solutions = [
       },
       {
         id: 3,
-        label: "Sourcing",
-        url: "digital-solutions",
+        label: "Sourcing Compass",
+        url: "sourcing-compass",
       },
       {
         id: 4,

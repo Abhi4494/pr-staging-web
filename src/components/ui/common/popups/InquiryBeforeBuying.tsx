@@ -20,10 +20,11 @@ interface Props {
   ProductId?: string;
   ReportId?: string;
   apiEndPoint?: string;
+  closeForm?:()=>void;
 }
 
 function InquiryBeforeBuying(props: Props) {
-  const { ProductId = "", ReportId = "", apiEndPoint = "" } = props;
+  const { ProductId = "", ReportId = "", apiEndPoint = "", closeForm } = props;
 
   const initialFormData = {
     Name: "",
@@ -122,6 +123,7 @@ function InquiryBeforeBuying(props: Props) {
           message: "Form submitted successfully!",
         });
         setFormData(initialFormData);
+        closeForm?.();
       } catch (err) {
         handleNotify({
           type: "error",

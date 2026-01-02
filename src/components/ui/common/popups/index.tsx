@@ -84,6 +84,7 @@ function RenderPopUp({
                     apiEndPoint={apiEndPoint}
                     ProductId={productId}
                     ReportId={reportId}
+                    closeForm={handleClose}
                   />
                 </>
               )}
@@ -93,6 +94,7 @@ function RenderPopUp({
                     apiEndPoint={apiEndPoint}
                     ProductId={productId}
                     ReportId={reportId}
+                    closeForm={handleClose}
                   />
                 </>
               )}
@@ -102,6 +104,7 @@ function RenderPopUp({
                     apiEndPoint={apiEndPoint}
                     ProductId={productId}
                     ReportId={reportId}
+                    closeForm={handleClose}
                   />
                 </>
               )}
