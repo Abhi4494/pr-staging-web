@@ -8,6 +8,7 @@ interface Props {
   h2Text: string;
   desc: string;
   subDesc?: string;
+  image?:string;
   subList?: {
     title?: string;
     desc?: string;
@@ -21,6 +22,7 @@ const SupplierCommon = (props: Props) => {
     h2Text,
     desc,
     // subDesc = "",
+    image="/supplier-compass/map.webp",
     subList = [],
     linkText = "View More",
     link = "",
@@ -64,7 +66,7 @@ const SupplierCommon = (props: Props) => {
         <div className="col-span-6">
           <div className="rounded-xl overflow-hidden w-full h-full">
             <Image
-              src="/supplier-compass/map.webp"
+              src={image}
               alt="Supplier performance dashboards preview"
               width={577}
               height={486}

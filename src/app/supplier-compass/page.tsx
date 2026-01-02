@@ -16,9 +16,10 @@ const SupplierCompass = () => {
       <SupplierCommon
         h2Text="Supplier Scouting"
         desc="Our Supplier Scouting tool identifies, evaluates, and onboards high-potential suppliers, enhancing sourcing flexibility and strengthening supply chain resilience. It helps you match suppliers to your business needs through extensive market intelligence and detailed analysis."
+        image="/supplier-compass/supplier.webp"
         subList={[
           {
-            title: "Extensive Supplier ",
+            title: "Extensive Supplier",
             desc: "Identify suppliers that fit your business needs.",
           },
           {
@@ -38,6 +39,7 @@ const SupplierCompass = () => {
       <SupplierCommon
         h2Text="Supplier Risk Assessment"
         desc="Evaluate supplier risks across financial, operational, and regulatory dimensions to safeguard procurement strategies and ensure business continuity. This analysis helps in making informed, proactive sourcing decisions."
+        image="/supplier-compass/supplier-risk.webp"
         subList={[
           {
             title: "Financial Health Evaluation",
@@ -60,6 +62,7 @@ const SupplierCompass = () => {
             <SupplierCommon
         h2Text="Supplier Benchmarking"
         desc="Compare suppliers across critical performance indicators to identify cost optimization opportunities and improve sourcing strategies. This analysis ensures you select suppliers that align with both cost and quality objectives."
+        image="/supplier-compass/supplier-benchmark.webp"
         subList={[
           {
             title: "Cost Structure Benchmarking",
@@ -82,6 +85,7 @@ const SupplierCompass = () => {
       <SupplierCommon
         h2Text="Supply Chain Disruptions "
         desc="Monitor and mitigate risks arising from global supply chain disruptions to enhance procurement resilience. Early detection of disruptions helps in maintaining smooth operations and avoiding costly delays."
+        image="/supplier-compass/supplier-chain.webp"
         subList={[
           {
             title: "Geopolitical Risk Tracking",

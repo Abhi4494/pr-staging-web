@@ -34,7 +34,7 @@ function MCRHomePage() {
           header: " Linear Alkyl Benzene (LAB) - Manufacturing Plant Feasibility",
           description:
             "Procurement Resource conducted a comprehensive plant project report for an FMCG company, evaluating the technical and economic feasibility of setting up a LAB production facility, leading to more informed strategic decisions.",
-          image: "/mcr-images/case-study.webp",
+          image: "/mcr-images/case-study-1.webp",
           buttonText: "View More",
         },
       },
@@ -47,7 +47,7 @@ function MCRHomePage() {
           header: "FMCG Company - Manufacturing Cost Breakdown & Optimization",
           description:
             "Procurement Resource provided a detailed manufacturing cost analysis for an FMCG company’s production line, identifying areas for cost optimization and helping them reduce costs by 15% while improving operational efficiency.",
-          image: "/mcr-images/case-study.webp",
+          image: "/mcr-images/case-study-2.webp",
           buttonText: "View More",
         },
       },
@@ -60,7 +60,7 @@ function MCRHomePage() {
           header: "Fortified Staples & Premixes - Plant Setup Feasibility in India",
           description:
             "Procurement Resource conducted a detailed plant feasibility study for a fortified staples facility in India, analyzing production requirements, cost structures, and supply chain dynamics to support the client’s long-term investment decisions.",
-          image: "/mcr-images/case-study.webp",
+          image: "/mcr-images/case-study-3.webp",
           buttonText: "View More",
         },
       },
@@ -73,7 +73,7 @@ function MCRHomePage() {
       //     header: "Optimizing LAB Procurement & Plant Setup for FMCG Company",
       //     description:
       //       "Procurement Resource helped an FMCG client optimize LAB procurement costs and assess plant setup feasibility. The study included cost breakdowns and operational insights, leading to 15% procurement savings and better supplier negotiations.",
-      //     image: "/mcr-images/case-study.webp",
+      //     image: "/mcr-images/case-study-4.webp",
       //     buttonText: "View More",
       //   },
       // },
