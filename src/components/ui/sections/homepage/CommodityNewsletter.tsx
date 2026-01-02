@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
-import React from "react";
+import React, { useState } from "react";
+import { handleNotify } from "@/utils/helpers";
+import { fetchQuickFormAPI } from "@/lib/forms/api";
 
 const CommodityNewsletter = () => {
   const customNewsLetter = [
@@ -10,6 +12,30 @@ const CommodityNewsletter = () => {
     "Signals on cost pressures that matter for sourcing teams.",
     "Stay subscribed to keep up with the latest procurement-relevant updates.",
   ];
+
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleEmailSubmission() {
+    setLoading(true);
+    try {
+      const response = await fetchQuickFormAPI("footernewsletter", { email });
+      if (response.statusCode === 200) {
+        // alert("Subscribed successfully!");
+        handleNotify({ type: "success", message: "Subscribed successfully!" });
+      } else {
+      }
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Some Error Occured!!! Try Again Later.";
+      // alert(message);
+      handleNotify({ type: "error", message });
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <section className="commodity-newsletter-section xl:py-20">
@@ -26,7 +52,7 @@ const CommodityNewsletter = () => {
                   <Link
                     onClick={(e) => e.preventDefault()}
                     href={"/"}
-                    className="block md:w-max"
+                    className="block md:w-max cursor-auto"
                   >
                     {item}
                   </Link>
@@ -37,10 +63,18 @@ const CommodityNewsletter = () => {
               <input
                 type="email"
                 placeholder="Enter Email Address"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 className="flex-grow tab-sm:w-full tab-sm:text-xs py-3 focus:outline-none"
               />
-              <button className="bg-purple-3 border border-purple-1 text-white px-4 py-1.5 text-sm rounded-[40px] font-medium hover:bg-purple-1 transition-all">
-                Subscribe
+              <button
+                disabled={loading}
+                className={`bg-purple-3 border border-purple-1 text-white px-4 py-1.5 text-sm rounded-[40px] font-medium hover:bg-purple-1 transition-all ${
+                  loading ? "animate-pulse" : ""
+                }`}
+                onClick={handleEmailSubmission}
+              >
+                {loading ? "Submitting..." : "Subscribe"}
               </button>
             </div>
           </div>
