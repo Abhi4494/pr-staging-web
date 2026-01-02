@@ -23,10 +23,10 @@ export const [PressReleaseDetailProvider, usePressReleaseDetaiProps] =
 
 function PressReleaseDetailContainer(props: Props) {
   const isPricingPlansValid = props.pricingData && props.pricingData.length > 0;
-  const isSideDataValid =
-    isPricingPlansValid &&
-    Array.isArray(props.similar_press_releases) &&
+  const isSimilarReportsListValid = Array.isArray(props.similar_press_releases) &&
     props.similar_press_releases.length > 0;
+  const isSideDataValid =
+    isPricingPlansValid || isSimilarReportsListValid;
 
   return (
     <>
@@ -62,7 +62,7 @@ function PressReleaseDetailContainer(props: Props) {
                       reportid=""
                     />
                   )}
-                  <SimilarReleases />
+                  {isSimilarReportsListValid && <SimilarReleases />}
                 </div>
               </div>
             )}
