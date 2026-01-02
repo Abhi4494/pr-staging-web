@@ -6,11 +6,11 @@ import {
   // fetchMCRReportTOC,
 } from "@/lib/mcr/api";
 import { UrlParams } from "@/types";
-import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
 
 // import { generatePageMetaData } from "@/utils/api.helpers";
 import Image from "next/image";
 import ScrollToTop from "@/components/ui/common/defaults/ScrollToTop";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -60,7 +60,8 @@ export default async function MCRReportDetailLayout({
 
   // const response = await fetchMCRReportSummary(body);
   // // if (response.statusCode !== 200) return ;
-  if (response.statusCode !== 200) return <ErrorPage />;
+  if (!response) notFound();
+  if (response.statusCode !== 200) notFound();
   const data = response.data;
 
   const {

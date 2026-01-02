@@ -22,7 +22,7 @@ function PageContainer() {
   return (
     <>
       <Banner {...bannerData} />
-      <div className="stn-pad-x">
+      <div className="stn-pad-x hidden">
         <SwiperCarousel
           spaceBetween={30}
           slidesPerView={1}
