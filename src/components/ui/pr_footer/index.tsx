@@ -298,7 +298,7 @@ function PR_Footer(props: Props) {
           <li>
             <a href={"https://twitter.com/procurementres"}>
               <Image
-                src={"/x.svg"}
+                src={"/blog-detail/twitter-logo-2.webp"}
                 width={25}
                 height={25}
                 alt="Social Media icon Twitter i.e X"
