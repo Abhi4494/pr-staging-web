@@ -47,9 +47,9 @@ const solutions = [
     url: "category-compass",
   },
   {
-    title: "Market Monitor",
+    title: "Commodity Compass",
     description:
-      "Market Monitor provides real-time insights, including price tracking, news analysis, and forecasts, to support proactive procurement and sourcing decisions.",
+      "Commodity Compass provides real-time insights, including price tracking, news analysis, and forecasts, to support proactive procurement and sourcing decisions.",
     features: [
       {
         id: 1,
@@ -73,7 +73,7 @@ const solutions = [
       },
     ],
     image: "/our-sol-img-2.webp",
-    url: "#",
+    url: "commodity-compass",
   },
   {
     title: "Data Analytics and Automation",

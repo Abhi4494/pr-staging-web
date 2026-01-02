@@ -16,7 +16,7 @@ function MCRHomePage() {
   const stats = ["Reports", "Customers", "Industries"];
 
   const bannerContent = {
-    h1: "Plant Project Reports",
+    h1: "Manufacturing Plant Project Report",
     para: "Gain access to detailed, research-backed plant project reports that outline complete process flows, capital costs, operating expenses, and financial outcomes to support informed project planning and investment decisions.",
   };
 
@@ -64,19 +64,19 @@ function MCRHomePage() {
           buttonText: "View More",
         },
       },
-      {
-        id: 4,
-        label: "case study 4",
-        isActive: false,
-        href: "/case-study-1",
-        content: {
-          header: "Optimizing LAB Procurement & Plant Setup for FMCG Company",
-          description:
-            "Procurement Resource helped an FMCG client optimize LAB procurement costs and assess plant setup feasibility. The study included cost breakdowns and operational insights, leading to 15% procurement savings and better supplier negotiations.",
-          image: "/mcr-images/case-study.webp",
-          buttonText: "View More",
-        },
-      },
+      // {
+      //   id: 4,
+      //   label: "case study 4",
+      //   isActive: false,
+      //   href: "/case-study-1",
+      //   content: {
+      //     header: "Optimizing LAB Procurement & Plant Setup for FMCG Company",
+      //     description:
+      //       "Procurement Resource helped an FMCG client optimize LAB procurement costs and assess plant setup feasibility. The study included cost breakdowns and operational insights, leading to 15% procurement savings and better supplier negotiations.",
+      //     image: "/mcr-images/case-study.webp",
+      //     buttonText: "View More",
+      //   },
+      // },
     ],
   };
 
