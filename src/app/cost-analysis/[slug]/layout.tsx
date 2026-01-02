@@ -22,6 +22,10 @@ export async function generateMetadata({ params }: UrlParams) {
 
   const { seoData } = response;
 
+  if (!seoData) {
+    notFound();
+  }
+
   if (seoData === undefined) return;
   // const
 
@@ -61,6 +65,10 @@ export default async function Layout({
   };
 
   const { seoData, reportDetail } = response;
+
+  if (!seoData || !reportDetail) {
+    notFound();
+  }
 
   const pricingBody = {
     price_type: "PCR", //Pass "PCR" or "MRR"

@@ -105,7 +105,7 @@ function PR_Header(props: Props) {
           //   console.log("clicked");
           // },
         },
-              {
+        {
           // label: "Supply Chain Intelligence",
           label: "Digital Solutions",
           link: "digital-solutions",
@@ -220,7 +220,11 @@ function PR_Header(props: Props) {
                   className=""
                 />
               </a>
-              <Link href="/contact-us" className="tab-sm:hidden" aria-label="Call Support">
+              <Link
+                href="/contact-us"
+                className="tab-sm:hidden"
+                aria-label="Call Support"
+              >
                 <Image
                   src="/call.svg"
                   width={22}
@@ -253,9 +257,12 @@ function PR_Header(props: Props) {
 
             {/* <!-- Login Button --> */}
             <div className="login-button tab-sm:hidden">
-              <Link href="/login" className="btn btn-login">
+              <a
+                href="https://www.procurementresource.com/account/login"
+                className="btn btn-login"
+              >
                 Login
-              </Link>
+              </a>
             </div>
           </div>
         </nav>
