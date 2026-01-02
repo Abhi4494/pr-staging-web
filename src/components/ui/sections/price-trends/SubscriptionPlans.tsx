@@ -26,12 +26,12 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
         <div className="flex-1">
           <h2 className="stn-h2 text-purple-1 mb-4">Subscription Plans</h2>
           <p className="text-black-2 text-[15px] md:text-[18px] 2xl:text-lg leading-relaxed lg:max-w-xl mb-10">
-            Unlock full access to Procurement Resource price databases,
+            Unlock full access to Procurement Resource&apos;s price databases,
             interactive charts, and short-term forecasts for thousands of
-            commodities. Compare prices across regions,
-            download historical data, and add analyst-backed insights to your
-            sourcing decisions with flexible plans that scale with your
-            portfolio size.
+            commodities. Elevate your sourcing decisions by comparing prices
+            across regions, downloading historical data, and layering in
+            analyst-backed insights, all with our flexible plans that scale as
+            your portfolio grows.
           </p>
 
           <div className="mt-10">
@@ -100,7 +100,11 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
 
               <Link
                 // href={url ? `${url}/pricerequest` : `#`}
-                href={url ? `${url}-price-trends/pricerequest` : `priceindex/subscription`}
+                href={
+                  url
+                    ? `${url}-price-trends/pricerequest`
+                    : `priceindex/subscription`
+                }
                 className="bg-purple-1 block text-center hover:bg-purple-2 text-white md:w-2/3 w-full py-3 rounded-md font-medium transition"
               >
                 Subscribe Now
