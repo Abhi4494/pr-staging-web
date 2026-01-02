@@ -9,6 +9,8 @@ function MethodologyDetailBanner(props: Props) {
   const breadCrumb =
     props.slug === "mcr"
       ? "Manufacture Plant Report"
+      : props.slug === "pcr"
+      ? "Production Cost Report"
       : props.slug.split("-").join(" ");
 
   return (

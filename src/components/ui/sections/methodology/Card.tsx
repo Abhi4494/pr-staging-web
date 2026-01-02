@@ -5,7 +5,7 @@ import { Card } from "./MethodologyContainer";
 type Props = Card;
 
 function MethodologyCard(props: Props) {
-  const { image, title, description, buttonLabel, link } = props;
+  const { image, title, description, buttonLabel, link, showBtn } = props;
 
   const style = {
     boxShadow: "1px 2px 8px 0 rgba(218, 218, 218, 0.25)",
@@ -29,11 +29,13 @@ function MethodologyCard(props: Props) {
         <div className="basis-[55%] flex flex-col justify-center">
           <h2 className="stn-h2 text-purple-1">{title}</h2>
           <p className="text-black-1 w-full">{description}</p>
-          <Button
-            link={link !== "#" ? link : undefined}
-            label={buttonLabel}
-            className="w-fit text-white mt-2 lg:mt-6 p-2 lg:px-6 lg:py-4 rounded-xl bg-purple-1 hover:bg-purple-2"
-          />
+          {showBtn && (
+            <Button
+              link={link !== "#" ? link : undefined}
+              label={buttonLabel}
+              className="w-fit text-white mt-2 lg:mt-6 p-2 lg:px-6 lg:py-4 rounded-xl bg-purple-1 hover:bg-purple-2"
+            />
+          )}
         </div>
       </div>
     </>

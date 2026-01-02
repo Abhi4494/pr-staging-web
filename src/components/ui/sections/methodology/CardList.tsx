@@ -13,7 +13,7 @@ function MethodologyCardList(props: Props) {
       <div>
         <div className="flex flex-col gap-7">
           {data.map((card, index) => {
-            return <MethodologyCard key={index} {...card} />;
+            return card.show && <MethodologyCard key={index} {...card} />;
           })}
         </div>
       </div>

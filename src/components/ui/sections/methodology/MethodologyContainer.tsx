@@ -10,6 +10,8 @@ export interface Card {
   description: string;
   buttonLabel: string;
   link: string;
+  show: boolean;
+  showBtn: boolean;
 }
 
 function MethodologyContainer() {
@@ -20,6 +22,10 @@ function MethodologyContainer() {
       <MethodologyBanner />
       <section>
         <div className="stn-pad-x my-[25px]">
+          <p className="text-lg lg:text-2xl text-purple-1 mb-7">
+            Discover the methodologies behind our tools, designed to optimise
+            procurement, sourcing, and supplier management.
+          </p>
           {<MethodologyCardList data={data} />}
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { MethodologyDescriptionData } from "../MethodologyData";
+import CRContent from "./complexity-reduction/CRContent";
 import MCRDetailContent from "./mcr/MCRDetailContent";
 import PCRDetailContent from "./pcr/PCRDetailContent";
 import PriceTrendDetailContent from "./price-trends/PriceTrendDetailContent";
@@ -41,6 +42,13 @@ function MethodologyContent(props: Props) {
     return (
       <>
         <PriceTrendDetailContent />
+      </>
+    );
+  }
+  if (slug === "complexity-reduction") {
+    return (
+      <>
+        <CRContent />
       </>
     );
   }
