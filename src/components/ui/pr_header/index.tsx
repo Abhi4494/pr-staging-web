@@ -208,7 +208,7 @@ function PR_Header(props: Props) {
             {/* <!-- Right Side Icons --> */}
             <div className="nav-icons flex items-center gap-4 mob-md:gap-2">
               <a
-                href="https://www.linkedin.com/company/procurement-resource-official"
+                href="https://www.linkedin.com/company/procurement-resource-official/"
                 className=" p-1 rounded-sm tab-sm:hidden"
                 aria-label="LinkedIn"
               >

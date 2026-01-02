@@ -296,42 +296,42 @@ function PR_Footer(props: Props) {
         </div>
         <ul className="flex gap-3">
           <li>
-            <Link href={"/"}>
+            <a href={"https://twitter.com/procurementres"}>
               <Image
                 src={"/x.svg"}
                 width={25}
                 height={25}
                 alt="Social Media icon Twitter i.e X"
               />
-            </Link>
+            </a>
           </li>
           <li>
-            <Link href={"/"}>
+            <a href={"https://www.instagram.com/procurementresource/"}>
               <Image
                 src={"/insta.svg"}
                 width={25}
                 height={25}
-                alt="Social Media icon Twitter i.e X"
+                alt="Social Media icon instagram i.e insta"
               />
-            </Link>
+            </a>
           </li>
           <li>
-            <Link href={"/"}>
+            <a href={"https://www.linkedin.com/company/procurement-resource-official/"}>
               <Image
                 src={"/in.svg"}
                 width={25}
                 height={25}
-                alt="Social Media icon Twitter i.e X"
+                alt="Social Media icon linkedin i.e in"
               />
-            </Link>
+            </a>
           </li>
           <li>
-            <Link href={"/"}>
+            <Link href={"https://www.facebook.com/procurementresourceofficial"}>
               <Image
                 src={"/fb.svg"}
                 width={25}
                 height={25}
-                alt="Social Media icon Twitter i.e X"
+                alt="Social Media icon facebook i.e fb"
               />
             </Link>
           </li>
