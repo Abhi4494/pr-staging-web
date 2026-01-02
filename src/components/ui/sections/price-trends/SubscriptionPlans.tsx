@@ -88,7 +88,8 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
             {/* LEFT: Pricing Info */}
             <div className="my-auto flex-1 w-full md:min-w-[240px]">
               <h3 className="text-neutral-800 main-inter font-semibold text-lg md:text-[22px] mb-3">
-                Price Index Per Region
+                {/* Price Index Per Region */}
+                For Regional Coverage Plans
               </h3>
               <p className="hidden text-purple-1 text-xl mb-2">Starting From</p>
               <p className="hidden font-bold stn-h3 text-purple-1 mb-3 md:mb-10">
