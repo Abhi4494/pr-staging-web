@@ -639,3 +639,8 @@ export function convertObjectToFormData(obj: Record<string, unknown>) {
   }
   return formDataObject;
 }
+
+export const sliceUntil = (text: string, keyword: string) => {
+  const index = text.toLowerCase().indexOf(keyword.toLowerCase());
+  return index !== -1 ? text.slice(0, index + keyword.length).trim() : text;
+};

@@ -2,7 +2,7 @@ import SearchSection from "@/components/ui/sections/mcr/SearchSection";
 import CaseStudy from "@/components/ui/sections/mcr/CaseStudy";
 import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
 import MCRBanner from "@/components/ui/sections/mcr/Banner";
-import KeyFeatures from "@/components/ui/sections/mcr/KeyFeatures";
+// import KeyFeatures from "@/components/ui/sections/mcr/KeyFeatures";
 import WhyProcurement from "@/components/ui/sections/mcr/WhyProcurement";
 import ReportInclusionsCarousel from "@/components/ui/sections/mcr/ReportInclusionsCarousel";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
@@ -96,7 +96,7 @@ function MCRHomePage() {
         bottomBgcolor="bg-gray-4"
         path="/methodology/mcr"
       />
-      <KeyFeatures />
+      {/* <KeyFeatures /> */}
       <WhyProcurement />
       <OurClientsPcr />
     </div>

@@ -13,6 +13,7 @@ import { fetchMCRReportsList } from "@/lib/mcr/api";
 import SearchResults from "../../common/defaults/searchResults";
 import { API_MCR_Reports_List_TYPE } from "@/types";
 import Link from "next/link";
+import CustomLoader from "../../common/loader/LoaderV5";
 
 function SearchSection() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -95,7 +96,9 @@ function SearchSection() {
               noResultComponent={
                 searchTerm.length >= 3 ? (
                   isLoading ? (
-                    <div className="p-4 text-center bg-gray-2">Loading...</div>
+                    <div className="p-4 flex items-center justify-center text-center bg-gray-2">
+                      <CustomLoader />
+                    </div>
                   ) : (
                     <NoSearchResults />
                   )

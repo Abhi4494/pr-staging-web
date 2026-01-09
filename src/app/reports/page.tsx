@@ -164,6 +164,7 @@ function MCRReports() {
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
           isDataLoading={loading}
+          searchResults={mcrReports}
           onSearchBtnClick={() =>
             handleScrollIntoView(reportsListRef, "start", "smooth", "start")
           }

@@ -8,12 +8,30 @@ import { Col } from "../../containers/Col";
 import { H2 } from "../../containers/Header";
 import Row from "../../containers/Row";
 import Section from "../../containers/Section";
+import SearchResults from "../../common/defaults/searchResults";
+import { sliceUntil } from "@/utils/helpers";
+import NoSearchResults from "../../common/defaults/NoSearchResults";
+import CustomLoader from "../../common/loader/LoaderV5";
+
+type SearchResults = {
+  id: number;
+  image: string;
+  title: string;
+  discount: number;
+  url: string;
+  price: string;
+  description: {
+    headline: string;
+    summary: string;
+  };
+};
 
 type Props = {
   searchTerm?: string;
   setSearchTerm?: React.Dispatch<SetStateAction<string>>;
   isDataLoading?: boolean;
   onSearchBtnClick?: () => void;
+  searchResults?: SearchResults[] | null;
 };
 
 function SearchSection({
@@ -21,6 +39,7 @@ function SearchSection({
   setSearchTerm,
   isDataLoading = true,
   onSearchBtnClick,
+  searchResults,
 }: Props) {
   return (
     <Section
@@ -39,11 +58,47 @@ function SearchSection({
               placeHolder={"Search for Reports"}
               searchTerm={searchTerm} // This should be managed by a state in the parent component
               handleChange={(value) => setSearchTerm?.(value)} // Replace with actual handler
-              containerClassName="bg-white focus-within:outline outline-purple-1"
+              containerClassName="bg-white focus-within:outline outline-purple-1 relative z-12"
               inputClassNames={`${
                 isDataLoading ? "pointer-events-none" : ""
               } w-full py-3`}
               btnClassNames={`w-6/12 md:w-auto md:px-8`}
+              results={searchResults as SearchResults[]}
+              resultComponent={
+                <SearchResults<SearchResults>
+                  result={searchResults || []}
+                  className="grid md:grid-cols-2 gap-6 max-h-60 overflow-auto relative z-9"
+                  renderItem={(item, index) => {
+                    return (
+                      <button
+                        key={index}
+                        className="text-purple-1 text-left"
+                        onClick={() => {
+                          setSearchTerm?.(
+                            sliceUntil(item.description.headline, "project")
+                          );
+                          onSearchBtnClick?.();
+                        }}
+                      >
+                        {item.description.headline}
+                      </button>
+                    );
+                  }}
+                />
+              }
+              noResultComponent={
+                searchTerm ? (
+                  isDataLoading ? (
+                    <div className="p-4 flex items-center justify-center text-center bg-gray-2">
+                      <CustomLoader />
+                    </div>
+                  ) : (
+                    <NoSearchResults />
+                  )
+                ) : (
+                  <></>
+                )
+              }
               //   resultComponent={<div>results</div>}
               //   noResultComponent={<NoSearchResults />}
               buttonType="button"
