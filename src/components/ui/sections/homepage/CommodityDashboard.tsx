@@ -67,16 +67,28 @@ export default function CommodityDashboard(props: Props) {
     (key, index) => {
       if (Array.isArray(reportData[key]) && reportData[key].length > 0) {
         const tabName = key.includes("pcr")
-          ? "Production Cost Report"
+          ? "Production Cost Reports"
           : key.includes("mcr")
           ? "Manufacturing Reports"
           : key.includes("price")
-          ? "Price trend"
+          ? "Price trends Products"
+          : "";
+        const urlPrefix = key.includes("pcr")
+          ? "cost-analysis"
+          : key.includes("mcr")
+          ? "reports"
+          : key.includes("price")
+          ? "resource-center"
           : "";
         // Your logic here
         return {
           reportlist: reportData[`${key}`],
-          reportTab: { index, tabName, ref: reportRefs.current?.[index] },
+          reportTab: {
+            index,
+            tabName,
+            url: urlPrefix,
+            ref: reportRefs.current?.[index],
+          },
         };
       }
     }
@@ -382,7 +394,7 @@ export default function CommodityDashboard(props: Props) {
                 >
                   <div className="cd-tabs-header px-4 py-2">
                     <div className="flex justify-between items-center mb-4">
-                      <h2 className="text-lg font-medium">Report</h2>
+                      <h2 className="text-lg font-medium">Reports</h2>
                       <Link
                         href={"/"}
                         className="hidden! xl:hidden flex tab-md:hidden tab-sm:flex relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white"
@@ -466,6 +478,15 @@ export default function CommodityDashboard(props: Props) {
                         </div>
                       );
                     })}
+                  </div>
+                  <div className="flex justify-end px-4 pb-4">
+                    {/* activeReportTab */}
+                    <Link
+                      href={`/${activeReportTab?.url}`}
+                      className="flex tab-md:hidden tab-sm:flex relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white"
+                    >
+                      View All
+                    </Link>
                   </div>
                 </div>
               )}
