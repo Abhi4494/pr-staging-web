@@ -20,6 +20,7 @@ import { loadIndustries } from "@/utils/api.helpers";
 import { PCR_API_PRODUCT_TYPE } from "@/types";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
+import { handleScrollIntoView } from "@/utils/helpers";
 // import { fetchProducts } from "@/lib/pcr/api";
 
 // Constants
@@ -45,6 +46,8 @@ export default function IndustrialProductsCovered() {
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
+
+  const productListRef = React.useRef<HTMLDivElement>(null);
 
   const fetchProductList = useDebounce(
     async (
@@ -125,6 +128,7 @@ export default function IndustrialProductsCovered() {
     );
 
     setActiveIndustry(isActive ? id : null);
+    handleScrollIntoView(productListRef, "start", "smooth", "start");
   };
 
   useEffect(() => {
@@ -186,7 +190,7 @@ export default function IndustrialProductsCovered() {
               )}
           <SearchSection isLoading={setLoading} />
 
-          <div className="pb-[50px]">
+          <div ref={productListRef} className="pb-[50px]">
             {loading ? (
               <div className="bg-gray-300 h-100 flex items-center justify-center">
                 {/* Loading... */}

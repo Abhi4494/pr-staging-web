@@ -16,6 +16,7 @@ import { loadIndustries } from "@/utils/api.helpers";
 import { MCR_Report_Type } from "@/types";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
+import { handleScrollIntoView } from "@/utils/helpers";
 
 //Constants
 const DEFAULT_PAGE_SIZE = 12;
@@ -39,6 +40,8 @@ function MCRReports() {
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const controllerRef = useRef<AbortController | null>(null);
+
+  const reportsListRef = useRef<HTMLDivElement>(null);
 
   const fetchProductList = useDebounce(
     async (
@@ -136,6 +139,8 @@ function MCRReports() {
     );
 
     setActiveIndustry(isActive ? id : null);
+
+    handleScrollIntoView(reportsListRef, "start", "smooth", "start");
   };
 
   useEffect(() => {
@@ -159,6 +164,9 @@ function MCRReports() {
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
           isDataLoading={loading}
+          onSearchBtnClick={() =>
+            handleScrollIntoView(reportsListRef, "start", "smooth", "start")
+          }
         />
         <BrowseIndustry
           industryList={industryList}
@@ -168,37 +176,39 @@ function MCRReports() {
             "Explore plant project reports across multiple sectors, each offering structured process insights, cost breakdowns, and full project economics."
           }
         />
-        {loading ? (
-          <div
-            id="loading-div"
-            className="bg-gray-300 h-100 flex items-center justify-center"
-          >
-            <CustomLoader/>
-          </div>
-        ) : (
-          <div className="bg-gray-1 py-10">
-            <MCRReportsList reportList={mcrReports} />
-            {totalPages !== 0 && (
-              <div className="mb-[50px] stn-pad-x relative z-1 mt-10 flex items-center justify-center gap-4 text-sm text-gray-700">
-                <CustomPagination
-                  page={page}
-                  totalPages={totalPages}
-                  pageSize={pageSize}
-                  pageSizeOptions={[12, 25, 50]}
-                  onPageChange={(newPage) => {
-                    setLoading(true);
-                    setPage(newPage);
-                  }}
-                  onPageSizeChange={(newSize) => {
-                    setLoading(true);
-                    setPageSize(newSize);
-                    setPage(1); // Reset page when pageSize changes
-                  }}
-                />
-              </div>
-            )}
-          </div>
-        )}
+        <div ref={reportsListRef}>
+          {loading ? (
+            <div
+              id="loading-div"
+              className="bg-gray-300 h-100 flex items-center justify-center"
+            >
+              <CustomLoader />
+            </div>
+          ) : (
+            <div className="bg-gray-1 py-10">
+              <MCRReportsList reportList={mcrReports} />
+              {totalPages !== 0 && (
+                <div className="mb-[50px] stn-pad-x relative z-1 mt-10 flex items-center justify-center gap-4 text-sm text-gray-700">
+                  <CustomPagination
+                    page={page}
+                    totalPages={totalPages}
+                    pageSize={pageSize}
+                    pageSizeOptions={[12, 25, 50]}
+                    onPageChange={(newPage) => {
+                      setLoading(true);
+                      setPage(newPage);
+                    }}
+                    onPageSizeChange={(newSize) => {
+                      setLoading(true);
+                      setPageSize(newSize);
+                      setPage(1); // Reset page when pageSize changes
+                    }}
+                  />
+                </div>
+              )}
+            </div>
+          )}
+        </div>
         <OurClientsPcr />
         <ProductDBBenefits className="bg-gray-1 py-[50px]" />
         <MethodologySection

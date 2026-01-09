@@ -1,6 +1,7 @@
 import React, { CSSProperties } from "react";
 import Link from "next/link";
 import Icon from "@/components/svgs";
+import NoSearchResults from "../../common/defaults/NoSearchResults";
 
 type Report1 = {
   title?: string;
@@ -96,8 +97,8 @@ export default function ProductList({ products, style }: Props) {
                 </div>
               ))
             ) : (
-              <div className="col-span-full text-center">
-                No Results Found!!! Try Again
+              <div className="col-span-full flex items-center justify-center text-center">
+                <NoSearchResults placeholder="No Products found for given criteria."/>
               </div>
             )}
           </div>

@@ -1,6 +1,7 @@
 import { Price_Trend_Product_TYPE } from "@/types";
 import Link from "next/link";
 import CustomLoader from "../../common/loader/LoaderV5";
+import NoSearchResults from "../../common/defaults/NoSearchResults";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -41,8 +42,8 @@ function ProductList({ productList, isLoading }: Props) {
                   );
                 })
               ) : (
-                <div className="p-2 col-span-full text-center">
-                  No Products To Show!!!
+                <div className="p-2 col-span-full flex items-center justify-center text-center">
+                  <NoSearchResults placeholder="No Products found for given criteria." />
                 </div>
               )
             ) : (

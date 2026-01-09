@@ -15,6 +15,7 @@ import { Price_Trend_Product_TYPE } from "@/types";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 import { useDebounce } from "@/hooks/useDebounce";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
+import { handleScrollIntoView } from "@/utils/helpers";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -40,6 +41,8 @@ function PriceTrendCoverage() {
 
   const [loading, setLoading] = useState(true);
 
+  const productListRef = useRef<HTMLDivElement>(null);
+
   const handleIndustryFilter = async (
     id: number,
     name: string,
@@ -54,9 +57,11 @@ function PriceTrendCoverage() {
     );
     setActiveIndustry(isActive ? id : null);
 
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
+    handleScrollIntoView(productListRef, "start", "smooth", "start");
+
+    // setTimeout(() => {
+    //   setLoading(false);
+    // }, 500);
   };
 
   const fetchPriceTrendProducts = useDebounce(
@@ -134,12 +139,17 @@ function PriceTrendCoverage() {
               />
             )
           : displayIndustry === "show" && (
-              <div className="p-6 text-center flex justify-center" style={INDUSTRY_BG}>
-                <CustomLoader/>
+              <div
+                className="p-6 text-center flex justify-center"
+                style={INDUSTRY_BG}
+              >
+                <CustomLoader />
               </div>
             )}
         <SearchSection searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
-        <ProductList productList={productList} isLoading={loading} />
+        <div ref={productListRef}>
+          <ProductList productList={productList} isLoading={loading} />
+        </div>
         {totalPages !== 0 && (
           <div className="mb-[50px] stn-pad-x relative z-1 flex items-center justify-center gap-4 text-sm text-gray-700">
             <CustomPagination

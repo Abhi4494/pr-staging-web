@@ -13,12 +13,14 @@ type Props = {
   searchTerm?: string;
   setSearchTerm?: React.Dispatch<SetStateAction<string>>;
   isDataLoading?: boolean;
+  onSearchBtnClick?: () => void;
 };
 
 function SearchSection({
   searchTerm,
   setSearchTerm,
   isDataLoading = true,
+  onSearchBtnClick,
 }: Props) {
   return (
     <Section
@@ -44,8 +46,9 @@ function SearchSection({
               btnClassNames={`w-6/12 md:w-auto md:px-8`}
               //   resultComponent={<div>results</div>}
               //   noResultComponent={<NoSearchResults />}
-              buttonType="link"
-              href={isDataLoading ? "#loading-div" : "#mcr-reports-filter-list"}
+              buttonType="button"
+              onBtnClick={onSearchBtnClick}
+              // href={isDataLoading ? "#loading-div" : "#mcr-reports-filter-list"}
             />
           </Col>
         </Row>
