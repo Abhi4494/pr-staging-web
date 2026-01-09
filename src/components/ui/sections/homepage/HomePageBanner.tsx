@@ -43,12 +43,12 @@ const bannerServices = [
     img: "/homepage/spend-analytics.webp",
     // img: "/banner-caro-service.webp",
   },
-  {
-    index: 6,
-    name: "Sustainability",
-    img: "/homepage/sustainability.webp",
-    // img: "/banner-caro-service.webp",
-  },
+  // {
+  //   index: 6,
+  //   name: "Sustainability",
+  //   img: "/homepage/sustainability.webp",
+  //   // img: "/banner-caro-service.webp",
+  // },
 ];
 
 function HomePageBanner() {
