@@ -2,6 +2,8 @@
 import React, { useRef, useState } from "react";
 import {
   ArrowDown,
+  ArrowLeft,
+  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   SquareArrowOutUpRight,
@@ -182,6 +184,34 @@ export default function CommodityDashboard(props: Props) {
     return () => clearInterval(interval);
   }, [commodityPriceDatabase, activeCommodityTab, isHovered]);
 
+  const handleCommodityArrowClick = (direction: "left" | "right") => {
+    if (!commodityPriceDatabase.length || !activeCommodityTab) return;
+
+    const currentIndex = commodityPriceDatabase.findIndex(
+      (c) => c.category.CategoryName === activeCommodityTab.CategoryName
+    );
+
+    if (currentIndex === -1) return;
+
+    let nextIndex = direction === "right" ? currentIndex + 1 : currentIndex - 1;
+
+    // loop around
+    if (nextIndex < 0) nextIndex = commodityPriceDatabase.length - 1;
+    if (nextIndex >= commodityPriceDatabase.length) nextIndex = 0;
+
+    const nextCommodity = commodityPriceDatabase[nextIndex];
+
+    // update state
+    setActiveCommodityTab(nextCommodity.category);
+    setActiveCommodityPriceData(nextCommodity.ProductData);
+
+    // scroll tab into view
+    const tabEl = commodityRefs.current[nextIndex]?.current;
+    if (tabEl) {
+      scrollTabIntoView(tabEl, direction);
+    }
+  };
+
   return (
     <>
       {showSection && (
@@ -215,6 +245,20 @@ export default function CommodityDashboard(props: Props) {
                           />
                         </Tooltip>
                       </span>
+                      <div className="flex gap-1">
+                        <button
+                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
+                          onClick={() => handleCommodityArrowClick("left")}
+                        >
+                          <ArrowLeft color="white" />
+                        </button>
+                        <button
+                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
+                          onClick={() => handleCommodityArrowClick("right")}
+                        >
+                          <ArrowRight color="white" />
+                        </button>
+                      </div>
                     </div>
 
                     {/* Tabs */}
@@ -508,4 +552,15 @@ export default function CommodityDashboard(props: Props) {
 {
   /* <div className="flex gap-1 md:gap-4 justify-start truncate">
   </div> */
+}
+
+{
+  /* <div className="flex justify-between gap-1">
+                      <button className="bg-purple-1 rounded-full flex justify-center p-1 mb-4">
+                        <ChevronLeft color="white" />
+                      </button>
+                      <button className="bg-purple-1 rounded-full flex justify-center p-1 mb-4">
+                        <ChevronRight color="white" />
+                      </button>
+                    </div> */
 }
