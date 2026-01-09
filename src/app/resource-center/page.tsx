@@ -16,6 +16,7 @@ import CustomPagination from "@/components/ui/common/CustomPagination";
 import { useDebounce } from "@/hooks/useDebounce";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import { handleScrollIntoView } from "@/utils/helpers";
+import { useSearchParams } from "next/navigation";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -27,6 +28,9 @@ const INDUSTRY_BG: CSSProperties = {
 const DEFAULT_PAGE_SIZE = 100;
 
 function PriceTrendCoverage() {
+  const searchParams = useSearchParams();
+  const categoryId = searchParams.get("categoryId");
+
   const [searchTerm, setSearchTerm] = useState("");
   const [industryList, setIndustryList] = useState<Industry[]>([]);
   const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
@@ -72,6 +76,7 @@ function PriceTrendCoverage() {
       search?: string
     ) => {
       setLoading(true);
+      if(isIndustryLoading) return;
       const apiParams = {
         // product_type: "price-trend",
         page: currentPage,
@@ -116,9 +121,16 @@ function PriceTrendCoverage() {
         setDisplayIndustry("show");
       }
       setIsIndustryLoading(false);
-      setIndustryList(res);
+      // setIndustryList(res);
+      setIndustryList(res.map((industry:Industry)=>{
+        return {
+          ...industry,
+          isActive: Number(industry.id) === Number(categoryId) ? true : false,
+        }
+      }));
+      setActiveIndustry(categoryId ? Number(categoryId) : null);
     });
-  }, []);
+  }, [categoryId]);
 
   useEffect(() => {
     fetchPriceTrendProducts(page, pageSize, activeIndustry, searchTerm);

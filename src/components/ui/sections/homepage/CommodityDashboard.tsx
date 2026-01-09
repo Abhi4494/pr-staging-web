@@ -69,9 +69,9 @@ export default function CommodityDashboard(props: Props) {
         const tabName = key.includes("pcr")
           ? "Production Cost Reports"
           : key.includes("mcr")
-          ? "Manufacturing Reports"
+          ? "Manufacturing Plant Project Reports"
           : key.includes("price")
-          ? "Price trends Products"
+          ? "Product Price Trends"
           : "";
         const urlPrefix = key.includes("pcr")
           ? "cost-analysis"
@@ -382,13 +382,25 @@ export default function CommodityDashboard(props: Props) {
                       })}
                     </div>
                   </div>
+                  <div className="flex justify-end px-4 pb-4">
+                    {/* activeReportTab */}
+                    <Link
+                      href={{
+                        pathname: "/resource-center",
+                        query: { categoryId: activeCommodityTab?.CategoryId },
+                      }}
+                      className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px]"
+                    >
+                      View All
+                    </Link>
+                  </div>
                 </div>
               )}
 
               {/* Report Section */}
               {isReportSectionPresent && (
                 <div
-                  className={`cd=report-container ${
+                  className={`cd=report-container flex flex-col justify-between ${
                     isCommoditySectionPresent ? "lg:max-w-[53.1%]" : "w-full"
                   } w-full border border-gray-4 rounded-lg`}
                 >
@@ -405,7 +417,7 @@ export default function CommodityDashboard(props: Props) {
 
                     {/* Tabs */}
                     <div className="flex justify-between items-center">
-                      <div className="flex gap-4 justify-between w-full mb-4 mob-md:w-full overflow-x-auto scrollbar-hide truncate">
+                      <div className="flex gap-1 justify-between w-full mb-4 mob-md:w-full overflow-x-auto scrollbar-hide truncate">
                         {reportList.map((tab, index) => {
                           const isActiveTab =
                             tab?.reportTab.tabName === activeReportTab?.tabName;
@@ -483,7 +495,7 @@ export default function CommodityDashboard(props: Props) {
                     {/* activeReportTab */}
                     <Link
                       href={`/${activeReportTab?.url}`}
-                      className="flex tab-md:hidden tab-sm:flex relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white"
+                      className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px]"
                     >
                       View All
                     </Link>
