@@ -69,7 +69,7 @@ function MCRReportsList({ className, style, reportList }: Props) {
 
                   {report.discount !== 0 && (
                     <span className="absolute top-2 right-2 bg-red-badge text-white px-2 py-2 rounded text-xs">
-                      {report.discount?.toFixed(2)}% off
+                      {report.discount}% off
                     </span>
                   )}
                 </div>

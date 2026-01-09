@@ -26,7 +26,7 @@ function PCRReport({ report }: Props) {
       <div className="relative overflow-clip bg-white rounded-lg space-y-4 flex py-4 xl:pt-8 xl:pb-0 report-gradient">
         {!!Number(discount) && (
           <div className="absolute z-2 top-5 -left-4 -rotate-45 bg-trend-down text-white text-sm px-2 xl:px-4 py-2 rounded-lg">
-            {Number(discount).toFixed(2)}% OFF
+            {Number(discount)}% OFF
           </div>
         )}
         <div className="h-full xl:min-w-[190px] mob-md:max-w-[90px]">
