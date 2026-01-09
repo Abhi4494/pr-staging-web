@@ -195,6 +195,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
               ...data,
               id: data.ProductID,
               name: data.Name,
+              Url: data.Url.includes('-price-trends') ? data.Url :  data.Url + '-price-trends' ,
             })),
             prefix: "resource-center",
           },
