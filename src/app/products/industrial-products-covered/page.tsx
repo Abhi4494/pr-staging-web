@@ -110,7 +110,7 @@ export default function IndustrialProductsCovered() {
         setLoading(false);
       }
     },
-    1000
+    300
   );
 
   const handleIndustryFilter = async (

@@ -144,7 +144,7 @@ function PreseabilityProductDetail({
           productId={productDetails.id as string}
         />
       )}
-      <PreseabilityReportBanner productName={productName} />
+      <PreseabilityReportBanner h1Text={productDetails.title as string} productName={productName} />
       <ExtLinks handleHowToOrderReport={handleHowToOrderReport} handlePopUpOpen={handlePopUpOpen} />
       <SectionLinks seclinks={seclinks} />
       <ProductOverview

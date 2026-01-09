@@ -4,9 +4,10 @@ import Link from "next/link";
 
 type props = {
   productName: string;
+  h1Text?: string;
 };
 
-function PreseabilityReportBanner({ productName }: props) {
+function PreseabilityReportBanner({ productName, h1Text="" }: props) {
   return (
     <>
       <section className="preseability-report-banner-section mb-0 relative overflow-hidden">
@@ -15,7 +16,7 @@ function PreseabilityReportBanner({ productName }: props) {
             {/* Left Content */}
             <div className="text-left text-white lg:w-11/12 my-auto">
               <h1 className="stn-h1 font-medium mb-4 capitalize">
-                {productName} Cost Report
+                {h1Text || `${productName} Cost Report`} 
               </h1>
               {/* <p className="text-md text-gray-5 mb-4 lg:pr-28 leading-8">
                 The report provides a detailed analysis essential for
