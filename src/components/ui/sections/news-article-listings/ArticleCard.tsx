@@ -142,7 +142,7 @@ const ArticleCard = (props: Props) => {
   }
 
   return (
-    <section className=" py-[25px] md:py-[50px] space-y text-white">
+    <section className=" py-[25px] space-y text-white">
       {latestNews && latestNews.length > 0 && (
         <div className="relative flex xl:flex-row flex-col bg-white p-4 gap-6 rounded-lg mb-6 tab-sm:shadow-sm">
           {/* {left-- row} */}

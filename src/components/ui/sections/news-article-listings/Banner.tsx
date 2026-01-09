@@ -29,7 +29,7 @@ type Props = {
 const Banner = (props: Props) => {
   const { categories, setCategories, setActiveCategory, newsListRef } = props;
   const { searchTerm, handleEventSearchChange } = useSearch();
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number | null>(0);
   const swiperRef = useRef<SwiperRef | null>(null);
 
   const handleScrollToNewsList = () => {
@@ -41,7 +41,7 @@ const Banner = (props: Props) => {
     }
   };
 
-  const handleSlideClick = (index: number, category: Industry) => {
+  const handleSlideClick = (index: number, category?: Industry) => {
     setActiveIndex(Number(index));
     setActiveCategory?.(category);
     if (swiperRef.current) {
@@ -55,9 +55,9 @@ const Banner = (props: Props) => {
   }, []);
 
   return (
-    <div className={`xl:h-74 lg:h-70 md:h-66`}>
-      <section className="w-full md:absolute news-banner-main bg-top-center bg-cover bg-no-repeat md:min-h-[380px]  lg:min-h-[412px] xl:min-h-[480px] stn-pad-x py-[25px] md:py-[50px] space-y text-white">
-        <div className="lg:mb-10 mb-4">
+    <div className={`xl:h-88 lg:h-84 md:h-82`}>
+      <section className="w-full md:absolute news-banner-main bg-top-center bg-cover bg-no-repeat md:min-h-[400px] lg:min-h-[412px] xl:min-h-[500px] stn-pad-x py-[25px] md:py-[50px] space-y text-white">
+        <div className=" mb-4">
           <div className="flex  flex-col md:flex-row justify-between items-center">
             <h1 className="stn-h1">News and Articles</h1>
 
@@ -78,7 +78,7 @@ const Banner = (props: Props) => {
             </div>
           </div>
 
-          <p className="max-w-2xl leading-7 my-3 md:my-4">
+          <p className="max-w-2xl leading-7 my-3 md:my-1">
             A regularly updated stream of market news and analytical articles
             delivering insights into commodity pricing, price volatility,
             regulatory shifts, and global market developments.
@@ -98,13 +98,13 @@ const Banner = (props: Props) => {
               {/* Custom Pagination with Arrow Icons */}
               <div className="flex items-center  space-x-4 mb-4">
                 <button
-                  className="newsAndarticles-banner-prev-btn p-3 bg-white/20 text-white rounded-md transition-colors duration-200 hover:bg-white/20"
+                  className={`newsAndarticles-banner-prev-btn p-3 bg-white/20 text-white rounded-md transition-colors duration-200 hover:bg-white hover:text-black`}
                   aria-label="Previous Slide"
                 >
                   <ArrowLeft className="w-5 h-5" />
                 </button>
                 <button
-                  className="newsAndarticles-banner-next-btn p-3 bg-white/20 text-white rounded-md transition-colors duration-200 hover:bg-white/20"
+                  className={`newsAndarticles-banner-next-btn p-3 bg-white/20 text-white rounded-md transition-colors duration-200 hover:bg-white hover:text-black`}
                   aria-label="Next Slide"
                 >
                   <ArrowRight className="w-5 h-5" />
@@ -147,15 +147,28 @@ const Banner = (props: Props) => {
                   }}
                   modules={[Navigation, Pagination, Scrollbar]}
                 >
+                  <SwiperSlide>
+                    <button
+                      onClick={() => handleSlideClick(0, undefined)}
+                      // onClick={() => goToSlide(index)}
+                      className={`flex items-center w-[205px] md:w-auto md:min-w-[245px] h-[72px] md:h-auto px-2 py-3 rounded-lg text-base font-normal transition-colors transition-transform duration-300 ${
+                        activeIndex === 0
+                          ? "bg-white text-purple-2 justify-center"
+                          : "bg-black/10 text-white hover:bg-black/20 justify-start md:justify-center text-left md:text-center"
+                      }`}
+                    >
+                      {"All"}
+                    </button>
+                  </SwiperSlide>
                   {categories.map((category, index) => (
                     <SwiperSlide key={index}>
                       <button
-                        onClick={() => handleSlideClick(index, category)}
+                        onClick={() => handleSlideClick(index + 1, category)}
                         // onClick={() => goToSlide(index)}
                         className={`flex items-center w-[205px] md:w-auto md:min-w-[245px] h-[72px] md:h-auto px-2 py-3 rounded-lg text-base font-normal transition-colors transition-transform duration-300 ${
-                          activeIndex === index
+                          activeIndex === index + 1
                             ? "bg-white text-purple-2 justify-center"
-                            : "bg-black/10 text-white hover:bg-black/20 justify-start md:justify-center text-left md:text-center"
+                            : "bg-black/10 text-white hover:bg-black/20 justify-start md:justify-center text-left md:text-center md:mx-auto"
                         }`}
                       >
                         {category.name}
