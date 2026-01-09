@@ -76,7 +76,6 @@ function PriceTrendCoverage() {
       search?: string
     ) => {
       setLoading(true);
-      if(isIndustryLoading) return;
       const apiParams = {
         // product_type: "price-trend",
         page: currentPage,
@@ -133,8 +132,9 @@ function PriceTrendCoverage() {
   }, [categoryId]);
 
   useEffect(() => {
+    if(isIndustryLoading) return;
     fetchPriceTrendProducts(page, pageSize, activeIndustry, searchTerm);
-  }, [activeIndustry, searchTerm, page, pageSize]);
+  }, [activeIndustry, searchTerm, page, pageSize, isIndustryLoading]);
 
   return (
     <>
