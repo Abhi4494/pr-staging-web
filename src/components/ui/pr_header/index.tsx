@@ -183,7 +183,8 @@ function PR_Header(props: Props) {
             <div className="logo mob-md:scale-80">
               <Link href="/">
                 <Image
-                  src="/PR-Logo.svg"
+                  // src="/PR-Logo.svg"
+                  src="/pr-logo.webp"
                   width={123}
                   height={43}
                   alt="Procurement Resource Logo"
