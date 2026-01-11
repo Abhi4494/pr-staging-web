@@ -460,9 +460,9 @@ export default function CommodityDashboard(props: Props) {
                     {activeReportList?.map((report, i) => {
                       const activeTab = activeReportTab?.tabName;
                       const urlPrefix =
-                        activeTab === "Manufacturing Reports"
+                        activeTab === "Manufacturing Plant Project Reports"
                           ? "reports"
-                          : activeTab === "Production Cost Report"
+                          : activeTab === "Production Cost Reports"
                           ? "cost-analysis"
                           : "resource-center";
                       // const {} = report;
