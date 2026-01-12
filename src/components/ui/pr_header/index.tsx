@@ -60,8 +60,10 @@ function PR_Header(props: Props) {
               onClick: function (
                 e: React.MouseEvent<HTMLLIElement, MouseEvent>
               ) {
-                e.preventDefault();
-                console.log("clicked");
+                if (category && category.Url === "#") {
+                  e.preventDefault();
+                  console.log("clicked");
+                }
               },
             };
           }),
