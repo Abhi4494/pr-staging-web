@@ -10,6 +10,7 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import Link from "next/link";
 // import { useState } from "react";
 
 const bannerServices = [
@@ -17,30 +18,35 @@ const bannerServices = [
     index: 1,
     name: "Complexity Reduction",
     img: "/homepage/complexity-reduction.webp",
+    url:"/complexity-reduction",
     // img: "/banner-caro-service.webp",
   },
   {
     index: 2,
     name: "Cost Model",
     img: "/homepage/cost-model.webp",
+    url:"/cost-model",
     // img: "/banner-caro-service.webp",
   },
   {
     index: 3,
     name: "Procure 360",
     img: "/homepage/procure-360.webp",
+    url: "#"
     // img: "/banner-caro-service.webp",
   },
   {
     index: 4,
     name: "Sourcing Compass",
     img: "/homepage/sourcing-compass.webp",
+    url: "/sourcing-compass",
     // img: "/banner-caro-service.webp",
   },
   {
     index: 5,
     name: "Spend Analytics",
     img: "/homepage/spend-analytics.webp",
+    url: "/spend-analytics",
     // img: "/banner-caro-service.webp",
   },
   // {
@@ -131,7 +137,7 @@ function HomePageBanner() {
                 return (
                   <SwiperSlide key={idx}>
                     {item.img && (
-                      <div className="relative rounded-lg md:border border-white/20 aspect-[431/216]">
+                      <Link href={item.url} className="block relative rounded-lg md:border border-white/20 aspect-[431/216]">
                         <Image
                           alt={item.name}
                           src={item.img}
@@ -142,7 +148,7 @@ function HomePageBanner() {
                           quality={100}
                           className="h-full w-full rounded-lg object-cover"
                         />
-                      </div>
+                      </Link>
                     )}
                   </SwiperSlide>
                 );

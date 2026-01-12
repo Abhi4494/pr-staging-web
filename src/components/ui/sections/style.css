@@ -176,6 +176,14 @@
   }
 }
 
+.pr-homepage-banner-section .swiper-slide {
+  pointer-events: none;
+}
+
+.pr-homepage-banner-section .swiper-slide-active {
+  pointer-events: auto;
+}
+
 .clients-bg {
   background: var(
     --Test-theme-3,
