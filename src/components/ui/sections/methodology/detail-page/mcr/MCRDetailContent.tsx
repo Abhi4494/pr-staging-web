@@ -4,7 +4,7 @@ function MCRDetailContent() {
       <div className="space-y-4">
         <h2 className="stn-h2 text-purple-1">Our Descriptive Methodology</h2>
         <p className="text-black-2">
-          Our Manufacturing Plant Reports use an extensive, engineering-oriented
+          Our Manufacturing Plant Project Reports use an extensive, engineering-oriented
           methodology that evaluates every variable influencing project
           feasibility, cost structure, and long-term viability. This approach
           blends market intelligence, process engineering, and financial

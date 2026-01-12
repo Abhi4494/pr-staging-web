@@ -20,7 +20,7 @@ const links = [
     idx: 2,
     label: "Methodology",
     popUpName: "",
-    href: "/methodology/mcr",
+    href: "/methodology/manufacturing-plant-project-report",
     type: "link",
     icon: <Icon name="analytics" className="w-5 h-5" />,
     onclick: {},

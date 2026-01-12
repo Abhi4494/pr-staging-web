@@ -24,14 +24,14 @@ function MethodologyContent(props: Props) {
   const content = MethodologyDescriptionData;
   const { h2, first, second, third, fourth, Fifth, sixth } = content;
 
-  if (slug === "pcr") {
+  if (slug === "production-cost-report") {
     return (
       <>
         <PCRDetailContent />
       </>
     );
   }
-  if (slug === "mcr") {
+  if (slug === "manufacturing-plant-project-report") {
     return (
       <>
         <MCRDetailContent />

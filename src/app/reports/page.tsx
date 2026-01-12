@@ -216,7 +216,7 @@ function MCRReports() {
           description="Our Plant Project Report methodology combines process mapping, detailed cost analysis, and market research to evaluate project feasibility. It includes assessing raw material requirements, capital investments, and operating costs."
           buttonText="View More"
           bottomBgcolor="bg-gray-4"
-          path="/methodology/mcr"
+          path="/methodology/manufacturing-plant-project-report"
         />
       </div>
     </>

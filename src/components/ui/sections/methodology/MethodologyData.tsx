@@ -28,7 +28,7 @@ export const MethodologyCardsData = [
     description:
       "We begin by defining project objectives and scoping key cost components across regions. Our team conducts extensive primary and secondary research, gathering insights on raw materials, utilities, equipment, and capital investments. Through process mapping and detailed cost modelling, we assess both variable and fixed costs, ensuring a comprehensive financial evaluation. The result is a data-driven report that provides a clear view of plant setup requirements, cost structure, and long-term viability, enabling informed decision-making.",
     buttonLabel: "View More",
-    link: "/methodology/mcr",
+    link: "/methodology/manufacturing-plant-project-report",
     show: true,
     showBtn: true,
   },
@@ -39,7 +39,7 @@ export const MethodologyCardsData = [
     description:
       "We start by defining the scope and identifying key cost drivers within the production process. Our team combines primary research (such as supplier quotes and market insights) with secondary data on material trends, utilities, and labor costs. Using this data, we build detailed cost models, covering everything from raw materials to overheads. We then provide actionable insights and benchmarks that allow you to assess cost competitiveness, optimize sourcing strategies, and make more informed procurement decisions.",
     buttonLabel: "View More",
-    link: "/methodology/pcr",
+    link: "/methodology/production-cost-report",
     show: true,
     showBtn: true,
   },

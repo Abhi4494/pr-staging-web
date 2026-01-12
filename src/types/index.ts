@@ -231,6 +231,8 @@ export type API_COUNTER_TYPE = {
   total_mrr_reports: number;
   total_pcr_reports: number;
   total_products: number;
+  total_pt_product: number;
+  total_pcr_product: number;
 };
 
 export type API_COMMODITY_HOME_PAGE = {

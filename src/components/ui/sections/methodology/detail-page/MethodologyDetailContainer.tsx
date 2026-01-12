@@ -19,9 +19,9 @@ function MethodologyDetailContainer(props: Props) {
   const { slug } = props;
 
   const h1Text =
-    slug === "mcr"
-      ? "Descriptive Methodology for Plant Project Reports"
-      : slug === "pcr"
+    slug === "manufacturing-plant-project-report"
+      ? "Descriptive Methodology for Manufacturing Plant Project Reports"
+      : slug === "production-cost-report"
       ? "Descriptive Methodology for Production Cost Reports"
       : slug === "price-trends"
       ? "Descriptive Methodology for Price Trends"

@@ -235,7 +235,7 @@ export default function IndustrialProductsCovered() {
 
         <MethodologySection
           imageUrl="/industrial-products-covered/methodology.webp"
-          path={"/methodology/pcr"}
+          path={"/methodology/production-cost-report"}
           buttonText="View More"
           description="We deliver clear, reliable production cost assessments by combining validated primary data with comprehensive market analysis. Our transparent models provide a verified breakdown of all major cost components, from raw materials to labour. This data-driven approach is benchmarked to support your most informed investment and operational decisions."
         />

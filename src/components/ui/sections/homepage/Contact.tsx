@@ -83,7 +83,7 @@ const ContactSection: React.FC = () => {
                       <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                         <Counter
                           start={250}
-                          target={500}
+                          target={counterValues.happy_customers}
                           duration={4000}
                           content={"+"}
                           className={

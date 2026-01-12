@@ -23,7 +23,7 @@ function PR_Header(props: Props) {
       menuItems: [
         {
           label: "Plant Project Report",
-          link: "mcr",
+          link: "manufacturing-plant-project-report",
           value: (headerValues.total_mrr_reports || "").toString(),
         },
         {
@@ -45,7 +45,7 @@ function PR_Header(props: Props) {
         {
           label: "Price Trends",
           link: "price-trends",
-          value: (headerValues.total_products || "").toString(),
+          value: (headerValues.total_pt_product || "").toString(),
         },
       ],
     },

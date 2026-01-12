@@ -6,6 +6,7 @@ import MCRBanner from "@/components/ui/sections/mcr/Banner";
 import WhyProcurement from "@/components/ui/sections/mcr/WhyProcurement";
 import ReportInclusionsCarousel from "@/components/ui/sections/mcr/ReportInclusionsCarousel";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
+import { notFound } from "next/navigation";
 
 function MCRHomePage() {
   const breadcrumbs = [
@@ -80,6 +81,10 @@ function MCRHomePage() {
     ],
   };
 
+  if(true){
+    notFound();
+  }
+
   return (
     <div>
       <MCRBanner
@@ -94,7 +99,7 @@ function MCRHomePage() {
         description="Our Plant Project Report methodology combines process mapping, detailed cost analysis, and market research to evaluate project feasibility. It includes assessing raw material requirements, capital investments, and operating costs."
         buttonText="View More"
         bottomBgcolor="bg-gray-4"
-        path="/methodology/mcr"
+        path="/methodology/manufacturing-plant-project-report"
       />
       {/* <KeyFeatures /> */}
       <WhyProcurement />

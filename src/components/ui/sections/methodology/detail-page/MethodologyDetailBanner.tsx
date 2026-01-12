@@ -7,9 +7,9 @@ interface Props {
 
 function MethodologyDetailBanner(props: Props) {
   const breadCrumb =
-    props.slug === "mcr"
-      ? "Manufacture Plant Report"
-      : props.slug === "pcr"
+    props.slug === "manufacturing-plant-project-report"
+      ? "Manufacturing Plant Project Reports"
+      : props.slug === "production-cost-report"
       ? "Production Cost Report"
       : props.slug.split("-").join(" ");
 
