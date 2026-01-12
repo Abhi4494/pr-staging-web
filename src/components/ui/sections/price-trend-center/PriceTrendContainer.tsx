@@ -46,7 +46,7 @@ function PriceTrendContainer(props: Props) {
 
   return (
     <>
-      <Banner breadcrumb={breadcrumb} />
+      <Banner h1Text={name} breadcrumb={breadcrumb} />
       <Packaging h2Text={name} image={image} description={description} />
       {isReportsValid}
     </>

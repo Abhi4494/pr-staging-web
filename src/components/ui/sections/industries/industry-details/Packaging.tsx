@@ -17,7 +17,7 @@ const Packaging = () => {
   return (
     <section className="stn-pad-x py-6 md:py-12">
       <div className="container mx-auto">
-        <h2 className="stn-h2 text-purple-1 mb-6 md:mb-4">
+        <h2 className="hidden stn-h2 text-purple-1 mb-6 md:mb-4">
           {CategoryName || ""}
         </h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">

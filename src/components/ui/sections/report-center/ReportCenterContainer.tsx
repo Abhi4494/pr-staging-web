@@ -39,7 +39,7 @@ function ReportCenterContainer(props: Props) {
   return (
     <>
       <IndustryReportsProvider {...props}>
-        <Banner breadcrumb={breadcrumb} />
+        <Banner  h1Text={name} breadcrumb={breadcrumb} />
         <Packaging h2Text={name} image={image} description={description} />
         {isReportsValid}
       </IndustryReportsProvider>

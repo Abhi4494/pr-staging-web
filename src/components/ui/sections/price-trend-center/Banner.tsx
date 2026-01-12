@@ -4,6 +4,7 @@ import React from "react";
 
 interface Props {
   breadcrumb: string;
+  h1Text: string;
 }
 
 export const Banner = (props: Props) => {
@@ -11,7 +12,7 @@ export const Banner = (props: Props) => {
     <section className="mb-0">
       <div className="stn-pad-x pr-gradient-1 py-[25px]">
         <div>
-          <h1 className="stn-h1 text-white">Industries</h1>
+          <h1 className="stn-h1 text-white">{props.h1Text || "Industries"}</h1>
           <BreadCrumbs>
             <BreadCrumb
               name="Home"
