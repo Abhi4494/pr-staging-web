@@ -113,6 +113,10 @@ export default function CommodityDashboard(props: Props) {
   const [isHovered, setIsHovered] = useState(false);
   const commoditySectionRef = useRef<HTMLDivElement | null>(null);
 
+  const validReportTabs = reportList.filter((r): r is NonNullable<typeof r> =>
+    Boolean(r?.reportlist?.length)
+  );
+
   // Function to scroll the tab into view
   const handleTabClick = (name: string, index: number) => {
     //find Clicked Tab
@@ -153,6 +157,35 @@ export default function CommodityDashboard(props: Props) {
       block: "nearest", // Align the tab to the center of the container
       inline: "center", // Align horizontally to the center
     });
+  };
+
+  // function to handle Report Arrow Click
+  const handleReportArrowClick = (direction: "left" | "right") => {
+    if (!validReportTabs.length || !activeReportTab) return;
+
+    const currentIndex = validReportTabs.findIndex(
+      (r) => r.reportTab.tabName === activeReportTab.tabName
+    );
+
+    if (currentIndex === -1) return;
+
+    let nextIndex = direction === "right" ? currentIndex + 1 : currentIndex - 1;
+
+    // loop around
+    if (nextIndex < 0) nextIndex = validReportTabs.length - 1;
+    if (nextIndex >= validReportTabs.length) nextIndex = 0;
+
+    const nextReport = validReportTabs[nextIndex];
+
+    // update state
+    setActiveReportTab(nextReport.reportTab);
+    setActiveReportList(nextReport.reportlist);
+
+    // scroll tab into view
+    const tabEl = nextReport.reportTab.ref?.current;
+    if (tabEl) {
+      scrollTabIntoView(tabEl, direction);
+    }
   };
 
   React.useEffect(() => {
@@ -382,6 +415,8 @@ export default function CommodityDashboard(props: Props) {
                       })}
                     </div>
                   </div>
+
+                  {/* View All Button */}
                   <div className="flex justify-end px-4 pb-4">
                     {/* activeReportTab */}
                     <Link
@@ -407,6 +442,24 @@ export default function CommodityDashboard(props: Props) {
                   <div className="cd-tabs-header px-4 py-2">
                     <div className="flex justify-between items-center mb-4">
                       <h2 className="text-lg font-medium">Reports</h2>
+                      <div className="min-[1360px]:hidden flex gap-1">
+                        <button
+                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
+                          onClick={() => {
+                            handleReportArrowClick("left");
+                          }}
+                        >
+                          <ArrowLeft color="white" />
+                        </button>
+                        <button
+                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
+                          onClick={() => {
+                            handleReportArrowClick("right");
+                          }}
+                        >
+                          <ArrowRight color="white" />
+                        </button>
+                      </div>
                       <Link
                         href={"/"}
                         className="hidden! xl:hidden flex tab-md:hidden tab-sm:flex relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white"
@@ -491,6 +544,8 @@ export default function CommodityDashboard(props: Props) {
                       );
                     })}
                   </div>
+
+                  {/* View All Button */}
                   <div className="flex justify-end px-4 pb-4">
                     {/* activeReportTab */}
                     <Link
@@ -597,3 +652,75 @@ export default function CommodityDashboard(props: Props) {
                       </button>
                     </div> */
 }
+
+// {/* <div className="overflow-x-auto scrollbar-hide px-4 py-2">
+//   <div className="divide-y divide-gray-4 min-w-max ">
+//     {/* Table header */}
+//     <div className="flex gap-2 items-center py-3 text-left min-w-max text-black-1 font-medium text-sm">
+//       <span className="flex-shrink-0 flex-grow-1 flex truncate">
+//         {"Product"}
+//       </span>
+//       <span className="flex-shrink-0 w-14 pl-[10px] flex justify-left whitespace-nowrap">
+//         {"%Change"}
+//       </span>
+//       <span className="flex-shrink-0 w-20 pl-8 whitespace-nowrap">
+//         {"Price"}
+//       </span>
+//       <span className=" flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+//         {"UOM"}
+//       </span>
+//       <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+//         {"Region"}
+//       </span>
+//       <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+//         {"Incoterm"}
+//       </span>
+//     </div>
+//     {/* Table Data */}
+//     {activeCommodityPriceData?.map((item, idx) => {
+//       const trend = Number(item.cal_value);
+//       const trendIcon =
+//         trend === 0 ? (
+//           "N/A"
+//         ) : trend > 0 ? (
+//           <span className="flex items-center gap-1 text-trend-down">
+//             {trend}
+//             <ArrowUp size={15} color="var(--trend-down)" />
+//           </span>
+//         ) : (
+//           <span className="flex -translate-x-2 items-center gap-1 text-trend-up">
+//             {trend}
+//             <ArrowDown size={15} color="var(--trend-up)" />
+//           </span>
+//         );
+
+//       return (
+//         <div
+//           key={idx}
+//           className="flex gap-2 items-center py-3 text-left min-w-max text-black-2 text-sm"
+//         >
+//           <span className="flex-shrink-0 flex-grow-1 flex truncate">
+//             {item.ProductName}
+//           </span>
+//           <span className="flex-shrink-0 w-14 flex justify-center whitespace-nowrap">
+//             <span className="flex justify-left w-1/2">
+//               {trendIcon}
+//             </span>
+//           </span>
+//           <span className="flex-shrink-0 w-20 pl-8 whitespace-nowrap">
+//             {(item.price_index[0]?.NewPrice ?? 0).toFixed(2)}
+//           </span>
+//           <span className=" flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+//             {item.Unit || "N/A"}
+//           </span>
+//           <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+//             {item.Region || "N/A"}
+//           </span>
+//           <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+//             {item.Incoterm || "N/A"}
+//           </span>
+//         </div>
+//       );
+//     })}
+//   </div>
+// </div> */}
