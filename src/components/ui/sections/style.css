@@ -666,6 +666,9 @@
 .mcr-key-insights-table .table-area table th {
   @apply hidden;
 }
+.mcr-key-insights-table .table-area table a {
+  @apply text-blue-1;
+}
 .mcr-key-insights-table .table-area table tr:first-child {
   @apply hidden;
 }
