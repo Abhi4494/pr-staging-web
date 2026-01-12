@@ -722,7 +722,9 @@
 
 /* price trend product detail */
 
-.price-trend-analytic-description {
+.price-trend-analytic-description a[href*="/account/login"],
+.price-trend-analytic-description a[href*="/priceindex/subscription"] {
+  @apply font-bold underline;
 }
 
 .price-trend-analytic-description h2:first-child {
@@ -841,6 +843,10 @@
 
 .price-trend-product-overview .data-container p {
   @apply my-6 px-4 md:px-[36px] text-base md:text-lg text-black-2 leading-relaxed;
+}
+
+.price-trend-product-overview .data-container > ul {
+  @apply px-4 md:px-[36px];
 }
 
 .price-trend-product-overview .data-container-2 {

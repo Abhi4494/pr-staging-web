@@ -117,7 +117,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           </div>
 
           <Swiper
-            spaceBetween={6}
+            spaceBetween={20}
             modules={[Navigation, Pagination, Autoplay]}
             slidesPerView={2}
             className="w-full"
