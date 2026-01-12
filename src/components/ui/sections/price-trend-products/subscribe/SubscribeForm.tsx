@@ -138,7 +138,7 @@ function SubscribeForm({ className }: Props) {
             price assessments through a SaaS platform that lets you track
             markets by region, grade, currency, and more. For customized
             dashboards or additional details, contact our team.{" "}
-            <Link href={"#"} className="hidden text-blue-1">
+            <Link href={"/"} className="text-blue-1">
               {" "}
               Read More
             </Link>
