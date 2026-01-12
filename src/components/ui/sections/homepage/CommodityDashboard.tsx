@@ -387,7 +387,7 @@ export default function CommodityDashboard(props: Props) {
                     <Link
                       href={{
                         pathname: "/resource-center",
-                        query: { categoryId: activeCommodityTab?.CategoryId },
+                        query: { cat: activeCommodityTab?.CategoryId },
                       }}
                       className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px]"
                     >

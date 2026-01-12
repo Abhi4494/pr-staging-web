@@ -29,7 +29,7 @@ const DEFAULT_PAGE_SIZE = 100;
 
 function PriceTrendCoverage() {
   const searchParams = useSearchParams();
-  const categoryId = searchParams.get("categoryId");
+  const categoryId = searchParams.get("cat");
 
   const [searchTerm, setSearchTerm] = useState("");
   const [industryList, setIndustryList] = useState<Industry[]>([]);
