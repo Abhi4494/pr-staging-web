@@ -24,7 +24,7 @@ const ReportsCounter = () => {
     {
       id: 1,
       label: "Products",
-      count: counterValues?.total_products,
+      count: counterValues?.total_pt_product,
     },
     {
       id: 2,
