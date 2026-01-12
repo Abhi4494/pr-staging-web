@@ -247,6 +247,7 @@ export type CommodityCategory = {
 
 export type CommodityProduct = {
   ProductName: string;
+  ProductUrl: string;
   Incoterm: string;
   Region: string | null;
   Unit: string;

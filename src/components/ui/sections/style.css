@@ -722,9 +722,8 @@
 
 /* price trend product detail */
 
-.price-trend-analytic-description a[href*="/account/login"],
-.price-trend-analytic-description a[href*="/priceindex/subscription"] {
-  @apply font-bold underline;
+.price-trend-analytic-description a {
+  @apply text-blue-1 font-medium underline;
 }
 
 .price-trend-analytic-description h2:first-child {
@@ -735,9 +734,9 @@
   @apply text-black-2 leading-relaxed text-justify;
 }
 
-.price-trend-analytic-description p br {
+/* .price-trend-analytic-description p br {
   @apply hidden;
-}
+} */
 
 .price-trend-analytic-description blockquote + p {
   @apply mb-0;
@@ -1014,6 +1013,10 @@
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.article-description a {
+  @apply text-blue-1 font-medium underline;
 }
 
 /* press release detail  */

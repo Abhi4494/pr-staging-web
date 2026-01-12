@@ -352,7 +352,7 @@ export default function CommodityDashboard(props: Props) {
                           {"Product"}
                         </span>
                         <span className="flex-shrink-0 w-14 pl-[10px] flex justify-left whitespace-nowrap">
-                          {"%Change"}
+                          {"M-o-M"}
                         </span>
                         <span className="flex-shrink-0 w-20 pl-8 whitespace-nowrap">
                           {"Price"}
@@ -375,12 +375,12 @@ export default function CommodityDashboard(props: Props) {
                             "N/A"
                           ) : trend > 0 ? (
                             <span className="flex items-center gap-1 text-trend-down">
-                              {trend}
+                              {trend}%
                               <ArrowUp size={15} color="var(--trend-down)" />
                             </span>
                           ) : (
                             <span className="flex -translate-x-2 items-center gap-1 text-trend-up">
-                              {trend}
+                              {trend}%
                               <ArrowDown size={15} color="var(--trend-up)" />
                             </span>
                           );
@@ -390,9 +390,12 @@ export default function CommodityDashboard(props: Props) {
                             key={idx}
                             className="flex gap-2 items-center py-3 text-left min-w-max text-black-2 text-sm"
                           >
-                            <span className="flex-shrink-0 flex-grow-1 flex truncate">
+                            <Link
+                              href={`/resource-center/${item.ProductUrl}`}
+                              className="text-purple-1 hover:underline hover:font-medium flex-shrink-0 flex-grow-1 flex truncate"
+                            >
                               {item.ProductName}
-                            </span>
+                            </Link>
                             <span className="flex-shrink-0 w-14 flex justify-center whitespace-nowrap">
                               <span className="flex justify-left w-1/2">
                                 {trendIcon}
