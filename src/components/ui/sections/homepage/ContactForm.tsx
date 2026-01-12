@@ -47,13 +47,13 @@ function ContactForm() {
       type: "phone",
       placeholder: "Mobile Number",
       //   value: "+00 0000000000",
-      value: "1234567890",
+      value: "",
       required: true,
       countryCodeRequired: true,
       customValidator: (value: string) =>
         value.trim() === "" ? "Phone Number is required" : null,
       style: {
-        containerClass: "hidden col-span-full",
+        containerClass: "col-span-full",
         inputClass:
           "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
         labelClass: "text-gray-5 mb-1",

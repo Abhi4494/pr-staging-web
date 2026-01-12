@@ -36,7 +36,7 @@ function WorkWithUs() {
                     </p>
                     <Link
                       href="/careers"
-                      className="inline-flex items-center text-purple-1 font-medium link-btn"
+                      className="hidden! inline-flex items-center text-purple-1 font-medium link-btn"
                     >
                       Join Us{" "}
                       <span className="ml-2 bg-purple-1 transition-all p-1">
@@ -64,7 +64,7 @@ function WorkWithUs() {
                     </p>
                     <Link
                       href="/careers"
-                      className="inline-flex items-center text-purple-1 font-medium link-btn"
+                      className="hidden! inline-flex items-center text-purple-1 font-medium link-btn"
                     >
                       Join Us{" "}
                       <span className="ml-2 bg-purple-1 p-1  transition-all">
@@ -94,6 +94,15 @@ function WorkWithUs() {
                     projects, and grow professionally in an inclusive and
                     supportive environment.
                   </p>
+                  <Link
+                    href="/careers"
+                    className="inline-flex items-center mt-4 text-purple-1 font-medium link-btn"
+                  >
+                    Join Us{" "}
+                    <span className="ml-2 bg-purple-1 transition-all p-1">
+                      <ChevronRight color={"#fff"} size={18} />
+                    </span>
+                  </Link>
 
                   {/* Certification Badge */}
                   <div className="absolute top-4 right-4 flex gap-4 mob-sm:hidden">

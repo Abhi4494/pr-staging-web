@@ -129,11 +129,11 @@ export default async function Home() {
       />
       <OurSolutions />
       <UpdateCenter />
+      <CommodityNewsletter />
       <OurClients />
       <TestimonialCarousel />
       {/* <div>other sections</div> */}
       <ContactSection />
-      <CommodityNewsletter />
       <WorkWithUs />
       <Toastify />
     </>
