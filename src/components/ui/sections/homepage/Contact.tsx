@@ -100,8 +100,7 @@ const ContactSection: React.FC = () => {
                       <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
                         <Counter
                           start={round(counterValues.Subscriptions / 2)}
-                          // target={counterValues.Subscriptions}
-                          target={800}
+                          target={counterValues.Subscriptions}
                           duration={4000}
                           content={"+"}
                           className={
