@@ -71,7 +71,7 @@ export default function CommodityDashboard(props: Props) {
           : key.includes("mcr")
           ? "Manufacturing Plant Project Reports"
           : key.includes("price")
-          ? "Product Price Trends"
+          ? "Price Trends"
           : "";
         const urlPrefix = key.includes("pcr")
           ? "cost-analysis"
