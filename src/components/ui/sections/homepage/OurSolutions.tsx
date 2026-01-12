@@ -76,9 +76,9 @@ const solutions = [
     url: "commodity-compass",
   },
   {
-    title: "Data Analytics and Automation",
+    title: "Data Analytics & Automation",
     description:
-      "Market Monitor provides real-time insights, including price tracking, news analysis, and forecasts, to support proactive procurement and sourcing decisions.",
+      "Consolidated pricing, cost models, spend, supplier, and market data into structured dashboards and automated workflows, enabling faster analysis, consistent tracking, and informed procurement decisions.",
     features: [
       {
         id: 1,
