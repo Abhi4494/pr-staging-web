@@ -38,7 +38,7 @@ const CommodityNewsletter = () => {
   }
 
   return (
-    <section className="commodity-newsletter-section xl:py-20">
+    <section className="commodity-newsletter-section xl:py-10">
       <div className="section-container flex justify-center">
         <div className="bg-gray-1 rounded-xl border border-gray-4 flex flex-col lg:flex-row xl:gap-30 lg:justify-between items-center mob-lg:m-4 lg:min-w-[900px]">
           {/* Left Section */}
