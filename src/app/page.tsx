@@ -66,9 +66,14 @@ export default async function Home() {
     page: 1,
     limit: 5,
   };
+  const mfgBody = {
+    category_id: "",
+    search_text: "",
+    Url: "whey-manufacturing-plant-project-report,ammonia-manufacturing-plant-project-report,soda-ash-manufacturing-plant-project-report,laminaria-manufacturing-plant-project-report,cresol-manufacturing-plant-project-report",
+  };
 
   const mcrReportsList: API_MCR_Reports_List_TYPE[] = [];
-  const mcrReportsResponse = await fetchMCRReportsList(body, params);
+  const mcrReportsResponse = await fetchMCRReportsList(mfgBody);
   if (
     mcrReportsResponse &&
     mcrReportsResponse.statusCode === 200 &&
