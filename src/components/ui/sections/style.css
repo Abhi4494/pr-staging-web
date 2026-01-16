@@ -1132,6 +1132,7 @@
 .procure-counter {
   opacity: 0.89;
   background: var(--linear-1, linear-gradient(90deg, #2100ff 0%, #ae0dff 100%));
+  -webkit-text-fill-color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
