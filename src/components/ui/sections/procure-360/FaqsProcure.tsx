@@ -4,41 +4,77 @@ function FaqsProcure() {
 
     const dummySteps = [
   {
-    title: "What is Spend Analytics?",
+    title: "Where does Procure360 source its data from?",
     description: [
-      "Spend analytics is the process of collecting, cleaning, and analyzing procurement data to improve visibility, cut costs, and optimize supplier performance.",
+      "We procure exclusive datasets from verified global vendors. Each dataset is carefully evaluated for quality, coverage, and granularity before being integrated into our platform.",
     ],
   },
   {
-    title: "Why is spend visibility important?",
+    title: "How do you ensure data accuracy?",
     description: [
-      "Without full visibility, organizations miss hidden costs, duplicate suppliers, and unmanaged tail spend. Our tool ensures 90%+ visibility across categories.",
+      "Our workflow includes multi-step cleaning, unit standardization, HSN verification, material-level enrichment, and rigorous QC checks. This ensures the final output is accurate, consistent, and decision ready.",
     ],
   },
   {
-    title: "How does the tool help in cost savings?",
+    title: "What types of insights can I get?",
     description: [
-      "By identifying duplicate suppliers, contract leakages, and tail spend, the tool highlights 10-15% savings opportunities.",
+      "Clients can access insights on: Sourcing and supplier trends, Price and volume movement, Country and port-level activity, Purity, grade, form, trade names, and end-use segmentation Premium vs. non-premium material classification.",
     ],
   },
   {
-    title: "Can it track supplier performance?",
+    title: "Can Procure360 customize data for my specific material?",
     description: [
-      "Yes. The tool benchmarks suppliers on cost, compliance, delivery, and risk factors—helping strengthen negotiations and relationships.",
+      "Yes. We filter every dataset at a shipment level and enrich it with material-specific attributes, offering highly customized intelligence for each client.",
     ],
   },
   {
-    title: "Is it scalable for large organizations?",
+    title: "What formats do you deliver the final output in?",
     description: [
-      "Absolutely. The Spend Analytics Tool is designed to integrate with multiple systems, scale across regions, and provide customizable views for different business units.",
+      "Outputs can be delivered through: A structured & interactive Procure360 dashboard, Custom Excel reports, Presentation-ready market insights, API or raw clean data (on request).",
     ],
   },
-  // {
-  //   title: "Why is Complexity Reduction Important for business performance?",
-  //   description: [
-  //     "Business complexity refers to operational burden caused by an excessive number of SKUs, raw materials, packaging types, and suppliers. These elements often create hidden inefficiencies, drive up procurement and inventory costs, and reduce supply chain agility. Our Complexity Reduction Tool identifies, scores, and visualizes these complexity drivers—enabling businesses to streamline operations, reduce waste, and focus on high-impact areas.",
-  //   ],
-  // },
+  {
+    title: "How frequently is the data updated?",
+    description: [
+      "Update frequency varies by country and material, but we typically refresh data monthly or quarterly, depending on availability and client needs.",
+    ],
+  },
+  {
+    title: "Which industries can benefit from Procure360?",
+    description: [
+      "Procure360 is used across chemicals, food ingredients, pharmaceuticals, polymers, minerals, packaging, consumer goods, and more—essentially any industry that relies on global trade visibility.",
+    ],
+  },
+  {
+    title: "Can you handle niche or low-visibility materials?",
+    description: [
+      "Yes. Our team specializes in deep-dive material research, vendor evaluation, and custom data mapping, making us capable of tracking niche or hard-to-classify materials.",
+    ],
+  },
+  {
+    title: "Do you provide support after delivering the dashboard/report?",
+    description: [
+      "Absolutely. Our analysts assist with interpretation, scenario analysis, data additions, and any follow-up customization you may need.",
+    ],
+  },
+  {
+    title: "Is the data exclusive to IMARC?",
+    description: [
+      "Yes. We procure dedicated datasets from trusted vendors exclusively for IMARC analyses and client projects.",
+    ],
+  },
+  {
+    title: "How does pricing work?",
+    description: [
+      "Pricing depends on the number of materials, countries, depth of analysis, and delivery format. We offer flexible plans based on project complexity and client requirements.",
+    ],
+  },
+  {
+    title: "Can I request a demo?",
+    description: [
+      "Yes. You can contact our team for a guided walkthrough of Procure360, and sample dashboards tailored to your industry.",
+    ],
+  },
 ];
 
     return ( 

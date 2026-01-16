@@ -30,10 +30,16 @@ type ContentType = {
 type Props = {
   sectionClassName?: string;
   className?: string;
+  navClassName?: string;
   content: ContentType;
 };
 
-const CaseStudy = ({ sectionClassName = "", className, content }: Props) => {
+const CaseStudy = ({
+  sectionClassName = "",
+  navClassName = "",
+  className,
+  content,
+}: Props) => {
   const { title, navs } = content;
   const [navContent, setNavContent] = useState(navs);
   const [activeTab, setActiveTab] = useState(navs.find((nav) => nav.isActive));
@@ -44,35 +50,40 @@ const CaseStudy = ({ sectionClassName = "", className, content }: Props) => {
         {title}
       </H2>
       <div className="space-y-10">
-        <nav className="flex justify-center mt-4">
+        <nav className={`flex justify-center mt-4 ${navClassName || ""}`}>
           <ul
-            className={`flex flex-col w-full md:w-auto md:flex-row gap-2 ${className}`}
+            className={`flex flex-col w-full md:w-auto md:flex-row gap-2 ${
+              className || ""
+            }`}
           >
-            {navContent.map((nav) => (
-              <li
-                key={nav.id}
-                className={`cursor-pointer text-center px-4 py-2 rounded-lg transition-colors  ${
-                  nav.isActive
-                    ? "bg-purple-1 border border-transparent text-white"
-                    : "bg-gray-1 border-1 border-gray-5 text-black"
-                }`}
-              >
-                <Button
-                  label={nav.label}
-                  classNames="w-full flex items-center justify-center"
-                  labelclassName="capitalize"
-                  onClick={() => {
-                    setNavContent((prev) =>
-                      prev.map((tab) => ({
-                        ...tab,
-                        isActive: tab.id === nav.id,
-                      }))
-                    );
-                    setActiveTab(nav);
-                  }}
-                />
-              </li>
-            ))}
+            {navContent.map(
+              (nav) =>
+                nav.label !== "" && (
+                  <li
+                    key={nav.id}
+                    className={`cursor-pointer text-center px-4 py-2 rounded-lg transition-colors  ${
+                      nav.isActive
+                        ? "bg-purple-1 border border-transparent text-white"
+                        : "bg-gray-1 border-1 border-gray-5 text-black"
+                    }`}
+                  >
+                    <Button
+                      label={nav.label}
+                      classNames="w-full flex items-center justify-center"
+                      labelclassName="capitalize"
+                      onClick={() => {
+                        setNavContent((prev) =>
+                          prev.map((tab) => ({
+                            ...tab,
+                            isActive: tab.id === nav.id,
+                          }))
+                        );
+                        setActiveTab(nav);
+                      }}
+                    />
+                  </li>
+                )
+            )}
           </ul>
         </nav>
 
@@ -104,13 +115,15 @@ const CaseStudy = ({ sectionClassName = "", className, content }: Props) => {
                     </p>
                   ))}
 
-                <Button
-                  label={activeTab.content.buttonText}
-                  link={activeTab.href}
-                  classNames="mt-4 flex w-fit text-purple-1 mt-4 md:mt-8 xl:mt-5 rounded-xl bg-white/13 hover:bg-purple-1 hover:text-white transition-all ease-in-out border border-purple-1 px-6 py-2"
-                  Icon={ArrowRight}
-                  iconClassNames="origin-center -rotate-45 ml-2"
-                />
+                {activeTab.href !== "" && (
+                  <Button
+                    label={activeTab.content.buttonText}
+                    link={activeTab.href}
+                    classNames="mt-4 flex w-fit text-purple-1 mt-4 md:mt-8 xl:mt-5 rounded-xl bg-white/13 hover:bg-purple-1 hover:text-white transition-all ease-in-out border border-purple-1 px-6 py-2"
+                    Icon={ArrowRight}
+                    iconClassNames="origin-center -rotate-45 ml-2"
+                  />
+                )}
               </div>
 
               {/* Right Image */}
