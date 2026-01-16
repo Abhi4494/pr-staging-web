@@ -32,7 +32,7 @@ const bannerServices = [
     index: 3,
     name: "Procure 360",
     img: "/homepage/procure-360.webp",
-    url: "#"
+    url: "/procure-360"
     // img: "/banner-caro-service.webp",
   },
   {

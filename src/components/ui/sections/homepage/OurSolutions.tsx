@@ -156,7 +156,7 @@ const solutions = [
       {
         id: 4,
         label: "Procure 360",
-        url: "digital-solutions",
+        url: "procure-360",
       },
       {
         id: 5,

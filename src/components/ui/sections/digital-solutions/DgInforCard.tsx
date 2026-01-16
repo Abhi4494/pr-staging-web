@@ -69,7 +69,7 @@ const DgInforCard = () => {
           title="Procure360"
           description="<strong>Procure360</strong> is a trade intelligence platform that provides clear visibility into global sourcing, pricing, and supplier dynamics using detailed customs and shipment data. It enables procurement teams to benchmark prices, track material flows, identify alternative suppliers and origins, and analyse competitor sourcing patterns. By converting complex trade data into actionable insights, Procure360 supports stronger sourcing decisions, risk management, and cost optimisation."
           imageSrc="/digital/ds02.webp"
-          linkHref="#"
+          linkHref="/procure-360"
           linkLabel="Learn More"
         />
         <InfoCard
