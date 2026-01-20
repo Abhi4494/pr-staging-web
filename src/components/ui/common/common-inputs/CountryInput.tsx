@@ -101,7 +101,7 @@ function CommonCountryInput(props: Props) {
   function handleCountryInputChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) {
-      setIsDropdownOpen(true);
+    setIsDropdownOpen(true);
     onChange(e);
     const { value } = e.target;
     setSearchQuery(value);
@@ -114,6 +114,12 @@ function CommonCountryInput(props: Props) {
       country.dialCode.includes(searchQuery) ||
       country.dialCodePlus.includes(searchQuery)
   );
+
+  React.useEffect(() => {
+    onChange({
+      target: { name, value: selectedCountryData?.name || "" },
+    } as React.ChangeEvent<HTMLInputElement>);
+  }, [selectedCountryData, name, onChange]);
 
   return (
     <>
@@ -161,7 +167,7 @@ function CommonCountryInput(props: Props) {
               placeholder={placeholder}
               value={value}
               onChange={(e) => {
-                handleCountryInputChange(e)
+                handleCountryInputChange(e);
               }}
               required={required}
             />
