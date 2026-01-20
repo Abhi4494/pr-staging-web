@@ -5,15 +5,27 @@ import {
   handleNotify,
   removeKey,
 } from "@/utils/helpers";
-import { Mail, MessageSquare, Send, ShieldAlert, Sparkles, UserRound } from "lucide-react";
+import {
+  IdCard,
+  Mail,
+  MessageSquare,
+  Send,
+  ShieldAlert,
+  Sparkles,
+  UserRound,
+} from "lucide-react";
 import React, { useEffect, useState } from "react";
 import LoaderV6 from "../loader/LoaderV6";
+import Icon from "@/components/svgs";
+import CommonPhoneInput from "../common-inputs/PhoneInput";
+import useCountryData from "@/hooks/useCountryData";
+import CommonCountryInput from "../common-inputs/CountryInput";
 
 interface Props {
   ProductId?: string;
   ReportId?: string;
   apiEndPoint?: string;
-  closeForm?:()=>void;
+  closeForm?: () => void;
 }
 
 function RequestCustomisation(props: Props) {
@@ -22,6 +34,10 @@ function RequestCustomisation(props: Props) {
   const initialFormData = {
     Name: "",
     Email: "",
+    Country: "",
+    MobileNumber: "",
+    JobTitle: "",
+    CompanyName: "",
     SpecificRequest: "",
     captcha: "",
   };
@@ -38,6 +54,14 @@ function RequestCustomisation(props: Props) {
   const [spin, setSpin] = React.useState<boolean>(false);
   const captchaContainerRef = React.useRef<HTMLDivElement | null>(null);
   const captchaInputRef = React.useRef<HTMLInputElement | null>(null);
+
+  const {
+    selectedCountryCode,
+    setSelectedCountryCode,
+    allCountryData,
+    selectedCountryData,
+    setSelectedCountryData,
+  } = useCountryData(true);
 
   useEffect(() => {
     setCaptcha(captchaToken);
@@ -57,6 +81,27 @@ function RequestCustomisation(props: Props) {
       errors.Email = "Email is required.";
     } else if (!/\S+@\S+\.\S+/.test(formData.Email)) {
       errors.Email = "Please enter a valid email address.";
+    }
+
+    // Validate Phone
+    const phonePattern = /^[0-9]{10}$/;
+    if (!formData.MobileNumber || !phonePattern.test(formData.MobileNumber)) {
+      errors.MobileNumber = "Please enter a valid 10-digit number.";
+    }
+
+    //Comapny Name
+    if (!formData.CompanyName.trim()) {
+      errors.CompanyName = "Company name is required.";
+    }
+
+    //Country Name
+    if (!formData.Country.trim()) {
+      errors.Country = "Country name is required.";
+    }
+
+    //Job Title
+    if (!formData.JobTitle.trim()) {
+      errors.JobTitle = "Job Title is required.";
     }
 
     // Request validation
@@ -98,8 +143,12 @@ function RequestCustomisation(props: Props) {
       }
       setSubmitting(true);
 
+      // const body = {
+      //   ...removeKey(formData, "captcha"),
+      // };
       const body = {
         ...removeKey(formData, "captcha"),
+        MobileNumber: `${selectedCountryCode} ${formData.MobileNumber}`,
       };
       const apiBody =
         ProductId !== ""
@@ -154,8 +203,11 @@ function RequestCustomisation(props: Props) {
           Tell us about your specific needs and we&apos;ll get back to you
         </p>
 
-        <form className="w-full flex flex-col gap-7" onSubmit={handleSubmit}>
-          <div className="relative">
+        <form
+          className="w-full grid md:grid-cols-2 gap-7"
+          onSubmit={handleSubmit}
+        >
+          <div className="relative name">
             <label
               htmlFor="name"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
@@ -179,7 +231,7 @@ function RequestCustomisation(props: Props) {
               </span>
             )}
           </div>
-          <div className="relative">
+          <div className="relative email">
             <label
               htmlFor="email"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
@@ -193,7 +245,9 @@ function RequestCustomisation(props: Props) {
               name="Email"
               required
               placeholder="your.email@company.com"
-              className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              className={`w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm ${
+                !!formData.Email ? "" : "truncate"
+              }`}
               value={formData.Email}
               onChange={handleChange}
             />
@@ -203,11 +257,96 @@ function RequestCustomisation(props: Props) {
               </span>
             )}
           </div>
-          <div className="relative">
+          <CommonPhoneInput
+            type="text"
+            id="mobile"
+            name="MobileNumber"
+            required={true}
+            placeholder="9999-9999-99"
+            searchInputClassName="w-full pl-2 p-1 border border-gray-300 rounded-md"
+            phoneInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+            phoneInputClassName="focus:outline-none ml-2"
+            value={formData.MobileNumber}
+            onChange={handleChange}
+            validationError={validationErrors.MobileNumber}
+            containerClassName=""
+            labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            allCountryData={allCountryData}
+            selectedCountryCode={selectedCountryCode}
+            setSelectedCountryCode={setSelectedCountryCode}
+            selectedCountryData={selectedCountryData}
+            setSelectedCountryData={setSelectedCountryData}
+            showSelectedCountryFlag={false}
+          />
+          <div className="relative company">
+            <label
+              htmlFor="company"
+              className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            >
+              {/* <Mail className="text-purple-1" size={16} /> */}
+              <Icon name="buildings" />
+              Company Name
+            </label>
+            <input
+              type="text"
+              id="Company"
+              name="CompanyName"
+              required
+              placeholder="XYZ Company"
+              className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.CompanyName}
+              onChange={handleChange}
+            />
+            {validationErrors.CompanyName && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.CompanyName}
+              </span>
+            )}
+          </div>
+          <CommonCountryInput
+            name="Country"
+            value={formData.Country}
+            onChange={handleChange}
+            validationError={validationErrors.Country}
+            required={true}
+            allCountryData={allCountryData}
+            selectedCountryCode={selectedCountryCode}
+            setSelectedCountryCode={setSelectedCountryCode}
+            selectedCountryData={selectedCountryData}
+            setSelectedCountryData={setSelectedCountryData}
+            countryInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus-within:border-gray-2 focus-within:ring-1 focus-within:ring-gray-1 outline-none transition placeholder:text-sm"
+            countryInputClassName="focus:outline-none ml-2"
+            labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            />
+          <div className="relative job-title">
+            <label
+              htmlFor="JobTitle"
+              className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            >
+              <IdCard className="text-purple-1" size={16} />
+              Job Title
+            </label>
+            <input
+              type="text"
+              id="email"
+              name="JobTitle"
+              required
+              placeholder="Enter your job title"
+              className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.JobTitle}
+              onChange={handleChange}
+            />
+            {validationErrors.JobTitle && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.JobTitle}
+              </span>
+            )}
+          </div>
+          <div className="relative col-span-full">
             <label
               htmlFor="request"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
-            >
+              >
               <MessageSquare className="text-purple-1" size={16} />
               Ask Specific Request
             </label>
@@ -220,13 +359,13 @@ function RequestCustomisation(props: Props) {
               className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
               value={formData.SpecificRequest}
               onChange={handleChange}
-            />
+              />
           </div>
-          <div ref={captchaContainerRef} className="relative">
+          <div ref={captchaContainerRef} className="relative col-span-full">
             <label
               htmlFor="captcha"
               className="flex items-center gap-2 font-medium text-black-1 text-sm mb-1"
-            >
+              >
               <ShieldAlert className="text-purple-1" size={16} />
               Enter Captcha
             </label>
@@ -243,7 +382,7 @@ function RequestCustomisation(props: Props) {
                   type="button"
                   className="rounded bg-purple-1 text-white px-4 py-2 flex items-center"
                   onClick={() => handleCaptchaRefresh(500, setCaptcha, setSpin)}
-                >
+                  >
                   <span className={`${spin ? "animate-spin " : ""}`}>
                     &#8635;
                   </span>
@@ -260,7 +399,7 @@ function RequestCustomisation(props: Props) {
                   placeholder="Enter captcha"
                   onChange={handleChange}
                   className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
-                />
+                  />
                 <div className="text-gray-2">|</div>
               </div>
             </div>
@@ -272,7 +411,7 @@ function RequestCustomisation(props: Props) {
           </div>
           <button
             type="submit"
-            className={`mt-1 py-3 rounded-md bg-[linear-gradient(90deg,_#2B7FFF_0%,_#9810FA_100%)] text-white font-normal flex items-center justify-center gap-2 text-base shadow shadow-purple-200 hover:from-[#4677d6] hover:to-[#9820fe] transition ${
+            className={`col-span-full mt-1 py-3 rounded-md bg-[linear-gradient(90deg,_#2B7FFF_0%,_#9810FA_100%)] text-white font-normal flex items-center justify-center gap-2 text-base shadow shadow-purple-200 hover:from-[#4677d6] hover:to-[#9820fe] transition ${
               submitting ? "animate-pulse " : ""
             } disabled:bg-gray-400 disabled:opacity-55`}
           >
@@ -286,3 +425,41 @@ function RequestCustomisation(props: Props) {
 }
 
 export default RequestCustomisation;
+
+{
+  /* <input
+  type="text"
+  id="mobile"
+  name="MobileNumber"
+  required
+  placeholder="9999-9999-99"
+  className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+  value={formData.MobileNumber}
+  onChange={handleChange}
+  /> */
+}
+
+{/* <div className="relative country">
+  <label
+    htmlFor="country"
+    className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+  >
+    <Globe className="text-purple-1" size={16} />
+    Country Name
+  </label>
+  <input
+    type="text"
+    id="country"
+    name="Country"
+    required
+    placeholder="Enter country name.."
+    className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+    value={formData.Country}
+    onChange={handleChange}
+  />
+  {validationErrors.Country && (
+    <span className="absolute left-0 top-full text-red-500 text-xs">
+      {validationErrors.Country}
+    </span>
+  )}
+</div> */}
