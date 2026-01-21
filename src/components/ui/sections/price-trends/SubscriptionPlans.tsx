@@ -1,3 +1,4 @@
+import Icon from "@/components/svgs";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,9 +19,24 @@ const features = [
   "50 Products (Refer Next Page For List)",
 ];
 
+const featuresList = [
+  "Price trends across a diverse portfolio of categories amd products, spanning board to niche chemicas",
+  "Coverage extendable to grade-specific chemicals based on procurement requirements",
+  "Regular price tracking supported by robust historical datasets",
+  "News, policy updates, and key market drivers impacting price movements",
+  "Short-term and long-term price outlooks and forecasts",
+  "Supply–demand dynamics and capacity-driven market analysis",
+];
+
+const style = {
+  borderRadius: "8px",
+  background:
+    "linear-gradient(180deg, #FFF 0%, rgba(255, 255, 255, 0.00) 100%)",
+};
+
 const SubscriptionPlans = ({ url }: { url?: string }) => {
   return (
-    <section className="w-full bg-gray-1 stn-pad-x px-4 py-[25px] md:py-[50px] md:pt-[80px]">
+    <section className="w-full bg-gray-1 stn-pad-x px-4 py-[25px] md:py-[50px]">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between md:gap-12 gap-8 items-start">
         {/* LEFT */}
         <div className="flex-1">
@@ -84,7 +100,38 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
           </div>
 
           {/* Pricing Card */}
-          <div className="price-trends-subs p-4 md:p-6 flex flex-col md:flex-row items-start gap-4 md:gap-6 relative overflow-hidden">
+          <div className="price-trends-subs p-4 md:p-6 flex flex-col items-start gap-4 md:gap-6 relative overflow-hidden">
+            <p className="font-medium text-lg lg:text-2xl">
+              <span>Price Trend Dashboard - </span>
+              <span className="text-purple-1">What&apos;s Included</span>
+            </p>
+            <div className="flex flex-col gap-5 p-3" style={style}>
+              {featuresList.map((feature, index) => {
+                return (
+                  <div key={index} className="flex gap-2">
+                    <Icon
+                      name="tick"
+                      className="w-4 h-4 lg:w-5 lg:h-5 lg:p-1 flex items-center justify-center bg-green-1 rounded-full"
+                    />
+                    <p>{feature}</p>
+                  </div>
+                );
+              })}
+            </div>
+            <Link
+              // href={url ? `${url}/pricerequest` : `#`}
+              href={
+                url
+                  ? `${url}-price-trends/pricerequest`
+                  : `priceindex/subscription`
+              }
+              className="bg-purple-1 block text-center hover:bg-purple-2 text-white md:w-2/3 w-full py-3 rounded-md font-medium transition"
+            >
+              Subscribe Now
+            </Link>
+          </div>
+          {/* Pricing Card */}
+          <div className="hidden! price-trends-subs p-4 md:p-6 flex flex-col md:flex-row items-start gap-4 md:gap-6 relative overflow-hidden">
             {/* LEFT: Pricing Info */}
             <div className="my-auto flex-1 w-full md:min-w-[240px]">
               <h3 className="text-neutral-800 main-inter font-semibold text-lg md:text-[22px] mb-3">
