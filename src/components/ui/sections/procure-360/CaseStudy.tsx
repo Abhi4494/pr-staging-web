@@ -17,11 +17,11 @@ function CaseStudyProcure() {
         isActive: true,
         href: "",
         content: {
-          header: "Mastering the Philippines Betaines Market through Data-Driven Sourcing",
+          header: "Winning the Philippines Betaines Market",
           subDescription:
             "",
           description: [
-            "In the complex landscape of personal-care manufacturing, visibility into competitor movement and pricing is often the difference between market leadership and stagnant growth. Recently, a leading global manufacturer utilized the Procure360 platform to conduct a comprehensive audit of the Betaines (CAPB) market in the Philippines. By analyzing trade data from 2021 to 2024, the study revealed that the client successfully captured a dominant 45% share of the total import volume, effectively doubling the reach of their nearest competitor. Beyond volume, the platform provided a critical 'price-check' against the broader market, validating that the client had secured the most competitive unit pricing from top-tier suppliers like Guangzhou Tinci in China.",
+            "A global personal-care manufacturer leveraged the Procure360 platform to gain clear visibility into the Philippines Betaines (CAPB) market. Analysis of 2021-2024 trade data showed the client captured a dominant 45% share of total imports—nearly double that of the nearest competitor—while securing the most competitive unit pricing from leading suppliers. The study also revealed key market dynamics: 30% Active Matter remains the industry standard, accounting for 65% of imports, followed by 35%. Additionally, a shift from flexibags to 200-kg drums improved shelf-life protection and storage efficiency. These insights drove a 30-35% gain in sourcing efficiency and strengthened the client’s negotiating position across the supply chain.",
           ],
           image: "/mcr-images/case-study.webp",
           buttonText: "View More",

@@ -5,7 +5,7 @@ import KeyFeatures from "@/components/ui/sections/procure-360/KeyFeatures";
 import Methodology from "@/components/ui/sections/procure-360/Methodology";
 import ProcureBanner from "@/components/ui/sections/procure-360/ProcureBanner";
 import ScheduleADemoProcure from "@/components/ui/sections/procure-360/ScheduleADemoProcure";
-import Statistics from "@/components/ui/sections/procure-360/Statistics";
+// import Statistics from "@/components/ui/sections/procure-360/Statistics";
 import TestimonialsProcure from "@/components/ui/sections/procure-360/TestimonialsProcure";
 
 function Procure360() {
@@ -14,7 +14,7 @@ function Procure360() {
       <ProcureBanner/>
       <About/>
       <KeyFeatures/>
-      <Statistics/>
+      {/* <Statistics/> */}
       <CaseStudyProcure/>
       <ScheduleADemoProcure/>
       <Methodology/>
