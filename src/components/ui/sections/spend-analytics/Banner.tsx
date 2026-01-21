@@ -11,10 +11,11 @@ const Banner = () => {
         <div>
           <h1 className="stn-h1">Spend Analytics</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
-            Uncover hidden inefficiencies across SKUs, packaging, raw materials,
-            and suppliers. Our Complexity Tool visualizes key drivers and
-            quantifies their impact. Simplify operations and drive smarter,
-            faster decisions with data-backed clarity.
+            Gain complete visibility into procurement spend across suppliers,
+            categories, regions, and business units. Analyze cost drivers,
+            identify savings opportunities, manage tail spend, and strengthen
+            compliance with data-driven insights that support smarter sourcing
+            decisions.
           </p>
         </div>
         <div>
