@@ -7,7 +7,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { ChevronLeft, ChevronRight, Clock } from "lucide-react"; //Share2
+import { ChevronLeft, ChevronRight } from "lucide-react"; //Share2
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -21,7 +21,7 @@ import { Industry } from "../industrial-products-covered/BrowseIndustry";
 import { useDebounce } from "@/hooks/useDebounce";
 import CustomPagination from "../../common/CustomPagination";
 import { fetchNewsAndArticles } from "@/lib/news-and-articles/api";
-import { NewsArticle } from "@/interfaces";
+import { HashTagList, NewsArticle } from "@/interfaces";
 import LoaderV3 from "../../common/loader/LoaderV3";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import SideNews from "./SideNews";
@@ -33,6 +33,7 @@ import Link from "next/link";
 type Props = {
   newsListRef?: REF<HTMLDivElement | null>;
   activeCategory?: Industry;
+  tagsList?: HashTagList[];
   setActiveCategory?: Dispatch<SetStateAction<Industry | undefined>>;
 };
 
@@ -41,7 +42,7 @@ const SHOW_LATEST_NEWS = 5;
 const LATEST_NEWS_CARO = 3;
 
 const ArticleCard = (props: Props) => {
-  const { activeCategory, newsListRef } = props;
+  const { activeCategory, newsListRef, tagsList = [] } = props;
   const { searchTerm } = useSearch();
   // const [activeIndex, setActiveIndex] = useState(1);
   const [newsList, setNewsList] = useState<NewsArticle[]>([]);
@@ -76,7 +77,7 @@ const ArticleCard = (props: Props) => {
       currentPage: number,
       pageSize: number,
       category: string | null | undefined,
-      search?: string
+      search?: string,
     ) => {
       if (onMountingLoad) setOnMountingLoad(true);
       setLoading(true);
@@ -119,7 +120,7 @@ const ArticleCard = (props: Props) => {
       setLoading(false);
       setOnMountingLoad(false);
     },
-    300
+    300,
   );
 
   useEffect(() => {
@@ -127,7 +128,7 @@ const ArticleCard = (props: Props) => {
       page,
       pageSize,
       String(activeCategory?.id || ""),
-      searchTerm
+      searchTerm,
     );
   }, [page, pageSize, activeCategory, searchTerm]);
 
@@ -147,8 +148,7 @@ const ArticleCard = (props: Props) => {
         <div className="relative flex xl:flex-row flex-col bg-white p-4 gap-6 rounded-lg mb-6 tab-sm:shadow-sm">
           {/* {left-- row} */}
           {carouselNews.length > 0 && (
-            <div className="relative xl:w-1/2  w-full">
-              <div className="custom-pagination-news w-fit z-2 absolute right-0 top-0 flex items-center justify-center space-x-2  rounded-full px-2 py-2"></div>
+            <div className="relative  w-full">
               <Swiper
                 modules={[Navigation, Pagination, Autoplay]}
                 navigation={{
@@ -165,7 +165,7 @@ const ArticleCard = (props: Props) => {
                   el: ".custom-pagination-news",
                   clickable: true,
                   renderBullet: (index, className) => {
-                    return `<span class="${className} w-2.5 h-2.5 rounded-full transition-colors duration-300"></span>`;
+                    return `<span class="${className} w-8! h-2.5! rounded-lg! transition-colors duration-300"></span>`;
                   },
                 }}
                 loop={true}
@@ -184,62 +184,62 @@ const ArticleCard = (props: Props) => {
               >
                 {carouselNews.map((news, index) => (
                   <SwiperSlide key={index}>
-                    <div
-                      className={`"overflow-hidden relative h-full " ${searchTerm}`}
+                    <Link
+                      href={`/news-and-articles/${news.Url}`}
+                      className={`overflow-hidden relative h-full group ${searchTerm}`}
                     >
-                      <div className="relative w-full h-[506px] overflow-hidden">
+                      <div className="flex flex-col md:flex-row relative w-full">
                         <ImageComp
                           src={news.BannerImage}
                           alt={news.Title}
+                          width={500}
+                          height={500}
                           className="rounded-md"
-                          defaultClassName="w-full h-full relative"
-                          customImageClassName="absolute"
+                          defaultClassName="lg:w-1/2 h-auto relative"
+                          customImageClassName="md:min-h-[306px] object-left"
                         />
-
-                        <div className=" article-in-market  top-0 p-6 left-0 transform -translate-y-0 z-40 flex justify-between items-center w-full ">
-                          <div className="flex items-center gap-2 bg-black/50 p-2 rounded-lg">
-                            <Clock className="w-4 h-4 text-white" />
-                            <span className="block text-sm">
-                              {news.PublishedDate}
-                            </span>
-                          </div>
-                        </div>
-
-                        <Link href={`/news-and-articles/${news.Url}`} className="absolute left-0 bottom-0 p-2 md:p-6 hover:underline">
-                          <h2 className="text-white md:text-2xl text-lg leading-relaxed font-medium">
+                        <div className="lg:w-1/2 p-2 md:p-6 self-center">
+                          <h2 className="text-black-1 group-hover:underline md:text-2xl text-lg leading-relaxed font-medium">
                             {news.Title}
                           </h2>
-                        </Link>
+                          <p className="text-black-2 group-hover:underline">
+                            {news.ShortDescription}
+                          </p>
+                        </div>
                       </div>
-                    </div>
+                    </Link>
                   </SwiperSlide>
                 ))}
               </Swiper>
-              {/* Custom Navigation Controls */}
-              <div className="absolute top-1/2 left-0 transform -translate-y-1/2 z-40 flex justify-between w-full">
-                {/* Previous Slide Button */}
-                <button
-                  // ref={prevRef}
-                  className="newsAndarticles-latest-prev-btn bg-white text-purple-1 hover:bg-purple-2 hover:text-white p-2 transition"
-                  aria-label="Previous Slide"
-                >
-                  <ChevronLeft className="w-6 h-6 mob-lg:w-4 mob-lg:h-4" />
-                </button>
 
-                {/* Next Slide Button */}
-                <button
-                  // ref={nextRef}
-                  className="newsAndarticles-latest-next-btn bg-white text-purple-1 hover:bg-purple-2 hover:text-white p-2 transition"
-                  aria-label="Next Slide"
-                >
-                  <ChevronRight className="w-6 h-6 mob-lg:w-4 mob-lg:h-4" />
-                </button>
+              {/* Swiper Controls */}
+              <div className="flex justify-between">
+                {/* Custom Pagination */}
+                <div className="custom-pagination-news w-fit z-2 flex items-start justify-start space-x-2  rounded-full pr-2 py-2"></div>
+
+                {/* Custom Navigation Controls */}
+                <div className="flex gap-2">
+                  {/* Previous Slide Button */}
+                  <button
+                    className="newsAndarticles-latest-prev-btn bg-gray-1 text-purple-1 hover:bg-purple-1 hover:text-gray-1 p-2"
+                    aria-label="Previous Slide"
+                  >
+                    <ChevronLeft className="w-6 h-6 mob-lg:w-4 mob-lg:h-4" />
+                  </button>
+                  {/* Next Slide Button */}
+                  <button
+                    className="newsAndarticles-latest-next-btn bg-gray-1 text-purple-1 hover:bg-purple-1 hover:text-gray-1 p-2"
+                    aria-label="Next Slide"
+                  >
+                    <ChevronRight className="w-6 h-6 mob-lg:w-4 mob-lg:h-4" />
+                  </button>
+                </div>
               </div>
             </div>
           )}
 
           {/* { right-row ==} */}
-          <div className="xl:w-1/2 w-full space-y-7">
+          <div className="xl:w-1/2 w-full space-y-7 hidden">
             {/* { right-row card-1 ==} */}
             <SideNews sideNewsNo={1} news={sideNews1} />
 
@@ -248,16 +248,37 @@ const ArticleCard = (props: Props) => {
           </div>
         </div>
       )}
-      {(newsList && newsList.length > 0 && !loading) ? (
+      {tagsList.length > 0 && (
+        <div className="bg-white border border-gray-1 p-4 rounded mb-6">
+          <h2 className="stn-h2 text-black-1 mb-5">Tags</h2>
+          <div className="flex flex-wrap gap-4">
+            {tagsList.map((tag, index) => {
+              return (
+                <Link
+                  key={index}
+                  href={`news-and-articles/tag/${tag.TagUrl}`}
+                  className="bg-gray-1 p-3 backdrop-blur-[26.4px] text-purple-1"
+                >
+                  <p className="">#{tag.TagName}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
+      {newsList && newsList.length > 0 && !loading ? (
         <>
           <NewsCards newsListRef={newsListRef} newsList={newsList} />
           {/* <NewsList /> */}
         </>
       ) : (
         <>
-          {(!onMountingLoad && loading) && <LoaderV3 />}
-          {(!onMountingLoad && !loading) && (
-            <NoSearchResults className="md:justify-center h-30 md:items-center" placeholder="No News & Articles found for given criteria" />
+          {!onMountingLoad && loading && <LoaderV3 />}
+          {!onMountingLoad && !loading && (
+            <NoSearchResults
+              className="md:justify-center h-30 md:items-center"
+              placeholder="No News & Articles found for given criteria"
+            />
           )}
         </>
       )}

@@ -3,8 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import {
-  Clock,
-  // Share2
+  // Clock,
+  Share2,
 } from "lucide-react";
 import { NewsArticle } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
@@ -25,15 +25,15 @@ const NewsCards = (props: Props) => {
           <Link
             href={`/news-and-articles/${news.Url}`}
             key={index}
-            className="group rounded-lg shadow-sm border bg-white overflow-hidden relative flex flex-col p-4"
+            className="@container group rounded-lg shadow-sm border bg-white overflow-hidden relative flex flex-col p-4"
           >
             {/* Date badge */}
-            <div className="absolute top-8 left-6 bg-black/50 text-white text-sm px-2 py-1 rounded-md z-10">
+            {/* <div className="absolute top-8 left-6 bg-black/50 text-white text-sm px-2 py-1 rounded-md z-10">
               <div className="flex gap-2 items-center">
                 <Clock className="w-4 h-4 text-white" />
                 {news.PublishedDate}
               </div>
-            </div>
+            </div> */}
 
             {/* Image */}
             <ImageComp
@@ -48,15 +48,31 @@ const NewsCards = (props: Props) => {
 
             {/* Content */}
             <div className="flex flex-col flex-grow">
-              {/* <div className="text-gray-6  text-sm flex items-center gap-2 mb-2">
-                <Share2 size={16} />
-                <span>Share</span>
-                </div> */}
+              <div className="flex items-center justify-between gap-2 text-gray-6 pb-3">
+                <div className="flex justify-between @max-2xs:flex-col">
+                  {news.categoryName && (
+                    <div className="flex gap-2 items-center">
+                      <p>{news.categoryName}</p>
+                      <p className="w-[1px] h-4 bg-black-2"></p>
+                    </div>
+                  )}
+                  {news.PublishedDate && (
+                    <div className="flex gap-2 items-center @2xs:px-2">
+                      <p>{news.PublishedDate}</p>
+                      <p className="w-[1px] h-4 bg-black-2"></p>
+                    </div>
+                  )}
+                </div>
+                <div className="text-sm flex items-center gap-2">
+                  <Share2 size={16} />
+                  <span>Share</span>
+                </div>
+              </div>
 
-              <div className="border-b border-gray-2 pt-1.5 mb-1.5"> </div>
+              {/* <div className="border-b border-gray-2 pt-1.5 mb-1.5"> </div> */}
 
               <div>
-                <h3 className="lg:text-xl text-purple-3 font-semibold text-lg leading-snug mb-2 group-hover:underline cursor-pointer">
+                <h3 className="lg:text-xl text-purple-3 font-semibold text-lg leading-snug mb-2 group-hover:underline cursor-pointer line-clamp-2">
                   {news.Title}
                 </h3>
               </div>

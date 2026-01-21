@@ -82,6 +82,7 @@ export interface NewsArticle {
   CardImage: string; // URL to the image for the card (string type)
   BannerImage: string; // URL to the banner image (string type)
   PublishedDate: string; // The date the article was published (string type)
+  categoryName?:string // The Category to which news belong
 }
 
 export interface Category {

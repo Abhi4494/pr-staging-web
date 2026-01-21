@@ -287,7 +287,8 @@
 }
 .pricing-side-card-2 {
   border-radius: 8px;
-  background: linear-gradient(
+  background:
+    linear-gradient(
         -20deg,
         #22083b 30%,
         #2f1b58 47%,
@@ -336,7 +337,9 @@
   border-radius: 80px;
   background: var(--linear-1, linear-gradient(90deg, #2100ff 0%, #ae0dff 100%));
   box-shadow: 0 32px 64px -12px rgba(16, 24, 40, 0.14);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 .cost-new-btn-v2:hover {
   background: linear-gradient(90deg, #ae0dff 0%, #2100ff 100%);
@@ -433,12 +436,8 @@
 
 .sourcing-compass-banner {
   @media (max-width: 767px) {
-    background: linear-gradient(
-        90deg,
-        rgba(120, 71, 220, 0) 2.99%,
-        #804fe3 100%
-      ),
-      #000;
+    background:
+      linear-gradient(90deg, rgba(120, 71, 220, 0) 2.99%, #804fe3 100%), #000;
   }
 }
 
@@ -1009,6 +1008,12 @@
 }
 
 /* News and Articel */
+
+.custom-pagination-news
+  .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  @apply bg-blue-4;
+}
+
 .article-description .table-container {
   overflow-y: auto;
   scrollbar-width: none;

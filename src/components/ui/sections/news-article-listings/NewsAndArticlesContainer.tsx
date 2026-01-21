@@ -5,14 +5,36 @@ import Banner from "@/components/ui/sections/news-article-listings/Banner";
 import React from "react";
 import { SearchProvider } from "../../common/new_context_providers/SearchContext";
 import { Industry } from "../industrial-products-covered/BrowseIndustry";
+import { fetchTagsList } from "@/lib/common/api";
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import { HashTagList } from "@/interfaces";
 
 const NewsAndArticlesContainer = () => {
   const [categories, setCategories] = React.useState<Industry[] | undefined>();
+  const [tagsList, setTagsList] = React.useState<HashTagList[] | undefined>();
   const [activeCategory, setActiveCategory] = React.useState<
     Industry | undefined
   >();
 
   const newsListRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    async function loadTags() {
+      const tagsResponse = await fetchTagsList({
+        tag_for: "News", // Blog or News
+      });
+      const isTagResponseValid =
+        tagsResponse.statusCode === 200 && tagsResponse.data !== undefined;
+
+      const tagsList =
+        isTagResponseValid && isArrayValidAndNotEmpty(tagsResponse.data)
+          ? tagsResponse.data
+          : null;
+
+      setTagsList(tagsList);
+    }
+    loadTags();
+  }, []);
 
   return (
     <>
@@ -28,6 +50,7 @@ const NewsAndArticlesContainer = () => {
           <div className="stn-pad-x relative z-11">
             <ArticleCard
               newsListRef={newsListRef}
+              tagsList={tagsList}
               activeCategory={activeCategory}
               setActiveCategory={setActiveCategory}
             />
