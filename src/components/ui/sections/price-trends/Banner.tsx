@@ -31,6 +31,7 @@ const PriceBanner = () => {
           link="/resource-center"
           label="View Procurement Resource Product Coverage"
           Icon={ArrowUpRight}
+          iconClassNames="max-[472px]:scale-125"
         />
       </div>
     </section>
