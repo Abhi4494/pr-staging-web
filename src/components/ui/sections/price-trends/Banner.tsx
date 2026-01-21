@@ -1,11 +1,13 @@
 "use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
+import Button from "../../common/Button";
+import { ArrowUpRight } from "lucide-react";
 
 const PriceBanner = () => {
   return (
     <section
-      className={`mb-0 lg:bg-[url('/price-trends/banner.webp')] md:gradient-md-only lg:bg-cover lg:bg-top-center lg:bg-no-repeat gradient-md-only`}
+      className={`mb-0 lg:bg-[url('/price-trends/banner-new.webp')] md:gradient-md-only lg:bg-cover lg:bg-top-center lg:bg-no-repeat gradient-md-only`}
     >
       <div className="stn-pad-x py-[25px] md:py-[50px] lg:pb-[150px] space-y text-white">
         <div>
@@ -13,8 +15,8 @@ const PriceBanner = () => {
           <p className="max-w-2xl leading-7 my-3 md:my-4">
             Stay ahead of raw material markets with Procurement Resource, your
             trusted partner for real-time prices, sharp insights, and smarter
-            sourcing decisions. Fueling the world&apos;s top procurement teams with
-            intelligence that drives results.
+            sourcing decisions. Fueling the world&apos;s top procurement teams
+            with intelligence that drives results.
           </p>
         </div>
         <div>
@@ -24,6 +26,12 @@ const PriceBanner = () => {
             <BreadCrumb name="Reports" isCurrent={true} />
           </BreadCrumbs>
         </div>
+        <Button
+          className="bg-white/8 px-6 py-5 rounded-3xl flex gap-2 lg:translate-y-8 max-lg:mt-6 w-fit font-medium"
+          link="/resource-center"
+          label="View Procurement Resource Product Coverage"
+          Icon={ArrowUpRight}
+        />
       </div>
     </section>
   );

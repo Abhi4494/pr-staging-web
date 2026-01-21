@@ -6,30 +6,30 @@ import React from "react";
 import Link from "next/link";
 const OurMethod = () => {
   return (
-    <section className="w-full flex flex-col px-4 items-center py-[25px] md:py-[50px] justify-center our-method-new-sec">
-      <h2 className="text-xl md:text-2xl mb-8 md:mb-10 stn-h2 text-center text-white font-normal">
-        Our Methodology
+    <section className="w-full flex flex-col pt-[25px] md:pt-[50px] justify-center">
+      <h2 className="text-xl md:text-2xl mb-8 md:mb-10 xl:mb-20 stn-h2 stn-pad-x text-center text-white font-normal rounded-b-[40px] bg-dark-purple-1 py-5">
+        {/* Our Methodology */}
+        Our Price Analysis Methodology
       </h2>
 
-      <div className="relative w-full h-auto">
+      <div className="relative flex flex-col items-center justify-center w-full h-auto stn-pad-x">
         <Image
-          src="/price-trends/methodology-v2.webp"
+          src="/price-trend-products/our-methodolgy.webp"
           alt="100% Authentic Report Gauge"
           width={1200}
           height={450}
           layout="responsive"
           priority
         />
+        <Link
+          //  href="/procurement-resource-product-coverage"
+          href="/methodology/price-trends"
+          className=" mt-8 md:mt-10 bg-purple-1 text-white relative px-6 py-4  rounded-3xl flex items-center gap-2 hover:bg-purple-2 xl:text-[20px] text-base transition-colors"
+        >
+          View Detail Methodology
+          <ArrowUpRight size={25} />
+        </Link>
       </div>
-
-      <Link
-        //  href="/procurement-resource-product-coverage"
-        href="/methodology/price-trends"
-        className=" mt-8 md:mt-10 bg-purple-1 text-white relative px-6 py-4  rounded-3xl flex items-center gap-2 hover:bg-purple-2 xl:text-[20px] text-base transition-colors"
-      >
-        View Detail Methodology
-        <ArrowUpRight size={25} />
-      </Link>
     </section>
   );
 };

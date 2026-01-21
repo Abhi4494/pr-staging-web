@@ -11,7 +11,8 @@ import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
 import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
 import { API_COMMODITY_HOME_PAGE } from "@/types";
 import { fetchCommodityDashboardApi } from "@/lib/homepage/api";
-import ScheduleaDemo from "@/components/ui/sections/price-trends/ScheduleaDemo";
+// import ScheduleaDemo from "@/components/ui/sections/price-trends/ScheduleaDemo";
+import RequestADemo from "@/components/ui/sections/price-trends/RequestADemo";
 
 const PriceTrends = async () => {
   let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };
@@ -27,7 +28,8 @@ const PriceTrends = async () => {
       <ReportsCounter />
       <AuthenticReport />
       <OurMethod />
-      <ScheduleaDemo maxWidthClass="max-w-[1400px] xl:pt-[90px]" />
+      {/* <ScheduleaDemo maxWidthClass="max-w-[1400px] xl:pt-[90px]" /> */}
+      <RequestADemo/>
       <SubscriptionPlans />
       <OurClientsPcr />
       <ComplexityTestimonial className="py-12" />
