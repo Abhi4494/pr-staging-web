@@ -4,10 +4,17 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import React from "react";
 import Link from "next/link";
-const OurMethod = () => {
+
+type Props = {
+  className?: string;
+};
+
+const OurMethod = ({ className }: Props) => {
   return (
-    <section className="w-full flex flex-col pt-[25px] md:pt-[50px] justify-center">
-      <h2 className="text-xl md:text-2xl mb-8 md:mb-10 xl:mb-20 stn-h2 stn-pad-x text-center text-white font-normal rounded-b-[40px] bg-dark-purple-1 py-5">
+    <section
+      className={`w-full flex flex-col justify-center ${className || ""}`}
+    >
+      <h2 className="text-xl md:text-2xl mb-8 md:mb-10 stn-h2 stn-pad-x text-center text-white font-normal rounded-b-[40px] bg-dark-purple-1 py-5">
         {/* Our Methodology */}
         Our Price Analysis Methodology
       </h2>

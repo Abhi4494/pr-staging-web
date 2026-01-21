@@ -181,7 +181,7 @@ function PriceTrendCoverage() {
             />
           </div>
         )}
-        <OurMethod />
+        <OurMethod className="mb-[50px]" />
       </div>
     </>
   );

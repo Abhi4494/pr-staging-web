@@ -42,7 +42,7 @@ const AuthenticReport = () => {
 
   return (
     <section>
-      <div className="w-full pb-[10px] pt-[25px] md:pt-[50px] space-y-2 stn-pad-x justify-center bg-white">
+      <div className="w-full pb-[10px] py-[25px] md:py-[50px] space-y-2 stn-pad-x justify-center bg-white">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-center stn-h2 text-purple-1 mb-4 md:mb-6 xl:mb-12">
             Stay ahead with complete market data - pricing, insights, news, and

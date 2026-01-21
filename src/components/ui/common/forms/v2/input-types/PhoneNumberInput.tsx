@@ -137,7 +137,7 @@ const PhoneNumberInputV2: React.FC<Props> = ({
         {isDropdownOpen && (
           <div
             ref={dropdownRef}
-            className={`z-1 absolute bg-white country-dropdown w-full overflow-y-auto max-h-60`}
+            className={`z-1 absolute bg-white text-black country-dropdown w-full overflow-y-auto max-h-60`}
           >
             {/* Search Input */}
             <div className="p-2 sticky top-0 bg-white">

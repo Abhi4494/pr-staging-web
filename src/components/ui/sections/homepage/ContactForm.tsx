@@ -114,8 +114,8 @@ function ContactForm() {
   const handleFormSubmit = async (body: OBJECT) => {
     // Handle form submission
     // await fetchQuickFormAPI("contact", body);
-        const newBody = objectToFormData(body);
-        await fetchFormDataAPI("contact", newBody);
+    const newBody = objectToFormData(body);
+    await fetchFormDataAPI("contact", newBody);
   };
 
   return (
