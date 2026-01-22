@@ -345,25 +345,25 @@ export default function CommodityDashboard(props: Props) {
 
                   {/* Price List */}
                   <div className="overflow-x-auto scrollbar-hide px-4 py-2">
-                    <div className="divide-y divide-gray-4 min-w-max">
+                    <div className="divide-y divide-gray-4 min-w-max ">
                       {/* Table header */}
-                      <div className="flex gap-2 items-center py-3 text-left text-black-1 font-medium text-sm min-w-max">
-                        <span className="min-w-35 flex-1 flex truncate">
+                      <div className="flex gap-2 items-center py-3 text-left min-w-max text-black-1 font-medium text-sm">
+                        <span className="flex-shrink-0 w-35 truncate">
                           {"Product"}
                         </span>
-                        <span className="min-w-15 flex-1  whitespace-nowrap">
+                        <span className="flex-shrink-0 w-20 flex-grow-1 whitespace-nowrap">
                           {"M-o-M"}
                         </span>
-                        <span className="min-w-20 flex-1 whitespace-nowrap">
+                        <span className="flex-shrink-0 w-20 flex-grow-1 whitespace-nowrap">
                           {"Price"}
                         </span>
-                        <span className="min-w-20 flex-1 whitespace-nowrap">
+                        <span className="flex-shrink-0 w-20 flex-grow-1 whitespace-nowrap">
                           {"UOM"}
                         </span>
-                        <span className="min-w-20 flex-1 whitespace-nowrap">
+                        <span className="flex-shrink-0 w-20 flex-grow-1 whitespace-nowrap">
                           {"Region"}
                         </span>
-                        <span className="min-w-40 flex-1 whitespace-nowrap">
+                        <span className="flex-shrink-0 w-20 flex-grow-1 whitespace-nowrap">
                           {"Incoterm"}
                         </span>
                       </div>
@@ -388,27 +388,27 @@ export default function CommodityDashboard(props: Props) {
                         return (
                           <div
                             key={idx}
-                            className="flex gap-2 items-center py-3 text-left w-full text-black-2 text-sm min-w-max"
+                            className="flex gap-2 items-center py-3 text-left min-w-max text-black-2 text-sm"
                           >
                             <Link
                               href={`/resource-center/${item.ProductUrl}`}
-                              className="text-purple-1 hover:underline hover:font-medium flex-1 flex min-w-35"
+                              className="text-purple-1 hover:underline hover:font-medium flex-shrink-0 w-35 flex truncate"
                             >
                               {item.ProductName}
                             </Link>
-                            <span className="min-w-15 flex-1 whitespace-nowrap">
+                            <span className="flex-shrink-0 flex-grow-1 w-20 whitespace-nowrap">
                                 {trendIcon}
                             </span>
-                            <span className="min-w-20 flex-1 whitespace-nowrap">
+                            <span className="flex-shrink-0 flex-grow-1 w-20 whitespace-nowrap">
                               {(item.price_index[0]?.NewPrice ?? 0).toFixed(2)}
                             </span>
-                            <span className="min-w-20 flex-1 whitespace-nowrap">
+                            <span className="flex-shrink-0 flex-grow-1 w-20 whitespace-nowrap">
                               {item.Unit || "N/A"}
                             </span>
-                            <span className="min-w-20 flex-1 whitespace-nowrap">
+                            <span className="flex-shrink-0 flex-grow-1 w-20 whitespace-nowrap">
                               {item.Region || "N/A"}
                             </span>
-                            <span className="min-w-40 flex-1 whitespace-nowrap">
+                            <span className="flex-shrink-0 flex-grow-1 w-20 whitespace-nowrap">
                               {item.Incoterm || "N/A"}
                             </span>
                           </div>
