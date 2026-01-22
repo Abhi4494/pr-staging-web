@@ -10,8 +10,8 @@ function DashboardInclusion() {
   return (
     <>
       <section className="">
-        <div className="absolute inset-0 z-2" style={style}></div>
         <div className="relative z-1 w-full stn-pad-x text-center rounded-md">
+          <div className="absolute inset-0 z-2" style={style}></div>
           <h2 className="text-purple-1 font-light stn-h2 mb-6">
             Dashboard Inclusions
           </h2>
