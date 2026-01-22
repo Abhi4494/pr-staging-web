@@ -1,7 +1,7 @@
-import { Download } from "lucide-react";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import Link from "next/link";
+import { ArrowUpRight, Download } from "lucide-react";
 
 type Props = {
   ref?: React.Ref<HTMLDivElement>;
@@ -70,16 +70,17 @@ function RelatedReports({ ref }: Props) {
                       <div className="flex flex-col justify-end md:flex-row gap-3 mt-4 md:mt-0 shrink-0">
                         <Link
                           href={`${report.Url}/${report.downloadSample}`}
-                          className="flex  items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition"
+                          className="flex gap-2 items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition"
                         >
-                          <Download className="h-5 w-5 mr-2" />
+                          <Download className="h-5 w-5" />
                           Download Free Sample
                         </Link>
                         <Link
                           href={report.Url}
-                          className="bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition"
+                          className="flex gap-2 bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition"
                         >
                           View More
+                          <ArrowUpRight />
                         </Link>
                       </div>
                     </div>
