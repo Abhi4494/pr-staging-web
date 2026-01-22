@@ -210,3 +210,11 @@ button {
 .skeleton > div{
   @apply bg-gray-5;
 }
+
+@media (min-width: 1920px) and (min-device-pixel-ratio: 1.5) {
+  body {
+    transform: scale(0.8); /* Scale the body to 80% */
+    transform-origin: top left; /* Ensure the scale starts from the top-left corner */
+    width: 125%; /* Compensate for the scaling effect by increasing the width */
+  }
+}

@@ -42,3 +42,6 @@ next-env.d.ts
 
 dummy
 dummy/*
+
+components/ui/old-sections
+components/ui/old-sections/*
