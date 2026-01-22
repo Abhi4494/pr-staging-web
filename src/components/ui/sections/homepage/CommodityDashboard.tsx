@@ -45,15 +45,15 @@ export default function CommodityDashboard(props: Props) {
 
   const isCommoditySectionPresent = commodityPriceDatabase.length > 0;
   const isReportSectionPresent = Object.values(reportData).some(
-    (report) => report.length > 0
+    (report) => report.length > 0,
   );
   const showSection = isCommoditySectionPresent || isReportSectionPresent;
   // / Create an array of refs using a single useRef outside of map
   const commodityRefs = useRef(
-    commodityPriceDatabase.map(() => React.createRef<HTMLButtonElement>())
+    commodityPriceDatabase.map(() => React.createRef<HTMLButtonElement>()),
   );
   const reportRefs = useRef(
-    Object.keys(reportData).map(() => React.createRef<HTMLButtonElement>())
+    Object.keys(reportData).map(() => React.createRef<HTMLButtonElement>()),
   );
   const commodityTabsApi = commodityPriceDatabase.map((item, index) => {
     return {
@@ -69,17 +69,17 @@ export default function CommodityDashboard(props: Props) {
         const tabName = key.includes("pcr")
           ? "Production Cost Reports"
           : key.includes("mcr")
-          ? "Manufacturing Plant Project Reports"
-          : key.includes("price")
-          ? "Price Trends"
-          : "";
+            ? "Manufacturing Plant Project Reports"
+            : key.includes("price")
+              ? "Price Trends"
+              : "";
         const urlPrefix = key.includes("pcr")
           ? "cost-analysis"
           : key.includes("mcr")
-          ? "reports"
-          : key.includes("price")
-          ? "resource-center"
-          : "";
+            ? "reports"
+            : key.includes("price")
+              ? "resource-center"
+              : "";
         // Your logic here
         return {
           reportlist: reportData[`${key}`],
@@ -91,30 +91,30 @@ export default function CommodityDashboard(props: Props) {
           },
         };
       }
-    }
+    },
   );
   const [activeCommodityTab, setActiveCommodityTab] = useState(
     isCommoditySectionPresent
       ? commodityPriceDatabase[0].category || null
-      : null
+      : null,
   );
   const [activeCommodityPriceData, setActiveCommodityPriceData] = useState(
     isCommoditySectionPresent
       ? commodityPriceDatabase[0].ProductData || null
-      : null
+      : null,
   );
   const [activeReportTab, setActiveReportTab] = useState(
-    reportList[0]?.reportTab || null
+    reportList[0]?.reportTab || null,
   );
   const [activeReportList, setActiveReportList] = useState(
-    reportList[0]?.reportlist || null
+    reportList[0]?.reportlist || null,
   );
 
   const [isHovered, setIsHovered] = useState(false);
   const commoditySectionRef = useRef<HTMLDivElement | null>(null);
 
   const validReportTabs = reportList.filter((r): r is NonNullable<typeof r> =>
-    Boolean(r?.reportlist?.length)
+    Boolean(r?.reportlist?.length),
   );
 
   // Function to scroll the tab into view
@@ -164,7 +164,7 @@ export default function CommodityDashboard(props: Props) {
     if (!validReportTabs.length || !activeReportTab) return;
 
     const currentIndex = validReportTabs.findIndex(
-      (r) => r.reportTab.tabName === activeReportTab.tabName
+      (r) => r.reportTab.tabName === activeReportTab.tabName,
     );
 
     if (currentIndex === -1) return;
@@ -209,7 +209,7 @@ export default function CommodityDashboard(props: Props) {
     if (!commodityPriceDatabase.length || isHovered) return;
 
     let currentIndex = commodityPriceDatabase.findIndex(
-      (c) => c.category.CategoryName === activeCommodityTab?.CategoryName
+      (c) => c.category.CategoryName === activeCommodityTab?.CategoryName,
     );
 
     const interval = setInterval(() => {
@@ -233,7 +233,7 @@ export default function CommodityDashboard(props: Props) {
     if (!commodityPriceDatabase.length || !activeCommodityTab) return;
 
     const currentIndex = commodityPriceDatabase.findIndex(
-      (c) => c.category.CategoryName === activeCommodityTab.CategoryName
+      (c) => c.category.CategoryName === activeCommodityTab.CategoryName,
     );
 
     if (currentIndex === -1) return;
@@ -345,25 +345,25 @@ export default function CommodityDashboard(props: Props) {
 
                   {/* Price List */}
                   <div className="overflow-x-auto scrollbar-hide px-4 py-2">
-                    <div className="divide-y divide-gray-4 min-w-max ">
+                    <div className="divide-y divide-gray-4 min-w-max">
                       {/* Table header */}
-                      <div className="flex gap-2 items-center py-3 text-left min-w-max text-black-1 font-medium text-sm">
-                        <span className="flex-shrink-0 flex-grow-1 flex truncate">
+                      <div className="flex gap-2 items-center py-3 text-left text-black-1 font-medium text-sm min-w-max">
+                        <span className="min-w-35 flex-1 flex truncate">
                           {"Product"}
                         </span>
-                        <span className="flex-shrink-0 w-14 pl-[10px] flex justify-left whitespace-nowrap">
+                        <span className="min-w-15 flex-1  whitespace-nowrap">
                           {"M-o-M"}
                         </span>
-                        <span className="flex-shrink-0 w-20 pl-8 whitespace-nowrap">
+                        <span className="min-w-20 flex-1 whitespace-nowrap">
                           {"Price"}
                         </span>
-                        <span className=" flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+                        <span className="min-w-20 flex-1 whitespace-nowrap">
                           {"UOM"}
                         </span>
-                        <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+                        <span className="min-w-20 flex-1 whitespace-nowrap">
                           {"Region"}
                         </span>
-                        <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+                        <span className="min-w-40 flex-1 whitespace-nowrap">
                           {"Incoterm"}
                         </span>
                       </div>
@@ -388,29 +388,27 @@ export default function CommodityDashboard(props: Props) {
                         return (
                           <div
                             key={idx}
-                            className="flex gap-2 items-center py-3 text-left min-w-max text-black-2 text-sm"
+                            className="flex gap-2 items-center py-3 text-left w-full text-black-2 text-sm min-w-max"
                           >
                             <Link
                               href={`/resource-center/${item.ProductUrl}`}
-                              className="text-purple-1 hover:underline hover:font-medium flex-shrink-0 flex-grow-1 flex truncate"
+                              className="text-purple-1 hover:underline hover:font-medium flex-1 flex min-w-35"
                             >
                               {item.ProductName}
                             </Link>
-                            <span className="flex-shrink-0 w-14 flex justify-center whitespace-nowrap">
-                              <span className="flex justify-left w-1/2">
+                            <span className="min-w-15 flex-1 whitespace-nowrap">
                                 {trendIcon}
-                              </span>
                             </span>
-                            <span className="flex-shrink-0 w-20 pl-8 whitespace-nowrap">
+                            <span className="min-w-20 flex-1 whitespace-nowrap">
                               {(item.price_index[0]?.NewPrice ?? 0).toFixed(2)}
                             </span>
-                            <span className=" flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+                            <span className="min-w-20 flex-1 whitespace-nowrap">
                               {item.Unit || "N/A"}
                             </span>
-                            <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+                            <span className="min-w-20 flex-1 whitespace-nowrap">
                               {item.Region || "N/A"}
                             </span>
-                            <span className="flex-shrink-0 w-20 pl-6 whitespace-nowrap">
+                            <span className="min-w-40 flex-1 whitespace-nowrap">
                               {item.Incoterm || "N/A"}
                             </span>
                           </div>
@@ -487,7 +485,7 @@ export default function CommodityDashboard(props: Props) {
                                 onClick={() =>
                                   handleReportTabClick(
                                     tab?.reportTab.tabName as string,
-                                    index
+                                    index,
                                   )
                                 }
                                 className={`text-sm px-4 desk-sm:px-2 mob-md:flex-1 py-1 rounded-[24px] border border-transparent ${
@@ -519,8 +517,8 @@ export default function CommodityDashboard(props: Props) {
                         activeTab === "Manufacturing Plant Project Reports"
                           ? "reports"
                           : activeTab === "Production Cost Reports"
-                          ? "cost-analysis"
-                          : "resource-center";
+                            ? "cost-analysis"
+                            : "resource-center";
                       // const {} = report;
                       return (
                         <div
