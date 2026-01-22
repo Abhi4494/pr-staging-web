@@ -509,7 +509,7 @@
 
 .mcr-custom-pagination .swiper-pagination-bullet {
   /* background-color: var(--gray-iv) !important; */
-  @apply w-8 h-1 md:w-12 md:h-1.5 rounded-none;
+  @apply sm:w-8 w-4 h-1 md:w-12 md:h-1.5 rounded-none;
 }
 .mcr-custom-pagination .swiper-pagination-bullet-active {
   background-color: var(--blue-4);

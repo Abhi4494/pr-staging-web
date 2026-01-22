@@ -196,11 +196,12 @@ export default function ReportInclusionsCarousel() {
 
       <Swiper
         modules={[Navigation, Pagination]}
+        slideToClickedSlide={true}
         loop={true}
         // spaceBetween={20}
         slidesPerView={1.2}
         // slidesPerView={"auto"}
-        centeredSlides={true}
+        // centeredSlides={true}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         navigation={{
           nextEl: ".mcr-custom-swiper-next",
@@ -224,7 +225,7 @@ export default function ReportInclusionsCarousel() {
         {reportInclusions.map((card, index) => {
           const isActive = activeIndex === index;
           return (
-            <SwiperSlide key={card.id} className="">
+            <SwiperSlide key={card.id} className="cursor-pointer">
               <div>
                 <div className="absolute inset-0 z-0 m-6 bg-black/67 backdrop-blur-sm"></div>
                 <div
@@ -286,7 +287,7 @@ export default function ReportInclusionsCarousel() {
         {/* Carousel Navigation */}
         <div className="w-full flex justify-center items-center gap-3 py-4 mt-4">
           <button
-            className={`mcr-custom-swiper-prev rounded-[40px] bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer`}
+            className={` mcr-custom-swiper-prev rounded-[40px] bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer`}
           >
             <ArrowLeft
               className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
