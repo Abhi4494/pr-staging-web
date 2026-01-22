@@ -6,78 +6,80 @@ import Button from "../../common/Button";
 import Counter from "../../common/Counter";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import Link from "next/link";
+import DashboardInclusion from "./DashboardInclusion";
 
 // main===comp====
 const ProcurementBasement = () => {
-
   const { url } = usePriceTrendProduct();
 
+  // new-bg-for-proc-base
   return (
-    <section className="w-full new-bg-for-proc-base  px-4 stn-pad-x py-[25px] md:py-[50px]">
-      <div className="pb-10 px-4 text-center rounded-md">
-        <h2 className="text-purple-1 font-light stn-h2 mb-5 md:mb-12">
-          Procurement Resource Database
-        </h2>
+    <>
+      <section className="w-full py-[25px] md:py-[50px]">
+        <div className="text-center rounded-md">
+          <h2 className="text-purple-1 font-light stn-h2 mb-5 md:mb-12">
+            Procurement Resource Database
+          </h2>
 
-        <div className="flex flex-col  lg:flex-row backdrop-blur-sm items-center justify-center bg-gray-1 max-w-6xl mx-auto rounded-lg">
-          <div className="w-full lg:w-1/2">
-            <Image
-              src="/price-trend-products/mockup.webp"
-              alt="Laptop screen"
-              width={600}
-              height={400}
-              className="rounded"
-            />
-          </div>
-
-          <div className="w-full lg:w-1/2 mt-6 lg:mt-0 p-5 lg:p-8 text-left">
-            <p className="text-black-1 leading-relaxed text-base md:text-lg mb-6">
-              Turn price intelligence into action with the Procurement Resource
-              Database. Log in or subscribe to unlock live price trends,
-              historical charts, supplier databases, cost curves, and
-              analyst-backed insights across chemicals, agriculture, energy,
-              packaging, and more. Use these tools to benchmark your contracts,
-              plan budgets with confidence, and stay ahead of market moves on
-              every product you buy.
-            </p>
-
-            <div className="flex items-center flex-wrap md:flex-none gap-4">
-              <Link
-                href={"https://www.procurementresource.com/account/login"}
-                className="text-center flex-1 bg-purple-1 text-white px-6 py-4 rounded-full font-medium hover:bg-purple-2 transition ease-in-out"
-              >
-                Login
-              </Link>
-              <Link
-                href={`${url}-price-trends/pricerequest`}
-                className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium  transition hover:bg-purple-1 hover:text-white  ease-in-out"
-              >
-                Subscribe
-              </Link>
+          <div className="flex flex-col lg:flex-row backdrop-blur-sm items-center justify-center bg-gray-1 rounded-lg">
+            <div className="w-full lg:w-1/2">
+              <Image
+                src="/price-trend-products/mockup.webp"
+                alt="Laptop screen"
+                width={600}
+                height={400}
+                className="rounded w-full h-full object-center"
+              />
             </div>
 
-            {/* <p className="text-base text-black-2 mt-4">
+            <div className="w-full lg:w-1/2 mt-6 lg:mt-0 p-5 lg:p-8 text-left">
+              <p className="text-black-1 leading-relaxed text-base md:text-lg mb-6">
+                Turn price intelligence into action with the Procurement
+                Resource Database. Log in or subscribe to unlock live price
+                trends, historical charts, supplier databases, cost curves, and
+                analyst-backed insights across chemicals, agriculture, energy,
+                packaging, and more. Use these tools to benchmark your
+                contracts, plan budgets with confidence, and stay ahead of
+                market moves on every product you buy.
+              </p>
+
+              <div className="flex items-center flex-wrap md:flex-none gap-4">
+                <Link
+                  href={"https://www.procurementresource.com/account/login"}
+                  className="text-center flex-1 bg-purple-1 text-white px-6 py-4 rounded-full font-medium hover:bg-purple-2 transition ease-in-out"
+                >
+                  Login
+                </Link>
+                <Link
+                  href={`${url}-price-trends/pricerequest`}
+                  className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium  transition hover:bg-purple-1 hover:text-white  ease-in-out"
+                >
+                  Subscribe
+                </Link>
+              </div>
+
+              {/* <p className="text-base text-black-2 mt-4">
               Subscription starting from{" "}
               <span className="text-purple-1 text-lg font-semibold mx-0.5">
                 $399
               </span>{" "}
               per product per region
             </p> */}
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <ProcurementTabs content={content} />
-
+      <DashboardInclusion />
       <ReportsCounterPrice />
-    </section>
+    </>
   );
 };
 
 export default ProcurementBasement;
 // main===com==end ====
 
-const content = {
+export const content = {
   navs: [
     { id: 1, label: "Historical Price Trends", isActive: false, href: "#" },
     { id: 2, label: "Analysis Covered", isActive: true, href: "#" },
@@ -90,7 +92,10 @@ type procurementTabsProps = {
   content: typeof content;
 };
 
-const ProcurementTabs = ({ className, content }: procurementTabsProps) => {
+export const ProcurementTabs = ({
+  className,
+  content,
+}: procurementTabsProps) => {
   const { navs } = content;
   const [navContent, setNavContent] = useState(navs);
   const [activeTab, setActiveTab] = useState(navs.find((nav) => nav.isActive));
@@ -129,18 +134,18 @@ const ProcurementTabs = ({ className, content }: procurementTabsProps) => {
                             label: string;
                             isActive: boolean;
                             href: string;
-                          }[]
+                          }[],
                         ) =>
                           prev.map((tab) => ({
                             ...tab,
                             isActive: tab.id === nav.id,
-                          }))
+                          })),
                       );
                       setActiveTab(nav);
                     }}
                   />
                 </li>
-              )
+              ),
             )}
           </ul>
         </nav>
@@ -262,7 +267,7 @@ const ProcurementTabs = ({ className, content }: procurementTabsProps) => {
   );
 };
 
-const ReportsCounterPrice = () => {
+export const ReportsCounterPrice = () => {
   const { counterValues } = usePriceTrendProduct();
   const counterArray = [
     {
@@ -286,25 +291,31 @@ const ReportsCounterPrice = () => {
   ];
   // const count = 3133;
   return (
-    <div className="max-w-5xl text-center mx-auto">
-      <div className="pt-8  grid grid-cols-1 md:grid-cols-3 gap-8">
-        {counterArray.map(({ label, count, show }, index) => (
-          <div
-            key={index}
-            className={`${
-              show ? "" : "hidden"
-            } flex flex-col items-center p-4 rounded-xl shadow-[0_1px_12px_0_#E5E3FF] bg-gradient-to-b from-[#EDECFF] via-[#EDECFF] to-[rgba(255,255,255,0.86)]`}
-          >
-            <div className="text-purple-3 main-inter text-5xl md:text-6xl ">
-              <span className="flex items-center">
-                <Counter target={count as number} duration={2500} />
-                <span>+</span>
-              </span>
-            </div>
-            <p className="text-black-2 text-lg  md:text-2xl mt-2.5">{label}</p>
+    <>
+      <section>
+        <div className="py-[25px] md:py-[50px] max-w-5xl text-center mx-auto px-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {counterArray.map(({ label, count, show }, index) => (
+              <div
+                key={index}
+                className={`${
+                  show ? "" : "hidden"
+                } flex flex-col items-center p-4 shadow-[0_1px_12px_0_#E5E3FF] bg-gray-1 border border-gray-4 rounded-2xl`}
+              >
+                <div className="text-purple-3 main-inter text-5xl md:text-6xl ">
+                  <span className="flex items-center">
+                    <Counter target={count as number} duration={2500} />
+                    <span>+</span>
+                  </span>
+                </div>
+                <p className="text-black-2 text-lg  md:text-2xl mt-2.5">
+                  {label}
+                </p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-    </div>
+        </div>
+      </section>
+    </>
   );
 };

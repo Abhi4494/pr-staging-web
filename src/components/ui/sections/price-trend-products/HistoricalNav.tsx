@@ -8,8 +8,9 @@ import ProductOverview from "./ProductOverview";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import HistoricalPriceTrend from "./HistoricalPriceTrend";
 import RelatedReports from "./RelatedReports";
-import PriceTrenForm from "./PriceTrendForm";
+// import PriceTrenForm from "./PriceTrendForm";
 import Link from "next/link";
+import ScheduleaDemo from "../../common/schedule-demo/ScheduleADemo";
 
 const HistoricalNav = () => {
   const { otherDescription, historicalPriceTrend } = usePriceTrendProduct();
@@ -116,7 +117,7 @@ const HistoricalNav = () => {
           root: null,
           rootMargin: "-50% 0px -50% 0px", // trigger when element crosses the middle of viewport
           threshold: 0,
-        }
+        },
       );
 
       observer.observe(section);
@@ -155,8 +156,8 @@ const HistoricalNav = () => {
                         isSchedule
                           ? "pb-0 text-white"
                           : isActive
-                          ? "pb-1  text-transparent bg-clip-text bg-purple-2"
-                          : "pb-1 text-black"
+                            ? "pb-1  text-transparent bg-clip-text bg-purple-2"
+                            : "pb-1 text-black"
                       }`}
                     >
                       {tab.label}
@@ -217,58 +218,27 @@ const HistoricalNav = () => {
 
         <div ref={sectionRefs[4]}>
           <div
-            className={` w-full py-[25px] md:py-[50px] xl:pb-[50px]`}
-            style={{
-              backgroundImage: "url('/price-trend-products/demo.webp')",
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-              backgroundSize: "cover",
-            }}
+            className={`bg-gray-1 w-full py-[25px] md:py-[50px] xl:pb-[50px]`}
           >
-            <div className="flex mx-auto max-w-7xl 2xl:max-w-7xl px-4 stn-pad-x items-center flex-col md:flex-row lg:gap-12">
-              {/* LEFT SIDE */}
-              <div className="relative w-full md:w-1/2   rounded-xl overflow-hidden min-h-[300px] sm:min-h-[auto] md:min-h-[auto]">
-                <div className="w-full p-3 md:p-4">
-                  <div className="p-3   rounded-md">
-                    <h2 className="stn-h2 text-[#ba99ff] mb-4">
-                      Schedule A Demo
-                    </h2>
-                    <p className="text-[15px] text-white md:text-[17px] 2xl:text-lg leading-relaxed font-light text-justify">
-                      Experience how Procurement Resource transforms raw
-                      material price data into clear, decision ready
-                      intelligence. Optimise your performance with reliable,
-                      expert market data and analysis. Schedule your demo today
-                      to experience a live walk-through where our experts will
-                      showcase interactive price charts, forecasted prices, and
-                      insights driving the prices for your key commodities,
-                      tailored to your workflows. Contact us now!
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* RIGHT SIDE */}
-              <div className="w-full md:w-1/2 schedule-demo-price-product rounded-xl p-4 md:p-5 flex flex-col justify-between">
-                <div>
-                  <p className="text-md md:text-xl font-light text-white mb-1">
-                    Our Team will be happy to assist you
-                  </p>
-                  <p className="text-sm text-white font-light opacity-[0.6] mb-6">
-                    We are just a text away
-                  </p>
-
-                  <PriceTrenForm />
-                </div>
-              </div>
-            </div>
+            <ScheduleaDemo
+            className="max-w-7xl"
+              ptext="Experience how Procurement Resource transforms raw material
+                    price data into clear, decision ready intelligence. Optimise
+                    your performance with reliable, expert market data and
+                    analysis. Schedule your demo today to experience a live
+                    walk-through where our experts will showcase interactive
+                    price charts, forecasted prices, and insights driving the
+                    prices for your key commodities, tailored to your workflows.
+                    Contact us now!"
+            />
           </div>
 
-          {/* {Still need help section} */}
+          {/* {Still need help section} new-ger*/}
 
-          <div className="w-full new-ger rounded-b-lg border-b border-gray-4 py-8 md:py-12 stn-pad-x">
+          <div className="w-full bg-blue-4 rounded-b-lg border-b border-gray-4 py-8 md:py-12 stn-pad-x">
             <div className="max-w-6xl 2xl:max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               {/* Left Heading */}
-              <p className="md:text-3xl text-xl  font-semibold text-purple-1 main-inter whitespace-nowrap">
+              <p className="md:text-[32px] text-xl font-medium text-white main-inter whitespace-nowrap">
                 Still Need Help ?
               </p>
 
@@ -293,13 +263,13 @@ const HistoricalNav = () => {
                 ].map(({ region, phone, email }) => (
                   <div
                     key={region}
-                    className="border border-gray-4 bg-white/70 backdrop-blur-[2px] rounded-md px-4 py-3 flex-1 min-w-[220px]"
+                    className="bg-white/14 backdrop-blur-[2px] rounded-lg px-4 py-3 flex-1 min-w-[220px]"
                   >
-                    <p className="text-purple-3 font-medium text-lg">
+                    <p className="text-white font-medium text-lg">
                       {region}
                     </p>
-                    <p className="text-purple-3  mt-1 text-base">{phone}</p>
-                    <p className="text-purple-3 text-base mt-1 break-all">
+                    <p className="text-white mt-3 text-base">{phone}</p>
+                    <p className="text-white text-base mt-3 break-all">
                       {email}
                     </p>
                   </div>
