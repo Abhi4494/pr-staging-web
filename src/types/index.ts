@@ -186,6 +186,7 @@ export type API_BLOG_TYPE = {
   PublishedDate: string;
   CardImage: string;
   BannerImage: string;
+  categoryName?:string;
 };
 
 export type API_PCR_Reports_List_TYPE = {

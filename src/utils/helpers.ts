@@ -57,6 +57,7 @@ export function convertDataToBlogList(data: API_BLOG_TYPE[]) {
       // blogBgImage: `/blog-listing/blog-${Math.floor(i % 7)}.webp`,
       blogBgImage: d.CardImage,
       Url: d.Url,
+      categoryName: d.categoryName,
     };
   });
   return convertedData;
@@ -102,7 +103,7 @@ function generateTailwindClasses(
   tagName: string,
   classNames: string[],
   scope?: "direct" | "all",
-  pseudoClassNames?: { [key: string]: string }
+  pseudoClassNames?: { [key: string]: string },
 ): string {
   if (!tagName || classNames.length === 0) return "";
 
@@ -123,8 +124,8 @@ function generateTailwindClasses(
             .map((v) =>
               tagName
                 ? `[${prefix}${tagName}]:${pseudo}:${v}`
-                : `${pseudo}:${v}`
-            )
+                : `${pseudo}:${v}`,
+            ),
         )
         .join(" ")
     : "";
@@ -138,14 +139,14 @@ export const cn = generateTailwindClasses;
 export function wrapHTMLWithContainer(
   html: TrustedHTML,
   tagName: string,
-  container?: string
+  container?: string,
 ): TrustedHTML {
   const containerTag = container || "div"; // Default to 'div' if container is not provided
 
   // Create a regular expression to match the given tag and its content (including the tag itself)
   const regex: RegExp = new RegExp(
     `<${tagName}(\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`, // Match the tag including attributes
-    "gi"
+    "gi",
   );
 
   // Check if the tag exists in the HTML string
@@ -189,11 +190,11 @@ export function wrapHTMLWithContainer(
 export function wrapTagWithContainer(
   html: string,
   tagName: string,
-  container: string = "div"
+  container: string = "div",
 ): string {
   const regex = new RegExp(
     `<${tagName}(\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`,
-    "gi"
+    "gi",
   );
   let count = 1;
   return html.replace(regex, (match) => {
@@ -216,7 +217,7 @@ export function handleScrollIntoView<T extends Element>(
   ref: React.RefObject<T | null>,
   block?: ScrollLogicalPosition,
   behavior?: ScrollBehavior,
-  inline?: ScrollLogicalPosition
+  inline?: ScrollLogicalPosition,
 ) {
   ref.current?.scrollIntoView({
     behavior: behavior ?? "smooth", // Smooth scrolling
@@ -229,7 +230,7 @@ export function handleRefScrollIntoView<T extends Element>(
   ref: React.RefObject<T | null>,
   block?: ScrollLogicalPosition,
   behavior?: ScrollBehavior,
-  inline?: ScrollLogicalPosition
+  inline?: ScrollLogicalPosition,
 ) {
   ref.current?.scrollIntoView({
     behavior: behavior ?? "smooth", // Smooth scrolling
@@ -290,7 +291,7 @@ export const handleNotify = ({
 
 export function removeKey<T extends object, K extends keyof T>(
   obj: T,
-  key: K
+  key: K,
 ): Omit<T, K> {
   const rest = { ...obj };
   delete rest[key];
@@ -310,7 +311,7 @@ export function scrollToTabStart(tabEl: HTMLElement) {
 
 export function scrollTabIntoView(
   tabEl: HTMLElement,
-  position: "left" | "center" | "right" = "center"
+  position: "left" | "center" | "right" = "center",
 ) {
   const parent = tabEl.closest(".overflow-x-auto") as HTMLElement | null;
   if (!parent) return;
@@ -373,7 +374,7 @@ export function handleScrollHelper<T = HTMLDivElement>(
   // ref: RefObject<HTMLDivElement>,         // Type for the ref parameter
   ref: REF<T>, // Type for the ref parameter
   loadMoreFunction: () => void, // Type for the function to be executed
-  threshold: number = 0.8 // The threshold (default to 80%)
+  threshold: number = 0.8, // The threshold (default to 80%)
 ) {
   const current = ref.current as unknown as HTMLElement | null;
   if (!current) return;
@@ -392,7 +393,7 @@ export function handleScrollHelper<T = HTMLDivElement>(
 export function handleBlurHelper<T = HTMLDivElement>(
   event: FocusEvent,
   ref: REF<T>, // Type for the ref parameter
-  fn: AnyFunction
+  fn: AnyFunction,
 ) {
   if (
     ref.current &&
@@ -407,7 +408,7 @@ export function handleBlurHelper<T = HTMLDivElement>(
 export function sortDataByMatch(
   data: Option[],
   query: string,
-  sortBy?: "label" | "value" | "displayLabel" | "displayValue"
+  sortBy?: "label" | "value" | "displayLabel" | "displayValue",
 ): Option[] {
   if (data.length === 0 || !query) return data;
 
@@ -424,7 +425,7 @@ export function sortDataByMatch(
 }
 
 export function isArrayValidAndNotEmpty<T>(
-  arr: T[] | undefined | null
+  arr: T[] | undefined | null,
 ): arr is T[] {
   return Array.isArray(arr) && arr.length > 0;
 }
@@ -469,7 +470,7 @@ export function getAllowedMimeTypes(extensions: string[] | string): string[] {
       return [mimeMap[extensions.toLowerCase()]];
     } else if (
       ["all", "ALL", "All", "ALl", "AlL", "aLL", "alL", "aLl"].includes(
-        extensions
+        extensions,
       )
     ) {
       return Object.values(mimeMap);
@@ -493,7 +494,7 @@ export function getAllowedMimeTypes(extensions: string[] | string): string[] {
 export function createFileValidator(
   extensions: string[],
   maxSizeMB = 5,
-  fieldLabel = "file"
+  fieldLabel = "file",
 ) {
   const allowedTypes = getAllowedMimeTypes(extensions);
 
@@ -553,7 +554,7 @@ export function formatDate(dateString: string): string {
 
 export function arrayToMap<T, K extends keyof T>(
   array: T[],
-  key: K
+  key: K,
 ): Map<T[K], T> {
   return new Map(array.map((item) => [item[key], item]));
 }
@@ -569,7 +570,7 @@ export function subtract(a: number, b: number): number {
 export const handleCaptchaRefresh = (
   delay: number = 500,
   setCaptcha: SetState<string>,
-  fn?: SetState<boolean>
+  fn?: SetState<boolean>,
 ) => {
   const captcha = generateCaptchaToken();
   fn?.(true);
@@ -582,13 +583,13 @@ export const handleCaptchaRefresh = (
 export function areAllFieldsFilled(obj: Record<string, unknown>): boolean {
   // Iterate through the object and check if any field is empty
   return Object.values(obj).every(
-    (value) => value !== null && value !== undefined && value !== ""
+    (value) => value !== null && value !== undefined && value !== "",
   );
 }
 
 export function areKeysFilled(
   obj: Record<string, unknown>,
-  keys: string[]
+  keys: string[],
 ): boolean {
   // Iterate through the provided keys and check if their values are not empty
   return keys.every((key) => {
@@ -617,7 +618,7 @@ export function capitalize(str: string, split: string = "-"): string {
 export function splitAndJoin(
   str: string,
   split: string = "-",
-  join: string = ""
+  join: string = "",
 ): string {
   return str.split(split).join(join);
 }

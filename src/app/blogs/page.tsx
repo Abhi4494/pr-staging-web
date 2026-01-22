@@ -5,9 +5,13 @@ import CustomPagination from "@/components/ui/common/CustomPagination";
 // import Loader1 from "@/components/ui/common/loader/Loader1";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import BlogListingBanner from "@/components/ui/sections/blog-listings/Banner";
+import LatestBlogCarousel from "@/components/ui/sections/blog-listings/BlogCarousel";
 import BlogList from "@/components/ui/sections/blog-listings/BlogList";
 import { fetchBlogsList } from "@/lib/blog-listings/api";
-import { convertDataToBlogList } from "@/utils/helpers";
+import {
+  convertDataToBlogList,
+  isArrayValidAndNotEmpty,
+} from "@/utils/helpers";
 import React, { useState } from "react";
 
 // const blogList = [1, 2, 3, 4, 5, 6, 7, 8, 9];
@@ -19,6 +23,7 @@ export type BlogContent = {
   date: string;
   blogBgImage: string;
   Url: string;
+  categoryName?: string;
 };
 
 const DEFAULT_PAGE_SIZE = 9;
@@ -30,6 +35,8 @@ function BlogListing() {
   const [totalPages, setTotalPages] = useState<number>(0);
   const [blogList, setBlogList] = useState<BlogContent[]>([]);
   const [isLoading, setIsloading] = useState(true);
+  const [latestBlogs, setLatestBlogs] = useState<BlogContent[]>([]);
+  const [isCarouselLoading, setIsCarouselLoading] = useState(true);
 
   function handleSearchChange(value: string) {
     setSearchTerm(value);
@@ -65,6 +72,26 @@ function BlogListing() {
     });
   }, [page, pageSize, searchTerm]);
 
+  React.useEffect(() => {
+    setIsCarouselLoading(true);
+    fetchBlogsList({
+      page: 1,
+      limit: 3,
+      search_text: "",
+    }).then((res) => {
+      // setError("");
+      if (res.statusCode === 200) {
+        const { data } = res;
+        const convertedData = convertDataToBlogList(data);
+        setIsCarouselLoading(false);
+        setLatestBlogs(convertedData);
+      } else {
+        setIsCarouselLoading(false);
+        setBlogList([]);
+      }
+    });
+  }, []);
+
   return (
     <>
       <div>
@@ -72,6 +99,11 @@ function BlogListing() {
           searchTerm={searchTerm}
           handleSearchChange={handleSearchChange}
         />
+
+        {!isCarouselLoading && isArrayValidAndNotEmpty(latestBlogs) && (
+          <LatestBlogCarousel blogs={latestBlogs} />
+        )}
+
         {!isLoading ? (
           <BlogList
             blogList={blogList}
@@ -82,8 +114,8 @@ function BlogListing() {
             handlePageSizeChange={handlePageSizeChange}
           />
         ) : (
-          <div className="h-[60vh] flex items-center justify-center" >
-            <CustomLoader/>
+          <div className="h-[60vh] flex items-center justify-center">
+            <CustomLoader />
           </div>
         )}
         {totalPages !== 0 && (
