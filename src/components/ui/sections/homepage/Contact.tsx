@@ -47,8 +47,8 @@ const ContactSection: React.FC = () => {
                   </p>
 
                   <div ref={ref} className="grid grid-cols-2 gap-6 text-left">
-                    {counterValues && (
-                      <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                    <div className="flex flex-col bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      {counterValues && (
                         <Counter
                           start={round(counterValues.total_products / 2)}
                           target={counterValues.total_products}
@@ -59,11 +59,15 @@ const ContactSection: React.FC = () => {
                           }
                           active={inView}
                         />
-                        <p className="text-md mt-1 opacity-60">Reports</p>
-                      </div>
-                    )}
-                    {counterValues && (
-                      <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      )}
+                      <p
+                        className={`text-md opacity-60 ${counterValues ? "mt-1" : "mt-auto"}`}
+                      >
+                        Reports
+                      </p>
+                    </div>
+                    <div className="flex flex-col bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      {counterValues && (
                         <Counter
                           start={round(counterValues.total_countries / 2)}
                           target={counterValues.total_countries}
@@ -74,13 +78,15 @@ const ContactSection: React.FC = () => {
                           }
                           active={inView}
                         />
-                        <p className="text-md mt-1 opacity-60">
-                          Countries We Serve
-                        </p>
-                      </div>
-                    )}
-                    {counterValues && (
-                      <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      )}
+                      <p
+                        className={`text-md opacity-60 ${counterValues ? "mt-1" : "mt-auto"}`}
+                      >
+                        Countries We Serve
+                      </p>
+                    </div>
+                    <div className="flex flex-col bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      {counterValues && (
                         <Counter
                           start={250}
                           target={counterValues.happy_customers}
@@ -91,13 +97,15 @@ const ContactSection: React.FC = () => {
                           }
                           active={inView}
                         />
-                        <p className="text-md mt-1 opacity-60">
-                          Industry Expert
-                        </p>
-                      </div>
-                    )}
-                    {counterValues && (
-                      <div className="bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      )}
+                      <p
+                        className={`text-md opacity-60 ${counterValues ? "mt-1" : "mt-auto"}`}
+                      >
+                        Industry Expert
+                      </p>
+                    </div>
+                    <div className="flex flex-col bg-black-1/50 lg:min-h-[138px] p-4 lg:space-y-3">
+                      {counterValues && (
                         <Counter
                           start={round(counterValues.Subscriptions / 2)}
                           target={counterValues.Subscriptions}
@@ -108,9 +116,13 @@ const ContactSection: React.FC = () => {
                           }
                           active={inView}
                         />
-                        <p className="text-md mt-1 opacity-60">Active Subscribers</p>
-                      </div>
-                    )}
+                      )}
+                      <p
+                        className={`text-md opacity-60 ${counterValues ? "mt-1" : "mt-auto"}`}
+                      >
+                        Active Subscribers
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
