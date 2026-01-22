@@ -304,7 +304,7 @@ export const ReportsCounterPrice = () => {
               >
                 <div className="text-purple-3 main-inter text-5xl md:text-6xl ">
                   <span className="flex items-center">
-                    <Counter target={count as number} duration={2500} />
+                    <Counter target={count as number} duration={1000} />
                     <span>+</span>
                   </span>
                 </div>

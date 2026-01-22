@@ -52,7 +52,7 @@ const ContactSection: React.FC = () => {
                         <Counter
                           start={round(counterValues.total_products / 2)}
                           target={counterValues.total_products}
-                          duration={4000}
+                          duration={1000}
                           content={"+"}
                           className={
                             "lg:text-[43px] md:text-[38px] text-[30px] font-normal"
@@ -67,7 +67,7 @@ const ContactSection: React.FC = () => {
                         <Counter
                           start={round(counterValues.total_countries / 2)}
                           target={counterValues.total_countries}
-                          duration={4000}
+                          duration={1000}
                           content={"+"}
                           className={
                             "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
@@ -84,7 +84,7 @@ const ContactSection: React.FC = () => {
                         <Counter
                           start={250}
                           target={counterValues.happy_customers}
-                          duration={4000}
+                          duration={1000}
                           content={"+"}
                           className={
                             "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"
@@ -101,7 +101,7 @@ const ContactSection: React.FC = () => {
                         <Counter
                           start={round(counterValues.Subscriptions / 2)}
                           target={counterValues.Subscriptions}
-                          duration={4000}
+                          duration={1000}
                           content={"+"}
                           className={
                             "lg:text-[43px] md:text-[38px] text-[30px]  font-normal"

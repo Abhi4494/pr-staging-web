@@ -90,7 +90,7 @@ function AboutOurTool() {
                     <div>
                       <Counter
                         target={value}
-                        duration={4000}
+                        duration={1000}
                         content="+"
                         active={inView}
                       />

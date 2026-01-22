@@ -75,7 +75,7 @@ const AboutUsSec = () => {
                 <Counter
                   start={Math.floor(card.value / 2)}
                   target={card.value}
-                  duration={4000}
+                  duration={1000}
                   content="+"
                 />
               </span>

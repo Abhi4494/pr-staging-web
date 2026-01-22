@@ -56,7 +56,7 @@ const ReportsCounter = () => {
                 <div key={index} className="flex flex-col items-center px-4">
                   <div className="text-purple-2 main-new-cls text-5xl md:text-6xl font-medium">
                     <span className="flex items-center">
-                      <Counter target={counter.count} duration={2500} />
+                      <Counter target={counter.count} duration={1000} />
                       <span>+</span>
                     </span>
                   </div>

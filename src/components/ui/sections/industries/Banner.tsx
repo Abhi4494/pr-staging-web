@@ -71,7 +71,7 @@ const Banner = (props: Props) => {
                   <Counter
                     start={Math.floor(Number(item.count) / 2)}
                     target={item.count as number}
-                    duration={4000}
+                    duration={1000}
                     content="+"
                     className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
                   />

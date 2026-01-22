@@ -65,7 +65,7 @@ const Banner = async () => {
               >
                 <Counter
                   target={item.count as number}
-                  duration={4000}
+                  duration={1000}
                   content="+"
                   className="text-[30px] md:text-[38px] lg:text-[43px] font-normal"
                 />

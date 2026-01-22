@@ -16,7 +16,7 @@ interface CounterProps {
 const Counter: React.FC<CounterProps> = ({
   start = 0,
   target,
-  duration = 2000,
+  duration = 1000,
   content = "",
   className = "",
   active = true,
