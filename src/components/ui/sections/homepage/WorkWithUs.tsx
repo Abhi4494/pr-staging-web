@@ -8,7 +8,7 @@ function WorkWithUs() {
     <>
       <section className="work-with-us-section" id="work-with-us-sec">
         <div className="ww-section-container">
-          <div className="heading-area text-center mob-sm:px-4 mb-4">
+          <div className="heading-area text-center px-4 mb-4">
             <h2 className="stn-h2 font-medium text-purple-1 ">Work With Us</h2>
             <p className="text-black-2">
               {" "}
@@ -82,7 +82,7 @@ function WorkWithUs() {
                   alt="Career Opportunity"
                   width={900}
                   height={400}
-                  className="w-full h-full object-cover rounded"
+                  className="w-full h-full object-cover rounded min-h-80"
                 />
                 <div className="absolute inset-0 bg-black-4 flex flex-col justify-center px-8 md:px-16 text-left text-white">
                   <span className="stn-span mb-2">Career Opportunity</span>
@@ -96,10 +96,10 @@ function WorkWithUs() {
                   </p>
                   <Link
                     href="/careers"
-                    className="inline-flex items-center mt-4 text-purple-1 font-medium link-btn"
+                    className="inline-flex hover:underline items-center w-fit rounded-lg mt-4 bg-purple-1 px-4 py-2 text-white font-medium link-btn"
                   >
                     Join Us{" "}
-                    <span className="ml-2 bg-purple-1 transition-all p-1">
+                    <span className="ml-2 hidden transition-all p-1">
                       <ChevronRight color={"#fff"} size={18} />
                     </span>
                   </Link>
