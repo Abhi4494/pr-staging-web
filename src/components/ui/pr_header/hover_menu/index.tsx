@@ -60,7 +60,7 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
           {menuItems.map((item, idx) => (
             <li
               key={idx}
-              className="nav-sub-item"
+              className={`${label === "Procurement Digital Tools" ? "nav-first-sub-item" : "nav-sub-item"}`}
               onClick={(e) => {
                 item.onClick?.(e);
                 setTimeout(() => {

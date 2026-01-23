@@ -42,6 +42,10 @@
 .nav-sub-item {
   @apply  cursor-pointer whitespace-nowrap text-black-1 xl:w-1/5 xl:text-left xl:mx-5;
 }
+
+.nav-first-sub-item {
+  @apply  cursor-pointer whitespace-nowrap text-black-1 xl:text-left xl:mx-5 w-max;
+}
 .nav-sub-item-2 {
   @apply relative inline-block mx-2 px-2 border border-purple-1 text-purple-1;
 }
