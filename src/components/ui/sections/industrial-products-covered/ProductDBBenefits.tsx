@@ -44,7 +44,7 @@ function ProductDBBenefits({className}: Props) {
               return (
                 <div
                   key={title}
-                  className=" p-4 flex flex-col justify-center items-center gap-4 rounded-2xl border border-gray-4 bg-white "
+                  className=" p-4 flex flex-col justify-baseline items-center gap-4 rounded-2xl border border-gray-4 bg-white "
                 >
                   <div className="rounded-full bg-gray-4 w-15 h-15 lg:w-21 lg:h-21 flex items-center justify-center">
                     {icon}

@@ -78,9 +78,9 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
         </div>
 
         {/* RIGHT */}
-        <div className="flex-1 w-full max-w-2xl mx-auto">
+        <div className="flex-1 w-full lg:max-w-2xl mx-auto">
           {/* Payment Logos */}
-          <div className="grid grid-cols-4 gap-2 mb-4">
+          <div className="hidden! grid grid-cols-4 gap-2 mb-4">
             {paymentIcons.map((icon, idx) => (
               <div
                 key={idx}
