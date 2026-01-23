@@ -22,7 +22,7 @@ function PR_Header(props: Props) {
       label: "Procurement Digital Tools",
       menuItems: [
         {
-          label: "Plant Project Report",
+          label: "Manufacturing Plant Project Report",
           link: "manufacturing-plant-project-report",
           value: (headerValues.total_mrr_reports || "").toString(),
         },
@@ -156,7 +156,7 @@ function PR_Header(props: Props) {
       label: "Solutions",
       menuItems: [
         {
-          label: "Plant Project Report",
+          label: "Manufacturing Plant Project Report",
           link: "mcr",
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
