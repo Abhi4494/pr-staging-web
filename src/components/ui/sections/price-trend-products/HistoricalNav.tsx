@@ -197,7 +197,8 @@ const HistoricalNav = () => {
             <div className="relative w-full h-auto">
               <Image
                 // src="/price-trend-products/methodology-light-v2.webp"
-                src="/price-trend-products/our-methodolgy.webp"
+                // src="/price-trend-products/our-methodolgy.webp"
+                src="/price-trends/price-trend-methodology.webp"
                 alt="100% Authentic Report Gauge"
                 width={1200}
                 height={450}

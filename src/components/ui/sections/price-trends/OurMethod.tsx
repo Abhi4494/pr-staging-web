@@ -21,7 +21,7 @@ const OurMethod = ({ className }: Props) => {
 
       <div className="relative flex flex-col items-center justify-center w-full h-auto stn-pad-x">
         <Image
-          src="/price-trend-products/our-methodolgy.webp"
+          src="/price-trends/price-trend-methodology.webp"
           alt="100% Authentic Report Gauge"
           width={1200}
           height={450}
