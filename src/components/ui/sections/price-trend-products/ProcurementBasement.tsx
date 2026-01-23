@@ -293,7 +293,7 @@ export const ReportsCounterPrice = () => {
   return (
     <>
       <section>
-        <div className="py-[25px] md:py-[50px] max-w-5xl text-center mx-auto px-3">
+        <div className="py-[25px] md:py-[50px] stn-pad-x md:max-w-5xl lg:max-w-6xl xl:max-w-7xl text-center mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {counterArray.map(({ label, count, show }, index) => (
               <div
@@ -302,13 +302,13 @@ export const ReportsCounterPrice = () => {
                   show ? "" : "hidden"
                 } flex flex-col items-center p-4 shadow-[0_1px_12px_0_#E5E3FF] bg-gray-1 border border-gray-4 rounded-2xl`}
               >
-                <div className="text-purple-3 main-inter text-5xl md:text-6xl ">
+                <div className="text-purple-3 font-bold main-inter text-[30px] md:text-[40px] ">
                   <span className="flex items-center">
                     <Counter target={count as number} duration={1000} />
                     <span>+</span>
                   </span>
                 </div>
-                <p className="text-black-2 text-lg  md:text-2xl mt-2.5">
+                <p className="text-black-2 text-lg md:text-2xl mt-2.5">
                   {label}
                 </p>
               </div>

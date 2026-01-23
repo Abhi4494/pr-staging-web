@@ -133,7 +133,8 @@ const HistoricalNav = () => {
     <section className="w-full">
       <div
         ref={navContainerRef}
-        className="max-w-full bg-white shadow-[0px_4px_18.399999618530273px_0px_rgba(190,190,190,1.00)] sticky top-0 z-20 stn-pad-x"
+        // className="max-w-full bg-white shadow-[0px_4px_18.399999618530273px_0px_rgba(190,190,190,1.00)] sticky top-0 z-20 stn-pad-x"
+        className="max-w-full bg-white shadow-[0px_9px_16.7px_0px_#DDD] sticky top-0 z-20 stn-pad-x"
       >
         <ul className="flex  flex-nowrap text-center justify-between items-center gap-4 overflow-x-auto pt-8 pb-0">
           {tabs.map((tab) => {
