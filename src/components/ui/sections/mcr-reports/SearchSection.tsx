@@ -47,7 +47,7 @@ function SearchSection({
       containerClassName="md:py-15 py-6"
     >
       <div className="space-y-1">
-        <H2>Search Our Plant Project Reports</H2>
+        <H2>Search Our Manufacturing Plant Project Reports</H2>
         <p className="text-black-2 my-2">
           Find detailed manufacturing studies by entering a product or report
           title.
