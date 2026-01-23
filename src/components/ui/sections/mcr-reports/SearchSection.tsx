@@ -58,7 +58,7 @@ function SearchSection({
               placeHolder={"Search for Reports"}
               searchTerm={searchTerm} // This should be managed by a state in the parent component
               handleChange={(value) => setSearchTerm?.(value)} // Replace with actual handler
-              containerClassName="bg-white focus-within:outline outline-purple-1 relative z-12"
+              containerClassName="bg-white border border-purple-1 focus-within:outline outline-purple-1 relative z-12"
               inputClassNames={`${
                 isDataLoading ? "pointer-events-none" : ""
               } w-full py-3`}
@@ -75,7 +75,7 @@ function SearchSection({
                         className="text-purple-1 text-left"
                         onClick={() => {
                           setSearchTerm?.(
-                            sliceUntil(item.description.headline, "project")
+                            sliceUntil(item.description.headline, "project"),
                           );
                           onSearchBtnClick?.();
                         }}

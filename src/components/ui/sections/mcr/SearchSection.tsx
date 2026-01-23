@@ -68,7 +68,7 @@ function SearchSection() {
               placeHolder={"Search for Products"}
               searchTerm={searchTerm} // This should be managed by a state in the parent component
               handleChange={(value) => setSearchTerm(value)} // Replace with actual handler
-              containerClassName="bg-white focus-within:outline outline-purple-1 relative z-12"
+              containerClassName="bg-white border border-purple-1 focus-within:outline outline-purple-1 relative z-12"
               inputClassNames="w-full py-3"
               btnClassNames={`w-6/12 md:w-auto md:px-8 ${
                 searchTerm.length >= 3
