@@ -85,8 +85,8 @@ function PCRReport({ report }: Props) {
                 className="px-2 flex justify-center items-start gap-2 py-3 sm:px-5 bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1"
               >
                 {" "}
-                <Icon name="downloadDocument" className="translate-y-1" />{" "}
-                <span>Download Free Sample</span>
+                {/* <Icon name="downloadDocument" className="translate-y-1" />{" "} */}
+                <span>Request Free Sample</span>
               </Link>
               <Link
                 href={`/cost-analysis/${url}`}

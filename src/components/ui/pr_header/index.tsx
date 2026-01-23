@@ -36,7 +36,7 @@ function PR_Header(props: Props) {
           },
         },
         {
-          label: "Prefeasibility Reports",
+          label: "Production Cost Report",
           // link: "#",
           // link: "pcr",
           link: "production-cost-report-store",

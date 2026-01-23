@@ -55,7 +55,7 @@ function SearchSection() {
       containerClassName="md:py-15 py-6"
     >
       <div className="space-y-1">
-        <H2>Explore Our Manufacturing Plant Project Reports - Search Your Product Or Report</H2>
+        <H2>Explore Our Manufacturing Plant Project Reports</H2>
         <Row className="flex-wrap items-center gap-3 md:gap-0">
           <Col
             xl={10}

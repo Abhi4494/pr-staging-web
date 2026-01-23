@@ -1,7 +1,7 @@
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import Link from "next/link";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, FileDown } from "lucide-react";
 
 type Props = {
   ref?: React.Ref<HTMLDivElement>;
@@ -72,8 +72,8 @@ function RelatedReports({ ref }: Props) {
                           href={`${report.Url}/${report.downloadSample}`}
                           className="flex gap-2 items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition"
                         >
-                          <Download className="h-5 w-5" />
-                          Download Free Sample
+                          <FileDown className="h-5 w-5" />
+                          Request Free Sample
                         </Link>
                         <Link
                           href={report.Url}

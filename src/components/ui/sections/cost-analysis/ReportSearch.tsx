@@ -14,7 +14,7 @@ function ReportSearch() {
         >
           <div className="flex flex-col ">
             <h2 className="text-lg md:text-2xl font-medium mb-4">
-              Prefeasibility Reports
+              Production Cost Reports
               <div className="w-27 md:w-36 mt-2 border-b-2 border-black"></div>
             </h2>
             <div className="flex items-center space-x-2">

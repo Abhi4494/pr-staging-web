@@ -7,11 +7,12 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Image from "next/image";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Section from "../../containers/Section";
 import { H2, H3 } from "../../containers/Header";
 import Icon from "@/components/svgs";
+import type { Swiper as SwiperType } from "swiper";
 
 // data.ts
 const reportInclusions = [
@@ -185,28 +186,85 @@ const reportInclusions = [
   },
   // ... more cards
 ];
-
 export default function ReportInclusionsCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [reportIsHover, setReportIsHover] = useState(false);
+
+  const swiperRef = useRef<{ swiper: SwiperType } | null>(null);
+  // const swiperRef = useRef(null);
+
+  const totalSlides = reportInclusions.length;
+
+  // Calculate slides per view based on current window width
+  const getSlidesPerView = () => {
+    if (typeof window === "undefined") return 4;
+    const width = window.innerWidth;
+    if (width >= 1280) return 4;
+    if (width >= 768) return 2.5;
+    if (width >= 425) return 1.5;
+    return 1;
+  };
+
+  const handleNext = () => {
+    if (!swiperRef.current) return;
+    const swiper = swiperRef.current.swiper;
+    const slidesPerView = Math.floor(getSlidesPerView());
+    const lastVisibleIndex = activeIndex + slidesPerView - 1;
+
+    // If we're on the last page and there are remaining slides
+    if (lastVisibleIndex >= totalSlides - 1) {
+      // Navigate to next slide individually
+      if (activeIndex < totalSlides - 1) {
+        const nextIndex = activeIndex + 1;
+        setActiveIndex(nextIndex);
+        swiper.slideTo(nextIndex);
+      }
+    } else {
+      // Normal navigation (move by page)
+      swiper.slideNext();
+    }
+  };
+
+  const handlePrev = () => {
+    if (!swiperRef.current) return;
+    const swiper = swiperRef.current.swiper;
+    const slidesPerView = Math.floor(getSlidesPerView());
+    const firstSlideOfLastPage = totalSlides - slidesPerView;
+
+    // If we're on or after the first slide of the last page
+    if (activeIndex >= firstSlideOfLastPage && activeIndex > 0) {
+      // Navigate to previous slide individually
+      const prevIndex = activeIndex - 1;
+      setActiveIndex(prevIndex);
+      swiper.slideTo(prevIndex);
+    } else {
+      // Normal navigation (move by page)
+      swiper.slidePrev();
+    }
+  };
 
   return (
     <Section className="bg-white text-center py-[50px]">
       <H2 className="mb-6 font-regular">Report Inclusions</H2>
 
       <Swiper
+        ref={swiperRef}
         modules={[Navigation, Pagination]}
         slideToClickedSlide={true}
-        loop={true}
+        loop={false}
         // spaceBetween={20}
         slidesPerView={1.2}
         // slidesPerView={"auto"}
         // centeredSlides={true}
-        onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-        navigation={{
-          nextEl: ".mcr-custom-swiper-next",
-          prevEl: ".mcr-custom-swiper-prev",
+        onSlideChange={(swiper) => {
+          console.log("Active Index:", swiper.activeIndex);
+          setActiveIndex(swiper.activeIndex);
         }}
+        // navigation={{
+        //   nextEl: ".mcr-custom-swiper-next",
+        //   prevEl: ".mcr-custom-swiper-prev",
+        // }}
+        navigation={false} // Disable default navigation
         pagination={{
           el: ".mcr-custom-pagination",
           clickable: true,
@@ -218,21 +276,26 @@ export default function ReportInclusionsCarousel() {
           0: { slidesPerView: 1 },
           425: { slidesPerView: 1.5 },
           768: { slidesPerView: 2.5 },
-          1280: { slidesPerView: 3.5 },
+          1280: { slidesPerView: 4 },
         }}
         className=""
       >
         {reportInclusions.map((card, index) => {
           const isActive = activeIndex === index;
           return (
-            <SwiperSlide key={card.id} className="cursor-pointer">
-              <div>
-                <div className="absolute inset-0 z-0 m-6 bg-black/67 backdrop-blur-sm"></div>
+            <SwiperSlide
+              key={card.id}
+              className={`cursor-pointer ${isActive ? "h-auto!" : "scale-90"}`}
+            >
+              <div className="h-full">
+                {isActive && (
+                  <div className="absolute inset-0 z-0 m-6 bg-black/67 backdrop-blur-sm"></div>
+                )}
                 <div
-                  className={`relative rounded p-6 transition-all duration-300 ${
+                  className={`h-full relative rounded p-6 transition-all duration-300 ${
                     isActive
                       ? "md:px-8 md:py-10 bg-active-report-caro border-2 border-purple-lg scale-100 mx-[10px]"
-                      : "md:p-12 bg-white scale-95"
+                      : "md:p-10  bg-white scale-100"
                   }`}
                   onMouseOver={() => {
                     if (isActive) setReportIsHover(true);
@@ -241,17 +304,17 @@ export default function ReportInclusionsCarousel() {
                     setReportIsHover(false);
                   }}
                 >
-                  <div className="relative ">
+                  <div className="relative">
                     <Image
                       src={card.image}
                       alt={card.title}
-                      width={300}
-                      height={200}
-                      className="rounded-lg mb-5 object-cover w-full "
+                      width={500}
+                      height={500}
+                      className="rounded-lg mb-5 object-cover w-full"
                     />
                     <H3
                       defaultClass={false}
-                      className="text-lg lg:text-2xl font-medium text-purple-1"
+                      className={`text-lg lg:text-2xl font-medium text-purple-1`}
                     >
                       {card.title}
                     </H3>
@@ -287,7 +350,9 @@ export default function ReportInclusionsCarousel() {
         {/* Carousel Navigation */}
         <div className="w-full flex justify-center items-center gap-3 py-4 mt-4">
           <button
-            className={` mcr-custom-swiper-prev rounded-[40px] bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer`}
+            onClick={handlePrev}
+            disabled={activeIndex === 0}
+            className={` mcr-custom-swiper-prev rounded-[40px] bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 disabled:bg-gray-400 disabled:opacity-55 disabled:pointer-events-none`}
           >
             <ArrowLeft
               className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
@@ -297,7 +362,9 @@ export default function ReportInclusionsCarousel() {
           {/* <span className="text-gray-5">Our Digital Offerings</span> */}
           <div className="mcr-custom-pagination w-fit! flex justify-center items-center gap-2 mob-sm:hidden"></div>
           <button
-            className={`mcr-custom-swiper-next rounded-[40px] bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer`}
+            onClick={handleNext}
+            disabled={activeIndex === totalSlides - 1}
+            className={`mcr-custom-swiper-next rounded-[40px] bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 disabled:bg-gray-400 disabled:opacity-55 disabled:pointer-events-none`}
           >
             <ArrowRight
               className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"

@@ -38,7 +38,7 @@ const Banner = async () => {
     <section className="mb-0 pcr-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
         <div>
-          <h1 className="stn-h1">Prefeasibility Reports</h1>
+          <h1 className="stn-h1">Production Cost Report</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
             Our reports deliver end-to-end project evaluation, analysing
             manufacturing processes, material flows, and complete cost

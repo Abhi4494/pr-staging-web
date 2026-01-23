@@ -92,7 +92,7 @@ const PcrCards = () => {
                                                 className="w-5 h-5 mr-2 text-purple-1 group-hover:text-white"
                                                 strokeWidth={2}
                                             />
-                                            Download Free Sample
+                                            Request Free Sample
                                         </Link>
 
                                         <Link

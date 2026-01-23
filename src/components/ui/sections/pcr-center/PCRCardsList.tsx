@@ -60,7 +60,7 @@ function Card({ report }: { report: API_PCR_Reports_List_TYPE }) {
               className="flex justify-center mob-sm:text-xs gap-2 py-3 sm:px-5 bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1"
             >
               {" "}
-              <Icon name="downloadDocument" /> <span>Download Free Sample</span>
+              <Icon name="downloadDocument" className="hidden" /> <span>Request Free Sample</span>
             </Link>
             <Link
               href={`/cost-analysis/${report.Url}`}
