@@ -27,7 +27,7 @@ function BlogList({ blogList }: Props) {
                 return (
                   <div
                     key={index}
-                    className="flex items-center justify-center h-90"
+                    className="flex items-center justify-center"
                   >
                     <Blog {...(item as BlogContent)} />
                   </div>

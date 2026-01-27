@@ -17,6 +17,7 @@ export type BlogContent = {
   date: string;
   blogBgImage: string;
   Url: string;
+  categoryName?: string;
 };
 
 const BLOGS = [

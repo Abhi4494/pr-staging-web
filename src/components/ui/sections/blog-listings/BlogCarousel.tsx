@@ -37,7 +37,7 @@ function LatestBlogCarousel(props: Props) {
               el: ".custom-pagination-blog",
               clickable: true,
               renderBullet: (index, className) => {
-                return `<span class="${className} w-8! h-2.5! rounded-lg! transition-colors duration-300"></span>`;
+                return `<span class="${className} w-8! h-2! 2xl:h-2.5! rounded-lg! transition-colors duration-300"></span>`;
               },
             }}
             loop={true}
@@ -85,7 +85,7 @@ function LatestBlogCarousel(props: Props) {
                           </div>
                         )}
                       </div>
-                      <div className="flex flex-col gap-2 2xs:my-auto">
+                      <div className="my-auto flex flex-col gap-2 2xs:my-auto">
                         <h2 className="text-black-1 group-hover:underline md:text-2xl text-lg leading-relaxed font-medium">
                           {blog.headline}
                         </h2>

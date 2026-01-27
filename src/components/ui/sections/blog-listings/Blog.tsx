@@ -1,11 +1,11 @@
 import { BlogContent } from "@/app/blog-listings/page";
-import Icon from "@/components/svgs";
-import { ArrowRight } from "lucide-react";
+import { Share2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 function Blog(blogContent: BlogContent) {
-  const { headline, content, date, blogBgImage, Url } = blogContent;
+  const { headline, content, date, blogBgImage, Url, categoryName } =
+    blogContent;
 
   // const backgroundImageStyle = blogBgImage
   //   ? {
@@ -24,37 +24,54 @@ function Blog(blogContent: BlogContent) {
   return (
     <>
       <Link
-      href={`/blogs/${Url}`}
-        className={`relative rounded-[20px] bg-cover bg-center w-full h-full border border-gray-4 bg-white/20`}
+        href={`/blogs/${Url}`}
+        className={`@container group relative flex flex-col justify-between rounded-lg bg-cover bg-center w-full h-full border border-gray-4 bg-white`}
         // style={backgroundImageStyle}
         // data-type={backgroundImageStyle.backgroundImage}
       >
-        <div className="absolute h-full w-full rounded-[20px] bg-white/20">
+        <div className="h-56 w-full rounded-t-lg">
           <Image
             src={blogBgImage}
             width={500}
             height={500}
             alt={"background image for related blog"}
-            className="w-full h-full object-cover rounded-[20px]"
+            className="w-full h-full object-cover rounded-t-lg"
             unoptimized={true}
           />
         </div>
-        <div className="relative z-1 flex flex-col justify-between h-full p-3 bg-black/40 rounded-[20px]" >
+        <div className="relative z-1 flex flex-col h-full p-3 ">
           {/* <img src={blogBgImage} alt="wds" /> */}
-          <div className="flex justify-between ">
-            <div className="flex items-center gap-2 p-1 bg-black/50 rounded-lg text-white">
+          {/* <div className="flex justify-between ">
+            <div className="flex items-center gap-2 p-1 rounded-lg">
               <Icon name="clock" />
               {formattedDate}
             </div>
-            <div className="p-1 bg-black/42 rounded-full">
-              <ArrowRight className="-rotate-45" color="white" />
+          </div> */}
+          <div className="flex items-center justify-between gap-2 text-gray-6 pb-3">
+            <div className="flex justify-between @max-2xs:flex-col">
+              {categoryName && (
+                <div className="flex gap-2 items-center">
+                  <p>{categoryName}</p>
+                  <p className="w-[1px] h-4 bg-black-2"></p>
+                </div>
+              )}
+              {formattedDate && (
+                <div
+                  className={`flex gap-2 items-center ${categoryName ? "@2xs:px-2" : "@2xs:pr-2"}`}
+                >
+                  <p>{formattedDate}</p>
+                  <p className="hidden w-[1px] h-4 bg-black-2"></p>
+                </div>
+              )}
+            </div>
+            <div className="text-sm flex items-center gap-2">
+              <Share2 size={16} />
+              <span>Share</span>
             </div>
           </div>
           <div className="flex flex-col pb-4 gap-2">
-            <h4 className="font-semibold text-lg text-white">
-              {headline}
-            </h4>
-            <p className="line-clamp-3 text-gray-1 opacity-80 ">{content}</p>
+            <h4 className="font-semibold line-clamp-2 group-hover:underline text-black-1 text-lg">{headline}</h4>
+            <p className="line-clamp-3 text-black-2">{content}</p>
           </div>
         </div>
       </Link>

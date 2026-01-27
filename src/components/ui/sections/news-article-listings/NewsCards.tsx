@@ -57,9 +57,9 @@ const NewsCards = (props: Props) => {
                     </div>
                   )}
                   {news.PublishedDate && (
-                    <div className="flex gap-2 items-center @2xs:px-2">
+                    <div className={`flex gap-2 items-center ${news.categoryName?"@2xs:px-2":"@2xs:pr-2"}`}>
                       <p>{news.PublishedDate}</p>
-                      <p className="w-[1px] h-4 bg-black-2"></p>
+                      <p className="hidden w-[1px] h-4 bg-black-2"></p>
                     </div>
                   )}
                 </div>
