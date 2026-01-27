@@ -3,102 +3,117 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css/autoplay";
-import { Autoplay } from "swiper/modules";
+// import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import type { Swiper as SwiperType } from "swiper";
 
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import React from "react";
+import React, { useState } from "react";
 import { Testimonial } from "../../sections/homepage/TestimonialCarousel";
+import NoSearchResults from "../defaults/NoSearchResults";
 
 type Props = {
   testimonials: Testimonial[];
   className?: string;
 };
 
-const StaticTestimonial = ({ className = "py-24", testimonials }: Props) => {
+const StaticTestimonial = ({ className = "", testimonials }: Props) => {
+  const style = {
+    boxShadow: "4px 8px 12px 4px rgba(238, 238, 238, 0.57)",
+  };
+
+  const [isBeginning, setIsBeginning] = useState(true);
+  const [isEnd, setIsEnd] = useState(false);
+
+  const handleSlideChange = (swiper: SwiperType) => {
+    setIsBeginning(swiper.isBeginning);
+    setIsEnd(swiper.isEnd);
+  };
+
   if (!testimonials || testimonials.length === 0) return <div></div>;
+
+  const showTestimonials = testimonials && testimonials.length > 0;
+
   return (
     <section
-      className={`testimonial-section-complex mb-0 bg-gray-1 mob-lg:py-15 px-[36px] tab-sm:px-4 ${className}`}
+      className={`relative testimonial-section-complex mb-0 ${className}`}
     >
-      <div className="testimonial-container">
+      <div className="testimonial-container stn-pad-x py-10 md:py-15 xl:py-24">
         <div className="">
           {/* Header */}
           <div className="flex justify-between items-center mb-6 mob-md:items-end mob-sm:flex-col">
             <div className="mob-sm:self-start">
+              <p className="mb-1 font-medium text-lg text-black-1 flex items-center gap-[10px]">
+                <span className="w-6 h-[2px] bg-black-1"></span>
+                <span className="uppercase">TESTIMONIAL</span>
+              </p>
               <h2 className="stn-h2 font-medium text-purple-1">
                 What They Say About Us
               </h2>
-              <p className="mt-1 font-medium text-md text-black-5 flex gap-2">
-                <span>TESTIMONIAL</span>
-                <span className="rotate-45">
-                  <ArrowRight />
-                </span>
-              </p>
             </div>
 
             <div className="flex gap-2">
-              <div className="swiper-button-prev-custom-complex bg-purple-1 hover:bg-purple-700 text-white p-2 cursor-pointer ">
+              <button
+                disabled={isBeginning}
+                className="swiper-button-prev-custom-complex bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
+              >
                 <ArrowLeft
                   className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
                   strokeWidth={1.5}
                 />
-              </div>
-              <div className="swiper-button-next-custom-complex bg-purple-1 hover:bg-purple-700 text-white p-2 cursor-pointer">
+              </button>
+              <button
+                disabled={isEnd}
+                className="swiper-button-next-custom-complex bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
+              >
                 <ArrowRight
                   className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
                   strokeWidth={1.5}
                 />
-              </div>
+              </button>
             </div>
           </div>
 
           {/* Swiper Carousel */}
-          {testimonials && testimonials.length > 0 ? (
+          {showTestimonials ? (
             <Swiper
+              onSlideChange={handleSlideChange}
+              onInit={handleSlideChange}
               spaceBetween={30}
               slidesPerView={1}
-              // slidesPerGroup={2}
-              // breakpoints={{
-              //   320: { slidesPerView: 1, slidesPerGroup: 1 },
-              //   768: { slidesPerView: 1, slidesPerGroup: 1 },
-              //   1024: { slidesPerView: 2, slidesPerGroup: 2 },
-              // }}
               breakpoints={{
                 320: { slidesPerView: 1 },
-                768: { slidesPerView: 1 },
-                1024: { slidesPerView: 1 },
-                1280: { slidesPerView: 2 },
+                768: { slidesPerView: 1.8 },
+                1024: { slidesPerView: 2 },
+                1280: { slidesPerView: 2.8 },
               }}
               navigation={{
                 nextEl: ".swiper-button-next-custom-complex",
                 prevEl: ".swiper-button-prev-custom-complex",
               }}
-              // pagination={{ clickable: true }}
               pagination={{
                 el: ".custom-pagination-complex",
                 clickable: true,
                 renderBullet: (index, className) => {
-                  return `<span class="${className} custom-bullet">${
+                  return `<span class="${className} custom-bullet w-[30px]! rounded-[80px]!">${
                     index + 1
                   }</span>`;
                 },
               }}
-              // loop={true}
-              // autoplay={{ delay: 2500, disableOnInteraction: false }}
-              modules={[Navigation, Pagination, Autoplay]}
+              modules={[Navigation, Pagination]}
               className=""
             >
               {testimonials.map((t: Testimonial, i) => (
-                <SwiperSlide
-                  key={i}
-                  className="h-full flex! items-stretch  min-h-[250px] xl:min-h-[313px]"
-                >
-                  <div className="bg-white xl:py-10 p-6 mob-sm:p-3 rounded-lg border border-gray-4">
-                    <div className="flex gap-4 mb-4 xl:mb-6 mob-md:flex-wrap">
+                <SwiperSlide key={i} className="h-auto! flex items-stretch">
+                  <div
+                    style={style}
+                    className="h-full flex flex-col gap-4 md:gap-6 bg-white p-3 md:p-6 rounded-lg border border-gray-4"
+                  >
+                    <p className="flex-1 text-black-2 2xl:text-lg leading-relaxed">{`"${t.message}"`}</p>
+                    <div className="flex gap-4 mob-md:flex-wrap">
                       <Image
                         src={t.image}
                         alt={t.name}
@@ -107,22 +122,27 @@ const StaticTestimonial = ({ className = "py-24", testimonials }: Props) => {
                         className="object-cover"
                       />
                       <div className="">
-                        <p className="font-medium text-lg">{t.name}</p>
-                        <p className="text-md text-gray-6">{t.role}</p>
+                        <p className="font-medium text-lg text-black-1">
+                          {t.name}
+                        </p>
+                        <p className="text-sm text-black-2">{t.role}</p>
                       </div>
-                      <div className="ml-auto text-test-date text-md mob-md:h-0 mob-md:-translate-y-4 whitespace-nowrap">
+                      <div className="hidden ml-auto text-test-date text-md mob-md:h-0 mob-md:-translate-y-4 whitespace-nowrap">
                         {t.date}
                       </div>
                     </div>
-                    <p className="text-gray-6 text-[15px] md:text-[17px] 2xl:text-lg leading-relaxed">{`"${t.message}"`}</p>
                   </div>
                 </SwiperSlide>
               ))}
-              <div className="custom-pagination-complex mt-4 md:mt-6 flex justify-center gap-2"></div>
+              <div className="custom-pagination-complex mt-4 md:mt-6 flex justify-center gap-1"></div>
             </Swiper>
           ) : (
             <div className="p-10 text-center text-gray-500  border border-gray-5">
-              No Tesminials Available!!!
+              {/* No Tesminials Available!!! */}
+              <NoSearchResults
+                className="justify-center items-center"
+                placeholder="Error Loading Tesminials!!!"
+              />
             </div>
           )}
         </div>

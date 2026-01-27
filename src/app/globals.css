@@ -45,7 +45,7 @@
   --gray-5: #dfdfdf;
   --gray-6: #64748b;
   --green-1: #22c527;
-  --green-2: #00B63A;
+  --green-2: #00b63a;
   --footer-input: rgba(247, 248, 252, 0.13);
   --black-1: #141414;
   --black-2: #545454;
@@ -66,13 +66,13 @@
   --new-1: #eaeefe33;
 
   --purple-header-span-1: #9f70ff;
-  --purple-method: #A5A2E5;
+  --purple-method: #a5a2e5;
 
   --active-report-caro: #f9f6ff;
 
   --trend-up: #32c08b;
   --trend-down: #e40004;
-  --red-badge: #D90000;
+  --red-badge: #d90000;
 
   --contact-us: #0b021e;
   --contact-form-border: #5d5a6e;
@@ -190,12 +190,8 @@ h6 {
 }
 
 .rd-gradient-1 {
-  background: linear-gradient(
-      90deg,
-      rgba(120, 71, 220, 0) -5.62%,
-      #5526b7 126.61%
-    ),
-    #000;
+  background:
+    linear-gradient(90deg, rgba(120, 71, 220, 0) -5.62%, #5526b7 126.61%), #000;
 }
 
 /* .pcr-banner-img {
@@ -207,7 +203,7 @@ button {
   cursor: pointer;
 }
 
-.skeleton > div{
+.skeleton > div {
   @apply bg-gray-5;
 }
 
@@ -217,4 +213,8 @@ button {
     transform-origin: top left; /* Ensure the scale starts from the top-left corner */
     width: 125%; /* Compensate for the scaling effect by increasing the width */
   }
+}
+
+.disabled-class {
+  @apply disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed;
 }
