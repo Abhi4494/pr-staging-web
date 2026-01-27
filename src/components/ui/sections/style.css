@@ -1147,3 +1147,7 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+.btn-highlight{
+  @apply text-white rounded-full border-none bg-gradient-to-r from-[#4908D9] to-[#FF6A2E];
+}

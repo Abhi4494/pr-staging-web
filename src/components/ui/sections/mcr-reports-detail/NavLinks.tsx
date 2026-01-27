@@ -21,7 +21,7 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
   const router = useRouter(); // Get the router object
 
   const linkRefs = React.useRef(
-    seclinks.map(() => React.createRef<HTMLButtonElement>())
+    seclinks.map(() => React.createRef<HTMLButtonElement>()),
   );
 
   function handleScrollIntoView(idx: number) {
@@ -59,6 +59,7 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
               // const isActiveTab2 = link.tab === context?.activeTab;
               const isActiveTab = link.href === pathName;
               const ref = linkRefs.current[idx];
+              const isReportSample = link.label === "Request Sample";
               return (
                 link.isActive && (
                   <button
@@ -72,7 +73,11 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
                     }`}
                     onClick={() => handleButtonClick(link.tab, idx)}
                   >
-                    <span className="md:py-4 py-2 ">{link.label}</span>
+                    {isReportSample ? (
+                      <span className="self-center py-2 px-3 md:px-4 btn-highlight ">{link.label}</span>
+                    ) : (
+                      <span className="md:py-4 py-2 ">{link.label}</span>
+                    )}
                   </button>
                 )
               );
