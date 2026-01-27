@@ -7,6 +7,7 @@ import StaticTestimonial from "../../common/testimonials/StaticTestimonials";
 
 type Props = {
   className?: string;
+  containerClassName?: string;
 };
 
 // const testimonials = [
@@ -109,7 +110,10 @@ type Props = {
 //   // Add more testimonials as needed
 // ];
 
-const ComplexityTestimonial = ({ className = "" }: Props) => {
+const ComplexityTestimonial = ({
+  className = "",
+  containerClassName = "",
+}: Props) => {
   const [testimonials, setTestimonials] = React.useState([]);
 
   React.useEffect(() => {
@@ -143,7 +147,11 @@ const ComplexityTestimonial = ({ className = "" }: Props) => {
   return (
     <>
       {showTestimonials && (
-        <StaticTestimonial className={className} testimonials={testimonials} />
+        <StaticTestimonial
+          className={className}
+          containerClassName={containerClassName}
+          testimonials={testimonials}
+        />
       )}
     </>
   );

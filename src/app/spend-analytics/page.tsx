@@ -115,7 +115,11 @@ const SpendAnalytics = () => {
       <ScheduleaDemo />
       <OurMethodologySpend />
       {/* <ComplexityTestimonial /> */}
-      <StaticTestimonial testimonials={testimonials} />
+      <StaticTestimonial
+        className="pt-12"
+        containerClassName="py-10"
+        testimonials={testimonials}
+      />
       <SpendFaq />
     </div>
   );

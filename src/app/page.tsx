@@ -136,7 +136,7 @@ export default async function Home() {
       <UpdateCenter />
       <CommodityNewsletter />
       <OurClients />
-      <TestimonialCarousel />
+      <TestimonialCarousel/>
       {/* <div>other sections</div> */}
       <ContactSection />
       <WorkWithUs />

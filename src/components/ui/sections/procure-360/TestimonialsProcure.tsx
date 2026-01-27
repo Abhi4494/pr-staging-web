@@ -6,7 +6,7 @@ function TestimonialsProcure() {
   return (
     <>
       {/* <StaticTestimonial testimonials={testimonials} /> */}
-      <TestimonialCarousel/>
+      <TestimonialCarousel containerClassName="py-10"/>
     </>
   );
 }

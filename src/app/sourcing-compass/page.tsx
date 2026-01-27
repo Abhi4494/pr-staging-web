@@ -123,7 +123,7 @@ function SourcingCompassPage() {
       <CaseStudySourcingCompass />
       <ScheduleADemoSC />
       <OurMethodology/>
-      <StaticTestimonial className="py-15" testimonials={testimonials} />
+      <StaticTestimonial className="py-10" testimonials={testimonials} />
       <CommonFaq steps={steps} />
       {/* <div>key</div>
       <div>excel</div>

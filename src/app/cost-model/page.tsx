@@ -174,7 +174,11 @@ const CostModel = () => {
       <CaseStudyComplexity content={contentData} />
       <OurMethodologyCost imageSrc={"/cost-model/our-methodology.png"} />
       {/* <ComplexityTestimonial /> */}
-      <StaticTestimonial testimonials={testimonials} />
+      <StaticTestimonial
+        className="pt-12"
+        containerClassName="py-10"
+        testimonials={testimonials}
+      />
       <CommonFaq steps={steps} />
       {/* <ComplexityFaq /> */}
     </div>

@@ -23,7 +23,13 @@ export type Testimonial = {
   date: string;
 };
 
-export default function TestimonialCarousel() {
+type Props = {
+  containerClassName?: string;
+};
+
+export default function TestimonialCarousel({
+  containerClassName = "",
+}: Props) {
   const [testimonials, setTestimonials] = React.useState([]);
 
   React.useEffect(() => {
@@ -55,7 +61,14 @@ export default function TestimonialCarousel() {
   const showTestimonials = testimonials && testimonials.length > 0;
 
   return (
-    <>{showTestimonials && <StaticTestimonial testimonials={testimonials} />}</>
+    <>
+      {showTestimonials && (
+        <StaticTestimonial
+          testimonials={testimonials}
+          containerClassName={containerClassName || "py-10 md:py-15 xl:py-24"}
+        />
+      )}
+    </>
   );
 }
 

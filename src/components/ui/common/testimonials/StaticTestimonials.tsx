@@ -18,9 +18,14 @@ import NoSearchResults from "../defaults/NoSearchResults";
 type Props = {
   testimonials: Testimonial[];
   className?: string;
+  containerClassName?: string;
 };
 
-const StaticTestimonial = ({ className = "", testimonials }: Props) => {
+const StaticTestimonial = ({
+  className = "",
+  testimonials,
+  containerClassName = "",
+}: Props) => {
   const style = {
     boxShadow: "4px 8px 12px 4px rgba(238, 238, 238, 0.57)",
   };
@@ -41,7 +46,7 @@ const StaticTestimonial = ({ className = "", testimonials }: Props) => {
     <section
       className={`relative testimonial-section-complex mb-0 ${className}`}
     >
-      <div className="testimonial-container stn-pad-x py-10 md:py-15 xl:py-24">
+      <div className={`testimonial-container stn-pad-x ${containerClassName}`}>
         <div className="">
           {/* Header */}
           <div className="flex justify-between items-center mb-6 mob-md:items-end mob-sm:flex-col">

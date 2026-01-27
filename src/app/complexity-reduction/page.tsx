@@ -69,7 +69,7 @@ const contentData = {
 
 const testimonials = [
   {
-    id:1,
+    id: 1,
     name: "Procurement Lead",
     role: "FMCG Company",
     image: "/homepage/testimonial_generic.webp",
@@ -78,7 +78,7 @@ const testimonials = [
       "The Complexity Tool helped us uncover inefficiencies we didn’t even know existed. By rationalizing SKUs and simplifying our material base, we were able to cut sourcing costs by over 10% and streamline supplier negotiations significantly. It’s now an essential part of our procurement strategy.",
   },
   {
-    id:2,
+    id: 2,
     name: "Head of Operations",
     role: "Global Manufacturing Firm",
     image: "/homepage/testimonial_generic.webp",
@@ -87,7 +87,7 @@ const testimonials = [
       "Before using this tool, we were overwhelmed by product and packaging variations that made planning chaotic. The visual dashboards and complexity scoring system gave us instant clarity. We reduced our packaging variants by 25% and improved production efficiency across plants.",
   },
   {
-    id:3,
+    id: 3,
     name: "VP, Strategy & Transformation",
     role: "Consumer Goods Company",
     image: "/homepage/testimonial_generic.webp",
@@ -108,7 +108,11 @@ const ComplexityReduction = () => {
       <ScheduleaDemo />
       <OurMethodologyComp imageSrc="/complexity-reduction/method.webp" />
       {/* <ComplexityTestimonial /> */}
-      <StaticTestimonial testimonials={testimonials} />
+      <StaticTestimonial
+        className="pt-12"
+        containerClassName="py-10"
+        testimonials={testimonials}
+      />
       <ComplexityFaq />
     </div>
   );

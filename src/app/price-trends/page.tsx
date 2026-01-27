@@ -29,10 +29,13 @@ const PriceTrends = async () => {
       <AuthenticReport />
       <OurMethod />
       {/* <ScheduleaDemo maxWidthClass="max-w-[1400px] xl:pt-[90px]" /> */}
-      <RequestADemo/>
+      <RequestADemo />
       <SubscriptionPlans />
       <OurClientsPcr />
-      <ComplexityTestimonial className="py-12" />
+      <ComplexityTestimonial
+        className="pt-12 mb-12"
+        containerClassName="py-10"
+      />
     </div>
   );
 };
