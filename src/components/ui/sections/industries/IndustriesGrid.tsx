@@ -45,7 +45,7 @@ const IndustriesGrid = (props: Props) => {
           >
             {blur}
             <ImageComp
-              src={category1.CategoryIcon}
+              src={category1.CategoryImage}
               alt={category1.CategoryName}
               width={500}
               height={500}
@@ -74,7 +74,7 @@ const IndustriesGrid = (props: Props) => {
           >
             {blur}
             <ImageComp
-              src={category2.CategoryIcon}
+              src={category2.CategoryImage}
               alt={category2.CategoryName}
               width={500}
               height={500}
@@ -104,7 +104,7 @@ const IndustriesGrid = (props: Props) => {
             >
               {blur}
               <ImageComp
-                src={category3.CategoryIcon}
+                src={category3.CategoryImage}
                 alt={category3.CategoryName}
                 width={500}
                 height={500}
@@ -131,7 +131,7 @@ const IndustriesGrid = (props: Props) => {
             >
               {blur}
               <ImageComp
-                src={category4.CategoryIcon}
+                src={category4.CategoryImage}
                 alt={category4.CategoryName}
                 width={500}
                 height={500}
@@ -179,7 +179,7 @@ const IndustriesGrid = (props: Props) => {
               >
                 {blur}
                 <ImageComp
-                  src={category.CategoryIcon}
+                  src={category.CategoryImage}
                   alt={category.CategoryName}
                   width={500}
                   height={500}
@@ -211,7 +211,7 @@ const IndustriesGrid = (props: Props) => {
           >
             {blur}
             <ImageComp
-              src={lastCategory.CategoryIcon}
+              src={lastCategory.CategoryImage}
               alt={lastCategory.CategoryName}
               width={500}
               height={500}

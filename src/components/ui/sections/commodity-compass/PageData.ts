@@ -112,7 +112,7 @@ export const CommodityCompassData = {
         return {
           id: Number(category.CategoryId),
           type: "card",
-          imageUrl: category.CategoryIcon,
+          imageUrl: category.CategoryImage,
           altText: category.CategoryName,
           text: category.CategoryName,
         };

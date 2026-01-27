@@ -184,6 +184,7 @@ export interface Category {
   ShortDescription?: string;
   Url: string;
   CategoryIcon: string;
+  CategoryImage: string;
   productCount: number;
   PricetrendproductCount: number;
   mrrReportCount: number;
