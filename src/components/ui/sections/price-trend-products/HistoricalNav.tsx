@@ -13,7 +13,16 @@ import Link from "next/link";
 import ScheduleaDemo from "../../common/schedule-demo/ScheduleADemo";
 
 const HistoricalNav = () => {
-  const { otherDescription, historicalPriceTrend } = usePriceTrendProduct();
+  const {
+    otherDescription,
+    historicalPriceTrend,
+    pcrReportList,
+    mcrreportList,
+  } = usePriceTrendProduct();
+
+  const IsReportsDataEmpty =
+    (pcrReportList && pcrReportList.length > 0) ||
+    (mcrreportList && mcrreportList.length > 0);
 
   //   const [openIndex, setOpenIndex] = useState(0);
   const [activeTab, setActiveTab] = useState(1);
@@ -91,7 +100,7 @@ const HistoricalNav = () => {
     { id: 2, label: "Product Overview", show: !!otherDescription },
     { id: 3, label: "Methodology", show: true },
     { id: 4, label: "Schedule a demo", show: true },
-    { id: 5, label: "Other Reports", show: true },
+    { id: 5, label: "Other Reports", show: IsReportsDataEmpty },
   ];
 
   // IntersectionObserver to detect active section
@@ -224,7 +233,7 @@ const HistoricalNav = () => {
             className={`bg-gray-1 w-full py-[25px] md:py-[50px] xl:pb-[50px]`}
           >
             <ScheduleaDemo
-            className="max-w-7xl"
+              className="max-w-7xl"
               ptext="Experience how Procurement Resource transforms raw material
                     price data into clear, decision ready intelligence. Optimise
                     your performance with reliable, expert market data and
@@ -268,9 +277,7 @@ const HistoricalNav = () => {
                     key={region}
                     className="bg-white/14 backdrop-blur-[2px] rounded-lg px-4 py-3 flex-1 min-w-[220px]"
                   >
-                    <p className="text-white font-medium text-lg">
-                      {region}
-                    </p>
+                    <p className="text-white font-medium text-lg">{region}</p>
                     <p className="text-white mt-3 text-base">{phone}</p>
                     <p className="text-white text-base mt-3 break-all">
                       {email}
@@ -283,7 +290,7 @@ const HistoricalNav = () => {
         </div>
       </div>
 
-      <RelatedReports ref={sectionRefs[5]} />
+      {IsReportsDataEmpty && <RelatedReports ref={sectionRefs[5]} />}
     </section>
   );
 };

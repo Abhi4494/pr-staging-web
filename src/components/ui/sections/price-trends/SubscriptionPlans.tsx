@@ -40,7 +40,7 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between md:gap-12 gap-8 items-start">
         {/* LEFT */}
         <div className="flex-1">
-          <h2 className="stn-h2 text-purple-1 mb-4">Subscription Plans</h2>
+          <h2 className="stn-h2 text-purple-1 mb-4 hidden">Subscription Plans</h2>
           <p className="text-black-2 text-[15px] md:text-[18px] 2xl:text-lg leading-relaxed lg:max-w-xl mb-10">
             Unlock full access to Procurement Resource&apos;s price databases,
             interactive charts, and short-term forecasts for thousands of

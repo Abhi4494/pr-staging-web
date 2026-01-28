@@ -45,7 +45,7 @@ function RelatedReports({ ref }: Props) {
       <div ref={ref}>
         <div className="main-order-report-sec stn-pad-x  py-10 bg-white">
           <h2 className="text-purple-1 font-light stn-h2  mb-8">
-            Related Reports
+            Other Related Reports
           </h2>
 
           {IsReportsDataEmpty ? (

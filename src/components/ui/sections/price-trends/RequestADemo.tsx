@@ -19,7 +19,7 @@ function RequestADemo() {
           </p>
           <Button
             label="Request a demo"
-            link="/contact-us"
+            link="/priceindex/subscription"
             className="block w-fit px-4 lg:px-[18px] py-4 text-white bg-purple-1 rounded-lg"
           />
         </div>

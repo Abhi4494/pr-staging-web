@@ -46,13 +46,13 @@ const ProcurementBasement = () => {
               <div className="flex items-center flex-wrap md:flex-none gap-4">
                 <Link
                   href={"https://www.procurementresource.com/account/login"}
-                  className="text-center flex-1 bg-purple-1 text-white px-6 py-4 rounded-full font-medium hover:bg-purple-2 transition ease-in-out"
+                  className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium hover:bg-purple-1 hover:text-white transition ease-in-out"
                 >
                   Login
                 </Link>
                 <Link
                   href={`${url}-price-trends/pricerequest`}
-                  className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium  transition hover:bg-purple-1 hover:text-white  ease-in-out"
+                  className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium hover:bg-purple-1 hover:text-white transition ease-in-out"
                 >
                   Subscribe
                 </Link>
@@ -278,15 +278,15 @@ export const ReportsCounterPrice = () => {
     },
     {
       id: 2,
-      label: "PCR Reports",
-      count: counterValues?.total_pcr_reports,
-      show: !!counterValues?.total_pcr_reports,
+      label: "Regions",
+      count: 100,
+      show: true,
     },
     {
       id: 3,
-      label: "MCR Reports",
-      count: counterValues?.total_mrr_reports,
-      show: !!counterValues?.total_mrr_reports,
+      label: "Subscriptions",
+      count: counterValues?.Subscriptions,
+      show: !!counterValues?.Subscriptions,
     },
   ];
   // const count = 3133;

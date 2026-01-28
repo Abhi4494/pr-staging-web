@@ -52,8 +52,8 @@ const MarketReview = (props: Props) => {
             color === "red"
               ? "var(--trend-down)"
               : color === "green"
-              ? "var(--trend-up)"
-              : "",
+                ? "var(--trend-up)"
+                : "",
           data: price_index.map((line) => {
             return {
               x: line.Date,
@@ -75,7 +75,11 @@ const MarketReview = (props: Props) => {
       <div className="w-full  relative">
         <Swiper
           modules={[Autoplay]}
-          autoplay={{ delay: 2000, disableOnInteraction: false }}
+          autoplay={{
+            delay: 2000,
+            pauseOnMouseEnter: true,
+            disableOnInteraction: false,
+          }}
           spaceBetween={16}
           slidesPerView={1}
           breakpoints={{
@@ -103,8 +107,8 @@ const MarketReview = (props: Props) => {
                           item.color === "red"
                             ? "trend-down"
                             : item.color === "green"
-                            ? "trend-up"
-                            : ""
+                              ? "trend-up"
+                              : ""
                         } text-[17px] font-medium`}
                       >
                         <p>{item.change}</p>
