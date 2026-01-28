@@ -5,7 +5,7 @@ const PaymentFailed = () => {
   return (
     <section className="">
       {/* Payment Failed section */}
-      <div className="flex items-center stn-pad-x justify-center min-h-screen bg-gray-1">
+      <div className="flex items-center stn-pad-x justify-center min-h-screen bg-gray-4">
         <div className="text-center border border-gray-4 p-8 max-w-xl mx-auto bg-white shadow-xl rounded-lg">
           <h1 className="md:text-4xl text-2xl font-semibold text-purple-1 mb-4">
             Payment Failed
