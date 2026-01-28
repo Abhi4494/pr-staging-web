@@ -28,12 +28,13 @@ import SideNews from "./SideNews";
 import ImageComp from "../../common/defaults/ImageComp";
 import { REF } from "@/types";
 import Link from "next/link";
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 // import LoaderV2 from "../../common/loader/LoaderV2";
 
 type Props = {
   newsListRef?: REF<HTMLDivElement | null>;
   activeCategory?: Industry;
-  tagsList?: HashTagList[];
+  tagsList?: HashTagList[] | null;
   setActiveCategory?: Dispatch<SetStateAction<Industry | undefined>>;
 };
 
@@ -43,6 +44,7 @@ const LATEST_NEWS_CARO = 3;
 
 const ArticleCard = (props: Props) => {
   const { activeCategory, newsListRef, tagsList = [] } = props;
+  const showTagList = isArrayValidAndNotEmpty(tagsList);
   const { searchTerm } = useSearch();
   // const [activeIndex, setActiveIndex] = useState(1);
   const [newsList, setNewsList] = useState<NewsArticle[]>([]);
@@ -248,7 +250,7 @@ const ArticleCard = (props: Props) => {
           </div>
         </div>
       )}
-      {tagsList.length > 0 && (
+      {showTagList && (
         <div className="bg-white border border-gray-1 p-4 rounded mb-6">
           <h2 className="stn-h2 text-black-1 mb-5">Tags</h2>
           <div className="flex flex-wrap gap-4">
