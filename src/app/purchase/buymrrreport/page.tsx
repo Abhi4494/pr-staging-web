@@ -5,13 +5,43 @@ import {
   PageProps,
   UserLicenseData,
 } from "@/interfaces";
-import {
-  fetchPostPricingDetailsV2,
-} from "@/lib/common/api";
+import { fetchPostPricingDetailsV2 } from "@/lib/common/api";
 import { fetchBuyMrrReport } from "@/lib/purchase/api";
 import { cnotout, isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { notFound } from "next/navigation";
-import React from "react";
+import React, { cache } from "react";
+
+// Create a cached version of the fetch function
+const getCachedBuyMrrReport = cache(async (body: { ReportId: string }) => {
+  return await fetchBuyMrrReport(body);
+});
+
+export async function generateMetadata(props: PageProps) {
+  const { reportid: reportId } = await props.searchParams;
+
+  const body = {
+    ReportId: reportId as string,
+  };
+
+  // Use cached version
+  const reportresponse = await getCachedBuyMrrReport(body);
+
+  if (reportresponse === null) return;
+  if (reportresponse.statusCode !== 200) return;
+
+  const seoData = reportresponse.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: `${"Buy "+seoData.Title}` || "Procurement Resource",
+    description: seoData.ShortTitle,
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
 
 async function PaymentPage(props: PageProps) {
   const { reportid: reportId, licenseid: lId } = await props.searchParams;
@@ -22,7 +52,8 @@ async function PaymentPage(props: PageProps) {
     ReportId: reportId as string,
   };
 
-  const reportresponse = await fetchBuyMrrReport(body);
+  // Use the same cached version - won't make a second API call!
+  const reportresponse = await getCachedBuyMrrReport(body);
 
   if (!reportresponse) {
     notFound();
@@ -42,12 +73,12 @@ async function PaymentPage(props: PageProps) {
     notFound();
   }
   const pricingData: CommonPricingPlan[] = isArrayValidAndNotEmpty(
-    pricingResponse.data
+    pricingResponse.data,
   )
     ? pricingResponse.data
     : [];
   const userLicenseData: UserLicenseData[] = isArrayValidAndNotEmpty(
-    pricingResponse.user_license_data
+    pricingResponse.user_license_data,
   )
     ? pricingResponse.user_license_data
     : [];

@@ -5,13 +5,45 @@ import {
   PageProps,
   UserLicenseData,
 } from "@/interfaces";
-import {
-  fetchPostPricingDetailsV2,
-} from "@/lib/common/api";
+import { fetchPostPricingDetailsV2 } from "@/lib/common/api";
 import { fetchBuyPcrReport } from "@/lib/purchase/api";
 import { cnotout, isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { notFound } from "next/navigation";
-import React from "react";
+import React, { cache } from "react";
+
+const getCachedBuyPcrReport = cache(
+  async (body: { ReportId: string; ProductId: string }) => {
+    return await fetchBuyPcrReport(body);
+  },
+);
+
+export async function generateMetadata(props: PageProps) {
+  const { reportid: reportId } = await props.searchParams;
+
+  const body = {
+    ReportId: reportId as string,
+    ProductId: "",
+  };
+
+  // Use cached version
+  const reportresponse = await getCachedBuyPcrReport(body);
+
+  if (reportresponse === null) return;
+  if (reportresponse.statusCode !== 200) return;
+
+  const seoData = reportresponse.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: `${"Buy "+seoData.Name}` || "Procurement Resource",
+    description: seoData.ShortDescription,
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
 
 async function PaymentPage(props: PageProps) {
   const { reportid: reportId, LicenseId: lId } = await props.searchParams;
@@ -20,10 +52,10 @@ async function PaymentPage(props: PageProps) {
 
   const body = {
     ReportId: reportId as string,
-    ProductId:""
+    ProductId: "",
   };
 
-  const reportresponse = await fetchBuyPcrReport(body);
+  const reportresponse = await getCachedBuyPcrReport(body);
 
   if (!reportresponse) {
     notFound();
@@ -43,12 +75,12 @@ async function PaymentPage(props: PageProps) {
     notFound();
   }
   const pricingData: CommonPricingPlan[] = isArrayValidAndNotEmpty(
-    pricingResponse.data
+    pricingResponse.data,
   )
     ? pricingResponse.data
     : [];
   const userLicenseData: UserLicenseData[] = isArrayValidAndNotEmpty(
-    pricingResponse.user_license_data
+    pricingResponse.user_license_data,
   )
     ? pricingResponse.user_license_data
     : [];
