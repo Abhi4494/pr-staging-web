@@ -4,9 +4,9 @@ import React from "react";
 const PaymentSuccess = () => {
   return (
     <section className="stn-x">
-      <div className="flex  stn-pad-x items-center justify-center min-h-screen bg-green-50">
+      <div className="flex  stn-pad-x items-center justify-center min-h-screen bg-gray-1">
         <div className="text-center border border-gray-4 p-8 max-w-xl mx-auto bg-white shadow-xl rounded-lg">
-          <h1 className="md:text-4xl text-2xl font-semibold text-green-600 mb-4">
+          <h1 className="md:text-4xl text-2xl font-semibold text-purple-1 mb-4">
             Thank You for Ordering!
           </h1>
           <p className="md:text-lg text-base text-black-2 mb-6">
@@ -46,7 +46,7 @@ const PaymentSuccess = () => {
           </p>
           <button
             onClick={() => (window.location.href = "/")}
-            className="mt-8 px-6 py-3 text-white bg-green-600 rounded-lg hover:bg-green-700 transition duration-300"
+            className="mt-8 px-6 py-3 text-white bg-purple-1 rounded-lg hover:bg-purple-2 transition duration-300"
           >
             Return to Home
           </button>

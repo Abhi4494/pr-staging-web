@@ -5,9 +5,9 @@ const PaymentFailed = () => {
   return (
     <section className="">
       {/* Payment Failed section */}
-      <div className="flex items-center stn-pad-x justify-center min-h-screen bg-red-50">
+      <div className="flex items-center stn-pad-x justify-center min-h-screen bg-gray-1">
         <div className="text-center border border-gray-4 p-8 max-w-xl mx-auto bg-white shadow-xl rounded-lg">
-          <h1 className="md:text-4xl text-2xl font-semibold text-red-600 mb-4">
+          <h1 className="md:text-4xl text-2xl font-semibold text-purple-1 mb-4">
             Payment Failed
           </h1>
           <p className="md:text-lg text-base text-black-2 mb-6">
@@ -46,7 +46,7 @@ const PaymentFailed = () => {
           </p>
           <button
             onClick={() => (window.location.href = "/")}
-            className="mt-8 px-6 py-3 text-white bg-red-600 rounded-lg hover:bg-red-700 transition duration-300"
+            className="mt-8 px-6 py-3 text-white bg-purple-1 rounded-lg hover:bg-purple-2 transition duration-300"
           >
             Try Again
           </button>
