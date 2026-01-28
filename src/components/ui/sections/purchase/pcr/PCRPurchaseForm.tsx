@@ -201,7 +201,7 @@ function PCRPurchaseForm(props: Props) {
   return (
     <form
       //   onSubmit={handleSubmit}
-      className="flex flex-col border p-4 rounded-md border-gray-4 gap-7 @container"
+      className="h-full flex flex-col border p-4 rounded-md border-gray-4 gap-7 @container"
     >
       <div className="relative">
         <label htmlFor="name" className="block text-black-2 text-base mb-1">

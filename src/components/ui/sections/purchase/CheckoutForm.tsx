@@ -2,10 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { ChevronDown, Calculator, Tag, Lock, ChevronUp } from "lucide-react";
 import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/autoplay";
-import { Autoplay } from "swiper/modules";
 import { BuyMrrReport, CommonPricingPlan, UserLicenseData } from "@/interfaces";
 import {
   arrayToMap,
@@ -21,6 +17,7 @@ import { SetState } from "@/types";
 import useCountryData from "@/hooks/useCountryData";
 import { fetchBuyMrrReportForm } from "@/lib/purchase/api";
 import { useRouter } from "next/navigation";
+import ClientLogosCarousel from "./ClientLogosCarosel";
 
 interface Props extends Partial<BuyMrrReport> {
   lId?: string;
@@ -98,18 +95,11 @@ const CheckoutForm = (props: Props) => {
     ? selectedPlan.Name.toLowerCase() === "premium"
       ? "check-bg"
       : selectedPlan?.Name.toLowerCase() === "basic"
-      ? "check-bg-normal"
-      : selectedPlan?.Name.toLowerCase() === "enterprise"
-      ? "check-bg-en"
-      : "bg-gray-200"
+        ? "check-bg-normal"
+        : selectedPlan?.Name.toLowerCase() === "enterprise"
+          ? "check-bg-en"
+          : "bg-gray-200"
     : "bg-gray-200"; // Default color when no selection
-
-  const logos = [
-    "/price-trend-products/danfoss.webp",
-    "/price-trend-products/ecolab.webp",
-    "/price-trend-products/uniliver.webp",
-    "/price-trend-products/nestle.webp",
-  ];
 
   const priceBeforeDiscount = (
     selectedPlan ? Number(selectedPlan?.StrikePrice) : 0
@@ -120,12 +110,12 @@ const CheckoutForm = (props: Props) => {
   ).toFixed(2);
 
   const subTotal = Number(
-    Number(priceAfterDiscount) + Number(selectedLicense?.price || 0)
+    Number(priceAfterDiscount) + Number(selectedLicense?.price || 0),
   ).toFixed(2);
 
   const discount = subtract(
     Number(priceBeforeDiscount),
-    Number(priceAfterDiscount)
+    Number(priceAfterDiscount),
   ).toFixed(2);
 
   // Handle form submission
@@ -183,15 +173,22 @@ const CheckoutForm = (props: Props) => {
     if (selectedPlan) setSelectedLicense(defaultUserLicenseData);
   }, [selectedPlan]);
 
-  const slides = Array.from({ length: 12 }, (_, i) => logos[i % 4]);
+  const hStyle = {
+    background: "var(--white, #FFF)",
+    boxShadow: "0 2px 24px 0 rgba(0, 0, 0, 0.12)",
+  };
 
   return (
     <section className={`stn-pad-x py-6 md:py-12 mb-0 ${planGradient}`}>
-      <div className="bg-white rounded-xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 px-6 mob-sm:px-3 bg-white rounded-xl items-stretch">
+      <div className="bg-white rounded-lg">
+        <h1 style={hStyle} className="mb-6 rounded-t-lg text-[25px] md:text-[30px] font-medium text-purple-1 py-2 min-[375px]:py-4 px-6 mob-sm:px-3">
+          Purchase Your Report
+        </h1>
+
+        <div className=" grid grid-cols-1 lg:grid-cols-12 gap-4 p-6 mob-sm:p-3 bg-white rounded-xl items-stretch">
           {/* Left Form */}
           <div className="col-span-12 lg:col-span-5 h-full">
-            <div className="py-6 h-full flex flex-col">
+            <div className="h-full flex flex-col">
               <h2 className="text-lg main-inter md:text-xl font-medium mb-2">
                 Enter Details
               </h2>
@@ -219,7 +216,7 @@ const CheckoutForm = (props: Props) => {
           </div>
 
           {/* Right Order Summary */}
-          <div className="col-span-12 lg:col-span-7 h-full transition-all duration-300 py-6 flex flex-col">
+          <div className="col-span-12 lg:col-span-7 h-full transition-all duration-300 flex flex-col">
             <h2 className="text-lg main-inter md:text-xl font-medium mb-2">
               Order Summary
             </h2>
@@ -462,38 +459,7 @@ const CheckoutForm = (props: Props) => {
           </div>
         </div>
 
-        <div className="px-6 py-6">
-          <div className="mb-3 text-lg md:text-xl font-medium">
-            Trusted By Clients
-          </div>
-          <Swiper
-            modules={[Autoplay]}
-            autoplay={{ delay: 1200, disableOnInteraction: false }}
-            loop
-            slidesPerView={2}
-            spaceBetween={12}
-            breakpoints={{
-              640: { slidesPerView: 6 },
-              1024: { slidesPerView: 10 },
-            }}
-            className="w-full"
-          >
-            {slides.map((src, idx) => (
-              <SwiperSlide key={idx}>
-                <div className="rounded-xl flex items-center justify-center h-20 w-full  transition hover:scale-105">
-                  <Image
-                    src={src}
-                    alt={`Client logo ${idx + 1}`}
-                    width={130}
-                    height={64}
-                    className="object-contain"
-                    priority
-                  />
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
+        <ClientLogosCarousel />
       </div>
     </section>
   );
