@@ -123,7 +123,7 @@ function ProductOverview({ ref }: Props) {
 
             <div className="mt-4 pt-8 space-y-6">
               <h5 className="md:text-3xl text-2xl font-medium text-purple-1  mb-8">
-                Regions Countries Covered
+                Regional Coverage
               </h5>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                 {(regions as Record<string, string>[]).map((region, index) => {

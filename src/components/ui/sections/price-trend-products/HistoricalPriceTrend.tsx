@@ -2,7 +2,7 @@ import React from "react";
 import Button from "../../common/Button";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
-import { cn } from "@/utils/helpers";
+import { cn, wrapTagWithContainer } from "@/utils/helpers";
 
 type Props = {
   ref?: React.Ref<HTMLDivElement>;
@@ -19,6 +19,10 @@ function HistoricalPriceTrend({ ref }: Props) {
           <div className={`space-y-4 stn-pad-x`}>
             {historicalPriceTrend.map((data, index: number) => {
               const isOpen = openIndex === index;
+              const newDescription = wrapTagWithContainer(
+                (!!data.description ? data.description : "") as string,
+                "table",
+              );
               return (
                 <div
                   key={index}
@@ -40,14 +44,14 @@ function HistoricalPriceTrend({ ref }: Props) {
                         <div>
                           <h3 className="stn-h3 font-normal">
                             {data.sub_title}
-                          <span
-                            className={`block font-body text-base font-normal mt-1 ${
-                              isOpen ? "text-gray-5" : "text-black-3-1"
-                            }`}
-                          >
-                            {data.title}
-                          </span>
-                            </h3>
+                            <span
+                              className={`block font-body text-base font-normal mt-1 ${
+                                isOpen ? "text-gray-5" : "text-black-3-1"
+                              }`}
+                            >
+                              {data.title}
+                            </span>
+                          </h3>
                         </div>
 
                         <div className="absolute  right-0">
@@ -70,9 +74,9 @@ function HistoricalPriceTrend({ ref }: Props) {
                       className={`${cn(
                         "p",
                         ["text-base md:text-lg text-black-2 leading-relaxed"],
-                        "direct"
+                        "direct",
                       )} historical-price-trend-container`}
-                      dangerouslySetInnerHTML={{ __html: data.description }}
+                      dangerouslySetInnerHTML={{ __html: newDescription }}
                     ></div>
                   </div>
                 </div>

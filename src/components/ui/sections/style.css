@@ -730,7 +730,7 @@
 }
 
 .price-trend-analytic-description p {
-  @apply text-black-2 leading-relaxed text-justify;
+  @apply text-black-2 my-2 leading-relaxed text-justify;
 }
 
 /* .price-trend-analytic-description p br {
@@ -844,7 +844,7 @@
 }
 
 .price-trend-product-overview .data-container > ul {
-  @apply px-4 md:px-[36px];
+  @apply px-4 md:px-[36px] list-disc ml-4 mt-6 text-black-2 space-y-2;
 }
 
 .price-trend-product-overview .data-container-2 {
@@ -863,6 +863,10 @@
   @apply font-medium!;
 }
 
+/* .price-trend-product-overview .data-container-2 ul {
+  @apply list-disc ml-4 mt-6 text-black-2 space-y-2;
+} */
+
 /* .price-trend-product-overview .data-container-2 h3:last-child {
   @apply hidden;
 } */
@@ -878,12 +882,61 @@
   @apply border border-collapse p-2;
 }
 
+/* Historical Price Trend CSS */
 .historical-price-trend-container p {
-  @apply text-base md:text-lg text-black-2 leading-relaxed;
+  @apply text-black-2 leading-relaxed my-4;
 }
 
 .historical-price-trend-container p strong {
-  @apply block text-lg md:text-[30px] text-purple-1 py-2 border-b border-gray-5 my-2 font-medium;
+  @apply block text-lg md:text-2xl text-purple-1 py-2 border-b border-gray-5 my-2 font-medium;
+}
+
+.historical-price-trend-container .table-container {
+  @apply w-full overflow-x-auto;
+}
+
+.historical-price-trend-container .table-container table {
+  @apply bg-white border border-gray-4 rounded-md md:min-w-[600px] w-full text-left border-collapse my-4;
+}
+
+.historical-price-trend-container .table-container table tbody tr:first-child {
+  @apply bg-gray-4 text-purple-2;
+}
+
+.historical-price-trend-container
+  .table-container
+  table
+  tbody
+  tr:first-child
+  td {
+  @apply px-4 py-2 font-medium whitespace-nowrap;
+}
+
+.historical-price-trend-container
+  .table-container
+  table
+  tbody
+  tr:first-child
+  td
+  strong {
+  @apply font-medium;
+}
+
+.historical-price-trend-container .table-container table tbody {
+  @apply text-black;
+}
+.historical-price-trend-container .table-container table tbody tr td {
+  @apply px-4 py-2 whitespace-nowrap;
+}
+
+.historical-price-trend-container .table-container + p strong {
+  @apply text-lg text-purple-1 m-0 p-0 border-b-0;
+}
+.historical-price-trend-container .table-container + p br {
+  @apply hidden;
+}
+.historical-price-trend-container a {
+  @apply text-blue-1;
 }
 /* .price-trend-product-overview .data-container-1 h3:first-child::before {
   content: "";
