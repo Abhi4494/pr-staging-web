@@ -6,6 +6,7 @@ import { FormProviderV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import FormV2 from "@/components/ui/common/forms/v2/FormV2";
 import { usePriceTrendSubscribe } from "./SubscribeContainer";
 import Link from "next/link";
+import { containsString } from "@/utils/helpers";
 
 type Props = {
   className?: string;
@@ -20,7 +21,11 @@ const defaultInputStyle = {
 };
 
 function SubscribeForm({ className }: Props) {
-  const { id, productName } = usePriceTrendSubscribe();
+  const { id, productName, slug } = usePriceTrendSubscribe();
+
+  const url = containsString(slug, "-price-trends")
+    ? slug
+    : slug + "-price-trends";
 
   // Define the fields array dynamically for the Form component
   const fields = [
@@ -134,11 +139,11 @@ function SubscribeForm({ className }: Props) {
             Price, News, Chart
           </h2>
           <p className="text-black-2">
-            Procurement Resource delivers up-to-date {productName}{" "}
-            price assessments through a SaaS platform that lets you track
-            markets by region, grade, currency, and more. For customized
-            dashboards or additional details, contact our team.{" "}
-            <Link href={"/"} className="text-blue-1">
+            Procurement Resource delivers up-to-date {productName} price
+            assessments through a SaaS platform that lets you track markets by
+            region, grade, currency, and more. For customized dashboards or
+            additional details, contact our team.{" "}
+            <Link href={`/resource-center/${url}`} className="text-blue-1">
               {" "}
               Read More
             </Link>
