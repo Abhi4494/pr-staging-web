@@ -806,13 +806,16 @@
 .price-trend-analytic-description .table-container + p {
   @apply mb-4!;
 }
+.price-trend-analytic-description .table-container + p strong{
+  @apply font-["Inter",sans-serif];
+}
 
 .price-trend-analytic-description p:not(:first-child) {
   @apply mb-2;
 }
 
 .price-trend-analytic-description p strong {
-  @apply text-lg text-purple-2 font-medium;
+  @apply text-lg text-purple-2 font-medium font-["Lora",serif];
 }
 .price-trend-analytic-description p span u strong,
 .price-trend-analytic-description p u span strong,
@@ -840,7 +843,7 @@
 }
 
 .price-trend-product-overview .data-container p {
-  @apply my-6 px-4 md:px-[36px] text-base md:text-lg text-black-2 leading-relaxed;
+  @apply my-6 px-4 md:px-[36px] text-base text-black-2 leading-relaxed;
 }
 
 .price-trend-product-overview .data-container > ul {
@@ -856,7 +859,7 @@
 }
 
 .price-trend-product-overview .data-container-2 h3 {
-  @apply relative px-4 md:px-[36px] bg-gray-4 py-3 text-lg md:text-4xl font-normal! text-purple-2 text-left;
+  @apply relative px-4 md:px-[36px] bg-gray-4 py-3 text-[25px] md:text-[38px] font-normal! text-purple-2 text-left;
 }
 
 .price-trend-product-overview .data-container-2 h3 strong {
@@ -888,7 +891,7 @@
 }
 
 .historical-price-trend-container p strong {
-  @apply block text-lg md:text-2xl text-purple-1 py-2 border-b border-gray-5 my-2 font-medium;
+  @apply block text-lg md:text-[30px] text-purple-1 py-2 border-b border-gray-5 my-2 font-medium font-["Lora",serif];
 }
 
 .historical-price-trend-container .table-container {

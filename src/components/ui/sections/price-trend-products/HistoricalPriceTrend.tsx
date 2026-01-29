@@ -42,10 +42,10 @@ function HistoricalPriceTrend({ ref }: Props) {
                     label={
                       <div className="w-full  flex items-center justify-between relative">
                         <div>
-                          <h3 className="stn-h3 font-normal">
+                          <h3 className="text-[25px] md:text-3xl font-normal">
                             {data.sub_title}
                             <span
-                              className={`block font-body text-base font-normal mt-1 ${
+                              className={`block font-body text-lg font-normal mt-1 ${
                                 isOpen ? "text-gray-5" : "text-black-3-1"
                               }`}
                             >
