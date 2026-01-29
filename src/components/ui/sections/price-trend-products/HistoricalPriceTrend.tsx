@@ -40,10 +40,14 @@ function HistoricalPriceTrend({ ref }: Props) {
                         : "bg-white border-l-[10px] border-purple-dark-1 text-purple-dark-1"
                     }`}
                     label={
-                      <div className="w-full  flex items-center justify-between relative">
+                      <div className="w-full flex items-center justify-between relative">
                         <div>
                           <h3 className="text-[25px] md:text-3xl font-normal">
-                            {data.sub_title}
+                            <span
+                              className={`font-medium ${isOpen ? "text-white" : "text-purple-1"}`}
+                            >
+                              {data.sub_title}
+                            </span>
                             <span
                               className={`block font-body text-lg font-normal mt-1 ${
                                 isOpen ? "text-gray-5" : "text-black-3-1"
@@ -67,7 +71,7 @@ function HistoricalPriceTrend({ ref }: Props) {
 
                   <div
                     className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                      isOpen ? "py-6 px-6" : "max-h-0"
+                      isOpen ? "py-0 px-6" : "max-h-0"
                     } bg-white`}
                   >
                     <div
