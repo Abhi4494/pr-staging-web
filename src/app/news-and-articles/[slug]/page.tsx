@@ -7,20 +7,23 @@ import { UrlParams } from "@/types";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 // import { loadIndustries } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
+import { cache } from "react";
+
+const getArticleData = cache(async (slug: string) => {
+  const body = { url: slug };
+  const response = await fetchNewsArticleDetail(body);
+  if (response && response.statusCode === 200 && response.data) {
+    return response.data as Article;
+  }
+  return null;
+});
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
-  const body = {
-    url: slug,
-  };
-  // const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
-  const response = await fetchNewsArticleDetail(body);
+  const seoData = await getArticleData(slug);
 
-  // const { price_trend_seo_data: seoData } = response.data;
-  const seoData = response.data;
-
-  if (seoData === undefined) return;
+  if (!seoData) return;
 
   return {
     title: seoData.MetaTitle,
@@ -43,19 +46,10 @@ export async function generateMetadata({ params }: UrlParams) {
 const NewsArticleDetail = async ({ params }: UrlParams) => {
   const { slug } = await params;
 
-  const body = {
-    url: slug,
-  };
-
-  let article: Article | undefined = undefined;
-  const response = await fetchNewsArticleDetail(body);
-  if (response && response.statusCode === 200 && response.data) {
-    article = response.data as Article;
-  }
-
-  const tagsResponse = await fetchTagsList({
-    tag_for: "News", // Blog or News
-  });
+  const [article, tagsResponse] = await Promise.all([
+    getArticleData(slug),
+    fetchTagsList({ tag_for: "News" }),
+  ]);
 
   const isTagResponseValid =
     tagsResponse.statusCode === 200 && tagsResponse.data !== undefined;
@@ -65,14 +59,11 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
       ? tagsResponse.data
       : null;
 
-
-
-
-  if (!(!!article)) notFound();
+  if (!article) notFound();
 
   return (
     <>
-      {article && <NewsArticleDetailContainer {...article} tags={tagsList} />}
+      <NewsArticleDetailContainer {...article} tags={tagsList} />
       {/* {validTag && <NewsArticleHashTagContainer slug={slug} tag={validTag} />} */}
     </>
   );
