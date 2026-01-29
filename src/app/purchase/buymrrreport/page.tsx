@@ -7,6 +7,7 @@ import {
 } from "@/interfaces";
 import { fetchPostPricingDetailsV2 } from "@/lib/common/api";
 import { fetchBuyMrrReport } from "@/lib/purchase/api";
+import { getRootUrl } from "@/utils/api.helpers.server";
 import { cnotout, isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import React, { cache } from "react";
@@ -17,7 +18,9 @@ const getCachedBuyMrrReport = cache(async (body: { ReportId: string }) => {
 });
 
 export async function generateMetadata(props: PageProps) {
-  const { reportid: reportId } = await props.searchParams;
+  const { reportid: reportId, licenseid: lId } = await props.searchParams;
+
+  const rootUrl = await getRootUrl();
 
   const body = {
     ReportId: reportId as string,
@@ -34,8 +37,11 @@ export async function generateMetadata(props: PageProps) {
   if (seoData === undefined) return;
 
   return {
-    title: `${"Buy "+seoData.Title}` || "Procurement Resource",
-    description: seoData.ShortTitle,
+    title: "Buy Report | Procurement Resource",
+    description: "Buy Now",
+    alternates: {
+      canonical: `${rootUrl}/purchase/buymrrreport?reportid=${reportId}&licenseid=${lId}`,
+    },
     robots: {
       index: false,
       follow: false,
