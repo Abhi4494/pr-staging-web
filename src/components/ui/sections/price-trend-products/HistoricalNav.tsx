@@ -194,7 +194,7 @@ const HistoricalNav = () => {
 
         <div ref={sectionRefs[3]}>
           <div className="relative w-full">
-            <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[200px] h-[200px] bg-gradient-to-br from-[#00B3FF80] to-[#006C9900] blur-[71px] z-0" />
+            <div className="absolute right-0 top-full w-[200px] h-[200px] bg-gradient-to-br from-[#00B3FF80] to-[#006C9900] blur-[71px] z-0" />
 
             <div className="pt-6 pb-4 flex bg-dark-purple-1 rounded-b-full justify-center items-center w-full relative z-10">
               <p className="main-lora stn-h2 text-center text-white font-medium">

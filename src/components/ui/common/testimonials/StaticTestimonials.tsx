@@ -46,12 +46,12 @@ const StaticTestimonial = ({
     <section
       className={`relative testimonial-section-complex mb-0 ${className}`}
     >
-      <div className={`testimonial-container stn-pad-x ${containerClassName}`}>
+      <div className={`relative z-1 testimonial-container stn-pad-x ${containerClassName}`}>
         <div className="">
           {/* Header */}
           <div className="flex justify-between items-center mb-6 mob-md:items-end mob-sm:flex-col">
             <div className="mob-sm:self-start">
-              <p className="mb-1 font-medium text-lg text-black-1 flex items-center gap-[10px]">
+              <p className="hidden! mb-1 font-medium text-lg text-black-1 flex items-center gap-[10px]">
                 <span className="w-6 h-[2px] bg-black-1"></span>
                 <span className="uppercase">TESTIMONIAL</span>
               </p>
@@ -151,6 +151,15 @@ const StaticTestimonial = ({
             </div>
           )}
         </div>
+      </div>
+      <div className="absolute inset-0 z-0">
+        <Image
+          src={"/homepage/testi-abs.webp"}
+          alt="testimonial bg style"
+          width={500}
+          height={500}
+          className="w-full h-full object-contain object-left"
+        />
       </div>
     </section>
   );
