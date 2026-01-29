@@ -33,7 +33,7 @@ const ProcurementBasement = () => {
             </div>
 
             <div className="w-full lg:w-1/2 mt-6 lg:mt-0 p-5 lg:p-8 text-left">
-              <p className="text-black-1 leading-relaxed text-base md:text-lg mb-6">
+              <p className="text-black-1 leading-[1.8] mb-6">
                 Turn price intelligence into action with the Procurement
                 Resource Database. Log in or subscribe to unlock live price
                 trends, historical charts, supplier databases, cost curves, and
@@ -308,7 +308,7 @@ export const ReportsCounterPrice = () => {
                     <span>+</span>
                   </span>
                 </div>
-                <p className="text-black-2 text-lg md:text-2xl mt-2.5">
+                <p className="text-black-2 text-lg md:text-2xl">
                   {label}
                 </p>
               </div>

@@ -1,4 +1,5 @@
 // import { extractPlainTextMultipleTags } from "@/utils/helpers";
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 
 type Props = {
@@ -14,10 +15,10 @@ function ProductOverview({ ref }: Props) {
   }
 
   const upperContent = (otherDescription as string).split(
-    "{{PRICE_TREND_PRODUCT_DETAIL}}"
+    "{{PRICE_TREND_PRODUCT_DETAIL}}",
   )[0];
   const lowerContent = (otherDescription as string).split(
-    "{{PRICE_TREND_PRODUCT_DETAIL}}"
+    "{{PRICE_TREND_PRODUCT_DETAIL}}",
   )[1];
 
   if (!!priceTrendProductDetail) {
@@ -31,6 +32,10 @@ function ProductOverview({ ref }: Props) {
       country_region: regions,
       product_other_info_two: secondTable,
     } = priceTrendProductDetail;
+
+    const showRegions = isArrayValidAndNotEmpty(
+      regions as Record<string, string>[],
+    );
 
     return (
       <>
@@ -108,41 +113,47 @@ function ProductOverview({ ref }: Props) {
                           !isLastIndex ? "mb-2" : ""
                         } bg-white border border-gray-4 rounded-md py-4 px-6 flex items-center flex-wrap md:gap-10`}
                       >
-                        <span className="font-semibold text-lg  block  md:w-[20%]">
+                        <span className="font-medium text-lg  block  md:w-[20%]">
                           {key}
                         </span>
-                        <p className="md:text-lg text-base text-black-1 md:w-[70%] mt-1">
+                        <p className="text-black-1 leading-[1.8] md:w-[70%] mt-1">
                           {value}
                         </p>
                       </div>
                     );
-                  }
+                  },
                 )}
               </div>
             </div>
 
             <div className="mt-4 pt-8 space-y-6">
-              <h5 className="md:text-3xl text-2xl font-medium text-purple-1  mb-8">
-                Regional Coverage
-              </h5>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-                {(regions as Record<string, string>[]).map((region, index) => {
-                  const { key, value } = region;
-                  return (
-                    <div
-                      key={index}
-                      className="bg-white-50  rounded-lg  hover:shadow-lg transition-shadow duration-300"
-                    >
-                      <h3 className="text-xl rounded-t-lg  text-center bg-purple-2 text-white p-2 font-medium mb-2">
-                        {key}
-                      </h3>
-                      <div className="list-disc py-2 px-4 leading-relaxed text-black-1 space-y-1">
-                        {value}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+              {showRegions && (
+                <>
+                  <h5 className="md:text-3xl text-2xl font-medium text-purple-1  mb-8">
+                    Regional Coverage
+                  </h5>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                    {(regions as Record<string, string>[]).map(
+                      (region, index) => {
+                        const { key, value } = region;
+                        return (
+                          <div
+                            key={index}
+                            className="bg-white-50  rounded-lg  hover:shadow-lg transition-shadow duration-300"
+                          >
+                            <h3 className="text-xl rounded-t-lg  text-center bg-purple-2 text-white p-2 font-medium mb-2">
+                              {key}
+                            </h3>
+                            <div className="list-disc py-2 px-4 leading-[1.8] text-black-1 space-y-1">
+                              {value}
+                            </div>
+                          </div>
+                        );
+                      },
+                    )}
+                  </div>
+                </>
+              )}
 
               <div className=" bg-white-50 p-6  rounded-lg  hover:shadow-lg transition-shadow duration-300">
                 <div className="space-y-2">
@@ -154,16 +165,16 @@ function ProductOverview({ ref }: Props) {
                           key={index}
                           className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4"
                         >
-                          <span className="text-black-1 main-lora font-medium text-xl  sm:text-xl mb-2 sm:mb-0 w-full sm:w-3/10">
+                          <span className="text-black-1 main-lora font-medium text-lg mb-2 sm:mb-0 w-full sm:w-3/10">
                             {key}
                           </span>
-                          <span className="text-black-2 text-base sm:text-lg  w-full sm:w-7/10">
+                          <span className="text-black-2 w-full sm:w-7/10">
                             {/* {US$ (Data can also be provided in local currency)} */}
                             {value}
                           </span>
                         </p>
                       );
-                    }
+                    },
                   )}
                 </div>
               </div>
