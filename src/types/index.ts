@@ -1,6 +1,6 @@
 // common types
 
-export type UrlParams<T extends string = 'slug'> = {
+export type UrlParams<T extends string = "slug"> = {
   params: Promise<{ [key in T]: string }>;
 };
 
@@ -21,8 +21,8 @@ export type Nullable<T> = {
 export type Fallback<T> = unknown extends T
   ? string
   : T extends Array<infer U>
-  ? Array<Fallback<U>>
-  : T;
+    ? Array<Fallback<U>>
+    : T;
 
 export type OBJECT<T = unknown> = Record<string, Fallback<T>>;
 
@@ -186,7 +186,7 @@ export type API_BLOG_TYPE = {
   PublishedDate: string;
   CardImage: string;
   BannerImage: string;
-  categoryName?:string;
+  categoryName?: string;
 };
 
 export type API_PCR_Reports_List_TYPE = {
@@ -256,6 +256,7 @@ export type CommodityProduct = {
   Unit: string;
   cal_value: string | null;
   price_length: number;
+  cal_value_type: string;
   price_index: PriceIndex[];
 };
 
@@ -265,6 +266,9 @@ export type PriceIndex = {
   LocationID: string;
   NewPrice: number;
   Date: string;
+  yr: string;
+  mth: string;
+  month_year: string;
 };
 
 export type Option = {

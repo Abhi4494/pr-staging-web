@@ -59,7 +59,7 @@ const PriceCarousel = ({ description }: Props) => {
     <section
       className={`${
         isLeftSectionOnDisplay || isRightSectionOnDisplay ? "" : "hidden"
-      } w-full price-clients-carousel xl:gap-8 gap-4 bg-gray-1 border-b border-gray-4 px-4 stn-pad-x py-[25px] md:py-[50px] lg:flex-row  flex flex-col xl:flex-row`}
+      } w-full price-clients-carousel xl:gap-8 gap-4 bg-gray-1 border-b border-gray-4 px-4 stn-pad-x py-[25px] lg:flex-row  flex flex-col xl:flex-row`}
     >
       {/* Left Section */}
       {!!description && (

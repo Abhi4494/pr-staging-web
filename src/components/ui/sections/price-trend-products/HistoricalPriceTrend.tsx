@@ -9,7 +9,7 @@ type Props = {
 };
 
 function HistoricalPriceTrend({ ref }: Props) {
-  const [openIndex, setOpenIndex] = React.useState(0);
+  const [openIndex, setOpenIndex] = React.useState(-1);
   const { historicalPriceTrend } = usePriceTrendProduct();
 
   if (historicalPriceTrend && historicalPriceTrend.length > 0) {

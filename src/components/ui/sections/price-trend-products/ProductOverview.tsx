@@ -36,6 +36,9 @@ function ProductOverview({ ref }: Props) {
     const showRegions = isArrayValidAndNotEmpty(
       regions as Record<string, string>[],
     );
+    const showSecondTable = isArrayValidAndNotEmpty(
+      secondTable as Record<string, string>[],
+    );
 
     return (
       <>
@@ -126,7 +129,7 @@ function ProductOverview({ ref }: Props) {
               </div>
             </div>
 
-            <div className="mt-4 pt-8 space-y-6">
+            {(showRegions || showSecondTable) && <div className="mt-4 pt-8 space-y-6">
               {showRegions && (
                 <>
                   <h5 className="md:text-3xl text-2xl font-medium text-purple-1  mb-8">
@@ -155,30 +158,32 @@ function ProductOverview({ ref }: Props) {
                 </>
               )}
 
-              <div className=" bg-white-50 p-6  rounded-lg  hover:shadow-lg transition-shadow duration-300">
-                <div className="space-y-2">
-                  {(secondTable as Record<string, string>[]).map(
-                    (row, index: number) => {
-                      const { key, value } = row;
-                      return (
-                        <p
-                          key={index}
-                          className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4"
-                        >
-                          <span className="text-black-1 main-lora font-medium text-lg mb-2 sm:mb-0 w-full sm:w-3/10">
-                            {key}
-                          </span>
-                          <span className="text-black-2 w-full sm:w-7/10">
-                            {/* {US$ (Data can also be provided in local currency)} */}
-                            {value}
-                          </span>
-                        </p>
-                      );
-                    },
-                  )}
+              {showSecondTable && (
+                <div className=" bg-white-50 p-6  rounded-lg  hover:shadow-lg transition-shadow duration-300">
+                  <div className="space-y-2">
+                    {(secondTable as Record<string, string>[]).map(
+                      (row, index: number) => {
+                        const { key, value } = row;
+                        return (
+                          <p
+                            key={index}
+                            className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4"
+                          >
+                            <span className="text-black-1 main-lora font-medium text-lg mb-2 sm:mb-0 w-full sm:w-3/10">
+                              {key}
+                            </span>
+                            <span className="text-black-2 w-full sm:w-7/10">
+                              {/* {US$ (Data can also be provided in local currency)} */}
+                              {value}
+                            </span>
+                          </p>
+                        );
+                      },
+                    )}
+                  </div>
                 </div>
-              </div>
-            </div>
+              )}
+            </div>}
           </div>
 
           <div

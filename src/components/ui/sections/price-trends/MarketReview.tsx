@@ -1,9 +1,9 @@
 "use client";
 import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
+import { Autoplay, Navigation } from "swiper/modules";
 import "swiper/css";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { API_COMMODITY_HOME_PAGE } from "@/types";
 import LineGraph from "../../graphs/MyLine";
 
@@ -23,8 +23,15 @@ const MarketReview = (props: Props) => {
     })
     .flat()
     .map((product) => {
-      const { ProductName, Incoterm, cal_value, Region, Unit, price_index } =
-        product;
+      const {
+        ProductName,
+        Incoterm,
+        cal_value,
+        Region,
+        Unit,
+        price_index,
+        cal_value_type,
+      } = product;
 
       const trendIcon =
         Number(cal_value) === 0 ? (
@@ -39,9 +46,10 @@ const MarketReview = (props: Props) => {
       return {
         name: ProductName,
         price: price_index[0]?.NewPrice,
+        date: price_index[0]?.month_year,
         change: cal_value,
         unit: Unit,
-        changeLabel: "% 6mo",
+        changeLabel: cal_value_type,
         trendIcon: trendIcon,
         color: color,
         region: Region,
@@ -67,39 +75,69 @@ const MarketReview = (props: Props) => {
 
   return (
     <section className="w-full px-4 stn-pad-x py-[25px] md:py-[50px] flex flex-col">
-      <h2 className="text-xl md:text-2xl stn-h2 font-normal text-purple-1  mb-6">
-        Market Review
-      </h2>
+      <div className="flex justify-between items-center mb-6 mob-md:items-end mob-sm:flex-col">
+        <h2 className="text-xl md:text-2xl stn-h2 font-normal text-purple-1">
+          Market Review
+        </h2>
+        <div className="flex gap-2">
+          <button
+            // disabled={isBeginning}
+            className="swiper-button-prev-custom-marketreview rounded-lg bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
+          >
+            <ArrowLeft
+              className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
+              strokeWidth={1.5}
+            />
+          </button>
+          <button
+            // disabled={isEnd}
+            className="swiper-button-next-custom-marketreview rounded-lg bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
+          >
+            <ArrowRight
+              className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
+              strokeWidth={1.5}
+            />
+          </button>
+        </div>
+      </div>
 
       {/* Swiper - middle */}
       <div className="w-full  relative">
         <Swiper
-          modules={[Autoplay]}
+          modules={[Autoplay, Navigation]}
           autoplay={{
             delay: 2000,
             pauseOnMouseEnter: true,
             disableOnInteraction: false,
           }}
+          navigation={{
+            nextEl: ".swiper-button-next-custom-marketreview",
+            prevEl: ".swiper-button-prev-custom-marketreview",
+          }}
           spaceBetween={16}
           slidesPerView={1}
           breakpoints={{
             420: { slidesPerView: 1 },
-            640: { slidesPerView: 2 },
-            1024: { slidesPerView: 2.5 },
-            1280: { slidesPerView: 3.5 },
+            640: { slidesPerView: 1.5 },
+            1024: { slidesPerView: 2 },
+            1280: { slidesPerView: 2.5 },
+            1536: { slidesPerView: 3.5 },
           }}
           loop={true}
         >
           {swiperArray.map((item, idx) => (
             <SwiperSlide key={idx}>
-              <div className="bg-gray-1 border-1 border-gray-4 flex flex-col gap-2 items-start justify-between rounded-lg p-5 w-full h-full">
-                <p className="text-black-1 text-lg font-medium basis-full truncate">
-                  {item.name}
+              <div className="bg-gray-1 border-1 border-gray-4 flex flex-col gap-5 items-start justify-between rounded-lg p-5 w-full h-full">
+                <p className="font-medium basis-full sm:truncate">
+                  <span className="text-dark-purple-2 text-lg">
+                    {item.name}
+                  </span>{" "}
+                  <span className="text-black-2 text-sm">{`(${item.incoterm}, ${item.region}, ${item.unit})`}</span>
                 </p>
                 <div className="flex gap-2 justify-between w-full">
                   <div className="flex flex-col gap-2 basis-[40%]">
                     <div className="flex justify-between gap-4">
-                      <div className="text-[17px] font-medium text-black-1">
+                      <div className="text-lg font-medium text-black-1">
                         {item.price.toFixed(2)}
                       </div>
                       <div
@@ -109,26 +147,16 @@ const MarketReview = (props: Props) => {
                             : item.color === "green"
                               ? "trend-up"
                               : ""
-                        } text-[17px] font-medium`}
+                        } text-lg font-medium`}
                       >
-                        <p>{item.change}</p>
+                        <p>{item.change}%</p>
                         {item.trendIcon}
                       </div>
                     </div>
                     <div className="flex justify-between items-center gap-4">
-                      <div className="text-base text-black-3-1">
-                        {item.unit}
-                      </div>
-                      <div className="text-base text-black-3-1 truncate">
+                      <div className="text-base text-black-2">{item.date}</div>
+                      <div className="text-base text-black-2">
                         {item.changeLabel}
-                      </div>
-                    </div>
-                    <div className="flex justify-between items-center gap-4 hidden">
-                      <div className="text-base text-black-3-1">
-                        {item.region}
-                      </div>
-                      <div className="text-base text-black-3-1">
-                        {item.incoterm}
                       </div>
                     </div>
                   </div>
