@@ -257,6 +257,7 @@ export type CommodityProduct = {
   cal_value: string | null;
   price_length: number;
   cal_value_type: string;
+  mom_cal_value: string | null;
   price_index: PriceIndex[];
 };
 

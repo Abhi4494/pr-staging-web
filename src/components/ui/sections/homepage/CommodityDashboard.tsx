@@ -369,7 +369,7 @@ export default function CommodityDashboard(props: Props) {
                       </div>
                       {/* Table Data */}
                       {activeCommodityPriceData?.map((item, idx) => {
-                        const trend = Number(item.cal_value);
+                        const trend = Number(item.mom_cal_value);
                         const trendIcon =
                           trend === 0 ? (
                             "N/A"
