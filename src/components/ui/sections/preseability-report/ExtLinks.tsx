@@ -23,7 +23,7 @@ const links = [
   },
   {
     idx: 2,
-    label: "Ask an Analysts",
+    label: "Ask an Analyst",
     popUpName: "ask-an-analyst",
     // href: "/",
     type: "button",
