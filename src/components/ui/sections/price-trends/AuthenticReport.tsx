@@ -16,26 +16,26 @@ const AuthenticReport = () => {
   const authReport = [
     {
       id: 1,
-      title: "Minimise risk and preserve margins",
-      desc: "Gain instant access to chemical price forecasts, supply and demand, and cost and margin data.",
+      title: "Mitigate risks and protect margins",
+      desc: "Access reliable commodity price assessments, forecasts, and supply-demand dynamics for informed procurement planning and decisions.",
       img: "/price-trends/01.webp",
     },
     {
       id: 2,
-      title: "Adapt quickly as events unfold",
-      desc: "Stay ahead in fast-moving chemical markets, with our dedicated news channel and in-depth market analysis, tailored email alerts and our live disruptions tracker.",
+      title: "Adapt quickly as markets evolve",
+      desc: "Track real-time market developments through curated news, expert analysis, and disruption monitoring to stay ahead of supply and demand shifts.",
       img: "/price-trends/02.webp",
     },
     {
       id: 3,
-      title: "Maximise profitability in volatile markets",
-      desc: "Gain instant access to chemical price forecasts, supply and demand and cost and margin data.",
+      title: "Maximize profitability in dynamic markets",
+      desc: "Leverage historical trends, forecasts, and demand-supply intelligence to identify opportunities and optimize sourcing strategies and negotiate with confidence.",
       img: "/price-trends/03.webp",
     },
     {
       id: 4,
-      title: "Minimize risk and preserve margins",
-      desc: "Optimise performance with ICIS chemicals data seamlessly integrated into your workflows and processes.",
+      title: "Integrate insights seamlessly into workflows",
+      desc: "Integrate high-quality chemical market data directly into your processes to improve visibility, performance benchmarking, and strategic planning.",
       img: "/price-trends/04.webp",
     },
   ];
@@ -45,8 +45,7 @@ const AuthenticReport = () => {
       <div className="w-full pb-[10px] py-[25px] md:py-[50px] space-y-2 stn-pad-x justify-center bg-white">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-center stn-h2 text-purple-1 mb-4 md:mb-6 xl:mb-12">
-            Stay ahead with complete market data - pricing, insights, news, and
-            forecasts
+            Stay ahead with comprehensive market intelligence — pricing, insights, news, and forecasts
           </h2>
         </div>
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">

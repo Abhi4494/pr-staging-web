@@ -11,11 +11,11 @@ function RequestADemo() {
     <section className="bg-[url('/price-trends/decison.webp')] bg-cover mt-[25px] md:mt-[50px]">
       <div className="px-4 md:px-[36px] xl:px-16 py-[25px] md:py-[50px] xl:py-19">
         <div style={style} className="p-4 md:p-9 space-y-3">
-          <h2 className="stn-h2 text-purple-lg">Make Decision that matter</h2>
+          <h2 className="stn-h2 text-purple-lg">Make Decisions that matter</h2>
           <p className="text-white leading-8">
-            Throughout 2024, the Asian acetoin market experienced fluctuating
-            trends with regional variations. Q1 began with moderate price
-            increases driven by supply constraints from
+            Leverage data-driven insights, expert analysis, and price outlooks
+            and market forecasts to support informed decisions across global
+            markets.
           </p>
           <Button
             label="Request a demo"
