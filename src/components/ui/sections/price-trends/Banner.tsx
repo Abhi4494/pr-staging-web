@@ -27,7 +27,7 @@ const PriceBanner = () => {
           </BreadCrumbs>
         </div>
         <Button
-          className="bg-white/8 px-6 py-5 rounded-3xl flex gap-2 lg:translate-y-8 max-lg:mt-6 w-fit font-medium"
+          className="bg-white/16 hover:bg-white/8 border border-white backdrop-blur-[6.349999904632568px] px-6 py-5 rounded-3xl flex gap-2 lg:translate-y-8 max-lg:mt-6 w-fit font-medium"
           link="/resource-center"
           label="View Procurement Resource Product Coverage"
           Icon={ArrowUpRight}
