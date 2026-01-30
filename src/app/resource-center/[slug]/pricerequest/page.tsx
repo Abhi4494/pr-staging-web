@@ -5,6 +5,15 @@ import { AxiosError } from "axios";
 import { notFound } from "next/navigation";
 import React from "react";
 
+export async function generateMetadata() {
+  return {
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
+}
+
 async function Subscribe({ params }: UrlParams) {
   const { slug } = await params;
   const apiBody = {
