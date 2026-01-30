@@ -1,13 +1,45 @@
-"use client";
 import ScheduleaDemo from "@/components/ui/common/schedule-demo/ScheduleADemo";
 // import ScheduleaDemo from "@/components/ui/sections/complexity-reduction/ScheduleaDemo";
 import Banner from "@/components/ui/sections/supplier-compass/Banner";
 import SupplierCommon from "@/components/ui/sections/supplier-compass/SupplierCommon";
+import { fetchSeoData } from "@/lib/seo-data/api";
 // import SupplierBanchmark from '@/components/ui/sections/supplier-compass/SupplierBanchmark';
 // import SupplierRisk from '@/components/ui/sections/supplier-compass/SupplierRisk';
 // import SupplyChain from '@/components/ui/sections/supplier-compass/SupplyChain';
 // import SupplierScouting from "@/components/ui/sections/supplier-compass/SupplierScouting";
 import React from "react";
+
+export async function generateMetadata() {
+  const apiBody = {
+    slug: "supplier-compass",
+  };
+
+  const response = await fetchSeoData(apiBody);
+
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
+
+  const seoData = response.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+  };
+}
 
 const SupplierCompass = () => {
   return (
@@ -59,7 +91,7 @@ const SupplierCompass = () => {
           },
         ]}
       />
-            <SupplierCommon
+      <SupplierCommon
         h2Text="Supplier Benchmarking"
         desc="Compare suppliers across critical performance indicators to identify cost optimization opportunities and improve sourcing strategies. This analysis ensures you select suppliers that align with both cost and quality objectives."
         image="/supplier-compass/supplier-benchmark.webp"

@@ -9,6 +9,39 @@ import OurMethodology from "@/components/ui/sections/sourcing-compass/OurMethodo
 import ScheduleADemoSC from "@/components/ui/sections/sourcing-compass/ScheduleADemoSC";
 import Statistics from "@/components/ui/sections/sourcing-compass/Statistics";
 import UseCases from "@/components/ui/sections/sourcing-compass/UseCases";
+import { fetchSeoData } from "@/lib/seo-data/api";
+
+export async function generateMetadata() {
+  const apiBody = {
+    slug: "sourcing-compass",
+  };
+
+  const response = await fetchSeoData(apiBody);
+
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
+
+  const seoData = response.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+  };
+}
 
 const testimonials = [
   {

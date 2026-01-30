@@ -13,6 +13,39 @@ import { API_COMMODITY_HOME_PAGE } from "@/types";
 import { fetchCommodityDashboardApi } from "@/lib/homepage/api";
 // import ScheduleaDemo from "@/components/ui/sections/price-trends/ScheduleaDemo";
 import RequestADemo from "@/components/ui/sections/price-trends/RequestADemo";
+import { fetchSeoData } from "@/lib/seo-data/api";
+
+export async function generateMetadata() {
+  const apiBody = {
+    slug: "price-trends",
+  };
+
+  const response = await fetchSeoData(apiBody);
+
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
+
+  const seoData = response.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+  };
+}
 
 const PriceTrends = async () => {
   let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };

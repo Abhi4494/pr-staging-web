@@ -22,6 +22,10 @@ export async function generateMetadata({ params }: Params) {
   const seoData = response.data;
 
   return {
+    robots: {
+      index: false,
+      follow: false,
+    },
     alternates: {
       canonical: `${seoData.CanonicalUrl}/${tab}`,
     },

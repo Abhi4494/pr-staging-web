@@ -1,10 +1,46 @@
 import PriceTrendContainer from "@/components/ui/sections/price-trend-center/PriceTrendContainer";
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
+import { fetchSeoData } from "@/lib/seo-data/api";
 import { UrlParams } from "@/types";
 import { loadProducts } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+
+export async function generateMetadata({ params }: UrlParams) {
+
+   const { slug } = await params;
+
+  const apiBody = {
+    slug: `price-trend-center/${slug}`,
+  };
+
+  const response = await fetchSeoData(apiBody);
+
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
+
+  const seoData = response.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+  };
+}
 
 const pageData = cache(async (args: API_Req_Params) => {
   try {

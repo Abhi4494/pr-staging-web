@@ -6,6 +6,39 @@ import MCRBanner from "@/components/ui/sections/mcr/Banner";
 import WhyProcurement from "@/components/ui/sections/mcr/WhyProcurement";
 import ReportInclusionsCarousel from "@/components/ui/sections/mcr/ReportInclusionsCarousel";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
+import { fetchSeoData } from "@/lib/seo-data/api";
+
+export async function generateMetadata() {
+  const apiBody = {
+    slug: "manufacturing-plant-project-report",
+  };
+
+  const response = await fetchSeoData(apiBody);
+
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
+
+  const seoData = response.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+  };
+}
 
 function MCRHomePage() {
   const breadcrumbs = [

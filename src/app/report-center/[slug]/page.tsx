@@ -2,9 +2,44 @@ import ReportCenterContainer from "@/components/ui/sections/report-center/Report
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
 import { fetchMCRReportsList } from "@/lib/mcr/api";
+import { fetchSeoData } from "@/lib/seo-data/api";
 import { UrlParams } from "@/types";
 import { notFound } from "next/navigation";
 import React, { cache } from "react";
+
+export async function generateMetadata({ params }: UrlParams) {
+  const { slug } = await params;
+
+  const apiBody = {
+    slug: `report-center/${slug}`,
+  };
+
+  const response = await fetchSeoData(apiBody);
+
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
+
+  const seoData = response.data;
+
+  if (seoData === undefined) return;
+
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+  };
+}
 
 const pageData = cache(async (args: API_Req_Params) => {
   try {
