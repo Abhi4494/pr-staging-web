@@ -62,7 +62,7 @@ const MarketReview = (props: Props) => {
               : color === "green"
                 ? "var(--trend-up)"
                 : "",
-          data: price_index.map((line) => {
+          data: price_index.slice().reverse().map((line) => {
             return {
               x: line.Date,
               y: line.NewPrice,
