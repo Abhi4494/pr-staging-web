@@ -153,7 +153,7 @@ const MarketReview = (props: Props) => {
                         {item.trendIcon}
                       </div>
                     </div>
-                    <div className="flex justify-between items-center gap-4">
+                    <div className="flex justify-between items-center gap-4 sm:truncate">
                       <div className="text-base text-black-2">{item.date}</div>
                       <div className="text-base text-black-2">
                         {item.changeLabel}
