@@ -43,7 +43,7 @@ export async function fetchPostProductsDetail(
     const { data } = response.data;
     const {
       ProductID: id,
-      HeadingForProductionCost:title,
+      HeadingForProductionCost:titleSuffix,
       Name: name,
       CategoryID: industry,
       category,
@@ -59,7 +59,7 @@ export async function fetchPostProductsDetail(
     return {
       id,
       name,
-      title,
+      titleSuffix,
       industry,
       category,
       url,

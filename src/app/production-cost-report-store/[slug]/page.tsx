@@ -131,7 +131,7 @@ function PreseabilityProductDetail({
     setIsOpen(true);
   }
 
-  const productName = productDetails.name as string || splitAndJoin(slug);
+  const productName = (productDetails.name as string) || splitAndJoin(slug);
 
   return (
     <>
@@ -144,16 +144,20 @@ function PreseabilityProductDetail({
           productId={productDetails.id as string}
         />
       )}
-      <PreseabilityReportBanner h1Text={productDetails.title as string} productName={productName} />
-      <ExtLinks handleHowToOrderReport={handleHowToOrderReport} handlePopUpOpen={handlePopUpOpen} />
+      <PreseabilityReportBanner
+        h1Text={(`${productName} ${productDetails.titleSuffix}`) as string}
+        productName={productName}
+      />
+      <ExtLinks
+        handleHowToOrderReport={handleHowToOrderReport}
+        handlePopUpOpen={handlePopUpOpen}
+      />
       <SectionLinks seclinks={seclinks} />
       <ProductOverview
-      productId={productDetails.id as string}
+        productId={productDetails.id as string}
         productName={productName}
         overview={productDetails.productOverview as string | TrustedHTML}
-        pricingDetails={
-          productDetails.pricingDetails as PCRPricingPlan[]
-        }
+        pricingDetails={productDetails.pricingDetails as PCRPricingPlan[]}
       />
       <ProductDetails
         productName={productName}
@@ -167,10 +171,8 @@ function PreseabilityProductDetail({
         faqs={productDetails.keyQuestions as string | TrustedHTML}
       />
       <PricingDetails
-      productId={productDetails.id as string}
-        pricingDetails={
-          productDetails.pricingDetails as PCRPricingPlan[]
-        }
+        productId={productDetails.id as string}
+        pricingDetails={productDetails.pricingDetails as PCRPricingPlan[]}
         dynamicFeatures={!!productDetails.pricingDetails}
       />
       <OrderReport ref={howToOrderReportRef as React.Ref<HTMLDivElement>} />

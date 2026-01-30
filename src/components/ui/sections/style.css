@@ -726,7 +726,7 @@
 }
 
 .price-trend-analytic-description h2:first-child {
-  @apply text-purple-1 font-light text-[41px] font-medium desk-sm:text-[30px] tab-sm:text-[25px] mb-4;
+  @apply text-purple-1 text-[38px] font-medium desk-sm:text-[30px] tab-sm:text-[25px] mb-4;
 }
 
 .price-trend-analytic-description p {
