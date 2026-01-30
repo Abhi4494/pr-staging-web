@@ -22,7 +22,12 @@ import ImageComp from "@/components/ui/common/defaults/ImageComp";
 import { notFound } from "next/navigation";
 import { UrlParams } from "@/types";
 import { fetchTagsList } from "@/lib/common/api";
-import { isArrayValidAndNotEmpty, wrapTagWithContainer } from "@/utils/helpers";
+import {
+  isArrayValidAndNotEmpty,
+  seoImage,
+  seoImageObj,
+  wrapTagWithContainer,
+} from "@/utils/helpers";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -50,6 +55,21 @@ export async function generateMetadata({ params }: UrlParams) {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
   };
 }
 
@@ -62,7 +82,7 @@ const COMMENTS: Comment[] = [];
 function BLOGCONTENT({ content }: { content?: string }) {
   const contentWithTableContainer = wrapTagWithContainer(
     (!!content ? content : "") as string,
-    "table"
+    "table",
   );
 
   return (
@@ -114,7 +134,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
       : null;
 
   const formattedDate = new Date(
-    blogDetail?.PublishedDate || ""
+    blogDetail?.PublishedDate || "",
   ).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",

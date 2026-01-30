@@ -1,5 +1,6 @@
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
 import { SeoMetaDeta, UrlParams } from "@/types";
+import { seoImage, seoImageObj } from "@/utils/helpers";
 // import Head from "next/head";
 import React from "react";
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: UrlParams) {
   };
   const { seoData } = resp;
 
-  if(seoData === undefined) return;
+  if (seoData === undefined) return;
 
   return {
     title: seoData.MetaTitle,
@@ -30,6 +31,21 @@ export async function generateMetadata({ params }: UrlParams) {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "article",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
   };
 }
 
@@ -44,9 +60,6 @@ export default async function Layout({
   return <>{children}</>;
 }
 
-
-
-
 // Check if meta data is available
 // const { slug } = await params;
 
@@ -57,7 +70,7 @@ export default async function Layout({
 // };
 // const { seoData } = resp;
 // const isMetaDataAvailable = seoData && Object.values(seoData).length > 0;
-  /* {isMetaDataAvailable && (
+/* {isMetaDataAvailable && (
   <Head>
     {seoData.MetaTitle && <title>{seoData.MetaTitle}</title>}
     {seoData.MetaKeywords && (
@@ -96,4 +109,3 @@ export default async function Layout({
     )}
   </Head>
 )} */
-

@@ -1,6 +1,7 @@
 import Banner from "@/components/ui/sections/contact-us/Banner";
 import GetinTouch from "@/components/ui/sections/contact-us/GetinTouch";
 import { fetchSeoData } from "@/lib/seo-data/api";
+import { seoImage, seoImageObj } from "@/utils/helpers";
 import React from "react";
 
 export async function generateMetadata() {
@@ -31,6 +32,21 @@ export async function generateMetadata() {
     other: {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
+    },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
     },
   };
 }

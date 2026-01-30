@@ -1,6 +1,7 @@
 import BlogHashtagContainer from "@/components/ui/sections/blog-hashtag/BlogHashtagContainer";
 import { fetchBlogTagDetail } from "@/lib/common/api";
 import { ApiBody, ApiParams, UrlParams } from "@/types";
+import { seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
@@ -45,6 +46,21 @@ export async function generateMetadata({ params }: UrlParams<"tag">) {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
+        openGraph: {
+          title: seoData.MetaTitle || "Procurement Resource",
+          description: seoData.MetaDescription,
+          url: seoData.CanonicalUrl,
+          siteName: "Procurement Resource",
+          type: "website",
+          images: [seoImageObj],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: seoData.MetaTitle || "Procurement Resource",
+          description: seoData.MetaDescription,
+          images: [seoImage],
+          site: "@cliqtax",
+        },
   };
 }
 

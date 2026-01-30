@@ -19,6 +19,7 @@ import {
   API_PCR_Reports_List_TYPE,
   API_Price_Trend_List_TYPE,
 } from "@/types";
+import { seoImage, seoImageObj } from "@/utils/helpers";
 
 export async function generateMetadata() {
   const apiBody = {
@@ -48,6 +49,21 @@ export async function generateMetadata() {
     other: {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
+    },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
     },
   };
 }
@@ -136,7 +152,7 @@ export default async function Home() {
       <UpdateCenter />
       <CommodityNewsletter />
       <OurClients />
-      <TestimonialCarousel/>
+      <TestimonialCarousel />
       {/* <div>other sections</div> */}
       <ContactSection />
       <WorkWithUs />

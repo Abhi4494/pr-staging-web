@@ -2,6 +2,7 @@ import PressReleaseDetailContainer from "@/components/ui/sections/press-release-
 import { fetchPostPricingDetails } from "@/lib/common/api";
 import { fetchPressReleaseDetail } from "@/lib/press-release/api";
 import { ApiParams, UrlParams } from "@/types";
+import { seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
@@ -18,7 +19,7 @@ const pageData = cache(async (params?: ApiParams, signal?: AbortSignal) => {
     // If status is not 200 or data is undefined
     console.error(
       "No data found or invalid response status:",
-      response.message
+      response.message,
     );
     return null;
   } catch (err) {
@@ -52,6 +53,21 @@ export async function generateMetadata({ params }: UrlParams) {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
   };
 }
 
@@ -62,8 +78,8 @@ async function PressReleaseDetail({ params }: UrlParams) {
   const apiParams = { slug_url: slug };
   const resp = await pageData(apiParams);
 
-    const pricingResponse = await fetchPostPricingDetails({ price_type: "MRR" });
-    const pricingData = Array.isArray(pricingResponse) ? pricingResponse : [];
+  const pricingResponse = await fetchPostPricingDetails({ price_type: "MRR" });
+  const pricingData = Array.isArray(pricingResponse) ? pricingResponse : [];
 
   if (!resp) {
     notFound();

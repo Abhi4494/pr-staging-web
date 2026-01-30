@@ -3,6 +3,7 @@ import ScheduleaDemo from "@/components/ui/common/schedule-demo/ScheduleADemo";
 import Banner from "@/components/ui/sections/supplier-compass/Banner";
 import SupplierCommon from "@/components/ui/sections/supplier-compass/SupplierCommon";
 import { fetchSeoData } from "@/lib/seo-data/api";
+import { seoImage, seoImageObj } from "@/utils/helpers";
 // import SupplierBanchmark from '@/components/ui/sections/supplier-compass/SupplierBanchmark';
 // import SupplierRisk from '@/components/ui/sections/supplier-compass/SupplierRisk';
 // import SupplyChain from '@/components/ui/sections/supplier-compass/SupplyChain';
@@ -37,6 +38,21 @@ export async function generateMetadata() {
     other: {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
+    },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
     },
   };
 }

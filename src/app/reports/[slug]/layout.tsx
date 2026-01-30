@@ -11,6 +11,7 @@ import { UrlParams } from "@/types";
 import Image from "next/image";
 import ScrollToTop from "@/components/ui/common/defaults/ScrollToTop";
 import { notFound } from "next/navigation";
+import { seoImage, seoImageObj } from "@/utils/helpers";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -40,6 +41,21 @@ export async function generateMetadata({ params }: UrlParams) {
     other: {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
+    },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
     },
   };
 }
@@ -164,7 +180,7 @@ export default async function MCRReportDetailLayout({
 
   return (
     <>
-    <ScrollToTop slug={slug}/>
+      <ScrollToTop slug={slug} />
       <MCRReportsContainer {...pageData} slug={slug}>
         {children}
       </MCRReportsContainer>

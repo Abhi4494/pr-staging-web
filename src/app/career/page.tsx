@@ -3,9 +3,15 @@ import Banner from '@/components/ui/sections/career/Banner';
 import GrowwithUs from '@/components/ui/sections/career/GrowwithUs';
 import Overview from '@/components/ui/sections/career/Overview';
 import PartofourTeam from '@/components/ui/sections/career/PartofourTeam';
+import { notFound } from 'next/navigation';
 import React from 'react'
 
 const Career = () => {
+
+  if(false){
+    notFound();
+  }
+
   return (
     <div>
       <Banner />

@@ -645,3 +645,13 @@ export const sliceUntil = (text: string, keyword: string) => {
   const index = text.toLowerCase().indexOf(keyword.toLowerCase());
   return index !== -1 ? text.slice(0, index + keyword.length).trim() : text;
 };
+
+export const seoImage =
+  "https://procurement-resource-live.vercel.app/pr-logo.webp";
+  
+export const seoImageObj = {
+  url: "https://procurement-resource-live.vercel.app/pr-logo.webp",
+  width: 1200,
+  height: 630,
+  alt: "Procurement Resource Logo",
+};

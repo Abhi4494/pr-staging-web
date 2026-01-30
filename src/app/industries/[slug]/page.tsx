@@ -2,6 +2,7 @@ import IndustryDetailContainer from "@/components/ui/sections/industries/industr
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
 import { UrlParams } from "@/types";
+import { seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
@@ -53,6 +54,21 @@ export async function generateMetadata({ params }: UrlParams) {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
+        openGraph: {
+          title: seoData.MetaTitle || "Procurement Resource",
+          description: seoData.MetaDescription,
+          url: seoData.CanonicalUrl,
+          siteName: "Procurement Resource",
+          type: "website",
+          images: [seoImageObj],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: seoData.MetaTitle || "Procurement Resource",
+          description: seoData.MetaDescription,
+          images: [seoImage],
+          site: "@cliqtax",
+        },
   };
 }
 

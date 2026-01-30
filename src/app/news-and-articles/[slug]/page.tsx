@@ -4,7 +4,7 @@ import { Article } from "@/interfaces";
 import {  fetchTagsList } from "@/lib/common/api";
 import { fetchNewsArticleDetail } from "@/lib/news-and-articles/api";
 import { UrlParams } from "@/types";
-import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import { isArrayValidAndNotEmpty, seoImage, seoImageObj } from "@/utils/helpers";
 // import { loadIndustries } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -40,6 +40,21 @@ export async function generateMetadata({ params }: UrlParams) {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
+        openGraph: {
+          title: seoData.MetaTitle || "Procurement Resource",
+          description: seoData.MetaDescription,
+          url: seoData.CanonicalUrl,
+          siteName: "Procurement Resource",
+          type: "website",
+          images: [seoImageObj],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: seoData.MetaTitle || "Procurement Resource",
+          description: seoData.MetaDescription,
+          images: [seoImage],
+          site: "@cliqtax",
+        },
   };
 }
 

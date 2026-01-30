@@ -8,7 +8,7 @@ import {
 } from "@/lib/common/api";
 import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
 import { API_COUNTER_TYPE, UrlParams } from "@/types";
-import { containsString } from "@/utils/helpers";
+import { containsString, seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import React from "react";
 import { cache } from "react";
@@ -63,6 +63,21 @@ export async function generateMetadata({ params }: UrlParams) {
     other: {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
+    },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "article",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
     },
   };
 }

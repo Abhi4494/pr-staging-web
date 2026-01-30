@@ -1,5 +1,6 @@
 import { fetchSeoData } from "@/lib/seo-data/api";
 import { Children } from "@/types";
+import { seoImage, seoImageObj } from "@/utils/helpers";
 
 interface Props {
   children: Children;
@@ -33,6 +34,21 @@ export async function generateMetadata() {
     other: {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
+    },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
     },
   };
 }
