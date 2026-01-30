@@ -23,14 +23,17 @@ function DashboardInclusion() {
             {productName} Dashboard Inclusions
           </h2>
 
-            <div style={boxShadow} className="relative z-1 max-w-5xl mx-auto rounded-3xl">
-              <ImageComp
-                src={"/price-trend-products/dashboard2.webp"}
-                alt={productName || "Dashboard"}
-                width={900}
-                height={500}
-              />
-            </div>
+          <div
+            style={boxShadow}
+            className="relative z-1 max-w-5xl mx-auto rounded-3xl"
+          >
+            <ImageComp
+              src={"/price-trend-products/dashboard2.webp"}
+              alt={`${productName} Price Dasboard`}
+              width={900}
+              height={500}
+            />
+          </div>
         </div>
       </section>
     </>
