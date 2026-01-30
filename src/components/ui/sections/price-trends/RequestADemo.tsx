@@ -13,9 +13,10 @@ function RequestADemo() {
         <div style={style} className="p-4 md:p-9 space-y-3">
           <h2 className="stn-h2 text-purple-lg">Make Decisions that matter</h2>
           <p className="text-white leading-8">
-            Leverage data-driven insights, expert analysis, and price outlooks
-            and market forecasts to support informed decisions across global
-            markets.
+            A unified view of pricing, market movements, and expert insight,
+            built to help procurement and strategy teams act faster, plan
+            better, and stay in control, from day-to-day sourcing decisions to
+            long-term strategic planning.
           </p>
           <Button
             label="Request a demo"
