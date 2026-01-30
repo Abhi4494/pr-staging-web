@@ -66,9 +66,9 @@ const anchorTitles = [
 function AnchorGroup() {
   return (
     <div className="col-span-full mx-auto">
-      <p className="mob-sm:hidden text-center mb-4 text-lg md:text-3xl md:leading-10">
+      <h2 className="mob-sm:hidden text-center mb-4 text-lg md:text-3xl md:leading-10">
         Explore Our Diverse Range Of Offerings
-      </p>
+      </h2>
       <div className="anchor-group flex flex-wrap justify-center mx-auto gap-4 lg:gap-6">
         {anchorTitles.map((anchor, index) => {
           return (
@@ -254,9 +254,9 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
           <X size={25} />
         </button>
         <div className="flex flex-col items-center mb-6">
-          <h2 className="text-[25px] md:text-3xl lg:text-5xl text-center mb-2">
+          <h1 className="text-[25px] md:text-3xl lg:text-5xl text-center mb-2">
             Procurement Resource Search Tools
-          </h2>
+          </h1>
           <p className="text-gray-600 text-center md:text-xl mb-2 md:mb-5">
             Search for an Industrial Product and Check Procurement Resource
             Offerings
