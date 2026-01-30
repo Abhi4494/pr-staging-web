@@ -126,9 +126,9 @@ const MarketReview = (props: Props) => {
           loop={true}
         >
           {swiperArray.map((item, idx) => (
-            <SwiperSlide key={idx}>
+            <SwiperSlide key={idx} className="h-auto!">
               <div className="bg-gray-1 border-1 border-gray-4 flex flex-col gap-5 items-start justify-between rounded-lg p-5 w-full h-full">
-                <p className="font-medium basis-full sm:truncate">
+                <p className="font-medium basis-full sm:max-xl:truncate">
                   <span className="text-dark-purple-2 text-lg">
                     {item.name}
                   </span>{" "}
