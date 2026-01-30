@@ -28,13 +28,14 @@ const ReportsCounter = () => {
     },
     {
       id: 2,
-      label: "Reports",
-      count: (counterValues?.total_pcr_reports || 0) + (counterValues?.total_mrr_reports || 0),
+      label: "Regions",
+      count: 100,
+      // count: (counterValues?.total_pcr_reports || 0) + (counterValues?.total_mrr_reports || 0),
     },
     {
       id: 3,
-      label: "Clients",
-      count: counterValues?.happy_customers,
+      label: "Subscriptions",
+      count: counterValues?.Subscriptions,
     },
   ];
 
