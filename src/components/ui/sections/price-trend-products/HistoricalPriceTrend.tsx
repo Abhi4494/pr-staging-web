@@ -9,7 +9,7 @@ type Props = {
 };
 
 function HistoricalPriceTrend({ ref }: Props) {
-  const [openIndex, setOpenIndex] = React.useState(-1);
+  const [openIndex, setOpenIndex] = React.useState(0);
   const { historicalPriceTrend } = usePriceTrendProduct();
 
   if (historicalPriceTrend && historicalPriceTrend.length > 0) {
@@ -26,7 +26,7 @@ function HistoricalPriceTrend({ ref }: Props) {
               return (
                 <div
                   key={index}
-                  className={`relative border  border-gray-4 rounded-lg  overflow-hidden transition-all duration-300 ${
+                  className={`relative border border-gray-4 rounded-lg  overflow-hidden transition-all duration-300 ${
                     isOpen
                       ? "bg-[#2B0064] text-white"
                       : "bg-white border shadow-[1px_2px_4px_0px_rgba(235,239,255,1.00)] border-[#E7E7FB] text-[#2B0064]"
@@ -71,8 +71,8 @@ function HistoricalPriceTrend({ ref }: Props) {
 
                   <div
                     className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                      isOpen ? "py-0 px-6" : "max-h-0"
-                    } bg-white`}
+                      isOpen ? "py-0 px-6 max-h-[50vh]" : "max-h-0"
+                    } bg-white overflow-y-auto`}
                   >
                     <div
                       className={`${cn(

@@ -827,7 +827,7 @@
 }
 
 .price-trend-product-overview a {
-  @apply block mt-6 text-[var(--blue-1)];
+  @apply mt-6 text-[var(--blue-1)];
 }
 
 .price-trend-product-overview .data-container h3 {
