@@ -9,8 +9,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 
 export async function generateMetadata({ params }: UrlParams) {
-
-   const { slug } = await params;
+  const { slug } = await params;
 
   const apiBody = {
     slug: `price-trend-center/${slug}`,
@@ -40,21 +39,21 @@ export async function generateMetadata({ params }: UrlParams) {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
-        openGraph: {
-          title: seoData.MetaTitle || "Procurement Resource",
-          description: seoData.MetaDescription,
-          url: seoData.CanonicalUrl,
-          siteName: "Procurement Resource",
-          type: "website",
-          images: [seoImageObj],
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: seoData.MetaTitle || "Procurement Resource",
-          description: seoData.MetaDescription,
-          images: [seoImage],
-          site: "@cliqtax",
-        },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
   };
 }
 
@@ -73,7 +72,7 @@ const pageData = cache(async (args: API_Req_Params) => {
 
     const {
       CategoryId,
-      CategoryName:name,
+      CategoryName: name,
       CategoryImage: image,
       Description: description,
       BreadCrumb: breadcrumb,

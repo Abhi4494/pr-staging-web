@@ -1,13 +1,13 @@
 "use server";
-import React from 'react'
-import ErrorPage from '@/components/ui/sections/error-404/ErrorPage';
-import { fetchSeoData } from '@/lib/seo-data/api';
+import React from "react";
+import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
+import { fetchSeoData } from "@/lib/seo-data/api";
 const ErrorSec = () => {
-    return (
-        <>
-           <ErrorPage />
-        </>
-    );
+  return (
+    <>
+      <ErrorPage />
+    </>
+  );
 };
 
 export default ErrorSec;

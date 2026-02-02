@@ -38,21 +38,21 @@ export async function generateMetadata() {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
-        openGraph: {
-          title: seoData.MetaTitle || "Procurement Resource",
-          description: seoData.MetaDescription,
-          url: seoData.CanonicalUrl,
-          siteName: "Procurement Resource",
-          type: "website",
-          images: [seoImageObj],
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: seoData.MetaTitle || "Procurement Resource",
-          description: seoData.MetaDescription,
-          images: [seoImage],
-          site: "@cliqtax",
-        },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
   };
 }
 
@@ -70,7 +70,8 @@ function MCRHomePage() {
   };
 
   const caseStudyContent = {
-    title: "Real-World Plant Project Case Studies That Guide Strategic Decisions",
+    title:
+      "Real-World Plant Project Case Studies That Guide Strategic Decisions",
     description:
       "These case studies highlight how our plant project reports have empowered organisations to navigate complex decisions, optimise plant setups, and drive cost efficiencies, ensuring they take the right path forward.",
     navs: [
@@ -80,7 +81,8 @@ function MCRHomePage() {
         isActive: true,
         href: "/case-study-1",
         content: {
-          header: " Linear Alkyl Benzene (LAB) - Manufacturing Plant Feasibility",
+          header:
+            " Linear Alkyl Benzene (LAB) - Manufacturing Plant Feasibility",
           description:
             "Procurement Resource conducted a comprehensive plant project report for an FMCG company, evaluating the technical and economic feasibility of setting up a LAB production facility, leading to more informed strategic decisions.",
           image: "/mcr-images/case-study-1.webp",
@@ -106,7 +108,8 @@ function MCRHomePage() {
         isActive: false,
         href: "/case-study-1",
         content: {
-          header: "Fortified Staples & Premixes - Plant Setup Feasibility in India",
+          header:
+            "Fortified Staples & Premixes - Plant Setup Feasibility in India",
           description:
             "Procurement Resource conducted a detailed plant feasibility study for a fortified staples facility in India, analyzing production requirements, cost structures, and supply chain dynamics to support the client’s long-term investment decisions.",
           image: "/mcr-images/case-study-3.webp",

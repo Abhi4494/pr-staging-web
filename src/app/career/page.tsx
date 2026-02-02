@@ -8,7 +8,7 @@ import React from 'react'
 
 const Career = () => {
 
-  if(false){
+  if(true){
     notFound();
   }
 

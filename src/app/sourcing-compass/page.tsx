@@ -41,21 +41,21 @@ export async function generateMetadata() {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
-        openGraph: {
-          title: seoData.MetaTitle || "Procurement Resource",
-          description: seoData.MetaDescription,
-          url: seoData.CanonicalUrl,
-          siteName: "Procurement Resource",
-          type: "website",
-          images: [seoImageObj],
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: seoData.MetaTitle || "Procurement Resource",
-          description: seoData.MetaDescription,
-          images: [seoImage],
-          site: "@cliqtax",
-        },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
   };
 }
 
@@ -124,7 +124,7 @@ const steps = [
       "Port-specific Ocean freight visibility",
       "Negotiation-scenario modelling, etc",
     ],
-    desClassName:"flex-wrap"
+    desClassName: "flex-wrap",
   },
   {
     id: 5,
@@ -135,7 +135,7 @@ const steps = [
       "Sea Freight & port handling charges - Port authority websites & freight forwarders.",
       "Logistics - Logistic Operators & Published Articles.",
     ],
-    desClassName: "flex-wrap"
+    desClassName: "flex-wrap",
   },
   {
     id: 6,
@@ -168,10 +168,10 @@ function SourcingCompassPage() {
       <KeyPoints />
       <Statistics />
       <OurFeatures />
-      <UseCases/>
+      <UseCases />
       <CaseStudySourcingCompass />
       <ScheduleADemoSC />
-      <OurMethodology/>
+      <OurMethodology />
       <StaticTestimonial className="py-10" testimonials={testimonials} />
       <CommonFaq steps={steps} />
       {/* <div>key</div>

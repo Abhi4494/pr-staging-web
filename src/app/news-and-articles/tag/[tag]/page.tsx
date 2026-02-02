@@ -46,21 +46,21 @@ export async function generateMetadata({ params }: UrlParams<"tag">) {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
-        openGraph: {
-          title: seoData.MetaTitle || "Procurement Resource",
-          description: seoData.MetaDescription,
-          url: seoData.CanonicalUrl,
-          siteName: "Procurement Resource",
-          type: "website",
-          images: [seoImageObj],
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: seoData.MetaTitle || "Procurement Resource",
-          description: seoData.MetaDescription,
-          images: [seoImage],
-          site: "@cliqtax",
-        },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
   };
 }
 
@@ -69,7 +69,7 @@ async function NewsHashTagPage({ params }: UrlParams<"tag">) {
 
   const tagDetailResponse = await pageData(
     { TagUrl: tag },
-    { page: 1, limit: 1 }
+    { page: 1, limit: 1 },
   );
 
   if (tagDetailResponse === null) notFound();

@@ -1,9 +1,9 @@
-import Banner from '@/components/ui/sections/data-analytics-automation/Banner';
-import DataCards from '@/components/ui/sections/data-analytics-automation/DataCards';
-import SupplierDashboard from '@/components/ui/sections/data-analytics-automation/SupplierDashboard';
-import { fetchSeoData } from '@/lib/seo-data/api';
-import { seoImage, seoImageObj } from '@/utils/helpers';
-import React from 'react'
+import Banner from "@/components/ui/sections/data-analytics-automation/Banner";
+import DataCards from "@/components/ui/sections/data-analytics-automation/DataCards";
+import SupplierDashboard from "@/components/ui/sections/data-analytics-automation/SupplierDashboard";
+import { fetchSeoData } from "@/lib/seo-data/api";
+import { seoImage, seoImageObj } from "@/utils/helpers";
+import React from "react";
 
 export async function generateMetadata() {
   const apiBody = {
@@ -34,30 +34,30 @@ export async function generateMetadata() {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
-        openGraph: {
-          title: seoData.MetaTitle || "Procurement Resource",
-          description: seoData.MetaDescription,
-          url: seoData.CanonicalUrl,
-          siteName: "Procurement Resource",
-          type: "website",
-          images: [seoImageObj],
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: seoData.MetaTitle || "Procurement Resource",
-          description: seoData.MetaDescription,
-          images: [seoImage],
-          site: "@cliqtax",
-        },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
   };
 }
 
 const DataAnalyticsAutomation = () => {
   return (
     <div>
-      <Banner/>
-      <DataCards/>
-      <SupplierDashboard/>
+      <Banner />
+      <DataCards />
+      <SupplierDashboard />
     </div>
   );
 };
