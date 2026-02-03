@@ -6,6 +6,7 @@ import React from "react";
 import { Price_Trend_Product_TYPE } from "@/types";
 import CustomPagination from "../../common/CustomPagination";
 import { loadProducts } from "@/utils/api.helpers";
+import { handleScrollIntoView } from "@/utils/helpers";
 
 interface IndustryWiseFilterReportsResponse {
   ok: boolean;
@@ -97,6 +98,7 @@ function PriceTrendContainer(props: Props) {
 
   React.useEffect(() => {
     fetchProducts(page, pageSize);
+    handleScrollIntoView(productListRef, "start", "smooth", "start");
   }, [page, pageSize, fetchProducts]);
 
   return (

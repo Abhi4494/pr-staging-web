@@ -1,15 +1,19 @@
 import ImageComp from "../../common/defaults/ImageComp";
 import Link from "next/link";
-import { API_PCR_Reports_List_TYPE } from "@/types";
+import { API_PCR_Reports_List_TYPE, REF } from "@/types";
 import React from "react";
 import Icon from "@/components/svgs";
+import CustomLoader from "../../common/loader/LoaderV5";
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import NoSearchResults from "../../common/defaults/NoSearchResults";
 
 interface Props {
   reports: API_PCR_Reports_List_TYPE[];
+  isLoading?: boolean;
+  ref?: REF<HTMLDivElement | null>;
 }
 
 function Card({ report }: { report: API_PCR_Reports_List_TYPE }) {
-
   const price = {
     old: Number(report.discount_percent) ? Number(report.price) : undefined,
     current: Number(report.discount_percent)
@@ -60,7 +64,8 @@ function Card({ report }: { report: API_PCR_Reports_List_TYPE }) {
               className="flex justify-center mob-sm:text-xs gap-2 py-3 sm:px-5 bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1"
             >
               {" "}
-              <Icon name="downloadDocument" className="hidden" /> <span>Request Free Sample</span>
+              <Icon name="downloadDocument" className="hidden" />{" "}
+              <span>Request Free Sample</span>
             </Link>
             <Link
               href={`/cost-analysis/${report.Url}`}
@@ -76,10 +81,12 @@ function Card({ report }: { report: API_PCR_Reports_List_TYPE }) {
 }
 
 function PCRCardsList(props: Props) {
+  const { reports, isLoading, ref } = props;
+
   return (
     <>
       <section className="mb-0 md:space-y-8 space-y-4">
-        <div className="bg-gray-4 stn-pad-x py-4 leading-12">
+        <div ref={ref} className="bg-gray-4 stn-pad-x py-4 leading-12">
           <h2 className="stn-h2 font-normal text-purple-2 pl-4 border-l border-dark-purple-1">
             Production Cost Reports
           </h2>
@@ -87,9 +94,21 @@ function PCRCardsList(props: Props) {
 
         <div className="stn-pad-x pb-8">
           <div className="flex flex-col md:flex-col gap-8">
-            {props.reports.map((report, index) => {
-              return <Card key={index} report={report} />;
-            })}
+            {!isLoading ? (
+              isArrayValidAndNotEmpty(reports) ? (
+                reports.map((report, index) => {
+                  return <Card key={index} report={report} />;
+                })
+              ) : (
+                <div className="p-2 col-span-full flex items-center justify-center text-center">
+                  <NoSearchResults />
+                </div>
+              )
+            ) : (
+              <div className="p-6 col-span-full text-center flex justify-center">
+                <CustomLoader />
+              </div>
+            )}
           </div>
         </div>
       </section>

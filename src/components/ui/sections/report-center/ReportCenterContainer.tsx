@@ -4,10 +4,8 @@ import { createPropsContext } from "../../common/new_context_providers/PropsCont
 import Banner from "./Banner";
 import Packaging from "./Packaging";
 import McrCardsList from "./McrCardsList";
-// import { API_MCR_Reports_List_TYPE } from "@/types";
 import CustomPagination from "../../common/CustomPagination";
-// import { isArrayValidAndNotEmpty } from "@/utils/helpers";
-// import NoSearchResults from "../../common/defaults/NoSearchResults";
+import { handleScrollIntoView } from "@/utils/helpers";
 
 interface Props {
   ok: boolean;
@@ -89,11 +87,12 @@ function ReportCenterContainer(props: Props) {
         setLoading(false);
       }
     },
-    [],
+    [setLoading, setTotalPages],
   );
 
   React.useEffect(() => {
     fetchProductList(page, pageSize);
+    handleScrollIntoView(reportsListRef, "start", "smooth", "start");
   }, [page, pageSize, fetchProductList]);
 
   return (

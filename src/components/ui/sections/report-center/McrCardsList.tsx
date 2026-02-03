@@ -79,15 +79,12 @@ function McrCardsList(props: Props) {
   return (
     <>
       <section className="mb-0 md:space-y-8 space-y-4">
-        <div className="bg-gray-4 stn-pad-x py-4 leading-12">
+        <div ref={ref} className="bg-gray-4 stn-pad-x py-4 leading-12">
           <h2 className="stn-h2 font-normal text-purple-2 pl-4 border-l border-dark-purple-1">
             Manufacturing Plant Project Reports
           </h2>
         </div>
-        <div
-          ref={ref}
-          className="w-full stn-pad-x grid grid-cols-1 pb-8 md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
+        <div className="w-full stn-pad-x grid grid-cols-1 pb-8 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {!isLoading ? (
             isArrayValidAndNotEmpty(reports) ? (
               reports.map((report, index) => {

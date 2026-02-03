@@ -1,7 +1,7 @@
 import PCRReportContainer from "@/components/ui/sections/pcr-center/PCRReportContainer";
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
-import { fetchPCRReportsList } from "@/lib/pcr/api";
+// import { fetchPCRReportsList } from "@/lib/pcr/api";
 import { fetchSeoData } from "@/lib/seo-data/api";
 import { UrlParams } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
@@ -82,25 +82,25 @@ const pageData = cache(async (args: API_Req_Params) => {
       category_id: String(CategoryId),
       search_text: "",
     };
-    const params = {
-      page: 1,
-      limit: 500,
-    };
-    const pcrReportsResponse = await fetchPCRReportsList(body, params);
+    // const params = {
+    //   page: 1,
+    //   limit: 500,
+    // };
+    // const pcrReportsResponse = await fetchPCRReportsList(body, params);
 
-    // Handle error case for pcrReportsResponse
-    const isPCRReportsErrorCase =
-      pcrReportsResponse === undefined ||
-      pcrReportsResponse === null ||
-      pcrReportsResponse.statusCode !== 200 ||
-      !Array.isArray(pcrReportsResponse.data) ||
-      pcrReportsResponse.length === 0;
+    // // Handle error case for pcrReportsResponse
+    // const isPCRReportsErrorCase =
+    //   pcrReportsResponse === undefined ||
+    //   pcrReportsResponse === null ||
+    //   pcrReportsResponse.statusCode !== 200 ||
+    //   !Array.isArray(pcrReportsResponse.data) ||
+    //   pcrReportsResponse.length === 0;
 
     return {
       ok: true,
       package: { name, image, description, breadcrumb },
       body,
-      reportsData: isPCRReportsErrorCase ? [] : pcrReportsResponse.data,
+      // reportsData: isPCRReportsErrorCase ? [] : pcrReportsResponse.data,
     };
   } catch (err) {
     console.log(err);

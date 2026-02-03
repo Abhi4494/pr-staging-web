@@ -33,14 +33,13 @@ function PriceTrendList(props: Props) {
   };
   return (
     <section className="mb-0 md:space-y-8 space-y-4">
-      <div className="bg-gray-4 stn-pad-x py-4 leading-12">
+      <div ref={ref} className="bg-gray-4 stn-pad-x py-4 leading-12">
         <h2 className="stn-h2 font-normal text-purple-2 pl-4 border-l border-dark-purple-1">
           Price Trend
         </h2>
       </div>
       <div className="stn-pad-x pb-8">
         <div
-          ref={ref}
           style={GRADIENT}
           className="grid grid-col-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 p-4 rounded-lg"
         >
