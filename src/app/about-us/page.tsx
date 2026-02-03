@@ -7,7 +7,7 @@ import { seoImage, seoImageObj } from "@/utils/helpers";
 
 export async function generateMetadata() {
   const apiBody = {
-    page_name: "AboutUs",
+    slug: "about-us",
   };
 
   const response = await fetchSeoData(apiBody);
