@@ -86,7 +86,7 @@ function AchieveSection() {
                 src={"/spend-analytics/achieve-img-1.webp"}
                 width={500}
                 height={500}
-                alt=""
+                alt="	Spend analytics reporting interface for procurement cost control"
                 defaultClassName="w-full h-auto rounded-xl"
               />
             </div>
@@ -105,7 +105,7 @@ function AchieveSection() {
                 src={"/spend-analytics/achieve-img-2.webp"}
                 width={500}
                 height={500}
-                alt=""
+                alt="Spend analytics visualization showing cost optimization opportunities"
                 defaultClassName="w-full h-full rounded-xl"
                 customImageClassName=" rounded-xl"
               />
@@ -122,7 +122,7 @@ function AchieveSection() {
                 src={"/spend-analytics/achieve-img-3.webp"}
                 width={500}
                 height={500}
-                alt=""
+                alt="Procurement performance metrics displayed on spend analytics dashboard"
                 defaultClassName="w-full h-auto rounded-xl"
                 customImageClassName="rounded-xl"
               />

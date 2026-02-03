@@ -84,7 +84,7 @@ export const CommodityCompassData = {
       {
         id: 1,
         imageUrl: `${constantVariables.imageCommonUrl}inflation_forecasting.webp`,
-        altText: "",
+        altText: "Inflation forecasting model for commodity price trends and procurement planning",
         content: {
           h2text: "Inflation Forecasting",
           paraText:
@@ -94,7 +94,7 @@ export const CommodityCompassData = {
       {
         id: 2,
         imageUrl: `${constantVariables.imageCommonUrl}impact_assessment_reports.webp`,
-        altText: "",
+        altText: "Impact assessment reports for commodity risk, cost trends, and procurement strategy",
         content: {
           h2text: "Impact Assessment Reports",
           paraText:

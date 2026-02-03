@@ -38,7 +38,7 @@ export const categoryCompassData = {
       {
         id: 1,
         imageUrl: `${constantVariables.imageCommonUrl}competitor_benchmarking.webp`,
-        altText: "",
+        altText: "Competitor benchmarking analysis for procurement and market positioning",
         content: {
           h2text: "Competitor Benchmarking",
           paraText:
@@ -48,7 +48,7 @@ export const categoryCompassData = {
       {
         id: 2,
         imageUrl: `${constantVariables.imageCommonUrl}category_insights.webp`,
-        altText: "",
+        altText: "Category insights dashboard for strategic sourcing and procurement planning",
         content: {
           h2text: "Category Insights",
           paraText:
@@ -58,7 +58,7 @@ export const categoryCompassData = {
       {
         id: 3,
         imageUrl: `${constantVariables.imageCommonUrl}should_cost_model.webp`,
-        altText: "",
+        altText: "Should-cost model framework for supplier cost breakdown and negotiations",
         content: {
           h2text: "Should Cost Model",
           paraText:
@@ -68,7 +68,7 @@ export const categoryCompassData = {
       {
         id: 4,
         imageUrl: `${constantVariables.imageCommonUrl}regulatory_landscape.webp`,
-        altText: "",
+        altText: "Regulatory landscape analysis for compliance in procurement and sourcing",
         content: {
           h2text: "Regulatory Landscape",
           paraText:
@@ -78,7 +78,7 @@ export const categoryCompassData = {
       {
         id: 5,
         imageUrl: `${constantVariables.imageCommonUrl}packaging_consulting.webp`,
-        altText: "",
+        altText: "Packaging consulting services for cost reduction and sustainable sourcing",
         content: {
           h2text: "Packaging Consulting",
           paraText:

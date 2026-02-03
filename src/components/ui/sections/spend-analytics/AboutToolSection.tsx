@@ -41,7 +41,7 @@ function AboutToolSection() {
                   src={item.icon}
                   width={500}
                   height={500}
-                  alt=""
+                  alt={item.altText}
                   defaultClassName="rounded-3xl relative w-[80%] h-[65%]"
                 //   defaultImageClassName="w-full h-full "
                 />
