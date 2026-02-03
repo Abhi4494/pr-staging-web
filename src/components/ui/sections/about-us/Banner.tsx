@@ -1,7 +1,11 @@
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 
-const Banner = () => {
+const Banner = ({
+  h1Text = "Reliable Research for Real Procurement Decisions",
+}: {
+  h1Text?: string;
+}) => {
   return (
     <section
       className={`mb-0 lg:bg-[url('/about/banner.webp')] md:gradient-md-only lg:bg-cover lg:bg-top-center lg:bg-no-repeat gradient-md-only`}
@@ -10,7 +14,7 @@ const Banner = () => {
         <div>
           <h1 className="stn-h1">
             {/* Leading with Innovation */}
-            Reliable Research for Real Procurement Decisions
+            {h1Text || "Reliable Research for Real Procurement Decisions"}
           </h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
             {/* Our offerings include comprehensive market reports, strategic consulting, and detailed consumer behaviour analysis, all designed to empower your  */}

@@ -239,7 +239,7 @@ export const pageSeoData = cache(
         return null;
       }
 
-      return { data: response.data, totalBlogs: response.totalItems };
+      return response;
     } catch (err) {
       console.log(err);
       return null;

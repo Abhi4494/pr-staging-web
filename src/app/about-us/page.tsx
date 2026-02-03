@@ -2,15 +2,15 @@ import React from "react";
 import AboutUsContainer from "@/components/ui/sections/about-us/AboutUsContainer";
 import { fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
-import { fetchSeoData } from "@/lib/seo-data/api";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import { pageSeoData } from "@/utils/api.helpers";
 
 export async function generateMetadata() {
   const apiBody = {
     slug: "about-us",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -53,7 +53,16 @@ export async function generateMetadata() {
 }
 
 const AboutUs = async () => {
+  const apiBody = {
+    slug: "about-us",
+  };
   const counterValues = {};
+  let h1Text = "Reliable Research for Real Procurement Decisions";
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    console.log(seoResp.data.page_name,"seo");
+    h1Text = seoResp.data.page_name;
+  }
   const response = await fetchCounterValues();
   if (
     typeof response !== "string" &&
@@ -66,7 +75,10 @@ const AboutUs = async () => {
 
   return (
     <div>
-      <AboutUsContainer counterValues={counterValues as API_COUNTER_TYPE} />
+      <AboutUsContainer
+        h1Text={h1Text}
+        counterValues={counterValues as API_COUNTER_TYPE}
+      />
     </div>
   );
 };

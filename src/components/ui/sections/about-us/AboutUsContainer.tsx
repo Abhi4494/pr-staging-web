@@ -52,8 +52,10 @@ export const [AboutUsPropsProvider, useAboutUsProps] =
 
 function AboutUsContainer({
   counterValues,
+  h1Text="Reliable Research for Real Procurement Decisions",
 }: {
   counterValues: API_COUNTER_TYPE;
+  h1Text?:string,
 }) {
   const { stickyNavTabs, cardData } = data;
   const [activeTab, setActiveTab] = useState<Tab | null>(null);
@@ -162,7 +164,7 @@ function AboutUsContainer({
           },
         }}
       >
-        <Banner />
+        <Banner h1Text={h1Text} />
         <StickyLinks />
         <AboutUsSec />
         <OurCommitment />

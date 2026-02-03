@@ -281,3 +281,5 @@ export type Option = {
 };
 
 export type AnyFunction = (...args: unknown[]) => unknown | void;
+
+export type H1Text = string | null | undefined;
