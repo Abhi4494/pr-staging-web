@@ -1,11 +1,16 @@
 import { ArrowRight } from "lucide-react";
 import ImageComp from "../../common/defaults/ImageComp";
 import Link from "next/link";
-import { API_MCR_Reports_List_TYPE } from "@/types";
+import { API_MCR_Reports_List_TYPE, REF } from "@/types";
 import React from "react";
+import CustomLoader from "../../common/loader/LoaderV5";
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import NoSearchResults from "../../common/defaults/NoSearchResults";
 
 interface Props {
   reports: API_MCR_Reports_List_TYPE[];
+  isLoading?: boolean;
+  ref?: REF<HTMLDivElement | null>;
 }
 
 function Card({ report }: { report: API_MCR_Reports_List_TYPE }) {
@@ -69,6 +74,8 @@ function Card({ report }: { report: API_MCR_Reports_List_TYPE }) {
 }
 
 function McrCardsList(props: Props) {
+  const { reports, isLoading, ref } = props;
+
   return (
     <>
       <section className="mb-0 md:space-y-8 space-y-4">
@@ -77,10 +84,25 @@ function McrCardsList(props: Props) {
             Manufacturing Plant Project Reports
           </h2>
         </div>
-        <div className="w-full stn-pad-x grid grid-cols-1 pb-8 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {props.reports.map((report, index) => {
-            return <Card key={index} report={report} />;
-          })}
+        <div
+          ref={ref}
+          className="w-full stn-pad-x grid grid-cols-1 pb-8 md:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
+          {!isLoading ? (
+            isArrayValidAndNotEmpty(reports) ? (
+              reports.map((report, index) => {
+                return <Card key={index} report={report} />;
+              })
+            ) : (
+              <div className="p-2 col-span-full flex items-center justify-center text-center">
+                <NoSearchResults />
+              </div>
+            )
+          ) : (
+            <div className="p-6 col-span-full text-center flex justify-center">
+              <CustomLoader />
+            </div>
+          )}
         </div>
       </section>
     </>

@@ -33,6 +33,7 @@ function PriceTrendContainer(props: Props) {
   const {
     response: {
       package: { name, image, description, breadcrumb },
+      body,
       // productsData: products = [],
     },
   } = props;
@@ -68,8 +69,7 @@ function PriceTrendContainer(props: Props) {
 
         const apiBody = {
           product_type: "price-trend",
-          category_id: "",
-          search_text: "",
+          ...body,
         };
 
         const response = await loadProducts(apiBody, apiParams, signal);
@@ -99,13 +99,16 @@ function PriceTrendContainer(props: Props) {
     fetchProducts(page, pageSize);
   }, [page, pageSize, fetchProducts]);
 
-  
   return (
     <>
       <Banner h1Text={name} breadcrumb={breadcrumb} />
       <Packaging h2Text={name} image={image} description={description} />
       {/* {isReportsValid} */}
-      <PriceTrendList ref={productListRef} products={productList} isLoading={isLoading} />
+      <PriceTrendList
+        ref={productListRef}
+        products={productList}
+        isLoading={isLoading}
+      />
       {totalPages !== 0 && (
         <div className="mb-[50px] stn-pad-x relative z-1 flex items-center justify-center gap-4 text-sm text-gray-700">
           <CustomPagination
@@ -131,15 +134,15 @@ function PriceTrendContainer(props: Props) {
 
 export default PriceTrendContainer;
 
-            // const isReportsValid = isLoading ? isArrayValidAndNotEmpty(productList) ? (
-            //   <>
-            //     <PriceTrendList products={productList} />
-            //   </>
-            // ) : (
-            //   <>
-            //     <NoSearchResults className="my-[50px] text-center justify-center" />
-            //   </>
-            // ):(
-            //   <><CustomLoader />
-            //   </>
-            // );
+// const isReportsValid = isLoading ? isArrayValidAndNotEmpty(productList) ? (
+//   <>
+//     <PriceTrendList products={productList} />
+//   </>
+// ) : (
+//   <>
+//     <NoSearchResults className="my-[50px] text-center justify-center" />
+//   </>
+// ):(
+//   <><CustomLoader />
+//   </>
+// );

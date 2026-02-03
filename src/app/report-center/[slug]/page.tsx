@@ -1,7 +1,7 @@
 import ReportCenterContainer from "@/components/ui/sections/report-center/ReportCenterContainer";
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
-import { fetchMCRReportsList } from "@/lib/mcr/api";
+// import { fetchMCRReportsList } from "@/lib/mcr/api";
 import { fetchSeoData } from "@/lib/seo-data/api";
 import { UrlParams } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
@@ -82,24 +82,24 @@ const pageData = cache(async (args: API_Req_Params) => {
       category_id: String(CategoryId),
       search_text: "",
     };
-    const params = {
-      page: 1,
-      limit: 500,
-    };
-    const reportsResponse = await fetchMCRReportsList(body, params);
+    // const params = {
+    //   page: 1,
+    //   limit: 500,
+    // };
+    // const reportsResponse = await fetchMCRReportsList(body, params);
 
-    const isReportsErrorCase =
-      reportsResponse === undefined ||
-      reportsResponse === "" ||
-      reportsResponse?.statusCode !== 200 ||
-      !Array.isArray(reportsResponse.data) ||
-      reportsResponse.length === 0;
+    // const isReportsErrorCase =
+    //   reportsResponse === undefined ||
+    //   reportsResponse === "" ||
+    //   reportsResponse?.statusCode !== 200 ||
+    //   !Array.isArray(reportsResponse.data) ||
+    //   reportsResponse.length === 0;
 
     return {
       ok: true,
       package: { name, image, description, breadcrumb },
       body,
-      reportsData: isReportsErrorCase ? [] : reportsResponse.data,
+      // reportsData: isReportsErrorCase ? [] : reportsResponse.data,
     };
   } catch (err) {
     console.log(err);
