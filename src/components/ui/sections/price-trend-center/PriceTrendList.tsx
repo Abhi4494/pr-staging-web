@@ -1,9 +1,14 @@
-import { Price_Trend_Product_TYPE } from "@/types";
+import { Price_Trend_Product_TYPE, REF } from "@/types";
 import Link from "next/link";
 import React from "react";
+import CustomLoader from "../../common/loader/LoaderV5";
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import NoSearchResults from "../../common/defaults/NoSearchResults";
 
 interface Props {
   products: Price_Trend_Product_TYPE[];
+  isLoading?: boolean;
+  ref?: REF<HTMLDivElement | null>;
 }
 
 function Product(props: Price_Trend_Product_TYPE) {
@@ -21,6 +26,8 @@ function Product(props: Price_Trend_Product_TYPE) {
 }
 
 function PriceTrendList(props: Props) {
+  const { products, isLoading, ref } = props;
+
   const GRADIENT = {
     background: "linear-gradient(67deg, #E5EFF8 0%, #EBE1FF 100%)",
   };
@@ -33,12 +40,25 @@ function PriceTrendList(props: Props) {
       </div>
       <div className="stn-pad-x pb-8">
         <div
+          ref={ref}
           style={GRADIENT}
           className="grid grid-col-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 p-4 rounded-lg"
         >
-          {props.products.map((product, index) => {
-            return <Product key={index} {...product} />;
-          })}
+          {!isLoading ? (
+            isArrayValidAndNotEmpty(products) ? (
+              products.map((product, index) => {
+                return <Product key={index} {...product} />;
+              })
+            ) : (
+              <div className="p-2 col-span-full flex items-center justify-center text-center">
+                <NoSearchResults placeholder="No Products found for given criteria." />
+              </div>
+            )
+          ) : (
+            <div className="p-6 col-span-full text-center flex justify-center">
+              <CustomLoader />
+            </div>
+          )}
         </div>
       </div>
     </section>

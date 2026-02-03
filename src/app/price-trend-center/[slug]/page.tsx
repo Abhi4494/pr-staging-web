@@ -3,7 +3,7 @@ import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
 import { fetchSeoData } from "@/lib/seo-data/api";
 import { UrlParams } from "@/types";
-import { loadProducts } from "@/utils/api.helpers";
+// import { loadProducts } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -83,27 +83,27 @@ const pageData = cache(async (args: API_Req_Params) => {
       category_id: String(CategoryId),
       search_text: "",
     };
-    const params = {
-      page: 1,
-      limit: 500,
-    };
-    const priceTrendProductResponse = await loadProducts(body, params);
+    // const params = {
+    //   page: 1,
+    //   limit: 500,
+    // };
+    // const priceTrendProductResponse = await loadProducts(body, params);
 
-    // // Handle error case for pcrReportsResponse
-    const isPriceTrendProductErrorCase =
-      priceTrendProductResponse === undefined ||
-      priceTrendProductResponse === null ||
-      priceTrendProductResponse.statusCode !== 200 ||
-      !Array.isArray(priceTrendProductResponse.products) ||
-      priceTrendProductResponse.products.length === 0;
+    // // // Handle error case for pcrReportsResponse
+    // const isPriceTrendProductErrorCase =
+    //   priceTrendProductResponse === undefined ||
+    //   priceTrendProductResponse === null ||
+    //   priceTrendProductResponse.statusCode !== 200 ||
+    //   !Array.isArray(priceTrendProductResponse.products) ||
+    //   priceTrendProductResponse.products.length === 0;
 
     return {
       ok: true,
       package: { name, image, description, breadcrumb },
       body,
-      productsData: isPriceTrendProductErrorCase
-        ? []
-        : priceTrendProductResponse.products,
+      // productsData: isPriceTrendProductErrorCase
+      //   ? []
+      //   : priceTrendProductResponse.products,
     };
   } catch (err) {
     console.log(err);
