@@ -2,6 +2,7 @@ import MethodologyDetailContainer from "@/components/ui/sections/methodology/det
 import { fetchSeoData } from "@/lib/seo-data/api";
 import { UrlParams } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -54,6 +55,49 @@ export async function generateMetadata({ params }: UrlParams) {
 
 async function MethodologyDetailPage({ params }: UrlParams) {
   const { slug } = await params;
+
+    const validSlugs = [
+    {
+      id: 1,
+      slug: "price-trends",
+    },
+    {
+      id: 2,
+      slug: "procure360",
+    },
+    {
+      id: 3,
+      slug: "manufacturing-plant-project-report",
+    },
+    {
+      id: 4,
+      slug: "production-cost-report",
+    },
+    {
+      id: 5,
+      slug: "forecasting",
+    },
+    {
+      id: 6,
+      slug: "sustainability",
+    },
+    {
+      id: 7,
+      slug: "complexity-reduction",
+    },
+    {
+      id: 8,
+      slug: "digital-cost-model",
+    },
+    {
+      id: 9,
+      slug: "packaging-consultancy",
+    },
+  ];
+
+  if (!validSlugs.some((validSlug) => validSlug.slug.includes(slug))) {
+    notFound();
+  }
 
   return (
     <>
