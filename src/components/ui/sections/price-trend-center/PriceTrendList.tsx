@@ -13,7 +13,7 @@ function Product(props: Price_Trend_Product_TYPE) {
       //   key={id}
       className="text-center bg-white rounded border border-gray-4 industrial-product-card"
     >
-      <Link href={`/resource-center/${link}-price-trends`} className="p-2 block">
+      <Link href={`/resource-center${link}-price-trends`} className="p-2 block">
         {name}
       </Link>
     </div>

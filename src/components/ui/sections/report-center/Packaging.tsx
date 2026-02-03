@@ -19,7 +19,7 @@ const Packaging = (props:Props) => {
   return (
     <section className="stn-pad-x py-6 md:py-12 mb-0">
       <div className="container mx-auto">
-        <h2 className="hidden stn-h2 text-purple-1 mb-6 md:mb-4">{props.h2Text || ""}</h2>
+        {/* <h2 className="hidden stn-h2 text-purple-1 mb-6 md:mb-4">{props.h2Text || ""}</h2> */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Side - Image */}
           <div className="order-2 lg:order-1 w-full">
