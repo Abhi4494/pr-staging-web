@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: UrlParams) {
       description: seoData.MetaDescription,
       url: seoData.CanonicalUrl,
       siteName: "Procurement Resource",
-      type: "article",
+      type: "website",
       images: [seoImageObj],
     },
     twitter: {
