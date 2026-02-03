@@ -101,6 +101,8 @@ function BLOGCONTENT({ content }: { content?: string }) {
 
 async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   // const [blogDetail, setBlogDetail] = React.useState(DUMMYBLOGDETAIL);
+  if (true) notFound();
+  
   const { slug } = await params;
 
   let blogDetail: Blog | undefined = undefined;

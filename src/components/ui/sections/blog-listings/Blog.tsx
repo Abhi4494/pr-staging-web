@@ -24,7 +24,7 @@ function Blog(blogContent: BlogContent) {
   return (
     <>
       <Link
-        href={`/blogs/${Url}`}
+        href={`/blog/${Url}`}
         className={`@container group relative flex flex-col justify-between rounded-lg bg-cover bg-center w-full h-full border border-gray-4 bg-white`}
         // style={backgroundImageStyle}
         // data-type={backgroundImageStyle.backgroundImage}

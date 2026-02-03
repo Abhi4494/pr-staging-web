@@ -16,17 +16,18 @@ import { fetchBlogDetails } from "@/lib/blog-detail/api";
 // const blogCardGradient = "linear-gradient(90deg, #FFF 33.98%, #EAEEFE 83.54%)";
 // const blogIdGradient = "linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%)";
 import "./style.css";
-import { Blog,
-  //  Category
-   } from "@/interfaces";
+import { Blog } from "@/interfaces";
 import ImageComp from "@/components/ui/common/defaults/ImageComp";
 // import { loadIndustries } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
 import { UrlParams } from "@/types";
-import { 
-  // fetchCategories,
-   fetchTagsList } from "@/lib/common/api";
-import { isArrayValidAndNotEmpty, wrapTagWithContainer } from "@/utils/helpers";
+import { fetchTagsList } from "@/lib/common/api";
+import {
+  isArrayValidAndNotEmpty,
+  seoImage,
+  seoImageObj,
+  wrapTagWithContainer,
+} from "@/utils/helpers";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -54,6 +55,21 @@ export async function generateMetadata({ params }: UrlParams) {
       "meta-tags": seoData.MetaTags,
       breadcrumb: seoData.BreadCrumb,
     },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
   };
 }
 
@@ -66,7 +82,7 @@ const COMMENTS: Comment[] = [];
 function BLOGCONTENT({ content }: { content?: string }) {
   const contentWithTableContainer = wrapTagWithContainer(
     (!!content ? content : "") as string,
-    "table"
+    "table",
   );
 
   return (
@@ -87,8 +103,6 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   // const [blogDetail, setBlogDetail] = React.useState(DUMMYBLOGDETAIL);
   const { slug } = await params;
 
-  if(true) notFound();
-
   let blogDetail: Blog | undefined = undefined;
 
   const response = await fetchBlogDetails(slug);
@@ -98,7 +112,6 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
     // Object.assign(blogDetail, response.data);
   }
 
-  // const tagsResponse = await fetchCategories();
   const tagsResponse2 = await fetchTagsList({
     tag_for: "Blog", // Blog or News
   });
@@ -121,7 +134,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
       : null;
 
   const formattedDate = new Date(
-    blogDetail?.PublishedDate || ""
+    blogDetail?.PublishedDate || "",
   ).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
@@ -285,3 +298,33 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
 }
 
 export default BlogDetail;
+
+// import BlogHashtagContainer from "@/components/ui/sections/blog-hashtag/BlogHashtagContainer";
+// import { Category } from "@/interfaces";
+// import { fetchCategories } from "@/lib/common/api";
+// import { UrlParams } from "@/types";
+// import { notFound } from "next/navigation";
+
+// async function HashtagBlogs({ params }: UrlParams) {
+//   const { slug } = await params;
+//   let tag: Category | null = null;
+//   const response = await fetchCategories();
+
+//   const validtagLink = !!response
+//     ? response.data.filter((tag: Category) => tag.Url === slug)
+//     : [];
+
+//   tag = validtagLink.length === 1 ? validtagLink[0] : null;
+
+//   if (!tag) {
+//     notFound();
+//   }
+
+//   return (
+//     <>
+//       <BlogHashtagContainer slug={slug} tag={tag} />
+//     </>
+//   );
+// }
+
+// export default HashtagBlogs;

@@ -57,7 +57,7 @@ function LatestBlogCarousel(props: Props) {
             {blogs.map((blog, index) => (
               <SwiperSlide key={index}>
                 <Link
-                  href={`/blogs/${blog.Url}`}
+                  href={`/blog/${blog.Url}`}
                   className={`overflow-hidden relative h-full group`}
                 >
                   <div className="flex flex-col md:flex-row relative w-full">
