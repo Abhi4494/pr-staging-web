@@ -21,7 +21,7 @@ const MarketWeServe = () => {
   const isForecasting = isArrayValidAndNotEmpty(forecasting);
 
   const mcrReportsData = isMCR
-    ? mcr.map((data) => {
+    ? (mcr.length > 6 ? mcr.slice(0, 6) : mcr).map((data) => {
         return {
           id: data.ReportId,
           title: data.ShortTitle,

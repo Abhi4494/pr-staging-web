@@ -5,6 +5,7 @@ import // fetchIndustries,
 import { API_PRODUCT_TYPE, ApiBody, ApiParams } from "@/types";
 import { randInt } from "./helpers";
 import { fetchMetadataFromAPI, fetchSeoData } from "@/lib/seo-data/api";
+import { cache } from "react";
 
 const message = "Error Fetching Required Data!!! Please Try Again.";
 
@@ -98,7 +99,7 @@ export async function loadIndustries() {
         productCount: number;
         CategoryIcon: string;
         Url: string;
-      }
+      },
       // i: number
     ) => {
       const defaultIcon = INDUSTRIES[randInt(0, range)].icon;
@@ -113,7 +114,7 @@ export async function loadIndustries() {
         // isActive: i === 0 ? true : false,
         isActive: false,
       };
-    }
+    },
   );
 
   if (resp.statusCode === 200) {
@@ -124,7 +125,7 @@ export async function loadIndustries() {
 export async function loadProducts(
   body: ApiBody,
   params?: ApiParams,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ) {
   if (!params) return;
 
@@ -195,32 +196,6 @@ export async function generatePageMetaData(pageSlug: string, body?: ApiBody) {
   };
 }
 
-// export async function generatePageMetaDataViaAPi(
-//   // fn: (pageSlug) => Promise<unknown>,
-//   pageSlug: string,
-//   body?: ApiBody
-// ) {
-//   const seoData = await fetchMetadataFromAPI(pageSlug, body);
-
-//   // Return metadata structure (you can expand this to include any additional fields as needed)// Fetch metadata using the service client
-//   return {
-//     title: seoData.MetaTitle,
-//     description: seoData.MetaDescription,
-//     alternates: {
-//       canonical: seoData.CanonicalUrl,
-//     },
-//     keywords: seoData.MetaKeywords,
-//     robots: {
-//       index: !!seoData.IsIndex,
-//       follow: !!seoData.IsFollow,
-//     },
-//     other: {
-//       "meta-tags": seoData.MetaTags,
-//       breadcrumb: seoData.BreadCrumb,
-//     },
-//   };
-// }
-
 export async function generate404Metadata() {
   const apiBody = {
     page_name: "PageNotFound",
@@ -253,3 +228,47 @@ export async function generate404Metadata() {
   };
 }
 
+export const pageSeoData = cache(
+  async (body: ApiBody, params?: ApiParams, signal?: AbortSignal) => {
+    try {
+      const response = await fetchSeoData(body, params, signal);
+      const isErrorCase =
+        response === null || response?.statusCode !== 200 || !response?.data;
+
+      if (isErrorCase) {
+        return null;
+      }
+
+      return { data: response.data, totalBlogs: response.totalItems };
+    } catch (err) {
+      console.log(err);
+      return null;
+    }
+  },
+);
+
+// export async function generatePageMetaDataViaAPi(
+//   // fn: (pageSlug) => Promise<unknown>,
+//   pageSlug: string,
+//   body?: ApiBody
+// ) {
+//   const seoData = await fetchMetadataFromAPI(pageSlug, body);
+
+//   // Return metadata structure (you can expand this to include any additional fields as needed)// Fetch metadata using the service client
+//   return {
+//     title: seoData.MetaTitle,
+//     description: seoData.MetaDescription,
+//     alternates: {
+//       canonical: seoData.CanonicalUrl,
+//     },
+//     keywords: seoData.MetaKeywords,
+//     robots: {
+//       index: !!seoData.IsIndex,
+//       follow: !!seoData.IsFollow,
+//     },
+//     other: {
+//       "meta-tags": seoData.MetaTags,
+//       breadcrumb: seoData.BreadCrumb,
+//     },
+//   };
+// }
