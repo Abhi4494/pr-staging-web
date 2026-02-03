@@ -1,9 +1,7 @@
 import PriceTrendContainer from "@/components/ui/sections/price-trend-center/PriceTrendContainer";
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
-import { fetchSeoData } from "@/lib/seo-data/api";
 import { UrlParams } from "@/types";
-// import { loadProducts } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -11,16 +9,14 @@ import { cache } from "react";
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
-  const apiBody = {
-    slug: `price-trend-center/${slug}`,
-  };
-
-  const response = await fetchSeoData(apiBody);
-
+  const response = await pageData({
+    body: {
+      url: slug,
+    },
+  });
   if (response === null) return;
-  if (response.statusCode !== 200) return;
 
-  const seoData = response.data;
+  const { seoData } = response;
 
   if (seoData === undefined) return;
 
@@ -78,6 +74,17 @@ const pageData = cache(async (args: API_Req_Params) => {
       BreadCrumb: breadcrumb,
     } = industryResponse.data as API_Category;
 
+    const {
+      PriceMetaTitle: MetaTitle,
+      PriceMetaDescription: MetaDescription,
+      PriceIsFollow: IsFollow,
+      PriceIsIndex: IsIndex,
+      PriceMetaKeywords: MetaKeywords,
+      PriceCanonicalUrl: CanonicalUrl,
+      PriceBreadCrumb: BreadCrumb,
+      PriceMetaTags: MetaTags,
+    } = industryResponse.data as API_Category;
+
     const body = {
       product_type: "price-trend",
       category_id: String(CategoryId),
@@ -101,6 +108,16 @@ const pageData = cache(async (args: API_Req_Params) => {
       ok: true,
       package: { name, image, description, breadcrumb },
       body,
+      seoData: {
+        MetaTitle,
+        MetaDescription,
+        IsFollow,
+        IsIndex,
+        MetaKeywords,
+        CanonicalUrl,
+        BreadCrumb,
+        MetaTags,
+      },
       // productsData: isPriceTrendProductErrorCase
       //   ? []
       //   : priceTrendProductResponse.products,

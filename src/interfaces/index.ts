@@ -82,7 +82,7 @@ export interface NewsArticle {
   CardImage: string; // URL to the image for the card (string type)
   BannerImage: string; // URL to the banner image (string type)
   PublishedDate: string; // The date the article was published (string type)
-  categoryName?:string // The Category to which news belong
+  categoryName?: string; // The Category to which news belong
 }
 
 export interface Category {
@@ -264,6 +264,30 @@ export interface API_Category {
   production_cost_report: ProductionCostReport[];
   category_report: CategoryReport[];
   forecasting_report: ForecastingReport[];
+  PriceIsFollow: boolean;
+  PriceIsIndex: boolean;
+  PriceMetaTitle: string | null;
+  PriceMetaKeywords: string | null;
+  PriceCanonicalUrl: string | null;
+  PriceBreadCrumb: string | null;
+  PriceMetaDescription: string | null;
+  PriceMetaTags: string | null;
+  MfgIsFollow: boolean;
+  MfgIsIndex: boolean;
+  MfgMetaTitle: string | null;
+  MfgMetaKeywords: string | null;
+  MfgCanonicalUrl: string | null;
+  MfgBreadCrumb: string | null;
+  MfgMetaDescription: string | null;
+  MfgMetaTags: string | null;
+  PcrIsFollow: boolean;
+  PcrIsIndex: boolean;
+  PcrMetaTitle: string | null;
+  PcrMetaKeywords: string | null;
+  PcrCanonicalUrl: string | null;
+  PcrBreadCrumb: string | null;
+  PcrMetaDescription: string | null;
+  PcrMetaTags: string | null;
 }
 
 export interface SubCategory {

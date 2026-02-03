@@ -1,8 +1,6 @@
 import PCRReportContainer from "@/components/ui/sections/pcr-center/PCRReportContainer";
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
-// import { fetchPCRReportsList } from "@/lib/pcr/api";
-import { fetchSeoData } from "@/lib/seo-data/api";
 import { UrlParams } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
@@ -11,16 +9,16 @@ import { cache } from "react";
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
-  const apiBody = {
-    slug: `pcr-center/${slug}`,
-  };
-
-  const response = await fetchSeoData(apiBody);
+  // const response = await fetchSeoData(apiBody);
+  const response = await pageData({
+    body: {
+      url: slug,
+    },
+  });
 
   if (response === null) return;
-  if (response.statusCode !== 200) return;
 
-  const seoData = response.data;
+  const { seoData } = response;
 
   if (seoData === undefined) return;
 
@@ -78,6 +76,17 @@ const pageData = cache(async (args: API_Req_Params) => {
       BreadCrumb: breadcrumb,
     } = industryResponse.data as API_Category;
 
+    const {
+      PcrMetaTitle: MetaTitle,
+      PcrMetaDescription: MetaDescription,
+      PcrIsFollow: IsFollow,
+      PcrIsIndex: IsIndex,
+      PcrMetaKeywords: MetaKeywords,
+      PcrCanonicalUrl: CanonicalUrl,
+      PcrBreadCrumb: BreadCrumb,
+      PcrMetaTags: MetaTags,
+    } = industryResponse.data as API_Category;
+
     const body = {
       category_id: String(CategoryId),
       search_text: "",
@@ -100,6 +109,16 @@ const pageData = cache(async (args: API_Req_Params) => {
       ok: true,
       package: { name, image, description, breadcrumb },
       body,
+      seoData: {
+        MetaTitle,
+        MetaDescription,
+        IsFollow,
+        IsIndex,
+        MetaKeywords,
+        CanonicalUrl,
+        BreadCrumb,
+        MetaTags,
+      },
       // reportsData: isPCRReportsErrorCase ? [] : pcrReportsResponse.data,
     };
   } catch (err) {
