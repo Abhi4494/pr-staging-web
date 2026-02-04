@@ -155,14 +155,14 @@ function PR_Header(props: Props) {
     {
       label: "Solutions",
       menuItems: [
-        {
-          label: "Manufacturing Plant Project Report",
-          link: "mcr",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
+        // {
+        //   label: "Manufacturing Plant Project Report",
+        //   link: "mcr",
+        //   onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+        //     e.preventDefault();
+        //     console.log("clicked");
+        //   },
+        // },
       ],
     },
   ];

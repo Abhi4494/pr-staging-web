@@ -1,5 +1,6 @@
 "use client";
 
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
@@ -51,7 +52,7 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
       }}
     >
       <button className="nav-item-btn xl:mb-0 mb-2">{label}</button>
-      {true && (
+      {isArrayValidAndNotEmpty(menuItems) && (
         <ul
           className={`bg-white nav-item-menu transition-all duration-400 ${
             open ? "desk-sm:h-[100%] py-2" : "h-0 py-0 overflow-hidden"
