@@ -1,67 +1,14 @@
+"use client";
 import SearchSection from "@/components/ui/sections/mcr/SearchSection";
 import CaseStudy from "@/components/ui/sections/mcr/CaseStudy";
 import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
 import MCRBanner from "@/components/ui/sections/mcr/Banner";
-// import KeyFeatures from "@/components/ui/sections/mcr/KeyFeatures";
 import WhyProcurement from "@/components/ui/sections/mcr/WhyProcurement";
 import ReportInclusionsCarousel from "@/components/ui/sections/mcr/ReportInclusionsCarousel";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
-import { fetchSeoData } from "@/lib/seo-data/api";
-import { seoImage, seoImageObj } from "@/utils/helpers";
 import { usePageH1Text } from "@/hooks/usePageH1Text";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
-export async function generateMetadata() {
-  const apiBody = {
-    slug: "manufacturing-plant-project-report",
-  };
-
-  const response = await fetchSeoData(apiBody);
-
-  if (response === null) return;
-  if (response.statusCode !== 200) return;
-
-  const seoData = response.data;
-
-  if (seoData === undefined) return;
-
-  return {
-    title: seoData.MetaTitle || "Procurement Resource",
-    description: seoData.MetaDescription,
-    alternates: {
-      canonical: seoData.CanonicalUrl,
-    },
-    keywords: seoData.MetaKeywords,
-    robots: {
-      index: !!seoData.IsIndex,
-      follow: !!seoData.IsFollow,
-    },
-    other: {
-      "meta-tags": seoData.MetaTags,
-      breadcrumb: seoData.BreadCrumb,
-    },
-    openGraph: {
-      title: seoData.MetaTitle || "Procurement Resource",
-      description: seoData.MetaDescription,
-      url: seoData.CanonicalUrl,
-      siteName: "Procurement Resource",
-      type: "website",
-      images: [seoImageObj],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: seoData.MetaTitle || "Procurement Resource",
-      description: seoData.MetaDescription,
-      images: [seoImage],
-      site: "@cliqtax",
-    },
-  };
-}
-
 function MCRHomePage() {
-
   const apiBody = {
     slug: "manufacturing-plant-project-report",
   };
