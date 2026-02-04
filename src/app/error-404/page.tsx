@@ -3,9 +3,6 @@ import React from "react";
 import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
 import { fetchSeoData } from "@/lib/seo-data/api";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
 const ErrorSec = () => {
   return (
     <>
