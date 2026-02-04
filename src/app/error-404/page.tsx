@@ -2,6 +2,10 @@
 import React from "react";
 import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
 import { fetchSeoData } from "@/lib/seo-data/api";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 const ErrorSec = () => {
   return (
     <>
@@ -14,7 +18,7 @@ export default ErrorSec;
 
 export async function generateMetadata() {
   const apiBody = {
-    page_name: "PageNotFound",
+    slug: "pagenotfound",
   };
 
   const response = await fetchSeoData(apiBody);

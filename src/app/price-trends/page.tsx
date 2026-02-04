@@ -16,6 +16,9 @@ import RequestADemo from "@/components/ui/sections/price-trends/RequestADemo";
 import { fetchSeoData } from "@/lib/seo-data/api";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata() {
   const apiBody = {
     slug: "price-trends",

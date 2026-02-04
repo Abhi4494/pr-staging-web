@@ -12,6 +12,9 @@ import UseCases from "@/components/ui/sections/sourcing-compass/UseCases";
 import { fetchSeoData } from "@/lib/seo-data/api";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata() {
   const apiBody = {
     slug: "sourcing-compass",

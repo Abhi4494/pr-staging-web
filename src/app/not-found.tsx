@@ -15,7 +15,7 @@ export default NotFound;
 
 export async function generateMetadata() {
   const apiBody = {
-    page_name: "PageNotFound",
+    slug: "pagenotfound",
   };
 
   const response = await fetchSeoData(apiBody);

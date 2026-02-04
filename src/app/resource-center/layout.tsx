@@ -6,9 +6,12 @@ interface Props {
   children: Children;
 }
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata() {
   const apiBody = {
-    page_name: "ResourceCenter",
+    slug: "resource-center",
   };
 
   const response = await fetchSeoData(apiBody);

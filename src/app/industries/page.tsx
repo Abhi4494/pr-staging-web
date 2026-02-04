@@ -8,9 +8,13 @@ import { seoImage, seoImageObj } from "@/utils/helpers";
 // import { notFound } from "next/navigation";
 import React from "react";
 
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata() {
   const apiBody = {
-    page_name: "AllIndustries",
+    slug: "industries",
   };
 
   const response = await fetchSeoData(apiBody);

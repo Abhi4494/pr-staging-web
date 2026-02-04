@@ -6,6 +6,9 @@ import { seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 const pageData = cache(async (args: API_Req_Params) => {
   try {
     const response = await fetchCategoryDetails(args);

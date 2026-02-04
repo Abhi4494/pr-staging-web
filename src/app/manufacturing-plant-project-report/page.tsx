@@ -9,6 +9,9 @@ import MethodologySection from "@/components/ui/sections/pcr/MethodologySection"
 import { fetchSeoData } from "@/lib/seo-data/api";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata() {
   const apiBody = {
     slug: "manufacturing-plant-project-report",

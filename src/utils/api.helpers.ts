@@ -198,7 +198,7 @@ export async function generatePageMetaData(pageSlug: string, body?: ApiBody) {
 
 export async function generate404Metadata() {
   const apiBody = {
-    page_name: "PageNotFound",
+    slug: "pagenotfound",
   };
 
   const response = await fetchSeoData(apiBody);

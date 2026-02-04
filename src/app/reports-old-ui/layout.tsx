@@ -8,7 +8,7 @@ interface Props {
 
 export async function generateMetadata() {
   const apiBody = {
-    page_name: "AllMRRReport",
+    slug: "reports",
   };
 
   const response = await fetchSeoData(apiBody);

@@ -3,6 +3,9 @@ import { fetchSeoData } from "@/lib/seo-data/api";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 import React from "react";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 const PressRelease = async () => {
   return (
     <div className="bg-gray-1">
@@ -15,7 +18,7 @@ export default PressRelease;
 
 export async function generateMetadata() {
   const apiBody = {
-    page_name: "AllPressRelease",
+    slug: "pressreleases",
   };
 
   const response = await fetchSeoData(apiBody);

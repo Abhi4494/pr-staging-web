@@ -4,9 +4,12 @@ import { fetchSeoData } from "@/lib/seo-data/api";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 import React from "react";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateMetadata() {
   const apiBody = {
-    page_name: "ContactUs",
+    slug: "contact-us",
   };
 
   const response = await fetchSeoData(apiBody);
