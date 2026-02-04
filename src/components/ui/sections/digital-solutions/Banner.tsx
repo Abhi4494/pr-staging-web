@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import { usePageH1Text } from "@/hooks/usePageH1Text";
