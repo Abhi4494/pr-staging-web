@@ -4,10 +4,11 @@ import { Search, ArrowRight } from "lucide-react";
 import { useSearch } from "../../common/new_context_providers/SearchContext";
 
 type Props = {
-    handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
-}
+  handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  h1Text?: string;
+};
 
-const Banner = (props:Props) => {
+const Banner = (props: Props) => {
   const { searchTerm, handleEventSearchChange } = useSearch();
 
   return (
@@ -15,7 +16,9 @@ const Banner = (props:Props) => {
       <div className="eo-banner-main bg-top-center bg-cover  bg-no-repeat">
         <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
           <div>
-            <h1 className="stn-h1">Explore Opportunities</h1>
+            <h1 className="stn-h1">
+              {props.h1Text || "Explore Opportunities"}
+            </h1>
             {/* <p className="max-w-2xl leading-7 my-3 md:my-4">
                             Join us to unlock opportunities&#33; Start or advance your career with our team&#39;s support, resources, and guidance. Make an impact and let&#39;s grow together&#33;
 
@@ -42,7 +45,10 @@ const Banner = (props:Props) => {
         </div>
         {/* Search Section */}
         <div className="bg-[#0d0436] w-full px-2 sm:px-8 py-6  flex flex-col items-center">
-          <form className="w-full  flex flex-col md:flex-row items-stretch gap-4" onSubmit={props.handleSubmit}>
+          <form
+            className="w-full  flex flex-col md:flex-row items-stretch gap-4"
+            onSubmit={props.handleSubmit}
+          >
             <div className="relative flex-1">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-black-1">
                 <Search size={18} />

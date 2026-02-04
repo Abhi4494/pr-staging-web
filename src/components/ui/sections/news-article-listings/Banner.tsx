@@ -24,10 +24,12 @@ type Props = {
   setCategories?: Dispatch<SetStateAction<Industry[] | undefined>>;
   activeCategory?: Industry;
   setActiveCategory?: Dispatch<SetStateAction<Industry | undefined>>;
+  h1Text?: string;
 };
 
 const Banner = (props: Props) => {
-  const { categories, setCategories, setActiveCategory, newsListRef } = props;
+  const { h1Text, categories, setCategories, setActiveCategory, newsListRef } =
+    props;
   const { searchTerm, handleEventSearchChange } = useSearch();
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
   const swiperRef = useRef<SwiperRef | null>(null);
@@ -59,7 +61,7 @@ const Banner = (props: Props) => {
       <section className="w-full md:absolute news-banner-main bg-top-center bg-cover bg-no-repeat md:min-h-[400px] lg:min-h-[412px] xl:min-h-[500px] stn-pad-x py-[25px] md:py-[50px] space-y text-white">
         <div className=" mb-4">
           <div className="flex  flex-col md:flex-row justify-between items-center">
-            <h1 className="stn-h1">News and Articles</h1>
+            <h1 className="stn-h1">{h1Text || "News and Articles"}</h1>
 
             <div className="flex justify-center md:justify-normal rounded-xl p-1 lg:max-w-lg bg-black/10">
               <input

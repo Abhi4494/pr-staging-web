@@ -2,17 +2,18 @@ import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import { ChevronRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { H1Text } from "@/interfaces";
 
 const linkHref = "/explore-opportunities";
 const linkLabel = "Search Jobs";
 
-const Banner = () => {
+const Banner = ({ h1Text = "Discover Your Potential" }: H1Text) => {
   return (
     <section className="mb-0 ">
       <div className="career-banner-main bg-top-center bg-cover relative bg-no-repeat">
         <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
           <div>
-            <h1 className="stn-h1">Discover Your Potential</h1>
+            <h1 className="stn-h1">{h1Text}</h1>
             <p className="max-w-2xl leading-7 my-3 md:my-4">
               Join us to unlock opportunities&#33; Start or advance your career
               with our team&#39;s support, resources, and guidance. Make an

@@ -1,6 +1,7 @@
+import { H1Text } from "@/interfaces";
 import Banner from "../../common/CustomBanner";
 
-function PriceTrendCoverageBanner() {
+function PriceTrendCoverageBanner({ h1Text = "Price Trend Coverage" }: H1Text) {
   const breadcrumbsList = [
     { name: "Home", href: "/", isCurrent: false },
     { name: "Resource Center", isCurrent: true },
@@ -10,7 +11,7 @@ function PriceTrendCoverageBanner() {
     <>
       <Banner
         defaultPadding={false}
-        h1text="Price Trend Coverage"
+        h1text={h1Text || "Price Trend Coverage"}
         headClassName="mb-0"
         breadcrumbsList={breadcrumbsList}
         containerClassName="py-[25px]"

@@ -1,6 +1,14 @@
+"use client";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 
 function ProcureBanner() {
+  const apiBody = {
+    slug: "procure-360",
+  };
+  const defaultH1Text = "Procure 360";
+
+  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
   return (
     <>
       <section
@@ -8,7 +16,9 @@ function ProcureBanner() {
       >
         <div className="stn-pad-x py-[25px] md:pt-[50px] md:pb-[80px]">
           <div className="w-full lg:w-1/2">
-            <h1 className="stn-h1 text-white mb-3">Procure 360</h1>
+            <h1 className="stn-h1 text-white mb-3">
+              {h1Text || "Procure 360"}
+            </h1>
             <p className="text-gray-5 mb-2">
               See Your Trade Data Like Never Before
             </p>

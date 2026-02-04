@@ -9,6 +9,7 @@ import { CommodityCompassData } from "./PageData";
 // import { ChevronUp } from "lucide-react";
 import Icon from "@/components/svgs";
 import CommodityNewsletter from "./CommodityNewsletter";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 
 function PageContainer() {
   const {
@@ -18,10 +19,19 @@ function PageContainer() {
     marketWeServeData,
   } = CommodityCompassData;
 
+  const apiBody = {
+    slug: "commodity-compass",
+  };
+
+  const defaultH1Text = bannerData.h1text;
+
+  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+
+  const newBannerData = { ...bannerData, h1text: h1Text || bannerData.h1text };
 
   return (
     <>
-      <Banner {...bannerData} />
+      <Banner {...newBannerData} />
       <div className="stn-pad-x hidden">
         <SwiperCarousel
           spaceBetween={30}

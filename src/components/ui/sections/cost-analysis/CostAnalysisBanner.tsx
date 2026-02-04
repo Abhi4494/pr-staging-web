@@ -1,6 +1,7 @@
+import { H1Text } from "@/interfaces";
 import Banner from "../../common/CustomBanner";
 
-function CostAnalysisBanner() {
+function CostAnalysisBanner({ h1Text }: H1Text) {
   const breadcrumbs = [
     {
       name: "home",
@@ -17,7 +18,7 @@ function CostAnalysisBanner() {
     <>
       <Banner
         sectionClassName={"pr-gradient-1 text-white mb-0"}
-        h1text="Cost Analysis"
+        h1text={h1Text || "Cost Analysis"}
         breadcrumbsList={breadcrumbs}
         defaultPadding={false}
         containerClassName="py-[25px]"

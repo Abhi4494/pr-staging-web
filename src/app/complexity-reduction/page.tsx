@@ -10,6 +10,7 @@ import OurMethodologyComp from "@/components/ui/sections/complexity-reduction/Ou
 // import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
 import ComplexityFaq from "@/components/ui/sections/complexity-reduction/ComplexityFaq";
 import StaticTestimonial from "@/components/ui/common/testimonials/StaticTestimonials";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 
 const contentData = {
   title: "Case Studies",
@@ -98,9 +99,17 @@ const testimonials = [
 ];
 
 const ComplexityReduction = () => {
+  const apiBody = {
+    slug: "complexity-reduction",
+  };
+
+  const defaultH1Text = "Complexity Reduction";
+
+  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+
   return (
     <div>
-      <Banner />
+      <Banner h1Text={h1Text || defaultH1Text} />
       <AboutToolSection />
       <TransformOperation />
       <ComplexityCarousel />

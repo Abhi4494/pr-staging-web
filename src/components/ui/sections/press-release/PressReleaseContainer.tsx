@@ -8,6 +8,7 @@ import { PressRelease } from "@/interfaces";
 import { REF, SetState } from "@/types";
 import CustomPagination from "../../common/CustomPagination";
 import FilterButtons from "./FilterButtons";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 
 type PressReleasesProps = {
   isLoading: boolean;
@@ -74,6 +75,15 @@ function PressReleaseContainer() {
     setTotalPages,
   });
 
+  // pressreleases
+      const apiBody = {
+        slug: "pressreleases",
+      };
+    
+      const defaultH1Text = "Press Release";
+    
+      const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+
   return (
     <>
       <PressReleaseProvider
@@ -93,7 +103,7 @@ function PressReleaseContainer() {
           setActiveFilter,
         }}
       >
-        <Banner />
+        <Banner h1Text={h1Text || defaultH1Text} />
         <FilterButtons />
         <PrCards />
         {totalPages !== 0 && (

@@ -16,6 +16,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import Link from "next/link";
 import LoaderV3 from "../../common/loader/LoaderV3";
 import Button from "../../common/Button";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 // import Loader from "../../common/Loader";  // Assuming you have a Loader component
 
 const anchorTitles = [
@@ -195,7 +196,9 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
               ...data,
               id: data.ProductID,
               name: data.Name,
-              Url: data.Url.includes('-price-trends') ? data.Url :  data.Url + '-price-trends' ,
+              Url: data.Url.includes("-price-trends")
+                ? data.Url
+                : data.Url + "-price-trends",
             })),
             prefix: "resource-center",
           },
@@ -243,6 +246,14 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
   const removedResults = ["PCR Products", "News Letters"];
   const grid = Math.abs(Number(searchResults?.length) - removedResults.length);
 
+  const apiBody = {
+    slug: "websearch",
+  };
+
+  const defaultH1Text = "Procurement Resource Search Tools";
+
+  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+
   return (
     <section className="absolute h-full top-0 left-0 w-full z-9999 bg-white flex stn-pad-x">
       <div className="w-full mt-10">
@@ -255,7 +266,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
         </button>
         <div className="flex flex-col items-center mb-6">
           <h1 className="text-[25px] md:text-3xl lg:text-5xl text-center mb-2">
-            Procurement Resource Search Tools
+            {h1Text || "Procurement Resource Search Tools"}
           </h1>
           <p className="text-gray-600 text-center md:text-xl mb-2 md:mb-5">
             Search for an Industrial Product and Check Procurement Resource
@@ -293,7 +304,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
         ) : (
           <div
             className={`mx-auto grid grid-cols-1 sm:grid-cols-${Math.floor(
-              grid / 2
+              grid / 2,
             )} md:grid-cols-${Math.ceil(grid / 2)} xl:grid-cols-${grid} gap-6`}
           >
             {loading ? (
@@ -310,7 +321,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
               searchResults.some(
                 (result) =>
                   !removedResults.includes(result.title) &&
-                  result.data.length > 0
+                  result.data.length > 0,
               ) ? (
               searchResults.map((result) => (
                 <div

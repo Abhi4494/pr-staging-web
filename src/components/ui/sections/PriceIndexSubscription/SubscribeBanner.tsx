@@ -3,15 +3,16 @@
 import BreadCrumb, { BreadCrumbs } from "@/components/ui/common/BreadCrumbs";
 import React from "react";
 import { usePriceIndexSubscribe } from "./SubscribeContainer";
+import { H1Text } from "@/interfaces";
 
-const SubscribeBanner = () => {
+const SubscribeBanner = ({ h1Text = "Product" }: H1Text) => {
   const { breadcrumb } = usePriceIndexSubscribe();
 
   return (
     <section className="mb-0">
       <div className="stn-pad-x pr-gradient-1 py-[25px]">
         <div>
-          <h1 className="stn-h1 text-white">Product</h1>
+          <h1 className="stn-h1 text-white">{h1Text || "Product"}</h1>
           <BreadCrumbs>
             <BreadCrumb
               name="Home"

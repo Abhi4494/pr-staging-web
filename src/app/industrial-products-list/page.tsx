@@ -10,6 +10,7 @@ import { useEffect, useRef, useState } from "react";
 // import { fetchPostProducts } from "@/lib/common/api";
 import { useInView } from "react-intersection-observer";
 import { loadPostProducts } from "@/utils/api.helpers";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 
 type Product = {
   id: number;
@@ -109,7 +110,7 @@ function IndustrialProductsList() {
 
     // de-dupe by id in case the same page gets fetched twice
     const uniqueProducts = products.filter(
-      (p: { id: number }) => !seenIdsRef.current.has(p.id)
+      (p: { id: number }) => !seenIdsRef.current.has(p.id),
     );
     uniqueProducts.forEach((p: { id: number }) => seenIdsRef.current.add(p.id));
 
@@ -161,9 +162,19 @@ function IndustrialProductsList() {
     }
   }, [inView]);
 
+  // industrial-products-list
+  // Our Production Cost Report Catalogue
+  const apiBody = {
+    slug: "ndustrial-products-list",
+  };
+
+  const defaultH1Text = "Our Production Cost Report Catalogue";
+
+  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+
   return (
     <div className="bg-gray-1 space-y-[20px] mb-[50px]">
-      <BannerSection />
+      <BannerSection h1Text={h1Text} />
       <SearchProductSection
         searchItem={searchItem}
         setSearchItem={setSearchItem}
@@ -179,7 +190,8 @@ function IndustrialProductsList() {
       >
         {" "}
         <p>
-          Find detailed production cost and feasibility reports for the listed products, and for unlisted products, our team can assist on request.
+          Find detailed production cost and feasibility reports for the listed
+          products, and for unlisted products, our team can assist on request.
           <Link href={"#"} className="pl-2 text-blue-1 font-bold">
             Contact Us
           </Link>

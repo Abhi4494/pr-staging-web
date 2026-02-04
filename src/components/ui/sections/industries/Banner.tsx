@@ -1,7 +1,9 @@
+"use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import Counter from "../../common/Counter";
 import { API_COUNTER_TYPE } from "@/types";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 
 type Props = {
   counterValues: API_COUNTER_TYPE;
@@ -41,11 +43,20 @@ const Banner = (props: Props) => {
       },
     ];
   }
+
+      const apiBody = {
+        slug: "industries",
+      };
+    
+      const defaultH1Text = "Industries We Cater To";
+    
+      const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+
   return (
     <section className="mb-0 indus-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
         <div>
-          <h1 className="stn-h1">Industries We Cater To</h1>
+          <h1 className="stn-h1">{h1Text || "Industries We Cater To"}</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
             With over 1,000 industrial products in our database, you&apos;ll find
             detailed cost analyses tailored to your specific business needs.

@@ -17,6 +17,7 @@ import { MCR_Report_Type } from "@/types";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import { handleScrollIntoView } from "@/utils/helpers";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 
 //Constants
 const DEFAULT_PAGE_SIZE = 12;
@@ -48,7 +49,7 @@ function MCRReports() {
       currentPage: number,
       pageSize: number,
       industry: number | null,
-      search?: string
+      search?: string,
     ) => {
       setLoading(true);
 
@@ -100,7 +101,7 @@ function MCRReports() {
                 summary: d.ShortDescription,
               },
             };
-          }
+          },
         );
 
         setMcrReports(convertDataToMCRReportTypeData);
@@ -121,13 +122,13 @@ function MCRReports() {
         setLoading(false);
       }
     },
-    300
+    300,
   );
 
   const handleIndustryFilter = async (
     id: number,
     name: string,
-    isActive: boolean
+    isActive: boolean,
   ) => {
     setLoading(true);
     // setPage(1); // Reset to page 1
@@ -135,7 +136,7 @@ function MCRReports() {
       prev.map((industry) => ({
         ...industry,
         isActive: industry.id === id ? isActive : false,
-      }))
+      })),
     );
 
     setActiveIndustry(isActive ? id : null);
@@ -156,10 +157,17 @@ function MCRReports() {
     fetchProductList(page, pageSize, activeIndustry, searchTerm);
   }, [page, pageSize, activeIndustry, searchTerm, fetchProductList]);
 
+  const apiBody = {
+    slug: "reports",
+  };
+  const defaultH1Text = "Reports";
+
+  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+
   return (
     <>
       <div className="">
-        <MCRReportsBanner />
+        <MCRReportsBanner h1Text={h1Text || defaultH1Text} />
         <SearchSection
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}

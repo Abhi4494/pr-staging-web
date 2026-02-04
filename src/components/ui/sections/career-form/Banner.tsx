@@ -1,13 +1,14 @@
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
+import { H1Text } from "@/interfaces";
 
-const Banner = () => {
+const Banner = ({ h1Text = "Fill The Form" }: H1Text) => {
   return (
     <section className="mb-0 relative">
       <div className="eo-banner-main-form bg-top-center bg-cover  bg-no-repeat">
         <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
           <div>
-            <h1 className="stn-h1">Fill The Form</h1>
+            <h1 className="stn-h1">{h1Text}</h1>
             {/* <p className="max-w-2xl leading-7 my-3 md:my-4">
                             Join us to unlock opportunities&#33; Start or advance your career with our team&#39;s support, resources, and guidance. Make an impact and let&#39;s grow together&#33;
 

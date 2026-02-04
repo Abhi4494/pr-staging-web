@@ -1,6 +1,7 @@
+import { H1Text } from "@/interfaces";
 import Banner from "../../common/CustomBanner";
 
-function MCRReportsBanner() {
+function MCRReportsBanner({ h1Text }: H1Text) {
   const breadcrumbsList = [
     { name: "Home", href: "/", isCurrent: false },
     { name: "Reports", isCurrent: true },
@@ -10,7 +11,7 @@ function MCRReportsBanner() {
     <>
       <Banner
         defaultPadding={false}
-        h1text="Reports"
+        h1text={h1Text || "Reports"}
         breadcrumbsList={breadcrumbsList}
         containerClassName="py-[25px]"
       ></Banner>

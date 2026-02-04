@@ -21,6 +21,7 @@ import { PCR_API_PRODUCT_TYPE } from "@/types";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
 import { handleScrollIntoView } from "@/utils/helpers";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 // import { fetchProducts } from "@/lib/pcr/api";
 
 // Constants
@@ -54,7 +55,7 @@ export default function IndustrialProductsCovered() {
       currentPage: number,
       pageSize: number,
       industry?: number | null,
-      search?: string
+      search?: string,
     ) => {
       setLoading(true);
 
@@ -80,7 +81,7 @@ export default function IndustrialProductsCovered() {
               category_id: industry ?? "",
               search_text: search,
             }),
-          }
+          },
         );
 
         if (!res.ok) throw new Error(`Failed to fetch products: ${res.status}`);
@@ -89,7 +90,7 @@ export default function IndustrialProductsCovered() {
         const convertDataToProductTypeData = data
           .sort(
             (a: PCR_API_PRODUCT_TYPE, b: PCR_API_PRODUCT_TYPE) =>
-              a.pcr_report_list.length - b.pcr_report_list.length
+              a.pcr_report_list.length - b.pcr_report_list.length,
           )
           .map((d: PCR_API_PRODUCT_TYPE) => ({
             id: d.ProductID,
@@ -110,13 +111,13 @@ export default function IndustrialProductsCovered() {
         setLoading(false);
       }
     },
-    300
+    300,
   );
 
   const handleIndustryFilter = async (
     id: number,
     name: string,
-    isActive: boolean
+    isActive: boolean,
   ) => {
     setLoading(true);
     setPage(1); // Reset to page 1
@@ -124,7 +125,7 @@ export default function IndustrialProductsCovered() {
       prev.map((industry) => ({
         ...industry,
         isActive: industry.id === id ? isActive : false,
-      }))
+      })),
     );
 
     setActiveIndustry(isActive ? id : null);
@@ -143,7 +144,7 @@ export default function IndustrialProductsCovered() {
         setIsIndustryLoading(false);
         setIndustryList(res);
         setActiveIndustry(
-          res.find((r: { isActive: boolean }) => r.isActive)?.id || null
+          res.find((r: { isActive: boolean }) => r.isActive)?.id || null,
         );
       })
       .catch((err) => {
@@ -162,10 +163,16 @@ export default function IndustrialProductsCovered() {
     fetchProductList(page, pageSize, activeIndustry, searchTerm);
   }, [page, pageSize, activeIndustry, searchTerm, fetchProductList]);
 
+  const apiBody = {
+    slug: "products/industrial-products-covered",
+  };
+  const defaultH1Text = "Industrial Products Covered";
+
+  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
   return (
     <div className="bg-gray-1 space-y-[50px]">
       <SearchTermContext.Provider value={{ searchTerm, setSearchTerm }}>
-        <Banner />
+        <Banner h1Text={h1Text || defaultH1Text} />
         <Coverage />
 
         <div className="mb-0">

@@ -11,6 +11,7 @@ import CostDashboard from "@/components/ui/sections/cost-model/CostDashboard";
 // import HighCards from "@/components/ui/sections/cost-model/HighCards";
 import OperationDash from "@/components/ui/sections/cost-model/OperationDash";
 import OurMethodologyCost from "@/components/ui/sections/cost-model/OurMethodologyCost";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 import React from "react";
 
 const contentData = {
@@ -164,9 +165,18 @@ const steps = [
 ];
 
 const CostModel = () => {
+
+    const apiBody = {
+      slug: "cost-model",
+    };
+  
+    const defaultH1Text = "Digital Cost Models";
+  
+    const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+
   return (
     <div>
-      <Banner />
+      <Banner h1Text={h1Text || defaultH1Text} />
       <AboutOurTool />
       {/* <HighCards /> */}
       <OperationDash />

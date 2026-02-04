@@ -4,6 +4,7 @@ import PartofourTeam from "@/components/ui/sections/career/PartofourTeam";
 import Contact from "@/components/ui/sections/contact-us/Contact";
 import Banner from "@/components/ui/sections/explore-opportunities/Banner";
 import Jobfilter from "@/components/ui/sections/explore-opportunities/Jobfilter";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 import { handleScrollIntoView } from "@/utils/helpers";
 import React from "react";
 
@@ -16,30 +17,36 @@ export type Job = {
   href: string;
 };
 
-
 const ExploreOpportunities = () => {
   const jobCardsRef = React.useRef<HTMLDivElement | null>(null);
   // const [jobList, setJobList] = React.useState();
-  
+
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     handleScrollIntoView<HTMLDivElement>(
       jobCardsRef,
       "start",
       "smooth",
-      "start"
+      "start",
     );
   }
-  
+
+  const apiBody = {
+    slug: "explore-opportunities",
+  };
+
+  const defaultH1Text = "Explore Opportunities";
+
+  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
   return (
     <>
       <SearchProvider>
         <div>
-          <Banner handleSubmit={handleSubmit} />
+          <Banner h1Text={h1Text || defaultH1Text} handleSubmit={handleSubmit} />
           <Jobfilter
             // jobs={jobs}
             ref={jobCardsRef}
-            />
+          />
           <PartofourTeam />
           <Contact />
         </div>
@@ -106,4 +113,3 @@ export default ExploreOpportunities;
 //     href: "/jobs/pricing-analyst",
 //   },
 // ];
-

@@ -534,3 +534,7 @@ export interface HashTagBlogsDetail {
   ShortDescription: string;
   tag_articles: HashTagArticle[];
 }
+
+export interface H1Text {
+  h1Text?: string | null;
+}

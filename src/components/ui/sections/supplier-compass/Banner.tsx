@@ -1,12 +1,19 @@
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 
 const Banner = () => {
+  const apiBody = {
+    slug: "supplier-compass",
+  };
+  const defaultH1Text = "Supplier Compass";
+
+  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
   return (
     <section className="mb-0 supp-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
         <div>
-          <h1 className="stn-h1">Supplier Compass</h1>
+          <h1 className="stn-h1">{h1Text || "Supplier Compass"}</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
             Gain insights into suppliers by analysing performance, capacity,
             certifications, and risks. Optimize sourcing strategies and enhance

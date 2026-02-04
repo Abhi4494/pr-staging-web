@@ -1,12 +1,22 @@
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 
 const Banner = () => {
+
+    const apiBody = {
+      slug: "digital-solutions",
+    };
+  
+    const defaultH1Text = "Digital Solutions";
+  
+    const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+
   return (
     <section className="mb-0 dg-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
         <div>
-          <h1 className="stn-h1">Digital Solutions</h1>
+          <h1 className="stn-h1">{h1Text|| "Digital Solutions"}</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
             Our Digital Solutions convert complex procurement and cost
             intelligence into structured, usable digital formats. We build
