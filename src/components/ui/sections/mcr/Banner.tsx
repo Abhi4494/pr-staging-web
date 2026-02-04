@@ -3,6 +3,7 @@ import Counter from "../../common/Counter";
 import Banner from "@/components/ui/common/CustomBanner";
 import React from "react";
 import { fetchCounterValues } from "@/lib/common/api";
+import { pageH1Text } from "@/utils/api.helpers";
 
 type Props = {
   content?: {
@@ -15,7 +16,13 @@ type Props = {
 
 async function MCRBanner({ content, breadCrumbsList, stats }: Props) {
   if (false) console.log(stats);
-  const response = await fetchCounterValues();
+  const apiBody = {
+    slug: "manufacturing-plant-project-report",
+  };
+  const [response, h1Text] = await Promise.all([
+    fetchCounterValues(),
+    pageH1Text(apiBody),
+  ]);
 
   let modifiedStats: Record<string, string | number>[] = [];
   if (
@@ -48,7 +55,7 @@ async function MCRBanner({ content, breadCrumbsList, stats }: Props) {
     <>
       <Banner
         sectionClassName="mcr-banner-gradient lg:bg-[url(/mcr-images/banner.webp)] bg-no-repeat bg-cover text-white"
-        h1text={content?.h1}
+        h1text={h1Text || content?.h1}
         paraText={content?.para}
         breadcrumbsList={breadCrumbsList}
         paraclassName="text-gray-5"

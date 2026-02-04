@@ -1,4 +1,3 @@
-"use client";
 import SearchSection from "@/components/ui/sections/mcr/SearchSection";
 import CaseStudy from "@/components/ui/sections/mcr/CaseStudy";
 import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
@@ -6,16 +5,8 @@ import MCRBanner from "@/components/ui/sections/mcr/Banner";
 import WhyProcurement from "@/components/ui/sections/mcr/WhyProcurement";
 import ReportInclusionsCarousel from "@/components/ui/sections/mcr/ReportInclusionsCarousel";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
 
 function MCRHomePage() {
-  const apiBody = {
-    slug: "manufacturing-plant-project-report",
-  };
-
-  const defaultH1Text = "Manufacturing Plant Project Report";
-
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
 
   const breadcrumbs = [
     { name: "Home", href: "/", isCurrent: false },
@@ -25,7 +16,7 @@ function MCRHomePage() {
   const stats = ["Reports", "Customers", "Industries"];
 
   const bannerContent = {
-    h1: h1Text || "Manufacturing Plant Project Report",
+    h1: "Manufacturing Plant Project Report",
     para: "Gain access to detailed, research-backed plant project reports that outline complete process flows, capital costs, operating expenses, and financial outcomes to support informed project planning and investment decisions.",
   };
 
