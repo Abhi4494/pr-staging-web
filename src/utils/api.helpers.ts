@@ -246,6 +246,30 @@ export const pageSeoData = cache(
     }
   },
 );
+export const pageH1Text = async (
+  body: ApiBody,
+  params?: ApiParams,
+  signal?: AbortSignal,
+) => {
+  try {
+    const response = await fetchSeoData(body, params, signal);
+    const isErrorCase =
+      response === null ||
+      response?.statusCode !== 200 ||
+      !response?.data ||
+      response.data.page_name === null ||
+      response.data.page_name === undefined;
+
+    if (isErrorCase) {
+      return null;
+    }
+
+    return response.data.page_name;
+  } catch (err) {
+    console.log(err);
+    return null;
+  }
+};
 
 // export async function generatePageMetaDataViaAPi(
 //   // fn: (pageSlug) => Promise<unknown>,

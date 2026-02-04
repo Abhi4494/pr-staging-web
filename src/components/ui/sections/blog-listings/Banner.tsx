@@ -5,6 +5,7 @@ import Search from "../../common/Search";
 type Props = {
   searchTerm?: string;
   handleSearchChange?: (value: string) => void;
+  h1Text?: string;
 };
 
 function RightSection({ searchTerm, handleSearchChange }: Props) {
@@ -22,7 +23,7 @@ function RightSection({ searchTerm, handleSearchChange }: Props) {
   );
 }
 
-function BlogListingBanner({ searchTerm, handleSearchChange }: Props) {
+function BlogListingBanner({ searchTerm, handleSearchChange, h1Text="Blogs" }: Props) {
   const breadcrumbsList = [
     { name: "Home", href: "/", isCurrent: false },
     { name: "Blogs", isCurrent: true },
@@ -31,7 +32,7 @@ function BlogListingBanner({ searchTerm, handleSearchChange }: Props) {
   return (
     <>
       <Banner
-        h1text="Blogs"
+        h1text={h1Text}
         // paraText="A collection of well-structured articles offering deeper perspectives on commodities, production economics, supply-chain movements, and procurement strategy."
         defaultPadding={false}
         containerClassName="py-[25px]"

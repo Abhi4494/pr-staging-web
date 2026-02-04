@@ -7,6 +7,7 @@ import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import BlogListingBanner from "@/components/ui/sections/blog-listings/Banner";
 import LatestBlogCarousel from "@/components/ui/sections/blog-listings/BlogCarousel";
 import BlogList from "@/components/ui/sections/blog-listings/BlogList";
+import { usePageH1Text } from "@/hooks/usePageH1Text";
 import { fetchBlogsList } from "@/lib/blog-listings/api";
 import {
   convertDataToBlogList,
@@ -92,10 +93,19 @@ function BlogListing() {
     });
   }, []);
 
+  const apiBody = {
+    slug: "blogs",
+  };
+
+  const defaultH1Text = "Blogs";
+
+  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+
   return (
     <>
       <div>
         <BlogListingBanner
+          h1Text={h1Text || defaultH1Text}
           searchTerm={searchTerm}
           handleSearchChange={handleSearchChange}
         />

@@ -4,6 +4,7 @@ import Row from "../containers/Row";
 import Section from "../containers/Section";
 import { BreadCrumb, BreadCrumbs } from "./BreadCrumbs";
 import { CSSProperties } from "react";
+import { HeadingSkeleton } from "./loader/LoaderV8";
 
 type CustomBannerProps = {
   sectionClassName?: string; // Applies to the <section>
@@ -61,8 +62,10 @@ function Banner({
           className={`space-y-4 ${leftColClassName ?? ""}`}
           {...leftColProps}
         >
-          {h1text && (
+          {h1text ? (
             <h1 className={`stn-h1 ${headClassName ?? ""}`}>{h1text}</h1>
+          ) : (
+            <HeadingSkeleton bg="bg-white/10" className="mr-4" />
           )}
           {paraText && (
             <p className={`leading-8 ${paraclassName ?? ""}`}>{paraText}</p>
@@ -103,4 +106,3 @@ function Banner({
 }
 
 export default Banner;
-
