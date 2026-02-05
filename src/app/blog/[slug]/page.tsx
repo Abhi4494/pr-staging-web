@@ -28,12 +28,31 @@ import {
   seoImageObj,
   wrapTagWithContainer,
 } from "@/utils/helpers";
+import { cache } from "react";
+
+// ========================================
+// OPTIMIZATION 1: ISR Caching
+// Cache blog pages for 5 minutes (300 seconds)
+// ========================================
+export const revalidate = 300;
+
+// ========================================
+// OPTIMIZATION 2: React Cache for API Deduplication
+// Prevents duplicate API calls between generateMetadata and page component
+// ========================================
+const getBlogData = cache(async (slug: string) => {
+  return await fetchBlogDetails(slug);
+});
+
+const getTagsData = cache(async () => {
+  return await fetchTagsList({ tag_for: "Blog" });
+});
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
-  // const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
-  const response = await fetchBlogDetails(slug);
+  // Use cached function - shared with page component
+  const response = await getBlogData(slug);
 
   // const { price_trend_seo_data: seoData } = response.data;
   const seoData = response.data;
@@ -79,6 +98,36 @@ const DUMMYBLOGDETAIL = {
 
 const COMMENTS: Comment[] = [];
 
+// ========================================
+// OPTIMIZATION 5: Extracted Social Icons Component
+// Reduces code duplication and bundle size
+// ========================================
+const SOCIAL_ICONS = [
+  { src: "/blog-detail/facebook-logo.webp", alt: "facebook logo" },
+  { src: "/blog-detail/twitter-logo-2.webp", alt: "twitter logo" },
+  { src: "/blog-detail/linkedin-logo.webp", alt: "linkedin logo" },
+  { src: "/blog-detail/whatsapp-logo.webp", alt: "whatsapp logo" },
+] as const;
+
+function SocialIcons({ size = 24 }: { size?: number }) {
+  return (
+    <>
+      {SOCIAL_ICONS.map((icon, index) => (
+        <button key={index} className="w-full" aria-label={icon.alt}>
+          <Image
+            className={`w-${size === 24 ? 6 : 8} h-${size === 24 ? 6 : 8}`}
+            src={icon.src}
+            alt={icon.alt}
+            width={size}
+            height={size}
+            loading="lazy"
+          />
+        </button>
+      ))}
+    </>
+  );
+}
+
 function BLOGCONTENT({ content }: { content?: string }) {
   const contentWithTableContainer = wrapTagWithContainer(
     (!!content ? content : "") as string,
@@ -103,34 +152,33 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   // const [blogDetail, setBlogDetail] = React.useState(DUMMYBLOGDETAIL);
   const { slug } = await params;
 
+  // ========================================
+  // OPTIMIZATION 3: Parallel API Calls with Promise.allSettled
+  // Fetch blog data and tags simultaneously for faster loading
+  // ========================================
+  const results = await Promise.allSettled([
+    getBlogData(slug), // Uses cached function - no duplicate call!
+    getTagsData(),
+  ]);
+
+  // Process blog data
   let blogDetail: Blog | undefined = undefined;
-
-  const response = await fetchBlogDetails(slug);
-
+  const response = results[0].status === "fulfilled" ? results[0].value : null;
   if (response && response.statusCode === 200 && response.data) {
     blogDetail = response.data;
-    // Object.assign(blogDetail, response.data);
   }
 
-  const tagsResponse2 = await fetchTagsList({
-    tag_for: "Blog", // Blog or News
-  });
+  // Process tags data
+  const tagsResponse2 =
+    results[1].status === "fulfilled" ? results[1].value : null;
   const isTagResponseValid =
-    tagsResponse2.statusCode === 200 && tagsResponse2.data !== undefined;
+    tagsResponse2 &&
+    tagsResponse2.statusCode === 200 &&
+    tagsResponse2.data !== undefined;
 
   const tags =
     isTagResponseValid && isArrayValidAndNotEmpty(tagsResponse2.data)
-      ? // ? tagsResponse.data.map((d: Category) => {
-        //     return {
-        //       id: d.CategoryId,
-        //       name: d.CategoryName,
-        //       productCount: `${d.productCount}+ products`,
-        //       url: d.Url,
-        //       icon: d.CategoryIcon ? d.CategoryIcon : "",
-        //       alt: "No Image Avaialble",
-        //     };
-        //   })
-        tagsResponse2.data
+      ? tagsResponse2.data
       : null;
 
   const formattedDate = new Date(
@@ -163,15 +211,17 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
         <div className="stn-pad-x w-full relative z-11 mob-lg:mt-[25px]">
           <section className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
             <div className="col-span-full xl:col-span-8 lg:col-span-8 space-y-4 w-full h-max">
+              {/* OPTIMIZATION 4: Priority loading for hero image */}
               <ImageComp
                 // src={DUMMYBLOGDETAIL.mainImage}
                 src={blogDetail?.BannerImage || ""}
-                width={500}
-                height={500}
+                width={800}
+                height={450}
                 alt={blogDetail?.BannerAltTag || ""}
                 className="w-full h-auto object-cover rounded"
-                defaultClassName="w-full h-full " //max-h-[300px]
+                defaultClassName="w-full h-full" //max-h-[300px]
                 unoptimized={true}
+                priority={true}
               />
               <div className="flex  justify-between items-center">
                 <div className="flex flex-col md:flex-row gap-4 md:divide-x divide-gray-5 text-black-1">
@@ -194,42 +244,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                   </div>
                 </div>
                 <div className="flex flex-col md:flex-row gap-3">
-                  <button className="w-full">
-                    <Image
-                      className="w-6 h-6"
-                      src={"/blog-detail/facebook-logo.webp"}
-                      alt="facebook logo"
-                      width={500}
-                      height={500}
-                    />
-                  </button>
-                  <button className="w-full">
-                    <Image
-                      className="w-full h-full"
-                      src={"/blog-detail/twitter-logo-2.webp"}
-                      alt="twitter logo"
-                      width={500}
-                      height={500}
-                    />
-                  </button>
-                  <button className="w-full">
-                    <Image
-                      className="w-full h-full"
-                      src={"/blog-detail/linkedin-logo.webp"}
-                      alt="linkedin logo"
-                      width={500}
-                      height={500}
-                    />
-                  </button>
-                  <button className="w-full">
-                    <Image
-                      className="w-6 h-6"
-                      src={"/blog-detail/whatsapp-logo.webp"}
-                      alt="whatsapp logo"
-                      width={500}
-                      height={500}
-                    />
-                  </button>
+                  <SocialIcons size={24} />
                 </div>
               </div>
               {/* <div>{DUMMYBLOGCONTENT}</div> */}
@@ -250,42 +265,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
               other
             </div>
             <div className="flex flex-row gap-3">
-              <button className="w-full">
-                <Image
-                  className="w-8 h-8"
-                  src={"/blog-detail/facebook-logo.webp"}
-                  alt="facebook logo"
-                  width={500}
-                  height={500}
-                />
-              </button>
-              <button className="w-full">
-                <Image
-                  className="w-8 h-8"
-                  src={"/blog-detail/twitter-logo-2.webp"}
-                  alt="twitter logo"
-                  width={500}
-                  height={500}
-                />
-              </button>
-              <button className="w-full">
-                <Image
-                  className="w-8 h-8"
-                  src={"/blog-detail/linkedin-logo.webp"}
-                  alt="linkedin logo"
-                  width={500}
-                  height={500}
-                />
-              </button>
-              <button className="w-full">
-                <Image
-                  className="w-8 h-8"
-                  src={"/blog-detail/whatsapp-logo.webp"}
-                  alt="whatsapp logo"
-                  width={500}
-                  height={500}
-                />
-              </button>
+              <SocialIcons size={32} />
             </div>
           </div>
           <LeaveAComment />
