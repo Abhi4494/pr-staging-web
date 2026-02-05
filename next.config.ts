@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     domains: [
       "api.claight.net",
       "adminportal.procurementresource.com",
+      "adminportal-new.procurementresource.com",
       "www.procurementresource.com",
       "localhost",
     ],
