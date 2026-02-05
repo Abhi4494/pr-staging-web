@@ -86,26 +86,29 @@ export default async function Home() {
     Url: "whey-manufacturing-plant-project-report,ammonia-manufacturing-plant-project-report,soda-ash-manufacturing-plant-project-report,laminaria-manufacturing-plant-project-report,cresol-manufacturing-plant-project-report",
   };
 
-  // Fetch all data in parallel for faster loading
-  const [resp, mcrReportsResponse, pcrResponse, priceTrendResponse] =
-    await Promise.all([
-      fetchCommodityDashboardApi(),
-      fetchMCRReportsList(mfgBody),
-      fetchPostReportList(body, params),
-      fetchPostProducts(params, {
-        ...body,
-        product_type: "price-trend",
-      }),
-    ]);
+  // Fetch all data in parallel using Promise.allSettled for resilient error handling
+  // This ensures that even if one API fails, others still complete successfully
+  const results = await Promise.allSettled([
+    fetchCommodityDashboardApi(),
+    fetchMCRReportsList(mfgBody),
+    fetchPostReportList(body, params),
+    fetchPostProducts(params, {
+      ...body,
+      product_type: "price-trend",
+    }),
+  ]);
 
   // Process commodity data
   let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };
+  const resp = results[0].status === "fulfilled" ? results[0].value : null;
   if (resp && resp.statusCode === 200 && resp.data) {
     commodityData = resp.data;
   }
 
   // Process MCR reports
   const mcrReportsList: API_MCR_Reports_List_TYPE[] = [];
+  const mcrReportsResponse =
+    results[1].status === "fulfilled" ? results[1].value : null;
   if (
     mcrReportsResponse &&
     mcrReportsResponse.statusCode === 200 &&
@@ -117,6 +120,7 @@ export default async function Home() {
 
   // Process PCR reports
   const pcrReportsList: API_PCR_Reports_List_TYPE[] = [];
+  const pcrResponse = results[2].status === "fulfilled" ? results[2].value : null;
   if (
     pcrResponse &&
     typeof pcrResponse === "object" &&
@@ -130,6 +134,8 @@ export default async function Home() {
 
   // Process price trend products
   const priceTrendProductList: API_Price_Trend_List_TYPE[] = [];
+  const priceTrendResponse =
+    results[3].status === "fulfilled" ? results[3].value : null;
   if (
     priceTrendResponse &&
     priceTrendResponse.statusCode === 200 &&
