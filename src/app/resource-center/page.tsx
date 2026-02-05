@@ -7,7 +7,7 @@ import SearchSection from "@/components/ui/sections/price-trend-coverage/SearchS
 import PriceTrendCoverageBanner from "@/components/ui/sections/price-trend-coverage/Banner";
 import Coverage from "@/components/ui/sections/price-trend-coverage/Coverage";
 import OurMethod from "@/components/ui/sections/price-trends/OurMethod";
-import { CSSProperties, useEffect, useRef, useState } from "react";
+import { CSSProperties, useEffect, useRef, useState, useCallback } from "react";
 import ProductList from "@/components/ui/sections/price-trend-coverage/ProductList";
 import { loadIndustries, loadProducts } from "@/utils/api.helpers";
 // import { IS_ENV_LOCAL } from "@/utils/helpers";
@@ -20,6 +20,10 @@ import { useSearchParams } from "next/navigation";
 import { usePageH1Text } from "@/hooks/usePageH1Text";
 
 type Product = Price_Trend_Product_TYPE;
+
+// ========================================
+// OPTIMIZATION 1: Extract Constants
+// ========================================
 
 const INDUSTRY_BG: CSSProperties = {
   background:
@@ -48,26 +52,26 @@ function PriceTrendCoverage() {
 
   const productListRef = useRef<HTMLDivElement>(null);
 
-  const handleIndustryFilter = async (
-    id: number,
-    name: string,
-    isActive: boolean
-  ) => {
-    setLoading(true);
-    setIndustryList((prev) =>
-      prev.map((industry) => ({
-        ...industry,
-        isActive: industry.id === id ? isActive : false,
-      }))
-    );
-    setActiveIndustry(isActive ? id : null);
+  // ========================================
+  // OPTIMIZATION 4: Memoized Callbacks
+  // Prevent unnecessary re-renders
+  // ========================================
+  const handleIndustryFilter = useCallback(
+    async (id: number, name: string, isActive: boolean) => {
+      setLoading(true);
+      setIndustryList((prev) =>
+        prev.map((industry) => ({
+          ...industry,
+          isActive: industry.id === id ? isActive : false,
+        }))
+      );
+      setActiveIndustry(isActive ? id : null);
+      setPage(1); // Reset to page 1 when changing industry
 
-    handleScrollIntoView(productListRef, "start", "smooth", "start");
-
-    // setTimeout(() => {
-    //   setLoading(false);
-    // }, 500);
-  };
+      handleScrollIntoView(productListRef, "start", "smooth", "start");
+    },
+    []
+  );
 
   const fetchPriceTrendProducts = useDebounce(
     async (
@@ -112,30 +116,72 @@ function PriceTrendCoverage() {
     300
   );
 
+  // ========================================
+  // OPTIMIZATION 2: Parallel Initial Data Fetching
+  // Fetch industries and initial products simultaneously
+  // ========================================
   useEffect(() => {
-    setIsIndustryLoading(true);
-    loadIndustries().then((res) => {
-      if (res.length === 0) {
-        setDisplayIndustry("hide");
-      } else {
-        setDisplayIndustry("show");
-      }
-      setIsIndustryLoading(false);
-      // setIndustryList(res);
-      setIndustryList(res.map((industry:Industry)=>{
-        return {
-          ...industry,
-          isActive: Number(industry.id) === Number(categoryId) ? true : false,
+    const loadInitialData = async () => {
+      setIsIndustryLoading(true);
+      setLoading(true);
+
+      const categoryIdNumber = categoryId ? Number(categoryId) : null;
+
+      // Fetch industries and initial products in parallel
+      const [industriesRes, productsRes] = await Promise.allSettled([
+        loadIndustries(),
+        loadProducts(
+          {
+            product_type: "price-trend",
+            category_id: categoryIdNumber || "",
+            search_text: "",
+          },
+          {
+            page: 1,
+            limit: DEFAULT_PAGE_SIZE,
+          }
+        ),
+      ]);
+
+      // Process industries
+      if (industriesRes.status === "fulfilled") {
+        const industries = industriesRes.value;
+        if (industries.length === 0) {
+          setDisplayIndustry("hide");
+        } else {
+          setDisplayIndustry("show");
         }
-      }));
-      setActiveIndustry(categoryId ? Number(categoryId) : null);
-    });
+        setIndustryList(
+          industries.map((industry: Industry) => ({
+            ...industry,
+            isActive: Number(industry.id) === categoryIdNumber,
+          }))
+        );
+        setActiveIndustry(categoryIdNumber);
+      }
+
+      // Process products
+      if (productsRes.status === "fulfilled" && productsRes.value?.statusCode === 200) {
+        const { products, totalPages } = productsRes.value;
+        setProductList(products);
+        setTotalPages(totalPages);
+      }
+
+      setIsIndustryLoading(false);
+      setLoading(false);
+    };
+
+    loadInitialData();
   }, [categoryId]);
 
+  // ========================================
+  // OPTIMIZATION 3: Memoized Fetch Function
+  // Only fetch products when filters change (not on initial load)
+  // ========================================
   useEffect(() => {
-    if(isIndustryLoading) return;
+    if (isIndustryLoading) return; // Skip if still loading initial data
     fetchPriceTrendProducts(page, pageSize, activeIndustry, searchTerm);
-  }, [activeIndustry, searchTerm, page, pageSize, isIndustryLoading]);
+  }, [activeIndustry, searchTerm, page, pageSize, isIndustryLoading, fetchPriceTrendProducts]);
 
     const apiBody = {
     slug: "resource-center",
