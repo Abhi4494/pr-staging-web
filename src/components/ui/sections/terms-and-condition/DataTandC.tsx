@@ -127,9 +127,9 @@ const DataTandC = () => {
         <p className="text-base text-black-1 leading-relaxed">
           For information on how personal data is collected, used, and stored,
           please refer to our Privacy and Cookie Notice at{" "}
-          <Link href="https://www.marketing.procurementresource.com/forms/privacy">
+          <Link href="https://www.procurementresource.com/privacy-policy">
             <span className=" text-purple-1 hover:underline cursor-pointer">
-              www.marketing.procurementresource.com/forms/privacy
+              www.procurementresource.com/privacy-policy
             </span>
           </Link>
           .
