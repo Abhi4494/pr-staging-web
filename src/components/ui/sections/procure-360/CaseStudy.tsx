@@ -5,7 +5,7 @@ import Section from "../../containers/Section";
 import { H2, H3 } from "../../containers/Header";
 import Row from "../../containers/Row";
 import Button from "../../common/Button";
-import { ArrowRight } from "lucide-react";
+// import { ArrowRight } from "lucide-react";
 
 function CaseStudyProcure() {
   const contentData = {
@@ -102,7 +102,7 @@ function CaseStudyProcure() {
                     </p>
                   ))}
 
-                {activeTab.href !== "" && (
+                {/* {activeTab.href !== "" && (
                   <Button
                     label={activeTab.content.buttonText}
                     link={activeTab.href}
@@ -110,7 +110,7 @@ function CaseStudyProcure() {
                     Icon={ArrowRight}
                     iconClassNames="origin-center -rotate-45 ml-2"
                   />
-                )}
+                )} */}
               </div>
 
               {/* Right Image */}

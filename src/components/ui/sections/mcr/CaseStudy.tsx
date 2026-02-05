@@ -7,7 +7,7 @@ import Section from "../../containers/Section";
 import Row from "../../containers/Row";
 import { Col } from "../../containers/Col";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+// import { ArrowRight } from "lucide-react";
 
 type ContentType = {
   title: string;
@@ -90,13 +90,13 @@ function CaseStudy({ className, content }: Props) {
                   <p className="text-gray-5 leading-8">
                     {activeTab?.content.description}
                   </p>
-                  <Button
+                  {/* <Button
                     label={activeTab?.content.buttonText}
                     link={activeTab?.href}
                     classNames="hidden! mt-4 flex w-fit text-white mt-4 md:mt-10 xl:mt-20 rounded-xl bg-white/13 hover:bg-white/20 border border-white px-6 py-2"
                     Icon={ArrowRight}
                     iconClassNames="origin-center -rotate-45 ml-2"
-                  />
+                  /> */}
                 </Col>
                 <Col lg={6} className="lg:w-6/12 flex justify-end px-4 ">
                   <Image

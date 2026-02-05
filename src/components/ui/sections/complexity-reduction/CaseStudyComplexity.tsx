@@ -6,7 +6,7 @@ import { H2, H3 } from "../../containers/Header";
 import Section from "../../containers/Section";
 import Row from "../../containers/Row";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+// import { ArrowRight } from "lucide-react";
 
 type ContentType = {
   title: string;
@@ -101,13 +101,13 @@ const CaseStudyComplexity = ({ className, content }: Props) => {
                     </p>
                   ))}
 
-                <Button
+                {/* <Button
                   label={activeTab.content.buttonText}
                   link={activeTab.href}
                   classNames="hidden! mt-4 flex w-fit text-purple-1 mt-4 md:mt-8 xl:mt-5 rounded-xl bg-white/13 hover:bg-purple-1 hover:text-white transition-all ease-in-out border border-purple-1 px-6 py-2"
                   Icon={ArrowRight}
                   iconClassNames="origin-center -rotate-45 ml-2"
-                />
+                /> */}
               </div>
 
               {/* Right Image */}

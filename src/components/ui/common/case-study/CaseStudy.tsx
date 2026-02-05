@@ -6,7 +6,7 @@ import { H2, H3 } from "../../containers/Header";
 import Section from "../../containers/Section";
 import Row from "../../containers/Row";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+// import { ArrowRight } from "lucide-react";
 
 type ContentType = {
   title: string;
@@ -115,7 +115,7 @@ const CaseStudy = ({
                     </p>
                   ))}
 
-                {activeTab.href !== "" && (
+                {/* {activeTab.href !== "" && (
                   <Button
                     label={activeTab.content.buttonText}
                     link={activeTab.href}
@@ -123,7 +123,7 @@ const CaseStudy = ({
                     Icon={ArrowRight}
                     iconClassNames="origin-center -rotate-45 ml-2"
                   />
-                )}
+                )} */}
               </div>
 
               {/* Right Image */}

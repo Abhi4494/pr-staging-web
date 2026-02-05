@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
 // import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+// import { ArrowUpRight } from "lucide-react";
+// import Link from "next/link";
 import { spendMethodology } from "./SpendData";
 import Icon from "@/components/svgs";
 // import ImageComp from "../../common/defaults/ImageComp";
@@ -55,13 +55,13 @@ const OurMethodologySpend = () => {
               );
             })}
           </div>
-          <Link
+          {/* <Link
             href="/complexity-reduction-methodology"
             className="inline-flex self-end items-center text-white underline hover:underline hover:text-[#ba99ff] text-base md:text-lg font-medium transition-all ease-in-out"
           >
             View Detail Methodology
             <ArrowUpRight size={25} className="ml-1  w-5 h-5 md:w-6 md:h-6" />
-          </Link>
+          </Link> */}
         </div>
       </div>
     </section>
