@@ -14,7 +14,7 @@ import {
   Sparkles,
   UserRound,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import LoaderV6 from "../loader/LoaderV6";
 import Icon from "@/components/svgs";
 import CommonPhoneInput from "../common-inputs/PhoneInput";
@@ -31,16 +31,23 @@ interface Props {
 function RequestCustomisation(props: Props) {
   const { ProductId = "", ReportId = "", apiEndPoint = "", closeForm } = props;
 
-  const initialFormData = {
-    Name: "",
-    Email: "",
-    Country: "",
-    MobileNumber: "",
-    JobTitle: "",
-    CompanyName: "",
-    SpecificRequest: "",
-    captcha: "",
-  };
+  // ========================================
+  // OPTIMIZATION: Memoized initialFormData
+  // Prevents object recreation on every render
+  // ========================================
+  const initialFormData = useMemo(
+    () => ({
+      Name: "",
+      Email: "",
+      Country: "",
+      MobileNumber: "",
+      JobTitle: "",
+      CompanyName: "",
+      SpecificRequest: "",
+      captcha: "",
+    }),
+    []
+  );
   const captchaToken = generateCaptchaToken();
 
   const [formData, setFormData] =
@@ -67,7 +74,11 @@ function RequestCustomisation(props: Props) {
     setCaptcha(captchaToken);
   }, []);
 
-  const validate = (): boolean => {
+  // ========================================
+  // OPTIMIZATION: Memoized validate function
+  // Prevents function recreation on every render
+  // ========================================
+  const validate = useCallback((): boolean => {
     // Perform validation logic here
     const errors: Record<string, string> = {};
 
@@ -111,81 +122,104 @@ function RequestCustomisation(props: Props) {
 
     setValidationErrors(errors);
     return Object.keys(errors).length === 0;
-  };
+  }, [formData]);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
+  // ========================================
+  // OPTIMIZATION: Memoized handleChange
+  // Prevents function recreation on every render
+  // ========================================
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const { name, value } = e.target;
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    },
+    []
+  );
 
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
+  // ========================================
+  // OPTIMIZATION: Memoized handleSubmit
+  // Prevents function recreation on every render
+  // ========================================
+  const handleSubmit = useCallback(
+    async (event: React.FormEvent) => {
+      event.preventDefault();
 
-    // Validate form data
-    if (!validate()) {
-      return;
-    }
-
-    const isValid = Object.values(validationErrors).every(
-      (value) => value === ""
-    );
-
-    if (isValid) {
-      if (captcha !== formData.captcha) {
-        handleNotify({
-          type: "error",
-          message: "Invalid Captcha!!! Try Again.",
-        });
-        handleCaptchaRefresh(300, setCaptcha, setSpin);
+      // Validate form data
+      if (!validate()) {
         return;
       }
-      setSubmitting(true);
 
-      // const body = {
-      //   ...removeKey(formData, "captcha"),
-      // };
-      const body = {
-        ...removeKey(formData, "captcha"),
-        MobileNumber: `${selectedCountryCode} ${formData.MobileNumber}`,
-      };
-      const apiBody =
-        ProductId !== ""
-          ? { ...body, ProductId: ProductId }
-          : ReportId !== ""
-          ? { ...body, ReportId: ReportId }
-          : { ...body };
-      try {
-        // body[`ReportId`] = String(context?.id ?? 0);
-        if (apiEndPoint == "") throw new Error("No End Point");
-        await fetchQuickFormAPI(apiEndPoint, apiBody);
-        handleNotify({
-          type: "success",
-          message: "Form submitted successfully!",
-        });
-        setFormData(initialFormData);
-        closeForm?.();
-      } catch (err) {
+      const isValid = Object.values(validationErrors).every(
+        (value) => value === ""
+      );
+
+      if (isValid) {
+        if (captcha !== formData.captcha) {
+          handleNotify({
+            type: "error",
+            message: "Invalid Captcha!!! Try Again.",
+          });
+          handleCaptchaRefresh(300, setCaptcha, setSpin);
+          return;
+        }
+        setSubmitting(true);
+
+        // const body = {
+        //   ...removeKey(formData, "captcha"),
+        // };
+        const body = {
+          ...removeKey(formData, "captcha"),
+          MobileNumber: `${selectedCountryCode} ${formData.MobileNumber}`,
+        };
+        const apiBody =
+          ProductId !== ""
+            ? { ...body, ProductId: ProductId }
+            : ReportId !== ""
+            ? { ...body, ReportId: ReportId }
+            : { ...body };
+        try {
+          // body[`ReportId`] = String(context?.id ?? 0);
+          if (apiEndPoint == "") throw new Error("No End Point");
+          await fetchQuickFormAPI(apiEndPoint, apiBody);
+          handleNotify({
+            type: "success",
+            message: "Form submitted successfully!",
+          });
+          setFormData(initialFormData);
+          closeForm?.();
+        } catch (err) {
+          handleNotify({
+            type: "error",
+            message:
+              "Some error occurred while submitting details!!! Please try again.",
+          });
+          console.log(err);
+          // setError(err instanceof Error ? err.message : "An error occurred");
+        } finally {
+          setSubmitting(false);
+          handleCaptchaRefresh(300, setCaptcha, setSpin);
+        }
+      } else {
         handleNotify({
           type: "error",
-          message:
-            "Some error occurred while submitting details!!! Please try again.",
+          message: "Some error occurred with form details!!! Please try again.",
         });
-        console.log(err);
-        // setError(err instanceof Error ? err.message : "An error occurred");
-      } finally {
-        setSubmitting(false);
-        handleCaptchaRefresh(300, setCaptcha, setSpin);
+        console.log("Error Submitting Form", validationErrors);
       }
-    } else {
-      handleNotify({
-        type: "error",
-        message: "Some error occurred with form details!!! Please try again.",
-      });
-      console.log("Error Submitting Form", validationErrors);
-    }
-  };
+    },
+    [
+      formData,
+      validationErrors,
+      captcha,
+      selectedCountryCode,
+      ProductId,
+      ReportId,
+      apiEndPoint,
+      closeForm,
+      validate,
+      initialFormData,
+    ]
+  );
 
   return (
     <>

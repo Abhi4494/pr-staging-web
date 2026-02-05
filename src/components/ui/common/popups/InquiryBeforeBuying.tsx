@@ -6,6 +6,7 @@ import {
   removeKey,
 } from "@/utils/helpers";
 import {
+  IdCard,
   Mail,
   MessageSquare,
   Send,
@@ -13,25 +14,40 @@ import {
   ShoppingCart,
   UserRound,
 } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import LoaderV6 from "../loader/LoaderV6";
+import useCountryData from "@/hooks/useCountryData";
+import CommonPhoneInput from "../common-inputs/PhoneInput";
+import Icon from "@/components/svgs";
+import CommonCountryInput from "../common-inputs/CountryInput";
 
 interface Props {
   ProductId?: string;
   ReportId?: string;
   apiEndPoint?: string;
-  closeForm?:()=>void;
+  closeForm?: () => void;
 }
 
 function InquiryBeforeBuying(props: Props) {
   const { ProductId = "", ReportId = "", apiEndPoint = "", closeForm } = props;
 
-  const initialFormData = {
-    Name: "",
-    Email: "",
-    SpecificRequest: "",
-    captcha: "",
-  };
+  // ========================================
+  // OPTIMIZATION: Memoized initialFormData
+  // Prevents object recreation on every render
+  // ========================================
+  const initialFormData = useMemo(
+    () => ({
+      Name: "",
+      Email: "",
+      Country: "",
+      MobileNumber: "",
+      JobTitle: "",
+      CompanyName: "",
+      SpecificRequest: "",
+      captcha: "",
+    }),
+    [],
+  );
   const captchaToken = generateCaptchaToken();
 
   const [formData, setFormData] =
@@ -46,11 +62,23 @@ function InquiryBeforeBuying(props: Props) {
   const captchaContainerRef = React.useRef<HTMLDivElement | null>(null);
   const captchaInputRef = React.useRef<HTMLInputElement | null>(null);
 
+  const {
+    selectedCountryCode,
+    setSelectedCountryCode,
+    allCountryData,
+    selectedCountryData,
+    setSelectedCountryData,
+  } = useCountryData(true);
+
   useEffect(() => {
     setCaptcha(captchaToken);
   }, []);
 
-  const validate = (): boolean => {
+  // ========================================
+  // OPTIMIZATION: Memoized validate function
+  // Prevents function recreation on every render
+  // ========================================
+  const validate = useCallback((): boolean => {
     // Perform validation logic here
     const errors: Record<string, string> = {};
 
@@ -66,6 +94,27 @@ function InquiryBeforeBuying(props: Props) {
       errors.Email = "Please enter a valid email address.";
     }
 
+    // Validate Phone
+    const phonePattern = /^[0-9]{10}$/;
+    if (!formData.MobileNumber || !phonePattern.test(formData.MobileNumber)) {
+      errors.MobileNumber = "Please enter a valid 10-digit number.";
+    }
+
+    //Comapny Name
+    if (!formData.CompanyName.trim()) {
+      errors.CompanyName = "Company name is required.";
+    }
+
+    //Country Name
+    if (!formData.Country.trim()) {
+      errors.Country = "Country name is required.";
+    }
+
+    //Job Title
+    if (!formData.JobTitle.trim()) {
+      errors.JobTitle = "Job Title is required.";
+    }
+
     // Request validation
     if (!formData.SpecificRequest.trim()) {
       errors.SpecificRequest = "Please enter your question or request.";
@@ -73,77 +122,104 @@ function InquiryBeforeBuying(props: Props) {
 
     setValidationErrors(errors);
     return Object.keys(errors).length === 0;
-  };
+  }, [formData]);
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-  };
+  // ========================================
+  // OPTIMIZATION: Memoized handleChange
+  // Prevents function recreation on every render
+  // ========================================
+  const handleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const { name, value } = e.target;
+      setFormData((prev) => ({ ...prev, [name]: value }));
+    },
+    [],
+  );
 
-  const handleSubmit = async (event: React.FormEvent) => {
-    event.preventDefault();
+  // ========================================
+  // OPTIMIZATION: Memoized handleSubmit
+  // Prevents function recreation on every render
+  // ========================================
+  const handleSubmit = useCallback(
+    async (event: React.FormEvent) => {
+      event.preventDefault();
 
-    // Validate form data
-    if (!validate()) {
-      return;
-    }
-
-    const isValid = Object.values(validationErrors).every(
-      (value) => value === ""
-    );
-
-    if (isValid) {
-      if (captcha !== formData.captcha) {
-        handleNotify({
-          type: "error",
-          message: "Invalid Captcha!!! Try Again.",
-        });
-        handleCaptchaRefresh(300, setCaptcha, setSpin);
+      // Validate form data
+      if (!validate()) {
         return;
       }
-      setSubmitting(true);
 
-      const body = {
-        ...removeKey(formData, "captcha"),
-      };
-      const apiBody =
-        ProductId !== ""
-          ? { ...body, ProductId: ProductId }
-          : ReportId !== ""
-          ? { ...body, ReportId: ReportId }
-          : { ...body };
-      try {
-        // body[`ReportId`] = String(context?.id ?? 0);
-        if (apiEndPoint == "") throw new Error("No End Point");
-        await fetchQuickFormAPI(apiEndPoint, apiBody);
-        handleNotify({
-          type: "success",
-          message: "Form submitted successfully!",
-        });
-        setFormData(initialFormData);
-        closeForm?.();
-      } catch (err) {
+      const isValid = Object.values(validationErrors).every(
+        (value) => value === "",
+      );
+
+      if (isValid) {
+        if (captcha !== formData.captcha) {
+          handleNotify({
+            type: "error",
+            message: "Invalid Captcha!!! Try Again.",
+          });
+          handleCaptchaRefresh(300, setCaptcha, setSpin);
+          return;
+        }
+        setSubmitting(true);
+
+        // const body = {
+        //   ...removeKey(formData, "captcha"),
+        // };
+        const body = {
+          ...removeKey(formData, "captcha"),
+          MobileNumber: `${selectedCountryCode} ${formData.MobileNumber}`,
+        };
+        const apiBody =
+          ProductId !== ""
+            ? { ...body, ProductId: ProductId }
+            : ReportId !== ""
+              ? { ...body, ReportId: ReportId }
+              : { ...body };
+        try {
+          // body[`ReportId`] = String(context?.id ?? 0);
+          if (apiEndPoint == "") throw new Error("No End Point");
+          await fetchQuickFormAPI(apiEndPoint, apiBody);
+          handleNotify({
+            type: "success",
+            message: "Form submitted successfully!",
+          });
+          setFormData(initialFormData);
+          closeForm?.();
+        } catch (err) {
+          handleNotify({
+            type: "error",
+            message:
+              "Some error occurred while submitting details!!! Please try again.",
+          });
+          console.log(err);
+          // setError(err instanceof Error ? err.message : "An error occurred");
+        } finally {
+          setSubmitting(false);
+          handleCaptchaRefresh(300, setCaptcha, setSpin);
+        }
+      } else {
         handleNotify({
           type: "error",
-          message:
-            "Some error occurred while submitting details!!! Please try again.",
+          message: "Some error occurred with form details!!! Please try again.",
         });
-        console.log(err);
-        // setError(err instanceof Error ? err.message : "An error occurred");
-      } finally {
-        setSubmitting(false);
-        handleCaptchaRefresh(300, setCaptcha, setSpin);
+        console.log("Error Submitting Form", validationErrors);
       }
-    } else {
-      handleNotify({
-        type: "error",
-        message: "Some error occurred with form details!!! Please try again.",
-      });
-      console.log("Error Submitting Form", validationErrors);
-    }
-  };
+    },
+    [
+      formData,
+      validationErrors,
+      captcha,
+      selectedCountryCode,
+      ProductId,
+      ReportId,
+      apiEndPoint,
+      closeForm,
+      validate,
+      initialFormData,
+    ],
+  );
 
   return (
     <>
@@ -162,8 +238,11 @@ function InquiryBeforeBuying(props: Props) {
           make the right decision
         </p>
 
-        <form className="w-full flex flex-col gap-7" onSubmit={handleSubmit}>
-          <div className="relative">
+        <form
+          className="w-full grid md:grid-cols-2 gap-7"
+          onSubmit={handleSubmit}
+        >
+          <div className="relative name">
             <label
               htmlFor="name"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
@@ -187,7 +266,7 @@ function InquiryBeforeBuying(props: Props) {
               </span>
             )}
           </div>
-          <div className="relative">
+          <div className="relative email">
             <label
               htmlFor="email"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
@@ -201,7 +280,9 @@ function InquiryBeforeBuying(props: Props) {
               name="Email"
               required
               placeholder="your.email@company.com"
-              className="w-full border border-gray-4 text-sm bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              className={`w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm ${
+                !!formData.Email ? "" : "truncate"
+              }`}
               value={formData.Email}
               onChange={handleChange}
             />
@@ -211,7 +292,92 @@ function InquiryBeforeBuying(props: Props) {
               </span>
             )}
           </div>
-          <div className="relative">
+          <CommonPhoneInput
+            type="text"
+            id="mobile"
+            name="MobileNumber"
+            required={true}
+            placeholder="9999-9999-99"
+            searchInputClassName="w-full pl-2 p-1 border border-gray-300 rounded-md"
+            phoneInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+            phoneInputClassName="focus:outline-none ml-2"
+            value={formData.MobileNumber}
+            onChange={handleChange}
+            validationError={validationErrors.MobileNumber}
+            containerClassName=""
+            labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            allCountryData={allCountryData}
+            selectedCountryCode={selectedCountryCode}
+            setSelectedCountryCode={setSelectedCountryCode}
+            selectedCountryData={selectedCountryData}
+            setSelectedCountryData={setSelectedCountryData}
+            showSelectedCountryFlag={false}
+          />
+          <div className="relative company">
+            <label
+              htmlFor="company"
+              className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            >
+              {/* <Mail className="text-purple-1" size={16} /> */}
+              <Icon name="buildings" />
+              Company Name
+            </label>
+            <input
+              type="text"
+              id="Company"
+              name="CompanyName"
+              required
+              placeholder="XYZ Company"
+              className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.CompanyName}
+              onChange={handleChange}
+            />
+            {validationErrors.CompanyName && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.CompanyName}
+              </span>
+            )}
+          </div>
+          <CommonCountryInput
+            name="Country"
+            value={formData.Country}
+            onChange={handleChange}
+            validationError={validationErrors.Country}
+            required={true}
+            allCountryData={allCountryData}
+            selectedCountryCode={selectedCountryCode}
+            setSelectedCountryCode={setSelectedCountryCode}
+            selectedCountryData={selectedCountryData}
+            setSelectedCountryData={setSelectedCountryData}
+            countryInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus-within:border-gray-2 focus-within:ring-1 focus-within:ring-gray-1 outline-none transition placeholder:text-sm"
+            countryInputClassName="focus:outline-none ml-2"
+            labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+          />
+          <div className="relative job-title">
+            <label
+              htmlFor="JobTitle"
+              className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            >
+              <IdCard className="text-purple-1" size={16} />
+              Job Title
+            </label>
+            <input
+              type="text"
+              id="email"
+              name="JobTitle"
+              required
+              placeholder="Enter your job title"
+              className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.JobTitle}
+              onChange={handleChange}
+            />
+            {validationErrors.JobTitle && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.JobTitle}
+              </span>
+            )}
+          </div>
+          <div className="relative col-span-full">
             <label
               htmlFor="request"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
@@ -224,13 +390,13 @@ function InquiryBeforeBuying(props: Props) {
               name="SpecificRequest"
               rows={3}
               required
-              placeholder="What would you like to know about our products or services? Please include any specific requirements or questions..."
-              className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              placeholder="Describe your customization needs in detail..."
+              className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
               value={formData.SpecificRequest}
               onChange={handleChange}
             />
           </div>
-          <div ref={captchaContainerRef} className="relative">
+          <div ref={captchaContainerRef} className="relative col-span-full">
             <label
               htmlFor="captcha"
               className="flex items-center gap-2 font-medium text-black-1 text-sm mb-1"
@@ -280,7 +446,7 @@ function InquiryBeforeBuying(props: Props) {
           </div>
           <button
             type="submit"
-            className={`mt-1 py-3 rounded-md bg-[linear-gradient(135deg,_#AD46FF_0%,_#8E51FF_50%,_#615FFF_100%)] text-white font-normal flex items-center justify-center gap-2 text-base shadow shadow-purple-200 hover:from-[#4677d6] hover:to-[#9820fe] transition ${
+            className={`col-span-full mt-1 py-3 rounded-md bg-[linear-gradient(90deg,_#2B7FFF_0%,_#9810FA_100%)] text-white font-normal flex items-center justify-center gap-2 text-base shadow shadow-purple-200 hover:from-[#4677d6] hover:to-[#9820fe] transition ${
               submitting ? "animate-pulse " : ""
             } disabled:bg-gray-400 disabled:opacity-55`}
           >
