@@ -20,7 +20,7 @@ const AboutOurTool = () => {
           comparison, and stronger negotiation decisions.
         </p>
         <div className="flex justify-center items-center leading-relaxed mb-6 md:mb-10">
-          <Link href="/schedule-demo" className="w-fit cost-new-btn-v2">
+          <Link href="/contact-us" className="w-fit cost-new-btn-v2">
             <span className="flex items-center justify-center w-full px-8 py-3.5 text-white md:text-lg  text-base transition-all ease-in-out duration-300 group">
               Schedule Your Demo Today
               <ArrowUpRight className="ml-2 w-5 h-5 transform transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-0" />
