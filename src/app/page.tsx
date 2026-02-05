@@ -21,6 +21,9 @@ import {
 } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 
+// Revalidate the homepage every 5 minutes (300 seconds) for better performance
+export const revalidate = 300;
+
 export async function generateMetadata() {
   const apiBody = {
     page_name: "Home Page",
@@ -69,11 +72,6 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
-  let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };
-  const resp = await fetchCommodityDashboardApi();
-  if (resp && resp.statusCode === 200 && resp.data) {
-    commodityData = resp.data;
-  }
   const body = {
     category_id: "",
     search_text: "",
@@ -88,8 +86,26 @@ export default async function Home() {
     Url: "whey-manufacturing-plant-project-report,ammonia-manufacturing-plant-project-report,soda-ash-manufacturing-plant-project-report,laminaria-manufacturing-plant-project-report,cresol-manufacturing-plant-project-report",
   };
 
+  // Fetch all data in parallel for faster loading
+  const [resp, mcrReportsResponse, pcrResponse, priceTrendResponse] =
+    await Promise.all([
+      fetchCommodityDashboardApi(),
+      fetchMCRReportsList(mfgBody),
+      fetchPostReportList(body, params),
+      fetchPostProducts(params, {
+        ...body,
+        product_type: "price-trend",
+      }),
+    ]);
+
+  // Process commodity data
+  let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };
+  if (resp && resp.statusCode === 200 && resp.data) {
+    commodityData = resp.data;
+  }
+
+  // Process MCR reports
   const mcrReportsList: API_MCR_Reports_List_TYPE[] = [];
-  const mcrReportsResponse = await fetchMCRReportsList(mfgBody);
   if (
     mcrReportsResponse &&
     mcrReportsResponse.statusCode === 200 &&
@@ -99,8 +115,8 @@ export default async function Home() {
     mcrReportsList.push(...mcrReportsResponse.data);
   }
 
+  // Process PCR reports
   const pcrReportsList: API_PCR_Reports_List_TYPE[] = [];
-  const pcrResponse = await fetchPostReportList(body, params);
   if (
     pcrResponse &&
     typeof pcrResponse === "object" &&
@@ -112,11 +128,8 @@ export default async function Home() {
     pcrReportsList.push(...pcrResponse.data);
   }
 
+  // Process price trend products
   const priceTrendProductList: API_Price_Trend_List_TYPE[] = [];
-  const priceTrendResponse = await fetchPostProducts(params, {
-    ...body,
-    product_type: "price-trend",
-  });
   if (
     priceTrendResponse &&
     priceTrendResponse.statusCode === 200 &&

@@ -36,8 +36,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Fetch layout data in parallel for better performance
+  const [counterReponse, response] = await Promise.all([
+    fetchCounterValues(),
+    fetchCategories(),
+  ]);
+
   let headerValues = {};
-  const counterReponse = await fetchCounterValues();
   if (
     typeof counterReponse !== "string" &&
     counterReponse.statusCode === 200 &&
@@ -47,7 +52,6 @@ export default async function RootLayout({
     // Object.assign(headerValues, counterReponse.data as API_COUNTER_TYPE);
   }
 
-  const response = await fetchCategories();
   const categories =
     response && Array.isArray(response.data) ? response.data : [];
   // const isCategoriesEmpty = categories.length === 0;
