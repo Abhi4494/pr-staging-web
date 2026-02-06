@@ -38,6 +38,7 @@ function BlogListing() {
   const [isLoading, setIsloading] = useState(true);
   const [latestBlogs, setLatestBlogs] = useState<BlogContent[]>([]);
   const [isCarouselLoading, setIsCarouselLoading] = useState(true);
+  const blogsListRef = React.useRef<HTMLDivElement | null>(null);
 
   function handleSearchChange(value: string) {
     setSearchTerm(value);
@@ -105,6 +106,7 @@ function BlogListing() {
     <>
       <div>
         <BlogListingBanner
+        blogsListRef={blogsListRef}
           h1Text={h1Text || defaultH1Text}
           searchTerm={searchTerm}
           handleSearchChange={handleSearchChange}
@@ -116,6 +118,7 @@ function BlogListing() {
 
         {!isLoading ? (
           <BlogList
+            blogsListRef={blogsListRef}
             blogList={blogList}
             page={page}
             pageSize={pageSize}

@@ -7,8 +7,10 @@ import RelatedBlogs from "@/components/ui/sections/blog-detail/RelatedBlogs";
 import Tags from "@/components/ui/sections/blog-detail/Tags";
 import ContactUs from "@/components/ui/sections/blog-detail/ContactUs";
 import Icon from "@/components/svgs";
-import LeaveAComment from "@/components/ui/sections/blog-detail/LeaveAComment";
-import Comments, {
+// import LeaveAComment from "@/components/ui/sections/blog-detail/LeaveAComment";
+import
+//  Comments,
+ {
   Comment,
 } from "@/components/ui/sections/blog-detail/Comments";
 import OtherBlogs from "@/components/ui/sections/blog-detail/OtherBlogs";
@@ -29,6 +31,7 @@ import {
   wrapTagWithContainer,
 } from "@/utils/helpers";
 import { cache } from "react";
+import Link from "next/link";
 
 // ========================================
 // OPTIMIZATION 1: ISR Caching
@@ -103,27 +106,55 @@ const COMMENTS: Comment[] = [];
 // Reduces code duplication and bundle size
 // ========================================
 const SOCIAL_ICONS = [
-  { src: "/blog-detail/facebook-logo.webp", alt: "facebook logo" },
-  { src: "/blog-detail/twitter-logo-2.webp", alt: "twitter logo" },
-  { src: "/blog-detail/linkedin-logo.webp", alt: "linkedin logo" },
-  { src: "/blog-detail/whatsapp-logo.webp", alt: "whatsapp logo" },
+  {
+    src: "/blog-detail/facebook-logo.webp",
+    alt: "facebook logo",
+    href: "https://www.facebook.com/procurementresourceofficial",
+    show: true,
+  },
+  {
+    src: "/blog-detail/twitter-logo-2.webp",
+    alt: "twitter logo",
+    href: "https://twitter.com/procurementres",
+    show: true,
+  },
+  {
+    src: "/blog-detail/linkedin-logo.webp",
+    alt: "linkedin logo",
+    href: "https://www.linkedin.com/company/procurement-resource-official/",
+    show: true,
+  },
+  {
+    src: "/blog-detail/whatsapp-logo.webp",
+    alt: "whatsapp logo",
+    href: "https://wa.me/?text=Check%20this%20out%20https://www.procurementresource.com",
+    show: true,
+  },
 ] as const;
 
 function SocialIcons({ size = 24 }: { size?: number }) {
   return (
     <>
-      {SOCIAL_ICONS.map((icon, index) => (
-        <button key={index} className="w-full" aria-label={icon.alt}>
-          <Image
-            className={`w-${size === 24 ? 6 : 8} h-${size === 24 ? 6 : 8}`}
-            src={icon.src}
-            alt={icon.alt}
-            width={size}
-            height={size}
-            loading="lazy"
-          />
-        </button>
-      ))}
+      {SOCIAL_ICONS.map(
+        (icon, index) =>
+          icon.show && (
+            <Link
+              key={index}
+              href={icon.href}
+              className="w-full"
+              aria-label={icon.alt}
+            >
+              <Image
+                className={`w-${size === 24 ? 6 : 8} h-${size === 24 ? 6 : 8}`}
+                src={icon.src}
+                alt={icon.alt}
+                width={size}
+                height={size}
+                loading="lazy"
+              />
+            </Link>
+          ),
+      )}
     </>
   );
 }
@@ -234,14 +265,14 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                     {/* {DUMMYBLOGDETAIL.comments.length} */}
                     {COMMENTS.length}
                   </div>
-                  <div className="flex items-center gap-1 pr-4">
+                  {/* <div className="flex items-center gap-1 pr-4">
                     <Icon name="share" />
                     Share
                   </div>
                   <div className="flex items-center gap-1 ">
                     <Icon name="print" />
                     Print
-                  </div>
+                  </div> */}
                 </div>
                 <div className="flex flex-col md:flex-row gap-3">
                   <SocialIcons size={24} />
@@ -261,15 +292,15 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
             </div>
           </section>
           <div className="border-t border-b border-gray-iv flex flex-row justify-between items-center gap-4 py-6">
-            <div className="bg-purple-1 text-white rounded-[40px] p-[10px_24px]">
+            <div className="bg-purple-1 text-white rounded-[40px] p-[10px_24px] opacity-50 cursor-not-allowed">
               other
             </div>
             <div className="flex flex-row gap-3">
               <SocialIcons size={32} />
             </div>
           </div>
-          <LeaveAComment />
-          <Comments comment={COMMENTS} />
+          {/* <LeaveAComment /> */}
+          {/* <Comments comment={COMMENTS} /> */}
           <OtherBlogs blogs={otherRelatedBlogs} />
         </div>
       </div>

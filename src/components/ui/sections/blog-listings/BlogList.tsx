@@ -2,6 +2,7 @@ import { BlogContent } from "@/app/blog-listings/page";
 // import CustomPagination from "../../common/CustomPagination";
 import Blog from "./Blog";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
+import { REF } from "@/types";
 
 // const blogList = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
@@ -12,30 +13,27 @@ type Props = {
   totalPages?: number;
   handlePageChange?: (newPage: number) => void;
   handlePageSizeChange?: (newSize: number) => void;
+  blogsListRef?: REF<HTMLDivElement | null>;
 };
 // page, pageSize, totalPages, handlePageChange, handlePageSizeChange
-function BlogList({ blogList }: Props) {
-
+function BlogList({ blogList, blogsListRef }: Props) {
   return (
     <>
       <section>
-        <div>
+        <div ref={blogsListRef}>
           {/* <div>Blog list</div> */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 py-4 stn-pad-x md:py-10">
             {blogList && blogList.length > 0 ? (
               blogList.map((item, index) => {
                 return (
-                  <div
-                    key={index}
-                    className="flex items-center justify-center"
-                  >
+                  <div key={index} className="flex items-center justify-center">
                     <Blog {...(item as BlogContent)} />
                   </div>
                 );
               })
             ) : (
               <div className="h-[60vh] flex justify-center items-center col-span-full text-center text-gray-500">
-                <NoSearchResults placeholder="No Blogs Available"/>
+                <NoSearchResults placeholder="No Blogs available for given criteria" />
               </div>
             )}
           </div>
@@ -47,7 +45,8 @@ function BlogList({ blogList }: Props) {
 
 export default BlogList;
 
-{/* <div className="flex justify-center items-center py-4">
+{
+  /* <div className="flex justify-center items-center py-4">
   <CustomPagination
     page={page || 1}
     totalPages={totalPages || 1}
@@ -56,4 +55,5 @@ export default BlogList;
     onPageSizeChange={(newSize) => handlePageSizeChange?.(newSize)}
     pageSizeOptions={[6, 9, 15, 30]}
   />
-</div> */}
+</div> */
+}

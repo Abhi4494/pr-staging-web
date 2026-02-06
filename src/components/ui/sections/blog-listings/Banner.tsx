@@ -1,3 +1,4 @@
+import { REF } from "@/types";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 import Banner from "../../common/CustomBanner";
 import Search from "../../common/Search";
@@ -6,9 +7,18 @@ type Props = {
   searchTerm?: string;
   handleSearchChange?: (value: string) => void;
   h1Text?: string;
+  blogsListRef?: REF<HTMLDivElement | null>;
 };
 
-function RightSection({ searchTerm, handleSearchChange }: Props) {
+function RightSection({ searchTerm, handleSearchChange, blogsListRef }: Props) {
+  const handleScrollToBlogs = () => {
+    if (blogsListRef && blogsListRef.current) {
+      blogsListRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
   return (
     <div className="text-white w-full">
       <Search
@@ -16,6 +26,7 @@ function RightSection({ searchTerm, handleSearchChange }: Props) {
         placeHolder="Search for Headlines"
         btnClassNames="bg-white/19 lg:py-3 lg:px-10"
         searchTerm={searchTerm}
+        onBtnClick={handleScrollToBlogs}
         handleChange={handleSearchChange}
         inputClassNames="placeholder:text-white"
       />
@@ -23,7 +34,12 @@ function RightSection({ searchTerm, handleSearchChange }: Props) {
   );
 }
 
-function BlogListingBanner({ searchTerm, handleSearchChange, h1Text="Blogs" }: Props) {
+function BlogListingBanner({
+  searchTerm,
+  handleSearchChange,
+  h1Text = "Blogs",
+  blogsListRef,
+}: Props) {
   const breadcrumbsList = [
     { name: "Home", href: "/", isCurrent: false },
     { name: "Blogs", isCurrent: true },
@@ -48,6 +64,7 @@ function BlogListingBanner({ searchTerm, handleSearchChange, h1Text="Blogs" }: P
           <RightSection
             searchTerm={searchTerm}
             handleSearchChange={handleSearchChange}
+            blogsListRef={blogsListRef}
           />
         }
       >

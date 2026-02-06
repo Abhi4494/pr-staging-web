@@ -63,14 +63,14 @@ function PriceTrendCoverage() {
         prev.map((industry) => ({
           ...industry,
           isActive: industry.id === id ? isActive : false,
-        }))
+        })),
       );
       setActiveIndustry(isActive ? id : null);
       setPage(1); // Reset to page 1 when changing industry
 
       handleScrollIntoView(productListRef, "start", "smooth", "start");
     },
-    []
+    [],
   );
 
   const fetchPriceTrendProducts = useDebounce(
@@ -78,7 +78,7 @@ function PriceTrendCoverage() {
       currentPage: number,
       pageSize: number,
       industry: number | null,
-      search?: string
+      search?: string,
     ) => {
       setLoading(true);
       const apiParams = {
@@ -113,7 +113,7 @@ function PriceTrendCoverage() {
         setTotalPages(0);
       }
     },
-    300
+    300,
   );
 
   // ========================================
@@ -139,7 +139,7 @@ function PriceTrendCoverage() {
           {
             page: 1,
             limit: DEFAULT_PAGE_SIZE,
-          }
+          },
         ),
       ]);
 
@@ -155,13 +155,16 @@ function PriceTrendCoverage() {
           industries.map((industry: Industry) => ({
             ...industry,
             isActive: Number(industry.id) === categoryIdNumber,
-          }))
+          })),
         );
         setActiveIndustry(categoryIdNumber);
       }
 
       // Process products
-      if (productsRes.status === "fulfilled" && productsRes.value?.statusCode === 200) {
+      if (
+        productsRes.status === "fulfilled" &&
+        productsRes.value?.statusCode === 200
+      ) {
         const { products, totalPages } = productsRes.value;
         setProductList(products);
         setTotalPages(totalPages);
@@ -180,10 +183,18 @@ function PriceTrendCoverage() {
   // ========================================
   useEffect(() => {
     if (isIndustryLoading) return; // Skip if still loading initial data
+    handleScrollIntoView(productListRef, "start", "smooth", "start");
     fetchPriceTrendProducts(page, pageSize, activeIndustry, searchTerm);
-  }, [activeIndustry, searchTerm, page, pageSize, isIndustryLoading, fetchPriceTrendProducts]);
+  }, [
+    activeIndustry,
+    searchTerm,
+    page,
+    pageSize,
+    isIndustryLoading,
+    fetchPriceTrendProducts,
+  ]);
 
-    const apiBody = {
+  const apiBody = {
     slug: "resource-center",
   };
   const defaultH1Text = "Price Trend Coverage";
@@ -193,7 +204,7 @@ function PriceTrendCoverage() {
   return (
     <>
       <div>
-        <PriceTrendCoverageBanner h1Text={h1Text || defaultH1Text}  />
+        <PriceTrendCoverageBanner h1Text={h1Text || defaultH1Text} />
         <Coverage />
         {!isIndustryLoading
           ? displayIndustry === "show" && (
@@ -224,10 +235,12 @@ function PriceTrendCoverage() {
               pageSize={pageSize}
               pageSizeOptions={[100, 200, 500]}
               onPageChange={(newPage) => {
+                if (newPage === page) return;
                 setLoading(true);
                 setPage(newPage);
               }}
               onPageSizeChange={(newSize) => {
+                if (newSize === pageSize) return;
                 setLoading(true);
                 setPageSize(newSize);
                 setPage(1); // Reset page when pageSize changes
