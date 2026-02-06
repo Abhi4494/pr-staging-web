@@ -8,6 +8,7 @@ import {
   generateCaptchaToken,
   handleCaptchaRefresh,
   handleNotify,
+  isArrayValidAndNotEmpty,
   removeKey,
   subtract,
 } from "@/utils/helpers";
@@ -41,6 +42,7 @@ const CheckoutForm = (props: Props) => {
   const defaultPricingData = lId ? pricingDataMap.get(lId) : priceData[0];
 
   //   const userLicenseDataMap = arrayToMap(userLicenseData, "id");
+  const showLiscenseData = isArrayValidAndNotEmpty(userLicenseData);
   const defaultUserLicenseData = userLicenseData[0];
 
   const [planOpen, setPlanOpen] = useState(false);
@@ -181,7 +183,10 @@ const CheckoutForm = (props: Props) => {
   return (
     <section className={`stn-pad-x py-6 md:py-12 mb-0 ${planGradient}`}>
       <div className="bg-white rounded-lg">
-        <h1 style={hStyle} className="mb-6 rounded-t-lg text-[25px] md:text-[30px] font-medium text-purple-1 py-2 min-[375px]:py-4 px-6 mob-sm:px-3">
+        <h1
+          style={hStyle}
+          className="mb-6 rounded-t-lg text-[25px] md:text-[30px] font-medium text-purple-1 py-2 min-[375px]:py-4 px-6 mob-sm:px-3"
+        >
           Purchase Your Report
         </h1>
 
@@ -317,105 +322,111 @@ const CheckoutForm = (props: Props) => {
             </div>
 
             <div className="rounded-md p-4 border border-gray-4 xl:mt-auto flex-grow flex flex-col justify-between">
-              {/* License Dropdown */}
-              <div className="mb-2">
-                <div className="flex relative justify-between items-center mb-3">
-                  <button
-                    onClick={() => setLicenseOpen(!licenseOpen)}
-                    className="relative flex items-center bg-white px-3 py-2 rounded border border-gray-4  text-base @sm:min-w-[200px] justify-between"
-                  >
-                    <span
-                      className={
-                        selectedLicense?.id === "" ? "" : "text-purple-1"
-                      }
-                    >
-                      {selectedLicense?.name}
-                    </span>
-                    {/* <ChevronDown className="ml-2 w-4 h-4 text-purple-1" /> */}
-                    {!licenseOpen ? (
-                      <ChevronDown className="ml-2 w-4 h-4 text-purple-1" />
-                    ) : (
-                      <ChevronUp className="ml-2 w-4 h-4 text-purple-1" />
-                    )}
-                    {licenseOpen && (
-                      <div className="absolute z-1 top-full left-0 w-full mb-3 border border-gray-4 rounded bg-white shadow-sm">
-                        {userLicenseData.map((option) => (
-                          <div
-                            key={option.id}
-                            onClick={() => {
-                              setSelectedLicense(option);
-                              setFormFields((prev) => {
-                                return {
-                                  ...prev,
-                                  user_license_id: option.id,
-                                };
-                              });
-                              setLicenseOpen(false);
-                            }}
-                            className={`px-4 py-2 hover:bg-gray-1  border-b border-gray-4  cursor-pointer text-sm ${
-                              selectedLicense?.id === option.id
-                                ? "text-purple-1 border-b bg-gray-1 "
-                                : "text-black "
-                            }`}
-                          >
-                            {option.name}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </button>
-                  <span className="text-black text-base font-medium">
-                    USD {Number(selectedLicense?.price).toFixed(2)}
-                  </span>
-                </div>
-
-                {/* Print Format Dropdown */}
-                <div className="flex justify-between items-center hidden">
-                  <button
-                    onClick={() => setFormatOpen(!formatOpen)}
-                    className="relative flex items-center bg-white px-3 py-2 rounded border border-gray-4  text-base  min-w-[200px] justify-between"
-                  >
-                    <span
-                      className={selectedFormat === "" ? "" : "text-purple-1"}
-                    >
-                      {selectedFormat}
-                    </span>
-                    {!formatOpen ? (
-                      <ChevronDown className="ml-2 w-4 h-4 text-purple-1" />
-                    ) : (
-                      <ChevronUp className="ml-2 w-4 h-4 text-purple-1" />
-                    )}
-                    {formatOpen && (
-                      <div className="mb-3 absolute w-full top-full left-0 border border-gray-4 rounded bg-white  shadow-sm mt-0">
-                        {["Printable Format No", "Printable Format Yes"].map(
-                          (option) => (
-                            <div
-                              key={option}
-                              onClick={() => {
-                                setSelectedFormat(option);
-                                setFormatOpen(false);
-                              }}
-                              className={`px-4 py-2 hover:bg-gray-1  border-b border-gray-4  cursor-pointer text-sm ${
-                                selectedFormat === option
-                                  ? "text-purple-1 border-b bg-gray-1 "
-                                  : "text-black"
-                              }`}
-                            >
-                              {option}
-                            </div>
-                          )
+              {showLiscenseData && (
+                <>
+                  {/* License Dropdown */}
+                  <div className="mb-2">
+                    <div className="flex relative justify-between items-center mb-3">
+                      <button
+                        onClick={() => setLicenseOpen(!licenseOpen)}
+                        className="relative flex items-center bg-white px-3 py-2 rounded border border-gray-4  text-base @sm:min-w-[200px] justify-between"
+                      >
+                        <span
+                          className={
+                            selectedLicense?.id === "" ? "" : "text-purple-1"
+                          }
+                        >
+                          {selectedLicense?.name}
+                        </span>
+                        {/* <ChevronDown className="ml-2 w-4 h-4 text-purple-1" /> */}
+                        {!licenseOpen ? (
+                          <ChevronDown className="ml-2 w-4 h-4 text-purple-1" />
+                        ) : (
+                          <ChevronUp className="ml-2 w-4 h-4 text-purple-1" />
                         )}
-                      </div>
-                    )}
-                  </button>
-                  <span className="text-black text-base font-medium">
-                    USD 0.00
-                  </span>
-                </div>
-              </div>
+                        {licenseOpen && (
+                          <div className="absolute z-1 top-full left-0 w-full mb-3 border border-gray-4 rounded bg-white shadow-sm">
+                            {userLicenseData.map((option) => (
+                              <div
+                                key={option.id}
+                                onClick={() => {
+                                  setSelectedLicense(option);
+                                  setFormFields((prev) => {
+                                    return {
+                                      ...prev,
+                                      user_license_id: option.id,
+                                    };
+                                  });
+                                  setLicenseOpen(false);
+                                }}
+                                className={`px-4 py-2 hover:bg-gray-1  border-b border-gray-4  cursor-pointer text-sm ${
+                                  selectedLicense?.id === option.id
+                                    ? "text-purple-1 border-b bg-gray-1 "
+                                    : "text-black "
+                                }`}
+                              >
+                                {option.name}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </button>
+                      <span className="text-black text-base font-medium">
+                        USD {Number(selectedLicense?.price).toFixed(2)}
+                      </span>
+                    </div>
 
-              <div className="border-b border-gray-2 my-3"></div>
+                    {/* Print Format Dropdown */}
+                    <div className="flex justify-between items-center hidden">
+                      <button
+                        onClick={() => setFormatOpen(!formatOpen)}
+                        className="relative flex items-center bg-white px-3 py-2 rounded border border-gray-4  text-base  min-w-[200px] justify-between"
+                      >
+                        <span
+                          className={
+                            selectedFormat === "" ? "" : "text-purple-1"
+                          }
+                        >
+                          {selectedFormat}
+                        </span>
+                        {!formatOpen ? (
+                          <ChevronDown className="ml-2 w-4 h-4 text-purple-1" />
+                        ) : (
+                          <ChevronUp className="ml-2 w-4 h-4 text-purple-1" />
+                        )}
+                        {formatOpen && (
+                          <div className="mb-3 absolute w-full top-full left-0 border border-gray-4 rounded bg-white  shadow-sm mt-0">
+                            {[
+                              "Printable Format No",
+                              "Printable Format Yes",
+                            ].map((option) => (
+                              <div
+                                key={option}
+                                onClick={() => {
+                                  setSelectedFormat(option);
+                                  setFormatOpen(false);
+                                }}
+                                className={`px-4 py-2 hover:bg-gray-1  border-b border-gray-4  cursor-pointer text-sm ${
+                                  selectedFormat === option
+                                    ? "text-purple-1 border-b bg-gray-1 "
+                                    : "text-black"
+                                }`}
+                              >
+                                {option}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </button>
+                      <span className="text-black text-base font-medium">
+                        USD 0.00
+                      </span>
+                    </div>
+                  </div>
 
+                  <div className="border-b border-gray-2 my-3"></div>
+                </>
+              )}
               {/* Subtotal and Special Discount */}
               <div className="flex justify-between items-center mt-3 text-black  text-base">
                 <div className="flex items-center gap-2">
@@ -435,9 +446,7 @@ const CheckoutForm = (props: Props) => {
                 </div>
                 <span className="text-green-2 font-medium">USD {discount}</span>
               </div>
-
               <div className="border-b border-gray-2 my-3"></div>
-
               {/* Final Price and Proceed */}
               <div className="mt-3 flex justify-between items-center text-lg font-semibold">
                 <span>Final Price</span>
