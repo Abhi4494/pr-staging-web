@@ -95,13 +95,19 @@ const PriceTrendProducts = async ({
     notFound();
   }
 
-  const [data, testimonialResp, clientResp, counterValuesResp] =
-    await Promise.all([
-      getPriceTrendDetail(slug),
-      fetchTestimonials(),
-      fetchClientLogos(),
-      fetchCounterValues(),
-    ]);
+  const results = await Promise.allSettled([
+    getPriceTrendDetail(slug),
+    fetchTestimonials(),
+    fetchClientLogos(),
+    fetchCounterValues(),
+  ]);
+
+  const data = results[0].status === "fulfilled" ? results[0].value : null;
+  const testimonialResp =
+    results[1].status === "fulfilled" ? results[1].value : null;
+  const clientResp = results[2].status === "fulfilled" ? results[2].value : null;
+  const counterValuesResp =
+    results[3].status === "fulfilled" ? results[3].value : null;
 
   if (!data) {
     notFound();

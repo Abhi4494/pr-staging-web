@@ -10,10 +10,13 @@ const Banner = async () => {
   const apiBody = {
     slug: "production-cost-report-store",
   };
-  const [response, h1Text] = await Promise.all([
+  const results = await Promise.allSettled([
     fetchCounterValues(),
     pageH1Text(apiBody),
   ]);
+
+  const response = results[0].status === "fulfilled" ? results[0].value : null;
+  const h1Text = results[1].status === "fulfilled" ? results[1].value : "";
 
   let modifiedStats: Record<string, string | number>[] = [];
   if (

@@ -65,10 +65,16 @@ export async function generateMetadata({ params }: UrlParams) {
 const NewsArticleDetail = async ({ params }: UrlParams) => {
   const { slug } = await params;
 
-  const [article, tagsResponse] = await Promise.all([
+  const results = await Promise.allSettled([
     getArticleData(slug),
     fetchTagsList({ tag_for: "News" }),
   ]);
+
+  const article = results[0].status === "fulfilled" ? results[0].value : null;
+  const tagsResponse =
+    results[1].status === "fulfilled"
+      ? results[1].value
+      : { statusCode: 500, data: null };
 
   const isTagResponseValid =
     tagsResponse.statusCode === 200 && tagsResponse.data !== undefined;
