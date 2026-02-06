@@ -218,10 +218,12 @@ export default function IndustrialProductsCovered() {
                   pageSize={pageSize}
                   pageSizeOptions={[12, 24, 50]}
                   onPageChange={(newPage) => {
+                    if (newPage === page) return;
                     setLoading(true);
                     setPage(newPage);
                   }}
                   onPageSizeChange={(newSize) => {
+                    if (newSize === pageSize) return;
                     setLoading(true);
                     setPageSize(newSize);
                     setPage(1); // Reset page when pageSize changes
