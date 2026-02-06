@@ -241,14 +241,14 @@ export default function MCRReportPricingDetails({
                   <div
                     key={i}
                     className={`relative rounded-xl bg-gray-1 ${
-                      card.name === "Premium"
+                      card.name.toLowerCase() === "premium"
                         ? "border border-black-i shadow-prem"
                         : "bg-gray-1"
                     }`}
                   >
                     <div
                       className={`p-4 xl:p-6 pt-10 rounded-t-xl ${
-                        card.name === "Premium"
+                        card.name.toLowerCase() === "premium"
                           ? "prem-card-header text-white"
                           : "text-neutral-800"
                       }`}
@@ -292,7 +292,7 @@ export default function MCRReportPricingDetails({
                         className={`block text-center w-full ${
                           true ? "mt-4" : ""
                         } px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
-                          card.name === "Premium"
+                          card.name.toLowerCase() === "premium"
                             ? "shadow-prem-btn"
                             : "border-purple-1"
                         } ${
