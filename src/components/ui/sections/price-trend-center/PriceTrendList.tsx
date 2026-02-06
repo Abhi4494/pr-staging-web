@@ -1,9 +1,11 @@
+"use client";
 import { Price_Trend_Product_TYPE, REF } from "@/types";
 import Link from "next/link";
 import React from "react";
 import CustomLoader from "../../common/loader/LoaderV5";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
+import useAuth from "@/hooks/useAuth";
 
 interface Props {
   products: Price_Trend_Product_TYPE[];
@@ -11,14 +13,21 @@ interface Props {
   ref?: REF<HTMLDivElement | null>;
 }
 
-function Product(props: Price_Trend_Product_TYPE) {
-  const { name, link } = props;
+interface ProductProps extends Price_Trend_Product_TYPE {
+  isUserLoggedIn: boolean;
+}
+
+function Product(props: ProductProps) {
+  const { name, link, isUserLoggedIn } = props;
+  const productUrl = isUserLoggedIn
+    ? `price-trend-dashboard${link}`
+    : `/resource-center${link}-price-trends`;
   return (
     <div
       //   key={id}
       className="text-center bg-white rounded border border-gray-4 industrial-product-card"
     >
-      <Link href={`/resource-center${link}-price-trends`} className="p-2 block">
+      <Link href={productUrl} className="p-2 block">
         {name}
       </Link>
     </div>
@@ -27,10 +36,12 @@ function Product(props: Price_Trend_Product_TYPE) {
 
 function PriceTrendList(props: Props) {
   const { products, isLoading, ref } = props;
+  const isUserLoggedIn = useAuth();
 
   const GRADIENT = {
     background: "linear-gradient(67deg, #E5EFF8 0%, #EBE1FF 100%)",
   };
+
   return (
     <section className="mb-0 md:space-y-8 space-y-4">
       <div ref={ref} className="bg-gray-4 stn-pad-x py-4 leading-12">
@@ -46,7 +57,13 @@ function PriceTrendList(props: Props) {
           {!isLoading ? (
             isArrayValidAndNotEmpty(products) ? (
               products.map((product, index) => {
-                return <Product key={index} {...product} />;
+                return (
+                  <Product
+                    key={index}
+                    {...product}
+                    isUserLoggedIn={isUserLoggedIn}
+                  />
+                );
               })
             ) : (
               <div className="p-2 col-span-full flex items-center justify-center text-center">

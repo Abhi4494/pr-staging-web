@@ -2,6 +2,7 @@ import { Price_Trend_Product_TYPE } from "@/types";
 import Link from "next/link";
 import CustomLoader from "../../common/loader/LoaderV5";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
+import useAuth from "@/hooks/useAuth";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -15,6 +16,8 @@ function ProductList({ productList, isLoading }: Props) {
     background: "linear-gradient(67deg, #E5EFF8 0%, #EBE1FF 100%)",
   };
 
+  const isUserLoggedIn = useAuth();
+
   return (
     <>
       <section className="p-8">
@@ -27,15 +30,15 @@ function ProductList({ productList, isLoading }: Props) {
               productList && productList.length > 0 ? (
                 productList.map((product) => {
                   const { id, name, link } = product;
+                  const url = isUserLoggedIn
+                    ? `price-trend-dashboard${link}`
+                    : `/resource-center${link}-price-trends`;
                   return (
                     <div
                       key={id}
                       className="text-center bg-white rounded border border-gray-4 industrial-product-card"
                     >
-                      <Link
-                        href={`/resource-center${link}-price-trends`}
-                        className="p-2 block"
-                      >
+                      <Link href={url} className="p-2 block">
                         {name}
                       </Link>
                     </div>

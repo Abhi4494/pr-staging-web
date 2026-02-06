@@ -17,6 +17,7 @@ import {
   API_Price_Trend_List_TYPE,
 } from "@/types";
 import { scrollTabIntoView } from "@/utils/helpers";
+import useAuth from "@/hooks/useAuth";
 
 interface MCRReport extends API_MCR_Reports_List_TYPE {
   name: string;
@@ -257,6 +258,8 @@ export default function CommodityDashboard(props: Props) {
     }
   };
 
+  const isUserLoggedIn = useAuth();
+
   return (
     <>
       {showSection && (
@@ -385,19 +388,23 @@ export default function CommodityDashboard(props: Props) {
                             </span>
                           );
 
+                        const productUrl = isUserLoggedIn
+                          ? `price-trend-dashboard/${item.ProductUrl.replace("-price-trends", "")}`
+                          : `/resource-center/${item.ProductUrl}`;
+
                         return (
                           <div
                             key={idx}
                             className="flex gap-2 items-center py-3 text-left min-w-max text-black-2 text-sm"
                           >
                             <Link
-                              href={`/resource-center/${item.ProductUrl}`}
+                              href={productUrl}
                               className="text-purple-1 hover:underline hover:font-medium flex-shrink-0 w-35 flex truncate"
                             >
                               {item.ProductName}
                             </Link>
                             <span className="flex-shrink-0 flex-grow-1 w-20 whitespace-nowrap">
-                                {trendIcon}
+                              {trendIcon}
                             </span>
                             <span className="flex-shrink-0 flex-grow-1 w-20 whitespace-nowrap">
                               {(item.price_index[0]?.NewPrice ?? 0).toFixed(2)}

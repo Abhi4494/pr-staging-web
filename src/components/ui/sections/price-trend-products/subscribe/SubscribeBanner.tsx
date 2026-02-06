@@ -5,12 +5,16 @@ import React from "react";
 import { usePriceTrendSubscribe } from "./SubscribeContainer";
 import { containsString } from "@/utils/helpers";
 
-const SubscribeBanner = () => {
+const SubscribeBanner = ({ isUserLoggedIn }: { isUserLoggedIn: boolean }) => {
   const { productName, breadcrumb, slug } = usePriceTrendSubscribe();
 
   const url = containsString(slug, "-price-trends")
     ? slug
     : slug + "-price-trends";
+
+  const redirectUrl = isUserLoggedIn
+    ? `price-trend-dashboard/${url}`
+    : `/resource-center/${url}`;
 
   return (
     <section className="mb-0">
@@ -26,7 +30,7 @@ const SubscribeBanner = () => {
             />
             <BreadCrumb
               classes="text-gray-2/70 capitalize"
-              href={`/resource-center/${url}`}
+              href={redirectUrl}
               name={productName}
             />
             <BreadCrumb name={breadcrumb} isCurrent={true} />

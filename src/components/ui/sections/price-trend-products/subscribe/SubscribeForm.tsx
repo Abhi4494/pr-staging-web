@@ -10,6 +10,7 @@ import { containsString } from "@/utils/helpers";
 
 type Props = {
   className?: string;
+  isUserLoggedIn: boolean;
 };
 
 const defaultInputStyle = {
@@ -20,12 +21,16 @@ const defaultInputStyle = {
   showClearButton: false,
 };
 
-function SubscribeForm({ className }: Props) {
+function SubscribeForm({ className, isUserLoggedIn }: Props) {
   const { id, productName, slug } = usePriceTrendSubscribe();
 
   const url = containsString(slug, "-price-trends")
     ? slug
     : slug + "-price-trends";
+
+  const redirectUrl = isUserLoggedIn
+    ? `price-trend-dashboard/${url}`
+    : `/resource-center/${url}`;
 
   // Define the fields array dynamically for the Form component
   const fields = [
@@ -143,7 +148,7 @@ function SubscribeForm({ className }: Props) {
             assessments through a SaaS platform that lets you track markets by
             region, grade, currency, and more. For customized dashboards or
             additional details, contact our team.{" "}
-            <Link href={`/resource-center/${url}`} className="text-blue-1">
+            <Link href={redirectUrl} className="text-blue-1">
               {" "}
               Read More
             </Link>

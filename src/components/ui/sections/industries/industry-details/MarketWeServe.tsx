@@ -1,8 +1,10 @@
+"use client";
 import React from "react";
 import Link from "next/link";
 import { FileText, ChevronRight } from "lucide-react";
 import { useIndustryDetailProps } from "./IndustryDetailContainer";
 import { isArrayValidAndNotEmpty, preventDefault } from "@/utils/helpers";
+import useAuth from "@/hooks/useAuth";
 
 const MarketWeServe = () => {
   const {
@@ -75,6 +77,8 @@ const MarketWeServe = () => {
         };
       })
     : [];
+
+  const isUserLoggedIn = useAuth();
 
   return (
     <section className="pb-6 md:pb-12 space-y-6 md:space-y-10">
@@ -173,19 +177,20 @@ const MarketWeServe = () => {
 
             {/* Price Trends Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 min-[90rem]:grid-cols-4 gap-3 md:gap-4">
-              {priceTrendReportsData.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/resource-center/${item.link}-price-trends`}
-                  className="group block"
-                >
-                  <div className="px-4 py-3  bg-white ind-box-con border border-gray-4 group-hover:border-purple-1/50 group-hover:shadow-md transition-all duration-200 cursor-pointer text-center">
-                    <span className="text-sm md:text-base font-normal text-black-1 group-hover:text-purple-1 transition-colors duration-200">
-                      {item.title}
-                    </span>
-                  </div>
-                </Link>
-              ))}
+              {priceTrendReportsData.map((item) => {
+                const productUrl = isUserLoggedIn
+                  ? `price-trend-dashboard/${item.link}`
+                  : `/resource-center/${item.link}-price-trends`;
+                return (
+                  <Link key={item.id} href={productUrl} className="group block">
+                    <div className="px-4 py-3  bg-white ind-box-con border border-gray-4 group-hover:border-purple-1/50 group-hover:shadow-md transition-all duration-200 cursor-pointer text-center">
+                      <span className="text-sm md:text-base font-normal text-black-1 group-hover:text-purple-1 transition-colors duration-200">
+                        {item.title}
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>

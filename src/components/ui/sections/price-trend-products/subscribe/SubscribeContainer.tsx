@@ -4,6 +4,7 @@ import { createPropsContext } from "@/components/ui/common/new_context_providers
 import SubscribeBanner from "./SubscribeBanner";
 import SubscribeForm from "./SubscribeForm";
 import SubscribeBenefits from "./SubscribeBenefits";
+import useAuth from "@/hooks/useAuth";
 
 type Props = {
   id: number;
@@ -21,12 +22,14 @@ export const [PriceTrendSubscribeProvider, usePriceTrendSubscribe] =
 
 function SubscribeContainer(props: Props) {
 
+  const isUserLoggedIn = useAuth();
+
   return (
     <>
       <PriceTrendSubscribeProvider {...props} breadcrumb={"Request Form"}>
         <div className="bg-gray-1 space-y-[30px]">
-        <SubscribeBanner />
-        <SubscribeForm />
+        <SubscribeBanner isUserLoggedIn={isUserLoggedIn} />
+        <SubscribeForm isUserLoggedIn={isUserLoggedIn} />
         <SubscribeBenefits />
         </div>
       </PriceTrendSubscribeProvider>
