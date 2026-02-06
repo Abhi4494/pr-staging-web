@@ -17,6 +17,7 @@ import Link from "next/link";
 import LoaderV3 from "../../common/loader/LoaderV3";
 import Button from "../../common/Button";
 import { usePageH1Text } from "@/hooks/usePageH1Text";
+import useAuth from "@/hooks/useAuth";
 // import Loader from "../../common/Loader";  // Assuming you have a Loader component
 
 const anchorTitles = [
@@ -98,6 +99,8 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
   const [errorMsg, setErrorMsg] = useState("");
 
   const controllerRef = useRef<AbortController | null>(null);
+
+  const isUserLoggedIn = useAuth();
 
   const onClose = () => {
     if (window.history.length > 1) {
@@ -196,11 +199,15 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
               ...data,
               id: data.ProductID,
               name: data.Name,
-              Url: data.Url.includes("-price-trends")
+              Url: isUserLoggedIn
                 ? data.Url
-                : data.Url + "-price-trends",
+                : data.Url.includes("-price-trends")
+                  ? data.Url
+                  : data.Url + "-price-trends",
             })),
-            prefix: "resource-center",
+            prefix: isUserLoggedIn
+              ? "price-trend-dashboard"
+              : "resource-center",
           },
           {
             id: 5,

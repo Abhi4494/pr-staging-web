@@ -44,6 +44,8 @@ export default function CommodityDashboard(props: Props) {
     reportData,
   } = props;
 
+   const isUserLoggedIn = useAuth();
+
   const isCommoditySectionPresent = commodityPriceDatabase.length > 0;
   const isReportSectionPresent = Object.values(reportData).some(
     (report) => report.length > 0,
@@ -79,7 +81,9 @@ export default function CommodityDashboard(props: Props) {
           : key.includes("mcr")
             ? "reports"
             : key.includes("price")
-              ? "resource-center"
+              ? isUserLoggedIn
+                ? "price-trend-dashboard"
+                : "resource-center"
               : "";
         // Your logic here
         return {
@@ -257,8 +261,6 @@ export default function CommodityDashboard(props: Props) {
       scrollTabIntoView(tabEl, direction);
     }
   };
-
-  const isUserLoggedIn = useAuth();
 
   return (
     <>
@@ -525,7 +527,9 @@ export default function CommodityDashboard(props: Props) {
                           ? "reports"
                           : activeTab === "Production Cost Reports"
                             ? "cost-analysis"
-                            : "resource-center";
+                            : isUserLoggedIn
+                              ? "price-trend-dashboard"
+                              : "resource-center";
                       // const {} = report;
                       return (
                         <div
