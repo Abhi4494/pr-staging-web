@@ -55,7 +55,6 @@ const OurMethodologyCost = ({ imageSrc }: OurMethodologyCompProps) => {
             alt="Transformation Banner"
             width={500}
             height={500}
-            unoptimized={true}
             className="max-md:hidden w-full h-full object-cover object-bottom mix-blend-color-dodge translate-y-[25px] md:transalte-y-[50px] -ml-4 md:-ml-[36px]"
           />
         </div>
