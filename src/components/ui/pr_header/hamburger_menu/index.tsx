@@ -260,7 +260,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ onToggle, navLinks }) => 
               );
             })}
             <li className="md:hidden py-2 pb-[16px]">
-              <Link href="/contact-us">Contact Us</Link>
+              <Link href="/contact-us" onClick={handleToggle}>Contact Us</Link>
             </li>
             <li className="md:hidden py-2 pb-[16px]">
               <a href="https://new.procurementresource.com/account/login">Login</a>
