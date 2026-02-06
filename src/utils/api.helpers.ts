@@ -6,6 +6,7 @@ import { API_PRODUCT_TYPE, ApiBody, ApiParams } from "@/types";
 import { randInt } from "./helpers";
 import { fetchMetadataFromAPI, fetchSeoData } from "@/lib/seo-data/api";
 import { cache } from "react";
+import axios from "axios";
 
 const message = "Error Fetching Required Data!!! Please Try Again.";
 
@@ -268,6 +269,22 @@ export const pageH1Text = async (
   } catch (err) {
     console.log(err);
     return null;
+  }
+};
+
+export const isUserLoggedIn = async () => {
+  try {
+    const resp = await axios.get("/api/auth");
+    console.log("Vinayak running isUserLoggedIn function");
+    if (resp && resp.data) {
+      const { isLoggedIn } = resp.data;
+      return isLoggedIn;
+    }
+    return false;
+  } catch (error) {
+    // Handle errors that might occur during the API call
+    console.error("Error during the API call:", error);
+    return false; // Return false in case of an error
   }
 };
 

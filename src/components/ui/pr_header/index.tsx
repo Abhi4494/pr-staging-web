@@ -6,6 +6,8 @@ import HoverMenu from "./hover_menu";
 import HamburgerMenu from "./hamburger_menu";
 import { API_COUNTER_TYPE } from "@/types";
 import { Category } from "@/interfaces";
+import React from "react";
+import useAuth from "@/hooks/useAuth";
 
 type Props = {
   headerValues: API_COUNTER_TYPE;
@@ -58,7 +60,7 @@ function PR_Header(props: Props) {
               label: category.CategoryName,
               link: `industries/${category.Url}`,
               onClick: function (
-                e: React.MouseEvent<HTMLLIElement, MouseEvent>
+                e: React.MouseEvent<HTMLLIElement, MouseEvent>,
               ) {
                 if (category && category.Url === "#") {
                   e.preventDefault();
@@ -166,6 +168,12 @@ function PR_Header(props: Props) {
       ],
     },
   ];
+
+  const isUserLoggedIn = useAuth();
+  const redirectUrl = isUserLoggedIn
+    ? "https://new.procurementresource.com/Dashboard/Index"
+    : "https://new.procurementresource.com/account/login";
+
   return (
     <>
       <header className="bg-white">
@@ -178,6 +186,8 @@ function PR_Header(props: Props) {
                 onToggle={(open: boolean) => {
                   console.log(open);
                 }}
+                isUserLoggedIn={isUserLoggedIn}
+                redirectUrl={redirectUrl}
               />
             </div>
 
@@ -260,11 +270,8 @@ function PR_Header(props: Props) {
 
             {/* <!-- Login Button --> */}
             <div className="login-button tab-sm:hidden">
-              <a
-                href="https://new.procurementresource.com/account/login"
-                className="btn btn-login"
-              >
-                Login
+              <a href={redirectUrl} className="btn btn-login">
+                {isUserLoggedIn ? "Dashboard" : "Login"}
               </a>
             </div>
           </div>

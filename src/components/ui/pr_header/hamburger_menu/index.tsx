@@ -6,9 +6,16 @@ import { NavLinks } from "@/types";
 interface HamburgerMenuProps {
   onToggle?: (open: boolean) => void;
   navLinks: NavLinks[];
+  isUserLoggedIn?: boolean;
+  redirectUrl?: string;
 }
 
-const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ onToggle, navLinks }) => {
+const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
+  onToggle,
+  navLinks,
+  isUserLoggedIn=false,
+  redirectUrl="https://new.procurementresource.com/account/login"
+}) => {
   const [open, setOpen] = useState(false);
 
   // const navLinks = [
@@ -255,15 +262,23 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({ onToggle, navLinks }) => 
             {navLinks.map(({ label, menuItems }) => {
               return (
                 <li key={label}>
-                  <HoverMenu label={label} menuItems={menuItems} handleToggle={handleToggle} />
+                  <HoverMenu
+                    label={label}
+                    menuItems={menuItems}
+                    handleToggle={handleToggle}
+                  />
                 </li>
               );
             })}
             <li className="md:hidden py-2 pb-[16px]">
-              <Link href="/contact-us" onClick={handleToggle}>Contact Us</Link>
+              <Link href="/contact-us" onClick={handleToggle}>
+                Contact Us
+              </Link>
             </li>
             <li className="md:hidden py-2 pb-[16px]">
-              <a href="https://new.procurementresource.com/account/login">Login</a>
+              <a href={redirectUrl}>
+                {isUserLoggedIn ? "Dashboard" : "Login"}
+              </a>
             </li>
           </ul>
         </div>
