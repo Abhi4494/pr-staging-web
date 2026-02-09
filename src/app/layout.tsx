@@ -9,7 +9,7 @@ import { fetchCategories, fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
 import Toastify from "@/components/ui/common/toaster/v1/Toast";
 import { fetchHeadScript } from "@/lib/seo-data/api";
-// import { parseHeadHTML } from "@/lib/parseHeadHtml";
+import { parseHeadHTML } from "@/lib/parseHeadHtml";
 
 import LiveChat from "@/components/ui/common/LiveChatWidget";
 
@@ -64,23 +64,23 @@ export default async function RootLayout({
   const categories =
     response && Array.isArray(response.data) ? response.data : [];
 
-  // const headScriptResponse =
-    // results[2].status === "fulfilled" ? results[2].value : null;
-  // const { Analytics = "", Webmaster = "" } = headScriptResponse?.data || {};
+  const headScriptResponse =
+    results[2].status === "fulfilled" ? results[2].value : null;
+  const { Analytics = "", Webmaster = "" } = headScriptResponse?.data || {};
 
   // parse DB HTML
-  // const parsedAnalytics = parseHeadHTML(Analytics);
-  // const parsedWebmaster = parseHeadHTML(Webmaster);
+  const parsedAnalytics = parseHeadHTML(Analytics);
+  const parsedWebmaster = parseHeadHTML(Webmaster);
 
   return (
     <html lang="en">
       <head>
-        {/* {parsedAnalytics.scriptTags}
+        {parsedAnalytics.scriptTags}
         {parsedAnalytics.metaTags}
         {parsedAnalytics.linkTags}
         {parsedWebmaster.scriptTags}
         {parsedWebmaster.metaTags}
-        {parsedWebmaster.linkTags} */}
+        {parsedWebmaster.linkTags}
       </head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
         <PR_Header
