@@ -2,7 +2,7 @@ import { fetchRedirectUrl } from "@/lib/common/api";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function middleware(req: NextRequest) {
-  const { href, origin } = req.nextUrl;
+  const { href } = req.nextUrl;
   // Exclude static assets, images, and other non-relevant paths from middleware
   const excludePatterns = [
     "/_next/", // Exclude Next.js build files
@@ -23,19 +23,15 @@ export async function middleware(req: NextRequest) {
   if (excludePatterns.some((pattern) => href.includes(pattern))) {
     return NextResponse.next(); // Let these paths go through without modification
   }
-  const body = href.replace(origin, "https://procurement-resource.vercel.app");
 
   let redirectUrl: string | null = null;
 
   try {
     // const response = await fetch(`${REDIRECT_API_URL}?url=${pathname}`);
-    const response = await fetchRedirectUrl(body);
+    const response = await fetchRedirectUrl(href);
     if (response) {
       const data = response.data;
-      redirectUrl = data.NewUrl.replace(
-        "https://procurement-resource.vercel.app",
-        origin
-      );
+      redirectUrl = data.NewUrl;
     }
   } catch (error) {
     if (false) console.error("Failed to fetch redirect data", error);
