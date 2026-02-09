@@ -3,7 +3,7 @@
 import { LiveChatWidget } from "@livechat/widget-react"
  
 function LiveChat() {
-  return <LiveChatWidget license="17963970" />
+  return <LiveChatWidget license="12358764" />
 }
 
 export default LiveChat;
