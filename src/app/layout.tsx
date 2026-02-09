@@ -9,7 +9,7 @@ import { fetchCategories, fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
 import Toastify from "@/components/ui/common/toaster/v1/Toast";
 import { fetchHeadScript } from "@/lib/seo-data/api";
-import { parseHeadHTML } from "@/lib/parseHeadHtml";
+// import { parseHeadHTML } from "@/lib/parseHeadHtml";
 
 import LiveChat from "@/components/ui/common/LiveChatWidget";
 
