@@ -112,11 +112,11 @@ function ProductOverview({
                     Product Overview
                   </h2>
                 </div>
-                <div className="stn-pad-x text-md text-black-1">
+                {/* <div className="stn-pad-x text-md text-black-1">
                   <p className="font-medium capitalize">
                     {productName} Production Cost Reports
                   </p>
-                </div>
+                </div> */}
                 <div className="stn-pad-x text-black-2">
                   {/* <p className="leading-8">
                     The report provides a detailed analysis essential for
