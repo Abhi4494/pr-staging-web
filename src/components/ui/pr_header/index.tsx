@@ -26,28 +26,28 @@ function PR_Header(props: Props) {
         {
           label: "Manufacturing Plant Project Report",
           link: "manufacturing-plant-project-report",
-          value: (headerValues.total_mrr_reports || "").toString(),
+          value: (headerValues.total_mrr_reports+"+" || "").toString(),
         },
-        {
-          label: "Dashboard & Subscription",
-          link: "#",
-          value: (headerValues.Subscriptions || "").toString(),
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
+        // {
+        //   label: "Dashboard & Subscription",
+        //   link: "#",
+        //   value: (headerValues.Subscriptions || "").toString(),
+        //   onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+        //     e.preventDefault();
+        //     console.log("clicked");
+        //   },
+        // },
         {
           label: "Production Cost Report",
           // link: "#",
           // link: "pcr",
           link: "production-cost-report-store",
-          value: (headerValues.total_pcr_reports || "").toString(),
+          value: (headerValues.total_pcr_reports+"+" || "").toString(),
         },
         {
           label: "Price Trends",
           link: "price-trends",
-          value: (headerValues.total_pt_product || "").toString(),
+          value: (headerValues.total_pt_product+"+" || "").toString(),
         },
       ],
     },
@@ -245,7 +245,7 @@ function PR_Header(props: Props) {
                   alt="Call Support Icon"
                 />
               </Link>
-              <button className="language-selector flex">
+              {/* <button className="language-selector flex">
                 <label htmlFor="language" className="visually-hidden">
                   <Image
                     src={"/globe.svg"}
@@ -257,7 +257,7 @@ function PR_Header(props: Props) {
                 <select id="language" name="language" className="text-black-2">
                   <option value="en">EN</option>
                 </select>
-              </button>
+              </button> */}
               <Link href={"/websearch"} aria-label="Search">
                 <Image
                   src="/search.svg"
