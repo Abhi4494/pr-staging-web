@@ -8,7 +8,7 @@ type Props = {
 };
 
 const FormV2: React.FC = (props: Props) => {
-  const { clearBtn = false, showApiError=false } = props;
+  const { clearBtn = false, showApiError = false } = props;
 
   const {
     handleSubmit,
@@ -142,7 +142,7 @@ const FormV2: React.FC = (props: Props) => {
             <button
               type="submit"
               disabled={loading}
-              className={`w-full py-2 px-4 ${loading ? "animate-pulse" : ""} ${
+              className={`w-full py-2 px-4 ${loading ? "animate-pulse cursor-not-allowed pointer-events-none" : ""} ${
                 SubmitbuttonClass ||
                 "bg-blue-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               } disabled:bg-gray-400`}

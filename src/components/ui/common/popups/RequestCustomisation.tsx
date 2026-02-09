@@ -46,7 +46,7 @@ function RequestCustomisation(props: Props) {
       SpecificRequest: "",
       captcha: "",
     }),
-    []
+    [],
   );
   const captchaToken = generateCaptchaToken();
 
@@ -133,7 +133,7 @@ function RequestCustomisation(props: Props) {
       const { name, value } = e.target;
       setFormData((prev) => ({ ...prev, [name]: value }));
     },
-    []
+    [],
   );
 
   // ========================================
@@ -150,7 +150,7 @@ function RequestCustomisation(props: Props) {
       }
 
       const isValid = Object.values(validationErrors).every(
-        (value) => value === ""
+        (value) => value === "",
       );
 
       if (isValid) {
@@ -175,8 +175,8 @@ function RequestCustomisation(props: Props) {
           ProductId !== ""
             ? { ...body, ProductId: ProductId }
             : ReportId !== ""
-            ? { ...body, ReportId: ReportId }
-            : { ...body };
+              ? { ...body, ReportId: ReportId }
+              : { ...body };
         try {
           // body[`ReportId`] = String(context?.id ?? 0);
           if (apiEndPoint == "") throw new Error("No End Point");
@@ -218,7 +218,7 @@ function RequestCustomisation(props: Props) {
       closeForm,
       validate,
       initialFormData,
-    ]
+    ],
   );
 
   return (
@@ -351,7 +351,7 @@ function RequestCustomisation(props: Props) {
             countryInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus-within:border-gray-2 focus-within:ring-1 focus-within:ring-gray-1 outline-none transition placeholder:text-sm"
             countryInputClassName="focus:outline-none ml-2"
             labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
-            />
+          />
           <div className="relative job-title">
             <label
               htmlFor="JobTitle"
@@ -380,7 +380,7 @@ function RequestCustomisation(props: Props) {
             <label
               htmlFor="request"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
-              >
+            >
               <MessageSquare className="text-purple-1" size={16} />
               Ask Specific Request
             </label>
@@ -393,13 +393,13 @@ function RequestCustomisation(props: Props) {
               className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
               value={formData.SpecificRequest}
               onChange={handleChange}
-              />
+            />
           </div>
           <div ref={captchaContainerRef} className="relative col-span-full">
             <label
               htmlFor="captcha"
               className="flex items-center gap-2 font-medium text-black-1 text-sm mb-1"
-              >
+            >
               <ShieldAlert className="text-purple-1" size={16} />
               Enter Captcha
             </label>
@@ -416,7 +416,7 @@ function RequestCustomisation(props: Props) {
                   type="button"
                   className="rounded bg-purple-1 text-white px-4 py-2 flex items-center"
                   onClick={() => handleCaptchaRefresh(500, setCaptcha, setSpin)}
-                  >
+                >
                   <span className={`${spin ? "animate-spin " : ""}`}>
                     &#8635;
                   </span>
@@ -433,7 +433,7 @@ function RequestCustomisation(props: Props) {
                   placeholder="Enter captcha"
                   onChange={handleChange}
                   className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
-                  />
+                />
                 <div className="text-gray-2">|</div>
               </div>
             </div>
@@ -445,8 +445,11 @@ function RequestCustomisation(props: Props) {
           </div>
           <button
             type="submit"
+            disabled={submitting}
             className={`col-span-full mt-1 py-3 rounded-md bg-[linear-gradient(90deg,_#2B7FFF_0%,_#9810FA_100%)] text-white font-normal flex items-center justify-center gap-2 text-base shadow shadow-purple-200 hover:from-[#4677d6] hover:to-[#9820fe] transition ${
-              submitting ? "animate-pulse " : ""
+              submitting
+                ? "animate-pulse cursor-not-allowed pointer-events-none"
+                : ""
             } disabled:bg-gray-400 disabled:opacity-55`}
           >
             <Send size={18} />
@@ -473,7 +476,8 @@ export default RequestCustomisation;
   /> */
 }
 
-{/* <div className="relative country">
+{
+  /* <div className="relative country">
   <label
     htmlFor="country"
     className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
@@ -496,4 +500,5 @@ export default RequestCustomisation;
       {validationErrors.Country}
     </span>
   )}
-</div> */}
+</div> */
+}

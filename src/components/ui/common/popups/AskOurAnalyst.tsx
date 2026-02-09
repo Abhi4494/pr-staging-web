@@ -447,8 +447,11 @@ function AskOurAnalyst(props: Props) {
           </div>
           <button
             type="submit"
+            disabled={submitting}
             className={`col-span-full mt-1 py-3 rounded-md bg-[linear-gradient(135deg,_#615FFF_0%,_#AD46FF_50%,_#F6339A_100%)] text-white font-normal flex items-center justify-center gap-2 text-base shadow shadow-purple-200 hover:from-[#4677d6] hover:to-[#9820fe] transition ${
-              submitting ? "animate-pulse " : ""
+              submitting
+                ? "animate-pulse cursor-not-allowed pointer-events-none"
+                : ""
             } disabled:bg-gray-400 disabled:opacity-55`}
           >
             <Send size={18} />

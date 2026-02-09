@@ -37,6 +37,8 @@ function RenderPopUp({
   productId,
   reportId,
 }: Props) {
+  const popupContainerRef = React.useRef<HTMLDivElement | null>(null);
+
   // Effect to manage overflow and scroll-gutter
   React.useEffect(() => {
     if (isOpen) {
@@ -70,7 +72,10 @@ function RenderPopUp({
     <>
       {isOpen && isValidPopUp && (
         <div className="fixed z-99 top-0 left-0 w-full h-full bg-black/70 flex items-center justify-center">
-          <div className="m-4 absolute h-[500px] overflow-y-auto scrollbar-hide rounded-2xl shadow-lg">
+          <div
+            ref={popupContainerRef}
+            className="m-4 absolute h-[500px] overflow-y-auto scrollbar-hide rounded-2xl shadow-lg"
+          >
             <button
               className="absolute  bg-white right-1 top-1 border border-purple-1 rounded-full hover:scale-105"
               onClick={handleClose} // Close popup when overlay is clicked
