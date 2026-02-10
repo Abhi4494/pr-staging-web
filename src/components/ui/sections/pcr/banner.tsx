@@ -44,8 +44,6 @@ const Banner = async () => {
     ];
   }
 
-  console.log(h1Text);
-
   return (
     <section className="mb-0 pcr-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
