@@ -25,7 +25,8 @@ const offices = [
     flag: "/contact/uk.webp",
     address:
       "6 Gardner Place, Becketts Close, Feltham TW14 0BX, Greater London",
-    phone: "+44-753-713-2163",
+    // phone: "+44-753-713-2163",
+    phone: "+44-753-717-1117",
   },
 
   {
@@ -74,7 +75,8 @@ const GetinTouch = () => {
                 <span className="inline-flex items-center justify-center bg-gray-1 rounded-md h-8 w-8">
                   <Phone size={18} className="text-purple-1" />
                 </span>
-                +1-415-325-5166
+                {/* +1-415-325-5166 */}
+                +1-307-363-1045
               </div>
               <div className="flex items-center gap-3 text-black text-base">
                 <span className="inline-flex items-center justify-center bg-gray-1 rounded-md h-8 w-8">
