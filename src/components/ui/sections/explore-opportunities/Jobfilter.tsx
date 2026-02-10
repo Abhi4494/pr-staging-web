@@ -1,6 +1,6 @@
 import React, { Ref, useState } from "react";
 import { ChevronDown, Globe, ArrowDown } from "lucide-react";
-import Link from "next/link";
+// import Link from "next/link";
 // import JobCards from "./JobCards";
 import { Job } from "@/app/explore-opportunities/page";
 import SearchRoleModal from "../../common/popups/careers/FilterModal";
@@ -139,8 +139,8 @@ const Jobfilter = (props: Props) => {
           Jobs Available
         </p>
 
-        <Link
-          href="#jobs"
+        <div
+          // href="#jobs"
           aria-label="Go to jobs"
           className="inline-flex items-center justify-center"
           >
@@ -148,7 +148,7 @@ const Jobfilter = (props: Props) => {
             className="w-8 h-8 text-purple-1 animate-bounce"
             strokeWidth={2}
             />
-        </Link>
+        </div>
       </div>
 
       {/* jobs section anchor */}

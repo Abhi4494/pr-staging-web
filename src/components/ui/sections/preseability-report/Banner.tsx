@@ -16,7 +16,7 @@ function PreseabilityReportBanner({ productName, h1Text="" }: props) {
             {/* Left Content */}
             <div className="text-left text-white lg:w-11/12 my-auto">
               <h1 className="stn-h1 font-medium mb-4 capitalize">
-                {h1Text || `${productName} Cost Report`} 
+                {h1Text || `${productName} Production Cost Reports`} 
               </h1>
               {/* <p className="text-md text-gray-5 mb-4 lg:pr-28 leading-8">
                 The report provides a detailed analysis essential for

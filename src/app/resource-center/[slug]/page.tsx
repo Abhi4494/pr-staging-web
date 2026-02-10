@@ -13,6 +13,9 @@ import { notFound } from "next/navigation";
 import React from "react";
 import { cache } from "react";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 const getPriceTrendDetail = cache(async (slug: string) => {
   const apiBody = { url: slug };
   const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
@@ -48,6 +51,11 @@ export async function generateMetadata({ params }: UrlParams) {
   }
 
   const { price_trend_seo_data: seoData } = data;
+  if (!seoData)
+    return {
+      title: "Procurement Resource",
+      description: "Procurement Resource",
+    };
 
   return {
     title: seoData.MetaTitle,
@@ -105,7 +113,8 @@ const PriceTrendProducts = async ({
   const data = results[0].status === "fulfilled" ? results[0].value : null;
   const testimonialResp =
     results[1].status === "fulfilled" ? results[1].value : null;
-  const clientResp = results[2].status === "fulfilled" ? results[2].value : null;
+  const clientResp =
+    results[2].status === "fulfilled" ? results[2].value : null;
   const counterValuesResp =
     results[3].status === "fulfilled" ? results[3].value : null;
 

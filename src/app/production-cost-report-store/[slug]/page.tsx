@@ -14,7 +14,7 @@ import Report from "@/components/ui/sections/preseability-report/Report";
 import SectionLinks from "@/components/ui/sections/preseability-report/SectionLinks";
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
 import { notFound } from "next/navigation";
-import LoaderV3 from "@/components/ui/common/loader/LoaderV3";
+// import LoaderV3 from "@/components/ui/common/loader/LoaderV3";
 import RenderPopUp from "@/components/ui/common/popups";
 import { splitAndJoin } from "@/utils/helpers";
 import { PCRPricingPlan } from "@/interfaces";
@@ -108,15 +108,15 @@ function PreseabilityProductDetail({
     loadProductDetails();
   }, [slug]);
 
-  if (loading) {
-    return (
-      <>
-        <div className="h-screen">
-          <LoaderV3 />
-        </div>
-      </>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <>
+  //       <div className="h-screen">
+  //         <LoaderV3 />
+  //       </div>
+  //     </>
+  //   );
+  // }
 
   if (!loading && !validProduct) {
     notFound();
@@ -145,7 +145,7 @@ function PreseabilityProductDetail({
         />
       )}
       <PreseabilityReportBanner
-        h1Text={(`${productName} ${productDetails.titleSuffix}`) as string}
+        h1Text={(`${productName} ${productDetails.titleSuffix || ""}`) as string}
         productName={productName}
       />
       <ExtLinks
