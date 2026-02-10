@@ -22,7 +22,8 @@ const links = [
     popUpName: "",
     href: "/methodology/manufacturing-plant-project-report",
     type: "link",
-    icon: <Icon name="analytics" className="w-5 h-5" />,
+    icon: <Icon name="document" className="w-5 h-5" />,
+    // icon: <Icon name="analytics" className="w-5 h-5" />,
     onclick: {},
   },
   {
@@ -31,7 +32,7 @@ const links = [
     popUpName: "request-customisation",
     // href: "/",
     type: "button",
-    icon: <Icon name="inquiry" className="w-5 h-5" />,
+    icon: <Icon name="customize" className="w-5 h-5" />,
     onclick: {},
   },
   {
@@ -40,7 +41,7 @@ const links = [
     popUpName: "ask-an-analyst",
     // href: "/",
     type: "button",
-    icon: <Icon name="customize" className="w-5 h-5" />,
+    icon: <Icon name="analytics" className="w-5 h-5" />,
     onclick: {},
   },
   {
