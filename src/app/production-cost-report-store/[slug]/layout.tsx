@@ -4,8 +4,8 @@ import { seoImage, seoImageObj } from "@/utils/helpers";
 // import Head from "next/head";
 import React from "react";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// export const dynamic = "force-dynamic";
+// export const revalidate = 0;
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;

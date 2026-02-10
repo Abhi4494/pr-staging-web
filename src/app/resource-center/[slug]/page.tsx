@@ -13,8 +13,8 @@ import { notFound } from "next/navigation";
 import React from "react";
 import { cache } from "react";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// export const dynamic = "force-dynamic";
+// export const revalidate = 0;
 
 const getPriceTrendDetail = cache(async (slug: string) => {
   const apiBody = { url: slug };
