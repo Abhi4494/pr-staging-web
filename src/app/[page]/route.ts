@@ -24,7 +24,7 @@ export async function GET(req: Request) {
     // Fetch the sitemap XML based on the dynamic `page` parameter
     const response = await fetch(
       // `https://your-api-endpoint.com/${temp}-sitemap.xml`
-      `${process.env.NEXT_PUBLIC_SITEMAP_BASE_URL}/${pathname}`,
+      `${process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${pathname}`,
     );
     if (response.status !== 200) {
       // notFound();
