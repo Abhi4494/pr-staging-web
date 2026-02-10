@@ -14,7 +14,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
   onToggle,
   navLinks,
   isUserLoggedIn=false,
-  redirectUrl="https://new.procurementresource.com/account/login"
+  redirectUrl="account/login"
 }) => {
   const [open, setOpen] = useState(false);
 
@@ -276,9 +276,9 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
               </Link>
             </li>
             <li className="md:hidden py-2 pb-[16px]">
-              <a href={redirectUrl}>
+              <Link href={`/${redirectUrl}`}>
                 {isUserLoggedIn ? "Dashboard" : "Login"}
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

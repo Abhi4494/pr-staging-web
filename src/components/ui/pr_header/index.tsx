@@ -19,6 +19,11 @@ function PR_Header(props: Props) {
 
   const isCategoriesEmpty = categories.length === 0;
 
+  const isUserLoggedIn = useAuth();
+  const redirectUrl = isUserLoggedIn
+    ? "Dashboard/Index"
+    : "account/login";
+
   const navLinks = [
     {
       label: "Procurement Digital Tools",
@@ -26,28 +31,28 @@ function PR_Header(props: Props) {
         {
           label: "Manufacturing Plant Project Report",
           link: "manufacturing-plant-project-report",
-          value: (headerValues.total_mrr_reports+"+" || "").toString(),
+          value: (headerValues.total_mrr_reports + "+" || "").toString(),
         },
-        // {
-        //   label: "Dashboard & Subscription",
-        //   link: "#",
-        //   value: (headerValues.Subscriptions || "").toString(),
-        //   onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-        //     e.preventDefault();
-        //     console.log("clicked");
-        //   },
-        // },
+        {
+          label: "Dashboard & Subscription",
+          link: redirectUrl,
+          value: (headerValues.Subscriptions + "+" || "").toString(),
+          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+            e.preventDefault();
+            console.log("clicked");
+          },
+        },
         {
           label: "Production Cost Report",
           // link: "#",
           // link: "pcr",
           link: "production-cost-report-store",
-          value: (headerValues.total_pcr_reports+"+" || "").toString(),
+          value: (headerValues.total_pcr_reports + "+" || "").toString(),
         },
         {
           label: "Price Trends",
           link: "price-trends",
-          value: (headerValues.total_pt_product+"+" || "").toString(),
+          value: (headerValues.total_pt_product + "+" || "").toString(),
         },
       ],
     },
@@ -169,11 +174,6 @@ function PR_Header(props: Props) {
     },
   ];
 
-  const isUserLoggedIn = useAuth();
-  const redirectUrl = isUserLoggedIn
-    ? "https://new.procurementresource.com/Dashboard/Index"
-    : "https://new.procurementresource.com/account/login";
-
   return (
     <>
       <header className="bg-white">
@@ -270,9 +270,9 @@ function PR_Header(props: Props) {
 
             {/* <!-- Login Button --> */}
             <div className="login-button tab-sm:hidden">
-              <a href={redirectUrl} className="btn btn-login">
+              <Link href={`/${redirectUrl}`} className="btn btn-login">
                 {isUserLoggedIn ? "Dashboard" : "Login"}
-              </a>
+              </Link>
             </div>
           </div>
         </nav>
