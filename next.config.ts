@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+    // Force all user agents to receive blocking metadata
+  htmlLimitedBots: /.*/,// This regex matches all user agents
   images: {
     unoptimized: true,
     domains: [

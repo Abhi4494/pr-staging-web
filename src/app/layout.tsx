@@ -12,6 +12,7 @@ import { fetchHeadScript } from "@/lib/seo-data/api";
 import { parseHeadHTML } from "@/lib/parseHeadHtml";
 
 import LiveChat from "@/components/ui/common/LiveChatWidget";
+import CookiesStrip from "@/components/ui/common/CookiesStrip";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -94,8 +95,8 @@ export default async function RootLayout({
         <main className="space-y-[50px]">{children}</main>
         <PR_Footer categories={categories} />
         <Toastify />
-
         <LiveChat/>
+        <CookiesStrip/>
       </body>
     </html>
   );
