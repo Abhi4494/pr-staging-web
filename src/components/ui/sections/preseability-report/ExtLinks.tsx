@@ -8,7 +8,7 @@ import React from "react";
 type Props = {
   handleHowToOrderReport?: () => void;
   handlePopUpOpen?: (popUpName: string) => void;
-  requestSampleLink: string;
+  requestSampleLink?: string;
 };
 
 const links = [
