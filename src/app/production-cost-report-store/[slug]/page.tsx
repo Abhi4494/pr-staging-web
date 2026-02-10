@@ -151,6 +151,7 @@ function PreseabilityProductDetail({
       <ExtLinks
         handleHowToOrderReport={handleHowToOrderReport}
         handlePopUpOpen={handlePopUpOpen}
+        requestSampleLink={`${slug}/request-sample`}
       />
       <SectionLinks seclinks={seclinks} />
       <ProductOverview
@@ -158,6 +159,7 @@ function PreseabilityProductDetail({
         productName={productName}
         overview={productDetails.productOverview as string | TrustedHTML}
         pricingDetails={productDetails.pricingDetails as PCRPricingPlan[]}
+        altText={(`${productName} ${productDetails.titleSuffix || ""}`) as string}
       />
       <ProductDetails
         productName={productName}

@@ -9,6 +9,7 @@ type props = {
   productId: string;
   overview?: string | TrustedHTML;
   pricingDetails?: PCRPricingPlan[];
+  altText?: string;
 };
 
 // type Plan = {
@@ -61,6 +62,7 @@ function ProductOverview({
   productName,
   overview,
   pricingDetails,
+  altText="Graphs and statistics sheets on table",
 }: props) {
   function OverView() {
     return (
@@ -152,7 +154,7 @@ function ProductOverview({
                       }
                       width={1000}
                       height={1000}
-                      alt="Graphs and statistics sheets on table"
+                      alt={altText}
                       className="w-full h-full object-cover"
                     />
                   </div>

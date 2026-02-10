@@ -604,7 +604,7 @@
   @apply text-black-1;
 }
 .mcr-report-summary h3 {
-  @apply text-black-1 font-bold;
+  @apply text-purple-1 bg-gray-4 p-2 xl:text-[30px] lg:text-[24px] text-[18px] font-medium;
 }
 .mcr-report-summary br {
   @apply hidden;

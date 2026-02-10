@@ -8,15 +8,26 @@ import React from "react";
 type Props = {
   handleHowToOrderReport?: () => void;
   handlePopUpOpen?: (popUpName: string) => void;
+  requestSampleLink: string;
 };
 
 const links = [
+  // {
+  //   idx: 1,
+  //   label: "Download Free Sample",
+  //   popUpName: "",
+  //   // href: "/",
+  //   type: "button",
+  //   // icon: <SquareMenu size={16} />,
+  //   icon: <Icon name="sample" className="w-5 h-5" />,
+  //   onclick: {},
+  // },
   {
     idx: 1,
-    label: "Download Free Sample",
+    label: "Request Sample",
     popUpName: "",
-    // href: "/",
-    type: "button",
+    href: "/",
+    type: "link",
     // icon: <SquareMenu size={16} />,
     icon: <Icon name="sample" className="w-5 h-5" />,
     onclick: {},
@@ -61,9 +72,13 @@ const links = [
   },
 ];
 
-function ExtLinks({ handleHowToOrderReport, handlePopUpOpen }: Props) {
+function ExtLinks({
+  handleHowToOrderReport,
+  handlePopUpOpen,
+  requestSampleLink = "#",
+}: Props) {
   const linkRefs = React.useRef(
-    links.map(() => React.createRef<HTMLDivElement>())
+    links.map(() => React.createRef<HTMLDivElement>()),
   );
 
   function handleScrollIntoView(idx: number) {
@@ -83,33 +98,36 @@ function ExtLinks({ handleHowToOrderReport, handlePopUpOpen }: Props) {
             }
           >
             {links.map((link, idx) => {
+              console.log(idx === 0 && link, "0");
               return (
-                <div
-                  key={idx}
-                  ref={linkRefs.current[idx]}
-                  className={`${idx === 0 ? "hidden" : ""}`}
-                >
-                  <ButtonItem
-                    // key={idx}
-                    type={link.type}
-                    label={link.label}
-                    // href={link.href}
-                    icon={link.icon}
-                    className={`${
-                      idx === 0 && "animated-gradient"
-                    } bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center whitespace-nowrap`}
-                    onClick={() => {
-                      if (link.type === "button") {
-                        handleScrollIntoView(idx);
-                      }
-                      if (typeof link.onclick === "function") {
-                        link.onclick(handleHowToOrderReport);
-                      } else {
-                        handlePopUpOpen?.(link.popUpName);
-                      }
-                    }}
-                  />
-                </div>
+                idx !== 0 && (
+                  <div
+                    key={idx}
+                    ref={linkRefs.current[idx]}
+                    // className={`${idx === 0 ? "hidden" : ""}`}
+                  >
+                    <ButtonItem
+                      // key={idx}
+                      type={link.type}
+                      label={link.label}
+                      href={idx === 0 ? requestSampleLink : undefined}
+                      icon={link.icon}
+                      className={`${
+                        idx === 0 && "animated-gradient"
+                      } bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center whitespace-nowrap`}
+                      onClick={() => {
+                        if (link.type === "button") {
+                          handleScrollIntoView(idx);
+                        }
+                        if (typeof link.onclick === "function") {
+                          link.onclick(handleHowToOrderReport);
+                        } else {
+                          handlePopUpOpen?.(link.popUpName);
+                        }
+                      }}
+                    />
+                  </div>
+                )
               );
             })}
           </Buttons>
