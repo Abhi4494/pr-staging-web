@@ -1,14 +1,61 @@
+// Dynamic imports for lazy loading components below the fold
+// This reduces the initial JavaScript bundle size and improves LCP
+import dynamic from "next/dynamic";
 import Toastify from "@/components/ui/common/toaster/v1/Toast";
 import CommodityDashboard from "@/components/ui/sections/homepage/CommodityDashboard";
-import CommodityNewsletter from "@/components/ui/sections/homepage/CommodityNewsletter";
-import ContactSection from "@/components/ui/sections/homepage/Contact";
 import HomePageBanner from "@/components/ui/sections/homepage/HomePageBanner";
-import OurClients from "@/components/ui/sections/homepage/OurClients";
-import OurSolutions from "@/components/ui/sections/homepage/OurSolutions";
-import TestimonialCarousel from "@/components/ui/sections/homepage/TestimonialCarousel";
-import UpdateCenter from "@/components/ui/sections/homepage/UpdateCenter";
-import WorkWithUs from "@/components/ui/sections/homepage/WorkWithUs";
 import { fetchPostProducts } from "@/lib/common/api";
+
+// Lazy load components that are below the fold (not immediately visible)
+// These will be loaded only when needed, reducing initial page load time
+const CommodityNewsletter = dynamic(
+  () => import("@/components/ui/sections/homepage/CommodityNewsletter"),
+  {
+    loading: () => <div className="min-h-[200px]" />, // Placeholder to prevent layout shift
+  }
+);
+
+const ContactSection = dynamic(
+  () => import("@/components/ui/sections/homepage/Contact"),
+  {
+    loading: () => <div className="min-h-[400px]" />,
+  }
+);
+
+const OurClients = dynamic(
+  () => import("@/components/ui/sections/homepage/OurClients"),
+  {
+    loading: () => <div className="min-h-[300px]" />,
+  }
+);
+
+const OurSolutions = dynamic(
+  () => import("@/components/ui/sections/homepage/OurSolutions"),
+  {
+    loading: () => <div className="min-h-[400px]" />,
+  }
+);
+
+const TestimonialCarousel = dynamic(
+  () => import("@/components/ui/sections/homepage/TestimonialCarousel"),
+  {
+    loading: () => <div className="min-h-[300px]" />,
+  }
+);
+
+const UpdateCenter = dynamic(
+  () => import("@/components/ui/sections/homepage/UpdateCenter"),
+  {
+    loading: () => <div className="min-h-[400px]" />,
+  }
+);
+
+const WorkWithUs = dynamic(
+  () => import("@/components/ui/sections/homepage/WorkWithUs"),
+  {
+    loading: () => <div className="min-h-[300px]" />,
+  }
+);
 import { fetchCommodityDashboardApi } from "@/lib/homepage/api";
 import { fetchMCRReportsList } from "@/lib/mcr/api";
 import { fetchPostReportList } from "@/lib/pcr/api";

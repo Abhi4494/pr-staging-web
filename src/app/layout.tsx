@@ -80,6 +80,19 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Resource Hints - Speeds up external resource loading */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://api.claight.net" />
+        <link
+          rel="dns-prefetch"
+          href="https://adminportal.procurementresource.com"
+        />
+
         {parsedAnalytics.scriptTags}
         {parsedAnalytics.metaTags}
         {parsedAnalytics.linkTags}
