@@ -1065,6 +1065,25 @@
 .pcr-product-report-detail table td {
   @apply border border-purple-1 md:p-4 bg-white;
 }
+/* pcr-product-overview */
+.pcr-product-overview {
+  @apply space-y-4;
+}
+.pcr-product-overview ul{
+  @apply list-disc pl-4;
+}
+.pcr-product-overview h2{
+  @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[41px] md:text-[30px] text-[25px];
+}
+.pcr-product-overview h2 strong{
+  @apply font-medium;
+}
+.pcr-product-overview h3{
+  @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[38px] md:text-[25px] text-[18px];
+}
+.pcr-product-overview h3{
+  @apply font-medium;
+}
 
 /* News and Articel */
 

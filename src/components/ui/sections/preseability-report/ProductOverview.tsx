@@ -65,7 +65,7 @@ function ProductOverview({
   function OverView() {
     return (
       <p
-        className={`leading-8 ${cn("h2", ["text-purple-2 stn-h2 bg-gray-4"])}`}
+        className={`pcr-product-overview leading-8 ${cn("h2", ["text-purple-2 stn-h2 bg-gray-4"])}`}
         dangerouslySetInnerHTML={{ __html: overview ?? "" }}
       />
     );

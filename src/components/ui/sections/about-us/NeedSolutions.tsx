@@ -25,7 +25,7 @@ const offices = [
     flag: "/contact/uk.webp",
     address:
       "6 Gardner Place, Becketts Close, Feltham TW14 0BX, Greater London",
-    phone: "+44-753-713-2163",
+    phone: "+44-753-717-1117",
   },
 
   {
@@ -40,14 +40,15 @@ const offices = [
     country: "USA",
     flag: "/about/usa.webp",
     address: "30 North Gould Street, Sheridan, Wyoming, 82801 (US)",
-    phone: "+1-415-325-5166",
+    phone: "+1-307-363-1045",
   },
 
   {
     country: "India",
     flag: "/about/india.webp",
     address: "Level IV, C 130 Noida, Sector 2, 201301 (India)",
-    phone: "+91-123-456-7890",
+    // phone: "+91-123-456-7890",
+    phone: "+91-885-062-9517",
   },
 ];
 
