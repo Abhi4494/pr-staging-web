@@ -4,7 +4,6 @@ import { NextResponse } from "next/server";
 
 // This function will handle requests to dynamic `.xml` routes
 export async function GET(req: Request) {
-  console.log("second");
   const temp = new URL(req.url);
 
   const { pathname } = temp;
