@@ -102,7 +102,7 @@ function NeedMoreHelpSection({
           )}
           {/* footer design 2 */}
           {footer2 && (
-            <div className="flex flex-col gap-2 xl:flex-row justify-between xl:items-center rounded-lg bg-blue-4 text-white py-4">
+            <div className="flex flex-col gap-2 min-[1281px]:flex-row justify-between min-[1281px]:items-center rounded-lg bg-blue-4 text-white py-4">
               <div className="var-fsize flex items-center desk-sm:h-20 desk-sm:mb-2">
                 {/* semi-circle */}
                 <div className="mr-2 desk-sm:overflow-hidden desk-sm:rotate-45 rotate-7">
