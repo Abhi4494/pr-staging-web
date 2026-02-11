@@ -3,6 +3,7 @@
 import React from "react";
 import { fetchTestimonials } from "@/lib/common/api";
 import StaticTestimonial from "../../common/testimonials/StaticTestimonials";
+import TestimonialCarouselSkeleton from "./skeletons/TestimonialCarouselSkeleton";
 
 export type TestimonialApiData = {
   index: number;
@@ -31,8 +32,10 @@ export default function TestimonialCarousel({
   containerClassName = "",
 }: Props) {
   const [testimonials, setTestimonials] = React.useState([]);
+  const [isLoading, setIsLoading] = React.useState(true);
 
   React.useEffect(() => {
+    setIsLoading(true);
     fetchTestimonials()
       .then((res) => {
         if (res.statusCode === 200)
@@ -52,10 +55,24 @@ export default function TestimonialCarousel({
             }),
           );
         else setTestimonials([]);
+        setIsLoading(false);
       })
-      .catch(() => setTestimonials([]));
+      .catch(() => {
+        setTestimonials([]);
+        setIsLoading(false);
+      });
   }, []);
 
+  // Show skeleton while loading
+  if (isLoading) {
+    return (
+      <div className="stn-pad-x">
+        <TestimonialCarouselSkeleton />
+      </div>
+    );
+  }
+
+  // Hide section if no data
   if (!testimonials || testimonials.length === 0) return <div></div>;
 
   const showTestimonials = testimonials && testimonials.length > 0;

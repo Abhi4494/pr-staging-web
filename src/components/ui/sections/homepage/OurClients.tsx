@@ -9,25 +9,39 @@ import React, { useRef } from "react";
 import type { Swiper as SwiperType } from "swiper";
 import { fetchClientLogos } from "@/lib/common/api";
 import { ClientLogos } from "../pcr/OurClientsPcr";
+import OurClientsSkeleton from "./skeletons/OurClientsSkeleton";
 
 function OurClients() {
   const swiperRef = useRef<SwiperType | null>(null);
 
   const [clientLogos, setClientLogos] = React.useState<ClientLogos[]>([]);
+  const [isLoading, setIsLoading] = React.useState(true);
 
   React.useEffect(() => {
     async function loadClientsLogos() {
+      setIsLoading(true);
       const response = await fetchClientLogos();
       if (response.statusCode === 200) {
         setClientLogos(response.data);
       } else {
         setClientLogos([]);
       }
+      setIsLoading(false);
     }
 
     loadClientsLogos();
   }, []);
 
+  // Show skeleton while loading
+  if (isLoading) {
+    return (
+      <div>
+        <OurClientsSkeleton />
+      </div>
+    );
+  }
+
+  // Hide section if no data
   if (!clientLogos || clientLogos.length === 0) {
     return null;
   }

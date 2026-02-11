@@ -14,6 +14,7 @@ import Link from "next/link";
 import React from "react";
 import { fetchNewsAndArticles } from "@/lib/news-and-articles/api";
 import { fetchBlogsList } from "@/lib/blog-listings/api";
+import UpdateCenterSkeleton from "./skeletons/UpdateCenterSkeleton";
 
 // interface Posts = {}
 
@@ -31,9 +32,11 @@ const DEFAULT_SWIPER_LIST_LENGTH = 12;
 
 export default function UpdateCenter() {
   const [swiperList, setSwiperList] = React.useState<SwiperList[] | null>(null);
+  const [isLoading, setIsLoading] = React.useState(true);
 
   React.useEffect(() => {
     async function loadPosts() {
+      setIsLoading(true);
       const newsResponse = await fetchNewsAndArticles();
       const blogsResponse = await fetchBlogsList();
 
@@ -42,7 +45,7 @@ export default function UpdateCenter() {
       } else {
         const aggregatedList = Array.from(
           { length: DEFAULT_SWIPER_LIST_LENGTH },
-          (_, i) => i
+          (_, i) => i,
         )
           .map((d) => {
             const blogData = blogsResponse.data[d];
@@ -74,10 +77,21 @@ export default function UpdateCenter() {
 
         setSwiperList(aggregatedList);
       }
+      setIsLoading(false);
     }
     loadPosts();
   }, []);
 
+  // Show skeleton while loading
+  if (isLoading) {
+    return (
+      <div className="stn-pad-x">
+        <UpdateCenterSkeleton />
+      </div>
+    );
+  }
+
+  // Hide section if no data
   if (swiperList === null) {
     return null;
   }
