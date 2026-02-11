@@ -1,9 +1,10 @@
-import { H1Text } from "@/interfaces";
+import { StaticPageData } from "@/interfaces";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 
 function bannerSection({
   h1Text = "Our Production Cost Report Catalogue",
-}: H1Text) {
+  breadCrumb = "Industrial Products Covered",
+}: StaticPageData) {
   return (
     <>
       <section className="mb-0">
@@ -22,7 +23,10 @@ function bannerSection({
                 href="/"
                 separator={<span className={`mx-1 text-gray-2`}>/</span>}
               />
-              <BreadCrumb name="Industrial Products Covered" isCurrent={true} />
+              <BreadCrumb
+                name={breadCrumb || "Industrial Products Covered"}
+                isCurrent={true}
+              />
             </BreadCrumbs>
           </div>
         </div>

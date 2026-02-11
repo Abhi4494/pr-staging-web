@@ -3,7 +3,7 @@ import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import Counter from "../../common/Counter";
 import { API_COUNTER_TYPE } from "@/types";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 type Props = {
   counterValues: API_COUNTER_TYPE;
@@ -44,13 +44,18 @@ const Banner = (props: Props) => {
     ];
   }
 
-      const apiBody = {
-        slug: "industries",
-      };
-    
-      const defaultH1Text = "Industries We Cater To";
-    
-      const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const apiBody = {
+    slug: "industries",
+  };
+
+  const defaultH1Text = "Industries We Cater To";
+  const defaultBreadCrumb = "Industries";
+
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <section className="mb-0 indus-banner-main bg-top-center bg-cover bg-no-repeat">
@@ -58,17 +63,18 @@ const Banner = (props: Props) => {
         <div>
           <h1 className="stn-h1">{h1Text || "Industries We Cater To"}</h1>
           <p className="max-w-2xl leading-7 my-3 md:my-4">
-            With over 1,000 industrial products in our database, you&apos;ll find
-            detailed cost analyses tailored to your specific business needs.
-            Can&apos;t find your particular product? Contact our team - we&apos;ll develop
-            a custom solution to meet your exact requirements.
+            With over 1,000 industrial products in our database, you&apos;ll
+            find detailed cost analyses tailored to your specific business
+            needs. Can&apos;t find your particular product? Contact our team -
+            we&apos;ll develop a custom solution to meet your exact
+            requirements.
           </p>
         </div>
         <div>
           <BreadCrumbs className="py-2">
             <BreadCrumb href={"/"} name="Home" />
             {/* <BreadCrumb href={"/"} name="Page" /> */}
-            <BreadCrumb name="Industries" isCurrent={true} />
+            <BreadCrumb name={breadCrumb || "Industries"} isCurrent={true} />
           </BreadCrumbs>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left text-white max-w-4xl my-4 md:my-8">

@@ -17,7 +17,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import { handleScrollIntoView } from "@/utils/helpers";
 import { useSearchParams } from "next/navigation";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -198,13 +198,21 @@ function PriceTrendCoverage() {
     slug: "resource-center",
   };
   const defaultH1Text = "Price Trend Coverage";
+  const defaultBreadCrumb = "Resource Center";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <>
       <div>
-        <PriceTrendCoverageBanner h1Text={h1Text || defaultH1Text} />
+        <PriceTrendCoverageBanner
+          h1Text={h1Text || defaultH1Text}
+          breadCrumb={breadCrumb}
+        />
         <Coverage />
         {!isIndustryLoading
           ? displayIndustry === "show" && (

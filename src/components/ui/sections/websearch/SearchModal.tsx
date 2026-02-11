@@ -16,7 +16,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import Link from "next/link";
 import LoaderV3 from "../../common/loader/LoaderV3";
 import Button from "../../common/Button";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 import useAuth from "@/hooks/useAuth";
 // import Loader from "../../common/Loader";  // Assuming you have a Loader component
 
@@ -258,8 +258,13 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
   };
 
   const defaultH1Text = "Procurement Resource Search Tools";
+  const defaultBreadCrumb = "";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <section className="absolute h-full top-0 left-0 w-full z-9999 bg-white flex stn-pad-x">

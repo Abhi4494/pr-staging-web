@@ -1,9 +1,9 @@
 "use client";
 import React from "react";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
-import { H1Text } from "@/interfaces";
+import { StaticPageData } from "@/interfaces";
 
-export const Banner = ({ h1Text = "Frequently Asked Question" }: H1Text) => {
+export const Banner = ({ h1Text = "Frequently Asked Question", breadCrumb="FAQs" }: StaticPageData) => {
   return (
     <section className="mb-0">
       <div className="stn-pad-x pr-gradient-1 py-[25px]">
@@ -17,7 +17,7 @@ export const Banner = ({ h1Text = "Frequently Asked Question" }: H1Text) => {
               href="/"
               separator={<span className={`mx-1 text-gray-2`}>/</span>}
             />
-            <BreadCrumb name="FAQs" isCurrent={true} />
+            <BreadCrumb name={breadCrumb || "FAQs"} isCurrent={true} />
           </BreadCrumbs>
         </div>
       </div>

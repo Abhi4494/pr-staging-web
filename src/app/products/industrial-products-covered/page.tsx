@@ -21,7 +21,7 @@ import { PCR_API_PRODUCT_TYPE } from "@/types";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
 import { handleScrollIntoView } from "@/utils/helpers";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 // import { fetchProducts } from "@/lib/pcr/api";
 
 // Constants
@@ -167,12 +167,17 @@ export default function IndustrialProductsCovered() {
     slug: "products/industrial-products-covered",
   };
   const defaultH1Text = "Industrial Products Covered";
+  const defaultBreadCrumb = "Industrial Products Covered";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
   return (
     <div className="bg-gray-1 space-y-[50px]">
       <SearchTermContext.Provider value={{ searchTerm, setSearchTerm }}>
-        <Banner h1Text={h1Text || defaultH1Text} />
+        <Banner h1Text={h1Text || defaultH1Text} breadCrumb={breadCrumb} />
         <Coverage />
 
         <div className="mb-0">

@@ -17,7 +17,7 @@ import { MCR_Report_Type } from "@/types";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import { handleScrollIntoView } from "@/utils/helpers";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 //Constants
 const DEFAULT_PAGE_SIZE = 12;
@@ -161,13 +161,21 @@ function MCRReports() {
     slug: "reports",
   };
   const defaultH1Text = "Reports";
+  const defaultBreadCrumb = "Reports";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <>
       <div className="">
-        <MCRReportsBanner h1Text={h1Text || defaultH1Text} />
+        <MCRReportsBanner
+          h1Text={h1Text || defaultH1Text}
+          breadCrumb={breadCrumb}
+        />
         <SearchSection
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}

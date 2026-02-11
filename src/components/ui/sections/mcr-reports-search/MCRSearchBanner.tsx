@@ -1,10 +1,13 @@
-import { H1Text } from "@/interfaces";
+import { StaticPageData } from "@/interfaces";
 import Banner from "../../common/CustomBanner";
 
-function MCRSearchBanner({ h1Text = "Reports & Tools" }: H1Text) {
+function MCRSearchBanner({
+  h1Text = "Reports & Tools",
+  breadCrumb = "Reports & Tools",
+}: StaticPageData) {
   const breadcrumbsList = [
     { name: "Home", href: "/", isCurrent: false },
-    { name: "Reports & Tools", isCurrent: true },
+    { name: breadCrumb || "Reports & Tools", isCurrent: true },
   ];
 
   return (

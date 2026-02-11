@@ -1,7 +1,10 @@
-import { H1Text } from "@/interfaces";
+import { StaticPageData } from "@/interfaces";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 
-function Banner({ h1Text = "Industrial Products Covered" }: H1Text) {
+function Banner({
+  h1Text = "Industrial Products Covered",
+  breadCrumb = "Industrial Products Covered",
+}: StaticPageData) {
   return (
     <>
       <section>
@@ -12,7 +15,10 @@ function Banner({ h1Text = "Industrial Products Covered" }: H1Text) {
             </h1>
             <BreadCrumbs>
               <BreadCrumb href="/" name="Home" />
-              <BreadCrumb name="Industrial Products Covered" isCurrent={true} />
+              <BreadCrumb
+                name={breadCrumb || "Industrial Products Covered"}
+                isCurrent={true}
+              />
             </BreadCrumbs>
           </div>
         </div>

@@ -6,6 +6,7 @@ import { useSearch } from "../../common/new_context_providers/SearchContext";
 type Props = {
   handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   h1Text?: string;
+  breadCrumb?: string;
 };
 
 const Banner = (props: Props) => {
@@ -27,7 +28,7 @@ const Banner = (props: Props) => {
           <div>
             <BreadCrumbs className="py-2">
               <BreadCrumb href={"/"} name="Home" />
-              <BreadCrumb href={"/"} name="Career" />
+              <BreadCrumb href={"/"} name={props.breadCrumb || "Career"} />
               <BreadCrumb name="Explore Opportunities" isCurrent={true} />
             </BreadCrumbs>
           </div>

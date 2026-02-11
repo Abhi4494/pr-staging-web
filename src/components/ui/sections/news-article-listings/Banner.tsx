@@ -25,6 +25,7 @@ type Props = {
   activeCategory?: Industry;
   setActiveCategory?: Dispatch<SetStateAction<Industry | undefined>>;
   h1Text?: string;
+  breadCrumb?: string;
 };
 
 const Banner = (props: Props) => {
@@ -89,7 +90,10 @@ const Banner = (props: Props) => {
             {/* BreadCrumbs Component */}
             <BreadCrumbs className="py-2">
               <BreadCrumb href={"/"} name="Home" />
-              <BreadCrumb name="News and Articles" isCurrent={true} />
+              <BreadCrumb
+                name={props.breadCrumb || "News and Articles"}
+                isCurrent={true}
+              />
             </BreadCrumbs>
           </div>
         </div>

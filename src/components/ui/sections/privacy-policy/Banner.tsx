@@ -1,15 +1,20 @@
 "use client";
 import React from "react";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 export const Banner = () => {
   const apiBody = {
     slug: "privacy-policy",
   };
   const defaultH1Text = "Privacy Policy";
+  const defaultBreadCrumb = "Privacy Policy";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <section className="mb-0">
@@ -22,7 +27,10 @@ export const Banner = () => {
               href="/"
               separator={<span className={`mx-1 text-gray-2`}>/</span>}
             />
-            <BreadCrumb name="Privacy Policy" isCurrent={true} />
+            <BreadCrumb
+              name={breadCrumb || "Privacy Policy"}
+              isCurrent={true}
+            />
           </BreadCrumbs>
         </div>
       </div>

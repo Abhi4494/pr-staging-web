@@ -1,15 +1,20 @@
 "use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 const Banner = () => {
   const apiBody = {
     slug: "supplier-compass",
   };
   const defaultH1Text = "Supplier Compass";
+  const defaultBreadCrumb = "Supplier Compass";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
   return (
     <section className="mb-0 supp-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">
@@ -25,7 +30,10 @@ const Banner = () => {
           <BreadCrumbs className="py-2">
             <BreadCrumb href={"/"} name="Home" />
             <BreadCrumb href={"/service"} name="Service" />
-            <BreadCrumb name="Supplier Compass" isCurrent={true} />
+            <BreadCrumb
+              name={breadCrumb || "Supplier Compass"}
+              isCurrent={true}
+            />
           </BreadCrumbs>
         </div>
       </div>

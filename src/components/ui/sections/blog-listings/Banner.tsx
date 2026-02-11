@@ -7,6 +7,7 @@ type Props = {
   searchTerm?: string;
   handleSearchChange?: (value: string) => void;
   h1Text?: string;
+  breadCrumb?: string;
   blogsListRef?: REF<HTMLDivElement | null>;
 };
 
@@ -38,11 +39,12 @@ function BlogListingBanner({
   searchTerm,
   handleSearchChange,
   h1Text = "Blogs",
+  breadCrumb = "Blogs",
   blogsListRef,
 }: Props) {
   const breadcrumbsList = [
     { name: "Home", href: "/", isCurrent: false },
-    { name: "Blogs", isCurrent: true },
+    { name: breadCrumb, isCurrent: true },
   ];
 
   return (

@@ -1,8 +1,11 @@
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
-import { H1Text } from "@/interfaces";
+import { StaticPageData } from "@/interfaces";
 
-const Banner = ({ h1Text = "Fill The Form" }: H1Text) => {
+const Banner = ({
+  h1Text = "Fill The Form",
+  breadCrumb = "Fill The Form",
+}: StaticPageData) => {
   return (
     <section className="mb-0 relative">
       <div className="eo-banner-main-form bg-top-center bg-cover  bg-no-repeat">
@@ -22,7 +25,10 @@ const Banner = ({ h1Text = "Fill The Form" }: H1Text) => {
                 href={"/explore-opportunities"}
                 name="Explore Opportunities"
               />
-              <BreadCrumb name="Fill The Form" isCurrent={true} />
+              <BreadCrumb
+                name={breadCrumb || "Fill The Form"}
+                isCurrent={true}
+              />
             </BreadCrumbs>
           </div>
         </div>

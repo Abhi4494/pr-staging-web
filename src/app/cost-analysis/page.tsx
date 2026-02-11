@@ -2,7 +2,7 @@
 import CostAnalysisBanner from "@/components/ui/sections/cost-analysis/CostAnalysisBanner";
 import CostAnalysisContainer from "@/components/ui/sections/cost-analysis/CostAnalysisContainer";
 import { SearchProvider } from "@/components/ui/common/new_context_providers/SearchContext";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 function CostAnalysisPage() {
   const apiBody = {
@@ -10,12 +10,20 @@ function CostAnalysisPage() {
   };
 
   const defaultH1Text = "Cost Analysis";
+  const defaultBreadCrumb = "Cost Analysis";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <>
-      <CostAnalysisBanner h1Text={h1Text || defaultH1Text} />
+      <CostAnalysisBanner
+        h1Text={h1Text || defaultH1Text}
+        breadCrumb={breadCrumb}
+      />
       <SearchProvider>
         <CostAnalysisContainer />
       </SearchProvider>

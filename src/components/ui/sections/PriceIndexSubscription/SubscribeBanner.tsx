@@ -3,9 +3,9 @@
 import BreadCrumb, { BreadCrumbs } from "@/components/ui/common/BreadCrumbs";
 import React from "react";
 import { usePriceIndexSubscribe } from "./SubscribeContainer";
-import { H1Text } from "@/interfaces";
+import { StaticPageData } from "@/interfaces";
 
-const SubscribeBanner = ({ h1Text = "Product" }: H1Text) => {
+const SubscribeBanner = ({ h1Text = "Product" }: StaticPageData) => {
   const { breadcrumb } = usePriceIndexSubscribe();
 
   return (

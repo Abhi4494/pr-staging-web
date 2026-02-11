@@ -1,7 +1,7 @@
-import { H1Text } from "@/interfaces";
+import { StaticPageData } from "@/interfaces";
 import Banner from "../../common/CustomBanner";
 
-function CostAnalysisBanner({ h1Text }: H1Text) {
+function CostAnalysisBanner({ h1Text, breadCrumb="Cost Analysis" }: StaticPageData) {
   const breadcrumbs = [
     {
       name: "home",
@@ -9,7 +9,7 @@ function CostAnalysisBanner({ h1Text }: H1Text) {
       isCurrent: false,
     },
     {
-      name: "Cost Analysis",
+      name: breadCrumb || "Cost Analysis",
       href: "/cost-analysis",
       isCurrent: true,
     },

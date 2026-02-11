@@ -3,7 +3,7 @@ import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import Button from "../../common/Button";
 import { ArrowUpRight } from "lucide-react";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 const PriceBanner = () => {
   const apiBody = {
@@ -11,8 +11,13 @@ const PriceBanner = () => {
   };
 
   const defaultH1Text = "Price Trends";
+  const defaultBreadCrumb = "Reports";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <section
@@ -32,7 +37,7 @@ const PriceBanner = () => {
           <BreadCrumbs className="py-2">
             <BreadCrumb href={"/"} name="Home" />
             {/* <BreadCrumb href={"/"} name="Page" /> */}
-            <BreadCrumb name="Reports" isCurrent={true} />
+            <BreadCrumb name={breadCrumb || "Reports"} isCurrent={true} />
           </BreadCrumbs>
         </div>
         <Button

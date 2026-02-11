@@ -5,7 +5,7 @@ import FaqAccordion from "@/components/ui/sections/faqs/FaqAccordion";
 import { fetchFAQs } from "@/lib/faqs/api";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 const Faqs = () => {
   const [faqs, setFaqs] = React.useState([]);
@@ -34,12 +34,17 @@ const Faqs = () => {
   };
 
   const defaultH1Text = "Frequently Asked Question";
+  const defaultBreadCrumb = "FAQs";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <div>
-      <Banner h1Text={h1Text || defaultH1Text} />
+      <Banner h1Text={h1Text || defaultH1Text} breadCrumb={breadCrumb}/>
       {loading && !isArrayValidAndNotEmpty(faqs) ? (
         <div className="flex justify-center items-center py-20">
           <CustomLoader />

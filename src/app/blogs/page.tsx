@@ -7,7 +7,7 @@ import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import BlogListingBanner from "@/components/ui/sections/blog-listings/Banner";
 import LatestBlogCarousel from "@/components/ui/sections/blog-listings/BlogCarousel";
 import BlogList from "@/components/ui/sections/blog-listings/BlogList";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 import { fetchBlogsList } from "@/lib/blog-listings/api";
 import {
   convertDataToBlogList,
@@ -99,15 +99,21 @@ function BlogListing() {
   };
 
   const defaultH1Text = "Blogs";
+  const defaultBreadCrumb = "Blogs";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <>
       <div>
         <BlogListingBanner
-        blogsListRef={blogsListRef}
+          blogsListRef={blogsListRef}
           h1Text={h1Text || defaultH1Text}
+          breadCrumb={breadCrumb || defaultBreadCrumb}
           searchTerm={searchTerm}
           handleSearchChange={handleSearchChange}
         />

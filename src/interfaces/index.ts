@@ -538,3 +538,7 @@ export interface HashTagBlogsDetail {
 export interface H1Text {
   h1Text?: string | null;
 }
+export interface StaticPageData {
+  h1Text?: string | null;
+  breadCrumb?: string | null;
+}

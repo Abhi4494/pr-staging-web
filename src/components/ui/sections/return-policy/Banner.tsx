@@ -1,15 +1,20 @@
 "use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 const Banner = () => {
   const apiBody = {
     slug: "return-policy",
   };
   const defaultH1Text = "Return/Refund Policy";
+  const defaultBreadCrumb = "Return/Refund Policy";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <section className="mb-0 rp-banner-main bg-top-center bg-cover bg-no-repeat">
@@ -27,7 +32,10 @@ const Banner = () => {
         <div>
           <BreadCrumbs className="py-2">
             <BreadCrumb href={"/"} name="Home" />
-            <BreadCrumb name="Return/Refund Policy" isCurrent={true} />
+            <BreadCrumb
+              name={breadCrumb || "Return/Refund Policy"}
+              isCurrent={true}
+            />
           </BreadCrumbs>
         </div>
       </div>

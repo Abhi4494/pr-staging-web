@@ -1,5 +1,5 @@
 "use client";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 
 function ProcureBanner() {
@@ -7,8 +7,13 @@ function ProcureBanner() {
     slug: "procure-360",
   };
   const defaultH1Text = "Procure 360";
+  const defaultBreadCrumb = "Procure 360";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
   return (
     <>
       <section
@@ -31,7 +36,7 @@ function ProcureBanner() {
               <BreadCrumb href="/" name="Home" isCurrent={false} />
               <BreadCrumb
                 href="/procure-360"
-                name="Procure 360"
+                name={breadCrumb || "Procure 360"}
                 isCurrent={true}
               />
             </BreadCrumbs>

@@ -8,7 +8,7 @@ import { Industry } from "../industrial-products-covered/BrowseIndustry";
 import { fetchTagsList } from "@/lib/common/api";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { HashTagList } from "@/interfaces";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 const NewsAndArticlesContainer = () => {
   const [categories, setCategories] = React.useState<Industry[] | undefined>();
@@ -42,8 +42,13 @@ const NewsAndArticlesContainer = () => {
   };
 
   const defaultH1Text = "News and Articles";
+  const defaultBreadCrumb = "News and Articles";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <>
@@ -51,6 +56,7 @@ const NewsAndArticlesContainer = () => {
         <div className="relative">
           <Banner
             h1Text={h1Text || defaultH1Text}
+            breadCrumb={breadCrumb || defaultBreadCrumb}
             newsListRef={newsListRef}
             categories={categories}
             setCategories={setCategories}

@@ -2,7 +2,7 @@
 import React from "react";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 import { H1Text } from "@/interfaces";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 export const Banner = ({ h1Text = "Contact Us" }: H1Text) => {
   const apiBody = {
@@ -10,8 +10,13 @@ export const Banner = ({ h1Text = "Contact Us" }: H1Text) => {
   };
 
   const defaultH1Text = h1Text || "Contact Us";
+  const defaultBreadCrumb = "Contact Us";
 
-  const { h1Text: h1 } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text: h1, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <section className="mb-0">
@@ -24,7 +29,7 @@ export const Banner = ({ h1Text = "Contact Us" }: H1Text) => {
               href="/"
               separator={<span className={`mx-1 text-gray-2`}>/</span>}
             />
-            <BreadCrumb name="Contact Us" isCurrent={true} />
+            <BreadCrumb name={breadCrumb || "Contact Us"} isCurrent={true} />
           </BreadCrumbs>
         </div>
       </div>

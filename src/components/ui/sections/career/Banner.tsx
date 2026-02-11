@@ -2,12 +2,15 @@ import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import { ChevronRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import { H1Text } from "@/interfaces";
+import { StaticPageData } from "@/interfaces";
 
 const linkHref = "/explore-opportunities";
 const linkLabel = "Search Jobs";
 
-const Banner = ({ h1Text = "Discover Your Potential" }: H1Text) => {
+const Banner = ({
+  h1Text = "Discover Your Potential",
+  breadCrumb = "Career",
+}: StaticPageData) => {
   return (
     <section className="mb-0 ">
       <div className="career-banner-main bg-top-center bg-cover relative bg-no-repeat">
@@ -23,7 +26,7 @@ const Banner = ({ h1Text = "Discover Your Potential" }: H1Text) => {
           <div>
             <BreadCrumbs className="py-2">
               <BreadCrumb href={"/"} name="Home" />
-              <BreadCrumb name="Career" isCurrent={true} />
+              <BreadCrumb name={breadCrumb || "Career"} isCurrent={true} />
             </BreadCrumbs>
           </div>
 

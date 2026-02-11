@@ -14,20 +14,23 @@ import { useState, useEffect } from "react";
 //   };
 // }
 
-interface UsePageH1TextResult {
+interface useStaticPageDataResult {
   h1Text: string;
+  breadCrumb: string;
   loading: boolean;
   error: string | null;
 }
 
 // Custom hook to fetch the H1 text for a page
-export const usePageH1Text = (
+export const useStaticPageData = (
   body: ApiBody,
   defaultH1Text: string,
+  defaultBreadCrumb: string,
   params?: ApiParams,
   signal?: AbortSignal,
-): UsePageH1TextResult => {
+): useStaticPageDataResult => {
   const [h1Text, setH1Text] = useState<string>("");
+  const [breadCrumb, setBreadCrumb] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -45,11 +48,15 @@ export const usePageH1Text = (
           response.statusCode !== 200 ||
           !response.data ||
           response.data.page_name === null ||
-          response.data.page_name === undefined
+          response.data.page_name === undefined ||
+          response.data.BreadCrumb === null ||
+          response.data.BreadCrumb === undefined
         ) {
           setH1Text(defaultH1Text);
+          setBreadCrumb(defaultBreadCrumb);
         } else {
           setH1Text(response.data.page_name);
+          setBreadCrumb(response.data.BreadCrumb);
         }
       } catch (err) {
         console.log(err);
@@ -62,5 +69,5 @@ export const usePageH1Text = (
     fetchH1Text();
   }, []);
 
-  return { h1Text, loading, error };
+  return { h1Text, breadCrumb, loading, error };
 };

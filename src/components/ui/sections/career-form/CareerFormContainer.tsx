@@ -9,7 +9,7 @@ import {
 import Banner from "./Banner";
 import JobSubmitForm from "./JobForm";
 import { API_Job_Listing } from "@/interfaces";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 interface Props {
   jobDetails: API_Job_Listing | null;
@@ -23,13 +23,18 @@ function CareerFormContainer(props: Props) {
   const { data: locations = [] } = useFetchJobLocations({});
   const { data: departments = [] } = useFetchJobDepartments({});
 
-    const apiBody = {
-      slug: "career-form",
-    };
-  
-    const defaultH1Text = "Fill The Form";
-  
-    const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const apiBody = {
+    slug: "career-form",
+  };
+
+  const defaultH1Text = "Fill The Form";
+  const defaultBreadCrumb = "Fill The Form";
+
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   const jobs = data.map((job) => {
     return {
@@ -41,7 +46,7 @@ function CareerFormContainer(props: Props) {
 
   return (
     <>
-      <Banner h1Text={h1Text || defaultH1Text} />
+      <Banner h1Text={h1Text || defaultH1Text} breadCrumb={breadCrumb} />
       <JobSubmitForm
         jobDetails={jobDetails}
         jobs={jobs}

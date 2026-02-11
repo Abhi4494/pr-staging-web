@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react";
 // import { fetchPostProducts } from "@/lib/common/api";
 import { useInView } from "react-intersection-observer";
 import { loadPostProducts } from "@/utils/api.helpers";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 type Product = {
   id: number;
@@ -169,12 +169,17 @@ function IndustrialProductsList() {
   };
 
   const defaultH1Text = "Our Production Cost Report Catalogue";
+  const defaultBreadCrumb = "Industrial Products Covered";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <div className="bg-gray-1 space-y-[20px] mb-[50px]">
-      <BannerSection h1Text={h1Text} />
+      <BannerSection h1Text={h1Text} breadCrumb={breadCrumb} />
       <SearchProductSection
         searchItem={searchItem}
         setSearchItem={setSearchItem}

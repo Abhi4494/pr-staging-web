@@ -17,7 +17,7 @@ import OurMethodologySpend from "@/components/ui/sections/spend-analytics/OurMet
 import AchieveSection from "@/components/ui/sections/spend-analytics/AchieveSection";
 import SpendFaq from "@/components/ui/sections/spend-analytics/SpendFaqs";
 import StaticTestimonial from "@/components/ui/common/testimonials/StaticTestimonials";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 const contentData = {
   title: "Case Studies",
@@ -107,13 +107,18 @@ const SpendAnalytics = () => {
   const apiBody = {
     slug: "spend-analytics",
   };
-    const defaultH1Text = "Spend Analytics";
-  
-    const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const defaultH1Text = "Spend Analytics";
+  const defaultBreadCrumb = "Spend Analytics";
+
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <div className="">
-      <Banner h1Text={h1Text || defaultH1Text}/>
+      <Banner h1Text={h1Text || defaultH1Text} breadCrumb={breadCrumb} />
       <AboutToolSection />
       {/* <TransformOperation /> */}
       {/* <ComplexityCarousel /> */}

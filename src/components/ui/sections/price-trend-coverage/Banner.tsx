@@ -1,10 +1,13 @@
-import { H1Text } from "@/interfaces";
+import { StaticPageData } from "@/interfaces";
 import Banner from "../../common/CustomBanner";
 
-function PriceTrendCoverageBanner({ h1Text = "Price Trend Coverage" }: H1Text) {
+function PriceTrendCoverageBanner({
+  h1Text = "Price Trend Coverage",
+  breadCrumb = "Resource Center",
+}: StaticPageData) {
   const breadcrumbsList = [
     { name: "Home", href: "/", isCurrent: false },
-    { name: "Resource Center", isCurrent: true },
+    { name: breadCrumb || "Resource Center", isCurrent: true },
   ];
 
   return (

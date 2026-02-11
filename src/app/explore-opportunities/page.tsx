@@ -4,7 +4,7 @@ import PartofourTeam from "@/components/ui/sections/career/PartofourTeam";
 import Contact from "@/components/ui/sections/contact-us/Contact";
 import Banner from "@/components/ui/sections/explore-opportunities/Banner";
 import Jobfilter from "@/components/ui/sections/explore-opportunities/Jobfilter";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 import { handleScrollIntoView } from "@/utils/helpers";
 import React from "react";
 
@@ -36,13 +36,22 @@ const ExploreOpportunities = () => {
   };
 
   const defaultH1Text = "Explore Opportunities";
+  const defaultBreadCrumb = "Career";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
   return (
     <>
       <SearchProvider>
         <div>
-          <Banner h1Text={h1Text || defaultH1Text} handleSubmit={handleSubmit} />
+          <Banner
+            h1Text={h1Text || defaultH1Text}
+            breadCrumb={breadCrumb}
+            handleSubmit={handleSubmit}
+          />
           <Jobfilter
             // jobs={jobs}
             ref={jobCardsRef}

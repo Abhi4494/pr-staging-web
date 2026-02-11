@@ -1,9 +1,12 @@
 "use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
-import { H1Text } from "@/interfaces";
+import { StaticPageData } from "@/interfaces";
 
-const Banner = ({ h1Text = "Complexity Reduction" }: H1Text) => {
+const Banner = ({
+  h1Text = "Complexity Reduction",
+  breadCrumb = "Complexity Reduction",
+}: StaticPageData) => {
   return (
     <section
       className={`mb-0 lg:bg-[url('/complexity-reduction/banner.webp')] md:gradient-md-only lg:bg-cover lg:bg-top-center lg:bg-no-repeat gradient-md-only`}
@@ -22,7 +25,10 @@ const Banner = ({ h1Text = "Complexity Reduction" }: H1Text) => {
           <BreadCrumbs className="py-2">
             <BreadCrumb href={"/"} name="Home" />
             {/* <BreadCrumb href={"/"} name="Page" /> */}
-            <BreadCrumb name="Complexity Reduction" isCurrent={true} />
+            <BreadCrumb
+              name={breadCrumb || "Complexity Reduction"}
+              isCurrent={true}
+            />
           </BreadCrumbs>
         </div>
       </div>

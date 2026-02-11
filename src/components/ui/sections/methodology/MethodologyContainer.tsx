@@ -1,5 +1,5 @@
 "use client";
-import { usePageH1Text } from "@/hooks/usePageH1Text";
+import { useStaticPageData } from "@/hooks/useStaticPageData";
 import MethodologyCardList from "./CardList";
 import MethodologyBanner from "./MethodologyBanner";
 import { MethodologyCardsData } from "./MethodologyData";
@@ -23,12 +23,20 @@ function MethodologyContainer() {
   };
 
   const defaultH1Text = "Methodology";
+  const defaultBreadCrumb = "Methodology";
 
-  const { h1Text } = usePageH1Text(apiBody, defaultH1Text);
+  const { h1Text, breadCrumb } = useStaticPageData(
+    apiBody,
+    defaultH1Text,
+    defaultBreadCrumb,
+  );
 
   return (
     <>
-      <MethodologyBanner h1Text={h1Text || defaultH1Text} />
+      <MethodologyBanner
+        h1Text={h1Text || defaultH1Text}
+        breadCrumb={breadCrumb}
+      />
       <section>
         <div className="stn-pad-x my-[25px]">
           <p className="text-lg lg:text-2xl text-purple-1 mb-7">
