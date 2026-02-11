@@ -8,6 +8,7 @@ import { API_COUNTER_TYPE } from "@/types";
 import { Category } from "@/interfaces";
 import React from "react";
 import useAuth from "@/hooks/useAuth";
+import { getFormattedValue } from "@/utils/helpers";
 
 type Props = {
   headerValues: API_COUNTER_TYPE;
@@ -20,9 +21,7 @@ function PR_Header(props: Props) {
   const isCategoriesEmpty = categories.length === 0;
 
   const isUserLoggedIn = useAuth();
-  const redirectUrl = isUserLoggedIn
-    ? "Dashboard/Index"
-    : "account/login";
+  const redirectUrl = isUserLoggedIn ? "Dashboard/Index" : "account/login";
 
   const navLinks = [
     {
@@ -31,12 +30,16 @@ function PR_Header(props: Props) {
         {
           label: "Manufacturing Plant Project Report",
           link: "manufacturing-plant-project-report",
-          value: (headerValues.total_mrr_reports + "+" || "").toString(),
+          value: getFormattedValue(headerValues.total_mrr_reports),
+          // headerValues.total_mrr_reports &&
+          // (headerValues.total_mrr_reports + "+" || "").toString(),
         },
         {
           label: "Dashboard & Subscription",
           link: redirectUrl,
-          value: (headerValues.Subscriptions + "+" || "").toString(),
+          value: getFormattedValue(headerValues.Subscriptions),
+          // headerValues.Subscriptions &&
+          // (headerValues.Subscriptions + "+" || "").toString(),
           onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
             e.preventDefault();
             console.log("clicked");
@@ -47,12 +50,16 @@ function PR_Header(props: Props) {
           // link: "#",
           // link: "pcr",
           link: "production-cost-report-store",
-          value: (headerValues.total_pcr_reports + "+" || "").toString(),
+          value: getFormattedValue(headerValues.total_pcr_reports),
+          // headerValues.total_pcr_reports &&
+          // (headerValues.total_pcr_reports + "+" || "").toString(),
         },
         {
           label: "Price Trends",
           link: "price-trends",
-          value: (headerValues.total_pt_product + "+" || "").toString(),
+          value: getFormattedValue(headerValues.total_pt_product),
+          // headerValues.total_pt_product &&
+          // (headerValues.total_pt_product + "+" || "").toString(),
         },
       ],
     },
@@ -270,7 +277,10 @@ function PR_Header(props: Props) {
 
             {/* <!-- Login Button --> */}
             <div className="tab-sm:hidden">
-              <Link href={`/${redirectUrl}`} className="login-button btn btn-login">
+              <Link
+                href={`/${redirectUrl}`}
+                className="login-button btn btn-login"
+              >
                 {isUserLoggedIn ? "Dashboard" : "Login"}
               </Link>
             </div>

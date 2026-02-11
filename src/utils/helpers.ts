@@ -655,3 +655,8 @@ export const seoImageObj = {
   height: 630,
   alt: "Procurement Resource Logo",
 };
+
+// Helper function to format the value
+export const getFormattedValue = (value: number | undefined): string => {
+  return value ? `${value}+` : '';
+};
