@@ -50,8 +50,8 @@ export async function generateMetadata({ params }: UrlParams) {
     },
     keywords: seoData.MetaKeywords,
     robots: {
-      index: !!seoData.IsIndex,
-      follow: !!seoData.IsFollow,
+      index: true,
+      follow: true,
     },
     other: {
       "meta-tags": seoData.MetaTags,
