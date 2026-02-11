@@ -660,3 +660,19 @@ export const seoImageObj = {
 export const getFormattedValue = (value: number | undefined): string => {
   return value ? `${value}+` : '';
 };
+
+export function transformSlug(slug: string): string {
+  // Split the slug at the hyphens
+  const parts = slug.split('-');
+
+  // Find the part that is the product name (it's the last part after the last hyphen)
+  const productName = parts.pop();
+
+  // Capitalize the product name
+  const capitalizedProductName = productName ? productName.charAt(0).toUpperCase() + productName.slice(1) : '';
+
+  // Join the remaining parts with commas and then append the capitalized product name
+  const formattedSlug = `${parts.join(',')}-${capitalizedProductName}`;
+
+  return formattedSlug;
+}

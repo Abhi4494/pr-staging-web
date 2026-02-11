@@ -16,7 +16,7 @@ import { fetchPostProductsDetail } from "@/lib/pcr/api";
 import { notFound } from "next/navigation";
 // import LoaderV3 from "@/components/ui/common/loader/LoaderV3";
 import RenderPopUp from "@/components/ui/common/popups";
-import { splitAndJoin } from "@/utils/helpers";
+import { transformSlug } from "@/utils/helpers";
 import { PCRPricingPlan } from "@/interfaces";
 
 const seclinks = [
@@ -131,7 +131,7 @@ function PreseabilityProductDetail({
     setIsOpen(true);
   }
 
-  const productName = (productDetails.name as string) || splitAndJoin(slug);
+  const productName = (productDetails.name as string) || transformSlug(slug);
 
   return (
     <>
@@ -145,7 +145,7 @@ function PreseabilityProductDetail({
         />
       )}
       <PreseabilityReportBanner
-        h1Text={(`${productName} ${productDetails.titleSuffix || ""}`) as string}
+        h1Text={`${productName} ${productDetails.titleSuffix || ""}` as string}
         productName={productName}
       />
       <ExtLinks
@@ -159,7 +159,9 @@ function PreseabilityProductDetail({
         productName={productName}
         overview={productDetails.productOverview as string | TrustedHTML}
         pricingDetails={productDetails.pricingDetails as PCRPricingPlan[]}
-        altText={(`${productName} ${productDetails.titleSuffix || ""}`) as string}
+        altText={
+          `${productName} ${productDetails.titleSuffix || "Production Cost Reports"}` as string
+        }
       />
       <ProductDetails
         productName={productName}
