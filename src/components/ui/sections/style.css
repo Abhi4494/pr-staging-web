@@ -1107,6 +1107,10 @@
   @apply text-blue-1 font-medium underline;
 }
 
+.article-description ul {
+  @apply list-disc pl-4;
+}
+
 /* press release detail  */
 .press-release-report-description {
 }
