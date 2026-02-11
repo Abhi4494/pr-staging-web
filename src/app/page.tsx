@@ -8,17 +8,9 @@ import OurSolutions from "@/components/ui/sections/homepage/OurSolutions";
 import TestimonialCarousel from "@/components/ui/sections/homepage/TestimonialCarousel";
 import UpdateCenter from "@/components/ui/sections/homepage/UpdateCenter";
 import WorkWithUs from "@/components/ui/sections/homepage/WorkWithUs";
-import { fetchPostProducts } from "@/lib/common/api";
 import { fetchCommodityDashboardApi } from "@/lib/homepage/api";
-import { fetchMCRReportsList } from "@/lib/mcr/api";
-import { fetchPostReportList } from "@/lib/pcr/api";
 import { fetchSeoData } from "@/lib/seo-data/api";
-import {
-  API_COMMODITY_HOME_PAGE,
-  API_MCR_Reports_List_TYPE,
-  API_PCR_Reports_List_TYPE,
-  API_Price_Trend_List_TYPE,
-} from "@/types";
+import { API_COMMODITY_HOME_PAGE } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 
 // Revalidate the homepage every 5 minutes (300 seconds) for better performance
@@ -72,101 +64,23 @@ export async function generateMetadata() {
 }
 
 export default async function Home() {
-  const body = {
-    category_id: "",
-    search_text: "",
-  };
-  const params = {
-    page: 1,
-    limit: 5,
-  };
-  const mfgBody = {
-    category_id: "",
-    search_text: "",
-    Url: "whey-manufacturing-plant-project-report,ammonia-manufacturing-plant-project-report,soda-ash-manufacturing-plant-project-report,laminaria-manufacturing-plant-project-report,cresol-manufacturing-plant-project-report",
-  };
-
-  // Fetch all data in parallel using Promise.allSettled for resilient error handling
-  // This ensures that even if one API fails, others still complete successfully
-  const results = await Promise.allSettled([
-    fetchCommodityDashboardApi(),
-    fetchMCRReportsList(mfgBody),
-    fetchPostReportList(body, params),
-    fetchPostProducts(params, {
-      ...body,
-      product_type: "price-trend",
-    }),
-  ]);
-
-  // Process commodity data
+  // Fetch commodity data on the server side
+  // Report data (MCR, PCR, Price Trends) is now fetched on client side in CommodityDashboard
   let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };
-  const resp = results[0].status === "fulfilled" ? results[0].value : null;
-  if (resp && resp.statusCode === 200 && resp.data) {
-    commodityData = resp.data;
-  }
 
-  // Process MCR reports
-  const mcrReportsList: API_MCR_Reports_List_TYPE[] = [];
-  const mcrReportsResponse =
-    results[1].status === "fulfilled" ? results[1].value : null;
-  if (
-    mcrReportsResponse &&
-    mcrReportsResponse.statusCode === 200 &&
-    mcrReportsResponse.data &&
-    mcrReportsResponse.data.length > 0
-  ) {
-    mcrReportsList.push(...mcrReportsResponse.data);
+  try {
+    const response = await fetchCommodityDashboardApi();
+    if (response && response.statusCode === 200 && response.data) {
+      commodityData = response.data;
+    }
+  } catch (error) {
+    console.error("Error fetching commodity dashboard data:", error);
   }
-
-  // Process PCR reports
-  const pcrReportsList: API_PCR_Reports_List_TYPE[] = [];
-  const pcrResponse = results[2].status === "fulfilled" ? results[2].value : null;
-  if (
-    pcrResponse &&
-    typeof pcrResponse === "object" &&
-    "data" in pcrResponse &&
-    pcrResponse.data &&
-    Array.isArray(pcrResponse.data) &&
-    pcrResponse.data.length > 0
-  ) {
-    pcrReportsList.push(...pcrResponse.data);
-  }
-
-  // Process price trend products
-  const priceTrendProductList: API_Price_Trend_List_TYPE[] = [];
-  const priceTrendResponse =
-    results[3].status === "fulfilled" ? results[3].value : null;
-  if (
-    priceTrendResponse &&
-    priceTrendResponse.statusCode === 200 &&
-    priceTrendResponse.data &&
-    priceTrendResponse.data.length > 0
-  ) {
-    priceTrendProductList.push(...priceTrendResponse.data);
-  }
-
-  const reportData = {
-    mcrReportsList: mcrReportsList.map((report) => ({
-      ...report,
-      name: report.ShortTitle,
-    })),
-    pcrReportsList: pcrReportsList.map((report) => ({
-      ...report,
-      name: report.ShortName,
-    })),
-    priceTrendProductList: priceTrendProductList.map((report) => ({
-      ...report,
-      name: report.Name,
-    })),
-  };
 
   return (
     <>
       <HomePageBanner />
-      <CommodityDashboard
-        commodityData={commodityData}
-        reportData={reportData}
-      />
+      <CommodityDashboard commodityData={commodityData} />
       <OurSolutions />
       <UpdateCenter />
       <CommodityNewsletter />
