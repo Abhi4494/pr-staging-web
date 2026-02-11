@@ -18,10 +18,6 @@ import {
 } from "@/types";
 import { scrollTabIntoView } from "@/utils/helpers";
 import useAuth from "@/hooks/useAuth";
-import CommodityDashboardSkeleton from "./skeletons/CommodityDashboardSkeleton";
-import { fetchMCRReportsList } from "@/lib/mcr/api";
-import { fetchPostReportList } from "@/lib/pcr/api";
-import { fetchPostProducts } from "@/lib/common/api";
 
 interface MCRReport extends API_MCR_Reports_List_TYPE {
   name: string;
@@ -35,25 +31,20 @@ interface PriceTrendProduct extends API_Price_Trend_List_TYPE {
 
 type Props = {
   commodityData: API_COMMODITY_HOME_PAGE;
+  reportData: {
+    mcrReportsList: MCRReport[];
+    pcrReportsList: PCRReport[];
+    priceTrendProductList: PriceTrendProduct[];
+  };
 };
 
 export default function CommodityDashboard(props: Props) {
   const {
     commodityData: { CommodityPriceDatabase: commodityPriceDatabase = [] },
+    reportData,
   } = props;
 
-  // ALL HOOKS MUST BE AT THE TOP - before any conditional returns
-  const isUserLoggedIn = useAuth();
-  const [isLoading, setIsLoading] = useState(true);
-  const [reportData, setReportData] = useState<{
-    mcrReportsList: MCRReport[];
-    pcrReportsList: PCRReport[];
-    priceTrendProductList: PriceTrendProduct[];
-  }>({
-    mcrReportsList: [],
-    pcrReportsList: [],
-    priceTrendProductList: [],
-  });
+   const isUserLoggedIn = useAuth();
 
   const isCommoditySectionPresent = commodityPriceDatabase.length > 0;
   const isReportSectionPresent = Object.values(reportData).some(
@@ -242,147 +233,6 @@ export default function CommodityDashboard(props: Props) {
 
     return () => clearInterval(interval);
   }, [commodityPriceDatabase, activeCommodityTab, isHovered]);
-
-  // Fetch report data on client side
-  React.useEffect(() => {
-    async function loadReportData() {
-      setIsLoading(true);
-
-      const body = {
-        category_id: "",
-        search_text: "",
-      };
-      const params = {
-        page: 1,
-        limit: 5,
-      };
-      const mfgBody = {
-        category_id: "",
-        search_text: "",
-        Url: "whey-manufacturing-plant-project-report,ammonia-manufacturing-plant-project-report,soda-ash-manufacturing-plant-project-report,laminaria-manufacturing-plant-project-report,cresol-manufacturing-plant-project-report",
-      };
-
-      // Fetch all 3 APIs concurrently using Promise.allSettled
-      const results = await Promise.allSettled([
-        fetchMCRReportsList(mfgBody),
-        fetchPostReportList(body, params),
-        fetchPostProducts(params, {
-          ...body,
-          product_type: "price-trend",
-        }),
-      ]);
-
-      // Process MCR reports
-      const mcrReportsList: MCRReport[] = [];
-      const mcrReportsResponse =
-        results[0].status === "fulfilled" ? results[0].value : null;
-      if (
-        mcrReportsResponse &&
-        mcrReportsResponse.statusCode === 200 &&
-        mcrReportsResponse.data &&
-        mcrReportsResponse.data.length > 0
-      ) {
-        mcrReportsList.push(
-          ...mcrReportsResponse.data.map((report: API_MCR_Reports_List_TYPE) => ({
-            ...report,
-            name: report.ShortTitle,
-          }))
-        );
-      }
-
-      // Process PCR reports
-      const pcrReportsList: PCRReport[] = [];
-      const pcrResponse =
-        results[1].status === "fulfilled" ? results[1].value : null;
-      if (
-        pcrResponse &&
-        typeof pcrResponse === "object" &&
-        "data" in pcrResponse &&
-        pcrResponse.data &&
-        Array.isArray(pcrResponse.data) &&
-        pcrResponse.data.length > 0
-      ) {
-        pcrReportsList.push(
-          ...pcrResponse.data.map((report: API_PCR_Reports_List_TYPE) => ({
-            ...report,
-            name: report.ShortName,
-          }))
-        );
-      }
-
-      // Process price trend products
-      const priceTrendProductList: PriceTrendProduct[] = [];
-      const priceTrendResponse =
-        results[2].status === "fulfilled" ? results[2].value : null;
-      if (
-        priceTrendResponse &&
-        priceTrendResponse.statusCode === 200 &&
-        priceTrendResponse.data &&
-        priceTrendResponse.data.length > 0
-      ) {
-        priceTrendProductList.push(
-          ...priceTrendResponse.data.map((report: API_Price_Trend_List_TYPE) => ({
-            ...report,
-            name: report.Name,
-          }))
-        );
-      }
-
-      const newReportData = {
-        mcrReportsList,
-        pcrReportsList,
-        priceTrendProductList,
-      };
-
-      setReportData(newReportData);
-
-      // Set default active report tab to the first available tab
-      const reportKeys = Object.keys(newReportData) as (keyof typeof newReportData)[];
-      const firstAvailableReport = reportKeys.find(
-        (key) => Array.isArray(newReportData[key]) && newReportData[key].length > 0
-      );
-
-      if (firstAvailableReport) {
-        const tabName = firstAvailableReport.includes("pcr")
-          ? "Production Cost Reports"
-          : firstAvailableReport.includes("mcr")
-            ? "Manufacturing Plant Project Reports"
-            : firstAvailableReport.includes("price")
-              ? "Price Trends"
-              : "";
-        const urlPrefix = firstAvailableReport.includes("pcr")
-          ? "cost-analysis"
-          : firstAvailableReport.includes("mcr")
-            ? "reports"
-            : firstAvailableReport.includes("price")
-              ? isUserLoggedIn
-                ? "price-trend-dashboard"
-                : "resource-center"
-              : "";
-
-        setActiveReportTab({
-          index: 0,
-          tabName,
-          url: urlPrefix,
-          ref: reportRefs.current?.[0],
-        });
-        setActiveReportList(newReportData[firstAvailableReport]);
-      }
-
-      setIsLoading(false);
-    }
-
-    loadReportData();
-  }, [isUserLoggedIn]);
-
-  // Show skeleton while loading report data
-  if (isLoading) {
-    return (
-      <div className="stn-pad-x">
-        <CommodityDashboardSkeleton />
-      </div>
-    );
-  }
 
   const handleCommodityArrowClick = (direction: "left" | "right") => {
     if (!commodityPriceDatabase.length || !activeCommodityTab) return;
