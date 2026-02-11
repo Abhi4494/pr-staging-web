@@ -38,52 +38,62 @@ export const categoryCompassData = {
       {
         id: 1,
         imageUrl: `${constantVariables.imageCommonUrl}competitor_benchmarking.webp`,
-        altText: "Competitor benchmarking analysis for procurement and market positioning",
+        altText:
+          "Competitor benchmarking analysis for procurement and market positioning",
         content: {
           h2text: "Competitor Benchmarking",
           paraText:
             "Leverage competitive intelligence to refine sourcing strategies, optimize costs, and stay ahead in procurement negotiations.",
         },
+        url: "#",
       },
       {
         id: 2,
         imageUrl: `${constantVariables.imageCommonUrl}category_insights.webp`,
-        altText: "Category insights dashboard for strategic sourcing and procurement planning",
+        altText:
+          "Category insights dashboard for strategic sourcing and procurement planning",
         content: {
           h2text: "Category Insights",
           paraText:
             "Stay ahead of market shifts with category-level views on demand, pricing, margins, and risk drivers across your key commodities.",
         },
+        url: "#",
       },
       {
         id: 3,
         imageUrl: `${constantVariables.imageCommonUrl}should_cost_model.webp`,
-        altText: "Should-cost model framework for supplier cost breakdown and negotiations",
+        altText:
+          "Should-cost model framework for supplier cost breakdown and negotiations",
         content: {
           h2text: "Should Cost Model",
           paraText:
             "Build AI-enabled Should cost models that break down raw materials, conversion costs, overheads, and margins so you canz benchmark supplier quotes and negotiate with data-backed confidence.",
         },
+        url: "should-cost-model",
       },
       {
         id: 4,
         imageUrl: `${constantVariables.imageCommonUrl}regulatory_landscape.webp`,
-        altText: "Regulatory landscape analysis for compliance in procurement and sourcing",
+        altText:
+          "Regulatory landscape analysis for compliance in procurement and sourcing",
         content: {
           h2text: "Regulatory Landscape",
           paraText:
             "Use forward-looking regulatory intelligence to anticipate disruptions, adjust sourcing strategies, and stay compliant in priority markets.",
         },
+        url: "#",
       },
       {
         id: 5,
         imageUrl: `${constantVariables.imageCommonUrl}packaging_consulting.webp`,
-        altText: "Packaging consulting services for cost reduction and sustainable sourcing",
+        altText:
+          "Packaging consulting services for cost reduction and sustainable sourcing",
         content: {
           h2text: "Packaging Consulting",
           paraText:
             "Optimise  packaging categories with insights on materials, formats, and suppliers to balance cost, performance, and sustainability.",
         },
+        url: "#",
       },
     ],
   },
@@ -131,7 +141,7 @@ export const categoryCompassData = {
           altText: category.CategoryName,
           text: category.CategoryName,
         };
-      }
+      },
     ),
   },
 };

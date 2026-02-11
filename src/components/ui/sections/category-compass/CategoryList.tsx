@@ -11,6 +11,7 @@ type Row = {
     h2text: string;
     paraText: string;
   };
+  url: string;
 };
 
 type Props = {
@@ -36,6 +37,7 @@ function CategoryList({
               imageUrl,
               altText,
               content: { h2text, paraText },
+              url,
             } = row;
 
             const imageOrder = IsContentAlternate
@@ -67,13 +69,15 @@ function CategoryList({
                 >
                   <h2 className="stn-h2 text-purple-1">{h2text}</h2>
                   <p className="text-black-1 lg:mb-8">{paraText}</p>
-                  <Button
-                    className="flex gap-2 w-fit group text-purple-2 border-b pb-2"
-                    link="/"
-                    label={buttonText}
-                    Icon={ChevronUp}
-                    iconClassNames="rotate-90 bg-purple-2 text-white scale-90 transition-transform group-hover:translate-x-3"
-                  />
+                  {
+                    <Button
+                      className={`flex gap-2 w-fit group text-purple-2 border-b pb-2 ${url !== "#" ? "" : "pointer-events-none opacity-50"}`}
+                      link={url !== "#" ? url : undefined}
+                      label={buttonText}
+                      Icon={ChevronUp}
+                      iconClassNames="rotate-90 bg-purple-2 text-white scale-90 transition-transform group-hover:translate-x-3"
+                    />
+                  }
                 </div>
               </div>
             );

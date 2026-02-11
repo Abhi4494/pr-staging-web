@@ -30,7 +30,7 @@ const solutions = [
       {
         id: 3,
         label: "Should Cost Model",
-        url: "category-compass",
+        url: "should-cost-model",
       },
       {
         id: 4,
@@ -146,7 +146,7 @@ const solutions = [
       {
         id: 2,
         label: "Digital cost model",
-        url: "cost-model",
+        url: "should-cost-model",
       },
       {
         id: 3,
