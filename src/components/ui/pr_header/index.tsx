@@ -269,8 +269,8 @@ function PR_Header(props: Props) {
             </div>
 
             {/* <!-- Login Button --> */}
-            <div className="login-button tab-sm:hidden">
-              <Link href={`/${redirectUrl}`} className="btn btn-login">
+            <div className="tab-sm:hidden">
+              <Link href={`/${redirectUrl}`} className="login-button btn btn-login">
                 {isUserLoggedIn ? "Dashboard" : "Login"}
               </Link>
             </div>
