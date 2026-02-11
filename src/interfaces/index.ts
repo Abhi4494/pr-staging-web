@@ -258,6 +258,8 @@ export interface API_Category {
   MetaTags: string;
   MetaKeywords: string;
   MetaDescription: string;
+  IsFollow: boolean;
+  IsIndex: boolean;
   sub_categories: SubCategory[];
   marmanufacturing_plant_project_report: ManufacturingPlantProjectReport[];
   price_trend_product_list: PriceTrendProduct[];
