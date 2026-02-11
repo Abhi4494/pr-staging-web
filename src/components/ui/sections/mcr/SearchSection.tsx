@@ -70,7 +70,7 @@ function SearchSection() {
               handleChange={(value) => setSearchTerm(value)} // Replace with actual handler
               containerClassName="bg-white border border-purple-1 focus-within:outline outline-purple-1 relative z-12"
               inputClassNames="w-full py-3"
-              btnClassNames={`w-6/12 md:w-auto md:px-8 ${
+              btnClassNames={`w-6/12 md:w-auto md:px-8 text-center ${
                 searchTerm.length >= 3
                   ? ""
                   : "opacity-50 hover:bg-purple-1! hover:text-white pointer-events-none"

@@ -77,7 +77,7 @@ function RelatedReports({ ref }: Props) {
                         </Link>
                         <Link
                           href={report.Url}
-                          className="flex gap-2 bg-purple-1 hover:bg-purple-2 text-white text-base font-medium rounded-lg px-8 py-2 transition"
+                          className="flex gap-2 bg-purple-1 hover:bg-purple-2 text-white text-center text-base font-medium rounded-lg px-8 py-2 transition"
                         >
                           View More
                           <ArrowUpRight />
