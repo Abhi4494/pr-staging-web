@@ -146,6 +146,15 @@ function AskOurAnalyst(props: Props) {
         return;
       }
 
+      if (!selectedCountryCode) {
+        handleNotify({
+          type: "error",
+          message: "Country Not Selected!!! Try Again.",
+        });
+        handleCaptchaRefresh(300, setCaptcha, setSpin);
+        return;
+      }
+
       const isValid = Object.values(validationErrors).every(
         (value) => value === "",
       );

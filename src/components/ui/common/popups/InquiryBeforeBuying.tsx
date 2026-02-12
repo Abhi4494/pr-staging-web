@@ -149,6 +149,15 @@ function InquiryBeforeBuying(props: Props) {
         return;
       }
 
+      if (!selectedCountryCode) {
+        handleNotify({
+          type: "error",
+          message: "Country Not Selected!!! Try Again.",
+        });
+        handleCaptchaRefresh(300, setCaptcha, setSpin);
+        return;
+      }
+
       const isValid = Object.values(validationErrors).every(
         (value) => value === "",
       );
@@ -448,7 +457,9 @@ function InquiryBeforeBuying(props: Props) {
             type="submit"
             disabled={submitting}
             className={`col-span-full mt-1 py-3 rounded-md bg-[linear-gradient(90deg,_#2B7FFF_0%,_#9810FA_100%)] text-white font-normal flex items-center justify-center gap-2 text-base shadow shadow-purple-200 hover:from-[#4677d6] hover:to-[#9820fe] transition ${
-              submitting ? "animate-pulse cursor-not-allowed pointer-events-none" : ""
+              submitting
+                ? "animate-pulse cursor-not-allowed pointer-events-none"
+                : ""
             } disabled:bg-gray-400 disabled:opacity-55`}
           >
             <Send size={18} />

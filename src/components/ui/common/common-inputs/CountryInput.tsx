@@ -199,7 +199,7 @@ function CommonCountryInput(props: Props) {
                 ))
               ) : (
                 <div className="flex gap-2 items-center p-2 hover:bg-gray-200 cursor-pointer">
-                  <span>No Country Code Found</span>
+                  <span>No Country Found</span>
                 </div>
               )}
             </div>

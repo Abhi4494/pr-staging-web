@@ -35,7 +35,7 @@ interface FormContextType extends Partial<FormProviderProps> {
   setFormData: React.Dispatch<React.SetStateAction<Record<string, string>>>;
   handleChange: (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    code?: string
+    code?: string,
   ) => void;
   handleSubmit: (e: React.FormEvent) => void;
   validate: () => boolean;
@@ -56,7 +56,7 @@ interface FormContextType extends Partial<FormProviderProps> {
   captcha: string;
   handleCaptchaRefresh: (
     delay?: number,
-    fn?: SetState<boolean> | undefined
+    fn?: SetState<boolean> | undefined,
   ) => void;
 }
 
@@ -111,8 +111,8 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   const [formData, setFormData] = useState<Record<string, string>>(
     fields.reduce(
       (acc, field) => ({ ...acc, [field.name]: field.value }),
-      {} as Record<string, string>
-    )
+      {} as Record<string, string>,
+    ),
   );
 
   const captchaToken = generateCaptchaToken();
@@ -126,7 +126,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
 
   const handleCaptchaRefresh = (
     delay: number = 500,
-    fn?: SetState<boolean>
+    fn?: SetState<boolean>,
   ) => {
     const captcha = generateCaptchaToken();
     fn?.(true);
@@ -137,7 +137,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     const fieldType = fields.find((f) => f.name === name)?.type;
@@ -182,7 +182,10 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   // Handle form clearing
   const handleClearForm = () => {
     setFormData(
-      fields.reduce((acc, field) => ({ ...acc, [field.name]: field.value }), {})
+      fields.reduce(
+        (acc, field) => ({ ...acc, [field.name]: field.value }),
+        {},
+      ),
     );
     setShowClearButton(false); // Hide the "Clear Form" button after clearing
     setError(null);
@@ -194,6 +197,15 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     e.preventDefault();
     // Run validation before submitting
     if (!validate()) {
+      return;
+    }
+
+    if (!selectedCountryCode) {
+      handleNotify({
+        type: "error",
+        message: "Country Not Selected!!! Try Again.",
+      });
+      handleCaptchaRefresh();
       return;
     }
 
@@ -254,7 +266,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     if (!isFieldsForceUpdate) return;
     const updatedFormData = fields.reduce(
       (acc, field) => ({ ...acc, [field.name]: field.value }),
-      {}
+      {},
     );
     setFormData(updatedFormData);
   }, [fields]);

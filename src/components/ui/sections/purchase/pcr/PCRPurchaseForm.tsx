@@ -68,7 +68,7 @@ function PCRPurchaseForm(props: Props) {
   }, []);
   // Handle input changes
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
     setErrors((prev) => {
@@ -111,7 +111,7 @@ function PCRPurchaseForm(props: Props) {
     (country) =>
       country.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       country.dialCode.includes(searchQuery) ||
-      country.dialCodePlus.includes(searchQuery)
+      country.dialCodePlus.includes(searchQuery),
   );
 
   function handleCaptchaVerification() {
@@ -152,6 +152,15 @@ function PCRPurchaseForm(props: Props) {
         message: "Please fill fields correctly as instructed",
       });
       handleCaptchaRefresh(500, setCaptcha, setSpin);
+      return;
+    }
+
+    if (!selectedCountryCode) {
+      handleNotify({
+        type: "error",
+        message: "Country Not Selected!!! Try Again.",
+      });
+      handleCaptchaRefresh(300, setCaptcha, setSpin);
       return;
     }
 

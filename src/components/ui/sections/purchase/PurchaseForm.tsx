@@ -66,9 +66,8 @@ function PurchaseForm(props: Props) {
   }, []);
   // Handle input changes
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
-
     const { name, value } = e.target;
     setErrors((prev) => {
       return {
@@ -110,7 +109,7 @@ function PurchaseForm(props: Props) {
     (country) =>
       country.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       country.dialCode.includes(searchQuery) ||
-      country.dialCodePlus.includes(searchQuery)
+      country.dialCodePlus.includes(searchQuery),
   );
 
   function handleCaptchaVerification() {
@@ -151,6 +150,15 @@ function PurchaseForm(props: Props) {
         message: "Please fill fields correctly as instructed",
       });
       handleCaptchaRefresh(500, setCaptcha, setSpin);
+      return;
+    }
+
+    if (!selectedCountryCode) {
+      handleNotify({
+        type: "error",
+        message: "Country Not Selected!!! Try Again.",
+      });
+      handleCaptchaRefresh(300, setCaptcha, setSpin);
       return;
     }
 
@@ -216,7 +224,11 @@ function PurchaseForm(props: Props) {
           onChange={handleChange}
           required
         />
-        {errors.name && <p className="text-red-500 text-sm absolute top-full">{errors.name}</p>}
+        {errors.name && (
+          <p className="text-red-500 text-sm absolute top-full">
+            {errors.name}
+          </p>
+        )}
       </div>
 
       <div className="relative">
@@ -233,7 +245,11 @@ function PurchaseForm(props: Props) {
           onChange={handleChange}
           required
         />
-        {errors.email && <p className="text-red-500 text-sm absolute top-full">{errors.email}</p>}
+        {errors.email && (
+          <p className="text-red-500 text-sm absolute top-full">
+            {errors.email}
+          </p>
+        )}
       </div>
 
       <div ref={mobileContainerRef} className="relative">
@@ -320,7 +336,9 @@ function PurchaseForm(props: Props) {
           )}
         </div>
         {errors.mobile && (
-          <p className="text-red-500 text-sm mob-xs:text-xs truncate absolute top-full">{errors.mobile}</p>
+          <p className="text-red-500 text-sm mob-xs:text-xs truncate absolute top-full">
+            {errors.mobile}
+          </p>
         )}
       </div>
 
@@ -339,7 +357,9 @@ function PurchaseForm(props: Props) {
           required
         />
         {errors.company_name && (
-          <p className="text-red-500 text-sm absolute top-full">{errors.company_name}</p>
+          <p className="text-red-500 text-sm absolute top-full">
+            {errors.company_name}
+          </p>
         )}
       </div>
 
@@ -388,7 +408,9 @@ function PurchaseForm(props: Props) {
           </div>
         </div>
         {errors.captcha && (
-          <p className="text-red-500 text-sm absolute top-full">{errors.captcha}</p>
+          <p className="text-red-500 text-sm absolute top-full">
+            {errors.captcha}
+          </p>
         )}
       </div>
     </form>
