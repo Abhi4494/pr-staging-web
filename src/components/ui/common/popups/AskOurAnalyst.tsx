@@ -27,10 +27,11 @@ interface Props {
   ReportId?: string;
   apiEndPoint?: string;
   closeForm?: () => void;
+  onFormDataChange?: (hasFilledFields: boolean) => void;
 }
 
 function AskOurAnalyst(props: Props) {
-  const { ProductId = "", ReportId = "", apiEndPoint = "", closeForm } = props;
+  const { ProductId = "", ReportId = "", apiEndPoint = "", closeForm, onFormDataChange } = props;
 
   const initialFormData = useMemo(
     () => ({
@@ -70,6 +71,19 @@ function AskOurAnalyst(props: Props) {
   useEffect(() => {
     setCaptcha(captchaToken);
   }, []);
+
+  // Check if form has any filled fields and notify parent
+  useEffect(() => {
+    if (!onFormDataChange) return;
+
+    const hasFilledFields = Object.entries(formData).some(([key, value]) => {
+      // Ignore captcha field
+      if (key === "captcha") return false;
+      return value.trim() !== "";
+    });
+
+    onFormDataChange(hasFilledFields);
+  }, [formData, onFormDataChange]);
 
   // ========================================
   // OPTIMIZATION: Memoized validate function
