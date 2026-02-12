@@ -44,7 +44,7 @@ function CookiesStrip() {
   if (!isVisible) return null; // If the consent is already given, don't show the banner
 
   return (
-    <section className="sticky bottom-0 z-999 cookie-consent">
+    <section className="sticky bottom-0 z-9999 cookie-consent">
       <div
         style={{ boxShadow: "0 -10px 42px 12px rgba(0, 0, 0, 0.41)" }}
         className="@container bg-white stn-pad-x py-4 md:py-6"
