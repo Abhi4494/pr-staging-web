@@ -66,7 +66,7 @@ function ProductOverview({
 }: props) {
   function OverView() {
     return (
-      <p
+      <div
         className={`pcr-product-overview leading-8 ${cn("h2", ["text-purple-2 stn-h2 bg-gray-4"])}`}
         dangerouslySetInnerHTML={{ __html: overview ?? "" }}
       />

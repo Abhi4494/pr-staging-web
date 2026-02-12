@@ -25,7 +25,7 @@ export async function fetchIndustries() {
 
 export async function fetchPostProductsDetail(
   body?: Record<string, string | number | boolean>,
-  params?: Record<string, string | number>
+  params?: Record<string, string | number>,
 ) {
   try {
     const response = await prLocalClientApi.post(
@@ -35,7 +35,7 @@ export async function fetchPostProductsDetail(
         params: {
           ...params,
         },
-      }
+      },
     );
     if (!response || response.status !== 200) {
       throw new Error("No data found");
@@ -43,7 +43,7 @@ export async function fetchPostProductsDetail(
     const { data } = response.data;
     const {
       ProductID: id,
-      HeadingForProductionCost:titleSuffix,
+      HeadingForProductionCost: titleSuffix,
       Name: name,
       CategoryID: industry,
       category,
@@ -71,13 +71,15 @@ export async function fetchPostProductsDetail(
       pricingDetails,
     };
   } catch (err) {
-    return err;
+    // log server-side (optional)
+    console.error("fetchPostProductsDetail failed:", err);
+    return null;
   }
 }
 
 export async function fetchPostProductReportSummary(
   body?: Record<string, string | number | boolean>,
-  params?: Record<string, string | number>
+  params?: Record<string, string | number>,
 ) {
   try {
     const response = await prLocalClientApi.post(
@@ -87,7 +89,7 @@ export async function fetchPostProductReportSummary(
         params: {
           ...params,
         },
-      }
+      },
     );
     if (!response || response.status !== 200) {
       throw new Error("No data found");
@@ -97,7 +99,7 @@ export async function fetchPostProductReportSummary(
 
     const {
       PCReportID: id,
-      ClusterId:cid,
+      ClusterId: cid,
       CategoryID: Industry,
       CountryID: countryId,
       Quater: quarter,
@@ -153,7 +155,7 @@ export async function fetchPostProductReportSummary(
 export async function fetchPostReportList(
   body?: ApiBody,
   params?: ApiParams,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ) {
   try {
     const response = await prLocalClientApi.post(
@@ -164,7 +166,7 @@ export async function fetchPostReportList(
           ...params,
         },
         signal,
-      }
+      },
     );
     if (!response || response.status !== 200) {
       throw new Error("No data found");
@@ -181,7 +183,7 @@ export async function fetchPostReportList(
 export async function fetchPCRReportsList(
   body?: ApiBody,
   params?: ApiParams,
-  signal?: AbortSignal
+  signal?: AbortSignal,
 ) {
   try {
     const response = await prLocalClientApi.post(
@@ -192,7 +194,7 @@ export async function fetchPCRReportsList(
           ...params,
         },
         signal,
-      }
+      },
     );
     if (response.status === 200 && response.data !== undefined) {
       return response.data;

@@ -1,4 +1,4 @@
-import { ApiBody, ApiParams } from "@/types";
+import { ApiBody, ApiParams, SeoMetaDeta } from "@/types";
 
 export interface ApiResponse {
   data: ApiData;
@@ -543,4 +543,29 @@ export interface H1Text {
 export interface StaticPageData {
   h1Text?: string | null;
   breadCrumb?: string | null;
+}
+
+export interface PCRCategory {
+  CategoryName: string;
+}
+
+export interface PCRCountryData {
+  CountryName: string;
+}
+
+export interface PostPCRProductDetail {
+  id: string; // ProductID
+  name: string; // Name
+  titleSuffix: string; // HeadingForProductionCost
+  industry: string; // CategoryID
+  category: PCRCategory; // category object
+  url: string; // Url
+
+  productOverview: TrustedHTML | string; // PCReportDescription
+  reportDetails: TrustedHTML | string; // TableData
+  keyQuestions: TrustedHTML | string; // KeyQuestion
+
+  seoData: SeoMetaDeta; // pcr_seo_data
+  reportList: Record<string, unknown>[]; // pcr_report_list
+  pricingDetails: PCRPricingPlan[]; // price_section
 }

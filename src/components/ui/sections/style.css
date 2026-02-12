@@ -1078,6 +1078,9 @@
 .pcr-product-overview h2 strong{
   @apply font-medium;
 }
+.pcr-product-overview h3 strong{
+  @apply font-medium leading-normal;
+}
 .pcr-product-overview h3{
   @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[38px] md:text-[25px] text-[18px];
 }

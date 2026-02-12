@@ -726,3 +726,20 @@ export const handlePrint = () => {
   if (typeof window === "undefined") return;
   window.print();
 };
+
+export const pageNotFound = {
+  title: "Page Not Found - Procurement Resource",
+  description: "Page Not Found - Procurement Resource",
+  alternates: {
+    canonical: "https://www.procurementresource.com/pagenotfound",
+  },
+  keywords: "Page Not Found",
+  robots: {
+    index: false,
+    follow: false,
+  },
+  other: {
+    "meta-tags": null,
+    breadcrumb: "Page Not Found",
+  },
+};
