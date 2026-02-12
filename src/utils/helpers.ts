@@ -648,7 +648,7 @@ export const sliceUntil = (text: string, keyword: string) => {
 
 export const seoImage =
   "https://procurement-resource-live.vercel.app/pr-logo.webp";
-  
+
 export const seoImageObj = {
   url: "https://procurement-resource-live.vercel.app/pr-logo.webp",
   width: 1200,
@@ -658,21 +658,71 @@ export const seoImageObj = {
 
 // Helper function to format the value
 export const getFormattedValue = (value: number | undefined): string => {
-  return value ? `${value}+` : '';
+  return value ? `${value}+` : "";
 };
 
 export function transformSlug(slug: string): string {
   // Split the slug at the hyphens
-  const parts = slug.split('-');
+  const parts = slug.split("-");
 
   // Find the part that is the product name (it's the last part after the last hyphen)
   const productName = parts.pop();
 
   // Capitalize the product name
-  const capitalizedProductName = productName ? productName.charAt(0).toUpperCase() + productName.slice(1) : '';
+  const capitalizedProductName = productName
+    ? productName.charAt(0).toUpperCase() + productName.slice(1)
+    : "";
 
   // Join the remaining parts with commas and then append the capitalized product name
-  const formattedSlug = `${parts.join(',')}-${capitalizedProductName}`;
+  const formattedSlug = `${parts.join(",")}-${capitalizedProductName}`;
 
   return formattedSlug;
 }
+
+//share function
+export const handleShare = async () => {
+  if (typeof window === "undefined") return;
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: document.title,
+        url: window.location.href,
+      });
+    } catch (err) {
+      console.log("Share cancelled", err);
+    }
+  } else {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      alert("Link copied to clipboard!");
+    } catch (err) {
+      console.log("Clipboard failed", err);
+    }
+  }
+};
+export const handleShareV2 = async (options?: {
+  title?: string;
+  text?: string;
+  url?: string;
+}) => {
+  if (typeof window === "undefined") return;
+
+  const shareData = {
+    title: options?.title || document.title,
+    text: options?.text || "",
+    url: options?.url || window.location.href,
+  };
+
+  if (navigator.share) {
+    await navigator.share(shareData);
+  } else {
+    await navigator.clipboard.writeText(shareData.url);
+    alert("Link copied to clipboard!");
+  }
+};
+//print function
+export const handlePrint = () => {
+  if (typeof window === "undefined") return;
+  window.print();
+};

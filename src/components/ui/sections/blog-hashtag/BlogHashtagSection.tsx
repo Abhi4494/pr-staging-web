@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BlogHashtag } from "./BlogHashtagList";
 import Icon from "@/components/svgs";
+import { handleShare } from "@/utils/helpers";
 
 function BlogHashtagSection({
   id,
@@ -40,10 +41,10 @@ function BlogHashtagSection({
                 <Icon name="clock1" />
                 {formattedDate}
             </div>
-            <div className="flex gap-1 items-center">
+            <button onClick={handleShare} className="flex gap-1 items-center">
                 <Icon name="share" />
                 {"Share"}
-            </div>
+            </button>
           </div>
         </div>
       </div>

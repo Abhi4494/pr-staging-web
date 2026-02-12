@@ -12,7 +12,7 @@ import { features } from "./NewsArticleStaticData";
 import { createPropsContext } from "../../common/new_context_providers/PropsContextProvider";
 import { Article, HashTagList } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
-import { wrapTagWithContainer } from "@/utils/helpers";
+import { handlePrint, handleShare, wrapTagWithContainer } from "@/utils/helpers";
 
 type Props = Article  & { tags: HashTagList[] };
 
@@ -75,14 +75,14 @@ function NewsArticleDetailContainer(props: Props) {
                       </span>
                     </div>
                     <div className="flex md:flex-row justify-between gap-4 md:divide-x divide-gray-5 text-black-1">
-                      <div className="flex items-center gap-1 pr-4 text-black-2">
+                      <button onClick={handleShare} className="flex items-center gap-1 pr-4 text-black-2">
                         <Icon name="share" />
                         Share
-                      </div>
-                      <div className="flex items-center gap-1 text-black-2 ">
+                      </button>
+                      <button onClick={handlePrint} className="flex items-center gap-1 text-black-2 ">
                         <Icon name="print" />
                         Print
-                      </div>
+                      </button>
                     </div>
                   </div>
                   <div className="article-description">

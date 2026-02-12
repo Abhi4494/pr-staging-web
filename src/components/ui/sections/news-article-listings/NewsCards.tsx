@@ -9,6 +9,7 @@ import {
 import { NewsArticle } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
 import { REF } from "@/types";
+import { handleShareV2 } from "@/utils/helpers";
 
 type Props = {
   newsListRef?: REF<HTMLDivElement | null>;
@@ -57,16 +58,26 @@ const NewsCards = (props: Props) => {
                     </div>
                   )}
                   {news.PublishedDate && (
-                    <div className={`flex gap-2 items-center ${news.categoryName?"@2xs:px-2":"@2xs:pr-2"}`}>
+                    <div
+                      className={`flex gap-2 items-center ${news.categoryName ? "@2xs:px-2" : "@2xs:pr-2"}`}
+                    >
                       <p>{news.PublishedDate}</p>
                       <p className="hidden w-[1px] h-4 bg-black-2"></p>
                     </div>
                   )}
                 </div>
-                <div className="text-sm flex items-center gap-2">
+                <button
+                  onClick={() =>
+                    handleShareV2({
+                      url: `/news-and-articles/${news.Url}`,
+                      title: news.Title,
+                    })
+                  }
+                  className="text-sm flex items-center gap-2"
+                >
                   <Share2 size={16} />
                   <span>Share</span>
-                </div>
+                </button>
               </div>
 
               {/* <div className="border-b border-gray-2 pt-1.5 mb-1.5"> </div> */}

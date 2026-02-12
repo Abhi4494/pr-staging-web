@@ -2,6 +2,7 @@ import Icon from "@/components/svgs";
 import Link from "next/link";
 import { NewsArticle } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
+import { handleShareV2 } from "@/utils/helpers";
 
 function NewsArticleTagCard(props: NewsArticle) {
   const {
@@ -47,10 +48,18 @@ function NewsArticleTagCard(props: NewsArticle) {
               <Icon name="clock1" />
               {formattedDate}
             </div>
-            <div className="flex gap-1 items-center">
+            <button
+              onClick={() =>
+                handleShareV2({
+                  url: `/news-and-articles/${Url}`,
+                  title: Title,
+                })
+              }
+              className="flex gap-1 items-center"
+            >
               <Icon name="share" />
               {"Share"}
-            </div>
+            </button>
           </div>
         </div>
       </Link>

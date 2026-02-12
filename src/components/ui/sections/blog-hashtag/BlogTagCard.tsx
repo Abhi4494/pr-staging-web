@@ -2,6 +2,7 @@ import Image from "next/image";
 import Icon from "@/components/svgs";
 import Link from "next/link";
 import { Blogtag } from "./BlogTagListing";
+import { handleShareV2 } from "@/utils/helpers";
 
 function BlogTagCard({
   id,
@@ -42,10 +43,18 @@ function BlogTagCard({
               <Icon name="clock1" />
               {formattedDate}
             </div>
-            <div className="flex gap-1 items-center">
+            <button
+              onClick={() =>
+                handleShareV2({
+                  url: `/blog/${url}}`,
+                  title: headline,
+                })
+              }
+              className="flex gap-1 items-center"
+            >
               <Icon name="share" />
               {"Share"}
-            </div>
+            </button>
           </div>
         </div>
       </Link>

@@ -8,9 +8,8 @@ import Tags from "@/components/ui/sections/blog-detail/Tags";
 import ContactUs from "@/components/ui/sections/blog-detail/ContactUs";
 import Icon from "@/components/svgs";
 // import LeaveAComment from "@/components/ui/sections/blog-detail/LeaveAComment";
-import
-//  Comments,
- {
+import {
+  //  Comments,
   Comment,
 } from "@/components/ui/sections/blog-detail/Comments";
 import OtherBlogs from "@/components/ui/sections/blog-detail/OtherBlogs";
@@ -32,6 +31,7 @@ import {
 } from "@/utils/helpers";
 import { cache } from "react";
 import Link from "next/link";
+import SharePrintActions from "@/components/ui/common/ShareAndPrint";
 
 // ========================================
 // OPTIMIZATION 1: ISR Caching
@@ -264,14 +264,15 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                     {/* {DUMMYBLOGDETAIL.comments.length} */}
                     {COMMENTS.length}
                   </div>
-                  {/* <div className="flex items-center gap-1 pr-4">
+                  <SharePrintActions />
+                  {/* <button className="flex items-center gap-1 pr-4">
                     <Icon name="share" />
                     Share
-                  </div>
-                  <div className="flex items-center gap-1 ">
+                  </button>
+                  <button className="flex items-center gap-1 ">
                     <Icon name="print" />
                     Print
-                  </div> */}
+                  </button> */}
                 </div>
                 <div className="flex flex-col md:flex-row gap-3">
                   <SocialIcons size={24} />

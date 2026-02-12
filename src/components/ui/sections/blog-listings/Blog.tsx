@@ -1,4 +1,5 @@
 import { BlogContent } from "@/app/blog-listings/page";
+import { handleShareV2 } from "@/utils/helpers";
 import { Share2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -63,13 +64,20 @@ function Blog(blogContent: BlogContent) {
                 </div>
               )}
             </div>
-            <div className="text-sm flex items-center gap-2">
+            <button
+              onClick={() =>
+                handleShareV2({ url: `/blog/${Url}`, title: headline })
+              }
+              className="text-sm flex items-center gap-2"
+            >
               <Share2 size={16} />
               <span>Share</span>
-            </div>
+            </button>
           </div>
           <div className="flex flex-col pb-4 gap-2">
-            <h4 className="font-semibold line-clamp-2 group-hover:underline text-black-1 text-lg">{headline}</h4>
+            <h4 className="font-semibold line-clamp-2 group-hover:underline text-black-1 text-lg">
+              {headline}
+            </h4>
             <p className="line-clamp-3 text-black-2">{content}</p>
           </div>
         </div>
