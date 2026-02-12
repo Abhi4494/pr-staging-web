@@ -1,4 +1,3 @@
-import Toastify from "@/components/ui/common/toaster/v1/Toast";
 import CommodityDashboard from "@/components/ui/sections/homepage/CommodityDashboard";
 import CommodityNewsletter from "@/components/ui/sections/homepage/CommodityNewsletter";
 import ContactSection from "@/components/ui/sections/homepage/Contact";
@@ -175,7 +174,6 @@ export default async function Home() {
       {/* <div>other sections</div> */}
       <ContactSection />
       <WorkWithUs />
-      <Toastify />
     </>
   );
 }

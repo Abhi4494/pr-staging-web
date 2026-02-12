@@ -5,6 +5,8 @@
 @tailwind components; */
 @tailwind utilities;
 
+@import "react-toastify/dist/ReactToastify.css";
+
 @import "../components/ui/pr_header/style.css";
 @import "../components/ui/pr_footer/style.css";
 @import "../components/ui/sections/style.css";
