@@ -1,26 +1,51 @@
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
+import { LayoutPropsProvider } from "@/providers/LayoutPropsProvider";
 import { SeoMetaDeta, UrlParams } from "@/types";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { pageNotFound, seoImage, seoImageObj } from "@/utils/helpers";
+import { notFound } from "next/navigation";
 // import Head from "next/head";
-import React from "react";
+import React, { cache } from "react";
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
+
+export const getPostProductsDetailCached = cache(
+  async (bodyData: { url: string }) => {
+    try {
+      const resp = await fetchPostProductsDetail(bodyData);
+
+      // If API returns null/undefined or malformed, normalize it
+      if (!resp || typeof resp !== "object") return null;
+
+      return resp;
+    } catch (err) {
+      // log server-side (optional)
+      console.error("fetchPostProductsDetail failed:", err);
+      return null;
+    }
+  },
+);
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
   // Fetch SEO data server-side
   const bodyData = { url: slug };
-  const resp = (await fetchPostProductsDetail(bodyData)) as {
+  // const resp = (await fetchPostProductsDetail(bodyData)) as {
+  //   seoData: SeoMetaDeta;
+  // };
+  const resp = (await getPostProductsDetailCached(bodyData)) as {
     seoData: SeoMetaDeta;
   };
+
+  if (!resp) return pageNotFound;
+
   const { seoData } = resp;
 
-  if (seoData === undefined) return;
+  if (seoData === undefined) return pageNotFound;
 
   return {
-    title: seoData.MetaTitle,
+    title: seoData.MetaTitle || "Procurement Resource",
     description: seoData.MetaDescription,
     alternates: {
       canonical: seoData.CanonicalUrl,
@@ -55,12 +80,27 @@ export async function generateMetadata({ params }: UrlParams) {
 // Layout component that will fetch SEO data server-side
 export default async function Layout({
   children,
-}: // params,
-{
+  params,
+}: {
   children: React.ReactNode;
-  // params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string }>;
 }) {
-  return <>{children}</>;
+  const { slug } = await params;
+
+  const bodyData = { url: slug };
+
+  const resp = await getPostProductsDetailCached(bodyData);
+
+  if (!resp) notFound();
+
+  return (
+    <>
+      <LayoutPropsProvider value={{ productDetails:resp as Record<string, unknown> }}>
+        {children}
+      </LayoutPropsProvider>
+      {/* {children} */}
+    </>
+  );
 }
 
 // Check if meta data is available
