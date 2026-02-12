@@ -4,6 +4,7 @@ import { SetState } from "@/types";
 import AskOurAnalyst from "./AskOurAnalyst";
 import { X } from "lucide-react";
 import InquiryBeforeBuying from "./InquiryBeforeBuying";
+import { useOutsideClickV2 } from "@/hooks/useOutsideClickV2";
 
 type Props = {
   popUpName: string;
@@ -63,10 +64,13 @@ function RenderPopUp({
   }
 
   const isValidPopUp = PopUpList.some((popUp) => popUp.popUpName === popUpName);
-
+  
+  useOutsideClickV2(popupContainerRef, handleClose);
+  
   if (popUpName === "") {
     return <></>;
   }
+
 
   return (
     <>
