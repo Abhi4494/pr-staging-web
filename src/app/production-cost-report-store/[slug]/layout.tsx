@@ -9,7 +9,7 @@ import React, { cache } from "react";
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
 
-export const getPostProductsDetailCached = cache(
+const getPostProductsDetailCached = cache(
   async (bodyData: { url: string }) => {
     try {
       const resp = await fetchPostProductsDetail(bodyData);
