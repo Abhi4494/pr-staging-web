@@ -12,6 +12,43 @@ function HistoricalPriceTrend({ ref }: Props) {
   const [openIndex, setOpenIndex] = React.useState(0);
   const { historicalPriceTrend } = usePriceTrendProduct();
 
+  // Create refs for each accordion item
+  const accordionRefs = React.useRef<(HTMLDivElement | null)[]>([]);
+
+  // Handle accordion click - maintain scroll position
+  const handleAccordionClick = (index: number) => {
+    const isCurrentlyOpen = openIndex === index;
+    const clickedElement = accordionRefs.current[index];
+
+    if (!clickedElement) {
+      setOpenIndex(isCurrentlyOpen ? -1 : index);
+      return;
+    }
+
+    // Get the current scroll position
+    const scrollY = window.scrollY;
+
+    // Get position of clicked element relative to viewport
+    const rect = clickedElement.getBoundingClientRect();
+    const elementTopRelativeToScroll = rect.top + scrollY;
+
+    // Update state
+    setOpenIndex(isCurrentlyOpen ? -1 : index);
+
+    // After DOM updates, restore scroll position to keep clicked element in same place
+    requestAnimationFrame(() => {
+      const newRect = clickedElement.getBoundingClientRect();
+      const newElementTopRelativeToScroll = newRect.top + window.scrollY;
+
+      // Calculate difference and adjust scroll
+      const scrollDiff = newElementTopRelativeToScroll - elementTopRelativeToScroll;
+      window.scrollTo({
+        top: scrollY + scrollDiff,
+        behavior: 'instant'
+      });
+    });
+  };
+
   if (historicalPriceTrend && historicalPriceTrend.length > 0) {
     return (
       <div className={`w-full bg-gray-1 py-8 space-y-10`}>
@@ -26,6 +63,9 @@ function HistoricalPriceTrend({ ref }: Props) {
               return (
                 <div
                   key={index}
+                  ref={(el) => {
+                    accordionRefs.current[index] = el;
+                  }}
                   className={`relative border border-gray-4 rounded-lg  overflow-hidden transition-all duration-300 ${
                     isOpen
                       ? "bg-[#2B0064] text-white"
@@ -33,7 +73,7 @@ function HistoricalPriceTrend({ ref }: Props) {
                   }`}
                 >
                   <Button
-                    onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                    onClick={() => handleAccordionClick(index)}
                     classNames={`w-full text-left px-6 pt-3 pb-3  ${
                       isOpen
                         ? "bg-purple-dark-1 text-white"
@@ -71,8 +111,8 @@ function HistoricalPriceTrend({ ref }: Props) {
 
                   <div
                     className={`transition-all duration-300 ease-in-out overflow-hidden ${
-                      isOpen ? "py-0 px-6 max-h-[50vh]" : "max-h-0"
-                    } bg-white overflow-y-auto`}
+                      isOpen ? "py-0 px-6" : "max-h-0"
+                    } bg-white`}
                   >
                     <div
                       className={`${cn(
