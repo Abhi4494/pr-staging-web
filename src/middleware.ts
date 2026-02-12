@@ -2,7 +2,8 @@ import { fetchRedirectUrl } from "@/lib/common/api";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function middleware(req: NextRequest) {
-  const { href, hostname, pathname, search } = req.nextUrl;
+  const { href, origin, hostname, pathname, search } = req.nextUrl;
+  const hostUrl = process.env.NEXT_PUBLIC_APP_URL;
 
   // Exclude static assets, images, and other non-relevant paths from middleware
   const excludePatterns = [
@@ -24,22 +25,16 @@ export async function middleware(req: NextRequest) {
   if (excludePatterns.some((pattern) => href.includes(pattern))) {
     return NextResponse.next(); // Let these paths go through without modification
   }
-
   // Normalize URL with www and https for production
-  let normalizedUrl = href;
-
+  // let normalizedUrl = href;
+  const normalizedUrl = `${hostUrl}${pathname}${search}`;
   // Only normalize for production domains (not localhost)
-  if (hostname !== 'localhost' && hostname !== '127.0.0.1') {
-    // Ensure hostname has www and uses https
-    const cleanHostname = hostname.startsWith('www.') ? hostname : `www.${hostname}`;
-    normalizedUrl = `https://${cleanHostname}${pathname}${search}`;
-
-    if (normalizedUrl !== href) {
-      console.log('Original URL:', href);
-      console.log('Normalized URL:', normalizedUrl);
-      console.log('hostname URL:', hostname);
-
-    }
+  if (true) {
+    console.log("Normalized URL:", normalizedUrl);
+    console.log("Original URL:", href);
+    console.log("hostname URL:", hostname);
+    console.log("Origin:", origin);
+    console.log("pathname:", pathname);
   }
 
   let redirectUrl: string | null = null;
