@@ -21,6 +21,15 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
 
   function handleSectionClick(secId: string) {
     setActiveSec(secId);
+
+    // Scroll to section using ref-like approach
+    const section = document.getElementById(secId);
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
   }
 
   // Observe section visibility
@@ -76,10 +85,10 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
           <div className="flex mob-xs:gap-2 tab-lg:justify-between md:gap-2 overflow-x-auto scrollbar-hide truncate" //mob-md:flex-col
           >
             {seclinks?.map((link) => (
-              <a
+              <button
                 key={link.index}
-                href={`#${link.secId}`}
-                className={`lg:flex-1 flex justify-center gradient-border whitespace-nowrap ${
+                type="button"
+                className={`lg:flex-1 flex justify-center gradient-border whitespace-nowrap cursor-pointer ${
                   activeSec === link.secId
                     ? "gradient-border-active text-purple-2"
                     : "text-black-1"
@@ -87,7 +96,7 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
                 onClick={() => handleSectionClick(link.secId)}
               >
                 <span className="md:py-4 py-2 ">{link.label}</span>
-              </a>
+              </button>
             ))}
           </div>
         </div>

@@ -148,14 +148,12 @@ function ProductOverview({
                   </div>
                   <div className="text-black-2 flex-1">
                     <Image
-                      // src={"/product-overview-image.webp"}
-                      src={
-                        "/production-cost-report-store/overview-report-image.webp"
-                      }
-                      width={1000}
-                      height={1000}
+                      src="/production-cost-report-store/overview-report-image.webp"
+                      width={800}
+                      height={500}
                       alt={altText}
                       className="w-full h-full object-cover"
+                      loading="lazy"
                     />
                   </div>
                 </div>

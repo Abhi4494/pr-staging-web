@@ -2,8 +2,9 @@
 
 import Icon from "@/components/svgs";
 import { ButtonItem, Buttons } from "../../common/ButtonsGroup";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import React from "react";
+import { usePathname } from "next/navigation";
 
 type Props = {
   handleHowToOrderReport?: () => void;
@@ -77,9 +78,15 @@ function ExtLinks({
   handlePopUpOpen,
   requestSampleLink = "#",
 }: Props) {
+  const pathname = usePathname();
+  const isOnRequestSample = pathname.endsWith("/request-sample");
+
   const linkRefs = React.useRef(
     links.map(() => React.createRef<HTMLDivElement>()),
   );
+
+  // Compute the back link (remove /request-sample from path)
+  const backToProductLink = pathname.replace("/request-sample", "");
 
   function handleScrollIntoView(idx: number) {
     linkRefs.current[idx].current?.scrollIntoView({
@@ -109,11 +116,27 @@ function ExtLinks({
                     <ButtonItem
                       // key={idx}
                       type={link.type}
-                      label={link.label}
-                      href={idx === 0 ? requestSampleLink : undefined}
-                      icon={link.icon}
+                      label={
+                        idx === 0 && isOnRequestSample
+                          ? "Back to Product Details"
+                          : link.label
+                      }
+                      href={
+                        idx === 0
+                          ? isOnRequestSample
+                            ? backToProductLink
+                            : requestSampleLink
+                          : undefined
+                      }
+                      icon={
+                        idx === 0 && isOnRequestSample ? (
+                          <ArrowLeft size={20} />
+                        ) : (
+                          link.icon
+                        )
+                      }
                       className={`${
-                        idx === 0 && "animated-gradient"
+                        idx === 0 && !isOnRequestSample && "animated-gradient"
                       } bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center whitespace-nowrap`}
                       onClick={() => {
                         if (link.type === "button") {

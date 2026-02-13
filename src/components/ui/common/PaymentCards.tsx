@@ -28,10 +28,11 @@ function PaymentCards({ methods }: PaymentCardsProps) {
           {method.src ? (
             <Image
               src={method.src}
-              width={500}
-              height={500}
+              width={72}
+              height={45}
               alt={method.name}
               className={`w-18 h-full `}
+              loading="lazy"
             />
           ) : (
             <span className="text-sm font-medium text-blue-700">

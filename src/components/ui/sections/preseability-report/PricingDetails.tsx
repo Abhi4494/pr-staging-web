@@ -220,42 +220,46 @@ export default function PricingDetails({
               <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
                 <Image
                   src="/mastercard.svg"
-                  width={600}
-                  height={600}
+                  width={48}
+                  height={48}
                   alt="MasterCard"
                   className="w-12"
+                  loading="lazy"
                 />
               </span>
               <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
                 <Image
                   src="/wire.svg"
-                  width={600}
-                  height={600}
+                  width={48}
+                  height={48}
                   alt="wire"
                   className="w-12"
+                  loading="lazy"
                 />
               </span>
               <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
                 <Image
                   src="/visa.svg"
-                  width={600}
-                  height={600}
+                  width={48}
+                  height={48}
                   alt="Visa"
                   className="w-12"
+                  loading="lazy"
                 />
               </span>
               <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
                 <Image
                   src="/stripe.svg"
-                  width={600}
-                  height={600}
+                  width={48}
+                  height={48}
                   alt="stripe"
                   className="w-12"
+                  loading="lazy"
                 />
               </span>
             </div>
 
-            <div className="grid lg:grid-cols-3 gap-2 gap-6 lg:gap-3 xl:gap-6 lg:max-w-6xl lg:mx-auto">
+            <div className="grid lg:grid-cols-3 gap-6 lg:gap-3 xl:gap-6 lg:max-w-6xl lg:mx-auto">
               {modifiedCardDataV2?.map((card, i) => (
                 <div
                   key={i}

@@ -1,16 +1,32 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { Children } from "@/types";
 import { transformSlug } from "@/utils/helpers";
 import { useLayoutProps } from "@/providers/LayoutPropsProvider";
-import RenderPopUp from "../../common/popups";
 import PreseabilityReportBanner from "./Banner";
 import ExtLinks from "./ExtLinks";
 import SectionLinks from "./SectionLinks";
-import PricingDetails from "./PricingDetails";
-import OrderReport from "./OrderReport";
 import { PCRPricingPlan } from "@/interfaces";
+
+// Lazy load below-the-fold components
+const PricingDetails = dynamic(() => import("./PricingDetails"), {
+  loading: () => (
+    <div className="h-[500px] bg-gray-100 animate-pulse rounded-lg" />
+  ),
+});
+
+const OrderReport = dynamic(() => import("./OrderReport"), {
+  loading: () => (
+    <div className="h-[300px] bg-gray-100 animate-pulse rounded-lg" />
+  ),
+});
+
+// Lazy load popup - only needed when user clicks
+const RenderPopUp = dynamic(() => import("../../common/popups"), {
+  ssr: false,
+});
 
 interface Props {
   children: Children;
