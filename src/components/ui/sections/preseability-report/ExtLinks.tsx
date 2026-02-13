@@ -88,6 +88,7 @@ function ExtLinks({
       inline: "center", // Center the tab horizontally
     });
   }
+  
   return (
     <>
       <section className="external-links-section bg-gray-1 border-b border-gray-1 sticky top-0 z-50  mb-0">
@@ -98,9 +99,8 @@ function ExtLinks({
             }
           >
             {links.map((link, idx) => {
-              console.log(idx === 0 && link, "0");
               return (
-                idx !== 0 && (
+                (
                   <div
                     key={idx}
                     ref={linkRefs.current[idx]}

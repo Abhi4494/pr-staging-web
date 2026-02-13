@@ -94,7 +94,7 @@ function PlanCard({
   return (
     <div
       key={plan}
-      className={`rounded-lg flex-1 text-white pricing-side-card-${
+      className={`rounded-lg flex-1 flex flex-col justify-between text-white pricing-side-card-${
         id ?? 0
       } relative`}
     >

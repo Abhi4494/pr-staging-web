@@ -62,7 +62,7 @@ function ProductOverview({
   productName,
   overview,
   pricingDetails,
-  altText="Graphs and statistics sheets on table",
+  altText = "Graphs and statistics sheets on table",
 }: props) {
   function OverView() {
     return (

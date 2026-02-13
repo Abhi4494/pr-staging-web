@@ -1,3 +1,4 @@
+import PCRPageContainer from "@/components/ui/sections/preseability-report/PCRPageContainer";
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
 import { LayoutPropsProvider } from "@/providers/LayoutPropsProvider";
 import { SeoMetaDeta, UrlParams } from "@/types";
@@ -100,7 +101,7 @@ export default async function Layout({
       <LayoutPropsProvider
         value={{ productDetails: resp as Record<string, unknown> }}
       >
-        {children}
+        <PCRPageContainer slug={slug}>{children}</PCRPageContainer>
       </LayoutPropsProvider>
       {/* {children} */}
     </>
