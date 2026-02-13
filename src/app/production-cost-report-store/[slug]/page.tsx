@@ -8,9 +8,9 @@ import React, { use } from "react";
 // // import ManufacturingDetails from "@/components/ui/sections/preseability-report/ManufacturingDetails";
 // import OrderReport from "@/components/ui/sections/preseability-report/OrderReport";
 // import PricingDetails from "@/components/ui/sections/preseability-report/PricingDetails";
-// import SectionLinks from "@/components/ui/sections/preseability-report/SectionLinks";
 // // import LoaderV3 from "@/components/ui/common/loader/LoaderV3";
 // import RenderPopUp from "@/components/ui/common/popups";
+import SectionLinks from "@/components/ui/sections/preseability-report/SectionLinks";
 import ProductDetails from "@/components/ui/sections/preseability-report/ProductDetails";
 import ProductOverview from "@/components/ui/sections/preseability-report/ProductOverview";
 import Report from "@/components/ui/sections/preseability-report/Report";
@@ -18,38 +18,38 @@ import { transformSlug } from "@/utils/helpers";
 import { PCRPricingPlan } from "@/interfaces";
 import { useLayoutProps } from "@/providers/LayoutPropsProvider";
 
-// const seclinks = [
-//   {
-//     index: 1,
-//     secId: "product-overview-section",
-//     label: "Product Overview",
-//     isActive: false,
-//   },
-//   // {
-//   //   index: 2,
-//   //   secId: "application-section",
-//   //   label: "Application",
-//   //   isActive: false,
-//   // },
-//   // {
-//   //   index: 3,
-//   //   secId: "manufacturing-details-section",
-//   //   label: "Manufacturing Details",
-//   //   isActive: false,
-//   // },
-//   {
-//     index: 4,
-//     secId: "reports-section",
-//     label: "Reports",
-//     isActive: false,
-//   },
-//   {
-//     index: 5,
-//     secId: "pricing-details-section",
-//     label: "Pricing Details",
-//     isActive: false,
-//   },
-// ];
+const seclinks = [
+  {
+    index: 1,
+    secId: "product-overview-section",
+    label: "Product Overview",
+    isActive: false,
+  },
+  // {
+  //   index: 2,
+  //   secId: "application-section",
+  //   label: "Application",
+  //   isActive: false,
+  // },
+  // {
+  //   index: 3,
+  //   secId: "manufacturing-details-section",
+  //   label: "Manufacturing Details",
+  //   isActive: false,
+  // },
+  {
+    index: 4,
+    secId: "reports-section",
+    label: "Reports",
+    isActive: false,
+  },
+  {
+    index: 5,
+    secId: "pricing-details-section",
+    label: "Pricing Details",
+    isActive: false,
+  },
+];
 
 function PreseabilityProductDetail({
   params,
@@ -111,7 +111,7 @@ function PreseabilityProductDetail({
         handlePopUpOpen={handlePopUpOpen}
         requestSampleLink={`${slug}/request-sample`}
       /> */}
-      {/* <SectionLinks seclinks={seclinks} /> */}
+      <SectionLinks seclinks={seclinks} />
       <ProductOverview
         productId={productDetails.id as string}
         productName={productName}

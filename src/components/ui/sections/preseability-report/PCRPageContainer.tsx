@@ -7,7 +7,6 @@ import { transformSlug } from "@/utils/helpers";
 import { useLayoutProps } from "@/providers/LayoutPropsProvider";
 import PreseabilityReportBanner from "./Banner";
 import ExtLinks from "./ExtLinks";
-import SectionLinks from "./SectionLinks";
 import { PCRPricingPlan } from "@/interfaces";
 
 // Lazy load below-the-fold components
@@ -32,39 +31,6 @@ interface Props {
   children: Children;
   slug: string;
 }
-
-const seclinks = [
-  {
-    index: 1,
-    secId: "product-overview-section",
-    label: "Product Overview",
-    isActive: false,
-  },
-  // {
-  //   index: 2,
-  //   secId: "application-section",
-  //   label: "Application",
-  //   isActive: false,
-  // },
-  // {
-  //   index: 3,
-  //   secId: "manufacturing-details-section",
-  //   label: "Manufacturing Details",
-  //   isActive: false,
-  // },
-  {
-    index: 4,
-    secId: "reports-section",
-    label: "Reports",
-    isActive: false,
-  },
-  {
-    index: 5,
-    secId: "pricing-details-section",
-    label: "Pricing Details",
-    isActive: false,
-  },
-];
 
 function PCRPageContainer(props: Props) {
   const { children, slug } = props;
@@ -120,7 +86,6 @@ function PCRPageContainer(props: Props) {
           handlePopUpOpen={handlePopUpOpen}
           requestSampleLink={`${slug}/request-sample`}
         />
-        <SectionLinks seclinks={seclinks} />
         {children}
         <PricingDetails
           productId={productDetails.id as string}

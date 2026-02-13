@@ -42,7 +42,7 @@ const anchorTitles = [
   {
     id: 4,
     label: "Price Trends",
-    url: "/price-trend-coverage",
+    url: "/resource-center",
     show: true,
   },
   {

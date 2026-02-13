@@ -27,7 +27,7 @@ export async function generateMetadata({
 function PCRProductRequestSamplePage() {
   return (
     <>
-      <PCRProductRequestSample className="stn-pad-x" />
+      <PCRProductRequestSample className="stn-pad-x pt-6" />
     </>
   );
 }

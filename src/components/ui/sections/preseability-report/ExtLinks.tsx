@@ -5,6 +5,7 @@ import { ButtonItem, Buttons } from "../../common/ButtonsGroup";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import React from "react";
 import { usePathname } from "next/navigation";
+import EnhancedTextLink from "../../common/EnhancedTextLink";
 
 type Props = {
   handleHowToOrderReport?: () => void;
@@ -95,10 +96,12 @@ function ExtLinks({
       inline: "center", // Center the tab horizontally
     });
   }
-  
+
   return (
     <>
-      <section className="external-links-section bg-gray-1 border-b border-gray-1 sticky top-0 z-50  mb-0">
+      <section
+        className={`${isOnRequestSample ? "internal-nav-links" : ""} external-links-section bg-gray-1 border-b border-gray-1 sticky top-0 z-50  mb-0`}
+      >
         <div className="extlinks-container px-[36px] tab-sm:px-4">
           <Buttons
             className={
@@ -106,51 +109,57 @@ function ExtLinks({
             }
           >
             {links.map((link, idx) => {
-              return (
-                (
-                  <div
-                    key={idx}
-                    ref={linkRefs.current[idx]}
-                    // className={`${idx === 0 ? "hidden" : ""}`}
-                  >
-                    <ButtonItem
-                      // key={idx}
-                      type={link.type}
-                      label={
-                        idx === 0 && isOnRequestSample
-                          ? "Back to Product Details"
-                          : link.label
-                      }
-                      href={
-                        idx === 0
-                          ? isOnRequestSample
-                            ? backToProductLink
-                            : requestSampleLink
-                          : undefined
-                      }
-                      icon={
-                        idx === 0 && isOnRequestSample ? (
-                          <ArrowLeft size={20} />
-                        ) : (
-                          link.icon
-                        )
-                      }
+              // Use EnhancedTextLink for Request Sample / Back to Product Details (idx === 0)
+              if (idx === 0) {
+                const linkHref = isOnRequestSample
+                  ? backToProductLink
+                  : requestSampleLink;
+                const linkLabel = isOnRequestSample
+                  ? "Back to Product Details"
+                  : link.label;
+                const linkIcon = isOnRequestSample ? (
+                  <ArrowLeft size={20} />
+                ) : (
+                  link.icon
+                );
+
+                return (
+                  <div key={idx} ref={linkRefs.current[idx]}>
+                    <EnhancedTextLink
+                      href={linkHref}
+                      icon={linkIcon}
+                      iconPosition="left"
                       className={`${
-                        idx === 0 && !isOnRequestSample && "animated-gradient"
-                      } bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center whitespace-nowrap`}
-                      onClick={() => {
-                        if (link.type === "button") {
-                          handleScrollIntoView(idx);
-                        }
-                        if (typeof link.onclick === "function") {
-                          link.onclick(handleHowToOrderReport);
-                        } else {
-                          handlePopUpOpen?.(link.popUpName);
-                        }
-                      }}
-                    />
+                        !isOnRequestSample && "animated-gradient"
+                      } bg-blue-5 text-white rounded-sm px-4 py-2 h-full lg:flex-1 justify-center whitespace-nowrap hover:opacity-90 transition-opacity`}
+                    >
+                      {linkLabel}
+                    </EnhancedTextLink>
                   </div>
-                )
+                );
+              }
+
+              // Other buttons use ButtonItem
+              return (
+                <div key={idx} ref={linkRefs.current[idx]}>
+                  <ButtonItem
+                    type={link.type}
+                    label={link.label}
+                    href={undefined}
+                    icon={link.icon}
+                    className="bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center whitespace-nowrap"
+                    onClick={() => {
+                      if (link.type === "button") {
+                        handleScrollIntoView(idx);
+                      }
+                      if (typeof link.onclick === "function") {
+                        link.onclick(handleHowToOrderReport);
+                      } else {
+                        handlePopUpOpen?.(link.popUpName);
+                      }
+                    }}
+                  />
+                </div>
               );
             })}
           </Buttons>

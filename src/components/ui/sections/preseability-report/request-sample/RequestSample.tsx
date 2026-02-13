@@ -154,7 +154,7 @@ function PCRProductRequestSample({ className }: Props) {
             <FormV2 />
           </FormProviderV2>
         </div>
-        <div className="max-lg:hidden col-span-12 lg:col-span-4 xl:col-span-3 lg:mx-4 tab-lg:px-[36px] tab-sm:px-4 mt-0 ">
+        <div className="max-lg:hidden col-span-12 lg:col-span-4 xl:col-span-3 tab-lg:px-[36px] tab-sm:px-4">
           <PCRPricingCard
             productId={productDetails.id as string}
             pricingDetails={productDetails.pricingDetails as PCRPricingPlan[]}

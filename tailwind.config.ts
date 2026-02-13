@@ -33,6 +33,33 @@ module.exports = {
         sans: ["var(--font-inter)", "sans-serif"], //body text
         heading: ["var(--font-lora)", "serif"], // headings and titles
       },
+      // Custom keyframes (extends Tailwind defaults: spin, ping, pulse, bounce)
+      keyframes: {
+        "ping-once": {
+          "0%": { transform: "scale(1)", opacity: "0.8" },
+          "100%": { transform: "scale(1.5)", opacity: "0" },
+        },
+        blink: {
+          "0%, 50%": { opacity: "1" },
+          "51%, 100%": { opacity: "0" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        flash: {
+          "0%": { backgroundColor: "transparent" },
+          "50%": { backgroundColor: "rgba(255, 255, 255, 0.4)" },
+          "100%": { backgroundColor: "transparent" },
+        },
+      },
+      // Custom animations (extends Tailwind defaults: animate-spin, animate-ping, animate-pulse, animate-bounce)
+      animation: {
+        "ping-once": "ping-once 0.3s ease-out forwards",
+        blink: "blink 0.8s infinite",
+        "fade-in": "fade-in 0.2s ease-out forwards",
+        flash: "flash 0.2s ease-out",
+      },
     },
   },
   plugins: [],
