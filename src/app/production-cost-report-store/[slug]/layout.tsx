@@ -9,22 +9,20 @@ import React, { cache } from "react";
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
 
-const getPostProductsDetailCached = cache(
-  async (bodyData: { url: string }) => {
-    try {
-      const resp = await fetchPostProductsDetail(bodyData);
+const getPostProductsDetailCached = cache(async (bodyData: { url: string }) => {
+  try {
+    const resp = await fetchPostProductsDetail(bodyData);
 
-      // If API returns null/undefined or malformed, normalize it
-      if (!resp || typeof resp !== "object") return null;
+    // If API returns null/undefined or malformed, normalize it
+    if (!resp || typeof resp !== "object") return null;
 
-      return resp;
-    } catch (err) {
-      // log server-side (optional)
-      console.error("fetchPostProductsDetail failed:", err);
-      return null;
-    }
-  },
-);
+    return resp;
+  } catch (err) {
+    // log server-side (optional)
+    console.error("fetchPostProductsDetail failed:", err);
+    return null;
+  }
+});
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -42,7 +40,11 @@ export async function generateMetadata({ params }: UrlParams) {
 
   const { seoData } = resp;
 
-  if (seoData === undefined) return pageNotFound;
+  if (!seoData)
+    return {
+      title: "Procurement Resource",
+      description: "Procurement Resource",
+    };
 
   return {
     title: seoData.MetaTitle || "Procurement Resource",
@@ -95,7 +97,9 @@ export default async function Layout({
 
   return (
     <>
-      <LayoutPropsProvider value={{ productDetails:resp as Record<string, unknown> }}>
+      <LayoutPropsProvider
+        value={{ productDetails: resp as Record<string, unknown> }}
+      >
         {children}
       </LayoutPropsProvider>
       {/* {children} */}
