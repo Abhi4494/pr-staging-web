@@ -1,4 +1,5 @@
 import Image from "next/image";
+import "../style.css";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useAboutUsProps } from "./AboutUsContainer";

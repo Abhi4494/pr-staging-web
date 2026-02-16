@@ -5,8 +5,7 @@ const nextConfig: NextConfig = {
     // Force all user agents to receive blocking metadata
   htmlLimitedBots: /.*/,// This regex matches all user agents
   images: {
-    // Enable Next.js image optimization for better performance
-    // unoptimized: true, // Disabled for performance - saves ~888 KiB
+    unoptimized: true,
     domains: [
       "api.claight.net",
       "adminportal.procurementresource.com",
