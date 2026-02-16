@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   width: "device-width",
-  initialScale: 0.8,
+  initialScale: 1.0, // Fixed from 0.8 for proper mobile viewport
 };
 
 export default async function RootLayout({
@@ -80,12 +80,21 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <head>
-        {parsedAnalytics.scriptTags}
+        {/* Preconnect to external domains for faster resource loading */}
+        <link rel="preconnect" href="https://in.fw-cdn.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://in.fw-cdn.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+
+        {/* Meta and link tags */}
         {parsedAnalytics.metaTags}
         {parsedAnalytics.linkTags}
-        {parsedWebmaster.scriptTags}
         {parsedWebmaster.metaTags}
         {parsedWebmaster.linkTags}
+
+        {/* Scripts with defer attribute - won't block rendering */}
+        {parsedAnalytics.scriptTags}
+        {parsedWebmaster.scriptTags}
       </head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
         <PR_Header

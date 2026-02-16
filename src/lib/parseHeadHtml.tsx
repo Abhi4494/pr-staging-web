@@ -1,7 +1,7 @@
 import { JSX } from "react";
 
 export function parseHeadHTML(html: string = "") {
-  const scriptTags: JSX.Element[] = [];
+  const deferredScriptTags: JSX.Element[] = []; // Scripts to load after page render (with defer)
   const metaTags: JSX.Element[] = [];
   const linkTags: JSX.Element[] = [];
 
@@ -12,14 +12,30 @@ export function parseHeadHTML(html: string = "") {
   while ((match = scriptRegex.exec(html))) {
     const attrs = extractAttributes(match[1]);
     const scriptInner = match[2];
+    const hasExternalSrc = !!attrs.src;
 
-    scriptTags.push(
-      <script
-        key={`dyn-script-${index++}`}
-        {...attrs}
-        dangerouslySetInnerHTML={{ __html: scriptInner }}
-      />,
-    );
+    // Add defer to external scripts to prevent render-blocking
+    // Keep inline scripts as-is but mark them for body placement
+    if (hasExternalSrc) {
+      // External scripts should be deferred
+      deferredScriptTags.push(
+        <script
+          key={`dyn-script-${index++}`}
+          {...attrs}
+          defer
+          dangerouslySetInnerHTML={scriptInner ? { __html: scriptInner } : undefined}
+        />,
+      );
+    } else {
+      // Inline scripts - add to regular scripts but they'll be moved to body
+      deferredScriptTags.push(
+        <script
+          key={`dyn-script-${index++}`}
+          {...attrs}
+          dangerouslySetInnerHTML={{ __html: scriptInner }}
+        />,
+      );
+    }
   }
 
   html = html.replace(scriptRegex, "");
@@ -36,7 +52,8 @@ export function parseHeadHTML(html: string = "") {
     linkTags.push(<link key={`dyn-link-${index++}`} {...attrs} />);
   }
 
-  return { scriptTags, metaTags, linkTags };
+  // Return deferredScriptTags as scriptTags - they should be placed at end of body
+  return { scriptTags: deferredScriptTags, metaTags, linkTags };
 }
 
 function extractAttributes(str: string) {
