@@ -51,9 +51,9 @@ function EnhancedTextLinkComponent({
   // Typing speed in ms per character
   const typingSpeed = 30;
   // Calculate total typing duration
-  const typingDuration = textContent.length * typingSpeed;
+  // const typingDuration = textContent.length * typingSpeed;
   // Navigation delay after typing completes (or max 1000ms total)
-  const navigationDelay = Math.min(typingDuration + 200, 1000);
+  // const navigationDelay = Math.min(typingDuration + 200, 1000);
 
   // Reset state when pathname changes (new page loaded)
   useEffect(() => {
@@ -108,7 +108,7 @@ function EnhancedTextLinkComponent({
     // Navigate after typing animation completes
     setTimeout(() => {
       router.push(href);
-    }, navigationDelay);
+    });
   };
 
   return (
