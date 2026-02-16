@@ -1,6 +1,5 @@
 "use client";
 
-import "../style.css";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -133,7 +132,8 @@ function HomePageBanner() {
               className=""
             >
               {bannerServices.map((item, idx) => {
-                // const length = bannerServices.length;
+                // Only prioritize first visible images for LCP optimization
+                const isFirstSlide = idx < 3; // First 3 slides may be visible on desktop
                 return (
                   <SwiperSlide key={idx}>
                     {item.img && (
@@ -144,8 +144,9 @@ function HomePageBanner() {
                           // width={431}
                           // height={216}
                           fill
-                          priority={true}
-                          quality={100}
+                          priority={isFirstSlide}
+                          loading={isFirstSlide ? undefined : "lazy"}
+                          quality={75}
                           className="h-full w-full rounded-lg object-cover"
                         />
                       </Link>

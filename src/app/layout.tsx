@@ -7,12 +7,10 @@ import PR_Header from "@/components/ui/pr_header";
 import PR_Footer from "@/components/ui/pr_footer";
 import { fetchCategories, fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
-import Toastify from "@/components/ui/common/toaster/v1/Toast";
 import { fetchHeadScript } from "@/lib/seo-data/api";
-import { parseHeadHTML } from "@/lib/parseHeadHtml";
-
-import LiveChat from "@/components/ui/common/LiveChatWidget";
-import CookiesStrip from "@/components/ui/common/CookiesStrip";
+import { DeferredScript, parseHeadHTML } from "@/lib/parseHeadHtml";
+import Script from "next/script";
+import ClientOnlyWidgets from "@/components/ui/common/ClientOnlyWidgets";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -37,7 +35,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   width: "device-width",
-  initialScale: 0.8,
+  initialScale: 1.0, // Fixed from 0.8 for proper mobile viewport
 };
 
 export default async function RootLayout({
@@ -77,15 +75,51 @@ export default async function RootLayout({
   const parsedAnalytics = parseHeadHTML(Analytics);
   const parsedWebmaster = parseHeadHTML(Webmaster);
 
+  const renderDeferredScripts = (scripts: DeferredScript[]) =>
+    scripts.map((script) => {
+      const { attrs, content, strategy, key } = script;
+      const { src, id, type, ...rest } = attrs as Record<string, unknown>;
+      const scriptId =
+        typeof id === "string" && id.length > 0 ? id : `deferred-${key}`;
+
+      if (typeof src === "string" && src.length > 0) {
+        return (
+          <Script
+            key={key}
+            id={scriptId}
+            src={src}
+            strategy={strategy}
+            type={typeof type === "string" ? type : undefined}
+            {...rest}
+          />
+        );
+      }
+
+      return (
+        <Script
+          key={key}
+          id={scriptId}
+          strategy={strategy}
+          type={typeof type === "string" ? type : undefined}
+          {...rest}
+          dangerouslySetInnerHTML={{ __html: content || "" }}
+        />
+      );
+    });
+
+  console.log("Parsed Analytics:", parsedAnalytics, Analytics);
+
   return (
     <html lang="en">
       <head>
-        {parsedAnalytics.scriptTags}
+        {parsedAnalytics.headScripts}
         {parsedAnalytics.metaTags}
         {parsedAnalytics.linkTags}
-        {parsedWebmaster.scriptTags}
+        {parsedWebmaster.headScripts}
         {parsedWebmaster.metaTags}
         {parsedWebmaster.linkTags}
+        {renderDeferredScripts(parsedAnalytics.deferredScripts)}
+        {renderDeferredScripts(parsedWebmaster.deferredScripts)}
       </head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
         <PR_Header
@@ -94,9 +128,7 @@ export default async function RootLayout({
         />
         <main className="space-y-[50px]">{children}</main>
         <PR_Footer categories={categories} />
-        <Toastify />
-        <LiveChat/>
-        <CookiesStrip/>
+        <ClientOnlyWidgets />
       </body>
     </html>
   );
