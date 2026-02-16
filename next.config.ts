@@ -6,9 +6,9 @@ const nextConfig: NextConfig = {
   htmlLimitedBots: /.*/,// This regex matches all user agents
 
   // Enable CSS optimization for better FCP (requires: npm install critters)
-  experimental: {
-    optimizeCss: true,
-  },
+  // experimental: {
+  //   optimizeCss: true,
+  // },
 
   images: {
     // Image optimization enabled for performance (removed unoptimized: true)
