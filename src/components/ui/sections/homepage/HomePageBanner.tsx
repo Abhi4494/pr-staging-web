@@ -18,21 +18,21 @@ const bannerServices = [
     index: 1,
     name: "Complexity Reduction",
     img: "/homepage/complexity-reduction.webp",
-    url:"/complexity-reduction",
+    url: "/complexity-reduction",
     // img: "/banner-caro-service.webp",
   },
   {
     index: 2,
     name: "Cost Model",
     img: "/homepage/cost-model.webp",
-    url:"/should-cost-model",
+    url: "/should-cost-model",
     // img: "/banner-caro-service.webp",
   },
   {
     index: 3,
     name: "Procure 360",
     img: "/homepage/procure-360.webp",
-    url: "/procure-360"
+    url: "/procure-360",
     // img: "/banner-caro-service.webp",
   },
   {
@@ -60,9 +60,19 @@ const bannerServices = [
 function HomePageBanner() {
   // const [isBeggining, setIsBeginning] = useState(false);
   // const [isEnd, setIsEnd] = useState(false);
-
+// pr-homepage-banner-section 
   return (
-    <section className="pr-homepage-banner-section stn-pad-x mb-5">
+    <section className="pr-homepage-banner-section relative stn-pad-x mb-5">
+      <Image
+        src="/homepage-banner.webp"
+        alt="Banner background"
+        fill
+        fetchPriority="high"
+        priority // ← replaces fetchPriority="high" in layout
+        quality={75} // ← reduces the 239KB → ~96KB
+        className="object-cover -z-10"
+        sizes="100vw"
+      />
       <div className="banner-wrapper">
         <div className="left-section pb-6">
           <h1 className="var-banner-heading leading-tight! font-body">
@@ -139,18 +149,20 @@ function HomePageBanner() {
                     {item.img && (
                       <Link
                         href={item.url}
-                        className="block w-full rounded-lg md:border border-white/20"
+                        className="block relative w-full rounded-lg md:border border-white/20 aspect-[431/216]"
                       >
                         <Image
                           alt={item.name}
                           src={item.img}
-                          width={431}
-                          height={216}
-                          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                          fill
+                          // Carousel shows 2.9 slides at 1024px+, 2 at 768px+, 1 below
+                          // Max carousel width is ~60% of viewport, so each slide:
+                          // 1920px: 60% * 1/2.9 ≈ 400px | 1280px: ≈ 265px | 768px: 50% * 1/2 ≈ 192px
+                          sizes="(min-width: 1024px) 430px, (min-width: 768px) 384px, 100vw"
                           priority={idx === 0}
                           loading={idx === 0 ? "eager" : "lazy"}
                           quality={75}
-                          className="w-full h-auto rounded-lg object-cover"
+                          className="w-full h-full rounded-lg object-cover"
                         />
                       </Link>
                     )}

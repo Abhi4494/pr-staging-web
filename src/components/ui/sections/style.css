@@ -1,7 +1,7 @@
 .pr-homepage-banner-section {
   /* display: none; */
-  background-image: url(../../../../public/homepage-banner.webp);
-  background-size: cover;
+  /* background-image: url(../../../../public/homepage-banner.webp);
+  background-size: cover; */
   color: #fff;
 }
 .banner-wrapper {

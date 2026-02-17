@@ -1,41 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
-interface DeferredCSSProps {
-  href: string;
-}
+import { useEffect } from "react";
+// import "./../../../app/globals-deferred.css"; // Import to let Next.js know about the file and hash it
 
 /**
- * DeferredCSS - Loads CSS after the page has finished loading
- * Use this for non-critical CSS that doesn't affect above-the-fold content
+ * Loads non-critical CSS after the page has painted.
+ * This keeps footer, section, gradient, and toast styles
+ * out of the critical render path entirely.
  *
- * Usage:
- * <DeferredCSS href="/path/to/non-critical.css" />
+ * Place this component once in layout.tsx inside <body>.
  */
-export default function DeferredCSS({ href }: DeferredCSSProps) {
-  const [loaded, setLoaded] = useState(false);
-
+export default function DeferredStyles() {
   useEffect(() => {
-    // Use requestIdleCallback for non-critical CSS loading
+    // Don't load twice if already injected (e.g. on navigation)
+    if (document.getElementById("globals-deferred.css")) return;
+
     const loadCSS = () => {
       const link = document.createElement("link");
+      link.id = "globals-deferred.css";
       link.rel = "stylesheet";
-      link.href = href;
-      link.onload = () => setLoaded(true);
+      // Next.js will hash and serve this from /_next/static/css/
+      // Import the file in your layout to make Next.js aware of it,
+      // then reference the hashed filename here — OR use the approach
+      // below which imports it as a module so Next.js handles the URL.
+      link.href = "/globals-deferred.css.css"; // see note below
+      link.media = "all";
       document.head.appendChild(link);
     };
 
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(loadCSS);
+    // Use requestIdleCallback to load after paint, fallback for Safari
+    if (typeof requestIdleCallback !== "undefined") {
+      requestIdleCallback(loadCSS, { timeout: 2000 });
     } else {
-      // Fallback for browsers that don't support requestIdleCallback
-      setTimeout(loadCSS, 1);
+      setTimeout(loadCSS, 200);
     }
-  }, [href]);
+  }, []);
 
-  // Return a preload link for the stylesheet (helps with discovery)
-  return !loaded ? (
-    <link rel="preload" href={href} as="style" />
-  ) : null;
+  return null;
 }
