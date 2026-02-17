@@ -137,16 +137,20 @@ function HomePageBanner() {
                 return (
                   <SwiperSlide key={idx}>
                     {item.img && (
-                      <Link href={item.url} className="block relative rounded-lg md:border border-white/20 aspect-[431/216]">
+                      <Link
+                        href={item.url}
+                        className="block w-full rounded-lg md:border border-white/20"
+                      >
                         <Image
                           alt={item.name}
                           src={item.img}
-                          // width={431}
-                          // height={216}
-                          fill
-                          priority={true}
-                          quality={100}
-                          className="h-full w-full rounded-lg object-cover"
+                          width={431}
+                          height={216}
+                          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                          priority={idx === 0}
+                          loading={idx === 0 ? "eager" : "lazy"}
+                          quality={75}
+                          className="w-full h-auto rounded-lg object-cover"
                         />
                       </Link>
                     )}

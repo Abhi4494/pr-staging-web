@@ -9,12 +9,12 @@ import { fetchCategories, fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
 import Toastify from "@/components/ui/common/toaster/v1/Toast";
 import { fetchHeadScript } from "@/lib/seo-data/api";
-// import { parseHeadHTML } from "@/lib/parseHeadHtml";
+import { parseHeadHTML } from "@/lib/parseHeadHtml";
 
 import LiveChat from "@/components/ui/common/LiveChatWidget";
 import CookiesStrip from "@/components/ui/common/CookiesStrip";
-import ScriptInjector from "@/components/ui/common/ScriptInjector";
-import { parseHTMLString } from "@/utils/parsedScripts";
+// import ScriptInjector from "@/components/ui/common/ScriptInjector";
+// import { parseHTMLString } from "@/utils/parsedScripts";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -76,22 +76,10 @@ export default async function RootLayout({
   const { Analytics = "", Webmaster = "" } = headScriptResponse?.data || {};
 
   // // parse DB HTML
-  // const parsedAnalytics = parseHeadHTML(Analytics);
-  // const parsedWebmaster = parseHeadHTML(Webmaster);
+  const parsedAnalytics = parseHeadHTML(Analytics);
+  const parsedWebmaster = parseHeadHTML(Webmaster);
 
-  // Parse scripts from API response
-  const analyticsScripts = Analytics ? parseHTMLString(Analytics) : [];
-  const webmasterScripts = Webmaster ? parseHTMLString(Webmaster) : [];
-
-  // Separate meta tags from scripts for head injection
-  const headMeta = [
-    ...analyticsScripts.filter((s) => s.type === "meta"),
-    ...webmasterScripts.filter((s) => s.type === "meta"),
-  ];
-
-  // Scripts to inject in body
-  const deferScripts = analyticsScripts.filter((s) => s.type !== "meta");
-
+  
   return (
     <html lang="en">
       <head>
@@ -114,34 +102,30 @@ export default async function RootLayout({
           href="/pr-logo.webp"
           type="image/webp"
           fetchPriority="high"
-        />
+          />
         <link
           rel="preload"
           as="image"
           href="/homepage-banner.webp"
           type="image/webp"
           fetchPriority="high"
-        />
+          />
 
         {/* Meta and link tags */}
-        {/* {parsedAnalytics.metaTags}
+        {parsedAnalytics.metaTags}
         {parsedAnalytics.linkTags}
         {parsedWebmaster.metaTags}
-        {parsedWebmaster.linkTags} */}
+        {parsedWebmaster.linkTags}
 
         {/* Scripts with defer attribute - won't block rendering */}
-        {/* {parsedAnalytics.scriptTags}
-        {parsedWebmaster.scriptTags} */}
-        {headMeta.map((meta, idx) =>
-          meta.attrs ? <meta key={idx} {...meta.attrs} /> : null,
-        )}
-        <ScriptInjector scripts={deferScripts} />
+        {parsedAnalytics.scriptTags}
+        {parsedWebmaster.scriptTags}
       </head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
         <PR_Header
           headerValues={headerValues as API_COUNTER_TYPE}
           categories={categories}
-        />
+          />
         <main className="space-y-[50px]">{children}</main>
         <PR_Footer categories={categories} />
         <Toastify />
@@ -170,28 +154,45 @@ export default async function RootLayout({
 // });
 
 // const geistMono = Geist_Mono({
-//   variable: "--font-geist-mono",
-//   subsets: ["latin"],
-// });
-
-{
-  /* LiveChat Script */
-}
+  //   variable: "--font-geist-mono",
+  //   subsets: ["latin"],
+  // });
+  
+  {
+    /* LiveChat Script */
+  }
 {
   /* <Script id="livechat-config" strategy="lazyOnload">
-    {`window.__lc=window.__lc||{};window.__lc.license=17963970;window.__lc.integration_name="manual_channels";window.__lc.product_name="livechat";!function(n,t,c){function i(n){return e._h?e._h.apply(null,n):e._q.push(n)}var e={_q:[],_h:null,_v:"2.0",on:function(){i(["on",c.call(arguments)])},once:function(){i(["once",c.call(arguments)])},off:function(){i(["off",c.call(arguments)])},get:function(){if(!e._h)throw new Error("[LiveChatWidget] You can't use getters before load.");return i(["get",c.call(arguments)])},call:function(){i(["call",c.call(arguments)])},init:function(){var n=t.createElement("script");n.async=!0,n.type="text/javascript",n.src="https://cdn.livechatinc.com/tracking.js",t.head.appendChild(n)}};!n.__lc.asyncInit&&e.init(),n.LiveChatWidget=n.LiveChatWidget||e}(window,document,[].slice);`}
+  {`window.__lc=window.__lc||{};window.__lc.license=17963970;window.__lc.integration_name="manual_channels";window.__lc.product_name="livechat";!function(n,t,c){function i(n){return e._h?e._h.apply(null,n):e._q.push(n)}var e={_q:[],_h:null,_v:"2.0",on:function(){i(["on",c.call(arguments)])},once:function(){i(["once",c.call(arguments)])},off:function(){i(["off",c.call(arguments)])},get:function(){if(!e._h)throw new Error("[LiveChatWidget] You can't use getters before load.");return i(["get",c.call(arguments)])},call:function(){i(["call",c.call(arguments)])},init:function(){var n=t.createElement("script");n.async=!0,n.type="text/javascript",n.src="https://cdn.livechatinc.com/tracking.js",t.head.appendChild(n)}};!n.__lc.asyncInit&&e.init(),n.LiveChatWidget=n.LiveChatWidget||e}(window,document,[].slice);`}
   </Script>
   <noscript>
-    <a href="https://www.livechat.com/chat-with/17963970/" rel="nofollow">
-      Chat with us
-    </a>
-    , powered by{" "}
-    <a
-      href="https://www.livechat.com/?welcome"
-      rel="noopener nofollow"
-      target="_blank"
-    >
-      LiveChat
-    </a>
+  <a href="https://www.livechat.com/chat-with/17963970/" rel="nofollow">
+  Chat with us
+  </a>
+  , powered by{" "}
+  <a
+  href="https://www.livechat.com/?welcome"
+  rel="noopener nofollow"
+  target="_blank"
+  >
+  LiveChat
+  </a>
   </noscript> */
 }
+
+// // Parse scripts from API response
+// const analyticsScripts = Analytics ? parseHTMLString(Analytics) : [];
+// const webmasterScripts = Webmaster ? parseHTMLString(Webmaster) : [];
+
+// // Separate meta tags from scripts for head injection
+// const headMeta = [
+//   ...analyticsScripts.filter((s) => s.type === "meta"),
+//   ...webmasterScripts.filter((s) => s.type === "meta"),
+// ];
+
+// // Scripts to inject in body
+// const deferScripts = analyticsScripts.filter((s) => s.type !== "meta");
+// {headMeta.map((meta, idx) =>
+//   meta.attrs ? <meta key={idx} {...meta.attrs} /> : null,
+// )}
+// <ScriptInjector scripts={deferScripts} />
