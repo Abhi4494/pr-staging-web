@@ -76,25 +76,40 @@ export default async function RootLayout({
   // parse DB HTML
   const parsedAnalytics = parseHeadHTML(Analytics);
   const parsedWebmaster = parseHeadHTML(Webmaster);
+  console.log(parsedAnalytics, parsedWebmaster,"error")
 
   return (
     <html lang="en">
       <head>
         {/* Preconnect to external domains for faster resource loading */}
-        <link rel="preconnect" href="https://in.fw-cdn.com" crossOrigin="anonymous" />
+        {/* <link rel="preconnect" href="https://in.fw-cdn.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://in.fw-cdn.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" /> */}
+        <link
+          rel="preload"
+          as="image"
+          href="/pr-logo.webp"
+          type="image/webp"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/homepage-banner.webp"
+          type="image/webp"
+          fetchPriority="high"
+        />
 
         {/* Meta and link tags */}
-        {parsedAnalytics.metaTags}
+        {/* {parsedAnalytics.metaTags}
         {parsedAnalytics.linkTags}
         {parsedWebmaster.metaTags}
-        {parsedWebmaster.linkTags}
+        {parsedWebmaster.linkTags} */}
 
         {/* Scripts with defer attribute - won't block rendering */}
-        {parsedAnalytics.scriptTags}
-        {parsedWebmaster.scriptTags}
+        {/* {parsedAnalytics.scriptTags}
+        {parsedWebmaster.scriptTags} */}
       </head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
         <PR_Header

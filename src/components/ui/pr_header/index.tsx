@@ -207,6 +207,7 @@ function PR_Header(props: Props) {
                   width={123}
                   height={43}
                   alt="Procurement Resource Logo"
+                  priority={true}
                   className="pr-logo"
                 />
               </Link>

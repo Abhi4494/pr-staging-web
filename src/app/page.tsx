@@ -1,9 +1,10 @@
-import CommodityDashboard from "@/components/ui/sections/homepage/CommodityDashboard";
+// import CommodityDashboard from "@/components/ui/sections/homepage/CommodityDashboard";
 import CommodityNewsletter from "@/components/ui/sections/homepage/CommodityNewsletter";
 import ContactSection from "@/components/ui/sections/homepage/Contact";
 import HomePageBanner from "@/components/ui/sections/homepage/HomePageBanner";
 import OurClients from "@/components/ui/sections/homepage/OurClients";
 import OurSolutions from "@/components/ui/sections/homepage/OurSolutions";
+import { CommodityDashboardSkeleton } from "@/components/ui/sections/homepage/skeletons";
 import TestimonialCarousel from "@/components/ui/sections/homepage/TestimonialCarousel";
 import UpdateCenter from "@/components/ui/sections/homepage/UpdateCenter";
 import WorkWithUs from "@/components/ui/sections/homepage/WorkWithUs";
@@ -19,6 +20,17 @@ import {
   API_Price_Trend_List_TYPE,
 } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import dynamic from "next/dynamic";
+const CommodityDashboard = dynamic(
+  () => import("@/components/ui/sections/homepage/CommodityDashboard"),
+  {
+    loading: () => (
+      <div>
+        <CommodityDashboardSkeleton />
+      </div>
+    ),
+  },
+);
 
 // Revalidate the homepage every 5 minutes (300 seconds) for better performance
 export const revalidate = 300;
@@ -119,7 +131,8 @@ export default async function Home() {
 
   // Process PCR reports
   const pcrReportsList: API_PCR_Reports_List_TYPE[] = [];
-  const pcrResponse = results[2].status === "fulfilled" ? results[2].value : null;
+  const pcrResponse =
+    results[2].status === "fulfilled" ? results[2].value : null;
   if (
     pcrResponse &&
     typeof pcrResponse === "object" &&
