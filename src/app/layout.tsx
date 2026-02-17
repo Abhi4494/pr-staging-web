@@ -9,10 +9,12 @@ import { fetchCategories, fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
 import Toastify from "@/components/ui/common/toaster/v1/Toast";
 import { fetchHeadScript } from "@/lib/seo-data/api";
-import { parseHeadHTML } from "@/lib/parseHeadHtml";
+// import { parseHeadHTML } from "@/lib/parseHeadHtml";
 
 import LiveChat from "@/components/ui/common/LiveChatWidget";
 import CookiesStrip from "@/components/ui/common/CookiesStrip";
+import ScriptInjector from "@/components/ui/common/ScriptInjector";
+import { parseHTMLString } from "@/utils/parsedScripts";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -73,17 +75,38 @@ export default async function RootLayout({
     results[2].status === "fulfilled" ? results[2].value : null;
   const { Analytics = "", Webmaster = "" } = headScriptResponse?.data || {};
 
-  // parse DB HTML
-  const parsedAnalytics = parseHeadHTML(Analytics);
-  const parsedWebmaster = parseHeadHTML(Webmaster);
+  // // parse DB HTML
+  // const parsedAnalytics = parseHeadHTML(Analytics);
+  // const parsedWebmaster = parseHeadHTML(Webmaster);
+
+  // Parse scripts from API response
+  const analyticsScripts = Analytics ? parseHTMLString(Analytics) : [];
+  const webmasterScripts = Webmaster ? parseHTMLString(Webmaster) : [];
+
+  // Separate meta tags from scripts for head injection
+  const headMeta = [
+    ...analyticsScripts.filter((s) => s.type === "meta"),
+    ...webmasterScripts.filter((s) => s.type === "meta"),
+  ];
+
+  // Scripts to inject in body
+  const deferScripts = analyticsScripts.filter((s) => s.type !== "meta");
 
   return (
     <html lang="en">
       <head>
         {/* Preconnect to external domains for faster resource loading */}
-        <link rel="preconnect" href="https://in.fw-cdn.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://in.fw-cdn.com"
+          crossOrigin="anonymous"
+        />
         <link rel="dns-prefetch" href="https://in.fw-cdn.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://www.googletagmanager.com"
+          crossOrigin="anonymous"
+        />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link
           rel="preload"
@@ -101,14 +124,18 @@ export default async function RootLayout({
         />
 
         {/* Meta and link tags */}
-        {parsedAnalytics.metaTags}
+        {/* {parsedAnalytics.metaTags}
         {parsedAnalytics.linkTags}
         {parsedWebmaster.metaTags}
-        {parsedWebmaster.linkTags}
+        {parsedWebmaster.linkTags} */}
 
         {/* Scripts with defer attribute - won't block rendering */}
-        {parsedAnalytics.scriptTags}
-        {parsedWebmaster.scriptTags}
+        {/* {parsedAnalytics.scriptTags}
+        {parsedWebmaster.scriptTags} */}
+        {headMeta.map((meta, idx) =>
+          meta.attrs ? <meta key={idx} {...meta.attrs} /> : null,
+        )}
+        <ScriptInjector scripts={deferScripts} />
       </head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
         <PR_Header
@@ -118,8 +145,8 @@ export default async function RootLayout({
         <main className="space-y-[50px]">{children}</main>
         <PR_Footer categories={categories} />
         <Toastify />
-        <LiveChat/>
-        <CookiesStrip/>
+        <LiveChat />
+        <CookiesStrip />
       </body>
     </html>
   );
@@ -147,8 +174,11 @@ export default async function RootLayout({
 //   subsets: ["latin"],
 // });
 
-  {/* LiveChat Script */}
-  {/* <Script id="livechat-config" strategy="lazyOnload">
+{
+  /* LiveChat Script */
+}
+{
+  /* <Script id="livechat-config" strategy="lazyOnload">
     {`window.__lc=window.__lc||{};window.__lc.license=17963970;window.__lc.integration_name="manual_channels";window.__lc.product_name="livechat";!function(n,t,c){function i(n){return e._h?e._h.apply(null,n):e._q.push(n)}var e={_q:[],_h:null,_v:"2.0",on:function(){i(["on",c.call(arguments)])},once:function(){i(["once",c.call(arguments)])},off:function(){i(["off",c.call(arguments)])},get:function(){if(!e._h)throw new Error("[LiveChatWidget] You can't use getters before load.");return i(["get",c.call(arguments)])},call:function(){i(["call",c.call(arguments)])},init:function(){var n=t.createElement("script");n.async=!0,n.type="text/javascript",n.src="https://cdn.livechatinc.com/tracking.js",t.head.appendChild(n)}};!n.__lc.asyncInit&&e.init(),n.LiveChatWidget=n.LiveChatWidget||e}(window,document,[].slice);`}
   </Script>
   <noscript>
@@ -163,4 +193,5 @@ export default async function RootLayout({
     >
       LiveChat
     </a>
-  </noscript> */}
+  </noscript> */
+}
