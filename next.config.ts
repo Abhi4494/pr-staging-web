@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   // Force all user agents to receive blocking metadata
-  htmlLimitedBots: /.*/,// This regex matches all user agents
+  htmlLimitedBots: /.*/, // This regex matches all user agents
 
   // Enable CSS optimization for better FCP (requires: npm install critters)
   // experimental: {
@@ -49,6 +49,26 @@ const nextConfig: NextConfig = {
             value: "public, max-age=31536000, immutable",
           },
         ],
+      },
+    ];
+  },
+
+  //redirects
+  async redirects() {
+    return [
+      // reports/[slug]/[tab] -> request-sample
+      {
+        source: "/reports/:slug/:tab(request-customization|ask-an-analyst)",
+        destination: "/reports/:slug/request-sample",
+        permanent: true, // 308
+      },
+
+      // production-cost-report-store/[slug]/[tab] -> request-sample
+      {
+        source:
+          "/production-cost-report-store/:slug/:tab(request-customization|ask-an-analyst|enquiry-before-buying)",
+        destination: "/production-cost-report-store/:slug/request-sample",
+        permanent: true, // 308
       },
     ];
   },
