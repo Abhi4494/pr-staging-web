@@ -10,7 +10,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/autoplay";
 import Link from "next/link";
-// import { useState } from "react";
+import { useState } from "react";
 
 const bannerServices = [
   {
@@ -57,7 +57,7 @@ const bannerServices = [
 ];
 
 function HomePageBanner() {
-  // const [swiperReady, setSwiperReady] = useState(false);
+  const [swiperReady, setSwiperReady] = useState(false);
   // pr-homepage-banner-section
   return (
     <section className="pr-homepage-banner-section relative stn-pad-x mb-5">
@@ -115,10 +115,10 @@ function HomePageBanner() {
             className={`carousel md:mr-[-36px] mob-sm:pb-4 `} //latest min-[1933px]:h-auto 2xl:h-[262px] xl:h-[241px] md:h-[200px] h-[213px] mob-xs:h-[161px] //old desk-xl:h-auto xl:max-h-[262px] md:h-[200px] h-[213px] mob-xs:h-[161px]
           >
             <Swiper
-              // onInit={() => {
-              //   // Small delay to ensure slides are fully positioned before removing constraints
-              //   setTimeout(() => setSwiperReady(true), 300);
-              // }}
+              onInit={() => {
+                // Small delay to ensure slides are fully positioned before removing constraints
+                setTimeout(() => setSwiperReady(true), 300);
+              }}
               loop={true}
               spaceBetween={30}
               slidesPerView={1}
@@ -141,7 +141,9 @@ function HomePageBanner() {
                     {item.img && (
                       <Link
                         href={item.url}
-                        className="block relative w-full rounded-lg md:border border-white/20 aspect-[431/216]"
+                        className={`block relative w-full rounded-lg md:border border-white/20 aspect-[431/216] ${
+                          !swiperReady ? "max-w-[431px] max-h-[216px]" : ""
+                        }`}
                       >
                         <Image
                           alt={item.name}
