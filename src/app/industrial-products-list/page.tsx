@@ -197,7 +197,7 @@ function IndustrialProductsList() {
         <p>
           Find detailed production cost and feasibility reports for the listed
           products, and for unlisted products, our team can assist on request.
-          <Link href={"#"} className="pl-2 text-blue-1 font-bold">
+          <Link href={"/contact-us"} className="pl-2 text-blue-1 font-bold">
             Contact Us
           </Link>
         </p>
