@@ -9,8 +9,6 @@ import { API_COUNTER_TYPE } from "@/types";
 import { fetchHeadScript } from "@/lib/seo-data/api";
 import { parseHeadHTML } from "@/lib/parseHeadHtml";
 import ClientOnlyWidgets from "@/components/ui/common/ClientOnlyWidgets";
-import DeferredStyles from "@/components/ui/common/DeferredCSS";
-// import DeferredStyles from "@/components/ui/common/DeferredStyles";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -66,29 +64,6 @@ export default async function RootLayout({
     <html lang="en">
       <head>
         {/* =============================================
-            FIX 1: Preload fonts directly to break the
-            CSS → font discovery chain.
-            Get your actual font filenames from:
-            .next/static/media/ after running next build
-            ============================================= */}
-        {/* <link
-          rel="preload"
-          as="font"
-          type="font/woff2"
-          // Replace with your actual Inter woff2 filename from .next/static/media/
-          href="/_next/static/media/YOUR-INTER-FONT-HASH-s.p.woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          as="font"
-          type="font/woff2"
-          // Replace with your actual Lora woff2 filename from .next/static/media/
-          href="/_next/static/media/YOUR-LORA-FONT-HASH-s.p.woff2"
-          crossOrigin="anonymous"
-        /> */}
-
-        {/* =============================================
             FIX 2: Preload the LCP banner image.
             HomePageBanner is a client component so
             Next.js Image priority= can't inject this
@@ -130,9 +105,6 @@ export default async function RootLayout({
         {parsedWebmaster.scriptTags}
       </head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
-        {/* FIX 3: Load non-critical CSS after paint */}
-        <DeferredStyles />
-
         <PR_Header
           headerValues={headerValues as API_COUNTER_TYPE}
           categories={categories}

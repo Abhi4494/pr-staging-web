@@ -1,9 +1,9 @@
 "use client";
 
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, FreeMode } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/autoplay";
-import { Autoplay, FreeMode } from "swiper/modules";
 import Image from "next/image";
 import React, { useRef } from "react";
 import type { Swiper as SwiperType } from "swiper";

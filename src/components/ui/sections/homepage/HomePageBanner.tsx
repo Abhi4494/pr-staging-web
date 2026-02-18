@@ -4,12 +4,11 @@ import "../style.css";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
-import "swiper/css/autoplay";
-import { Autoplay } from "swiper/modules";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import "swiper/css/autoplay";
 import Link from "next/link";
 // import { useState } from "react";
 
@@ -58,9 +57,8 @@ const bannerServices = [
 ];
 
 function HomePageBanner() {
-  // const [isBeggining, setIsBeginning] = useState(false);
-  // const [isEnd, setIsEnd] = useState(false);
-// pr-homepage-banner-section 
+  // const [swiperReady, setSwiperReady] = useState(false);
+  // pr-homepage-banner-section
   return (
     <section className="pr-homepage-banner-section relative stn-pad-x mb-5">
       <Image
@@ -117,15 +115,9 @@ function HomePageBanner() {
             className={`carousel md:mr-[-36px] mob-sm:pb-4 `} //latest min-[1933px]:h-auto 2xl:h-[262px] xl:h-[241px] md:h-[200px] h-[213px] mob-xs:h-[161px] //old desk-xl:h-auto xl:max-h-[262px] md:h-[200px] h-[213px] mob-xs:h-[161px]
           >
             <Swiper
-              // onSwiper={(swiper) => {
-              //   // setIsBeginning(swiper.isBeginning);
-              //   // setIsEnd(swiper.isEnd);
-              // }}
-              // onSlideChange={(swiper) => {
-              //   // setIsBeginning(swiper.isBeginning);
-              //   // const length = swiper.slides.length;
-              //   // if (length - 3 === swiper.activeIndex) setIsEnd(true);
-              //   // else setIsEnd(false);
+              // onInit={() => {
+              //   // Small delay to ensure slides are fully positioned before removing constraints
+              //   setTimeout(() => setSwiperReady(true), 300);
               // }}
               loop={true}
               spaceBetween={30}
