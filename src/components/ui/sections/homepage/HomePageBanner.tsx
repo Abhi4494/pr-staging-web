@@ -87,6 +87,7 @@ function HomePageBanner() {
           {/* Carousel Navigation */}
           <div className="caro-nav-cont md:absolute w-full flex justify-center items-center gap-3 mb-4 tab-sm:mb-10 mob-md:mb-4">
             <button
+              aria-label="Previous slide"
               className={`swiper-button-prev-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer ${
                 false ? "opacity-20 pointer-events-none" : ""
               }`}
@@ -98,6 +99,7 @@ function HomePageBanner() {
             </button>
             <span className="text-gray-5">Our Digital Offerings</span>
             <button
+              aria-label="Next slide"
               className={`swiper-button-next-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer ${
                 false ? "opacity-20 pointer-events-none" : ""
               }`}

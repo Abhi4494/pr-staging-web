@@ -14,7 +14,7 @@ import {
 } from "@/interfaces";
 import { useDebounce } from "@/hooks/useDebounce";
 import Link from "next/link";
-import LoaderV3 from "../../common/loader/LoaderV3";
+import CustomLoader from "../../common/loader/LoaderV5";
 import Button from "../../common/Button";
 import { useStaticPageData } from "@/hooks/useStaticPageData";
 import useAuth from "@/hooks/useAuth";
@@ -320,11 +320,9 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             )} md:grid-cols-${Math.ceil(grid / 2)} xl:grid-cols-${grid} gap-6`}
           >
             {loading ? (
-              <>
-                <div className="col-span-full scale-50 origin-top flex justify-center">
-                  <LoaderV3 />
-                </div>
-              </>
+              <div className="col-span-full flex justify-center items-center py-10">
+                <CustomLoader />
+              </div>
             ) : errorMsg && searchTerm !== "" ? (
               <>
                 <NoSearchResults className="col-span-full truncate md:items-center md:justify-center h-40" />

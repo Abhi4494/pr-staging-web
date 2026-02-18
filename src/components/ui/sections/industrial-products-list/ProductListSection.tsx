@@ -54,11 +54,8 @@ function ProductsListSection({
                       );
                     })}
                     {hasMoreProducts && (
-                      <div ref={ref} className="col-span-full text-center flex justify-center pt-4">
-                        <div className="animate-pulse text-gray-500">
-                          {/* Loading More Products.... */}
-                          <CustomLoader/>
-                        </div>
+                      <div ref={ref} className="col-span-full flex justify-center items-center py-4">
+                        <CustomLoader />
                       </div>
                     )}
                   </>
@@ -69,8 +66,8 @@ function ProductsListSection({
                 )}
               </div>
             ) : (
-              <div className="text-center animate-pulse text-gray-500">
-                Loading...
+              <div className="flex justify-center items-center py-5">
+                <CustomLoader />
               </div>
             )}
           </div>

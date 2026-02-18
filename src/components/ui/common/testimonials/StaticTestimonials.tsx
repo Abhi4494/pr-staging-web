@@ -62,6 +62,7 @@ const StaticTestimonial = ({
 
             <div className="flex gap-2">
               <button
+                aria-label="Previous testimonial"
                 disabled={isBeginning}
                 className="swiper-button-prev-custom-complex bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
               >
@@ -71,6 +72,7 @@ const StaticTestimonial = ({
                 />
               </button>
               <button
+                aria-label="Next testimonial"
                 disabled={isEnd}
                 className="swiper-button-next-custom-complex bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
               >

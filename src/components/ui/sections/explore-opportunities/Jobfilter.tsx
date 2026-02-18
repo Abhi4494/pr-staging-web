@@ -13,7 +13,7 @@ import {
   useFetchJobRoles,
 } from "@/hooks/career/useExploreOpportunities";
 import JobCardsFromAPI from "./JobCardsFromAPI";
-import LoaderV3 from "../../common/loader/LoaderV3";
+import CustomLoader from "../../common/loader/LoaderV5";
 
 type Props = {
   jobs?: Job[];
@@ -160,11 +160,9 @@ const Jobfilter = (props: Props) => {
         {!loading ? (
           <JobCardsFromAPI jobs={apiJobsList} />
         ) : (
-          <>
-            <article className="rounded-xl bg-white border border-gray-4  hover:shadow-sm transition-shadow">
-              <LoaderV3 />
-            </article>
-          </>
+          <div className="flex justify-center items-center py-20">
+            <CustomLoader />
+          </div>
         )}
       </div>
 

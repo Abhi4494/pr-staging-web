@@ -81,6 +81,7 @@ const MarketReview = (props: Props) => {
         </h2>
         <div className="flex gap-2">
           <button
+            aria-label="Previous market review"
             // disabled={isBeginning}
             className="swiper-button-prev-custom-marketreview rounded-lg bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
           >
@@ -90,6 +91,7 @@ const MarketReview = (props: Props) => {
             />
           </button>
           <button
+            aria-label="Next market review"
             // disabled={isEnd}
             className="swiper-button-next-custom-marketreview rounded-lg bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
           >

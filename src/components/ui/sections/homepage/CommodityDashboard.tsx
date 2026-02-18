@@ -297,12 +297,14 @@ export default function CommodityDashboard(props: Props) {
                       </span>
                       <div className="flex gap-1">
                         <button
+                          aria-label="Previous commodity category"
                           className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
                           onClick={() => handleCommodityArrowClick("left")}
                         >
                           <ArrowLeft color="white" />
                         </button>
                         <button
+                          aria-label="Next commodity category"
                           className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
                           onClick={() => handleCommodityArrowClick("right")}
                         >
@@ -454,6 +456,7 @@ export default function CommodityDashboard(props: Props) {
                       <h2 className="text-lg font-medium">Reports</h2>
                       <div className="min-[1360px]:hidden flex gap-1">
                         <button
+                          aria-label="Previous report category"
                           className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
                           onClick={() => {
                             handleReportArrowClick("left");
@@ -462,6 +465,7 @@ export default function CommodityDashboard(props: Props) {
                           <ArrowLeft color="white" />
                         </button>
                         <button
+                          aria-label="Next report category"
                           className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
                           onClick={() => {
                             handleReportArrowClick("right");

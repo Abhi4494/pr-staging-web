@@ -1,11 +1,12 @@
-// import LoaderV2 from "@/components/ui/common/loader/LoaderV2";
-import LoaderV3 from "@/components/ui/common/loader/LoaderV3";
+import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 
+/**
+ * Global loading state - uses CustomLoader for consistent UX
+ */
 export default function Loading() {
   return (
-    <div className="relative h-[85vh] bg-gray-4">
-      {/* <LoaderV2 /> */}
-      <LoaderV3 />
+    <div className="relative h-[85vh] bg-gray-4 flex items-center justify-center">
+      <CustomLoader />
     </div>
   );
 }

@@ -133,13 +133,19 @@ export default function UpdateCenter() {
 
             {/* Carousel Navigation */}
             <div className="flex justify-end gap-3 mb-4 tab-sm:mb-10">
-              <button className="swiper-button-prev-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer ">
+              <button
+                aria-label="Previous updates"
+                className="swiper-button-prev-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer "
+              >
                 <ArrowLeft
                   className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
                   strokeWidth={1.5}
                 />
               </button>
-              <button className="swiper-button-next-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer">
+              <button
+                aria-label="Next updates"
+                className="swiper-button-next-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer"
+              >
                 <ArrowRight
                   className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
                   strokeWidth={1.5}

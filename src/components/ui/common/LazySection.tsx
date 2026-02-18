@@ -12,11 +12,14 @@ interface LazySectionProps {
   minHeight?: string;
   /** CSS class for the wrapper */
   className?: string;
+  /** Time-based fallback in ms - render after this time even if not scrolled (default: 1000ms) */
+  timeoutFallback?: number;
 }
 
 /**
  * LazySection - Defers rendering of below-the-fold sections
  * Uses IntersectionObserver to render children only when near viewport
+ * Also supports time-based fallback for users who stay on page without scrolling
  * Reduces initial DOM size and defers JS execution for hidden sections
  *
  * Usage:
@@ -30,25 +33,37 @@ export function LazySection({
   rootMargin = "200px",
   minHeight = "300px",
   className = "",
+  timeoutFallback = 1000,
 }: LazySectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    if (isVisible) return;
+
     const element = ref.current;
     if (!element) return;
 
+    let observer: IntersectionObserver | null = null;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
+    const markVisible = () => {
+      setIsVisible(true);
+      if (observer) observer.disconnect();
+      if (timeoutId) clearTimeout(timeoutId);
+    };
+
     // If IntersectionObserver not supported, render immediately
     if (typeof IntersectionObserver === "undefined") {
-      setIsVisible(true);
+      markVisible();
       return;
     }
 
-    const observer = new IntersectionObserver(
+    // Intersection-based trigger: render when near viewport
+    observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
+          markVisible();
         }
       },
       {
@@ -59,8 +74,16 @@ export function LazySection({
 
     observer.observe(element);
 
-    return () => observer.disconnect();
-  }, [rootMargin]);
+    // Time-based fallback: render after timeout even if not scrolled
+    if (timeoutFallback > 0) {
+      timeoutId = setTimeout(markVisible, timeoutFallback);
+    }
+
+    return () => {
+      if (observer) observer.disconnect();
+      if (timeoutId) clearTimeout(timeoutId);
+    };
+  }, [rootMargin, timeoutFallback, isVisible]);
 
   return (
     <div

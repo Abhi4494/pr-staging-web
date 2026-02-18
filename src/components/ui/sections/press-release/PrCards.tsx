@@ -2,7 +2,7 @@ import React from "react";
 // import Image from "next/image";
 import { Mail } from "lucide-react";
 import { usePressReleasesProps } from "./PressReleaseContainer";
-import LoaderV3 from "../../common/loader/LoaderV3";
+import CustomLoader from "../../common/loader/LoaderV5";
 import ImageComp from "../../common/defaults/ImageComp";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import Link from "next/link";
@@ -29,8 +29,8 @@ const PrCards = () => {
       className="relative stn-pad-x py-[25px] md:pb-[50px] bg-gray-1"
     >
       {isLoading ? (
-        <div className="h-[300px] w-full">
-          <LoaderV3 />
+        <div className="h-[300px] w-full flex justify-center items-center">
+          <CustomLoader />
         </div>
       ) : errorCases ? (
         <div className="h-[300px] w-full flex justify-center items-center">

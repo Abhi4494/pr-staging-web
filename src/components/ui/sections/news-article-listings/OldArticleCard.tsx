@@ -22,7 +22,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import CustomPagination from "../../common/CustomPagination";
 import { fetchNewsAndArticles } from "@/lib/news-and-articles/api";
 import { NewsArticle } from "@/interfaces";
-import LoaderV3 from "../../common/loader/LoaderV3";
+import CustomLoader from "../../common/loader/LoaderV5";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import SideNews from "./SideNews";
 import ImageComp from "../../common/defaults/ImageComp";
@@ -133,11 +133,9 @@ const ArticleCard = (props: Props) => {
 
   if (onMountingLoad) {
     return (
-      <>
-        <div className="md:translate-y-10">
-          <LoaderV3 />
-        </div>
-      </>
+      <div className="flex justify-center items-center py-20">
+        <CustomLoader />
+      </div>
     );
   }
 
@@ -255,7 +253,11 @@ const ArticleCard = (props: Props) => {
         </>
       ) : (
         <>
-          {(!onMountingLoad && loading) && <LoaderV3 />}
+          {!onMountingLoad && loading && (
+            <div className="flex justify-center items-center py-10">
+              <CustomLoader />
+            </div>
+          )}
           {(!onMountingLoad && !loading) && (
             <NoSearchResults className="md:justify-center h-30 md:items-center" placeholder="No News & Articles found for given criteria" />
           )}

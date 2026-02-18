@@ -2,7 +2,20 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+import dynamic from 'next/dynamic';
+
+// Dynamic import - only loads DotLottie when 404 page is actually shown
+const DotLottieReact = dynamic(
+    () => import('@lottiefiles/dotlottie-react').then((mod) => mod.DotLottieReact),
+    {
+        ssr: false,
+        loading: () => (
+            <div className="w-full h-64 flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-purple-200 border-t-purple-600 rounded-full animate-spin" />
+            </div>
+        ),
+    }
+);
 
 const Error404 = () => {
     return (

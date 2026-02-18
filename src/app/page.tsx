@@ -1,13 +1,7 @@
 import CommodityDashboard from "@/components/ui/sections/homepage/CommodityDashboard";
-import CommodityNewsletter from "@/components/ui/sections/homepage/CommodityNewsletter";
-import ContactSection from "@/components/ui/sections/homepage/Contact";
 import HomePageBanner from "@/components/ui/sections/homepage/HomePageBanner";
-import OurClients from "@/components/ui/sections/homepage/OurClients";
 import OurSolutions from "@/components/ui/sections/homepage/OurSolutions";
-import TestimonialCarousel from "@/components/ui/sections/homepage/TestimonialCarousel";
-import UpdateCenter from "@/components/ui/sections/homepage/UpdateCenter";
-import WorkWithUs from "@/components/ui/sections/homepage/WorkWithUs";
-import { LazySection } from "@/components/ui/common/LazySection";
+import HomePageLazySections from "@/components/ui/sections/homepage/HomePageLazySections";
 import { fetchPostProducts } from "@/lib/common/api";
 import { fetchCommodityDashboardApi } from "@/lib/homepage/api";
 import { fetchMCRReportsList } from "@/lib/mcr/api";
@@ -172,29 +166,7 @@ export default async function Home() {
       <OurSolutions />
 
       {/* Below-the-fold - lazy load when near viewport */}
-      <LazySection minHeight="400px">
-        <UpdateCenter />
-      </LazySection>
-
-      <LazySection minHeight="300px">
-        <CommodityNewsletter />
-      </LazySection>
-
-      <LazySection minHeight="200px">
-        <OurClients />
-      </LazySection>
-
-      <LazySection minHeight="400px">
-        <TestimonialCarousel />
-      </LazySection>
-
-      <LazySection minHeight="500px">
-        <ContactSection />
-      </LazySection>
-
-      <LazySection minHeight="300px">
-        <WorkWithUs />
-      </LazySection>
+      <HomePageLazySections />
     </>
   );
 }

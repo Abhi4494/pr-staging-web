@@ -5,7 +5,9 @@ const nextConfig: NextConfig = {
   // Force all user agents to receive blocking metadata
   htmlLimitedBots: /.*/, // This regex matches all user agents
 
-  // Enable CSS optimization for better FCP (requires: npm install critters)
+  // CSS optimization for better FCP - inlines critical CSS and defers non-critical
+  // FUTURE: Enable after installing critters: `npm install critters`
+  // This can reduce FCP by 300-500ms by eliminating render-blocking CSS
   // experimental: {
   //   optimizeCss: true,
   // },
