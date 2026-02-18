@@ -4,11 +4,10 @@ import "../style.css";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import "swiper/css/autoplay";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -131,7 +130,7 @@ function HomePageBanner() {
                 prevEl: ".swiper-button-prev-custom-1",
                 nextEl: ".swiper-button-next-custom-1",
               }}
-              modules={[Navigation, Pagination, Autoplay]}
+              modules={[Navigation, Pagination]}
               className=""
             >
               {bannerServices.map((item, idx) => {
