@@ -45,6 +45,7 @@ function CountryInputV2(props: Props) {
     allCountryData: countryData,
     selectedCountryData,
     setSelectedCountryData,
+    setSelectedCountryCode,
   } = useFormContextV2();
   // Filter countries based on the search query
 
@@ -64,6 +65,9 @@ function CountryInputV2(props: Props) {
       countryData.find((country) => country.iso2 === iso2) || null;
     setLocalCountryDataState(newCountry);
     setSelectedCountryData(newCountry); // Update the selected country data in the hook
+    if (newCountry?.dialCodePlus) {
+      setSelectedCountryCode(newCountry.dialCodePlus);
+    }
     onChange?.({
       target: { name, value: newCountry?.name || "" },
     } as React.ChangeEvent<HTMLInputElement>);

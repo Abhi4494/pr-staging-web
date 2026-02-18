@@ -200,7 +200,10 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
       return;
     }
 
-    if (!selectedCountryCode) {
+    const effectiveCountryCode =
+      selectedCountryCode || selectedCountryData?.dialCodePlus || "";
+
+    if (!effectiveCountryCode) {
       handleNotify({
         type: "error",
         message: "Country Not Selected!!! Try Again.",
@@ -225,7 +228,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
       if (field.countryCodeRequired && field.type === "phone") {
         return {
           ...acc,
-          [field.apiField]: selectedCountryCode + " " + formData[field.name],
+          [field.apiField]: effectiveCountryCode + " " + formData[field.name],
         };
       } else {
         return { ...acc, [field.apiField]: formData[field.name] };

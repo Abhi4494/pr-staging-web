@@ -160,7 +160,10 @@ function AskOurAnalyst(props: Props) {
         return;
       }
 
-      if (!selectedCountryCode) {
+      const effectiveCountryCode =
+        selectedCountryCode || selectedCountryData?.dialCodePlus || "";
+
+      if (!effectiveCountryCode) {
         handleNotify({
           type: "error",
           message: "Country Not Selected!!! Try Again.",
@@ -189,7 +192,7 @@ function AskOurAnalyst(props: Props) {
         // };
         const body = {
           ...removeKey(formData, "captcha"),
-          MobileNumber: `${selectedCountryCode} ${formData.MobileNumber}`,
+          MobileNumber: `${effectiveCountryCode} ${formData.MobileNumber}`,
         };
         const apiBody =
           ProductId !== ""

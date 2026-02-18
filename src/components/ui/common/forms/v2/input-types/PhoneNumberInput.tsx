@@ -42,6 +42,7 @@ const PhoneNumberInputV2: React.FC<Props> = ({
     allCountryData: countryData,
     selectedCountryData,
     setSelectedCountryData,
+    setSelectedCountryCode,
   } = useFormContextV2();
   //   const [phoneNumber, setPhoneNumber] = useState<string>("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -54,6 +55,9 @@ const PhoneNumberInputV2: React.FC<Props> = ({
     const newCountry =
       countryData.find((country) => country.iso2 === iso2) || null;
     setSelectedCountryData(newCountry); // Update the selected country data in the hook
+    if (newCountry?.dialCodePlus) {
+      setSelectedCountryCode(newCountry.dialCodePlus);
+    }
     setIsDropdownOpen(false); // Close the dropdown after selection
   };
 
