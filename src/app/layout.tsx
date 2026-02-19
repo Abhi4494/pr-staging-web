@@ -92,7 +92,9 @@ export default async function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/_next/image?url=%2Fhomepage-banner.webp&w=1920&q=75"
+          href="/_next/image?url=%2Fhomepage-banner.webp&w=828&q=75"
+          imageSrcSet="/_next/image?url=%2Fhomepage-banner.webp&w=640&q=75 640w, /_next/image?url=%2Fhomepage-banner.webp&w=828&q=75 828w, /_next/image?url=%2Fhomepage-banner.webp&w=1200&q=75 1200w, /_next/image?url=%2Fhomepage-banner.webp&w=1920&q=75 1920w"
+          imageSizes="100vw"
           fetchPriority="high"
         />
 

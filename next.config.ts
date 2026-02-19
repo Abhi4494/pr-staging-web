@@ -28,7 +28,8 @@ const nextConfig: NextConfig = {
       },
     ],
     // Custom device sizes to match actual carousel display sizes
-    deviceSizes: [384, 430, 640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    // 384 = mobile carousel, 768 = 384×2 for Retina, 430 = desktop carousel
+    deviceSizes: [384, 430, 640, 750, 768, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 430],
   },
 
