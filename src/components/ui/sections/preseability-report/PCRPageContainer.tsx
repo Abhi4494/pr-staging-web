@@ -73,6 +73,8 @@ function PCRPageContainer(props: Props) {
             setIsOpen={setIsOpen}
             apiEndPoint="pcrproduct"
             productId={productDetails.id as string}
+            resourceName={productName}
+            resourceCategory="Product"
           />
         )}
         <PreseabilityReportBanner

@@ -24,7 +24,7 @@ type Props = {
   value: string;
   onChange: (
     e: React.ChangeEvent<HTMLInputElement>,
-    countryCode?: string
+    countryCode?: string,
   ) => void;
   required?: boolean;
   pattern?: string;
@@ -58,6 +58,7 @@ function PriceTrendProductsInput(props: Props) {
   const [totalPages, setTotalPages] = useState(0);
   const [query, setQuery] = useState(""); // To store the query
   const [displayValue, setDisplayValue] = useState("");
+  const [selectedProduct, setSelectedProduct] = useState("");
 
   // --- prevent duplicate calls even if React state lags ---
   const isFetchingRef = useRef(false);
@@ -98,7 +99,7 @@ function PriceTrendProductsInput(props: Props) {
           loadMoreProducts();
         });
       },
-      0.9
+      0.9,
     );
   }, [loadMoreProducts]);
 
@@ -112,6 +113,7 @@ function PriceTrendProductsInput(props: Props) {
 
   const handleDropDownChange = (dropdown: Option) => {
     setDisplayValue(dropdown.label);
+    setSelectedProduct(dropdown.value);
     onChange?.({
       target: { name, value: dropdown?.id || "" },
     } as InputChangeEvent);
@@ -142,7 +144,7 @@ function PriceTrendProductsInput(props: Props) {
   function handleMatch(label: string, query: string) {
     const { beforeMatch, match, afterMatch } = highLightMatch(
       label,
-      query.trim()
+      query.trim(),
     );
     return (
       <>
@@ -168,6 +170,22 @@ function PriceTrendProductsInput(props: Props) {
           }
         }}
       >
+        {!!selectedProduct && (
+          <input
+            type="hidden"
+            name="cf_report_name"
+            id="cf_report_name"
+            value={selectedProduct}
+          />
+        )}
+        {
+          <input
+            type="hidden"
+            name="cf_report_segment"
+            id="cf_report_segment"
+            value="Price Trend Product"
+          />
+        }
         <input
           ref={inputRef}
           id={id}

@@ -24,7 +24,7 @@ const defaultInputStyle = {
 };
 
 function PCRProductRequestSample({ className }: Props) {
-      const { productDetails } =
+  const { productDetails } =
     useLayoutProps<Record<string, Record<string, unknown>>>();
 
   // Define the fields array dynamically for the Form component
@@ -140,6 +140,11 @@ function PCRProductRequestSample({ className }: Props) {
         <div className="col-span-12 lg:col-span-8 xl:col-span-9 space-y-8 flex flex-col">
           <FormProviderV2
             fields={fields}
+            additionalData={{
+              hiddenField: true,
+              resourceName: (productDetails.name as string) || "",
+              resourceCategory: "Product",
+            }}
             buttonText="Send Message"
             apiEndpoint="/api/submit" // Update with your actual API endpoint
             onSubmit={handleFormSubmit}

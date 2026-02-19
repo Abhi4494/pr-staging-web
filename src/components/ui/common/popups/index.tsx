@@ -14,6 +14,8 @@ type Props = {
   apiEndPoint?: string;
   productId?: string;
   reportId?: string;
+  resourceName?: string;
+  resourceCategory?: string;
 };
 
 const PopUpList = [
@@ -38,6 +40,8 @@ function RenderPopUp({
   apiEndPoint,
   productId,
   reportId,
+  resourceName,
+  resourceCategory,
 }: Props) {
   const popupContainerRef = React.useRef<HTMLDivElement | null>(null);
   const [hasFilledFields, setHasFilledFields] = React.useState(false);
@@ -171,17 +175,21 @@ function RenderPopUp({
                   apiEndPoint={apiEndPoint}
                   ProductId={productId}
                   ReportId={reportId}
+                  resourceName={resourceName}
+                  resourceCategory={resourceCategory}
                   closeForm={handleClose}
                   onFormDataChange={handleFormDataChange}
-                />
-              )}
+                  />
+                )}
               {popUpName === "ask-an-analyst" && (
                 <AskOurAnalyst
-                  apiEndPoint={apiEndPoint}
-                  ProductId={productId}
-                  ReportId={reportId}
-                  closeForm={handleClose}
-                  onFormDataChange={handleFormDataChange}
+                apiEndPoint={apiEndPoint}
+                ProductId={productId}
+                ReportId={reportId}
+                resourceName={resourceName}
+                resourceCategory={resourceCategory}
+                closeForm={handleClose}
+                onFormDataChange={handleFormDataChange}
                 />
               )}
               {popUpName === "inquiry-before-buying" && (
@@ -189,6 +197,8 @@ function RenderPopUp({
                   apiEndPoint={apiEndPoint}
                   ProductId={productId}
                   ReportId={reportId}
+                  resourceName={resourceName}
+                  resourceCategory={resourceCategory}
                   closeForm={handleClose}
                   onFormDataChange={handleFormDataChange}
                 />

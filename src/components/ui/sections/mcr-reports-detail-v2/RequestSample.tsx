@@ -100,7 +100,7 @@ function RequestSample({ className }: Props) {
         containerClass: "col-span-full",
       },
     },
-        {
+    {
       name: "captchaInput",
       label: "Please enter the Captcha",
       apiField: "CaptchaInput",
@@ -128,6 +128,11 @@ function RequestSample({ className }: Props) {
     <div className={`${className}`}>
       <FormProviderV2
         fields={fields}
+        additionalData={{
+          hiddenField: true,
+          resourceName: context?.reportName || "",
+          resourceCategory: "Manufacturing Report",
+        }}
         buttonText="Send Message"
         apiEndpoint="/api/submit" // Update with your actual API endpoint
         onSubmit={handleFormSubmit}

@@ -197,6 +197,8 @@ Props) {
             setIsOpen={setIsOpen}
             apiEndPoint="requestmrr"
             reportId={id}
+            resourceName={reportName}
+            resourceCategory="Manufacturing Report"
           />
         )}
         <Banner {...bannerData} />

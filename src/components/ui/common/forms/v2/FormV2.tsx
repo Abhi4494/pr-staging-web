@@ -23,6 +23,7 @@ const FormV2: React.FC = (props: Props) => {
     clearForm: handleClearForm,
     handleChange,
     buttonText,
+    additionalData,
   } = useFormContextV2() || {};
 
   const {
@@ -132,6 +133,34 @@ const FormV2: React.FC = (props: Props) => {
                 </div>
               );
             })}
+            <input
+              type="hidden"
+              id="cf_lead_source"
+              name="cf_lead_source"
+              value="PR"
+            ></input>
+            {(additionalData?.hiddenField as boolean) && (
+              <input
+                type="hidden"
+                name={
+                  (additionalData?.name as string) || "cf_report_name"
+                }
+                id={(additionalData?.name as string) || "cf_report_name"}
+                value={additionalData?.resourceName as string}
+              />
+            )}
+            {(additionalData?.hiddenField as boolean) && (
+              <input
+                type="hidden"
+                name={
+                  (additionalData?.category as string) || "cf_report_segment"
+                }
+                id={
+                  (additionalData?.category as string) || "cf_report_segment"
+                }
+                value={additionalData?.resourceCategory as string}
+              />
+            )}
           </div>
           {displayApiErrors && (
             <div className={`text-red-500 text-sm ${submitErrorClass}`}>

@@ -24,13 +24,23 @@ import CommonCountryInput from "../common-inputs/CountryInput";
 interface Props {
   ProductId?: string;
   ReportId?: string;
+  resourceName?: string;
+  resourceCategory?: string;
   apiEndPoint?: string;
   closeForm?: () => void;
   onFormDataChange?: (hasFilledFields: boolean) => void;
 }
 
 function InquiryBeforeBuying(props: Props) {
-  const { ProductId = "", ReportId = "", apiEndPoint = "", closeForm, onFormDataChange } = props;
+  const {
+    ProductId = "",
+    ReportId = "",
+    resourceName = "",
+    resourceCategory = "",
+    apiEndPoint = "",
+    closeForm,
+    onFormDataChange,
+  } = props;
 
   // ========================================
   // OPTIMIZATION: Memoized initialFormData
@@ -244,6 +254,7 @@ function InquiryBeforeBuying(props: Props) {
       closeForm,
       validate,
       initialFormData,
+      selectedCountryData?.dialCodePlus,
     ],
   );
 
@@ -470,6 +481,28 @@ function InquiryBeforeBuying(props: Props) {
               </p>
             )}
           </div>
+          <input
+            type="hidden"
+            id="cf_lead_source"
+            name="cf_lead_source"
+            value="PR"
+          ></input>
+          {!!resourceName && (
+            <input
+              type="hidden"
+              name="cf_report_name"
+              id="cf_report_name"
+              value={resourceName}
+            />
+          )}
+          {!!resourceCategory && (
+            <input
+              type="hidden"
+              name="cf_report_segment"
+              id="cf_report_segment"
+              value={resourceCategory}
+            />
+          )}
           <button
             type="submit"
             disabled={submitting}

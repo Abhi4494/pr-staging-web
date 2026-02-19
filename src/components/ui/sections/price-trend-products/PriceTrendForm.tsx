@@ -5,7 +5,7 @@ import FormV2 from "../../common/forms/v2/FormV2";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 
 function PriceTrenForm() {
-  const { id } = usePriceTrendProduct();
+  const { id, productName } = usePriceTrendProduct();
 
   const fields = [
     {
@@ -83,7 +83,7 @@ function PriceTrenForm() {
       label: "Please enter the Captcha",
       apiField: "CaptchaInput",
       type: "captcha",
-      placeholder:"Enter Captcha Code",
+      placeholder: "Enter Captcha Code",
       captcha: "",
       value: "",
       required: true,
@@ -106,10 +106,16 @@ function PriceTrenForm() {
     await fetchQuickFormAPI("requestpt", body);
     // return response;
   };
+
   return (
     <>
       <FormProviderV2
         fields={fields}
+        additionalData={{
+          hiddenField: true,
+          resourceName: productName || "",
+          resourceCategory: "Price Trend Product",
+        }}
         buttonText="Send Message"
         apiEndpoint="/api/submit" // Update with your actual API endpoint
         onSubmit={handleFormSubmit}

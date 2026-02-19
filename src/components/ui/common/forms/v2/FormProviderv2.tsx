@@ -10,6 +10,7 @@ import { generateCaptchaToken, handleNotify, removeKey } from "@/utils/helpers";
 
 type FormProviderProps = {
   // getFormFields?: SetState<Field[]>;
+  additionalData?: Record<string, unknown>;
   getFormData?: SetState<Record<string, string>>;
   testing?: boolean;
   isFieldsForceUpdate?: boolean;
@@ -74,6 +75,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   onSubmit,
   clearAfterSubmit = true,
   style = { gridCols: 1, gap: 4, submitErrorClass: "", SubmitbuttonClass: "" },
+  additionalData,
 }) => {
   const {
     selectedCountryCode,
@@ -301,6 +303,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
         setSelectedCountryData,
         captcha,
         handleCaptchaRefresh,
+        additionalData,
       }}
     >
       {children}

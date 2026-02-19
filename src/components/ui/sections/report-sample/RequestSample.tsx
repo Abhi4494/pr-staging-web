@@ -138,6 +138,11 @@ function ReportSample({ className }: Props) {
     <div className={`${className}`}>
       <FormProviderV2
         fields={fields}
+        additionalData={{
+          hiddenField: true,
+          resourceName: report?.name || "",
+          resourceCategory: "PCR Report",
+        }}
         buttonText="Send Message"
         apiEndpoint="/api/submit" // Update with your actual API endpoint
         onSubmit={handleFormSubmit}

@@ -6,6 +6,7 @@ import React, { useContext } from "react";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import { ReportDetails } from "./MCRReportsContainerPage";
+import { InputFields } from "@/data/Inputs";
 
 type Props = {
   className?: string;
@@ -22,54 +23,47 @@ const defaultInputStyle = {
 function RequestSample({ className }: Props) {
   //   const { report } = React.useContext(ActiveTabContext);
   const context = useContext(ReportDetails);
+  const {
+    firstName,
+    lastName,
+    country,
+    phnNumber,
+    businessEmail,
+    companyName,
+    designation,
+    message,
+    captcha,
+  } = InputFields;
 
   const fields = [
     {
-      name: "fullName",
-      label: "Full Name",
-      apiField: "Name",
+      name: firstName.name,
+      label: firstName.label,
+      placeholder: firstName.placeholder,
+      apiField: "FirstName",
       type: "text",
       value: "",
       required: true,
       customValidator: (value: string) =>
-        value.trim() === "" ? "Full Name is required" : null,
+        value.trim() === "" ? "first Name is required" : null,
       style: defaultInputStyle,
     },
     {
-      name: "email",
-      label: "Business E-mail",
-      apiField: "Email",
-      type: "email",
-      value: "",
-      required: true,
-      customValidator: (value: string) =>
-        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
-      style: defaultInputStyle,
-    },
-    {
-      name: "mobile",
-      label: "Mobile Number",
-      apiField: "MobileNumber",
-      type: "phone",
-      value: "",
-      required: true,
-      countryCodeRequired: true,
-      customValidator: (value: string) =>
-        value.trim() === "" ? "Mobile Number is required" : null,
-      style: defaultInputStyle,
-    },
-    {
-      name: "company",
-      label: "Company Name",
-      apiField: "CompanyName",
+      name: lastName.name,
+      label: lastName.label,
+      placeholder: lastName.placeholder,
+      apiField: "LastName",
       type: "text",
       value: "",
       required: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Last Name is required" : null,
       style: defaultInputStyle,
     },
     {
-      name: "country",
-      label: "Country",
+      name: country.name,
+      label: country.label,
+      placeholder: country.placeholder,
       apiField: "Country",
       type: "country",
       value: "",
@@ -80,8 +74,44 @@ function RequestSample({ className }: Props) {
       },
     },
     {
-      name: "JobTitle",
-      label: "Job Title",
+      name: phnNumber.name,
+      label: phnNumber.label,
+      placeholder: phnNumber.placeholder,
+      apiField: "MobileNumber",
+      type: "phone",
+      value: "",
+      required: true,
+      countryCodeRequired: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Mobile Number is required" : null,
+      style: defaultInputStyle,
+    },
+    {
+      name: businessEmail.name,
+      label: businessEmail.label,
+      placeholder: businessEmail.placeholder,
+      apiField: "Email",
+      type: "email",
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      style: defaultInputStyle,
+    },
+    {
+      name: companyName.name,
+      label: companyName.label,
+      placeholder: companyName.placeholder,
+      apiField: "CompanyName",
+      type: "text",
+      value: "",
+      required: true,
+      style: defaultInputStyle,
+    },
+    {
+      name: designation.name,
+      label: designation.label,
+      placeholder: designation.placeholder,
       apiField: "JobTitle",
       type: "text",
       value: "",
@@ -89,8 +119,9 @@ function RequestSample({ className }: Props) {
       style: defaultInputStyle,
     },
     {
-      name: "request",
-      label: "Any Specific Request",
+      name: message.name,
+      label: message.label,
+      placeholder: message.placeholder,
       apiField: "SpecificRequest",
       type: "textarea",
       value: "",
@@ -100,13 +131,14 @@ function RequestSample({ className }: Props) {
         containerClass: "col-span-full",
       },
     },
-        {
-      name: "captchaInput",
-      label: "Please enter the Captcha",
+    {
+      name: captcha.name,
+      label: captcha.label,
+      placeholder: captcha.placeholder,
       apiField: "CaptchaInput",
       type: "captcha",
       captcha: "",
-      // placeholder: "Enter Captcha Code",
+      // placeholder: "Enter captcha code",
       value: "",
       required: true,
       customValidator: (v: string) =>
@@ -128,6 +160,11 @@ function RequestSample({ className }: Props) {
     <div className={`${className}`}>
       <FormProviderV2
         fields={fields}
+        additionalData={{
+          hiddenField: true,
+          resourceName: context?.reportName || "",
+          resourceCategory: "Manufacturing Report",
+        }}
         buttonText="Send Message"
         apiEndpoint="/api/submit" // Update with your actual API endpoint
         onSubmit={handleFormSubmit}
