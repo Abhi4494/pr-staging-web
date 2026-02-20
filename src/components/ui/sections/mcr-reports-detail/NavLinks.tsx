@@ -66,7 +66,7 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
                     key={link.index}
                     ref={ref}
                     // href={`${true?"":link.href}`}
-                    className={`lg:flex-1 flex justify-center gradient-border ${
+                    className={`max-md:py-1 lg:flex-1 flex justify-center gradient-border ${
                       isActiveTab
                         ? "gradient-border-active text-purple-2"
                         : "text-black-1"
