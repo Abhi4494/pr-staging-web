@@ -3,101 +3,148 @@ import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { OBJECT } from "@/types";
 import { objectToFormData } from "@/utils/helpers";
+import { InputFields } from "@/data/Inputs";
 
 function ContactForm() {
   const fields = [
     {
-      name: "fullName",
-      label: "Name",
-      apiField: "Name",
+      name: InputFields.firstName.name,
+      label: InputFields.firstName.label,
+      apiField: "firstName",
       type: "text",
-      placeholder: "Name",
+      placeholder: InputFields.firstName.placeholder,
       value: "",
       required: true,
       customValidator: (value: string) =>
-        value.trim() === "" ? "Full Name is required" : null,
+        value.trim() === "" ? "First Name is required" : null,
       style: {
-        containerClass: "col-span-full",
+        containerClass: "col-span-1",
         inputClass:
           "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
         labelClass: "text-gray-5 mb-1",
       },
     },
     {
-      name: "email",
-      label: "E-Mail",
-      apiField: "Email",
-      type: "email",
-      placeholder: "Business Email Id",
+      name: InputFields.lastName.name,
+      label: InputFields.lastName.label,
+      apiField: "lastName",
+      type: "text",
+      placeholder: InputFields.lastName.placeholder,
       value: "",
       required: true,
       customValidator: (value: string) =>
-        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+        value.trim() === "" ? "Last Name is required" : null,
       style: {
-        containerClass: "col-span-full",
+        containerClass: "col-span-1",
         inputClass:
           "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
         labelClass: "text-gray-5 mb-1",
       },
     },
     {
-      name: "phone",
-      label: "Contact Number",
+      name: InputFields.country.name,
+      label: InputFields.country.label,
+      apiField: "Country",
+      type: "country",
+      placeholder: InputFields.country.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
+        labelClass: "text-gray-5 mb-1",
+        showClearButton: false,
+      },
+    },
+    {
+      name: InputFields.phnNumber.name,
+      label: InputFields.phnNumber.label,
       apiField: "PhoneNumber",
       type: "phone",
-      placeholder: "Mobile Number",
-      //   value: "+00 0000000000",
+      placeholder: InputFields.phnNumber.placeholder,
       value: "",
       required: true,
       countryCodeRequired: true,
       customValidator: (value: string) =>
         value.trim() === "" ? "Phone Number is required" : null,
       style: {
-        containerClass: "col-span-full",
+        containerClass: "col-span-1",
         inputClass:
           "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
         labelClass: "text-gray-5 mb-1",
       },
     },
     {
-      name: "company",
-      label: "Company Name",
-      apiField: "CompanyName",
-      type: "text",
-      placeholder: "Your Company Name",
-      value: "N/A",
-      required: false,
-      style: {
-        containerClass: "hidden col-span-1",
-        inputClass:
-          "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
-        labelClass: "text-gray-5 mb-1",
-      },
-    },
-    {
-      name: "message",
-      label: "Message",
-      apiField: "Message",
-      type: "textarea",
-      //   placeholder: "Mention Your Required Product and Region",
-      placeholder: "Message",
+      name: InputFields.businessEmail.name,
+      label: InputFields.businessEmail.label,
+      apiField: "Email",
+      type: "email",
+      placeholder: InputFields.businessEmail.placeholder,
       value: "",
       required: true,
+      customValidator: (value: string) =>
+        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
+        labelClass: "text-gray-5 mb-1",
+      },
+    },
+    {
+      name: InputFields.companyName.name,
+      label: InputFields.companyName.label,
+      apiField: "CompanyName",
+      type: "text",
+      placeholder: InputFields.companyName.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
+        labelClass: "text-gray-5 mb-1",
+      },
+    },
+    {
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      apiField: "JobTitle",
+      type: "text",
+      placeholder: InputFields.designation.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
+        labelClass: "text-gray-5 mb-1",
+      },
+    },
+    {
+      name: InputFields.message.name,
+      label: InputFields.message.label,
+      apiField: "Message",
+      type: "textarea",
+      placeholder: InputFields.message.placeholder,
+      value: "",
+      required: true,
+      row:2,
       style: {
         containerClass: "col-span-full",
         inputClass:
           "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
         labelClass: "text-gray-5 mb-1",
-        rows: 4,
       },
     },
     {
-      name: "captchaInput",
-      label: "Please enter the Captcha",
+      name: InputFields.captcha.name,
+      label: InputFields.captcha.label,
       apiField: "CaptchaInput",
       type: "captcha",
       captcha: "",
-      placeholder: "Enter Captcha Code",
+      placeholder: InputFields.captcha.placeholder,
       value: "",
       required: true,
       customValidator: (v: string) =>
@@ -105,7 +152,7 @@ function ContactForm() {
       parentClass: "captcha-hompage-contact-form",
       style: {
         inputClass: `border-0`,
-        containerClass: "tab-md:col-span-full",
+        containerClass: "col-span-full",
         labelClass: "text-gray-5 mb-1",
       },
     },
@@ -127,7 +174,8 @@ function ContactForm() {
         onSubmit={handleFormSubmit}
         isCountryDataNeeded={true} // Indicate that this field is a phone input
         style={{
-          gridCols: 1, // Single column for mobile, can be changed dynamically
+          defaultGridClass: "grid grid-cols-1 @md:grid-cols-2 gap-4",
+          gridCols: 2, // Single column for mobile, can be changed dynamically
           gap: 4, // Gap between fields
           SubmitbuttonClass:
             "w-full bg-purple-1 hover:bg-purple-2 text-white py-2 px-4 rounded-md font-normal text-lg transition-all",

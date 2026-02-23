@@ -29,7 +29,7 @@ const ContactSection: React.FC = () => {
   return (
     <>
       <section className="contact-us-section">
-        <div className="contact-us-container overflow-hidden">
+        <div className="@container contact-us-container overflow-hidden">
           <div className="bg-contact-us text-white px-6 py-12 md:px-[36px] tab-sm:px-4">
             <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               {/* Left Content */}

@@ -43,7 +43,7 @@ export default function HomePageLazySections() {
         <OurClients />
       </LazySection>
 
-      <LazySection minHeight="400px">
+      <LazySection minHeight="400px" className="mb-0">
         <TestimonialCarousel />
       </LazySection>
 
