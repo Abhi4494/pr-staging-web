@@ -3,17 +3,18 @@ import { OBJECT } from "@/types";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
+import { InputFields } from "@/data/Inputs";
 
 function PriceTrenForm() {
   const { id, productName } = usePriceTrendProduct();
 
   const fields = [
     {
-      name: "fullName",
-      label: "Name",
-      apiField: "Name",
+      name: InputFields.firstName.name,
+      label: InputFields.firstName.label,
+      apiField: "firstName",
       type: "text",
-      placeholder: "Full Name",
+      placeholder: InputFields.firstName.placeholder,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -26,11 +27,42 @@ function PriceTrenForm() {
       },
     },
     {
-      name: "contactNumber",
-      label: "Contact Number",
+      name: InputFields.lastName.name,
+      label: InputFields.lastName.label,
+      apiField: "lastName",
+      type: "text",
+      placeholder: InputFields.lastName.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "hidden col-span-1",
+        labelClass: "block mb-1 text-white text-base font-light",
+        inputClass:
+          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      },
+    },
+    {
+      name: InputFields.country.name,
+      label: InputFields.country.label,
+      apiField: "Country",
+      type: "country",
+      placeholder: InputFields.country.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "hidden col-span-1",
+        labelClass: "block mb-1 text-white text-base font-light",
+        inputClass:
+          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+        showClearButton: false,
+      },
+    },
+    {
+      name: InputFields.phnNumber.name,
+      label: InputFields.phnNumber.label,
       apiField: "PhoneNumber",
       type: "phone",
-      placeholder: "Mobile",
+      placeholder: InputFields.phnNumber.placeholder,
       value: "",
       required: true,
       countryCodeRequired: true,
@@ -44,11 +76,11 @@ function PriceTrenForm() {
       },
     },
     {
-      name: "email",
-      label: "E-Mail",
+      name: InputFields.businessEmail.name,
+      label: InputFields.businessEmail.label,
       apiField: "Email",
       type: "email",
-      placeholder: "Business Email Id",
+      placeholder: InputFields.businessEmail.placeholder,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -61,11 +93,41 @@ function PriceTrenForm() {
       },
     },
     {
-      name: "message",
-      label: "Message",
+      name: InputFields.companyName.name,
+      label: InputFields.companyName.label,
+      apiField: "CompanyName",
+      type: "text",
+      placeholder: InputFields.companyName.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "hidden col-span-1",
+        labelClass: "block mb-1 text-white text-base font-light",
+        inputClass:
+          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      },
+    },
+    {
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      apiField: "JobTitle",
+      type: "text",
+      placeholder: InputFields.designation.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "hidden col-span-1",
+        labelClass: "block mb-1 text-white text-base font-light",
+        inputClass:
+          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      },
+    },
+    {
+      name: InputFields.message.name,
+      label: InputFields.message.label,
       apiField: "Message",
       type: "textarea",
-      placeholder: "Mention Your Required Product And Region",
+      placeholder: InputFields.message.placeholder,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -79,11 +141,11 @@ function PriceTrenForm() {
       },
     },
     {
-      name: "captchaInput",
-      label: "Please enter the Captcha",
+      name: InputFields.captcha.name,
+      label: InputFields.captcha.label,
       apiField: "CaptchaInput",
       type: "captcha",
-      placeholder: "Enter Captcha Code",
+      placeholder: InputFields.captcha.placeholder,
       captcha: "",
       value: "",
       required: true,
