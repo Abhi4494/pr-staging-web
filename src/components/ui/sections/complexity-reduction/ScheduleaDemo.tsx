@@ -11,7 +11,7 @@ const ScheduleaDemo = ({ maxWidthClass = "max-w-6xl" }) => {
     >
       <div className="flex flex-col md:flex-row gap-6 items-stretch">
         {/* LEFT SIDE */}
-        <div className="relative w-full md:w-1/2  border-1 border-gray-4 rounded-xl overflow-hidden min-h-[300px] sm:min-h-[auto] md:min-h-[auto]">
+        <div className="relative w-full md:w-1/2  border-1 border-gray-4 rounded-xl overflow-hidden min-h-[300px] md:min-h-[auto]">
           <Image
             src="/complexity-reduction/demo.webp"
             alt="Schedule Demo"
@@ -34,7 +34,7 @@ const ScheduleaDemo = ({ maxWidthClass = "max-w-6xl" }) => {
         </div>
 
         {/* RIGHT SIDE */}
-        <div className="w-full md:w-1/2 bg-gray-1 border-1 border-gray-4 rounded-xl p-4 md:p-5 flex flex-col justify-between">
+        <div className="@container w-full md:w-1/2 bg-gray-1 border-1 border-gray-4 rounded-xl p-4 md:p-5 flex flex-col justify-between">
           <div>
             <p className="text-md md:text-xl font-semibold text-black-1 mb-1">
               Our Team will be happy to assist you
