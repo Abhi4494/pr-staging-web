@@ -38,7 +38,7 @@ export const InputFields = {
   designation: {
     id: 7,
     label: "Designation",
-    name: "designation",
+    name: "JobTitle",
     placeholder: "Your designation",
   },
   message: {

@@ -1,20 +1,179 @@
 "use client";
+import { FormProviderV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
+import FormV2 from "@/components/ui/common/forms/v2/FormV2";
+// import {
+//   HeadingSkeleton,
+//   ImageSkeleton,
+//   ParaSkeleton,
+//   SkeletonContainer,
+//   UlSkeleton,
+// } from "@/components/ui/common/loader/LoaderV8";
+import { InputFields } from "@/data/Inputs";
+import { fetchQuickFormAPI } from "@/lib/forms/api";
+import { OBJECT } from "@/types";
 import React from "react";
-import dynamic from "next/dynamic";
-
-// Dynamic import to avoid bundling ~55KB in main chunk
-const DotLottieReact = dynamic(
-  () => import("@lottiefiles/dotlottie-react").then((mod) => mod.DotLottieReact),
-  { ssr: false }
-);
+// import dynamic from "next/dynamic";
+const defaultInputStyle = {
+  containerClass: "",
+  inputClass:
+    "w-full px-4 py-2 rounded-lg bg-gray-1 border border-gray-4 focus:outline-none focus:ring-1",
+  labelClass: "block text-black-2 mb-1",
+  showClearButton: false,
+};
+const {
+  firstName,
+  lastName,
+  country,
+  phnNumber,
+  businessEmail,
+  companyName,
+  designation,
+  message,
+  captcha,
+} = InputFields;
+const fields = [
+  {
+    name: firstName.name,
+    label: firstName.label,
+    placeholder: firstName.placeholder,
+    apiField: "firstName",
+    type: "text",
+    value: "",
+    required: true,
+    customValidator: (value: string) =>
+      value.trim() === "" ? "first Name is required" : null,
+    style: defaultInputStyle,
+  },
+  {
+    name: lastName.name,
+    label: lastName.label,
+    placeholder: lastName.placeholder,
+    apiField: "lastName",
+    type: "text",
+    value: "",
+    required: true,
+    customValidator: (value: string) =>
+      value.trim() === "" ? "Last Name is required" : null,
+    style: defaultInputStyle,
+  },
+  {
+    name: country.name,
+    label: country.label,
+    placeholder: country.placeholder,
+    apiField: "Country",
+    type: "country",
+    value: "",
+    required: true,
+    style: {
+      ...defaultInputStyle,
+      showClearButton: false,
+    },
+  },
+  {
+    name: phnNumber.name,
+    label: phnNumber.label,
+    placeholder: phnNumber.placeholder,
+    apiField: "MobileNumber",
+    type: "phone",
+    value: "",
+    required: true,
+    countryCodeRequired: true,
+    customValidator: (value: string) =>
+      value.trim() === "" ? "Mobile Number is required" : null,
+    style: defaultInputStyle,
+  },
+  {
+    name: businessEmail.name,
+    label: businessEmail.label,
+    placeholder: businessEmail.placeholder,
+    apiField: "Email",
+    type: "email",
+    value: "",
+    required: true,
+    customValidator: (value: string) =>
+      !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+    style: defaultInputStyle,
+  },
+  {
+    name: companyName.name,
+    label: companyName.label,
+    placeholder: companyName.placeholder,
+    apiField: "CompanyName",
+    type: "text",
+    value: "",
+    required: true,
+    style: defaultInputStyle,
+  },
+  {
+    name: designation.name,
+    label: designation.label,
+    placeholder: designation.placeholder,
+    apiField: "JobTitle",
+    // apiField: "jobTitle",
+    type: "text",
+    value: "",
+    required: true,
+    style: defaultInputStyle,
+  },
+  {
+    name: message.name,
+    label: message.label,
+    placeholder: message.placeholder,
+    apiField: "SpecificRequest",
+    type: "textarea",
+    value: "",
+    required: true,
+    style: {
+      ...defaultInputStyle,
+      containerClass: "col-span-full",
+    },
+  },
+  {
+    name: captcha.name,
+    label: captcha.label,
+    placeholder: captcha.placeholder,
+    apiField: "CaptchaInput",
+    type: "captcha",
+    captcha: "",
+    // placeholder: "Enter captcha code",
+    value: "",
+    required: true,
+    customValidator: (v: string) =>
+      v.trim() === "" ? "Captcha is required" : null,
+    parentClass: "captcha-requestsample",
+    style: {
+      inputClass: `border-0`,
+      containerClass: "desk-sm:col-span-full",
+    },
+  },
+];
+const handleFormSubmit = async (body: OBJECT) => {
+  // body[`ReportId`] = String("2" ?? 0);
+  await fetchQuickFormAPI("contact", body);
+};
 
 const Client = () => {
   return (
-    <DotLottieReact
-      src="https://lottie.host/d4d2ccd0-a533-4730-8456-11cb65ce5576/SmF5wth9W0.lottie"
-      loop
-      autoplay
-    />
+    <FormProviderV2
+      fields={fields}
+      additionalData={{
+        hiddenField: true,
+        resourceName: "Cresol Manufacturing Plant Project Report 2025: Cost Analysis, ROI, and Feasibility Insights",
+        resourceCategory: "Manufacturing Report",
+      }}
+      buttonText="Send Message"
+      apiEndpoint="/api/submit" // Update with your actual API endpoint
+      onSubmit={handleFormSubmit}
+      isCountryDataNeeded={true} // Indicate that this field is a phone input
+      style={{
+        gridCols: 2, // Single column for mobile, can be changed dynamically
+        gap: 4, // Gap between fields
+        SubmitbuttonClass:
+          "w-full bg-purple-3 text-white py-3 rounded hover:bg-purple-43 transition",
+      }}
+    >
+      <FormV2 />
+    </FormProviderV2>
   );
 };
 
@@ -37,7 +196,6 @@ export default Client;
 //   const {
 //     commodityData: { CommodityPriceDatabase: commodityPriceDatabase = [] },
 //   } = props;
-
 
 //   const swiperArray = commodityPriceDatabase
 //     .map((data) => {
@@ -87,7 +245,6 @@ export default Client;
 //       };
 //     })
 //     .filter((product) => !!product.price);
-
 
 //   return (
 //     <section className="w-full px-4 stn-pad-x py-[25px] md:py-[50px] flex flex-col">
