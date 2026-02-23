@@ -84,7 +84,7 @@ function UploadFileInput(props: Props) {
             placeholder={placeholder || "No file choosen"}
             value={resume}
             readOnly
-            className={`focus:outline-none ${inputClass || ""}`}
+            className={`focus:outline-none ${inputClass || ""} mr-6 truncate`}
             onKeyDown={handleKeyDown}
             // className={
             //   "w-full rounded-md border bg-gray-1 border-gray-4 focus:outline-gray-2 px-4 py-2 pr-10 text-base"

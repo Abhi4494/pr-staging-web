@@ -3,19 +3,20 @@ import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { OBJECT } from "@/types";
 import { objectToFormData } from "@/utils/helpers";
+import { InputFields } from "@/data/Inputs";
 
 function ContactForm() {
   const fields = [
     {
-      name: "fullName",
-      label: "Full Name",
-      apiField: "Name",
+      name: InputFields.firstName.name,
+      label: InputFields.firstName.label,
+      apiField: "firstName",
       type: "text",
-      placeholder: "Full Name",
+      placeholder: InputFields.firstName.placeholder,
       value: "",
       required: true,
       customValidator: (value: string) =>
-        value.trim() === "" ? "Full Name is required" : null,
+        value.trim() === "" ? "First Name is required" : null,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -24,15 +25,13 @@ function ContactForm() {
       },
     },
     {
-      name: "email",
-      label: "E-Mail",
-      apiField: "Email",
-      type: "email",
-      placeholder: "Enter Your Business email",
+      name: InputFields.lastName.name,
+      label: InputFields.lastName.label,
+      apiField: "LastName",
+      type: "text",
+      placeholder: InputFields.lastName.placeholder,
       value: "",
       required: true,
-      customValidator: (value: string) =>
-        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -41,11 +40,27 @@ function ContactForm() {
       },
     },
     {
-      name: "phone",
-      label: "Phone Number",
+      name: InputFields.country.name,
+      label: InputFields.country.label,
+      apiField: "Country",
+      type: "country",
+      placeholder: InputFields.country.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
+        labelClass: "block text-black-1 text-lg mb-1",
+        showClearButton: false,
+      },
+    },
+    {
+      name: InputFields.phnNumber.name,
+      label: InputFields.phnNumber.label,
       apiField: "PhoneNumber",
       type: "phone",
-      placeholder: "Your phone number",
+      placeholder: InputFields.phnNumber.placeholder,
       value: "",
       required: true,
       countryCodeRequired: true,
@@ -59,11 +74,28 @@ function ContactForm() {
       },
     },
     {
-      name: "company",
-      label: "Company Name",
+      name: InputFields.businessEmail.name,
+      label: InputFields.businessEmail.label,
+      apiField: "Email",
+      type: "email",
+      placeholder: InputFields.businessEmail.placeholder,
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
+        labelClass: "block text-black-1 text-lg mb-1",
+      },
+    },
+    {
+      name: InputFields.companyName.name,
+      label: InputFields.companyName.label,
       apiField: "CompanyName",
       type: "text",
-      placeholder: "Your Company Name",
+      placeholder: InputFields.companyName.placeholder,
       value: "",
       required: false,
       style: {
@@ -74,11 +106,11 @@ function ContactForm() {
       },
     },
     {
-      name: "designation",
-      label: "Designation",
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
       apiField: "designation",
       type: "text",
-      placeholder: "Your Designation",
+      placeholder: InputFields.designation.placeholder,
       value: "",
       required: false,
       style: {
@@ -105,14 +137,14 @@ function ContactForm() {
       },
     },
     {
-      name: "message",
-      label: "Message",
+      name: InputFields.message.name,
+      label: InputFields.message.label,
       apiField: "Message",
       type: "textarea",
-      placeholder: "Mention Your Required Product and Region",
+      placeholder: InputFields.message.placeholder,
       value: "",
       required: false,
-      row:2,
+      row: 2,
       style: {
         containerClass: "col-span-full",
         inputClass:
@@ -122,12 +154,12 @@ function ContactForm() {
       },
     },
     {
-      name: "captchaInput",
-      label: "Please enter the Captcha",
+      name: InputFields.captcha.name,
+      label: InputFields.captcha.label,
       apiField: "CaptchaInput",
       type: "captcha",
       captcha: "",
-      placeholder: "Enter Captcha Code",
+      placeholder: InputFields.captcha.placeholder,
       value: "",
       required: true,
       customValidator: (v: string) =>
@@ -135,7 +167,7 @@ function ContactForm() {
       parentClass: "captcha-contact-us",
       style: {
         inputClass: `border-0`,
-        containerClass:"col-span-full",
+        containerClass: "col-span-full",
       },
     },
   ];
@@ -158,6 +190,7 @@ function ContactForm() {
         onSubmit={handleFormSubmit}
         isCountryDataNeeded={true} // Indicate that this field is a phone input
         style={{
+          defaultGridClass: "grid grid-cols-1 @lg:grid-cols-2 gap-4",
           gridCols: 2, // Single column for mobile, can be changed dynamically
           gap: 4, // Gap between fields
           SubmitbuttonClass:

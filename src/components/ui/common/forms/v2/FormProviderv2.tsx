@@ -252,7 +252,16 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     } catch (err) {
       handleNotify({
         type: "error",
-        message: err instanceof Error ? err.message : "An error occurred",
+        message:
+          // Check if err is an object and has 'response' property (e.g., AxiosError)
+          typeof err === "object" && err !== null && "response" in err
+            ? // @ts-expect-error: response may exist on some error types (like AxiosError)
+              err?.response?.data?.error ||
+              (err as unknown as { message: string })?.message ||
+              "An error occurred"
+            : err instanceof Error
+              ? err.message
+              : "An error occurred",
       });
       setError(err instanceof Error ? err.message : "An error occurred");
     } finally {

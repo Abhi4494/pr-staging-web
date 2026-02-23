@@ -45,9 +45,9 @@ const GetinTouch = () => {
         {/* Let&apos;s get in touch */}
         Connect with us to support smarter procurement decisions.
       </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* {left sec}  */}
-        <div className="col-span-1">
+        <div className="@container col-span-1">
           <div className=" w-full flex flex-col justify-between align-center">
             <div className="border border-gray-4 rounded-xl p-4 w-full">
               <h3 className="text-xl font-medium main-inter mb-1">
@@ -106,9 +106,9 @@ const GetinTouch = () => {
           </div>
         </div>
         {/* right sec */}
-        <div className="col-span-1 flex flex-col align-center">
+        <div className="@container h-full col-span-1 flex flex-col align-center">
           {/* Map Image - update the src to your actual map image path */}
-          <div className="w-full h-full bg-white rounded-xl border border-gray-4  p-4  mb-3">
+          <div className="w-full bg-white rounded-xl border border-gray-4  p-4  mb-3">
             <Image
               src="/contact/map.webp"
               alt="World Map"
@@ -124,7 +124,7 @@ const GetinTouch = () => {
             Our Offices
           </h3>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 @lg:grid-cols-2 gap-3 justify-between h-full">
             {offices.map((office) => (
               <div
                 key={office.country}
