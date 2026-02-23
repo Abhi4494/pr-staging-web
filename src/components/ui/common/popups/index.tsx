@@ -126,8 +126,9 @@ function RenderPopUp({
   }, []);
 
   // Handle close with confirmation check
-  function handleClose() {
-    if (hasFilledFields) {
+  function handleClose(forceClose?:boolean) {
+    const shouldForceClose = forceClose ?? false;
+    if (hasFilledFields && !shouldForceClose) {
       setShowConfirmation(true);
     } else {
       setIsOpen(false);
@@ -148,7 +149,7 @@ function RenderPopUp({
   const isValidPopUp = PopUpList.some((popUp) => popUp.popUpName === popUpName);
 
   // Don't use outside click hook - we'll handle it manually with confirmation
-  useOutsideClickV2(popupContainerRef, handleClose);
+  useOutsideClickV2(popupContainerRef, ()=>handleClose());
 
   if (popUpName === "") {
     return <></>;
@@ -164,7 +165,7 @@ function RenderPopUp({
           >
             <button
               className="absolute bg-white right-1 top-1 border border-purple-1 rounded-full hover:scale-105 z-10"
-              onClick={handleClose}
+              onClick={()=>handleClose()}
               aria-label="Close popup"
             >
               <X color="var(--color-purple-1)" />

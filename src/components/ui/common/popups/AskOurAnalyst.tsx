@@ -21,6 +21,7 @@ import useCountryData from "@/hooks/useCountryData";
 import CommonPhoneInput from "../common-inputs/PhoneInput";
 import CommonCountryInput from "../common-inputs/CountryInput";
 import Icon from "@/components/svgs";
+import { InputFields } from "@/data/Inputs";
 
 interface Props {
   ProductId?: string;
@@ -28,7 +29,7 @@ interface Props {
   resourceName?: string;
   resourceCategory?: string;
   apiEndPoint?: string;
-  closeForm?: () => void;
+  closeForm?: (forceClose?: boolean) => void;
   onFormDataChange?: (hasFilledFields: boolean) => void;
 }
 
@@ -45,7 +46,8 @@ function AskOurAnalyst(props: Props) {
 
   const initialFormData = useMemo(
     () => ({
-      Name: "",
+      firstName: "",
+      lastName: "",
       Email: "",
       Country: "",
       MobileNumber: "",
@@ -86,6 +88,12 @@ function AskOurAnalyst(props: Props) {
   useEffect(() => {
     if (!onFormDataChange) return;
 
+    // Don't trigger confirmation popup when form is submitting
+    if (submitting) {
+      onFormDataChange(false);
+      return;
+    }
+
     const hasFilledFields = Object.entries(formData).some(([key, value]) => {
       // Ignore captcha field
       if (key === "captcha") return false;
@@ -93,7 +101,7 @@ function AskOurAnalyst(props: Props) {
     });
 
     onFormDataChange(hasFilledFields);
-  }, [formData, onFormDataChange]);
+  }, [formData, onFormDataChange, submitting]);
 
   // ========================================
   // OPTIMIZATION: Memoized validate function
@@ -103,9 +111,14 @@ function AskOurAnalyst(props: Props) {
     // Perform validation logic here
     const errors: Record<string, string> = {};
 
-    // Name validation
-    if (!formData.Name.trim()) {
-      errors.Name = "Full name is required.";
+    // First Name validation
+    if (!formData.firstName.trim()) {
+      errors.firstName = "First name is required.";
+    }
+
+    // Last Name validation
+    if (!formData.lastName.trim()) {
+      errors.lastName = "Last name is required.";
     }
 
     // Email validation
@@ -167,6 +180,10 @@ function AskOurAnalyst(props: Props) {
 
       // Validate form data
       if (!validate()) {
+        handleNotify({
+          type: "error",
+          message: "Please fill all required fields correctly.",
+        });
         return;
       }
 
@@ -182,67 +199,53 @@ function AskOurAnalyst(props: Props) {
         return;
       }
 
-      const isValid = Object.values(validationErrors).every(
-        (value) => value === "",
-      );
-
-      if (isValid) {
-        if (captcha !== formData.captcha) {
-          handleNotify({
-            type: "error",
-            message: "Invalid Captcha!!! Try Again.",
-          });
-          handleCaptchaRefresh(300, setCaptcha, setSpin);
-          return;
-        }
-        setSubmitting(true);
-
-        // const body = {
-        //   ...removeKey(formData, "captcha"),
-        // };
-        const body = {
-          ...removeKey(formData, "captcha"),
-          MobileNumber: `${effectiveCountryCode} ${formData.MobileNumber}`,
-        };
-        const apiBody =
-          ProductId !== ""
-            ? { ...body, ProductId: ProductId }
-            : ReportId !== ""
-              ? { ...body, ReportId: ReportId }
-              : { ...body };
-        try {
-          // body[`ReportId`] = String(context?.id ?? 0);
-          if (apiEndPoint == "") throw new Error("No End Point");
-          await fetchQuickFormAPI(apiEndPoint, apiBody);
-          handleNotify({
-            type: "success",
-            message: "Form submitted successfully!",
-          });
-          setFormData(initialFormData);
-          closeForm?.();
-        } catch (err) {
-          handleNotify({
-            type: "error",
-            message:
-              "Some error occurred while submitting details!!! Please try again.",
-          });
-          console.log(err);
-          // setError(err instanceof Error ? err.message : "An error occurred");
-        } finally {
-          setSubmitting(false);
-          handleCaptchaRefresh(300, setCaptcha, setSpin);
-        }
-      } else {
+      if (captcha !== formData.captcha) {
         handleNotify({
           type: "error",
-          message: "Some error occurred with form details!!! Please try again.",
+          message: "Invalid Captcha!!! Try Again.",
         });
-        console.log("Error Submitting Form", validationErrors);
+        handleCaptchaRefresh(300, setCaptcha, setSpin);
+        return;
+      }
+
+      setSubmitting(true);
+
+      const body = {
+        ...removeKey(formData, "captcha"),
+        MobileNumber: `${effectiveCountryCode} ${formData.MobileNumber}`,
+      };
+      const apiBody =
+        ProductId !== ""
+          ? { ...body, ProductId: ProductId }
+          : ReportId !== ""
+            ? { ...body, ReportId: ReportId }
+            : { ...body };
+      try {
+        // body[`ReportId`] = String(context?.id ?? 0);
+        if (apiEndPoint == "") throw new Error("No End Point");
+        await fetchQuickFormAPI(apiEndPoint, apiBody);
+        handleNotify({
+          type: "success",
+          message: "Form submitted successfully!",
+        });
+        setFormData(initialFormData);
+        // force close true to prevent confirmation popup since form is reset
+        closeForm?.(true);
+      } catch (err) {
+        handleNotify({
+          type: "error",
+          message:
+            "Some error occurred while submitting details!!! Please try again.",
+        });
+        console.log(err);
+        // setError(err instanceof Error ? err.message : "An error occurred");
+      } finally {
+        setSubmitting(false);
+        handleCaptchaRefresh(300, setCaptcha, setSpin);
       }
     },
     [
       formData,
-      validationErrors,
       captcha,
       selectedCountryCode,
       ProductId,
@@ -279,95 +282,49 @@ function AskOurAnalyst(props: Props) {
         >
           <div className="relative name">
             <label
-              htmlFor="name"
+              htmlFor="firstName"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
             >
               <UserRound className="text-purple-1" size={16} />
-              Full Name
-            </label>
-            <input
-              type="name"
-              id="name"
-              name="Name"
-              required
-              placeholder="Enter your full name.."
-              className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
-              value={formData.Name}
-              onChange={handleChange}
-            />
-            {validationErrors.Name && (
-              <span className="absolute left-0 top-full text-red-500 text-xs">
-                {validationErrors.Name}
-              </span>
-            )}
-          </div>
-          <div className="relative">
-            <label
-              htmlFor="email"
-              className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
-            >
-              <Mail className="text-purple-1" size={16} />
-              Business E-mail
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="Email"
-              required
-              placeholder="your.email@company.com"
-              className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
-              value={formData.Email}
-              onChange={handleChange}
-            />
-            {validationErrors.Email && (
-              <span className="absolute left-0 top-full text-red-500 text-xs">
-                {validationErrors.Email}
-              </span>
-            )}
-          </div>
-          <CommonPhoneInput
-            type="text"
-            id="mobile"
-            name="MobileNumber"
-            required={true}
-            placeholder="9999-9999-99"
-            searchInputClassName="w-full pl-2 p-1 border border-gray-300 rounded-md"
-            phoneInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
-            phoneInputClassName="focus:outline-none ml-2"
-            value={formData.MobileNumber}
-            onChange={handleChange}
-            validationError={validationErrors.MobileNumber}
-            containerClassName=""
-            labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
-            allCountryData={allCountryData}
-            selectedCountryCode={selectedCountryCode}
-            setSelectedCountryCode={setSelectedCountryCode}
-            selectedCountryData={selectedCountryData}
-            setSelectedCountryData={setSelectedCountryData}
-            showSelectedCountryFlag={false}
-          />
-          <div className="relative company">
-            <label
-              htmlFor="company"
-              className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
-            >
-              {/* <Mail className="text-purple-1" size={16} /> */}
-              <Icon name="buildings" />
-              Company Name
+              {InputFields.firstName.label}
             </label>
             <input
               type="text"
-              id="Company"
-              name="CompanyName"
+              id="firstName"
+              name="firstName"
               required
-              placeholder="XYZ Company"
-              className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
-              value={formData.CompanyName}
+              placeholder={InputFields.firstName.placeholder}
+              className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.firstName}
               onChange={handleChange}
             />
-            {validationErrors.CompanyName && (
+            {validationErrors.firstName && (
               <span className="absolute left-0 top-full text-red-500 text-xs">
-                {validationErrors.CompanyName}
+                {validationErrors.firstName}
+              </span>
+            )}
+          </div>
+          <div className="relative lastName">
+            <label
+              htmlFor="lastName"
+              className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            >
+              <UserRound className="text-purple-1" size={16} />
+              {InputFields.lastName.label}
+            </label>
+            <input
+              type="text"
+              id="lastName"
+              name="lastName"
+              required
+              placeholder={InputFields.lastName.placeholder}
+              className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.lastName}
+              onChange={handleChange}
+            />
+            {validationErrors.lastName && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.lastName}
               </span>
             )}
           </div>
@@ -386,20 +343,90 @@ function AskOurAnalyst(props: Props) {
             countryInputClassName="focus:outline-none ml-2"
             labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
           />
+          <CommonPhoneInput
+            type="text"
+            id="mobile"
+            name="MobileNumber"
+            required={true}
+            placeholder={InputFields.phnNumber.placeholder}
+            searchInputClassName="w-full pl-2 p-1 border border-gray-300 rounded-md"
+            phoneInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+            phoneInputClassName="focus:outline-none ml-2"
+            value={formData.MobileNumber}
+            onChange={handleChange}
+            validationError={validationErrors.MobileNumber}
+            containerClassName=""
+            labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            allCountryData={allCountryData}
+            selectedCountryCode={selectedCountryCode}
+            setSelectedCountryCode={setSelectedCountryCode}
+            selectedCountryData={selectedCountryData}
+            setSelectedCountryData={setSelectedCountryData}
+            showSelectedCountryFlag={false}
+          />
+          <div className="relative email">
+            <label
+              htmlFor="email"
+              className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            >
+              <Mail className="text-purple-1" size={16} />
+              {InputFields.businessEmail.label}
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="Email"
+              required
+              placeholder={InputFields.businessEmail.placeholder}
+              className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.Email}
+              onChange={handleChange}
+            />
+            {validationErrors.Email && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.Email}
+              </span>
+            )}
+          </div>
+          <div className="relative company">
+            <label
+              htmlFor="company"
+              className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            >
+              {/* <Mail className="text-purple-1" size={16} /> */}
+              <Icon name="buildings" />
+              {InputFields.companyName.label}
+            </label>
+            <input
+              type="text"
+              id="Company"
+              name="CompanyName"
+              required
+              placeholder={InputFields.companyName.placeholder}
+              className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.CompanyName}
+              onChange={handleChange}
+            />
+            {validationErrors.CompanyName && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.CompanyName}
+              </span>
+            )}
+          </div>
           <div className="relative job-title">
             <label
               htmlFor="JobTitle"
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
             >
               <IdCard className="text-purple-1" size={16} />
-              Job Title
+              {InputFields.designation.label}
             </label>
             <input
               type="text"
               id="email"
               name="JobTitle"
               required
-              placeholder="Enter your job title"
+              placeholder={InputFields.designation.placeholder}
               className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
               value={formData.JobTitle}
               onChange={handleChange}
@@ -416,14 +443,14 @@ function AskOurAnalyst(props: Props) {
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
             >
               <CircleHelp className="text-purple-1" size={16} />
-              Ask Your Question
+              {InputFields.message.label}
             </label>
             <textarea
               id="request"
               name="SpecificRequest"
               rows={3}
               required
-              placeholder="What insights or analysis would you like our team to provide? Please be as specific as possible..."
+              placeholder={InputFields.message.placeholder}
               className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
               value={formData.SpecificRequest}
               onChange={handleChange}
@@ -440,7 +467,7 @@ function AskOurAnalyst(props: Props) {
               className="flex items-center gap-2 font-medium text-black-1 text-sm mb-1"
             >
               <ShieldAlert className="text-purple-1" size={16} />
-              Enter Captcha
+              {InputFields.captcha.label}
             </label>
             <div className="flex justify-between gap-2 flex-wrap @md:flex-nowrap items-center">
               <div className="flex items-center gap-2">
@@ -469,7 +496,7 @@ function AskOurAnalyst(props: Props) {
                   type="text"
                   name="captcha"
                   value={formData.captcha}
-                  placeholder="Enter captcha"
+                  placeholder={InputFields.captcha.placeholder}
                   onChange={handleChange}
                   className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
                 />
