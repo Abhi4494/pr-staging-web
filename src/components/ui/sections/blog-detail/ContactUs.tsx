@@ -4,6 +4,7 @@ import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { fetchFormDataAPI } from "@/lib/forms/api";
 import { objectToFormData } from "@/utils/helpers";
+import { InputFields } from "@/data/Inputs";
 
 type Props = {
   xs?: number;
@@ -30,68 +31,111 @@ function ContactUs(props: Props) {
 
   const fields = [
     {
-      name: "fullName",
-      label: "Full Name",
-      placeholder: "Full Name",
-      apiField: "Name",
+      name: InputFields.firstName.name,
+      label: InputFields.firstName.label,
+      apiField: "firstName",
       type: "text",
+      placeholder: InputFields.firstName.placeholder,
       value: "",
       required: true,
       customValidator: (value: string) =>
-        value.trim() === "" ? "Full Name is required" : null,
+        value.trim() === "" ? "First Name is required" : null,
       style: {
         ...defaultInputStyle,
         containerClass: "gap-1",
       },
     },
     {
-      name: "mobile",
-      label: "Contact Number",
-      placeholder: "Mobile",
+      name: InputFields.lastName.name,
+      label: InputFields.lastName.label,
+      apiField: "lastName",
+      type: "text",
+      placeholder: InputFields.lastName.placeholder,
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Last Name is required" : null,
+      style: {
+        ...defaultInputStyle,
+        containerClass: "gap-1",
+      },
+    },
+    {
+      name: InputFields.country.name,
+      label: InputFields.country.label,
+      placeholder: InputFields.country.placeholder,
+      apiField: "Country",
+      type: "country",
+      value: "",
+      required: true,
+      style: {
+        ...defaultInputStyle,
+        containerClass: "col-span-full @lg:col-span-1 gap-1",
+      },
+    },
+    {
+      name: InputFields.phnNumber.name,
+      label: InputFields.phnNumber.label,
       apiField: "PhoneNumber",
       type: "phone",
+      placeholder: InputFields.phnNumber.placeholder,
       value: "",
       required: true,
+      countryCodeRequired: true,
       customValidator: (value: string) =>
-        value.trim() === "" ? "Contact Number is required" : null,
+        value.trim() === "" ? "Phone Number is required" : null,
       style: {
         ...defaultInputStyle,
-        containerClass: "gap-1",
+        containerClass: "col-span-full @lg:col-span-1 gap-1",
       },
     },
     {
-      name: "email",
-      label: "E-Mail",
-      placeholder: "Business Email Id",
+      name: InputFields.businessEmail.name,
+      label: InputFields.businessEmail.label,
       apiField: "Email",
       type: "email",
+      placeholder: InputFields.businessEmail.placeholder,
       value: "",
       required: true,
       customValidator: (value: string) =>
         !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
       style: {
         ...defaultInputStyle,
-        containerClass: "col-span-full gap-1",
+        containerClass: "gap-1",
       },
     },
     {
-      name: "company",
-      label: "Company Name",
+      name: InputFields.companyName.name,
+      label: InputFields.companyName.label,
       apiField: "CompanyName",
       type: "text",
-      value: "N/A",
+      placeholder: InputFields.companyName.placeholder,
+      value: "",
       required: true,
       style: {
         ...defaultInputStyle,
-        containerClass: "hidden col-span-full gap-1",
+        containerClass: "gap-1",
       },
     },
     {
-      name: "message",
-      label: "Message",
-      placeholder: "Mention Your required Product and region",
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      placeholder: InputFields.designation.placeholder,
+      apiField: "JobTitle",
+      type: "text",
+      value: "",
+      required: true,
+      style: {
+        ...defaultInputStyle,
+        containerClass: "gap-1",
+      },
+    },
+    {
+      name: InputFields.message.name,
+      label: InputFields.message.label,
       apiField: "Message",
       type: "textarea",
+      placeholder: InputFields.message.placeholder,
       value: "",
       required: true,
       row: 2,
@@ -100,7 +144,7 @@ function ContactUs(props: Props) {
         containerClass: "col-span-full gap-1",
       },
     },
-        {
+    {
       name: "captchaInput",
       label: "Please enter the Captcha",
       apiField: "CaptchaInput",
@@ -115,7 +159,7 @@ function ContactUs(props: Props) {
       style: {
         ...defaultInputStyle,
         inputClass: `border-0`,
-        containerClass:"tab-md:col-span-full",
+        containerClass: "tab-md:col-span-full",
       },
     },
   ];
