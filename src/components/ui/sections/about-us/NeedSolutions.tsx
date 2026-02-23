@@ -68,8 +68,8 @@ const NeedSolutions = () => {
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* right sec */}
-        <div className="col-span-1 flex  justify-between align-center h-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div className="@container col-span-1 flex  justify-between align-center w-full h-full">
+          <div className="grid grid-cols-1 @lg:grid-cols-2 gap-3 w-full">
             {offices.map((office) => (
               <div
                 key={office.country}
@@ -109,7 +109,7 @@ const NeedSolutions = () => {
         </div>
 
         {/* {left sec}  */}
-        <div className="col-span-1 h-full">
+        <div className="@container col-span-1 h-full">
           <div className=" w-full flex flex-col justify-between align-center h-full">
             <div className="border border-gray-4 bg-white rounded-xl p-4 w-full h-full">
               <h3 className="text-xl font-medium main-inter mb-1">
