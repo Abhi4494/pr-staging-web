@@ -5,6 +5,7 @@ import { fetchQuickFormAPI } from "@/lib/forms/api";
 import { FormProviderV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import FormV2 from "@/components/ui/common/forms/v2/FormV2";
 import React from "react";
+import { InputFields } from "@/data/Inputs";
 // import { removeKey } from "@/utils/helpers";
 
 type Props = {
@@ -23,9 +24,10 @@ function SubscribeForm({ className }: Props) {
   // Define the fields array dynamically for the Form component
   const fields = [
     {
-      name: "fullName",
-      label: "Full Name",
-      apiField: "Name",
+      name: InputFields.firstName.name,
+      label: InputFields.firstName.label,
+      placeholder: InputFields.firstName.placeholder,
+      apiField: "firstName",
       type: "text",
       value: "",
       required: true,
@@ -34,19 +36,21 @@ function SubscribeForm({ className }: Props) {
       style: defaultInputStyle,
     },
     {
-      name: "email",
-      label: "Business E-mail",
-      apiField: "Email",
-      type: "email",
+      name: InputFields.lastName.name,
+      label: InputFields.lastName.label,
+      placeholder: InputFields.lastName.placeholder,
+      apiField: "lastName",
+      type: "text",
       value: "",
       required: true,
       customValidator: (value: string) =>
-        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+        value.trim() === "" ? "Last Name is required" : null,
       style: defaultInputStyle,
     },
     {
-      name: "country",
-      label: "Country",
+      name: InputFields.country.name,
+      label: InputFields.country.label,
+      placeholder: InputFields.country.placeholder,
       apiField: "Country",
       type: "country",
       value: "",
@@ -57,8 +61,9 @@ function SubscribeForm({ className }: Props) {
       },
     },
     {
-      name: "mobile",
-      label: "Mobile Number",
+      name: InputFields.phnNumber.name,
+      label: InputFields.phnNumber.label,
+      placeholder: InputFields.phnNumber.placeholder,
       apiField: "MobileNumber",
       type: "phone",
       value: "",
@@ -69,18 +74,32 @@ function SubscribeForm({ className }: Props) {
       style: defaultInputStyle,
     },
     {
-      name: "JobTitle",
-      label: "Job Title",
-      apiField: "JobTitle",
+      name: InputFields.businessEmail.name,
+      label: InputFields.businessEmail.label,
+      placeholder: InputFields.businessEmail.placeholder,
+      apiField: "Email",
+      type: "email",
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      style: defaultInputStyle,
+    },
+    {
+      name: InputFields.companyName.name,
+      label: InputFields.companyName.label,
+      placeholder: InputFields.companyName.placeholder,
+      apiField: "CompanyName",
       type: "text",
       value: "",
       required: true,
       style: defaultInputStyle,
     },
     {
-      name: "company",
-      label: "Company Name",
-      apiField: "CompanyName",
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      placeholder: InputFields.designation.placeholder,
+      apiField: "JobTitle",
       type: "text",
       value: "",
       required: true,
@@ -102,8 +121,9 @@ function SubscribeForm({ className }: Props) {
       },
     },
     {
-      name: "request",
-      label: "Any Specific Request",
+      name: InputFields.message.name,
+      label: InputFields.message.label,
+      placeholder: InputFields.message.placeholder,
       apiField: "Message",
       type: "textarea",
       value: "",
@@ -114,11 +134,12 @@ function SubscribeForm({ className }: Props) {
       },
     },
     {
-      name: "captchaInput",
-      label: "Please enter the Captcha",
+      name: InputFields.captcha.name,
+      label: InputFields.captcha.label,
+      placeholder: InputFields.captcha.placeholder,
       apiField: "CaptchaInput",
       type: "captcha",
-      captcha:"",
+      captcha: "",
       value: "",
       required: true,
       customValidator: (v: string) =>
@@ -127,7 +148,7 @@ function SubscribeForm({ className }: Props) {
       style: {
         ...defaultInputStyle,
         inputClass: `border-0`,
-        containerClass:"tab-md:col-span-full",
+        containerClass: "tab-md:col-span-full",
       },
     },
   ];
