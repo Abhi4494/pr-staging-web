@@ -8,6 +8,7 @@ import { ActiveTabContext } from "./ReportOverview";
 import React from "react";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
+import { InputFields } from "@/data/Inputs";
 
 type Props = {
   className?: string;
@@ -30,9 +31,10 @@ function ReportSample({ className }: Props) {
   // Define the fields array dynamically for the Form component
   const fields = [
     {
-      name: "fullName",
-      label: "Full Name",
-      apiField: "Name",
+      name: InputFields.firstName.name,
+      label: InputFields.firstName.label,
+      placeholder: InputFields.firstName.placeholder,
+      apiField: "firstName",
       type: "text",
       value: "",
       required: true,
@@ -41,40 +43,21 @@ function ReportSample({ className }: Props) {
       style: defaultInputStyle,
     },
     {
-      name: "email",
-      label: "Business E-mail",
-      apiField: "Email",
-      type: "email",
-      value: "",
-      required: true,
-      customValidator: (value: string) =>
-        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
-      style: defaultInputStyle,
-    },
-    {
-      name: "mobile",
-      label: "Mobile Number",
-      apiField: "MobileNumber",
-      type: "phone",
-      value: "",
-      required: true,
-      countryCodeRequired: true,
-      customValidator: (value: string) =>
-        value.trim() === "" ? "Mobile Number is required" : null,
-      style: defaultInputStyle,
-    },
-    {
-      name: "company",
-      label: "Company Name",
-      apiField: "CompanyName",
+      name: InputFields.lastName.name,
+      label: InputFields.lastName.label,
+      placeholder: InputFields.lastName.placeholder,
+      apiField: "lastName",
       type: "text",
       value: "",
       required: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Last Name is required" : null,
       style: defaultInputStyle,
     },
     {
-      name: "country",
-      label: "Country",
+      name: InputFields.country.name,
+      label: InputFields.country.label,
+      placeholder: InputFields.country.placeholder,
       apiField: "Country",
       type: "country",
       value: "",
@@ -85,10 +68,44 @@ function ReportSample({ className }: Props) {
       },
     },
     {
-      // name: "customization",
-      // label: "Additional Customization (Report Region)",
-      name: "JobTitle",
-      label: "Job Title",
+      name: InputFields.phnNumber.name,
+      label: InputFields.phnNumber.label,
+      placeholder: InputFields.phnNumber.placeholder,
+      apiField: "MobileNumber",
+      type: "phone",
+      value: "",
+      required: true,
+      countryCodeRequired: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Mobile Number is required" : null,
+      style: defaultInputStyle,
+    },
+    {
+      name: InputFields.businessEmail.name,
+      label: InputFields.businessEmail.label,
+      placeholder: InputFields.businessEmail.placeholder,
+      apiField: "Email",
+      type: "email",
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      style: defaultInputStyle,
+    },
+    {
+      name: InputFields.companyName.name,
+      label: InputFields.companyName.label,
+      placeholder: InputFields.companyName.placeholder,
+      apiField: "CompanyName",
+      type: "text",
+      value: "",
+      required: true,
+      style: defaultInputStyle,
+    },
+    {
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      placeholder: InputFields.designation.placeholder,
       apiField: "JobTitle",
       type: "text",
       value: "",
@@ -96,8 +113,9 @@ function ReportSample({ className }: Props) {
       style: defaultInputStyle,
     },
     {
-      name: "request",
-      label: "Any Specific Request",
+      name: InputFields.message.name,
+      label: InputFields.message.label,
+      placeholder: InputFields.message.placeholder,
       apiField: "SpecificRequest",
       type: "textarea",
       value: "",
@@ -108,12 +126,12 @@ function ReportSample({ className }: Props) {
       },
     },
     {
-      name: "captchaInput",
-      label: "Please enter the Captcha",
+      name: InputFields.captcha.name,
+      label: InputFields.captcha.label,
+      placeholder: InputFields.captcha.placeholder,
       apiField: "CaptchaInput",
       type: "captcha",
       captcha: "",
-      // placeholder: "Enter Captcha Code",
       value: "",
       required: true,
       customValidator: (v: string) =>
