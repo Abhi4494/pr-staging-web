@@ -31,7 +31,9 @@ function ContactForm() {
       type: "text",
       placeholder: InputFields.lastName.placeholder,
       value: "",
-      required: false,
+      required: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Last Name is required" : null,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -46,7 +48,7 @@ function ContactForm() {
       type: "country",
       placeholder: InputFields.country.placeholder,
       value: "",
-      required: false,
+      required: true,
       style: {
         containerClass: "hidden col-span-1",
         inputClass:
@@ -97,9 +99,9 @@ function ContactForm() {
       type: "text",
       placeholder: InputFields.companyName.placeholder,
       value: "N/A",
-      required: false,
+      required: true,
       style: {
-        containerClass: "hidden col-span-1",
+        containerClass: "col-span-1",
         inputClass:
           "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
         labelClass: "block text-black-1 text-base mb-1",
@@ -112,9 +114,9 @@ function ContactForm() {
       type: "text",
       placeholder: InputFields.designation.placeholder,
       value: "",
-      required: false,
+      required: true,
       style: {
-        containerClass: "hidden col-span-1",
+        containerClass: "col-span-1",
         inputClass:
           "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
         labelClass: "block text-black-1 text-base mb-1",
@@ -127,7 +129,8 @@ function ContactForm() {
       type: "textarea",
       placeholder: InputFields.message.placeholder,
       value: "",
-      required: false,
+      required: true,
+      row:2,
       style: {
         containerClass: "col-span-full",
         inputClass:
@@ -143,8 +146,8 @@ function ContactForm() {
     // cout(body, "Submitting form with body:");
     //   body[`ReportId`] = String(report?.id ?? 0);
     // await fetchQuickFormAPI("contact", body);
-        const newBody = objectToFormData(body);
-        await fetchFormDataAPI("contact", newBody);
+    const newBody = objectToFormData(body);
+    await fetchFormDataAPI("contact", newBody);
     // return response;
   };
 

@@ -116,7 +116,7 @@ function ContactForm() {
       value: "",
       required: true,
       style: {
-        containerClass: "hidden col-span-1",
+        containerClass: "col-span-1",
         inputClass:
           "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
         labelClass: "block text-black-1 text-lg mb-1",
