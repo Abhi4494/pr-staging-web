@@ -98,7 +98,7 @@ function ContactForm() {
       type: "text",
       placeholder: InputFields.companyName.placeholder,
       value: "",
-      required: false,
+      required: true,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -128,7 +128,7 @@ function ContactForm() {
       type: "textarea",
       placeholder: InputFields.message.placeholder,
       value: "",
-      required: false,
+      required: true,
       style: {
         containerClass: "col-span-full",
         inputClass:

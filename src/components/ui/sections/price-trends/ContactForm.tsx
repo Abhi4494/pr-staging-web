@@ -3,19 +3,20 @@ import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { OBJECT } from "@/types";
 import { objectToFormData } from "@/utils/helpers";
+import { InputFields } from "@/data/Inputs";
 
 function ContactForm() {
   const fields = [
     {
-      name: "fullName",
-      label: "Name",
-      apiField: "Name",
+      name: InputFields.firstName.name,
+      label: InputFields.firstName.label,
+      apiField: "firstName",
       type: "text",
-      placeholder: "Full Name",
+      placeholder: InputFields.firstName.placeholder,
       value: "",
       required: true,
       customValidator: (value: string) =>
-        value.trim() === "" ? "Full Name is required" : null,
+        value.trim() === "" ? "First Name is required" : null,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -24,15 +25,13 @@ function ContactForm() {
       },
     },
     {
-      name: "email",
-      label: "E-Mail",
-      apiField: "Email",
-      type: "email",
-      placeholder: "Business email Id",
+      name: InputFields.lastName.name,
+      label: InputFields.lastName.label,
+      apiField: "lastName",
+      type: "text",
+      placeholder: InputFields.lastName.placeholder,
       value: "",
-      required: true,
-      customValidator: (value: string) =>
-        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      required: false,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -41,11 +40,27 @@ function ContactForm() {
       },
     },
     {
-      name: "phone",
-      label: "Contact Number",
+      name: InputFields.country.name,
+      label: InputFields.country.label,
+      apiField: "Country",
+      type: "country",
+      placeholder: InputFields.country.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "hidden col-span-1",
+        inputClass:
+          "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
+        labelClass: "block text-black-1 text-base mb-1",
+        showClearButton: false,
+      },
+    },
+    {
+      name: InputFields.phnNumber.name,
+      label: InputFields.phnNumber.label,
       apiField: "PhoneNumber",
       type: "phone",
-      placeholder: "Mobile Number",
+      placeholder: InputFields.phnNumber.placeholder,
       value: "",
       required: true,
       countryCodeRequired: true,
@@ -59,11 +74,28 @@ function ContactForm() {
       },
     },
     {
-      name: "company",
-      label: "Company Name",
+      name: InputFields.businessEmail.name,
+      label: InputFields.businessEmail.label,
+      apiField: "Email",
+      type: "email",
+      placeholder: InputFields.businessEmail.placeholder,
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
+        labelClass: "block text-black-1 text-base mb-1",
+      },
+    },
+    {
+      name: InputFields.companyName.name,
+      label: InputFields.companyName.label,
       apiField: "CompanyName",
       type: "text",
-      placeholder: "Your Company Name",
+      placeholder: InputFields.companyName.placeholder,
       value: "N/A",
       required: false,
       style: {
@@ -74,11 +106,26 @@ function ContactForm() {
       },
     },
     {
-      name: "message",
-      label: "Message",
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      apiField: "JobTitle",
+      type: "text",
+      placeholder: InputFields.designation.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "hidden col-span-1",
+        inputClass:
+          "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
+        labelClass: "block text-black-1 text-base mb-1",
+      },
+    },
+    {
+      name: InputFields.message.name,
+      label: InputFields.message.label,
       apiField: "Message",
       type: "textarea",
-      placeholder: "Mention Your Required Product and Region",
+      placeholder: InputFields.message.placeholder,
       value: "",
       required: false,
       style: {

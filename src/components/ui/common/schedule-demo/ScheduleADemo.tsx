@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import ContactForm from "../../sections/complexity-reduction/ContactForm";
+import ContactForm from "./ContactForm";
 
 const ScheduleaDemo = ({
   className = "",
@@ -38,7 +38,7 @@ const ScheduleaDemo = ({
         </div>
 
         {/* RIGHT SIDE */}
-        <div className="w-full md:w-1/2 bg-gray-1 border-1 border-gray-4 rounded-xl p-4 md:p-5 flex flex-col justify-between">
+        <div className="@container w-full md:w-1/2 bg-gray-1 border-1 border-gray-4 rounded-xl p-4 md:p-5 flex flex-col justify-between">
           <div>
             <p className="text-md md:text-xl font-semibold text-black-1 mb-1">
               {formp1 || "Our Team will be happy to assist you"}

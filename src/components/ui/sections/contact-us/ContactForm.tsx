@@ -27,7 +27,7 @@ function ContactForm() {
     {
       name: InputFields.lastName.name,
       label: InputFields.lastName.label,
-      apiField: "LastName",
+      apiField: "lastName",
       type: "text",
       placeholder: InputFields.lastName.placeholder,
       value: "",
@@ -46,7 +46,7 @@ function ContactForm() {
       type: "country",
       placeholder: InputFields.country.placeholder,
       value: "",
-      required: false,
+      required: true,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -97,7 +97,7 @@ function ContactForm() {
       type: "text",
       placeholder: InputFields.companyName.placeholder,
       value: "",
-      required: false,
+      required: true,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -112,7 +112,7 @@ function ContactForm() {
       type: "text",
       placeholder: InputFields.designation.placeholder,
       value: "",
-      required: false,
+      required: true,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -143,7 +143,7 @@ function ContactForm() {
       type: "textarea",
       placeholder: InputFields.message.placeholder,
       value: "",
-      required: false,
+      required: true,
       row: 2,
       style: {
         containerClass: "col-span-full",

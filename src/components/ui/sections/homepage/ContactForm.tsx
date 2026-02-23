@@ -48,7 +48,7 @@ function ContactForm() {
       type: "country",
       placeholder: InputFields.country.placeholder,
       value: "",
-      required: false,
+      required: true,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -99,7 +99,7 @@ function ContactForm() {
       type: "text",
       placeholder: InputFields.companyName.placeholder,
       value: "",
-      required: false,
+      required: true,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -114,7 +114,7 @@ function ContactForm() {
       type: "text",
       placeholder: InputFields.designation.placeholder,
       value: "",
-      required: false,
+      required: true,
       style: {
         containerClass: "col-span-1",
         inputClass:
