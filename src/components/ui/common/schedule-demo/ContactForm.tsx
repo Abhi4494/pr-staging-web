@@ -128,7 +128,8 @@ function ContactForm() {
       type: "textarea",
       placeholder: InputFields.message.placeholder,
       value: "",
-      required: false,
+      required: true,
+      row:2,
       style: {
         containerClass: "col-span-full",
         inputClass:
