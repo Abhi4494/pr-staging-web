@@ -7,6 +7,7 @@ import { OBJECT } from "@/types";
 import PCRPricingCard from "../PCRPricingCard";
 import { useLayoutProps } from "@/providers/LayoutPropsProvider";
 import { PCRPricingPlan } from "@/interfaces";
+import { InputFields } from "@/data/Inputs";
 
 type Props = {
   className?: string;
@@ -27,54 +28,48 @@ function PCRProductRequestSample({ className }: Props) {
   const { productDetails } =
     useLayoutProps<Record<string, Record<string, unknown>>>();
 
+  const {
+    firstName,
+    lastName,
+    country,
+    phnNumber,
+    businessEmail,
+    companyName,
+    designation,
+    message,
+    captcha,
+  } = InputFields;
+
   // Define the fields array dynamically for the Form component
   const fields = [
     {
-      name: "fullName",
-      label: "Full Name",
-      apiField: "Name",
+      name: firstName.name,
+      label: firstName.label,
+      placeholder: firstName.placeholder,
+      apiField: "firstName",
       type: "text",
       value: "",
       required: true,
       customValidator: (value: string) =>
-        value.trim() === "" ? "Full Name is required" : null,
+        value.trim() === "" ? "First Name is required" : null,
       style: defaultInputStyle,
     },
     {
-      name: "email",
-      label: "Business E-mail",
-      apiField: "Email",
-      type: "email",
-      value: "",
-      required: true,
-      customValidator: (value: string) =>
-        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
-      style: defaultInputStyle,
-    },
-    {
-      name: "mobile",
-      label: "Mobile Number",
-      apiField: "MobileNumber",
-      type: "phone",
-      value: "",
-      required: true,
-      countryCodeRequired: true,
-      customValidator: (value: string) =>
-        value.trim() === "" ? "Mobile Number is required" : null,
-      style: defaultInputStyle,
-    },
-    {
-      name: "company",
-      label: "Company Name",
-      apiField: "CompanyName",
+      name: lastName.name,
+      label: lastName.label,
+      placeholder: lastName.placeholder,
+      apiField: "lastName",
       type: "text",
       value: "",
       required: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Last Name is required" : null,
       style: defaultInputStyle,
     },
     {
-      name: "country",
-      label: "Country",
+      name: country.name,
+      label: country.label,
+      placeholder: country.placeholder,
       apiField: "Country",
       type: "country",
       value: "",
@@ -85,10 +80,46 @@ function PCRProductRequestSample({ className }: Props) {
       },
     },
     {
-      // name: "customization",
-      // label: "Additional Customization (Report Region)",
-      name: "JobTitle",
-      label: "Job Title",
+      name: phnNumber.name,
+      label: phnNumber.label,
+      placeholder: phnNumber.placeholder,
+      apiField: "MobileNumber",
+      type: "phone",
+      value: "",
+      required: true,
+      countryCodeRequired: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Mobile Number is required" : null,
+      style: defaultInputStyle,
+    },
+    {
+      name: businessEmail.name,
+      label: businessEmail.label,
+      placeholder: businessEmail.placeholder,
+      apiField: "Email",
+      type: "email",
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      style: defaultInputStyle,
+    },
+    {
+      name: companyName.name,
+      label: companyName.label,
+      placeholder: companyName.placeholder,
+      apiField: "CompanyName",
+      type: "text",
+      value: "",
+      required: true,
+      style: defaultInputStyle,
+    },
+    {
+      // name: "JobTitle",
+      // label: "Job Title",
+      name: designation.name,
+      label: designation.label,
+      placeholder: designation.placeholder,
       apiField: "JobTitle",
       type: "text",
       value: "",
@@ -96,8 +127,9 @@ function PCRProductRequestSample({ className }: Props) {
       style: defaultInputStyle,
     },
     {
-      name: "request",
-      label: "Any Specific Request",
+      name: message.name,
+      label: message.label,
+      placeholder: message.placeholder,
       apiField: "SpecificRequest",
       type: "textarea",
       value: "",
@@ -108,8 +140,9 @@ function PCRProductRequestSample({ className }: Props) {
       },
     },
     {
-      name: "captchaInput",
-      label: "Please enter the Captcha",
+      name: captcha.name,
+      label: captcha.label,
+      placeholder: captcha.placeholder,
       apiField: "CaptchaInput",
       type: "captcha",
       captcha: "",
