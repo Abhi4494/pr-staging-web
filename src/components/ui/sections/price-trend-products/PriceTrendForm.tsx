@@ -130,6 +130,7 @@ function PriceTrenForm() {
       placeholder: InputFields.message.placeholder,
       value: "",
       required: true,
+      row:2,
       customValidator: (value: string) =>
         value.trim() === "" ? "Message is required" : null,
       style: {
