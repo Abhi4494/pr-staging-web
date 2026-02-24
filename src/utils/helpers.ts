@@ -647,10 +647,10 @@ export const sliceUntil = (text: string, keyword: string) => {
 };
 
 export const seoImage =
-  "https://procurement-resource-live.vercel.app/pr-logo.webp";
+  "https://www.procurementresource.com/pr-logo.webp";
 
 export const seoImageObj = {
-  url: "https://procurement-resource-live.vercel.app/pr-logo.webp",
+  url: "https://www.procurementresource.com/pr-logo.webp",
   width: 1200,
   height: 630,
   alt: "Procurement Resource Logo",
