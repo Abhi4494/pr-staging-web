@@ -130,6 +130,7 @@ function ContactForm() {
       placeholder: InputFields.message.placeholder,
       value: "",
       required: true,
+      row:2,
       style: {
         containerClass: "col-span-full",
         inputClass:
