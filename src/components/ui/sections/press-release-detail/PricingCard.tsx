@@ -86,7 +86,7 @@ function PlanCard({
             </span>
           )}
           <span className="font-medium">${price}</span>
-          <span className="text-sm text-gray-5">Per month</span>
+          {/* <span className="text-sm text-gray-5">Per month</span> */}
         </div>
       </div>
       {discount && (
