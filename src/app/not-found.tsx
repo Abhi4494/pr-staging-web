@@ -1,11 +1,12 @@
 import { fetchSeoData } from "@/lib/seo-data/api";
-import ErrorSec from "./error-404/page";
+// import ErrorSec from "./error-404/page";
+import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
 
 async function NotFound() {
 
   return (
     <>
-      <ErrorSec />
+      <ErrorPage />
     </>
   );
 }
