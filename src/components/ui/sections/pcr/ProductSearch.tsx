@@ -6,6 +6,7 @@ import Link from "next/link";
 import React, { useRef } from "react";
 import { Product } from "../industrial-products-covered/ProductList";
 import useOutsideClick from "@/hooks/useOutsideClick";
+import CustomLoader from "../../common/loader/LoaderV5";
 
 const ProductSearch = () => {
   const [searchTerm, setSearchTerm] = React.useState("");
@@ -205,7 +206,7 @@ const ProductSearch = () => {
                       )
                     ) : (
                       <div className="col-span-full flex items-center justify-center w-full h-19">
-                        Loading...
+                        <CustomLoader />
                       </div>
                     )}
                   </div>
