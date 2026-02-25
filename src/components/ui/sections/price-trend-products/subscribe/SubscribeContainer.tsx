@@ -5,12 +5,14 @@ import SubscribeBanner from "./SubscribeBanner";
 import SubscribeForm from "./SubscribeForm";
 import SubscribeBenefits from "./SubscribeBenefits";
 import useAuth from "@/hooks/useAuth";
+import { SeoMetaDeta } from "@/types";
 
 type Props = {
   id: number;
   productName: string;
   dummyName?: string;
   slug: string;
+  seoData?: SeoMetaDeta;
 };
 
 type additionalProps = {

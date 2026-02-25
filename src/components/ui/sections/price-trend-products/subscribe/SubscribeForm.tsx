@@ -23,7 +23,7 @@ const defaultInputStyle = {
 };
 
 function SubscribeForm({ className, isUserLoggedIn }: Props) {
-  const { id, productName, slug } = usePriceTrendSubscribe();
+  const { id, productName, slug, seoData } = usePriceTrendSubscribe();
 
   const url = containsString(slug, "-price-trends")
     ? slug
@@ -160,14 +160,24 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       <div className="stn-pad-x">
         <div className="mt-7 mb-4">
           <h2 className="stn-h2 mb-2">
-            <span className="capitalize">{productName}</span> Prices, Latest
-            Price, News, Chart
+            {seoData?.MetaTitle ? (
+              <span className="capitalize">{seoData?.MetaTitle}</span>
+            ) : (
+              <>
+                <span className="capitalize">{productName}</span> Prices, Latest
+                Price, News, Chart
+              </>
+            )}
           </h2>
           <p className="text-black-2">
-            Procurement Resource delivers up-to-date {productName} price
+            {seoData?.MetaDescription ? (
+              <>{seoData.MetaDescription}</>
+            ) : (
+              `Procurement Resource delivers up-to-date ${productName} price
             assessments through a SaaS platform that lets you track markets by
             region, grade, currency, and more. For customized dashboards or
-            additional details, contact our team.{" "}
+            additional details, contact our team.`
+            )}{" "}
             <Link href={redirectUrl} className="text-blue-1">
               {" "}
               Read More

@@ -31,12 +31,15 @@ async function Subscribe({ params }: UrlParams) {
     notFound();
   }
 
+  const { price_trend_seo_data: seoData } = response.data;
+
   return (
     <>
       <SubscribeContainer
         id={response?.data?.ProductID || NaN}
         productName={response?.data?.Name || slug.split("-").join(" ")}
         slug={slug}
+        seoData={seoData}
       />
     </>
   );
