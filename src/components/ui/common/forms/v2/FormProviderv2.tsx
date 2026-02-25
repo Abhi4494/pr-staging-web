@@ -88,7 +88,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
 
   const defaultCaptchaField: Field = {
     name: "captchaInput",
-    label: "Please enter the Captcha",
+    label: "Please enter the captcha",
     apiField: "CaptchaInput",
     type: "captcha",
     captcha: "",

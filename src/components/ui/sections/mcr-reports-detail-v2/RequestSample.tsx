@@ -102,7 +102,7 @@ function RequestSample({ className }: Props) {
     },
     {
       name: "captchaInput",
-      label: "Please enter the Captcha",
+      label: "Please enter the captcha",
       apiField: "CaptchaInput",
       type: "captcha",
       captcha: "",

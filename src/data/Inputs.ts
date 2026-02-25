@@ -49,7 +49,7 @@ export const InputFields = {
   },
   captcha: {
     id: 9,
-    label: "Please enter the Captcha",
+    label: "Please enter the captcha",
     name: "captchaInput",
     placeholder: "Type here",
   },
