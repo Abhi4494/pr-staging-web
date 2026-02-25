@@ -14,6 +14,7 @@ import { loadIndustries, loadProducts } from "@/utils/api.helpers";
 import { Price_Trend_Product_TYPE } from "@/types";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 import { useDebounce } from "@/hooks/useDebounce";
+import { notFound } from "next/navigation";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -117,6 +118,10 @@ function PriceTrendCoverage() {
   useEffect(() => {
     fetchPriceTrendProducts(page, pageSize, activeIndustry, searchTerm);
   }, [activeIndustry, searchTerm, page, pageSize]);
+
+  if(true){
+    notFound();
+  }
 
   return (
     <>
