@@ -10,7 +10,7 @@ import MCRPricingCard from "./MCRPricingCard";
 import { usePathname } from "next/navigation";
 import SimilarReportSList from "./SimilarReportsList";
 import NeedMoreHelpSection from "../../common/defaults/NeedMoreHelp";
-import ErrorSec from "@/app/error-404/page";
+import ErrorSec from "@/components/ui/sections/error-404/ErrorPage";
 import KeyInsightsReports from "./KeyInsightsReports";
 import ReportFAQ from "../../common/ReportFAQ";
 import RenderPopUp from "../../common/popups";

@@ -1,4 +1,5 @@
 "use client";
+import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
 import NoSearchResults from "@/components/ui/common/defaults/NoSearchResults";
 import {
   SkeletonContainer,
@@ -9,6 +10,7 @@ import RequestSample from "@/components/ui/sections/mcr-reports-detail/RequestSa
 import { fetchMCRReportTOC } from "@/lib/mcr/api";
 // import { fetchMCRReportTOC } from "@/lib/mcr/api";
 // import { ReportSummary } from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
+
 import React from "react";
 
 function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
@@ -87,6 +89,12 @@ function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
       <>
         <RequestSample className="rounded-xl border border-gray-4 bg-white p-6" />
       </>
+    );
+  }
+
+  if(["toc", "request-sample"].includes(tab)) {
+    return (
+      <ErrorPage />
     );
   }
 }
