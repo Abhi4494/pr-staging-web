@@ -185,7 +185,7 @@ function CountryInputV2(props: Props) {
         {isDropdownOpen && (
           <div
             ref={dropdownRef}
-            className={`z-1 absolute bg-white country-dropdown w-full overflow-y-auto min-h-20 max-h-60 translate-y-1`}
+            className={`z-1 absolute bg-white text-black country-dropdown w-full overflow-y-auto min-h-20 max-h-60 translate-y-1`}
           >
             {/* Country List */}
             <ul className="bg-white divide-y divide-gray-4">
