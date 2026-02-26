@@ -166,11 +166,11 @@ const steps = [
 
 const CostModel = () => {
   const apiBody = {
-    slug: "cost-model",
+    slug: "should-cost-model",
   };
 
-  const defaultH1Text = "Digital Cost Models";
-  const defaultBreadCrumb = "Cost Model";
+  const defaultH1Text = "Should Cost Model";
+  const defaultBreadCrumb = "Should Cost Model";
 
   const { h1Text, breadCrumb } = useStaticPageData(
     apiBody,
