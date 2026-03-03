@@ -199,16 +199,17 @@ function PR_Header(props: Props) {
             </div>
 
             {/* <!-- Logo --> */}
-            <div className="logo mob-md:scale-80">
-              <Link href="/">
+            <div className="logo">
+              <Link href="/" className="block w-full h-full">
                 <Image
                   // src="/PR-Logo.svg"
-                  src="/pr-logo.webp"
-                  width={123}
-                  height={43}
+                  // src="/pr-logo.webp"
+                  src="/pr_claight_logo.webp"
+                  width={214}
+                  height={38}
                   alt="Procurement Resource Logo"
                   priority={true}
-                  className="pr-logo"
+                  className="w-full h-full object-contain"
                 />
               </Link>
             </div>

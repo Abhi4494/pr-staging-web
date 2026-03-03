@@ -102,7 +102,8 @@ export default async function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/pr-logo.webp"
+          // href="/pr-logo.webp"
+          href="/pr_claight_logo.webp"
           type="image/webp"
           fetchPriority="high"
         />
