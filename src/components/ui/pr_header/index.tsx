@@ -209,7 +209,7 @@ function PR_Header(props: Props) {
                   height={38}
                   alt="Procurement Resource Logo"
                   priority={true}
-                  className="w-full h-full object-contain"
+                  className="w-[85%] h-full object-contain"
                 />
               </Link>
             </div>
