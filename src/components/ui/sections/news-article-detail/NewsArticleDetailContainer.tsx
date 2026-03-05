@@ -45,7 +45,10 @@ function NewsArticleDetailContainer(props: Props) {
         <div>
           <div className="relative bg-gray-1">
             <Banner />
-            <div className="stn-pad-x w-full relative z-11 mob-lg:mt-[25px]">
+            <div className="stn-pad-x w-full relative z-11 max-md:mt-[25px]">
+              <h2 className="text-black-1 text-xl md:text-2xl md:text-white mb-4 font-medium xl:pr-4">
+                {props.Title}
+              </h2>
               <section className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full ">
                 <div className="col-span-full xl:col-span-8 lg:col-span-8 space-y-4 w-full shadow-[0px_8px_24px_rgba(149,157,165,0.2)] rounded bg-white p-3">
                   <div className="position relative overflow-hidden">
@@ -86,9 +89,9 @@ function NewsArticleDetailContainer(props: Props) {
                     </div>
                   </div>
                   <div className="article-description">
-                    <h2 className="text-black-1 text-xl md:text-2xl mb-4 font-medium xl:pr-4">
+                    {/* <h2 className="text-black-1 text-xl md:text-2xl mb-4 font-medium xl:pr-4">
                       {props.Title}
-                    </h2>
+                    </h2> */}
                     <div
                       className="space-y-4 [&>p]:text-black-2 [&>strong]:font-medium [&>a]:text-blue-1"
                       dangerouslySetInnerHTML={{

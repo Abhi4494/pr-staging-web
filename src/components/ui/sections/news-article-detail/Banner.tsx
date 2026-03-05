@@ -6,7 +6,7 @@ const Banner = () => {
   const { BreadCrumb: breadCrumb } = useNewsArticleProps();
 
   return (
-    <div className="h-auto xl:h-54 lg:h-50 md:h-60">
+    <div className="h-auto xl:h-54 lg:h-50 md:h-45">
       <section className="news-banner-main bg-top-center bg-cover bg-no-repeat stn-pad-x py-[25px] md:py-[40px] space-y-4 text-white md:min-h-[412px] md:absolute w-full">
         <div>
           <div className="mx-auto flex flex-col md:flex-row justify-between items-center">
