@@ -1,21 +1,8 @@
-"use client";
-
-import CustomPagination from "@/components/ui/common/CustomPagination";
-// import Error1 from "@/components/ui/common/error/Error1";
-// import Loader1 from "@/components/ui/common/loader/Loader1";
-import CustomLoader from "@/components/ui/common/loader/LoaderV5";
-import BlogListingBanner from "@/components/ui/sections/blog-listings/Banner";
-import LatestBlogCarousel from "@/components/ui/sections/blog-listings/BlogCarousel";
-import BlogList from "@/components/ui/sections/blog-listings/BlogList";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
+import { cache } from "react";
 import { fetchBlogsList } from "@/lib/blog-listings/api";
-import {
-  convertDataToBlogList,
-  isArrayValidAndNotEmpty,
-} from "@/utils/helpers";
-import React, { useState } from "react";
-
-// const blogList = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+import { fetchSeoData } from "@/lib/seo-data/api";
+import { convertDataToBlogList, seoImage, seoImageObj } from "@/utils/helpers";
+import BlogListClient from "@/components/ui/sections/blog-listings/BlogListClient";
 
 export type BlogContent = {
   id: number;
@@ -27,131 +14,83 @@ export type BlogContent = {
   categoryName?: string;
 };
 
-const DEFAULT_PAGE_SIZE = 9;
+export const revalidate = 300; // ISR: revalidate every 5 minutes
 
-function BlogListing() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [totalPages, setTotalPages] = useState<number>(0);
-  const [blogList, setBlogList] = useState<BlogContent[]>([]);
-  const [isLoading, setIsloading] = useState(true);
-  const [latestBlogs, setLatestBlogs] = useState<BlogContent[]>([]);
-  const [isCarouselLoading, setIsCarouselLoading] = useState(true);
-  const blogsListRef = React.useRef<HTMLDivElement | null>(null);
+// Cached so generateMetadata + page component share one API call
+const getCachedSeoData = cache(async () => {
+  return fetchSeoData({ slug: "blogs" });
+});
 
-  function handleSearchChange(value: string) {
-    setSearchTerm(value);
-  }
+export async function generateMetadata() {
+  const response = await getCachedSeoData();
 
-  function handlePageChange(newPage: number) {
-    setPage(newPage);
-  }
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
 
-  function handlePageSizeChange(newSize: number) {
-    setPageSize(newSize);
-  }
+  const seoData = response.data;
 
-  React.useEffect(() => {
-    setIsloading(true);
-    fetchBlogsList({
-      page,
-      limit: pageSize,
-      search_text: searchTerm,
-    }).then((res) => {
-      // setError("");
-      if (res.statusCode === 200) {
-        const { data, totalPages } = res;
-        const convertedData = convertDataToBlogList(data);
-        setIsloading(false);
-        setBlogList(convertedData);
-        setTotalPages(totalPages);
-      } else {
-        setIsloading(false);
-        setTotalPages(0);
-        setBlogList([]);
-      }
-    });
-  }, [page, pageSize, searchTerm]);
+  if (seoData === undefined) return;
 
-  React.useEffect(() => {
-    setIsCarouselLoading(true);
-    fetchBlogsList({
-      page: 1,
-      limit: 3,
-      search_text: "",
-    }).then((res) => {
-      // setError("");
-      if (res.statusCode === 200) {
-        const { data } = res;
-        const convertedData = convertDataToBlogList(data);
-        setIsCarouselLoading(false);
-        setLatestBlogs(convertedData);
-      } else {
-        setIsCarouselLoading(false);
-        setBlogList([]);
-      }
-    });
-  }, []);
-
-  const apiBody = {
-    slug: "blogs",
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
   };
-
-  const defaultH1Text = "Blogs";
-  const defaultBreadCrumb = "Blogs";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
-
-  return (
-    <>
-      <div>
-        <BlogListingBanner
-          blogsListRef={blogsListRef}
-          h1Text={h1Text || defaultH1Text}
-          breadCrumb={breadCrumb || defaultBreadCrumb}
-          searchTerm={searchTerm}
-          handleSearchChange={handleSearchChange}
-        />
-
-        {!isCarouselLoading && isArrayValidAndNotEmpty(latestBlogs) && (
-          <LatestBlogCarousel blogs={latestBlogs} />
-        )}
-
-        {!isLoading ? (
-          <BlogList
-            blogsListRef={blogsListRef}
-            blogList={blogList}
-            page={page}
-            pageSize={pageSize}
-            totalPages={totalPages}
-            handlePageChange={handlePageChange}
-            handlePageSizeChange={handlePageSizeChange}
-          />
-        ) : (
-          <div className="h-[60vh] flex items-center justify-center">
-            <CustomLoader />
-          </div>
-        )}
-        {totalPages !== 0 && (
-          <div className="flex justify-center items-center py-4">
-            <CustomPagination
-              page={page || 1}
-              totalPages={totalPages || 1}
-              pageSize={pageSize || 6}
-              onPageChange={(newPage) => handlePageChange?.(newPage)}
-              onPageSizeChange={(newSize) => handlePageSizeChange?.(newSize)}
-              pageSizeOptions={[6, 9, 15, 30]}
-            />
-          </div>
-        )}
-      </div>
-    </>
-  );
 }
 
-export default BlogListing;
+export default async function BlogListing() {
+  const [seoResponse, blogsResponse] = await Promise.allSettled([
+    getCachedSeoData(),
+    fetchBlogsList({ page: 1, limit: 3, search_text: "" }),
+  ]);
+
+  // Extract SEO h1 and breadcrumb
+  const seoData =
+    seoResponse.status === "fulfilled" &&
+    seoResponse.value?.statusCode === 200
+      ? seoResponse.value.data
+      : null;
+
+  const h1Text = seoData?.page_name || "Blogs";
+  const breadCrumb = seoData?.BreadCrumb || "Blogs";
+
+  // Extract carousel blogs
+  const blogsRes =
+    blogsResponse.status === "fulfilled" ? blogsResponse.value : null;
+  const latestBlogs: BlogContent[] =
+    blogsRes?.statusCode === 200 ? convertDataToBlogList(blogsRes.data) : [];
+
+  return (
+    <BlogListClient
+      latestBlogs={latestBlogs}
+      h1Text={h1Text}
+      breadCrumb={breadCrumb}
+    />
+  );
+}

@@ -35,7 +35,7 @@ function Blog(blogContent: BlogContent) {
             src={blogBgImage}
             width={500}
             height={500}
-            alt={"background image for related blog"}
+            alt={headline}
             className="w-full h-full object-cover rounded-t-lg"
           />
         </div>

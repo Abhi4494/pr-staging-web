@@ -1,3 +1,5 @@
+"use client";
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import ImageComp from "../../common/defaults/ImageComp";
 import Link from "next/link";
@@ -65,10 +67,11 @@ function LatestBlogCarousel(props: Props) {
                       src={blog.blogBgImage}
                       alt={blog.headline}
                       width={500}
-                      height={500}
+                      height={306}
                       className="rounded-md"
-                      defaultClassName="md:w-1/2 h-full relative"
-                      customImageClassName="md:min-h-[306px] object-left"
+                      defaultClassName="md:w-1/2 relative aspect-[16/9] md:aspect-auto md:h-[306px]"
+                      customImageClassName="object-left"
+                      {...(index === 0 && { priority: true })}
                     />
                     <div className="md:w-1/2 p-2 md:p-[25px] md:pt-0 flex flex-col gap-6 text-black-2">
                       <div className="flex gap-2 @max-2xs:flex-col">
