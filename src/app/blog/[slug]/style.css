@@ -38,3 +38,17 @@
   list-style-type: decimal;
   padding-left: 16px;
 }
+
+.blog-content h2 {
+  background-color: var(--gray-4);
+  padding: 8px;
+  color: var(--purple-1);
+  @media (min-width: 768px) {
+    font-size: 24px;
+  }
+}
+.blog-content h3 {
+  background-color: var(--gray-4);
+  padding: 8px;
+  color: var(--purple-1);
+}

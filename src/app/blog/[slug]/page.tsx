@@ -240,6 +240,10 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
           h1Text={blogDetail?.BlogTitle}
         />
         <div className="stn-pad-x w-full relative z-11 mob-lg:mt-[25px]">
+          <h2 className="text-lg md:text-2xl max-md:mt-6 mb-4 md:text-white font-semibold capitalize">
+          {/* The Impact of Efficient Market Research on Business Growth */}
+          {blogDetail?.BlogTitle}
+        </h2>
           <section className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
             <div className="col-span-full xl:col-span-8 lg:col-span-8 space-y-4 w-full h-max">
               {/* OPTIMIZATION 4: Priority loading for hero image */}

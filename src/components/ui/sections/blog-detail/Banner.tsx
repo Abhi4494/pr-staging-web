@@ -6,7 +6,7 @@ type Props = {
   h1Text?: string;
 };
 
-function BlogDetailBanner({ image, breadcrumb = "", h1Text = "" }: Props) {
+function BlogDetailBanner({ image, breadcrumb = "" }: Props) {
   const breadcrumbs = [
     { name: "Home", href: "/", isCurrent: false },
     { name: "Blogs", href: "/blogs", isCurrent: false },
@@ -14,7 +14,7 @@ function BlogDetailBanner({ image, breadcrumb = "", h1Text = "" }: Props) {
   ];
 
   return (
-    <div className="h-auto xl:h-54 lg:h-50 md:h-56">
+    <div className="h-auto xl:h-42 lg:h-36 md:h-36">
       <Banner
         sectionClassName={`${
           !image && "pr-gradient-1"
@@ -28,13 +28,14 @@ function BlogDetailBanner({ image, breadcrumb = "", h1Text = "" }: Props) {
         headClassName="mb-0"
         breadcrumbsList={breadcrumbs}
       >
-        <h2 className="text-lg md:text-2xl mt-5 md:mt-13 mb-6 font-semibold capitalize">
-          {/* The Impact of Efficient Market Research on Business Growth */}
+        {/*<h2 className="text-lg md:text-2xl mt-5 md:mt-13 mb-6 font-semibold capitalize">
+          //  The Impact of Efficient Market Research on Business Growth 
           {h1Text}
-        </h2>
+        </h2>*/}
       </Banner>
     </div>
   );
 }
 
 export default BlogDetailBanner;
+// h-auto xl:h-54 lg:h-50 md:h-56 old classes
