@@ -6,6 +6,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import Image from "next/image";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -59,7 +60,15 @@ const Banner = (props: Props) => {
 
   return (
     <div className={`xl:h-88 lg:h-84 md:h-82`}>
-      <section className="w-full md:absolute news-banner-main bg-top-center bg-cover bg-no-repeat md:min-h-[400px] lg:min-h-[412px] xl:min-h-[500px] stn-pad-x py-[25px] md:py-[50px] space-y text-white">
+      <section className="w-full md:absolute relative overflow-hidden md:min-h-[400px] lg:min-h-[412px] xl:min-h-[500px] stn-pad-x py-[25px] md:py-[50px] space-y text-white">
+        <Image
+          src="/news-article/main.webp"
+          alt="News and Articles Banner"
+          fill
+          priority
+          className="object-cover object-top-left -z-10"
+          sizes="100vw"
+        />
         <div className=" mb-4">
           <div className="flex  flex-col md:flex-row justify-between items-center">
             <h1 className="stn-h1">{h1Text || "News and Articles"}</h1>
