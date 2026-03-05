@@ -806,7 +806,7 @@
 .price-trend-analytic-description .table-container + p {
   @apply mb-4!;
 }
-.price-trend-analytic-description .table-container + p strong{
+.price-trend-analytic-description .table-container + p strong {
   @apply font-["Inter",sans-serif] text-black-1 text-base;
 }
 
@@ -1069,22 +1069,22 @@
 .pcr-product-overview {
   @apply space-y-4;
 }
-.pcr-product-overview ul{
+.pcr-product-overview ul {
   @apply list-disc pl-4;
 }
-.pcr-product-overview h2{
+.pcr-product-overview h2 {
   @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[41px] md:text-[30px] text-[25px];
 }
-.pcr-product-overview h2 strong{
+.pcr-product-overview h2 strong {
   @apply font-medium;
 }
-.pcr-product-overview h3 strong{
+.pcr-product-overview h3 strong {
   @apply font-medium leading-normal;
 }
-.pcr-product-overview h3{
+.pcr-product-overview h3 {
   @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[38px] md:text-[25px] text-[18px];
 }
-.pcr-product-overview h3{
+.pcr-product-overview h3 {
   @apply font-medium;
 }
 
@@ -1104,6 +1104,22 @@
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.article-description h1,
+.article-description h2,
+.article-description h3,
+.article-description h4,
+.article-description h5,
+.article-description h6 {
+  font-weight: 500;
+  font-size: 18px;
+}
+.article-description h2 {
+  @apply text-purple-1 bg-gray-4 p-2 md:text-2xl;
+}
+.article-description h3 {
+  @apply text-purple-1 bg-gray-4 p-2;
 }
 
 .article-description a {
@@ -1233,6 +1249,6 @@
   -webkit-text-fill-color: transparent;
 }
 
-.btn-highlight{
+.btn-highlight {
   @apply text-white rounded-full border-none bg-gradient-to-r from-[#4908D9] to-[#FF6A2E];
 }
