@@ -106,14 +106,14 @@ function NewsArticleDetailContainer(props: Props) {
                     { <RecentArticles />}
                     {props.tags && props.tags.length !== 0 && <Tags />}
                     <FeaturesList />
-                    <ContactUs title={props.Title}/>
+                    <ContactUs title={props.Title} type="article" />
                   </div>
                 </div>
               </section>
               {false && (
                 <section className="mt-[25px] md:mt-[50px] grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FeaturesList />
-                  <ContactUs title={props.Title} />
+                  <ContactUs title={props.Title} type="article" />
                 </section>
               )}
             </div>

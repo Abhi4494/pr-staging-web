@@ -159,7 +159,7 @@ function ReportSample({ className }: Props) {
         additionalData={{
           formId: "pcr-report-request-sample-form",
           fw: true,
-          queryType: "PCR Report Request Sample",
+          queryType: "Request Sample - Production Cost Report",
           hiddenField: true,
           resourceName: report?.name || "",
           resourceCategory: "PCR Report",

@@ -176,7 +176,7 @@ function PCRProductRequestSample({ className }: Props) {
             additionalData={{
               formId: "pcr-product-request-sample-form",
               fw: true,
-              queryType: "PCR Product Request Sample",
+              queryType: "Request Sample - Product",
               hiddenField: true,
               resourceName: (productDetails.name as string) || "",
               resourceCategory: "Product",

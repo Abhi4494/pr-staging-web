@@ -10,6 +10,7 @@ type Props = {
   xs?: number;
   emailClassName?: string;
   title?:string;
+  type?: string;
 };
 
 const CONTACT_US_STYLE = {
@@ -27,7 +28,7 @@ const defaultInputStyle = {
 };
 
 function ContactUs(props: Props) {
-  const { emailClassName, xs, title="" } = props;
+  const { emailClassName, xs, title="", type="blog" } = props;
   if (false) console.log(emailClassName);
 
   const fields = [
@@ -181,9 +182,9 @@ function ContactUs(props: Props) {
         <FormProviderV2
           fields={fields}
           additionalData={{
-            formId: "contact-us-form",
+            formId: `${type}-contact-us-form`,
             fw: true,
-            queryType: "Contact Us",
+            queryType: `Contact Us - ${type}`,
             title: title,
           }}
           buttonText="Send Message"
