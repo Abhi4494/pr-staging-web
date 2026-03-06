@@ -174,6 +174,9 @@ function PCRProductRequestSample({ className }: Props) {
           <FormProviderV2
             fields={fields}
             additionalData={{
+              formId: "pcr-product-request-sample-form",
+              fw: true,
+              queryType: "PCR Product Request Sample",
               hiddenField: true,
               resourceName: (productDetails.name as string) || "",
               resourceCategory: "Product",

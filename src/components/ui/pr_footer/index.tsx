@@ -292,7 +292,7 @@ function PR_Footer(props: Props) {
       </div>
       <div className="footer-copyright">
         <div className="">
-          Copyright © 2025 Procurement Resource. All rights reserved.
+          Copyright © {new Date().getFullYear()} Procurement Resource. All rights reserved.
         </div>
         <ul className="flex gap-3">
           <li>

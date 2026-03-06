@@ -166,8 +166,8 @@ function InquiryBeforeBuying(props: Props) {
   // ========================================
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      const { name, value } = e.target;
-      setFormData((prev) => ({ ...prev, [name]: value }));
+      const key = e.target.dataset?.field || e.target.name;
+      setFormData((prev) => ({ ...prev, [key]: e.target.value }));
     },
     [],
   );
@@ -278,6 +278,8 @@ function InquiryBeforeBuying(props: Props) {
         </p>
 
         <form
+          id={`inquiry-before-buying-${~resourceCategory ? resourceCategory.split(" ").join("-").toLowerCase() : ""}-form-v1`}
+          data-fw-form="true"
           className="w-full grid md:grid-cols-2 gap-7"
           onSubmit={handleSubmit}
         >
@@ -450,7 +452,8 @@ function InquiryBeforeBuying(props: Props) {
             </label>
             <textarea
               id="request"
-              name="SpecificRequest"
+              name={InputFields.message.name}
+              data-field="SpecificRequest"
               rows={3}
               required
               placeholder={InputFields.message.placeholder}
@@ -512,6 +515,12 @@ function InquiryBeforeBuying(props: Props) {
             id="cf_lead_source"
             name="cf_lead_source"
             value="PR"
+          ></input>
+          <input
+            type="hidden"
+            id="cf_query_type"
+            name="cf_query_type"
+            value={"Inquiry Before Buying - " + (resourceCategory || "")}
           ></input>
           {!!resourceName && (
             <input
