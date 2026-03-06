@@ -130,7 +130,7 @@ function ContactForm() {
       placeholder: InputFields.message.placeholder,
       value: "",
       required: true,
-      row:2,
+      row: 2,
       style: {
         containerClass: "col-span-full",
         inputClass:
@@ -155,6 +155,11 @@ function ContactForm() {
     <>
       <FormProviderV2
         fields={fields}
+        additionalData={{
+          formId: "contact-us-form",
+          fw: true,
+          queryType: "Contact Us",
+        }}
         buttonText="Send Message"
         apiEndpoint="/api/submit" // Update with your actual API endpoint
         onSubmit={handleFormSubmit}

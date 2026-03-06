@@ -174,6 +174,16 @@ const FormV2: React.FC = (props: Props) => {
                 value={additionalData?.resourceCategory as string}
               />
             )}
+            {(additionalData?.title as string) && (
+              <input
+                type="hidden"
+                name={
+                  (additionalData?.cf_title as string) || "cf_title"
+                }
+                id={(additionalData?.cf_title as string) || "cf_title"}
+                value={additionalData?.title as string}
+              />
+            )}
           </div>
           {displayApiErrors && (
             <div className={`text-red-500 text-sm ${submitErrorClass}`}>

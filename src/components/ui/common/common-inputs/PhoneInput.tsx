@@ -15,7 +15,7 @@ interface Props {
   placeholder: string;
   searchPlaceholder?: string;
   onChange: (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => void;
   required: boolean;
   showSelectedCountryFlag: boolean;
@@ -44,7 +44,7 @@ function CommonPhoneInput(props: Props) {
     value = "",
     onChange,
     required = true,
-    showSelectedCountryFlag = false,
+    // showSelectedCountryFlag = false,
     validationError = "",
     containerClassName = "",
     phoneInputContainerClassName = "",
@@ -55,7 +55,7 @@ function CommonPhoneInput(props: Props) {
     selectedCountryCode,
     setSelectedCountryCode,
     allCountryData,
-    selectedCountryData,
+    // selectedCountryData,
     setSelectedCountryData,
   } = props;
 
@@ -89,7 +89,7 @@ function CommonPhoneInput(props: Props) {
     (country) =>
       country.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       country.dialCode.includes(searchQuery) ||
-      country.dialCodePlus.includes(searchQuery)
+      country.dialCodePlus.includes(searchQuery),
   );
   return (
     <>
@@ -109,7 +109,7 @@ function CommonPhoneInput(props: Props) {
               onClick={toggleDropdown}
               className="flex items-center gap-1 cursor-pointer"
             >
-              <ImageComp
+              {/* <ImageComp
                 src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${selectedCountryData?.iso2.toLowerCase()}.svg`}
                 alt={selectedCountryData?.name || ""}
                 style={{
@@ -120,7 +120,7 @@ function CommonPhoneInput(props: Props) {
                 customClassName={`w-5 ${
                   showSelectedCountryFlag ? "" : "hidden"
                 }`}
-              />
+              /> */}
               <span className="chevron-down w-5">
                 {isDropdownOpen ? (
                   <ChevronUp className="w-full w-5 text-black" />

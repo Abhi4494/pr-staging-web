@@ -161,6 +161,9 @@ function RequestSample({ className }: Props) {
       <FormProviderV2
         fields={fields}
         additionalData={{
+          formId: "mcr-report-request-sample-form",
+          fw: true,
+          queryType: "MCR Report Request Sample",
           hiddenField: true,
           resourceName: context?.reportName || "",
           resourceCategory: "Manufacturing Report",

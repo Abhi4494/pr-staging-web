@@ -291,7 +291,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
               <div className="sticky top-0 space-y-4">
                 <RelatedBlogs relatedBlogs={sideRelatedBlogs} />
                 {tags && tags.length !== 0 && <Tags tags={tags} />}
-                <ContactUs />
+                <ContactUs title={blogDetail.BlogTitle} />
               </div>
             </div>
           </section>

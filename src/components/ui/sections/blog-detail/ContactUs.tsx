@@ -9,6 +9,7 @@ import { InputFields } from "@/data/Inputs";
 type Props = {
   xs?: number;
   emailClassName?: string;
+  title?:string;
 };
 
 const CONTACT_US_STYLE = {
@@ -26,7 +27,7 @@ const defaultInputStyle = {
 };
 
 function ContactUs(props: Props) {
-  const { emailClassName, xs } = props;
+  const { emailClassName, xs, title="" } = props;
   if (false) console.log(emailClassName);
 
   const fields = [
@@ -166,8 +167,8 @@ function ContactUs(props: Props) {
 
   const handleFormSubmit = async (body: OBJECT) => {
     // await fetchQuickFormAPI("contact", body);
-        const newBody = objectToFormData(body);
-        await fetchFormDataAPI("contact", newBody);
+    const newBody = objectToFormData(body);
+    await fetchFormDataAPI("contact", newBody);
   };
 
   return (
@@ -179,6 +180,12 @@ function ContactUs(props: Props) {
         </div>
         <FormProviderV2
           fields={fields}
+          additionalData={{
+            formId: "contact-us-form",
+            fw: true,
+            queryType: "Contact Us",
+            title: title,
+          }}
           buttonText="Send Message"
           apiEndpoint="/api/submit" // Update with your actual API endpoint
           onSubmit={handleFormSubmit}

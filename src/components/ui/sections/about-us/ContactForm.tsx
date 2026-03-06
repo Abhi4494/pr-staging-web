@@ -130,7 +130,7 @@ function ContactForm() {
       placeholder: InputFields.message.placeholder,
       value: "",
       required: true,
-      row:2,
+      row: 2,
       style: {
         containerClass: "col-span-full",
         inputClass:
@@ -153,7 +153,7 @@ function ContactForm() {
       parentClass: "captcha-contact-us",
       style: {
         inputClass: `border-0`,
-        containerClass:"col-span-full",
+        containerClass: "col-span-full",
       },
     },
   ];
@@ -163,8 +163,8 @@ function ContactForm() {
     // cout(body, "Submitting form with body:");
     //   body[`ReportId`] = String(report?.id ?? 0);
     // await fetchQuickFormAPI("contact", body);
-        const newBody = objectToFormData(body);
-        await fetchFormDataAPI("contact", newBody);
+    const newBody = objectToFormData(body);
+    await fetchFormDataAPI("contact", newBody);
     // return response;
   };
 
@@ -172,12 +172,18 @@ function ContactForm() {
     <>
       <FormProviderV2
         fields={fields}
+        additionalData={{
+          formId: "contact-us-form",
+          fw: true,
+          queryType: "Contact Us",
+        }}
         buttonText="Send Message"
         apiEndpoint="/api/submit" // Update with your actual API endpoint
         onSubmit={handleFormSubmit}
         isCountryDataNeeded={true} // Indicate that this field is a phone input
         style={{
-          defaultGridClass:"grid grid-cols-1 @lg:grid-cols-2 gap-4 md:max-lg:space-y-4",
+          defaultGridClass:
+            "grid grid-cols-1 @lg:grid-cols-2 gap-4 md:max-lg:space-y-4",
           gridCols: 2, // Single column for mobile, can be changed dynamically
           gap: 4, // Gap between fields
           SubmitbuttonClass:

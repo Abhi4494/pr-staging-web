@@ -188,6 +188,9 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
           <FormProviderV2
             fields={fields}
             additionalData={{
+              formId: "price-trend-product-form",
+              fw: true,
+              queryType: "Price Trend Product",
               hiddenField: true,
               resourceName: productName || "",
               resourceCategory: "Price Trend Product",

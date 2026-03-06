@@ -42,7 +42,7 @@ function PurchaseForm(props: Props) {
     selectedCountryCode,
     setSelectedCountryCode,
     allCountryData,
-    selectedCountryData,
+    // selectedCountryData,
     setSelectedCountryData,
     captcha,
     setCaptcha,
@@ -264,12 +264,12 @@ function PurchaseForm(props: Props) {
               onClick={toggleDropdown}
               className="flex items-center gap-1 px-4 py-2 border rounded-md bg-gray-1 border-gray-4 cursor-pointer"
             >
-              <ImageComp
+              {/* <ImageComp
                 src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${selectedCountryData?.iso2.toLowerCase()}.svg`}
                 alt={selectedCountryData?.name || ""}
                 style={{ width: "40px", height: "15px", marginRight: "8px" }}
                 customClassName="w-5"
-              />
+              /> */}
               <span className="chevron-down w-5">
                 {isDropdownOpen ? (
                   <ChevronUp className="w-full w-5 text-black" />

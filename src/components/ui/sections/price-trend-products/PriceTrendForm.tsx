@@ -130,7 +130,7 @@ function PriceTrenForm() {
       placeholder: InputFields.message.placeholder,
       value: "",
       required: true,
-      row:2,
+      row: 2,
       customValidator: (value: string) =>
         value.trim() === "" ? "Message is required" : null,
       style: {
@@ -175,6 +175,9 @@ function PriceTrenForm() {
       <FormProviderV2
         fields={fields}
         additionalData={{
+          formId: "price-trend-product-form",
+          fw: true,
+          queryType: "Price Trend Product",
           hiddenField: true,
           resourceName: productName || "",
           resourceCategory: "Price Trend Product",

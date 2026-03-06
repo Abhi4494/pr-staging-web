@@ -163,6 +163,11 @@ function SubscribeForm({ className }: Props) {
         <div className="p-4 md:p-6 bg-white border border-gray-4 rounded-xl">
           <FormProviderV2
             fields={fields}
+            additionalData={{
+              formId: "price-trend-product-form",
+              fw: true,
+              queryType: "Price Trend Product",
+            }}
             buttonText="Send Message"
             apiEndpoint="/api/submit" // Update with your actual API endpoint
             onSubmit={handleFormSubmit}

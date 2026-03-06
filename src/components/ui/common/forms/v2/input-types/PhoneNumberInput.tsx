@@ -102,11 +102,11 @@ const PhoneNumberInputV2: React.FC<Props> = ({
               }
             }}
           >
-            <ImageComp
+            {/* <ImageComp
               src={`https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/${selectedCountryData?.iso2.toLowerCase()}.svg`}
               alt={selectedCountryData?.name || ""}
               style={{ width: "40px", height: "15px", marginRight: "8px" }}
-            />
+            /> */}
             <span className="chevron-down">
               {isDropdownOpen ? (
                 // <Icon name={"dropdownUp"} />

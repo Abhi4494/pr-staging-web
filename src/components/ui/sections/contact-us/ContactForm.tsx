@@ -185,6 +185,11 @@ function ContactForm() {
     <>
       <FormProviderV2
         fields={fields}
+        additionalData={{
+          formId: "contact-us-form",
+          fw: true,
+          queryType: "Contact Us",
+        }}
         buttonText="Send Message"
         apiEndpoint="/api/submit" // Update with your actual API endpoint
         onSubmit={handleFormSubmit}
