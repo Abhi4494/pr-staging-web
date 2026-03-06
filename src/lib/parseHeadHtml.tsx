@@ -15,15 +15,35 @@ export function parseHeadHTML(html: string = "") {
     const hasExternalSrc = !!attrs.src;
 
     if (hasExternalSrc) {
-      // External scripts: add defer so they don't block parsing
+      // OLD: just added defer — script still executes at DOMContentLoaded during hydration
+      // deferredScriptTags.push(
+      //   <script key={`dyn-script-${index++}`} {...attrs} defer
+      //     dangerouslySetInnerHTML={scriptInner ? { __html: scriptInner } : undefined}
+      //   />,
+      // );
+
+      // NEW: load external scripts (e.g. Freshworks) after load+3s delay, same as inline
+      const src = attrs.src;
+      const loadExternalScript = `
+(function() {
+  function loadScript() {
+    var s = document.createElement('script');
+    s.src = '${src}';
+    ${Object.entries(attrs).filter(([k]) => k !== 'src' && k !== 'type').map(([k, v]) => `s.setAttribute('${k}', '${v}');`).join('\n    ')}
+    document.head.appendChild(s);
+  }
+  if (document.readyState === 'complete') {
+    setTimeout(loadScript, 3000);
+  } else {
+    window.addEventListener('load', function() {
+      setTimeout(loadScript, 3000);
+    }, { once: true });
+  }
+})();`;
       deferredScriptTags.push(
         <script
           key={`dyn-script-${index++}`}
-          {...attrs}
-          defer
-          dangerouslySetInnerHTML={
-            scriptInner ? { __html: scriptInner } : undefined
-          }
+          dangerouslySetInnerHTML={{ __html: loadExternalScript }}
         />,
       );
     } else if (scriptInner) {
@@ -34,21 +54,25 @@ export function parseHeadHTML(html: string = "") {
   function runScript() {
     ${scriptInner}
   }
+  // OLD: timeout:3000 forced scripts to run at 3s — right during peak hydration TBT window
+  // if (document.readyState === 'complete') {
+  //   if (typeof requestIdleCallback !== 'undefined') {
+  //     requestIdleCallback(runScript, { timeout: 3000 });
+  //   } else { setTimeout(runScript, 1); }
+  // } else {
+  //   window.addEventListener('load', function() {
+  //     if (typeof requestIdleCallback !== 'undefined') {
+  //       requestIdleCallback(runScript, { timeout: 3000 });
+  //     } else { setTimeout(runScript, 1); }
+  //   }, { once: true });
+  // }
+
+  // NEW: wait for load event, then delay 3s to avoid hydration long tasks
   if (document.readyState === 'complete') {
-    // Page already loaded - use requestIdleCallback or setTimeout fallback
-    if (typeof requestIdleCallback !== 'undefined') {
-      requestIdleCallback(runScript, { timeout: 3000 });
-    } else {
-      setTimeout(runScript, 1);
-    }
+    setTimeout(runScript, 3000);
   } else {
-    // Wait for load, then defer to idle
     window.addEventListener('load', function() {
-      if (typeof requestIdleCallback !== 'undefined') {
-        requestIdleCallback(runScript, { timeout: 3000 });
-      } else {
-        setTimeout(runScript, 1);
-      }
+      setTimeout(runScript, 3000);
     }, { once: true });
   }
 })();`;

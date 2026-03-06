@@ -33,7 +33,8 @@ export function LazySection({
   rootMargin = "200px",
   minHeight = "300px",
   className = "",
-  timeoutFallback = 1000,
+  // timeoutFallback = 1000, // OLD: 1s forced all lazy sections to render during peak hydration, causing ~2s of long tasks
+  timeoutFallback = 10000, // NEW: 10s — lets IntersectionObserver handle it; only fires as a safety net
 }: LazySectionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
