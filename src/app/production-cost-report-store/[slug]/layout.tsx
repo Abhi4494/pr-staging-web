@@ -6,6 +6,10 @@ import { pageNotFound, seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 // import Head from "next/head";
 import React, { cache } from "react";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { generatePCRReportSchema } from "@/lib/seo-data/pcrReportSchema";
+import { generatePCRProductSchema } from "@/lib/seo-data/pcrProductSchema";
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
@@ -96,8 +100,37 @@ export default async function Layout({
 
   if (!resp) notFound();
 
+  const typedResp = resp as Record<string, unknown>;
+  const seoData = typedResp.seoData as SeoMetaDeta | undefined;
+  const productName = (typedResp.name as string) || slug;
+
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const pageUrl = `${baseUrl}/production-cost-report-store/${slug}`;
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Production Cost Report Store", url: "production-cost-report-store" },
+    { name: seoData?.BreadCrumb || productName, url: `${slug}` },
+  ]);
+
+  const reportSchema = generatePCRReportSchema({
+    name: seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
+    description: seoData?.MetaDescription || "",
+    url: pageUrl,
+    productName,
+  });
+
+  const productSchema = generatePCRProductSchema({
+    name: seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
+    description: seoData?.MetaDescription || "",
+    url: pageUrl,
+    slug,
+    category: typedResp.Category as string | string[] | undefined,
+  });
+
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", "@graph": [breadcrumbSchema, reportSchema, productSchema] }} />
       <LayoutPropsProvider
         value={{ productDetails: resp as Record<string, unknown> }}
       >

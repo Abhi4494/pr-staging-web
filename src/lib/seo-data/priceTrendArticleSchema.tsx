@@ -1,0 +1,26 @@
+import { SEO, seoLogo } from "@/data/seoConstants";
+
+export function generatePriceTrendArticleSchema(article: Record<string, string>) {
+  return {
+    "@type": "Article",
+    headline: article.headline,
+    description: article.description,
+    url: article.url || SEO.BASE_URL,
+    image: article.image || seoLogo(),
+    datePublished: article.datePublished,
+    dateModified: article.dateModified,
+    author: {
+      "@type": "Organization",
+      name: SEO.ORG_NAME,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SEO.ORG_NAME,
+      url: SEO.BASE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: seoLogo(),
+      },
+    },
+  };
+}

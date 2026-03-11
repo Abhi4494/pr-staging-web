@@ -10,6 +10,10 @@ import React from "react";
 import ReportOverview from "@/components/ui/sections/report-sample/ReportOverview";
 import { notFound } from "next/navigation";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { generateCostAnalysisReportSchema } from "@/lib/seo-data/costAnalysisReportSchema";
+import { generateCostAnalysisProductSchema } from "@/lib/seo-data/costAnalysisProductSchema";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -71,7 +75,6 @@ export default async function Layout({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const productName = "1,1-Difluoroethane";
 
   const body = { url: slug };
 
@@ -117,8 +120,55 @@ export default async function Layout({
     notFound();
   }
 
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const pageUrl = `${baseUrl}/cost-analysis/${slug}`;
+  const productName = (reportDetail.name as string) || slug;
+  const country =
+    (reportDetail.country as Record<string, string>)?.CountryName || "";
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Cost Analysis", url: "cost-analysis" },
+    {
+      name: seoData?.BreadCrumb || (reportDetail.breadcrumb as string) || slug,
+      url: `${slug}`,
+    },
+  ]);
+
+  const reportSchema = generateCostAnalysisReportSchema({
+    name: seoData?.MetaTitle || productName,
+    description:
+      seoData?.MetaDescription ||
+      (reportDetail.shortDescription as string) ||
+      "",
+    url: pageUrl,
+    productName,
+    location: country,
+  });
+
+  const productSchema = generateCostAnalysisProductSchema({
+    name: seoData?.MetaTitle || productName,
+    description:
+      seoData?.MetaDescription ||
+      (reportDetail.shortDescription as string) ||
+      "",
+    url: pageUrl,
+    price:
+      Array.isArray(pricingDetails) && pricingDetails[0]?.ClusterPrice
+        ? String(pricingDetails[0].ClusterPrice)
+        : "",
+    category: (reportDetail.category as Record<string, string>)
+      .CategoryName as string,
+  });
+
   return (
     <>
+      <JsonLdHead
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [breadcrumbSchema, reportSchema, productSchema],
+        }}
+      />
       <div className="space-y-[50px] bg-gray-1 mb-[50px]">
         <Banner reportDetail={reportDetail} pricingDetails={pricingDetails} />
         <ReportOverview

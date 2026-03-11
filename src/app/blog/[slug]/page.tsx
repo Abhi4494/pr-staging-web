@@ -32,6 +32,9 @@ import {
 import { cache } from "react";
 import Link from "next/link";
 import SharePrintActions from "@/components/ui/common/ShareAndPrint";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { generateBlogArticleSchema } from "@/lib/seo-data/blogArticleSchema";
 
 // ========================================
 // OPTIMIZATION 1: ISR Caching
@@ -231,8 +234,27 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
 
   if (!blogDetail) notFound();
 
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const pageUrl = `${baseUrl}/blog/${slug}`;
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Blog", url: "blogs" },
+    { name: blogDetail.BreadCrumb || blogDetail.BlogTitle || slug, url: `${slug}` },
+  ]);
+
+  const blogArticleSchema = generateBlogArticleSchema({
+    headline: blogDetail.MetaTitle || blogDetail.BlogTitle,
+    description: blogDetail.MetaDescription || blogDetail.ShortDescription,
+    url: pageUrl,
+    image: blogDetail.BannerImage || blogDetail.CardImage || "",
+    datePublished: blogDetail.PublishedDate || "",
+    dateModified: blogDetail.PublishedDate || "",
+  });
+
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", "@graph": [breadcrumbSchema, blogArticleSchema] }} />
       <div className="relative">
         <BlogDetailBanner
           image={DUMMYBLOGDETAIL.bannerImage}

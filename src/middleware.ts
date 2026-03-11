@@ -29,7 +29,7 @@ export async function middleware(req: NextRequest) {
   // let normalizedUrl = href;
   const normalizedUrl = `${hostUrl}${pathname}${search}`;
   // Only normalize for production domains (not localhost)
-  if (true) {
+  if (false) {
     console.log("Normalized URL:", normalizedUrl);
     console.log("Original URL:", href);
     console.log("hostname URL:", hostname);

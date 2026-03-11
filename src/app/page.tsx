@@ -14,6 +14,8 @@ import {
   API_Price_Trend_List_TYPE,
 } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateOrganizationSchema } from "@/lib/seo-data/organizationSchema";
 
 // Revalidate the homepage every 5 minutes (300 seconds) for better performance
 export const revalidate = 300;
@@ -155,8 +157,11 @@ export default async function Home() {
     })),
   };
 
+  const organizationSchema = generateOrganizationSchema();
+
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...organizationSchema }} />
       {/* Above-the-fold - render immediately */}
       <HomePageBanner />
       <CommodityDashboard

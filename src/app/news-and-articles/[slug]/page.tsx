@@ -12,6 +12,9 @@ import {
 // import { loadIndustries } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { generateNewsArticleSchema } from "@/lib/seo-data/newsArticleSchema";
 
 const getArticleData = cache(async (slug: string) => {
   const body = { url: slug };
@@ -86,8 +89,27 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
 
   if (!article) notFound();
 
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const pageUrl = `${baseUrl}/news-and-articles/${slug}`;
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "News and Articles", url: "news-and-articles" },
+    { name: article.BreadCrumb || article.Title || slug, url: `${slug}` },
+  ]);
+
+  const newsArticleSchema = generateNewsArticleSchema({
+    headline: article.MetaTitle || article.Title,
+    description: article.MetaDescription || article.ShortDescription,
+    url: pageUrl,
+    image: article.BannerImage || article.CardImage || "",
+    datePublished: article.PublishedDate || "",
+    dateModified: article.PublishedDate || "",
+  });
+
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", "@graph": [breadcrumbSchema, newsArticleSchema] }} />
       <NewsArticleDetailContainer {...article} tags={tagsList} />
       {/* {validTag && <NewsArticleHashTagContainer slug={slug} tag={validTag} />} */}
     </>

@@ -12,6 +12,10 @@ import Image from "next/image";
 import ScrollToTop from "@/components/ui/common/defaults/ScrollToTop";
 import { notFound } from "next/navigation";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { generateReportSchema } from "@/lib/seo-data/reportSchema";
+import { generateProductSchema } from "@/lib/seo-data/productSchema";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -178,8 +182,37 @@ export default async function MCRReportDetailLayout({
     // reportSummarytableData,
   };
 
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const pageUrl = `${baseUrl}/reports/${slug}`;
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Reports", url: "reports" },
+    { name: breadCrumb || slug, url: `${slug}` },
+  ]);
+
+  const reportSchema = generateReportSchema({
+    name: data.MetaTitle || title,
+    description: data.MetaDescription || shortDescription,
+    url: pageUrl,
+    image: imageUrl,
+    datePublished: data.DatePublished || "",
+  });
+
+  const productSchema = generateProductSchema({
+    name: title,
+    description: data.MetaDescription || shortDescription,
+    url: pageUrl,
+  });
+
   return (
     <>
+      <JsonLdHead
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [breadcrumbSchema, reportSchema, productSchema],
+        }}
+      />
       <ScrollToTop slug={slug} />
       <MCRReportsContainer {...pageData} slug={slug}>
         {children}

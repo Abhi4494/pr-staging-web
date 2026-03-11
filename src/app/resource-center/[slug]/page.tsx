@@ -12,6 +12,11 @@ import { containsString, seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import React from "react";
 import { cache } from "react";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { generatePriceTrendProductSchema } from "@/lib/seo-data/priceTrendProductSchema";
+import { generatePriceTrendArticleSchema } from "@/lib/seo-data/priceTrendArticleSchema";
+import { generatePriceTrendDatasetSchema } from "@/lib/seo-data/priceTrendDatasetSchema";
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
@@ -175,8 +180,66 @@ const PriceTrendProducts = async ({
       ? counterValuesResp.data
       : {};
 
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const pageUrl = `${baseUrl}/resource-center/${slug}`;
+  const productName = name || slug;
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Resource Center", url: "resource-center" },
+    { name: seoData?.BreadCrumb || productName, url: `${slug}` },
+  ]);
+
+  const categoryName = (category as Record<string, string>)?.CategoryName || "";
+
+  const regions: string[] = Array.isArray(
+    (priceTrendProductDetail as Record<string, unknown>)?.country_region
+  )
+    ? (
+        (priceTrendProductDetail as Record<string, unknown>)
+          .country_region as Record<string, string>[]
+      ).map((r) => r.key)
+    : [];
+
+  const productSchema = generatePriceTrendProductSchema({
+    name: `${productName} Price Database & Dashboard`,
+    description: seoData?.MetaDescription || "",
+    url: pageUrl,
+    ...(categoryName ? { category: categoryName } : {}),
+  });
+
+  const articleSchema = generatePriceTrendArticleSchema({
+    headline: seoData?.MetaTitle || `${productName} ${heading || "Price Trend and Forecast"}`,
+    description: seoData?.MetaDescription || "",
+    url: pageUrl,
+    datePublished: "",
+    dateModified: "",
+  });
+
+  const datasetSchema = generatePriceTrendDatasetSchema({
+    name: `${productName} Price Trend Data`,
+    description: seoData?.MetaDescription || "",
+    url: pageUrl,
+    keywords: seoData?.MetaKeywords
+      ? seoData.MetaKeywords.split(",").map((k: string) => k.trim())
+      : [],
+    spatialCoverage: regions.length > 0 ? regions : undefined,
+    variableMeasured: `${productName} Price (USD/MT)`,
+  });
+
   return (
     <>
+      <JsonLdHead
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            breadcrumbSchema,
+            productSchema,
+            articleSchema,
+            datasetSchema,
+          ],
+        }}
+      />
       <div>
         <PriceTrendDetailContainer
           {...pageData}
