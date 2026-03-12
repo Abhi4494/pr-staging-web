@@ -3,7 +3,7 @@ export const SEO = {
   BASE_URL:
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com",
   LOGO_PATH: "/pr-logo.webp",
-  LOGO_FULL_PATH: "/assets/images/logo.png",
+  LOGO_FULL_PATH: "/pr-logo.web",
   LICENSE_PATH: "/term-and-condition",
 } as const;
 
