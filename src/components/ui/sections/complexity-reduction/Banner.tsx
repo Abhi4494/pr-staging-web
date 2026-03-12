@@ -1,4 +1,3 @@
-"use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import { StaticPageData } from "@/interfaces";

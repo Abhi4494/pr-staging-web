@@ -1,4 +1,3 @@
-"use client";
 import React from "react";
 import Banner from "@/components/ui/sections/complexity-reduction/Banner";
 import AboutToolSection from "@/components/ui/sections/complexity-reduction/AboutToolSection";
@@ -10,7 +9,9 @@ import OurMethodologyComp from "@/components/ui/sections/complexity-reduction/Ou
 // import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
 import ComplexityFaq from "@/components/ui/sections/complexity-reduction/ComplexityFaq";
 import StaticTestimonial from "@/components/ui/common/testimonials/StaticTestimonials";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
+import { pageSeoData } from "@/utils/api.helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 const contentData = {
   title: "Case Studies",
@@ -76,7 +77,7 @@ const testimonials = [
     image: "/homepage/testimonial_generic.webp",
     date: "15 January 2025",
     message:
-      "The Complexity Tool helped us uncover inefficiencies we didn’t even know existed. By rationalizing SKUs and simplifying our material base, we were able to cut sourcing costs by over 10% and streamline supplier negotiations significantly. It’s now an essential part of our procurement strategy.",
+      "The Complexity Tool helped us uncover inefficiencies we didn't even know existed. By rationalizing SKUs and simplifying our material base, we were able to cut sourcing costs by over 10% and streamline supplier negotiations significantly. It's now an essential part of our procurement strategy.",
   },
   {
     id: 2,
@@ -98,41 +99,43 @@ const testimonials = [
   },
 ];
 
-const ComplexityReduction = () => {
-  const apiBody = {
-    slug: "complexity-reduction",
-  };
+async function ComplexityReduction() {
+  const apiBody = { slug: "complexity-reduction" };
+  let h1Text = "Complexity Reduction";
+  let breadCrumb = "Complexity Reduction";
 
-  const defaultH1Text = "Complexity Reduction";
-  const defaultBreadCrumb = "Complexity Reduction";
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
 
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Service", href: "service" },
+    { name: breadCrumb, href: "complexity-reduction" },
+  ]);
 
   return (
-    <div>
-      <Banner
-        h1Text={h1Text || defaultH1Text}
-        breadCrumb={breadCrumb || defaultBreadCrumb}
-      />
-      <AboutToolSection />
-      <TransformOperation />
-      <ComplexityCarousel />
-      <CaseStudyComplexity content={contentData} />
-      <ScheduleaDemo />
-      <OurMethodologyComp imageSrc="/complexity-reduction/method.webp" />
-      {/* <ComplexityTestimonial /> */}
-      <StaticTestimonial
-        className="pt-12"
-        containerClassName="py-10"
-        testimonials={testimonials}
-      />
-      <ComplexityFaq />
-    </div>
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <div>
+        <Banner h1Text={h1Text} breadCrumb={breadCrumb} />
+        <AboutToolSection />
+        <TransformOperation />
+        <ComplexityCarousel />
+        <CaseStudyComplexity content={contentData} />
+        <ScheduleaDemo />
+        <OurMethodologyComp imageSrc="/complexity-reduction/method.webp" />
+        {/* <ComplexityTestimonial /> */}
+        <StaticTestimonial
+          className="pt-12"
+          containerClassName="py-10"
+          testimonials={testimonials}
+        />
+        <ComplexityFaq />
+      </div>
+    </>
   );
-};
+}
 
 export default ComplexityReduction;

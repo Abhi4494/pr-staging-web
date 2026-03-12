@@ -1,6 +1,8 @@
 import PageContainer from "@/components/ui/sections/commodity-compass/PageContainer";
-import { fetchSeoData } from "@/lib/seo-data/api";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import { pageSeoData } from "@/utils/api.helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -10,7 +12,7 @@ export async function generateMetadata() {
     slug: "commodity-compass",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -52,10 +54,26 @@ export async function generateMetadata() {
   };
 }
 
-function CommodityComapassPage() {
+async function CommodityComapassPage() {
+  const apiBody = { slug: "commodity-compass" };
+  let h1Text = "Commodity Compass";
+  let breadCrumb = "Commodity Compass";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Service", href: "service" },
+    { name: breadCrumb, href: "commodity-compass" },
+  ]);
+
   return (
     <>
-      <PageContainer />
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <PageContainer h1Text={h1Text} breadCrumb={breadCrumb} />
     </>
   );
 }

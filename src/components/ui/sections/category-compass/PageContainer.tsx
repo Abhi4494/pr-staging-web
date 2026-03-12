@@ -6,28 +6,19 @@ import { categoryCompassData } from "./PageData";
 // import Introduction from "./IntroductionSection";
 import IndustriesWeServe from "./IndustriesWeServedSection";
 import ContactUsSec from "./ContactUsSec";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
 
-function CategoryCompassPageContainer() {
+interface Props {
+  h1Text?: string;
+  breadCrumb?: string;
+}
+
+function CategoryCompassPageContainer({ h1Text, breadCrumb }: Props) {
   const {
     bannerData,
     CategoryListData,
     // IntroductionSectionData,
     IndustriesWeServeData,
   } = categoryCompassData;
-
-  const apiBody = {
-    slug: "category-compass",
-  };
-
-  const defaultH1Text = bannerData.h1text;
-  const defaultBreadCrumb = "Category Compass";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
 
   const newBannerData = {
     ...bannerData,

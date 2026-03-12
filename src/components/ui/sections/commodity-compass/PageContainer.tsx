@@ -9,28 +9,19 @@ import { CommodityCompassData } from "./PageData";
 // import { ChevronUp } from "lucide-react";
 import Icon from "@/components/svgs";
 import CommodityNewsletter from "./CommodityNewsletter";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
 
-function PageContainer() {
+interface Props {
+  h1Text?: string;
+  breadCrumb?: string;
+}
+
+function PageContainer({ h1Text, breadCrumb }: Props) {
   const {
     bannerData,
     sliderSectionData: { sliderData },
     commodityListData,
     marketWeServeData,
   } = CommodityCompassData;
-
-  const apiBody = {
-    slug: "commodity-compass",
-  };
-
-  const defaultH1Text = bannerData.h1text;
-  const defaultBreadCrumb = "Commodity Compass";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
 
   const newBannerData = {
     ...bannerData,
