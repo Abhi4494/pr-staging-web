@@ -1,12 +1,33 @@
 import { SEO, seoLogo } from "@/data/seoConstants";
 
-export function generateReportSchema(report: Record<string, string>) {
+interface ReportSchemaInput {
+  name: string;
+  description: string;
+  url: string;
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+}
+
+export function generateReportSchema(report: ReportSchemaInput) {
+  const pageUrl = report.url || SEO.BASE_URL;
+
   return {
     "@type": "Report",
+    "@id": `${pageUrl}`,
     name: report.name,
     description: report.description,
-    url: report.url || SEO.BASE_URL,
-    image: report.image,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    image: report.image || seoLogo(),
+    datePublished: report.datePublished || "",
+    dateModified: report.dateModified || report.datePublished || "",
+    inLanguage: "en",
+    isAccessibleForFree: false,
+    author: {
+      "@type": "Organization",
+      name: SEO.ORG_NAME,
+    },
     publisher: {
       "@type": "Organization",
       name: SEO.ORG_NAME,
@@ -16,12 +37,5 @@ export function generateReportSchema(report: Record<string, string>) {
         url: seoLogo(),
       },
     },
-    author: {
-      "@type": "Organization",
-      name: SEO.ORG_NAME,
-    },
-    datePublished: report.datePublished,
-    inLanguage: "en",
-    isAccessibleForFree: false,
   };
 }

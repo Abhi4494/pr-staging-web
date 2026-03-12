@@ -1,6 +1,15 @@
-import { SEO, seoLogo } from "@/data/seoConstants";
+import { SEO, seoLogo, seoUrl } from "@/data/seoConstants";
 
-export function generateProductSchema(product: Record<string, string>) {
+interface ProductSchemaInput {
+  name: string;
+  description: string;
+  url: string;
+  image?: string;
+  category?: string;
+  price?: string;
+}
+
+export function generateProductSchema(product: ProductSchemaInput) {
   const pageUrl = product.url || SEO.BASE_URL;
 
   return {
@@ -16,12 +25,17 @@ export function generateProductSchema(product: Record<string, string>) {
     ...(product.category ? { category: product.category } : {}),
     offers: {
       "@type": "Offer",
+      ...(product.price ? { price: product.price } : {}),
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
       url: pageUrl,
       seller: {
         "@type": "Organization",
         name: SEO.ORG_NAME,
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        url: seoUrl("/return-policy"),
       },
     },
   };

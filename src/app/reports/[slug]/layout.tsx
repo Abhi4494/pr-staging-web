@@ -195,14 +195,21 @@ export default async function MCRReportDetailLayout({
     name: data.MetaTitle || title,
     description: data.MetaDescription || shortDescription,
     url: pageUrl,
-    image: imageUrl,
+    image: `${baseUrl}/banner-right-img.webp`,
     datePublished: data.DatePublished || "",
   });
+
+  const firstPrice = pricingData.length > 0
+    ? String(pricingData[0].ClusterPrice)
+    : undefined;
 
   const productSchema = generateProductSchema({
     name: title,
     description: data.MetaDescription || shortDescription,
     url: pageUrl,
+    image: `${baseUrl}/banner-right-img.webp`,
+    category: data.CategoryName || undefined,
+    ...(firstPrice && firstPrice !== "Infinity" ? { price: firstPrice } : {}),
   });
 
   return (
