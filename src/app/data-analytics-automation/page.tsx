@@ -1,8 +1,10 @@
 import Banner from "@/components/ui/sections/data-analytics-automation/Banner";
 import DataCards from "@/components/ui/sections/data-analytics-automation/DataCards";
 import SupplierDashboard from "@/components/ui/sections/data-analytics-automation/SupplierDashboard";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import React from "react";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +15,7 @@ export async function generateMetadata() {
     slug: "data-analytics-automation",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -55,14 +57,32 @@ export async function generateMetadata() {
   };
 }
 
-const DataAnalyticsAutomation = () => {
+async function DataAnalyticsAutomation() {
+  const apiBody = { slug: "data-analytics-automation" };
+  let h1Text = "Data Analytics and Automation";
+  let breadCrumb = "Data Analytics and Automation";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Service", href: "service" },
+    { name: breadCrumb, href: "data-analytics-automation" },
+  ]);
+
   return (
-    <div>
-      <Banner />
-      <DataCards />
-      <SupplierDashboard />
-    </div>
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <div>
+        <Banner h1Text={h1Text} breadCrumb={breadCrumb} />
+        <DataCards />
+        <SupplierDashboard />
+      </div>
+    </>
   );
-};
+}
 
 export default DataAnalyticsAutomation;

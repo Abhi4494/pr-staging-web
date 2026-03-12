@@ -28,7 +28,7 @@ const Banner = (props: Props) => {
           <div>
             <BreadCrumbs className="py-2">
               <BreadCrumb href={"/"} name="Home" />
-              <BreadCrumb href={"/"} name={props.breadCrumb || "Career"} />
+              <BreadCrumb href={"/careers"} name={props.breadCrumb || "Career"} />
               <BreadCrumb name="Explore Opportunities" isCurrent={true} />
             </BreadCrumbs>
           </div>

@@ -1,22 +1,11 @@
-"use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
+import { StaticPageData } from "@/interfaces";
 
-const Banner = () => {
-  const apiBody = {
-    slug: "digital-solutions",
-  };
-
-  const defaultH1Text = "Digital Solutions";
-  const defaultBreadCrumb = "Digital Solutions";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
-
+const Banner = ({
+  h1Text = "Digital Solutions",
+  breadCrumb = "Digital Solutions",
+}: StaticPageData) => {
   return (
     <section className="mb-0 dg-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">

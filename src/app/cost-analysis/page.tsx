@@ -1,27 +1,30 @@
-"use client";
 import CostAnalysisBanner from "@/components/ui/sections/cost-analysis/CostAnalysisBanner";
 import CostAnalysisContainer from "@/components/ui/sections/cost-analysis/CostAnalysisContainer";
 import { SearchProvider } from "@/components/ui/common/new_context_providers/SearchContext";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
+import { pageSeoData } from "@/utils/api.helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
-function CostAnalysisPage() {
-  const apiBody = {
-    slug: "cost-analysis",
-  };
+async function CostAnalysisPage() {
+  const apiBody = { slug: "cost-analysis" };
+  let h1Text = "Cost Analysis";
+  let breadCrumb = "Cost Analysis";
 
-  const defaultH1Text = "Cost Analysis";
-  const defaultBreadCrumb = "Cost Analysis";
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
 
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, href: "cost-analysis" },
+  ]);
 
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
       <CostAnalysisBanner
-        h1Text={h1Text || defaultH1Text}
+        h1Text={h1Text}
         breadCrumb={breadCrumb}
       />
       <SearchProvider>

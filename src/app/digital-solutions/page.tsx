@@ -1,8 +1,10 @@
 import Banner from "@/components/ui/sections/digital-solutions/Banner";
 import ComingSoon from "@/components/ui/sections/digital-solutions/ComingSoon";
 import DgInforCard from "@/components/ui/sections/digital-solutions/DgInforCard";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import React from "react";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +15,7 @@ export async function generateMetadata() {
     slug: "digital-solutions",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -55,14 +57,32 @@ export async function generateMetadata() {
   };
 }
 
-const DigitalSolutions = () => {
+async function DigitalSolutions() {
+  const apiBody = { slug: "digital-solutions" };
+  let h1Text = "Digital Solutions";
+  let breadCrumb = "Digital Solutions";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Service", href: "service" },
+    { name: breadCrumb, href: "digital-solutions" },
+  ]);
+
   return (
-    <div>
-      <Banner />
-      <DgInforCard />
-      <ComingSoon />
-    </div>
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <div>
+        <Banner h1Text={h1Text} breadCrumb={breadCrumb} />
+        <DgInforCard />
+        <ComingSoon />
+      </div>
+    </>
   );
-};
+}
 
 export default DigitalSolutions;
