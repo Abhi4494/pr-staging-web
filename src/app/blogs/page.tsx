@@ -3,6 +3,8 @@ import { fetchBlogsList } from "@/lib/blog-listings/api";
 import { fetchSeoData } from "@/lib/seo-data/api";
 import { convertDataToBlogList, seoImage, seoImageObj } from "@/utils/helpers";
 import BlogListClient from "@/components/ui/sections/blog-listings/BlogListClient";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export type BlogContent = {
   id: number;
@@ -86,11 +88,18 @@ export default async function BlogListing() {
   const latestBlogs: BlogContent[] =
     blogsRes?.statusCode === 200 ? convertDataToBlogList(blogsRes.data) : [];
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, url: "blogs" },
+  ]);
+
   return (
-    <BlogListClient
-      latestBlogs={latestBlogs}
-      h1Text={h1Text}
-      breadCrumb={breadCrumb}
-    />
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <BlogListClient
+        latestBlogs={latestBlogs}
+        h1Text={h1Text}
+        breadCrumb={breadCrumb}
+      />
+    </>
   );
 }

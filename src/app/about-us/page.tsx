@@ -4,6 +4,8 @@ import { fetchCounterValues } from "@/lib/common/api";
 import { API_COUNTER_TYPE } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 import { pageSeoData } from "@/utils/api.helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -75,13 +77,20 @@ const AboutUs = async () => {
     Object.assign(counterValues, response.data);
   }
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "About Us", url: "about-us" },
+  ]);
+
   return (
-    <div>
-      <AboutUsContainer
-        h1Text={h1Text}
-        counterValues={counterValues as API_COUNTER_TYPE}
-      />
-    </div>
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <div>
+        <AboutUsContainer
+          h1Text={h1Text}
+          counterValues={counterValues as API_COUNTER_TYPE}
+        />
+      </div>
+    </>
   );
 };
 
