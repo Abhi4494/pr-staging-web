@@ -1,24 +1,13 @@
-"use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import Button from "../../common/Button";
 import { ArrowUpRight } from "lucide-react";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
+import { StaticPageData } from "@/interfaces";
 
-const PriceBanner = () => {
-  const apiBody = {
-    slug: "price-trends",
-  };
-
-  const defaultH1Text = "Price Trends";
-  const defaultBreadCrumb = "Reports";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
-
+const PriceBanner = ({
+  h1Text = "Price Trends",
+  breadCrumb = "Reports",
+}: StaticPageData) => {
   return (
     <section
       className={`mb-0 lg:bg-[url('/price-trends/banner-new.webp')] md:gradient-md-only lg:bg-cover lg:bg-top-center lg:bg-no-repeat gradient-md-only`}

@@ -2,9 +2,11 @@ import Banner from "@/components/ui/sections/industries/Banner";
 import IndusGint from "@/components/ui/sections/industries/IndusGint";
 import IndustriesGrid from "@/components/ui/sections/industries/IndustriesGrid";
 import { fetchCategories, fetchCounterValues } from "@/lib/common/api";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { API_COUNTER_TYPE } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 // import { notFound } from "next/navigation";
 import React from "react";
 
@@ -17,7 +19,7 @@ export async function generateMetadata() {
     slug: "industries",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -60,6 +62,16 @@ export async function generateMetadata() {
 }
 
 const Industries = async () => {
+  const apiBody = { slug: "industries" };
+  let h1Text = "Industries We Cater To";
+  let breadCrumb = "Industries";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
   const response = await fetchCategories();
   const categories = Array.isArray(response.data) ? response.data : [];
   const isCategoriesEmpty = categories.length === 0;
@@ -71,13 +83,21 @@ const Industries = async () => {
     counterValuesResp.statusCode === 200 &&
     counterValuesResp.data
   ) {
-    // counterValues = counterValuesResp.data
     Object.assign(counterValues, counterValuesResp.data);
   }
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, href: "industries" },
+  ]);
+
   return (
     <>
-      <Banner counterValues={counterValues as API_COUNTER_TYPE} />
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <Banner
+        counterValues={counterValues as API_COUNTER_TYPE}
+        h1Text={h1Text}
+        breadCrumb={breadCrumb}
+      />
       {!isCategoriesEmpty && <IndustriesGrid categories={categories} />}
       <IndusGint />
     </>

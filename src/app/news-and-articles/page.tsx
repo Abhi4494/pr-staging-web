@@ -1,6 +1,8 @@
 import NewsAndArticlesContainer from "@/components/ui/sections/news-article-listings/NewsAndArticlesContainer";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import React from "react";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +13,7 @@ export async function generateMetadata() {
     slug: "news-and-articles",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -53,12 +55,27 @@ export async function generateMetadata() {
   };
 }
 
-const NewsArticleListings = () => {
+async function NewsArticleListings() {
+  const apiBody = { slug: "news-and-articles" };
+  let h1Text = "News and Articles";
+  let breadCrumb = "News and Articles";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, href: "news-and-articles" },
+  ]);
+
   return (
     <>
-      <NewsAndArticlesContainer />
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <NewsAndArticlesContainer h1Text={h1Text} breadCrumb={breadCrumb} />
     </>
   );
-};
+}
 
 export default NewsArticleListings;

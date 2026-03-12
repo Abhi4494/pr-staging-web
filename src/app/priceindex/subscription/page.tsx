@@ -1,6 +1,8 @@
 import SubscribeContainer from "@/components/ui/sections/PriceIndexSubscription/SubscribeContainer";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -10,7 +12,7 @@ export async function generateMetadata() {
     slug: "priceindex/subscription",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -52,11 +54,27 @@ export async function generateMetadata() {
   };
 }
 
-function PriceIndexSubscription() {
+async function PriceIndexSubscription() {
+  const apiBody = { slug: "priceindex/subscription" };
+  let h1Text = "Product";
+  let breadCrumb = "Request Form";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Price Trends", href: "price-trends" },
+    { name: breadCrumb, href: "priceindex/subscription" },
+  ]);
+
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
       <div>
-        <SubscribeContainer />
+        <SubscribeContainer h1Text={h1Text} breadCrumb={breadCrumb} />
       </div>
     </>
   );

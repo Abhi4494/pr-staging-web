@@ -1,19 +1,10 @@
-"use client";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
+import { StaticPageData } from "@/interfaces";
 
-function ProcureBanner() {
-  const apiBody = {
-    slug: "procure-360",
-  };
-  const defaultH1Text = "Procure 360";
-  const defaultBreadCrumb = "Procure 360";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
+function ProcureBanner({
+  h1Text = "Procure 360",
+  breadCrumb = "Procure 360",
+}: StaticPageData) {
   return (
     <>
       <section

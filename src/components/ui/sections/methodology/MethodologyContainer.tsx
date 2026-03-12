@@ -1,5 +1,3 @@
-"use client";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
 import MethodologyCardList from "./CardList";
 import MethodologyBanner from "./MethodologyBanner";
 import { MethodologyCardsData } from "./MethodologyData";
@@ -15,26 +13,18 @@ export interface Card {
   showBtn: boolean;
 }
 
-function MethodologyContainer() {
+interface Props {
+  h1Text?: string;
+  breadCrumb?: string;
+}
+
+function MethodologyContainer({ h1Text, breadCrumb }: Props) {
   const data = MethodologyCardsData;
-  // methodology
-  const apiBody = {
-    slug: "methodology",
-  };
-
-  const defaultH1Text = "Methodology";
-  const defaultBreadCrumb = "Methodology";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
 
   return (
     <>
       <MethodologyBanner
-        h1Text={h1Text || defaultH1Text}
+        h1Text={h1Text || "Methodology"}
         breadCrumb={breadCrumb}
       />
       <section>

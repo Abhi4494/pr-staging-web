@@ -13,8 +13,10 @@ import { API_COMMODITY_HOME_PAGE } from "@/types";
 import { fetchCommodityDashboardApi } from "@/lib/homepage/api";
 // import ScheduleaDemo from "@/components/ui/sections/price-trends/ScheduleaDemo";
 import RequestADemo from "@/components/ui/sections/price-trends/RequestADemo";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -24,7 +26,7 @@ export async function generateMetadata() {
     slug: "price-trends",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -67,30 +69,47 @@ export async function generateMetadata() {
 }
 
 const PriceTrends = async () => {
+  const apiBody = { slug: "price-trends" };
+  let h1Text = "Price Trends";
+  let breadCrumb = "Reports";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
   let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };
   const resp = await fetchCommodityDashboardApi();
   if (resp && resp.statusCode === 200 && resp.data) {
     commodityData = resp.data;
   }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, href: "price-trends" },
+  ]);
+
   return (
-    <div>
-      <PriceBanner />
-      <MarketReview commodityData={commodityData} />
-      <BestInMarket />
-      <ReportsCounter />
-      <AuthenticReport />
-      <OurMethod />
-      {/* <ScheduleaDemo maxWidthClass="max-w-[1400px] xl:pt-[90px]" /> */}
-      <RequestADemo />
-      <SubscriptionPlans />
-      <OurClientsPcr />
-      <ComplexityTestimonial
-        className="pt-12 mb-12"
-        containerClassName="py-10"
-      />
-    </div>
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <div>
+        <PriceBanner h1Text={h1Text} breadCrumb={breadCrumb} />
+        <MarketReview commodityData={commodityData} />
+        <BestInMarket />
+        <ReportsCounter />
+        <AuthenticReport />
+        <OurMethod />
+        {/* <ScheduleaDemo maxWidthClass="max-w-[1400px] xl:pt-[90px]" /> */}
+        <RequestADemo />
+        <SubscriptionPlans />
+        <OurClientsPcr />
+        <ComplexityTestimonial
+          className="pt-12 mb-12"
+          containerClassName="py-10"
+        />
+      </div>
+    </>
   );
 };
 
 export default PriceTrends;
-// deplu=ying comment

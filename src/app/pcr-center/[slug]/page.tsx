@@ -2,9 +2,11 @@ import PCRReportContainer from "@/components/ui/sections/pcr-center/PCRReportCon
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
 import { UrlParams } from "@/types";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { capitalize, seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -94,19 +96,6 @@ const pageData = cache(async (args: API_Req_Params) => {
       category_id: String(CategoryId),
       search_text: "",
     };
-    // const params = {
-    //   page: 1,
-    //   limit: 500,
-    // };
-    // const pcrReportsResponse = await fetchPCRReportsList(body, params);
-
-    // // Handle error case for pcrReportsResponse
-    // const isPCRReportsErrorCase =
-    //   pcrReportsResponse === undefined ||
-    //   pcrReportsResponse === null ||
-    //   pcrReportsResponse.statusCode !== 200 ||
-    //   !Array.isArray(pcrReportsResponse.data) ||
-    //   pcrReportsResponse.length === 0;
 
     return {
       ok: true,
@@ -122,7 +111,6 @@ const pageData = cache(async (args: API_Req_Params) => {
         BreadCrumb,
         MetaTags,
       },
-      // reportsData: isPCRReportsErrorCase ? [] : pcrReportsResponse.data,
     };
   } catch (err) {
     console.log(err);
@@ -143,10 +131,20 @@ async function PcrReports({ params }: UrlParams) {
     notFound();
   }
 
+  const breadcrumbName = response.package?.name || capitalize(slug.split("-").join(" "));
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Reports", href: "/products/industrial-products-covered" },
+    { name: breadcrumbName, href: `pcr-center/${slug}` },
+  ]);
+
   return (
-    <div>
-      <PCRReportContainer response={response} slug={slug} />
-    </div>
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <div>
+        <PCRReportContainer response={response} slug={slug} />
+      </div>
+    </>
   );
 }
 

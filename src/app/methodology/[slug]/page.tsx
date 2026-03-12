@@ -1,8 +1,11 @@
 import MethodologyDetailContainer from "@/components/ui/sections/methodology/detail-page/MethodologyDetailContainer";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { UrlParams } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { capitalize } from "@/utils/helpers";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -14,7 +17,7 @@ export async function generateMetadata({ params }: UrlParams) {
     slug: `methodology/${slug}`,
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -102,8 +105,21 @@ async function MethodologyDetailPage({ params }: UrlParams) {
     notFound();
   }
 
+  const breadcrumbName =
+    slug === "manufacturing-plant-project-report"
+      ? "Manufacturing Plant Project Reports"
+      : slug === "production-cost-report"
+      ? "Production Cost Report"
+      : capitalize(slug.split("-").join(" "));
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Methodology", url: "methodology" },
+    { name: breadcrumbName, url: `${slug}` },
+  ]);
+
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
       <MethodologyDetailContainer slug={slug} />
     </>
   );

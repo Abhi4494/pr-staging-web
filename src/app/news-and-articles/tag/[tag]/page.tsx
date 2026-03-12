@@ -4,6 +4,8 @@ import { ApiBody, ApiParams, UrlParams } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 const pageData = cache(async (body: ApiBody, params?: ApiParams) => {
   try {
@@ -84,8 +86,14 @@ async function NewsHashTagPage({ params }: UrlParams<"tag">) {
     totalArticles,
   };
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "News and Articles", url: "news-and-articles" },
+    { name: data.TagName, url: `${tag}` },
+  ]);
+
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
       <div>
         {true && (
           <NewsArticleHashTagContainer

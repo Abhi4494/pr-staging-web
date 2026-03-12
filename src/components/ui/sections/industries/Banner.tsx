@@ -3,17 +3,15 @@ import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import Counter from "../../common/Counter";
 import { API_COUNTER_TYPE } from "@/types";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
 
 type Props = {
   counterValues: API_COUNTER_TYPE;
+  h1Text?: string;
+  breadCrumb?: string;
 };
 
 const Banner = (props: Props) => {
-  // Example: Replace with your actual data fetching logic
-  // For demonstration, using a mock response object
-
-  const { counterValues } = props;
+  const { counterValues, h1Text, breadCrumb } = props;
 
   let modifiedStats: Record<string, string | number>[] = [];
   if (
@@ -43,19 +41,6 @@ const Banner = (props: Props) => {
       },
     ];
   }
-
-  const apiBody = {
-    slug: "industries",
-  };
-
-  const defaultH1Text = "Industries We Cater To";
-  const defaultBreadCrumb = "Industries";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
 
   return (
     <section className="mb-0 indus-banner-main bg-top-center bg-cover bg-no-repeat">
@@ -103,13 +88,3 @@ const Banner = (props: Props) => {
 };
 
 export default Banner;
-
-//   const response = {
-//     statusCode: 200,
-//     data: {
-//       total_reports: 9,
-//       happy_customers: 4500,
-//       total_industries: 300,
-//       total_countries: 40,
-//     },
-//   };

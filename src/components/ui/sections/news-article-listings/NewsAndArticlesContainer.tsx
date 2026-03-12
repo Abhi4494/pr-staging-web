@@ -8,9 +8,13 @@ import { Industry } from "../industrial-products-covered/BrowseIndustry";
 import { fetchTagsList } from "@/lib/common/api";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { HashTagList } from "@/interfaces";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
 
-const NewsAndArticlesContainer = () => {
+interface ContainerProps {
+  h1Text?: string;
+  breadCrumb?: string;
+}
+
+const NewsAndArticlesContainer = ({ h1Text: propH1Text, breadCrumb: propBreadCrumb }: ContainerProps) => {
   const [categories, setCategories] = React.useState<Industry[] | undefined>();
   const [tagsList, setTagsList] = React.useState<HashTagList[] | undefined>();
   const [activeCategory, setActiveCategory] = React.useState<
@@ -37,26 +41,13 @@ const NewsAndArticlesContainer = () => {
     loadTags();
   }, []);
 
-  const apiBody = {
-    slug: "news-and-articles",
-  };
-
-  const defaultH1Text = "News and Articles";
-  const defaultBreadCrumb = "News and Articles";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
-
   return (
     <>
       <SearchProvider>
         <div className="relative">
           <Banner
-            h1Text={h1Text || defaultH1Text}
-            breadCrumb={breadCrumb || defaultBreadCrumb}
+            h1Text={propH1Text || "News and Articles"}
+            breadCrumb={propBreadCrumb || "News and Articles"}
             newsListRef={newsListRef}
             categories={categories}
             setCategories={setCategories}

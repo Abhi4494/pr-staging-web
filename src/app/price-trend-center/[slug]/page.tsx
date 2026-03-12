@@ -2,9 +2,11 @@ import PriceTrendContainer from "@/components/ui/sections/price-trend-center/Pri
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
 import { UrlParams } from "@/types";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { capitalize, seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -93,19 +95,6 @@ const pageData = cache(async (args: API_Req_Params) => {
       category_id: String(CategoryId),
       search_text: "",
     };
-    // const params = {
-    //   page: 1,
-    //   limit: 500,
-    // };
-    // const priceTrendProductResponse = await loadProducts(body, params);
-
-    // // // Handle error case for pcrReportsResponse
-    // const isPriceTrendProductErrorCase =
-    //   priceTrendProductResponse === undefined ||
-    //   priceTrendProductResponse === null ||
-    //   priceTrendProductResponse.statusCode !== 200 ||
-    //   !Array.isArray(priceTrendProductResponse.products) ||
-    //   priceTrendProductResponse.products.length === 0;
 
     return {
       ok: true,
@@ -121,9 +110,6 @@ const pageData = cache(async (args: API_Req_Params) => {
         BreadCrumb,
         MetaTags,
       },
-      // productsData: isPriceTrendProductErrorCase
-      //   ? []
-      //   : priceTrendProductResponse.products,
     };
   } catch (err) {
     console.log(err);
@@ -144,8 +130,16 @@ async function PriceTrendProducts({ params }: UrlParams) {
     notFound();
   }
 
+  const breadcrumbName = response.package?.name || capitalize(slug.split("-").join(" "));
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Resource Center", href: "resource-center" },
+    { name: breadcrumbName, href: `price-trend-center/${slug}` },
+  ]);
+
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
       <PriceTrendContainer response={response} slug={slug} />
     </>
   );

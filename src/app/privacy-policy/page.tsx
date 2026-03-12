@@ -1,8 +1,9 @@
-// "use client";
 import Banner from "@/components/ui/sections/privacy-policy/Banner";
 import DataPrp from "@/components/ui/sections/privacy-policy/DataPrP";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import React from "react";
 
 export const dynamic = "force-dynamic";
@@ -13,13 +14,13 @@ export async function generateMetadata() {
     slug: "privacy-policy",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
+  if (response === null) return;
   if (response.statusCode !== 200) return;
 
   const seoData = response.data;
 
-  if (response === null) return;
   if (seoData === undefined) return;
 
   return {
@@ -55,12 +56,28 @@ export async function generateMetadata() {
   };
 }
 
-const PrivacyPolicy = () => {
+async function PrivacyPolicy() {
+  const apiBody = { slug: "privacy-policy" };
+  let h1Text = "Privacy Policy";
+  let breadCrumb = "Privacy Policy";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, href: "privacy-policy" },
+  ]);
+
   return (
     <>
-      <Banner />
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <Banner h1Text={h1Text} breadCrumb={breadCrumb} />
       <DataPrp />
     </>
   );
-};
+}
+
 export default PrivacyPolicy;

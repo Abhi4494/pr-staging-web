@@ -8,8 +8,6 @@ import { PressRelease } from "@/interfaces";
 import { REF, SetState } from "@/types";
 import CustomPagination from "../../common/CustomPagination";
 import FilterButtons from "./FilterButtons";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
-
 type PressReleasesProps = {
   isLoading: boolean;
   setIsLoading: SetState<boolean>;
@@ -39,7 +37,12 @@ const FILTERS = [
 export const [PressReleaseProvider, usePressReleasesProps] =
   createPropsContext<PressReleasesProps>();
 
-function PressReleaseContainer() {
+interface ContainerProps {
+  h1Text?: string;
+  breadCrumb?: string;
+}
+
+function PressReleaseContainer({ h1Text: propH1Text, breadCrumb: propBreadCrumb }: ContainerProps) {
   //   const [displayIndustry, setDisplayIndustry] = useState("show");
   const [isLoading, setIsLoading] = React.useState(true);
   const [page, setPage] = React.useState(1);
@@ -75,20 +78,6 @@ function PressReleaseContainer() {
     setTotalPages,
   });
 
-  // pressreleases
-  const apiBody = {
-    slug: "pressreleases",
-  };
-
-  const defaultH1Text = "Press Release";
-  const defaultBreadCrumb = "Press Release";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
-
   return (
     <>
       <PressReleaseProvider
@@ -108,7 +97,7 @@ function PressReleaseContainer() {
           setActiveFilter,
         }}
       >
-        <Banner h1Text={h1Text || defaultH1Text} breadCrumb={breadCrumb} />
+        <Banner h1Text={propH1Text || "Press Release"} breadCrumb={propBreadCrumb} />
         <FilterButtons />
         <PrCards />
         {totalPages !== 0 && (

@@ -1,65 +1,29 @@
-"use client";
-import React from "react";
-import Banner from "@/components/ui/sections/faqs/Banner";
-import FaqAccordion from "@/components/ui/sections/faqs/FaqAccordion";
-import { fetchFAQs } from "@/lib/faqs/api";
-import CustomLoader from "@/components/ui/common/loader/LoaderV5";
-import { isArrayValidAndNotEmpty } from "@/utils/helpers";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
+import PageContainer from "@/components/ui/sections/faqs/PageContainer";
+import { pageSeoData } from "@/utils/api.helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
-const Faqs = () => {
-  const [faqs, setFaqs] = React.useState([]);
-  const [loading, setLoading] = React.useState(true);
+async function Faqs() {
+  const apiBody = { slug: "faqs" };
+  let h1Text = "Frequently Asked Question";
+  let breadCrumb = "FAQs";
 
-  React.useEffect(() => {
-    const loadFaqs = async () => {
-      setLoading(true);
-      try {
-        const response = await fetchFAQs();
-        if (response && Array.isArray(response.data)) {
-          setFaqs(response.data);
-        }
-      } catch (err) {
-        console.error("Error loading FAQs:", err);
-        setFaqs([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadFaqs();
-  }, []);
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
 
-  const apiBody = {
-    slug: "faqs",
-  };
-
-  const defaultH1Text = "Frequently Asked Question";
-  const defaultBreadCrumb = "FAQs";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, href: "faqs" },
+  ]);
 
   return (
-    <div>
-      <Banner h1Text={h1Text || defaultH1Text} breadCrumb={breadCrumb}/>
-      {loading && !isArrayValidAndNotEmpty(faqs) ? (
-        <div className="flex justify-center items-center py-20">
-          <CustomLoader />
-        </div>
-      ) : (
-        <FaqAccordion apiFaqs={faqs} />
-      )}
-    </div>
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <PageContainer h1Text={h1Text} breadCrumb={breadCrumb} />
+    </>
   );
-};
+}
 
 export default Faqs;
-
-// const faqs: API_FAQs[] = [];
-// const response = await fetchFAQs();
-// if (response && Array.isArray(response.data)) {
-//   faqs.push(...response.data);
-// }

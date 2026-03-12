@@ -1,4 +1,3 @@
-"use client";
 import MethodologyContent from "./MethodologyContent";
 import MethodologyDetailBanner from "./MethodologyDetailBanner";
 
