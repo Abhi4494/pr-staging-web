@@ -1,4 +1,4 @@
-import { SEO, seoLogo } from "@/data/seoConstants";
+import { SEO, seoLogo, formatSeoDate } from "@/data/seoConstants";
 
 export function generatePriceTrendArticleSchema(article: Record<string, string>) {
   return {
@@ -8,8 +8,8 @@ export function generatePriceTrendArticleSchema(article: Record<string, string>)
     description: article.description,
     url: article.url || SEO.BASE_URL,
     image: article.image || seoLogo(),
-    datePublished: article.datePublished,
-    dateModified: article.dateModified,
+    datePublished: formatSeoDate(article.datePublished || ""),
+    dateModified: formatSeoDate(article.dateModified || ""),
     author: {
       "@type": "Organization",
       name: SEO.ORG_NAME,

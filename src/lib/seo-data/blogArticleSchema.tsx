@@ -1,4 +1,4 @@
-import { SEO, seoLogo } from "@/data/seoConstants";
+import { SEO, seoLogo, formatSeoDate } from "@/data/seoConstants";
 
 interface BlogArticleSchemaInput {
   headline: string;
@@ -26,8 +26,8 @@ export function generateBlogArticleSchema(article: BlogArticleSchemaInput) {
       "@type": "ImageObject",
       url: article.image || seoLogo(),
     },
-    datePublished: article.datePublished || "",
-    dateModified: article.dateModified || article.datePublished || "",
+    datePublished: formatSeoDate(article.datePublished || ""),
+    dateModified: formatSeoDate(article.dateModified || article.datePublished || ""),
     inLanguage: "en",
     author: {
       "@type": "Organization",

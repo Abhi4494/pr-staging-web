@@ -11,3 +11,10 @@ export const seoUrl = (path: string) => `${SEO.BASE_URL}${path}`;
 export const seoLogo = () => seoUrl(SEO.LOGO_PATH);
 export const seoLogoFull = () => seoUrl(SEO.LOGO_FULL_PATH);
 export const seoLicense = () => seoUrl(SEO.LICENSE_PATH);
+
+export function formatSeoDate(date: string): string {
+  if (!date) return "";
+  const parsed = new Date(date);
+  if (isNaN(parsed.getTime())) return date;
+  return parsed.toISOString().replace("Z", "+00:00");
+}

@@ -1,4 +1,4 @@
-import { SEO, seoLogo } from "@/data/seoConstants";
+import { SEO, seoLogo, formatSeoDate } from "@/data/seoConstants";
 
 interface ReportSchemaInput {
   name: string;
@@ -20,8 +20,8 @@ export function generateReportSchema(report: ReportSchemaInput) {
     url: pageUrl,
     mainEntityOfPage: pageUrl,
     image: report.image || seoLogo(),
-    datePublished: report.datePublished || "",
-    dateModified: report.dateModified || report.datePublished || "",
+    datePublished: formatSeoDate(report.datePublished || ""),
+    dateModified: formatSeoDate(report.dateModified || report.datePublished || ""),
     inLanguage: "en",
     isAccessibleForFree: false,
     author: {
