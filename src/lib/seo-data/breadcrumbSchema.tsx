@@ -18,6 +18,7 @@ export function generateBreadcrumbSchema(
 
   const items: { name: string; url: string }[] = [];
   let cumulativePath = baseUrl;
+  let absolutePath = baseUrl;
 
   for (const crumb of breadcrumbs) {
     if (typeof crumb === "string") {
@@ -27,9 +28,15 @@ export function generateBreadcrumbSchema(
       items.push({ name, url: cumulativePath });
     } else {
       // Record<string, string> — key is label, value is path segment
-      const { name, url } = crumb;
-      cumulativePath += `/${url}`;
-      items.push({ name: capitalize(name), url: cumulativePath });
+      const { name, url, href } = crumb;
+      if (!!url) {
+        cumulativePath += `/${url}`;
+        items.push({ name: capitalize(name), url: cumulativePath });
+      }
+      if (!!href) {
+        absolutePath = `${baseUrl}/${href}`;
+        items.push({ name: capitalize(name), url: absolutePath });
+      }
     }
   }
 
