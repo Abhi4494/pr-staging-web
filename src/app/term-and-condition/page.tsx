@@ -1,9 +1,9 @@
-// "use client";
 import Banner from "@/components/ui/sections/terms-and-condition/Banner";
 import DataTandC from "@/components/ui/sections/terms-and-condition/DataTandC";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
-import React from "react";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -13,13 +13,13 @@ export async function generateMetadata() {
     slug: "term-and-condition",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
+  if (response === null) return;
   if (response.statusCode !== 200) return;
 
   const seoData = response.data;
 
-  if (response === null) return;
   if (seoData === undefined) return;
 
   return {
@@ -55,12 +55,27 @@ export async function generateMetadata() {
   };
 }
 
-const TermsOfUse = () => {
+async function TermsOfUse() {
+  const apiBody = { slug: "term-and-condition" };
+  let h1Text = "Term and Conditions";
+  let breadCrumb = "Term and Conditions";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, href: "term-and-condition" },
+  ]);
+
   return (
     <>
-      <Banner />
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <Banner h1Text={h1Text} breadCrumb={breadCrumb} />
       <DataTandC />
     </>
   );
-};
+}
 export default TermsOfUse;

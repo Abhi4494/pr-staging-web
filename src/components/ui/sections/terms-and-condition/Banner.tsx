@@ -1,20 +1,11 @@
-"use client";
 import React from "react";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
+import { StaticPageData } from "@/interfaces";
 
-export const Banner = () => {
-  const apiBody = {
-    slug: "term-and-condition",
-  };
-  const defaultH1Text = "Term and Conditions";
-  const defaultBreadCrumb = "Term and Conditions";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
+export const Banner = ({
+  h1Text = "Term and Conditions",
+  breadCrumb = "Term and Conditions",
+}: StaticPageData) => {
   return (
     <section className="mb-0">
       <div className="stn-pad-x pr-gradient-1 py-[25px]">

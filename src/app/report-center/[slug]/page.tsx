@@ -2,9 +2,11 @@ import ReportCenterContainer from "@/components/ui/sections/report-center/Report
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
 import { UrlParams } from "@/types";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { capitalize, seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import React, { cache } from "react";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -141,8 +143,16 @@ const ReportCenter = async ({ params }: UrlParams) => {
     notFound();
   }
 
+  const breadcrumbName = response.package?.name || capitalize(slug.split("-").join(" "));
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Resource Center", href: "resource-center" },
+    { name: breadcrumbName, href: `report-center/${slug}` },
+  ]);
+
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
       <ReportCenterContainer {...response} slug={slug} />
     </>
   );

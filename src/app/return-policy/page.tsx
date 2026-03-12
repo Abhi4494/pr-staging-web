@@ -1,8 +1,9 @@
 import Banner from "@/components/ui/sections/return-policy/Banner";
 import ReturnInfoBox from "@/components/ui/sections/return-policy/ReturnInfoBox";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
-import React from "react";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -12,7 +13,7 @@ export async function generateMetadata() {
     slug: "return-policy",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -54,13 +55,30 @@ export async function generateMetadata() {
   };
 }
 
-const ReturnPolicy = () => {
+async function ReturnPolicy() {
+  const apiBody = { slug: "return-policy" };
+  let h1Text = "Return/Refund Policy";
+  let breadCrumb = "Return/Refund Policy";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, href: "return-policy" },
+  ]);
+
   return (
-    <div>
-      <Banner />
-      <ReturnInfoBox />
-    </div>
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <div>
+        <Banner h1Text={h1Text} breadCrumb={breadCrumb} />
+        <ReturnInfoBox />
+      </div>
+    </>
   );
-};
+}
 
 export default ReturnPolicy;

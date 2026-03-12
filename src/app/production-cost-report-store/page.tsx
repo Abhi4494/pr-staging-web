@@ -6,13 +6,26 @@ import ProductSearch from "@/components/ui/sections/pcr/ProductSearch";
 import ReportCarousel from "@/components/ui/sections/pcr/ReportCarousel";
 import WhyProcurementResources from "@/components/ui/sections/pcr/WhyProcurementResources";
 import ReportUseCases from "@/components/ui/sections/report-sample/ReportUseCases";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { pageSeoData } from "@/utils/api.helpers";
 
-import React from "react";
+const Pcr = async () => {
+  const apiBody = { slug: "production-cost-report-store" };
+  let breadCrumb = "Reports";
 
-const Pcr = () => {
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, href: "production-cost-report-store" },
+  ]);
 
   return (
     <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
       <div className="space-y-[50px] bg-gray-1">
         <Banner />
         <ProductSearch />

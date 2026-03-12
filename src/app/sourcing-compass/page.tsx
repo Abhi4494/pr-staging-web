@@ -9,8 +9,10 @@ import OurMethodology from "@/components/ui/sections/sourcing-compass/OurMethodo
 import ScheduleADemoSC from "@/components/ui/sections/sourcing-compass/ScheduleADemoSC";
 import Statistics from "@/components/ui/sections/sourcing-compass/Statistics";
 import UseCases from "@/components/ui/sections/sourcing-compass/UseCases";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -20,7 +22,7 @@ export async function generateMetadata() {
     slug: "sourcing-compass",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -163,10 +165,26 @@ const steps = [
   },
 ];
 
-function SourcingCompassPage() {
+async function SourcingCompassPage() {
+  const apiBody = { slug: "sourcing-compass" };
+  let h1Text = "Sourcing Compass";
+  let breadCrumb = "Sourcing Compass";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Service", href: "service" },
+    { name: breadCrumb, href: "sourcing-compass" },
+  ]);
+
   return (
     <>
-      <SourcingCompassBanner />
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <SourcingCompassBanner h1Text={h1Text} breadCrumb={breadCrumb} />
       <AboutOurTool />
       <KeyPoints />
       <Statistics />

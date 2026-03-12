@@ -1,18 +1,14 @@
-"use client";
 import CommonFaq from "@/components/ui/common/faqs/Index";
 import StaticTestimonial from "@/components/ui/common/testimonials/StaticTestimonials";
 import CaseStudyComplexity from "@/components/ui/sections/complexity-reduction/CaseStudyComplexity";
-// import ComplexityFaq from "@/components/ui/sections/complexity-reduction/ComplexityFaq";
-// import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
-// import OurMethodologyComp from "@/components/ui/sections/complexity-reduction/OurMethodologyComp";
 import AboutOurTool from "@/components/ui/sections/cost-model/AboutOurTool";
 import Banner from "@/components/ui/sections/cost-model/Banner";
 import CostDashboard from "@/components/ui/sections/cost-model/CostDashboard";
-// import HighCards from "@/components/ui/sections/cost-model/HighCards";
 import OperationDash from "@/components/ui/sections/cost-model/OperationDash";
 import OurMethodologyCost from "@/components/ui/sections/cost-model/OurMethodologyCost";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
-import React from "react";
+import { pageSeoData } from "@/utils/api.helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 const contentData = {
   title: "Case Studies",
@@ -164,38 +160,40 @@ const steps = [
   },
 ];
 
-const CostModel = () => {
-  const apiBody = {
-    slug: "should-cost-model",
-  };
+const CostModel = async () => {
+  const apiBody = { slug: "should-cost-model" };
+  let h1Text = "Should Cost Model";
+  let breadCrumb = "Should Cost Model";
 
-  const defaultH1Text = "Should Cost Model";
-  const defaultBreadCrumb = "Should Cost Model";
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
 
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Service", href: "service" },
+    { name: breadCrumb, href: "should-cost-model" },
+  ]);
 
   return (
-    <div>
-      <Banner h1Text={h1Text || defaultH1Text} breadCrumb={breadCrumb} />
-      <AboutOurTool />
-      {/* <HighCards /> */}
-      <OperationDash />
-      <CostDashboard />
-      <CaseStudyComplexity content={contentData} />
-      <OurMethodologyCost imageSrc={"/cost-model/our-methodology.png"} />
-      {/* <ComplexityTestimonial /> */}
-      <StaticTestimonial
-        className="pt-12"
-        containerClassName="py-10"
-        testimonials={testimonials}
-      />
-      <CommonFaq steps={steps} />
-      {/* <ComplexityFaq /> */}
-    </div>
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <div>
+        <Banner h1Text={h1Text} breadCrumb={breadCrumb} />
+        <AboutOurTool />
+        <OperationDash />
+        <CostDashboard />
+        <CaseStudyComplexity content={contentData} />
+        <OurMethodologyCost imageSrc={"/cost-model/our-methodology.png"} />
+        <StaticTestimonial
+          className="pt-12"
+          containerClassName="py-10"
+          testimonials={testimonials}
+        />
+        <CommonFaq steps={steps} />
+      </div>
+    </>
   );
 };
 

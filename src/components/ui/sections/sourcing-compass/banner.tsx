@@ -1,19 +1,10 @@
-"use client";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
+import { StaticPageData } from "@/interfaces";
 import Banner from "../../common/CustomBanner";
 
-function SourcingCompassBanner() {
-  const apiBody = {
-    slug: "sourcing-compass",
-  };
-  const defaultH1Text = "Sourcing Compass";
-  const defaultBreadCrumb = "Sourcing Compass";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
+function SourcingCompassBanner({
+  h1Text = "Sourcing Compass",
+  breadCrumb = "Sourcing Compass",
+}: StaticPageData) {
   const breadCrumbs = [
     { id: 1, name: "Home", href: "/", isCurrent: false },
     { id: 2, name: breadCrumb || "Sourcing Compass", isCurrent: true },

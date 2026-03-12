@@ -1,21 +1,11 @@
-"use client";
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
+import { StaticPageData } from "@/interfaces";
 
-const Banner = () => {
-  const apiBody = {
-    slug: "return-policy",
-  };
-  const defaultH1Text = "Return/Refund Policy";
-  const defaultBreadCrumb = "Return/Refund Policy";
-
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
-
+const Banner = ({
+  h1Text = "Return/Refund Policy",
+  breadCrumb = "Return/Refund Policy",
+}: StaticPageData) => {
   return (
     <section className="mb-0 rp-banner-main bg-top-center bg-cover bg-no-repeat">
       <div className="stn-pad-x py-[25px] md:py-[50px] space-y text-white">

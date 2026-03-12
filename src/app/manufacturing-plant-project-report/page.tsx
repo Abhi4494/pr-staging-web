@@ -5,8 +5,11 @@ import MCRBanner from "@/components/ui/sections/mcr/Banner";
 import WhyProcurement from "@/components/ui/sections/mcr/WhyProcurement";
 import ReportInclusionsCarousel from "@/components/ui/sections/mcr/ReportInclusionsCarousel";
 import MethodologySection from "@/components/ui/sections/pcr/MethodologySection";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { pageSeoData } from "@/utils/api.helpers";
 
-function MCRHomePage() {
+async function MCRHomePage() {
 
   const breadcrumbs = [
     { name: "Home", href: "/", isCurrent: false },
@@ -83,7 +86,21 @@ function MCRHomePage() {
     ],
   };
 
+  const apiBody = { slug: "manufacturing-plant-project-report" };
+  let breadCrumb = "Reports";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: breadCrumb, href: "manufacturing-plant-project-report" },
+  ]);
+
   return (
+    <>
+    <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
     <div>
       <MCRBanner
         content={bannerContent}
@@ -103,6 +120,7 @@ function MCRHomePage() {
       <WhyProcurement />
       <OurClientsPcr />
     </div>
+    </>
   );
 }
 

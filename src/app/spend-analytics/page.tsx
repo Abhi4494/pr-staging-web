@@ -1,13 +1,3 @@
-"use client";
-import React from "react";
-// import Banner from "@/components/ui/sections/complexity-reduction/Banner";
-// import AboutToolSection from '@/components/ui/sections/complexity-reduction/AboutToolSection';
-// import TransformOperation from '@/components/ui/sections/complexity-reduction/TransformOperation';
-// import ComplexityCarousel from '@/components/ui/sections/complexity-reduction/ComplexityCarousel';
-// import OurMethodologyComp from "@/components/ui/sections/complexity-reduction/OurMethodologyComp";
-// import ComplexityFaq from "@/components/ui/sections/complexity-reduction/ComplexityFaq";
-// import CommonFaq from "@/components/ui/common/faqs";
-// import ComplexityTestimonial from "@/components/ui/sections/complexity-reduction/ComplexityTestimonial";
 import CaseStudyComplexity from "@/components/ui/sections/complexity-reduction/CaseStudyComplexity";
 import ScheduleaDemo from "@/components/ui/sections/complexity-reduction/ScheduleaDemo";
 import Banner from "@/components/ui/sections/spend-analytics/Banner";
@@ -17,7 +7,9 @@ import OurMethodologySpend from "@/components/ui/sections/spend-analytics/OurMet
 import AchieveSection from "@/components/ui/sections/spend-analytics/AchieveSection";
 import SpendFaq from "@/components/ui/sections/spend-analytics/SpendFaqs";
 import StaticTestimonial from "@/components/ui/common/testimonials/StaticTestimonials";
-import { useStaticPageData } from "@/hooks/useStaticPageData";
+import { pageSeoData } from "@/utils/api.helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
 const contentData = {
   title: "Case Studies",
@@ -63,7 +55,6 @@ const contentData = {
         subDescription: "",
         description: [
           "The client faced challenges in managing complex supplier-processor-factory allocations while trying to keep overall supply chain costs low. To solve this, we built a web tool that combines cost modeling, solver-based optimization, and interactive dashboards for easy scenario analysis and trend tracking. This helped identify the most cost-effective routes, optimize allocations within given constraints, reduce total spend, and deliver valuable insights to support better procurement decisions.",
-          // "This led to a 28% SKU reduction, 15% improvement in production scheduling, and 20% lower inventory costs—helping the client simplify operations, reduce waste, and stay focused on high-impact growth.",
         ],
 
         image: "/mcr-images/case-study.webp",
@@ -103,38 +94,41 @@ const testimonials = [
   },
 ];
 
-const SpendAnalytics = () => {
-  const apiBody = {
-    slug: "spend-analytics",
-  };
-  const defaultH1Text = "Spend Analytics";
-  const defaultBreadCrumb = "Spend Analytics";
+const SpendAnalytics = async () => {
+  const apiBody = { slug: "spend-analytics" };
+  let h1Text = "Spend Analytics";
+  let breadCrumb = "Spend Analytics";
 
-  const { h1Text, breadCrumb } = useStaticPageData(
-    apiBody,
-    defaultH1Text,
-    defaultBreadCrumb,
-  );
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Service", href: "service" },
+    { name: breadCrumb, href: "spend-analytics" },
+  ]);
 
   return (
-    <div className="">
-      <Banner h1Text={h1Text || defaultH1Text} breadCrumb={breadCrumb} />
-      <AboutToolSection />
-      {/* <TransformOperation /> */}
-      {/* <ComplexityCarousel /> */}
-      <AchieveSection />
-      <KeyFeatures />
-      <CaseStudyComplexity content={contentData} />
-      <ScheduleaDemo />
-      <OurMethodologySpend />
-      {/* <ComplexityTestimonial /> */}
-      <StaticTestimonial
-        className="pt-12"
-        containerClassName="py-10"
-        testimonials={testimonials}
-      />
-      <SpendFaq />
-    </div>
+    <>
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <div className="">
+        <Banner h1Text={h1Text} breadCrumb={breadCrumb} />
+        <AboutToolSection />
+        <AchieveSection />
+        <KeyFeatures />
+        <CaseStudyComplexity content={contentData} />
+        <ScheduleaDemo />
+        <OurMethodologySpend />
+        <StaticTestimonial
+          className="pt-12"
+          containerClassName="py-10"
+          testimonials={testimonials}
+        />
+        <SpendFaq />
+      </div>
+    </>
   );
 };
 

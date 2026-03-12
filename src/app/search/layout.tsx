@@ -1,5 +1,5 @@
-import { fetchSeoData } from "@/lib/seo-data/api";
 import { Children } from "@/types";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 
 interface Props {
@@ -14,7 +14,7 @@ export async function generateMetadata() {
     slug: "search",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;

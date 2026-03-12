@@ -2,8 +2,10 @@ import ScheduleaDemo from "@/components/ui/common/schedule-demo/ScheduleADemo";
 // import ScheduleaDemo from "@/components/ui/sections/complexity-reduction/ScheduleaDemo";
 import Banner from "@/components/ui/sections/supplier-compass/Banner";
 import SupplierCommon from "@/components/ui/sections/supplier-compass/SupplierCommon";
-import { fetchSeoData } from "@/lib/seo-data/api";
+import { pageSeoData } from "@/utils/api.helpers";
 import { seoImage, seoImageObj } from "@/utils/helpers";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 // import SupplierBanchmark from '@/components/ui/sections/supplier-compass/SupplierBanchmark';
 // import SupplierRisk from '@/components/ui/sections/supplier-compass/SupplierRisk';
 // import SupplyChain from '@/components/ui/sections/supplier-compass/SupplyChain';
@@ -18,7 +20,7 @@ export async function generateMetadata() {
     slug: "supplier-compass",
   };
 
-  const response = await fetchSeoData(apiBody);
+  const response = await pageSeoData(apiBody);
 
   if (response === null) return;
   if (response.statusCode !== 200) return;
@@ -60,10 +62,26 @@ export async function generateMetadata() {
   };
 }
 
-const SupplierCompass = () => {
+const SupplierCompass = async () => {
+  const apiBody = { slug: "supplier-compass" };
+  let h1Text = "Supplier Compass";
+  let breadCrumb = "Supplier Compass";
+
+  const seoResp = await pageSeoData(apiBody);
+  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+    h1Text = seoResp.data.page_name || h1Text;
+    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  }
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Service", href: "service" },
+    { name: breadCrumb, href: "supplier-compass" },
+  ]);
+
   return (
     <div>
-      <Banner />
+      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <Banner h1Text={h1Text} breadCrumb={breadCrumb} />
       <SupplierCommon
         h2Text="Supplier Scouting"
         desc="Our Supplier Scouting tool identifies, evaluates, and onboards high-potential suppliers, enhancing sourcing flexibility and strengthening supply chain resilience. It helps you match suppliers to your business needs through extensive market intelligence and detailed analysis."
