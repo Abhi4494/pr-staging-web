@@ -23,7 +23,8 @@ function Banner({ reportDetail, pricingDetails }: Props) {
             <BreadCrumbs className="py-2">
               <BreadCrumb href={"/"} name="Home" />
               <BreadCrumb
-                href={"/products/industrial-products-covered"}
+                // href={"/products/industrial-products-covered"}
+                href={"/cost-analysis"}
                 name="All Product"
               />
               <BreadCrumb
