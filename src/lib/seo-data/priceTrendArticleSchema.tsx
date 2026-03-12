@@ -3,6 +3,7 @@ import { SEO, seoLogo } from "@/data/seoConstants";
 export function generatePriceTrendArticleSchema(article: Record<string, string>) {
   return {
     "@type": "Article",
+    "@id": `${(article.url || SEO.BASE_URL)}#article`,
     headline: article.headline,
     description: article.description,
     url: article.url || SEO.BASE_URL,

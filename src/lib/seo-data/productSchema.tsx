@@ -14,6 +14,7 @@ export function generateProductSchema(product: ProductSchemaInput) {
 
   return {
     "@type": "Product",
+    "@id": `${pageUrl}#product`,
     name: product.name,
     description: product.description,
     url: pageUrl,

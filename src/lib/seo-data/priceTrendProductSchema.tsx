@@ -1,23 +1,47 @@
-import { SEO, seoLogo } from "@/data/seoConstants";
+import { SEO, seoLogo, seoUrl } from "@/data/seoConstants";
 
-export function generatePriceTrendProductSchema(product: Record<string, string>) {
+interface PriceTrendProductSchemaInput {
+  name: string;
+  description: string;
+  url?: string;
+  image?: string;
+  category?: string;
+}
+
+export function generatePriceTrendProductSchema(product: PriceTrendProductSchemaInput) {
   const pageUrl = product.url || SEO.BASE_URL;
 
   return {
     "@type": "Product",
+    "@id": `${pageUrl}#product`,
     name: product.name,
     description: product.description,
     url: pageUrl,
     image: product.image || seoLogo(),
+    brand: {
+      "@type": "Brand",
+      name: SEO.ORG_NAME,
+    },
     ...(product.category ? { category: product.category } : {}),
     offers: {
       "@type": "Offer",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "USD",
+      },
       availability: "https://schema.org/InStock",
-      priceCurrency: "USD",
-      url: pageUrl,
       seller: {
         "@type": "Organization",
         name: SEO.ORG_NAME,
+        url: SEO.BASE_URL,
+        logo: {
+          "@type": "ImageObject",
+          url: seoLogo(),
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        url: seoUrl("/return-policy"),
       },
     },
   };

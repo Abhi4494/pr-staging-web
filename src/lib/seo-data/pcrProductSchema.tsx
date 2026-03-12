@@ -25,7 +25,7 @@ export function generatePCRProductSchema(product: PCRProductSchemaInput) {
 
   return {
     "@type": "Product",
-    "@id": `${pageUrl}`,
+    "@id": `${pageUrl}#product`,
     name: product.name,
     description: product.description,
     image: product.image || seoLogo(),

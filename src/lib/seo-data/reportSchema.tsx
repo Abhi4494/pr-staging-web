@@ -14,7 +14,7 @@ export function generateReportSchema(report: ReportSchemaInput) {
 
   return {
     "@type": "Report",
-    "@id": `${pageUrl}`,
+    "@id": `${pageUrl}#report`,
     name: report.name,
     description: report.description,
     url: pageUrl,

@@ -15,7 +15,7 @@ export function generatePCRReportSchema(report: PCRReportSchemaInput) {
 
   return {
     "@type": "Report",
-    "@id": `${pageUrl}`,
+    "@id": `${pageUrl}#report`,
     name: report.name,
     description: report.description,
     url: pageUrl,
