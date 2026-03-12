@@ -15,7 +15,6 @@ export default async function IndustrialProductsCovered() {
   }
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Reports", href: "production-cost-report-store" },
     { name: breadCrumb, href: "products/industrial-products-covered" },
   ]);
 
