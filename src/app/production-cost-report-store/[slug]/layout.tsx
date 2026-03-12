@@ -109,28 +109,49 @@ export default async function Layout({
   const pageUrl = `${baseUrl}/production-cost-report-store/${slug}`;
 
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Production Cost Report Store", url: "production-cost-report-store" },
+    {
+      name: "Production Cost Report Store",
+      url: "production-cost-report-store",
+    },
     { name: seoData?.BreadCrumb || productName, url: `${slug}` },
   ]);
 
+  const pricingDetails = typedResp.pricingDetails as Record<string, unknown>[] | undefined;
+  const firstPrice = Array.isArray(pricingDetails) && pricingDetails.length > 0
+    ? String(pricingDetails[0].ClusterPrice)
+    : undefined;
+
   const reportSchema = generatePCRReportSchema({
-    name: seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
+    name:
+      seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
     description: seoData?.MetaDescription || "",
     url: pageUrl,
     productName,
+    image: `${baseUrl}/banner-right-img.webp`,
   });
 
   const productSchema = generatePCRProductSchema({
-    name: seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
+    name:
+      seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
     description: seoData?.MetaDescription || "",
     url: pageUrl,
+    image: `${baseUrl}/banner-right-img.webp`,
     slug,
-    category: typedResp.Category as string | string[] | undefined,
+    category: (typedResp.category as Record<string, string>)?.CategoryName as
+      | string
+      | string[]
+      | undefined,
+    ...(firstPrice && firstPrice !== "Infinity" ? { price: firstPrice } : {}),
   });
 
   return (
     <>
-      <JsonLdHead data={{ "@context": "https://schema.org", "@graph": [breadcrumbSchema, reportSchema, productSchema] }} />
+      <JsonLdHead
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [breadcrumbSchema, reportSchema, productSchema],
+        }}
+      />
       <LayoutPropsProvider
         value={{ productDetails: resp as Record<string, unknown> }}
       >

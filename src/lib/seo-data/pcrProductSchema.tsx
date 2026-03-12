@@ -1,16 +1,17 @@
-import { SEO, seoLogo } from "@/data/seoConstants";
+import { SEO, seoLogo, seoUrl } from "@/data/seoConstants";
 
-export function generatePCRProductSchema(product: {
+interface PCRProductSchemaInput {
   name: string;
   description: string;
   url?: string;
   image?: string;
   slug?: string;
   category?: string | string[];
-}) {
-  const pageUrl = product.url || SEO.BASE_URL;
+  price?: string;
+}
 
-  console.log(pageUrl, product.slug, product.slug?.toUpperCase(), "sljdcn");
+export function generatePCRProductSchema(product: PCRProductSchemaInput) {
+  const pageUrl = product.url || SEO.BASE_URL;
 
   const sku = product.slug
     ? `PCR-${product.slug.toUpperCase().replace(/-/g, "-")}`
@@ -24,27 +25,33 @@ export function generatePCRProductSchema(product: {
 
   return {
     "@type": "Product",
+    "@id": `${pageUrl}`,
     name: product.name,
     description: product.description,
-    url: pageUrl,
     image: product.image || seoLogo(),
-    ...(sku ? { sku } : {}),
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    ...(sku ? { sku, productID: sku } : {}),
+    category,
     brand: {
       "@type": "Brand",
       name: SEO.ORG_NAME,
     },
-    category,
-    offers: [
-      {
-        "@type": "Offer",
-        priceCurrency: "USD",
-        availability: "https://schema.org/InStock",
-        url: pageUrl,
-        seller: {
-          "@type": "Organization",
-          name: SEO.ORG_NAME,
-        },
+    offers: {
+      "@type": "Offer",
+      url: pageUrl,
+      ...(product.price ? { price: product.price } : {}),
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+      seller: {
+        "@type": "Organization",
+        name: SEO.ORG_NAME,
+        url: SEO.BASE_URL,
       },
-    ],
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        url: seoUrl("/return-policy"),
+      },
+    },
   };
 }

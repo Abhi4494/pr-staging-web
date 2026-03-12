@@ -1,12 +1,34 @@
 import { SEO, seoLogo } from "@/data/seoConstants";
 
-export function generatePCRReportSchema(report: Record<string, string>) {
+interface PCRReportSchemaInput {
+  name: string;
+  description: string;
+  url: string;
+  productName: string;
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+}
+
+export function generatePCRReportSchema(report: PCRReportSchemaInput) {
+  const pageUrl = report.url || SEO.BASE_URL;
+
   return {
     "@type": "Report",
+    "@id": `${pageUrl}`,
     name: report.name,
     description: report.description,
-    url: report.url || SEO.BASE_URL,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
     image: report.image || seoLogo(),
+    datePublished: report.datePublished || "",
+    dateModified: report.dateModified || report.datePublished || "",
+    inLanguage: "en",
+    isAccessibleForFree: false,
+    about: {
+      "@type": "ChemicalSubstance",
+      name: report.productName,
+    },
     author: {
       "@type": "Organization",
       name: SEO.ORG_NAME,
@@ -20,11 +42,5 @@ export function generatePCRReportSchema(report: Record<string, string>) {
         url: seoLogo(),
       },
     },
-    about: {
-      "@type": "ChemicalSubstance",
-      name: report.productName,
-    },
-    inLanguage: "en",
-    isAccessibleForFree: false,
   };
 }
