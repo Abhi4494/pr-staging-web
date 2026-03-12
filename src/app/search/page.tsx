@@ -1,6 +1,4 @@
-import { SearchProvider } from "@/components/ui/common/new_context_providers/SearchContext";
-import PCRReportsContainer from "@/components/ui/sections/pcr-reports-search/PCRReportsContainer";
-import PCRSearchBanner from "@/components/ui/sections/pcr-reports-search/PCRSearchBanner";
+import PageContainer from "@/components/ui/sections/pcr-reports-search/PageContainer";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { pageSeoData } from "@/utils/api.helpers";
@@ -21,10 +19,7 @@ export default async function PCRSearchReport() {
   return (
     <>
       <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
-      <PCRSearchBanner />
-      <SearchProvider>
-        <PCRReportsContainer slug="" />
-      </SearchProvider>
+      <PageContainer />
     </>
   );
 }

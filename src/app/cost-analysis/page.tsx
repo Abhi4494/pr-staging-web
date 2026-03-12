@@ -1,6 +1,5 @@
 import CostAnalysisBanner from "@/components/ui/sections/cost-analysis/CostAnalysisBanner";
-import CostAnalysisContainer from "@/components/ui/sections/cost-analysis/CostAnalysisContainer";
-import { SearchProvider } from "@/components/ui/common/new_context_providers/SearchContext";
+import PageContainer from "@/components/ui/sections/cost-analysis/PageContainer";
 import { pageSeoData } from "@/utils/api.helpers";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
@@ -27,9 +26,7 @@ async function CostAnalysisPage() {
         h1Text={h1Text}
         breadCrumb={breadCrumb}
       />
-      <SearchProvider>
-        <CostAnalysisContainer />
-      </SearchProvider>
+      <PageContainer />
     </>
   );
 }
