@@ -196,7 +196,8 @@ export default async function MCRReportDetailLayout({
     description: data.MetaDescription || shortDescription,
     url: pageUrl,
     image: `${baseUrl}/banner-right-img.webp`,
-    datePublished: data.DatePublished || "",
+    datePublished: data.CreatedDate || "",
+    dateModified: data.CreatedDate || "",
   });
 
   const firstPrice = pricingData.length > 0
@@ -208,7 +209,9 @@ export default async function MCRReportDetailLayout({
     description: data.MetaDescription || shortDescription,
     url: pageUrl,
     image: `${baseUrl}/banner-right-img.webp`,
-    category: data.CategoryName || undefined,
+    category: Array.isArray(data.categories)
+      ? data.categories.map((c: { CategoryName: string }) => c.CategoryName).filter(Boolean)
+      : undefined,
     ...(firstPrice && firstPrice !== "Infinity" ? { price: firstPrice } : {}),
   });
 

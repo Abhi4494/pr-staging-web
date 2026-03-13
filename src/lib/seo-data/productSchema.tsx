@@ -5,7 +5,7 @@ interface ProductSchemaInput {
   description: string;
   url: string;
   image?: string;
-  category?: string;
+  category?: string | string[];
   price?: string;
 }
 
@@ -23,7 +23,13 @@ export function generateProductSchema(product: ProductSchemaInput) {
       "@type": "Brand",
       name: SEO.ORG_NAME,
     },
-    ...(product.category ? { category: product.category } : {}),
+    ...(product.category
+      ? {
+          category: Array.isArray(product.category)
+            ? product.category.join(", ")
+            : product.category,
+        }
+      : {}),
     offers: {
       "@type": "Offer",
       ...(product.price ? { price: product.price } : {}),
