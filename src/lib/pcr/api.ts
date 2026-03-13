@@ -54,6 +54,7 @@ export async function fetchPostProductsDetail(
       pcr_seo_data: seoData,
       pcr_report_list: reportList,
       price_section: pricingDetails,
+      CreatedDate,
     } = data;
 
     return {
@@ -69,6 +70,7 @@ export async function fetchPostProductsDetail(
       seoData,
       reportList,
       pricingDetails,
+      CreatedDate,
     };
   } catch (err) {
     // log server-side (optional)
@@ -118,6 +120,7 @@ export async function fetchPostProductReportSummary(
       IsIndex,
       country_data: country,
       category_data: category,
+      CreatedDate,
     } = data;
 
     return {
@@ -135,6 +138,7 @@ export async function fetchPostProductReportSummary(
         url,
         country,
         category,
+        CreatedDate,
       },
       seoData: {
         MetaTitle,

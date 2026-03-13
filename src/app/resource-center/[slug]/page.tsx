@@ -212,8 +212,8 @@ const PriceTrendProducts = async ({
     headline: seoData?.MetaTitle || `${productName} ${heading || "Price Trend and Forecast"}`,
     description: seoData?.MetaDescription || "",
     url: pageUrl,
-    datePublished: "",
-    dateModified: "",
+    datePublished: data.CreatedDate || "",
+    dateModified: data.CreatedDate || "",
   });
 
   const datasetSchema = generatePriceTrendDatasetSchema({

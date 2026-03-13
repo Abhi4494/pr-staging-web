@@ -116,10 +116,13 @@ export default async function Layout({
     { name: seoData?.BreadCrumb || productName, url: `${slug}` },
   ]);
 
-  const pricingDetails = typedResp.pricingDetails as Record<string, unknown>[] | undefined;
-  const firstPrice = Array.isArray(pricingDetails) && pricingDetails.length > 0
-    ? String(pricingDetails[0].ClusterPrice)
-    : undefined;
+  const pricingDetails = typedResp.pricingDetails as
+    | Record<string, unknown>[]
+    | undefined;
+  const firstPrice =
+    Array.isArray(pricingDetails) && pricingDetails.length > 0
+      ? String(pricingDetails[0].ClusterPrice)
+      : undefined;
 
   const reportSchema = generatePCRReportSchema({
     name:
@@ -128,6 +131,8 @@ export default async function Layout({
     url: pageUrl,
     productName,
     image: `${baseUrl}/banner-right-img.webp`,
+    datePublished: (typedResp.CreatedDate as string) || "",
+    dateModified: (typedResp.CreatedDate as string) || "",
   });
 
   const productSchema = generatePCRProductSchema({
