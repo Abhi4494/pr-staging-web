@@ -19,7 +19,10 @@ const CommodityNewsletter = () => {
   async function handleEmailSubmission() {
     setLoading(true);
     try {
-      const response = await fetchQuickFormAPI("footernewsletter", { email });
+      const response = await fetchQuickFormAPI("newsletter", {
+        email,
+        type: "",
+      });
       if (response.statusCode === 200) {
         // alert("Subscribed successfully!");
         handleNotify({ type: "success", message: "Subscribed successfully!" });
@@ -89,7 +92,11 @@ const CommodityNewsletter = () => {
               className="w-full h-full rounded-r-xl tab-md:rounded-t-xl"
             />
             <div className="absolute bottom-10 left-10 text-white underline underline-offset-4">
-              <Link onClick={(e) => e.preventDefault()} href={"/"} className="text-gray-400 cursor-not-allowed">
+              <Link
+                onClick={(e) => e.preventDefault()}
+                href={"/"}
+                className="text-gray-400 cursor-not-allowed"
+              >
                 View All Editions
               </Link>
             </div>

@@ -6,6 +6,7 @@ const APIFORMENDPOINTS = {
   pcrproduct: "form/request-sample/pcr/product",
   pcrreport: "form/request-sample/pcr/report",
   footernewsletter: "form/newsletter/subscribe",
+  newsletter: "form/commodity-newsletter/subscribe",
   contact: "form/contact-us-submit",
   requestmrr: "form/request-sample/mrr",
   requestpt: "form/request-sample/price-trend/product",

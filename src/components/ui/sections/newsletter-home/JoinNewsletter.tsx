@@ -2,16 +2,40 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-const newsletterOptions = [
-  "All",
-  "Commodity Newsletter",
-  "ESG Newsletter",
-];
+import { handleNotify } from "@/utils/helpers";
+import { fetchQuickFormAPI } from "@/lib/forms/api";
+const newsletterOptions = ["All", "Commodity Newsletter", "ESG Newsletter"];
 
 const JoinNewsletter = () => {
   const [selected, setSelected] = useState(newsletterOptions[0]);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubscribe(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const response = await fetchQuickFormAPI("newsletter", {
+        email,
+        type: selected !== "All" ? selected : "",
+      });
+      if (response.statusCode === 200) {
+        // alert("Subscribed successfully!");
+        handleNotify({ type: "success", message: "Subscribed successfully!" });
+      } else {
+      }
+    } catch (err) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Some Error Occured!!! Try Again Later.";
+      // alert(message);
+      handleNotify({ type: "error", message });
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <section className="w-full rounded-xl bg-white  flex flex-col md:flex-row items-center justify-between gap-6 relative">
@@ -19,32 +43,39 @@ const JoinNewsletter = () => {
       <div className="flex-2 p-4 md:p-7 flex flex-col gap-2">
         <h2 className="stn-h2 text-purple-1">Join Our Newsletter</h2>
         <p className="text-black-1 text-base sm:text-lg">
-         Receive fresh articles straight in your inbox, every Friday morning. I also share interesting finds from the internet!
+          Receive fresh articles straight in your inbox, every Friday morning. I
+          also share interesting finds from the internet!
         </p>
         {/* Form Row */}
-        <form className="flex flex-col sm:flex-row items-center gap-3 mt-3 w-full max-w-2xl">
+        <form
+          onSubmit={handleSubscribe}
+          className="flex flex-col sm:flex-row items-center gap-3 mt-3 w-full max-w-2xl"
+        >
           {/* Email input */}
           <input
             type="email"
             placeholder="Your Business Email address"
             value={email}
-            onChange={e => setEmail(e.target.value)}
+            onChange={(e) => setEmail(e.target.value)}
             required
             className="px-4 py-2 rounded-lg border border-gray-4 w-full flex-1 focus:outline-none focus:border-gray-2 bg-white placeholder:text-gray-6 placeholder:text-base"
           />
           {/* Subscribe Button */}
           <button
             type="submit"
-            className="bg-purple-1 hover:bg-purple-2 transition px-6 py-2 rounded-lg text-white"
+            disabled={loading}
+            className={`${
+              loading ? "animate-pulse" : ""
+            } bg-purple-1 hover:bg-purple-2 transition px-6 py-2 rounded-lg text-white`}
           >
-            Subscribe
+            {loading ? "Submitting..." : "Subscribe"}
           </button>
           {/* Dropdown */}
           <div className="relative w-full sm:w-44">
             <button
               type="button"
-              className="flex w-full justify-between items-center px-4 py-2 rounded-lg border border-gray-4 bg-white text-black-1 focus:outline-none focus:border-gray-2  truncate"
-              onClick={() => setDropdownOpen(d => !d)}
+              className={`flex w-full justify-between items-center px-4 py-2 rounded-lg border border-gray-4 bg-white text-black-1 focus:outline-none focus:border-gray-2  truncate`}
+              onClick={() => setDropdownOpen((d) => !d)}
             >
               <span className="truncate flex-1">{selected}</span>
               <ChevronDown
@@ -74,7 +105,9 @@ const JoinNewsletter = () => {
             )}
           </div>
         </form>
-        <div className="text-xs text-gray-6 mt-2">Weekly newsletter only. No spam, unsubscribe at any time.</div>
+        <div className="text-xs text-gray-6 mt-2">
+          Weekly newsletter only. No spam, unsubscribe at any time.
+        </div>
       </div>
       {/* Image Area */}
       <div className="hidden xl:flex xl:flex-1 justify-end items-center">
