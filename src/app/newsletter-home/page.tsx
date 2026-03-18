@@ -4,8 +4,14 @@ import React from 'react'
 import PrCommodityNewsletter from '@/components/ui/sections/newsletter-home/PrCommodityNewsletter';
 import EsgNewsletter from '@/components/ui/sections/newsletter-home/EsgNewsletter';
 import JoinNewsletter from '@/components/ui/sections/newsletter-home/JoinNewsletter';
+import { notFound } from 'next/navigation';
 
 const NewsletterHome = () => {
+
+    if(true){
+        return notFound();
+    }
+
     return (
         <>
             <Banner/>

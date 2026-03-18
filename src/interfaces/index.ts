@@ -569,3 +569,83 @@ export interface PostPCRProductDetail {
   reportList: Record<string, unknown>[]; // pcr_report_list
   pricingDetails: PCRPricingPlan[]; // price_section
 }
+
+export interface NewsLetterMonth {
+  name: string;
+  value: string;
+}
+
+export interface NewsLetterYear {
+  name: string;
+}
+
+export interface NewsLetterFilterResponse {
+  months: NewsLetterMonth[];
+  years: NewsLetterYear[];
+}
+
+export interface NewsLetterSearchValue {
+  search_text: string;
+  commodity_type: string;
+}
+
+export interface NewsletterItem {
+  id: string;
+  title: string;
+  commodity_type: string;
+  slug: string;
+  description: string | null;
+  date: string;
+  week: string;
+  thumbnail_img: string;
+}
+
+export interface CommodityNewsletterResponse {
+  statusCode: number;
+  message: string;
+  search_value: NewsLetterSearchValue;
+  page: number;
+  limit: number;
+  totalItems: number;
+  totalPages: number;
+  data: NewsletterItem[];
+}
+
+export interface CommodityNewsletterImage {
+  image_path: string;
+}
+
+export interface CommodityNewsletterDetail {
+  id: string;
+  title: string;
+  slug: string;
+  description: string | null;
+  date: string;
+  week: string;
+
+  category_id: string | null;
+  subcategory_id: string | null;
+
+  linkedin_url: string;
+
+  thumbnail_img: string;
+  pdf: string;
+
+  commodity_type: number;
+
+  IsActive: boolean;
+  IsVisibleOnWebsite: boolean;
+  IsFollow: boolean;
+  IsIndex: boolean;
+  IsValid: boolean;
+  Status: boolean;
+
+  MetaTitle: string;
+  MetaDescription: string;
+  MetaKeywords: string;
+  CanonicalUrl: string;
+  BreadCrumb: string;
+  MetaScripts: string | null;
+
+  commodity_newsletter_images: CommodityNewsletterImage[];
+}
