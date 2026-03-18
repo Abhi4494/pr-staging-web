@@ -45,13 +45,13 @@ const EsgNewsletter = () => {
 
         {/* Left: Description and CTA */}
         <div className="space-y-3 md:col-span-1">
-          <h2 className="stn-h2 text-purple-1 mb-1">Commodity Newsletter</h2>
+          <h2 className="stn-h2 text-purple-1 mb-1">ESG Newsletter</h2>
           <p className="text-black-1 text-base sm:text-lg">
             Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.
           </p>
           <div className="mt-2 inline-block">
             <Link
-              href="/newsletter/commodity"
+              href="/newsletter/esg"
               className="bg-purple-1 flex justify-center items-center  text-white rounded-xl px-4 sm:px-8 py-2 sm:py-3 text-sm sm:text-lg font-normal mt-auto w-fit shadow-none hover:bg-purple-2 transition"
             >
               View All

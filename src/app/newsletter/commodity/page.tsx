@@ -6,7 +6,7 @@ import React from 'react'
 const NewsletterListings = () => {
   return (
     <div>
-      <Banner/>
+      <Banner breadCrumb={"Commodity"}/>
       <NewsletterCards/>
     </div>
   );
