@@ -1,20 +1,23 @@
-"use client";
-import Banner from '@/components/ui/sections/newsletter-pdf/Banner';
-import React from 'react'
-
+// "use client";
+import Banner from "@/components/ui/sections/newsletter-pdf/Banner";
+import { CommodityNewsletterDetail } from "@/interfaces";
+import { fetchNewsLetterDetail } from "@/lib/newsletter/api";
+import { UrlParams } from "@/types";
+import { notFound } from "next/navigation";
+import React from "react";
 
 const newsletterData = {
-    heading: "The Commodity Compass 2025 Week 28 – Week 29",
-    paragraphs: [
-        "Steadily due to increased demand from investors, who are now seeking gold as a safe investment during uncertain times in the market. Several factors, such as economic instability, global conflicts (including the...",
-        "When we look at the current economic situation around the world, there are a few crucial factors to consider. First and foremost, concerns about inflation and shifts in central bank policies are playing a key role in impacting the market. Typically, when interest rates go up, gold becomes less attractive because it doesn't earn as much interest. However, the current scenario is more complex. Many investors are anxious that central banks may maintain high interest rates for an extended period, something that could hinder economic growth.",
-        "When we look at the current economic situation around the world, there are a few crucial factors to consider. First and foremost, concerns about inflation and shifts in central bank policies are playing a key role in impacting the market. Typically, when interest rates go up, gold becomes less attractive because it doesn't earn as much interest. However, the current scenario is more complex. Many investors are anxious that central banks may maintain high interest rates for an extended period, something that could hinder economic growth.",
-        "Interestingly, this has paradoxically made gold more appealing as a hedge against potential policy mistakes or economic downturns. On top of that, when the U.S. dollar weakens as it has done occasionally, gold becomes cheaper for buyers using other currencies, creating another reason for prices to rise.",
-        "Market sentiment remains cautious, with every price dip viewed as a buying opportunity rather than a sign of declining demand.",
-        "As we look ahead to the upcoming economic reports, such as the U.S. non-farm payrolls report, we can expect their potential impact on gold prices in the short term. If the figures come in lower than expected, it might prompt central banks to cut interest rates sooner, which would likely boost gold prices. Currently, with ongoing concerns about economic policies and fears of inflation, combined with gold's traditional role as a haven, it appears that the metal is positioned well to perform strongly, at least for now.",
-        "As we look ahead to the upcoming economic reports, such as the U.S. non-farm payrolls report, we can expect their potential impact on gold prices in the short term. If the figures come in lower than expected, it might prompt central banks to cut interest rates sooner, which would likely boost gold prices. Currently, with ongoing concerns about economic policies and fears of inflation, combined with gold's traditional role as a haven, it appears that the metal is positioned well to perform strongly, at least for now.",
-        "As we look ahead to the upcoming economic reports, such as the U.S. non-farm payrolls report, we can expect their potential impact on gold prices in the short term. If the figures come in lower than expected, it might prompt central banks to cut interest rates sooner, which would likely boost gold prices. Currently, with ongoing concerns about economic policies and fears of inflation, combined with gold's traditional role as a haven, it appears that the metal is positioned well to perform strongly, at least for now.",
-    ],
+  heading: "The Commodity Compass 2025 Week 28 – Week 29",
+  paragraphs: [
+    "Steadily due to increased demand from investors, who are now seeking gold as a safe investment during uncertain times in the market. Several factors, such as economic instability, global conflicts (including the...",
+    "When we look at the current economic situation around the world, there are a few crucial factors to consider. First and foremost, concerns about inflation and shifts in central bank policies are playing a key role in impacting the market. Typically, when interest rates go up, gold becomes less attractive because it doesn't earn as much interest. However, the current scenario is more complex. Many investors are anxious that central banks may maintain high interest rates for an extended period, something that could hinder economic growth.",
+    "When we look at the current economic situation around the world, there are a few crucial factors to consider. First and foremost, concerns about inflation and shifts in central bank policies are playing a key role in impacting the market. Typically, when interest rates go up, gold becomes less attractive because it doesn't earn as much interest. However, the current scenario is more complex. Many investors are anxious that central banks may maintain high interest rates for an extended period, something that could hinder economic growth.",
+    "Interestingly, this has paradoxically made gold more appealing as a hedge against potential policy mistakes or economic downturns. On top of that, when the U.S. dollar weakens as it has done occasionally, gold becomes cheaper for buyers using other currencies, creating another reason for prices to rise.",
+    "Market sentiment remains cautious, with every price dip viewed as a buying opportunity rather than a sign of declining demand.",
+    "As we look ahead to the upcoming economic reports, such as the U.S. non-farm payrolls report, we can expect their potential impact on gold prices in the short term. If the figures come in lower than expected, it might prompt central banks to cut interest rates sooner, which would likely boost gold prices. Currently, with ongoing concerns about economic policies and fears of inflation, combined with gold's traditional role as a haven, it appears that the metal is positioned well to perform strongly, at least for now.",
+    "As we look ahead to the upcoming economic reports, such as the U.S. non-farm payrolls report, we can expect their potential impact on gold prices in the short term. If the figures come in lower than expected, it might prompt central banks to cut interest rates sooner, which would likely boost gold prices. Currently, with ongoing concerns about economic policies and fears of inflation, combined with gold's traditional role as a haven, it appears that the metal is positioned well to perform strongly, at least for now.",
+    "As we look ahead to the upcoming economic reports, such as the U.S. non-farm payrolls report, we can expect their potential impact on gold prices in the short term. If the figures come in lower than expected, it might prompt central banks to cut interest rates sooner, which would likely boost gold prices. Currently, with ongoing concerns about economic policies and fears of inflation, combined with gold's traditional role as a haven, it appears that the metal is positioned well to perform strongly, at least for now.",
+  ],
 };
 
 // const htmlFromEditor = `
@@ -28,31 +31,48 @@ const newsletterData = {
 //   </ul>
 // `;
 
-const NewsletterPdf = () => {
-    return (
-        <>
-            <Banner />
-            <section className="bg-gray-1 stn-pad-x md:py-[50px] py-[25px]">
-                <div className="mx-auto bg-white p-4 rounded-xl">
-                    <h2 className="stn-h2 text-black-1 font-semibold mb-6">
-                        {newsletterData.heading}
-                    </h2>
-                    <div className="space-y-5">
-                        {newsletterData.paragraphs.map((para, idx) => (
-                            <p key={idx} className="text-black-2 md:text-lg text:base leading-relaxed">
-                                {para}
-                            </p>
-                        ))}
-                    </div>
+const NewsletterPdf = async ({ params }: UrlParams) => {
+  const { slug } = await params;
 
-                    {/* <div
+  const response = await fetchNewsLetterDetail({ url: slug });
+
+  if (response.statusCode !== 200 && response.data === undefined) {
+    return notFound();
+  }
+
+  const { BreadCrumb, title, description } =
+    response.data as CommodityNewsletterDetail;
+
+  return (
+    <>
+      <Banner breadCrumb={BreadCrumb} />
+      <section className="bg-gray-1 stn-pad-x md:py-[50px] py-[25px]">
+        <div className="mx-auto bg-white p-4 rounded-xl">
+          <h2 className="stn-h2 text-black-1 font-semibold mb-6">{title}</h2>
+          <div className="space-y-5">
+            <p
+              className="text-black-2 space-y-5 md:text-lg text:base leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: description as TrustedHTML}}
+            ></p>
+            {false &&
+              newsletterData.paragraphs.map((para, idx) => (
+                <p
+                  key={idx}
+                  className="text-black-2 md:text-lg text:base leading-relaxed"
+                >
+                  {para}
+                </p>
+              ))}
+          </div>
+
+          {/* <div
                         className="prose max-w-none text-gray-700"
                         dangerouslySetInnerHTML={{ __html: htmlFromEditor }}
                     /> */}
-                </div>
-            </section >
-        </>
-    );
+        </div>
+      </section>
+    </>
+  );
 };
 
 export default NewsletterPdf;

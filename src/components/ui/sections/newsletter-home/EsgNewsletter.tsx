@@ -107,8 +107,8 @@ const EsgNewsletter = async () => {
                 >
                   {item.title}
                 </Link>
-                <div className="text-black-1 text-base leading-relaxed">
-                  {item.description}
+                <div className="text-black-1 text-base leading-relaxed line-clamp-2" dangerouslySetInnerHTML={{__html:item.description}}>
+                  {/* {item.description} */}
                 </div>
               </li>
             ))}

@@ -1,9 +1,25 @@
 "use client";
-import React, { useState } from "react";
-import Image from "next/image";
+import React, { useEffect, useState } from "react";
+// import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, CalendarDays } from "lucide-react";
-import NewsList from "../news-article-listings/NewsList";
+// import NewsList from "../news-article-listings/NewsList";
+import { fetchNewsLetterFilters } from "@/lib/newsletter/api";
+import {
+  NewsLetterFilterResponse,
+  // NewsletterItem,
+  NewsLetterMonth,
+  NewsLetterYear,
+} from "@/interfaces";
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import { useFetchNewsLetters } from "@/hooks/newsletter/useNewsLetterList";
+import CustomPagination from "../../common/CustomPagination";
+import CustomLoader from "../../common/loader/LoaderV5";
+import ImageComp from "../../common/defaults/ImageComp";
+
+interface Props {
+  breadCrumb?: string;
+}
 
 const filters = {
   month: ["All", "January", "February"],
@@ -46,7 +62,7 @@ const cards = [
     link: "/newsletter/3",
   },
 
-    {
+  {
     id: 5,
     title: "The Commodity Compass Week 28-29, 2025",
     date: "Sep 13, 2024",
@@ -55,7 +71,7 @@ const cards = [
     link: "/newsletter/3",
   },
 
-    {
+  {
     id: 6,
     title: "The Commodity Compass Week 28-29, 2025",
     date: "Sep 13, 2024",
@@ -64,7 +80,7 @@ const cards = [
     link: "/newsletter/3",
   },
 
-   {
+  {
     id: 7,
     title: "The Commodity Compass Week 28-29, 2025",
     date: "Sep 13, 2024",
@@ -73,8 +89,7 @@ const cards = [
     link: "/newsletter/3",
   },
 
-
-   {
+  {
     id: 8,
     title: "The Commodity Compass Week 28-29, 2025",
     date: "Sep 13, 2024",
@@ -83,8 +98,7 @@ const cards = [
     link: "/newsletter/3",
   },
 
-
-   {
+  {
     id: 9,
     title: "The Commodity Compass Week 28-29, 2025",
     date: "Sep 13, 2024",
@@ -92,12 +106,69 @@ const cards = [
     desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
     link: "/newsletter/3",
   },
-
 ];
 
+export function getNewsLetterType(
+  obj: unknown,
+): "NewsLetterMonth" | "NewsLetterYear" | "invalid" {
+  // if (!obj || typeof obj !== "object" || typeof obj.name !== "string") {
+  //   return "invalid";
+  // }
+  if (!obj || typeof obj !== "object") {
+    return "invalid";
+  }
 
-const Dropdown = ({ options, value, setValue }: { options: string[], value: string, setValue: (val: string) => void }) => {
+  const item = obj as Record<string, unknown>;
+
+  if (typeof item.name !== "string") {
+    return "invalid";
+  }
+
+  if (typeof item.value === "string") {
+    return "NewsLetterMonth";
+  }
+
+  if (item.value === undefined) {
+    return "NewsLetterYear";
+  }
+
+  return "invalid";
+}
+
+const Dropdown = ({
+  options,
+  value,
+  setValue,
+}: {
+  options: string[] | NewsLetterMonth[] | NewsLetterYear[];
+  value: string;
+  setValue: (val: string) => void;
+}) => {
   const [open, setOpen] = useState(false);
+
+  const dropdown = options.map((option) => {
+    if (typeof option === "string") {
+      return {
+        label: option,
+        value: option,
+      };
+    }
+    if (getNewsLetterType(option) === "NewsLetterYear") {
+      return {
+        label: option.name,
+        value: option.name,
+      };
+    }
+    if (getNewsLetterType(option) === "NewsLetterMonth") {
+      return {
+        label: option.name,
+        value: (option as NewsLetterMonth).value,
+      };
+    }
+  });
+
+  const label = dropdown.find((d) => d?.value === value)?.label;
+
   return (
     <div className="relative">
       <button
@@ -107,43 +178,106 @@ const Dropdown = ({ options, value, setValue }: { options: string[], value: stri
         aria-expanded={open}
         aria-label="Toggle dropdown"
       >
-        <span>{value}</span>
+        <span>{label}</span>
         <ChevronDown
-          className={`text-black-2 transition-transform duration-300 ease-in-out ${open ? "rotate-180" : "rotate-0"
-            }`}
+          className={`text-black-2 transition-transform duration-300 ease-in-out ${
+            open ? "rotate-180" : "rotate-0"
+          }`}
           size={18}
         />
       </button>
       {open && (
-        <div className="absolute z-10 left-0 top-12 min-w-[128px] bg-white rounded-xl  ring-1 ring-gray-4">
-          {options.map((opt) => (
-            <button
-              key={opt}
-              onClick={() => { setValue(opt); setOpen(false); }}
-              className={`w-full rounded-xl  text-left px-4 py-2  text-black-1 ${value === opt ? "bg-gray-1 text-purple-1" : ""}`}
-            >
-              {opt}
-            </button>
-          ))}
+        <div className="absolute z-10 left-0 top-12 min-w-[128px] bg-white rounded-xl  ring-1 ring-gray-4 w-full max-h-60 overflow-auto">
+          {dropdown.map((opt, index) => {
+            return (
+              <button
+                key={index}
+                onClick={() => {
+                  setValue(opt?.value || "");
+                  setOpen(false);
+                }}
+                className={`w-full rounded-xl  text-left px-4 py-2  text-black-1 ${value === opt?.value ? "bg-gray-1 text-purple-1" : ""}`}
+              >
+                {opt?.label}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>
   );
 };
 
-const NewsletterCards = () => {
-  const [month, setMonth] = useState(filters.month[0]);
-  const [year, setYear] = useState(filters.year[0]);
+const DEFAULT_PAGE_SIZE = 9;
+
+const NewsletterCards = ({ breadCrumb }: Props) => {
+  const [month, setMonth] = useState("");
+  const [year, setYear] = useState("");
+  const [monthDropDown, setMonthDropDown] = useState<NewsLetterMonth[]>([]);
+  const [yearDropDown, setYearDropDown] = useState<NewsLetterYear[]>([]);
   const [sort, setSort] = useState(filters.sort[0]);
   const [showFilters, setShowFilters] = useState(false);
+  // const [newsLetterList, setNewsLetterList] = useState<NewsletterItem[]>();
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [totalPages, setTotalPages] = useState<number>(1);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    async function fetchFilters() {
+      const response = await fetchNewsLetterFilters();
+      if (response.statusCode === 200 && typeof response.data === "object") {
+        const { months, years } = response.data as NewsLetterFilterResponse;
+        if (isArrayValidAndNotEmpty(months) && isArrayValidAndNotEmpty(years)) {
+          setMonthDropDown(months);
+          setMonth(
+            months.find((m) => m.name === "All" || Number(m.value) === 0)
+              ?.value || "All",
+          );
+          const sortedYears = [...years].sort(
+            (a, b) => Number(b.name) - Number(a.name),
+          );
+          setYearDropDown(sortedYears);
+          setYear(sortedYears[0].name);
+        }
+      } else {
+      }
+    }
+
+    fetchFilters();
+  }, []);
+
+  const { data } = useFetchNewsLetters({
+    page,
+    pageSize,
+    query: "",
+    commodityType: breadCrumb,
+    month: "",
+    year: "",
+    setLoading,
+    setTotalPages,
+  });
+
+  console.log(data, totalPages, "lksfd");
+
+  const newsletterCards = isArrayValidAndNotEmpty(data)
+    ? data.map((d) => {
+        return {
+          id: d.id,
+          title: d.title,
+          date: d.date,
+          img: d.thumbnail_img,
+          desc: d.description,
+          link: `/newsletter/${d.slug}`,
+        };
+      })
+    : cards;
 
   return (
     <section>
       <div className="py-4 md:py-6 stn-pad-x bg-white sticky top-0 z-10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-y-6">
-          <h2 className="stn-h2 text-purple-1">
-            Commodity Newsletter
-          </h2>
+          <h2 className="stn-h2 text-purple-1">{breadCrumb} Newsletter</h2>
 
           {/* FILTER button for mobile/tablet */}
           <div className="w-full md:hidden">
@@ -155,69 +289,148 @@ const NewsletterCards = () => {
             >
               <span>Filter</span>
               <ChevronDown
-                className={`text-black-2 transition-transform duration-300 ease-in-out ${showFilters ? "rotate-180" : "rotate-0"
-                  }`}
+                className={`text-black-2 transition-transform duration-300 ease-in-out ${
+                  showFilters ? "rotate-180" : "rotate-0"
+                }`}
                 size={18}
               />
             </button>
             {/* Accordion panel for dropdowns */}
             {showFilters && (
               <div className="flex flex-col gap-3 w-full animate-fade-in">
-                <Dropdown options={filters.month} value={month} setValue={setMonth} />
-                <Dropdown options={filters.year} value={year} setValue={setYear} />
-                <Dropdown options={filters.sort} value={sort} setValue={setSort} />
+                {isArrayValidAndNotEmpty(monthDropDown) && (
+                  <Dropdown
+                    // options={filters.month}
+                    options={monthDropDown}
+                    value={month}
+                    setValue={setMonth}
+                  />
+                )}
+                {isArrayValidAndNotEmpty(yearDropDown) && (
+                  <Dropdown
+                    // options={filters.year}
+                    options={yearDropDown}
+                    value={year}
+                    setValue={setYear}
+                  />
+                )}
+                {false && (
+                  <Dropdown
+                    options={filters.sort}
+                    value={sort}
+                    setValue={setSort}
+                  />
+                )}
               </div>
             )}
           </div>
 
           {/* Desktop filters: always visible and horizontal */}
           <div className="hidden md:flex gap-3 w-auto">
-            <Dropdown options={filters.month} value={month} setValue={setMonth} />
-            <Dropdown options={filters.year} value={year} setValue={setYear} />
-            <Dropdown options={filters.sort} value={sort} setValue={setSort} />
+            {isArrayValidAndNotEmpty(monthDropDown) && (
+              <Dropdown
+                // options={filters.month}
+                options={monthDropDown}
+                value={month}
+                setValue={setMonth}
+              />
+            )}
+            {isArrayValidAndNotEmpty(yearDropDown) && (
+              <Dropdown
+                // options={filters.year}
+                options={yearDropDown}
+                value={year}
+                setValue={setYear}
+              />
+            )}
+            {false && (
+              <Dropdown
+                options={filters.sort}
+                value={sort}
+                setValue={setSort}
+              />
+            )}
           </div>
         </div>
       </div>
 
-
       <div className="w-full mx-auto bg-gray-1 stn-pad-x md:pt-[50px] md:pb-[25px] py-[25px] relative z-0">
         {/* Cards Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {cards.map((card, idx) => (
-            <div
-              key={card.id}
-              className="bg-white rounded-xl border border-gray-4 flex flex-col overflow-hidden"
-            >
-              <div className="p-4 flex flex-col flex-1">
-                <div className="relative">
-                  <Image
-                    src={card.img}
-                    alt={card.title}
-                    width={480}
-                    height={280}
-                    className="w-full  object-cover rounded-lg mb-3.5"
-                    priority={idx === 0}
-                  />
-                  <div className="absolute top-3 left-3 text-white text-sm rounded-lg px-3 py-1 flex items-center gap-2 " style={{ backgroundColor: 'rgb(0 0 0 / 46%)' }}>
-                    <CalendarDays size={16} />
-                    {card.date}
+        {loading ? (
+          <div className=" h-100 flex items-center justify-center">
+            <CustomLoader />
+          </div>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {newsletterCards.map((card, idx) => (
+              <div
+                key={card.id}
+                className="bg-white rounded-xl border border-gray-4 flex flex-col overflow-hidden"
+              >
+                <div className="p-4 flex flex-col flex-1">
+                  <div className="relative">
+                    <ImageComp
+                      src={card.img}
+                      alt={card.title}
+                      width={480}
+                      height={280}
+                      customImageClassName="w-full  object-cover rounded-lg mb-3.5"
+                      priority={idx === 0}
+                    />
+                    <div
+                      className="absolute top-3 left-3 text-white text-sm rounded-lg px-3 py-1 flex items-center gap-2 "
+                      style={{ backgroundColor: "rgb(0 0 0 / 46%)" }}
+                    >
+                      <CalendarDays size={16} />
+                      {card.date}
+                    </div>
                   </div>
+                  <h3 className="font-medium text-lg md:text-2xl text-black-1 mb-2">
+                    {card.title}
+                  </h3>
+                  <p
+                    className="text-black-2 leading-relaxed md:text-lg text-base flex-1 mb-4 truncate line-clamp-1"
+                    dangerouslySetInnerHTML={{
+                      __html: card.desc as TrustedHTML,
+                    }}
+                  >
+                    {/* {card.desc} */}
+                  </p>
+                  <Link
+                    href={card.link}
+                    className="bg-purple-1 text-white rounded-lg px-2 sm:px-3 py-2 sm:py-2 text-sm sm:text-sm font-normal mt-auto w-fit shadow-none hover:bg-purple-2 transition"
+                  >
+                    Read More
+                  </Link>
                 </div>
-                <h3 className="font-medium text-lg md:text-2xl text-black-1 mb-2">{card.title}</h3>
-                <p className="text-black-2 leading-relaxed md:text-lg text-base flex-1 mb-4 truncate">{card.desc}</p>
-                <Link
-                  href={card.link}
-                  className="bg-purple-1 text-white rounded-lg px-2 sm:px-3 py-2 sm:py-2 text-sm sm:text-sm font-normal mt-auto w-fit shadow-none hover:bg-purple-2 transition"
-                >
-                  Read More
-                </Link>
               </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-5">
+            ))}
+          </div>
+        )}
+        {/* <div className="mt-5">
           <NewsList />
-        </div>
+        </div> */}
+        {totalPages !== 0 && (
+          <div className="mb-[30px] stn-pad-x relative z-1 mt-10 flex flex-col md:flex-row items-center justify-center gap-4 text-sm text-gray-700">
+            <CustomPagination
+              page={page}
+              totalPages={totalPages}
+              pageSize={pageSize}
+              pageSizeOptions={[9, 12, 15]}
+              onPageChange={(newPage) => {
+                if (newPage === page) return;
+                setLoading(true);
+                setPage(newPage);
+              }}
+              onPageSizeChange={(newSize) => {
+                if (newSize === pageSize) return;
+                setLoading(true);
+                setPageSize(newSize);
+                setPage(1); // Reset page when pageSize changes
+              }}
+            />
+          </div>
+        )}
       </div>
     </section>
   );

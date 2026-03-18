@@ -12,7 +12,7 @@ const NewsletterListings = () => {
 
   return (
     <div>
-      <Banner breadCrumb=' Newsletter listing'/>
+      <Banner breadCrumb='Newsletter listing'/>
       <NewsletterCards/>
     </div>
   );

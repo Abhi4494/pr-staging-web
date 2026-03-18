@@ -7,7 +7,7 @@ const NewsletterListings = () => {
   return (
     <div>
       <Banner breadCrumb={"ESG"}/>
-      <NewsletterCards/>
+      <NewsletterCards breadCrumb={"ESG"}/>
     </div>
   );
 };
