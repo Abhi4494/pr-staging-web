@@ -1,37 +1,74 @@
-import React from 'react'
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-
+import { fetchNewsLetter } from "@/lib/newsletter/api";
+import { NewsletterItem } from "@/interfaces";
+import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 
 const commodityArticles = [
   {
     title: "The Commodity Compass Week 28-29, 2025",
     link: "/newsletter/commodity/week-28-2025",
-    excerpt: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
+    description:
+      "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
   },
   {
     title: "The Commodity Compass Week 26-27, 2025",
     link: "/newsletter/commodity/week-26-2025",
-    excerpt: "The Commodity Compass Newsletter for Weeks 26-27, 2025 records dominant...",
+    description:
+      "The Commodity Compass Newsletter for Weeks 26-27, 2025 records dominant...",
   },
   {
     title: "The Commodity Compass Week 24-25, 2025",
     link: "/newsletter/commodity/week-24-2025",
-    excerpt: "The Commodity Compass Newsletter for Weeks 24-25, 2025 records dominant...",
+    description:
+      "The Commodity Compass Newsletter for Weeks 24-25, 2025 records dominant...",
   },
   {
     title: "The Commodity Compass Week 22-23, 2025",
     link: "/newsletter/commodity/week-22-2025",
-    excerpt: "The Commodity Compass Newsletter for Weeks 22-23, 2025 records dominant...",
+    description:
+      "The Commodity Compass Newsletter for Weeks 22-23, 2025 records dominant...",
   },
 ];
 
-const EsgNewsletter = () => {
+const EsgNewsletter = async () => {
+  let commodityNewsLetter: typeof commodityArticles = [];
+
+  const body = {
+    search_text: "",
+    commodity_type: "ESG",
+    month: "",
+    year: "",
+  };
+
+  const params = {
+    page: 1,
+    limit: 5,
+  };
+
+  const response = await fetchNewsLetter(body, params);
+  if (
+    response &&
+    response.statusCode === 200 &&
+    isArrayValidAndNotEmpty(response.data)
+  ) {
+    const rawApiData: NewsletterItem[] = response.data;
+    commodityNewsLetter = rawApiData.map((data) => {
+      return {
+        title: data.title,
+        description: data.description || "",
+        link: `/newsletter${data.slug}`,
+      };
+    });
+  } else {
+    commodityNewsLetter = commodityArticles;
+  }
+
   return (
     <div className="bg-white rounded-xl  border border-gray-4  p-4 md:p-7">
       <div className="grid grid-cols-1 md:grid-cols-2 md:gap-12 gap-6 items-center">
-
-  {/* Middle: Cover Image */} 
+        {/* Middle: Cover Image */}
         <div className="md:col-span-1 w-full flex items-center">
           <Image
             src="/newsletter/sustain.webp"
@@ -47,7 +84,8 @@ const EsgNewsletter = () => {
         <div className="space-y-3 md:col-span-1">
           <h2 className="stn-h2 text-purple-1 mb-1">ESG Newsletter</h2>
           <p className="text-black-1 text-base sm:text-lg">
-            Our team comprises of 200+ analysts with an average experience of over 9 years and related proficiency.
+            Our team comprises of 200+ analysts with an average experience of
+            over 9 years and related proficiency.
           </p>
           <div className="mt-2 inline-block">
             <Link
@@ -59,9 +97,9 @@ const EsgNewsletter = () => {
           </div>
         </div>
 
-          <div className="md:col-span-1 w-full flex items-center justify-end">
+        <div className="md:col-span-1 w-full flex items-center justify-end">
           <ul className="space-y-2">
-            {commodityArticles.map((item, idx) => (
+            {commodityNewsLetter.map((item, idx) => (
               <li key={idx} className=" border border-gray-4 p-4 rounded-lg">
                 <Link
                   href={item.link}
@@ -69,12 +107,14 @@ const EsgNewsletter = () => {
                 >
                   {item.title}
                 </Link>
-                <div className="text-black-1 text-base leading-relaxed">{item.excerpt}</div>
+                <div className="text-black-1 text-base leading-relaxed">
+                  {item.description}
+                </div>
               </li>
             ))}
           </ul>
         </div>
-      
+
         {/* Right: Article List */}
         <div className="md:col-span-1 w-full flex items-center justify-end">
           <Image
@@ -86,7 +126,6 @@ const EsgNewsletter = () => {
             priority
           />
         </div>
-      
       </div>
     </div>
   );
