@@ -3,7 +3,7 @@ import React from "react";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 
 interface Props {
-  breadCrumb: string;
+  breadCrumb?: string;
 }
 
 export const Banner = ({ breadCrumb }: Props) => {
