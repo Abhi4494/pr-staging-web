@@ -4,7 +4,7 @@ import PrCommodityNewsletter from "@/components/ui/sections/newsletter-home/PrCo
 import EsgNewsletter from "@/components/ui/sections/newsletter-home/EsgNewsletter";
 import JoinNewsletter from "@/components/ui/sections/newsletter-home/JoinNewsletter";
 
-export const adminBaseUrl = process.env.NEXT_PUBLIC_ADMIN_BASE_URL;
+// export const adminBaseUrl = process.env.NEXT_PUBLIC_ADMIN_BASE_URL;
 
 const NewsletterHome = () => {
   return (
