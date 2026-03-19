@@ -5,6 +5,7 @@ import CountryInputV2 from "./input-types/CountryInput";
 import DropDownInput from "./input-types/DropDownInput";
 import PriceTrendProductsInput from "./special-input-types/PriceTrendProductsInput";
 import CaptchaInput from "./special-input-types/CaptchaInput";
+import CaptchaInputV2 from "./special-input-types/CaptchaInputV2";
 import UploadFileInput from "./input-types/UploadFileInput";
 import SingleSelectIdInput from "./input-types/SingleSelectIdInput";
 
@@ -32,6 +33,7 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
     const isDropDownInput = type === "dropdown";
     const isPriceTrendProducts = type === "price-trend-products";
     const isCaptcha = type === "captcha";
+    const isCaptchaV2 = type === "captchaV2";
     const isUpload = type === "upload";
     const isSingleSelectId = type === "single-select-id";
 
@@ -129,6 +131,24 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
     if (isCaptcha) {
       return (
         <CaptchaInput
+          parentClass={parentClass}
+          inputContainerclass={className}
+          inputClass={"w-full"}
+          placeholder={placeholder}
+          id={id}
+          name={name}
+          value={value}
+          onChange={handleChange}
+          required={required}
+          pattern={pattern}
+          error={error}
+        />
+      );
+    }
+
+    if (isCaptchaV2) {
+      return (
+        <CaptchaInputV2
           parentClass={parentClass}
           inputContainerclass={className}
           inputClass={"w-full"}

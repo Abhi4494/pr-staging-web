@@ -75,7 +75,7 @@ function CaptchaInput(props: Props) {
         </div>
         <button
         type="button"
-          className={`${spin ? "animate-spin" : ""}`}
+          className={`${spin ? "animate-spin reverse-spin" : ""}`}
           // onClick={() => fetchCaptcha()}
           onClick={() => handleRefresh(500, setSpin)}
         >

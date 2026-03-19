@@ -222,3 +222,7 @@ button {
 .disabled-class {
   @apply disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed;
 }
+
+.reverse-spin {
+  animation-direction: reverse;
+}

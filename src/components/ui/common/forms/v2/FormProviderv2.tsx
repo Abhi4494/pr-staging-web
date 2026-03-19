@@ -105,8 +105,9 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   };
 
   // console.log(apiFields, "api");
-
-  const fields: Field[] = apiFields.some((f) => f.type === "captcha")
+  const captchaTypes = ["captcha", "captchaV2"];
+  const hasCaptchaField = apiFields.some((f) => captchaTypes.includes(f.type));
+  const fields: Field[] = hasCaptchaField
     ? apiFields
     : [...apiFields, defaultCaptchaField];
 
