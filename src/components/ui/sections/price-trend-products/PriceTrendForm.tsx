@@ -145,7 +145,7 @@ function PriceTrenForm() {
       name: InputFields.captcha.name,
       label: InputFields.captcha.label,
       apiField: "CaptchaInput",
-      type: "captcha",
+      type: "captchaV2",
       placeholder: InputFields.captcha.placeholder,
       captcha: "",
       value: "",

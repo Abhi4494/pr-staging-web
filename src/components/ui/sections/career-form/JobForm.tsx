@@ -155,7 +155,7 @@ function JobSubmitForm(props: Props) {
       label: "Please enter the captcha",
       placeholder: "Enter the captcha",
       apiField: "CaptchaInput",
-      type: "captcha",
+      type: "captchaV2",
       captcha: "",
       value: "",
       required: true,

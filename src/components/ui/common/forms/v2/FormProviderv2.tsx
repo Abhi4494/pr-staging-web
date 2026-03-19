@@ -90,7 +90,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     name: "captchaInput",
     label: "Please enter the captcha",
     apiField: "CaptchaInput",
-    type: "captcha",
+    type: "captchaV2",
     captcha: "",
     placeholder: "Enter Captcha Code",
     value: "",

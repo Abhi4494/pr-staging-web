@@ -150,7 +150,7 @@ function ContactUs(props: Props) {
       name: "captchaInput",
       label: "Please enter the captcha",
       apiField: "CaptchaInput",
-      type: "captcha",
+      type: "captchaV2",
       captcha: "",
       placeholder: "Enter Captcha Code",
       value: "",

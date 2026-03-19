@@ -144,7 +144,7 @@ function PCRProductRequestSample({ className }: Props) {
       label: captcha.label,
       placeholder: captcha.placeholder,
       apiField: "CaptchaInput",
-      type: "captcha",
+      type: "captchaV2",
       captcha: "",
       // placeholder: "Enter Captcha Code",
       value: "",

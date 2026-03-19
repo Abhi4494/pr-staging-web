@@ -142,7 +142,7 @@ function ContactForm() {
       name: InputFields.captcha.name,
       label: InputFields.captcha.label,
       apiField: "CaptchaInput",
-      type: "captcha",
+      type: "captchaV2",
       captcha: "",
       placeholder: InputFields.captcha.placeholder,
       value: "",

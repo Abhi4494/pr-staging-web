@@ -21,6 +21,7 @@ import CommonPhoneInput from "../common-inputs/PhoneInput";
 import Icon from "@/components/svgs";
 import CommonCountryInput from "../common-inputs/CountryInput";
 import { InputFields } from "@/data/Inputs";
+import { drawCaptcha } from "@/utils/drawCaptcha";
 
 interface Props {
   ProductId?: string;
@@ -74,6 +75,7 @@ function InquiryBeforeBuying(props: Props) {
   const [spin, setSpin] = React.useState<boolean>(false);
   const captchaContainerRef = React.useRef<HTMLDivElement | null>(null);
   const captchaInputRef = React.useRef<HTMLInputElement | null>(null);
+  const canvasRef = React.useRef<HTMLCanvasElement>(null);
 
   const {
     selectedCountryCode,
@@ -86,6 +88,13 @@ function InquiryBeforeBuying(props: Props) {
   useEffect(() => {
     setCaptcha(captchaToken);
   }, []);
+
+  React.useEffect(() => {
+    // setChallenge(captcha);
+    if (captchaToken) {
+      drawCaptcha(captchaToken, canvasRef);
+    }
+  }, [captchaToken]);
 
   // Check if form has any filled fields and notify parent
   useEffect(() => {
@@ -471,12 +480,25 @@ function InquiryBeforeBuying(props: Props) {
               {InputFields.captcha.label}
             </label>
             <div className="flex justify-between gap-2 flex-wrap @md:flex-nowrap items-center">
-              <div className="flex items-center gap-2">
-                <span className="px-4 py-2 rounded border border-dotted border-gray-4 bg-white text-center w-[120px] select-none">
+              {/* <div className="flex items-center gap-2"> */}
+              <div className="flex flex-wrap items-center gap-2">
+                {/* <span className="px-4 py-2 rounded border border-dotted border-gray-4 bg-white text-center w-[120px] select-none"> */}
+                <span className="rounded-lg border border-dotted border-gray-4 bg-gray-4 text-center select-none">
                   {spin ? (
-                    <LoaderV6 className="justify-center" dotBG="bg-gray-6" />
+                    // <LoaderV6 className="justify-center" dotBG="bg-gray-6" />
+                    <div className="w-[232px] h-[44px] flex items-center justify-center">
+                      <LoaderV6 dotBG="bg-gray-6" />
+                    </div>
                   ) : (
-                    captcha
+                    // captcha
+                    <canvas
+                      ref={canvasRef}
+                      width={230}
+                      height={42}
+                      className="border border-gray-200 rounded-md"
+                      role="img"
+                      aria-label="Imagen de captcha"
+                    />
                   )}
                 </span>
                 <button

@@ -135,7 +135,7 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       label: InputFields.captcha.label,
       placeholder: InputFields.captcha.placeholder,
       apiField: "CaptchaInput",
-      type: "captcha",
+      type: "captchaV2",
       captcha: "",
       value: "",
       required: true,
