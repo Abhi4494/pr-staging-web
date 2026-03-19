@@ -8,6 +8,7 @@ interface UseFetchNewsLettersParams {
   pageSize: number;
   setLoading: SetState<boolean>;
   setTotalPages: SetState<number>;
+  setTotalItems: SetState<number>;
   query?: string;
   commodityType?: string;
   month?: string;
@@ -27,6 +28,7 @@ export function useFetchNewsLetters({
   year = "",
   setLoading,
   setTotalPages,
+  setTotalItems,
 }: UseFetchNewsLettersParams): UseFetchNewsLettersResult {
   const [data, setData] = useState<NewsletterItem[]>([]);
   const controllerRef = useRef<AbortController | null>(null);
@@ -64,6 +66,7 @@ export function useFetchNewsLetters({
             currentPage === 1 ? response.data : [...prev, ...response.data]
           );
           setTotalPages(response.totalPages ?? 1);
+          setTotalItems(response.totalItems ?? 0);
         }
       } catch (err) {
         if (signal.aborted) return;

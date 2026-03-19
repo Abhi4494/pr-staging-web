@@ -16,6 +16,7 @@ import { useFetchNewsLetters } from "@/hooks/newsletter/useNewsLetterList";
 import CustomPagination from "../../common/CustomPagination";
 import CustomLoader from "../../common/loader/LoaderV5";
 import ImageComp from "../../common/defaults/ImageComp";
+import NoSearchResults from "../../common/defaults/NoSearchResults";
 
 interface Props {
   breadCrumb?: string;
@@ -27,86 +28,86 @@ const filters = {
   sort: ["Recent", "Old To New"],
 };
 
-const cards = [
-  {
-    id: 1,
-    title: "The Commodity Compass Week 28-29, 2025",
-    date: "Sep 13, 2024",
-    img: "/newsletter/news-blog.webp",
-    desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
-    link: "/newsletter/1",
-  },
-  {
-    id: 2,
-    title: "The Commodity Compass Week 28-29, 2025",
-    date: "Sep 13, 2024",
-    img: "/newsletter/news-blog.webp",
-    desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
-    link: "/newsletter/2",
-  },
-  {
-    id: 3,
-    title: "The Commodity Compass Week 28-29, 2025",
-    date: "Sep 13, 2024",
-    img: "/newsletter/news-blog.webp",
-    desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
-    link: "/newsletter/3",
-  },
+// const cards = [
+//   {
+//     id: 1,
+//     title: "The Commodity Compass Week 28-29, 2025",
+//     date: "Sep 13, 2024",
+//     img: "/newsletter/news-blog.webp",
+//     desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
+//     link: "/newsletter/1",
+//   },
+//   {
+//     id: 2,
+//     title: "The Commodity Compass Week 28-29, 2025",
+//     date: "Sep 13, 2024",
+//     img: "/newsletter/news-blog.webp",
+//     desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
+//     link: "/newsletter/2",
+//   },
+//   {
+//     id: 3,
+//     title: "The Commodity Compass Week 28-29, 2025",
+//     date: "Sep 13, 2024",
+//     img: "/newsletter/news-blog.webp",
+//     desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
+//     link: "/newsletter/3",
+//   },
 
-  {
-    id: 4,
-    title: "The Commodity Compass Week 28-29, 2025",
-    date: "Sep 13, 2024",
-    img: "/newsletter/news-blog.webp",
-    desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
-    link: "/newsletter/3",
-  },
+//   {
+//     id: 4,
+//     title: "The Commodity Compass Week 28-29, 2025",
+//     date: "Sep 13, 2024",
+//     img: "/newsletter/news-blog.webp",
+//     desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
+//     link: "/newsletter/3",
+//   },
 
-  {
-    id: 5,
-    title: "The Commodity Compass Week 28-29, 2025",
-    date: "Sep 13, 2024",
-    img: "/newsletter/news-blog.webp",
-    desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
-    link: "/newsletter/3",
-  },
+//   {
+//     id: 5,
+//     title: "The Commodity Compass Week 28-29, 2025",
+//     date: "Sep 13, 2024",
+//     img: "/newsletter/news-blog.webp",
+//     desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
+//     link: "/newsletter/3",
+//   },
 
-  {
-    id: 6,
-    title: "The Commodity Compass Week 28-29, 2025",
-    date: "Sep 13, 2024",
-    img: "/newsletter/news-blog.webp",
-    desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
-    link: "/newsletter/3",
-  },
+//   {
+//     id: 6,
+//     title: "The Commodity Compass Week 28-29, 2025",
+//     date: "Sep 13, 2024",
+//     img: "/newsletter/news-blog.webp",
+//     desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
+//     link: "/newsletter/3",
+//   },
 
-  {
-    id: 7,
-    title: "The Commodity Compass Week 28-29, 2025",
-    date: "Sep 13, 2024",
-    img: "/newsletter/news-blog.webp",
-    desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
-    link: "/newsletter/3",
-  },
+//   {
+//     id: 7,
+//     title: "The Commodity Compass Week 28-29, 2025",
+//     date: "Sep 13, 2024",
+//     img: "/newsletter/news-blog.webp",
+//     desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
+//     link: "/newsletter/3",
+//   },
 
-  {
-    id: 8,
-    title: "The Commodity Compass Week 28-29, 2025",
-    date: "Sep 13, 2024",
-    img: "/newsletter/news-blog.webp",
-    desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
-    link: "/newsletter/3",
-  },
+//   {
+//     id: 8,
+//     title: "The Commodity Compass Week 28-29, 2025",
+//     date: "Sep 13, 2024",
+//     img: "/newsletter/news-blog.webp",
+//     desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
+//     link: "/newsletter/3",
+//   },
 
-  {
-    id: 9,
-    title: "The Commodity Compass Week 28-29, 2025",
-    date: "Sep 13, 2024",
-    img: "/newsletter/news-blog.webp",
-    desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
-    link: "/newsletter/3",
-  },
-];
+//   {
+//     id: 9,
+//     title: "The Commodity Compass Week 28-29, 2025",
+//     date: "Sep 13, 2024",
+//     img: "/newsletter/news-blog.webp",
+//     desc: "The Commodity Compass Newsletter for Weeks 28-29, 2025 records dominant...",
+//     link: "/newsletter/3",
+//   },
+// ];
 
 export function getNewsLetterType(
   obj: unknown,
@@ -220,8 +221,9 @@ const NewsletterCards = ({ breadCrumb }: Props) => {
   // const [newsLetterList, setNewsLetterList] = useState<NewsletterItem[]>();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
-  const [totalPages, setTotalPages] = useState<number>(1);
-  const [loading, setLoading] = useState(false);
+  const [totalPages, setTotalPages] = useState<number>(0);
+  const [totalItems, setTotalItems] = useState<number>(0);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchFilters() {
@@ -256,9 +258,8 @@ const NewsletterCards = ({ breadCrumb }: Props) => {
     year: "",
     setLoading,
     setTotalPages,
+    setTotalItems,
   });
-
-  console.log(data, totalPages, "lksfd");
 
   const newsletterCards = isArrayValidAndNotEmpty(data)
     ? data.map((d) => {
@@ -271,7 +272,12 @@ const NewsletterCards = ({ breadCrumb }: Props) => {
           link: `/newsletter/${d.slug}`,
         };
       })
-    : cards;
+    : [];
+
+  const showPagination =
+    totalItems > DEFAULT_PAGE_SIZE &&
+    isArrayValidAndNotEmpty(newsletterCards) &&
+    totalPages > 0;
 
   return (
     <section>
@@ -357,10 +363,10 @@ const NewsletterCards = ({ breadCrumb }: Props) => {
       <div className="w-full mx-auto bg-gray-1 stn-pad-x md:pt-[50px] md:pb-[25px] py-[25px] relative z-0">
         {/* Cards Grid */}
         {loading ? (
-          <div className=" h-100 flex items-center justify-center">
+          <div className="h-100 flex items-center justify-center">
             <CustomLoader />
           </div>
-        ) : (
+        ) : isArrayValidAndNotEmpty(newsletterCards) ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {newsletterCards.map((card, idx) => (
               <div
@@ -406,11 +412,15 @@ const NewsletterCards = ({ breadCrumb }: Props) => {
               </div>
             ))}
           </div>
+        ) : (
+          <div className="h-20 flex items-center justify-center">
+            <NoSearchResults placeholder="No Newsletters found for given criteria." />
+          </div>
         )}
         {/* <div className="mt-5">
           <NewsList />
         </div> */}
-        {totalPages !== 0 && (
+        {showPagination && (
           <div className="mb-[30px] stn-pad-x relative z-1 mt-10 flex flex-col md:flex-row items-center justify-center gap-4 text-sm text-gray-700">
             <CustomPagination
               page={page}
