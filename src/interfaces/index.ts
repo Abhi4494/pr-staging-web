@@ -645,6 +645,7 @@ export interface CommodityNewsletterDetail {
   MetaKeywords: string;
   CanonicalUrl: string;
   BreadCrumb: string;
+  MetaTags: string | null;
   MetaScripts: string | null;
 
   commodity_newsletter_images: CommodityNewsletterImage[];

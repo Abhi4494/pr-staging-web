@@ -17,6 +17,8 @@ import CustomPagination from "../../common/CustomPagination";
 import CustomLoader from "../../common/loader/LoaderV5";
 import ImageComp from "../../common/defaults/ImageComp";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
+// import useOutsideClick from "@/hooks/useOutsideClick";
+import { useOutsideClickV2 } from "@/hooks/useOutsideClickV2";
 
 interface Props {
   breadCrumb?: string;
@@ -146,6 +148,27 @@ const Dropdown = ({
   setValue: (val: string) => void;
 }) => {
   const [open, setOpen] = useState(false);
+  const dropdownRef = React.useRef<HTMLDivElement>(null);
+
+  // useEffect(() => {
+  //   const handleClickOutside = (event: MouseEvent) => {
+  //     if (
+  //       dropdownRef.current &&
+  //       !dropdownRef.current.contains(event.target as Node)
+  //     ) {
+  //       setOpen(false);
+  //     }
+  //   };
+
+  //   document.addEventListener("mousedown", handleClickOutside);
+  //   return () => {
+  //     document.removeEventListener("mousedown", handleClickOutside);
+  //   };
+  // }, []);
+
+  useOutsideClickV2(dropdownRef, () => {
+    setOpen(false);
+  });
 
   const dropdown = options.map((option) => {
     if (typeof option === "string") {
@@ -171,7 +194,7 @@ const Dropdown = ({
   const label = dropdown.find((d) => d?.value === value)?.label;
 
   return (
-    <div className="relative">
+    <div ref={dropdownRef} className="relative">
       <button
         type="button"
         className="bg-gray-1 text-black-1 border border-gray-4 rounded-xl px-5 py-2 w-48 flex justify-between items-center"

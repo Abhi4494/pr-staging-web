@@ -4,9 +4,12 @@ import NewsLetterCaro from "@/components/ui/sections/newsletter-pdf/NewsLetterCa
 import { CommodityNewsletterDetail } from "@/interfaces";
 import { fetchNewsLetterDetail } from "@/lib/newsletter/api";
 import { UrlParams } from "@/types";
+import { seoImage, seoImageObj } from "@/utils/helpers";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import React from "react";
+import React, { cache } from "react";
+
+export const revalidate = 300; // Revalidate every 5 minutes
 
 const newsletterData = {
   heading: "The Commodity Compass 2025 Week 28 – Week 29",
@@ -33,10 +36,61 @@ const newsletterData = {
 //   </ul>
 // `;
 
+const getNewsLetterDetails = cache(async (slug: string) => {
+  return await fetchNewsLetterDetail({ url: slug });
+});
+
+export async function generateMetadata({ params }: UrlParams) {
+  const { slug } = await params;
+  // Fetch newsletter details using the slug
+  const response = await getNewsLetterDetails(slug);
+
+  if (!response || response.statusCode !== 200 || response.data === undefined) {
+    return {
+      title: "Newsletter Detail",
+      description: "Detailed view of the newsletter.",
+    };
+  }
+
+  const seoData = response.data as CommodityNewsletterDetail;
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+        description: seoData.MetaDescription,
+        alternates: {
+          canonical: seoData.CanonicalUrl,
+        },
+        keywords: seoData.MetaKeywords,
+        robots: {
+          index: !!seoData.IsIndex,
+          follow: !!seoData.IsFollow,
+        },
+        other: {
+        "meta-tags": seoData.MetaTags,
+          breadcrumb: seoData.BreadCrumb,
+        },
+        openGraph: {
+          title: seoData.MetaTitle || "Procurement Resource",
+          description: seoData.MetaDescription,
+          url: seoData.CanonicalUrl,
+          siteName: "Procurement Resource",
+          type: "website",
+          images: [seoImageObj],
+        },
+        twitter: {
+          card: "summary_large_image",
+          title: seoData.MetaTitle || "Procurement Resource",
+          description: seoData.MetaDescription,
+          images: [seoImage],
+          site: "@cliqtax",
+        },
+  };  
+}
+
 const NewsletterPdf = async ({ params }: UrlParams) => {
   const { slug } = await params;
 
-  const response = await fetchNewsLetterDetail({ url: slug });
+  // const response = await fetchNewsLetterDetail({ url: slug });
+  const response = await getNewsLetterDetails(slug);
 
   if (!response || response.statusCode !== 200 || response.data === undefined) {
     return notFound();
