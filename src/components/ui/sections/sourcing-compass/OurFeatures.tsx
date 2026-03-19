@@ -73,6 +73,7 @@ function OurFeatures() {
           <ImageComp
             src={"/sourcing-compass/our-feature.webp"}
             alt="Sourcing compass dashboard"
+            width={1100}
             customClassName="translate-y-10 px-14"
           />
         </div>
