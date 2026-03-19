@@ -1,8 +1,10 @@
 // "use client";
 import Banner from "@/components/ui/sections/newsletter-pdf/Banner";
+import NewsLetterCaro from "@/components/ui/sections/newsletter-pdf/NewsLetterCaro";
 import { CommodityNewsletterDetail } from "@/interfaces";
 import { fetchNewsLetterDetail } from "@/lib/newsletter/api";
 import { UrlParams } from "@/types";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import React from "react";
 
@@ -36,39 +38,76 @@ const NewsletterPdf = async ({ params }: UrlParams) => {
 
   const response = await fetchNewsLetterDetail({ url: slug });
 
-  if (response.statusCode !== 200 && response.data === undefined) {
+  if (!response || response.statusCode !== 200 || response.data === undefined) {
     return notFound();
   }
 
-  const { BreadCrumb, title, description } =
-    response.data as CommodityNewsletterDetail;
+  const {
+    BreadCrumb,
+    title,
+    description,
+    commodity_newsletter_images,
+    pdf,
+    linkedin_url,
+  } = response.data as CommodityNewsletterDetail;
 
   return (
     <>
       <Banner breadCrumb={BreadCrumb} />
       <section className="bg-gray-1 stn-pad-x md:py-[50px] py-[25px]">
-        <div className="mx-auto bg-white p-4 rounded-xl">
-          <h2 className="stn-h2 text-black-1 font-semibold mb-6">{title}</h2>
-          <div className="space-y-5">
-            <p
-              className="text-black-2 space-y-5 md:text-lg text:base leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: description as TrustedHTML}}
-            ></p>
-            {false &&
-              newsletterData.paragraphs.map((para, idx) => (
-                <p
-                  key={idx}
-                  className="text-black-2 md:text-lg text:base leading-relaxed"
-                >
-                  {para}
-                </p>
-              ))}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-12 xl:gap-24">
+          <div className="col-span-7 mx-auto bg-white p-4 rounded-xl">
+            <h2 className="stn-h2 text-black-1 font-semibold mb-6">{title}</h2>
+            <div className="space-y-5">
+              <p
+                className="text-black-2 space-y-5 md:text-lg text:base leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: description as TrustedHTML }}
+              ></p>
+              {false &&
+                newsletterData.paragraphs.map((para, idx) => (
+                  <p
+                    key={idx}
+                    className="text-black-2 md:text-lg text:base leading-relaxed"
+                  >
+                    {para}
+                  </p>
+                ))}
+              <div className="flex gap-2">
+                {pdf && (
+                  <a href={pdf} target="_blank" rel="noopener noreferrer">
+                    <Image
+                      src="/pdf.webp"
+                      width={50}
+                      height={50}
+                      alt="PDF Icon"
+                      className="w-6 h-6"
+                    />
+                  </a>
+                )}
+                {linkedin_url && (
+                  <a
+                    href={linkedin_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Image
+                      src="/in.svg"
+                      width={50}
+                      height={50}
+                      alt="linkedin Icon"
+                      className="w-6 h-6"
+                    />
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
-
-          {/* <div
-                        className="prose max-w-none text-gray-700"
-                        dangerouslySetInnerHTML={{ __html: htmlFromEditor }}
-                    /> */}
+          <div className="col-span-5">
+            <NewsLetterCaro
+              altText={title}
+              imageUrls={commodity_newsletter_images}
+            />
+          </div>
         </div>
       </section>
     </>
@@ -76,3 +115,16 @@ const NewsletterPdf = async ({ params }: UrlParams) => {
 };
 
 export default NewsletterPdf;
+
+{
+  /* <div className="share-icon-sec">
+  <div className="bunch-share-icon">
+    <a href="https://d3jmviwbyolu2u.cloudfront.net/emr/newsletter/696dd28050e14-the-commodity-compass-newsletter-week-50-51-2025.pdf" target="_blank" className="all-btn-common-sec btn-save">
+      <img src="https://www.expertmarketresearch.com/assets/image/newsletter-detail/pdf.png" className="img-fluid" alt=".....">
+    </a>
+    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7417907204508422144/" target="_blank" className="all-btn-common-sec btn-save">
+      <img src="https://www.expertmarketresearch.com/assets/image/newsletter-detail/lnd.png" className="img-fluid" alt=".....">
+      </a>
+  </div>
+</div> */
+}
