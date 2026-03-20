@@ -1,0 +1,74 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+```bash
+npm run dev      # Start dev server (Next.js)
+npm run build    # Production build
+npm run start    # Start production server
+npm run lint     # ESLint (next lint)
+```
+
+No test runner is configured.
+
+## Architecture
+
+**Next.js 15 App Router** with React 19, TypeScript, Tailwind CSS 4, and SASS.
+
+### API Layer (`src/lib/`)
+
+- **Axios clients** in `src/lib/axios/`: `prLocalClientApi` (with Content-Type) and `prApiClientWithoutContent` (for FormData uploads). Both attach `x-auth-token` from `NEXT_PUBLIC_API_KEY`.
+- Feature-specific API modules (`pcr/`, `mcr/`, `price-trends/`, `forms/`, `seo-data/`, `homepage/`, `blog/`, etc.) export async functions consumed by pages and hooks.
+- Backend is ASP.NET Core at `NEXT_PUBLIC_LOCAL_BASE_URL` with versioned REST endpoints (`/api/v1/`).
+
+### Data Fetching
+
+- **Server-side** async calls in page components, often using `Promise.allSettled()` for parallel resilient fetching.
+- **ISR** via `revalidate` exports on pages (e.g., homepage: 300s).
+- **Custom hooks** in `src/hooks/` for client-side data (blogs, careers, price-trends).
+
+### Routing
+
+- 100+ routes in `src/app/` using file-based routing with dynamic segments (`[slug]`, `[page]`) and route groups (`(pcr)`).
+- `src/middleware.ts` handles URL normalization and fetches redirect mappings from the API for legacy URLs.
+
+### State & Context
+
+- Redux is installed but minimally used. Most state lives in React hooks.
+- `LayoutPropsProvider` (`src/providers/LayoutPropsProvider.tsx`) is a generic context for passing layout props through the component tree. Use `useLayoutProps<T>()` or `useLayoutProp(key)`.
+
+### Component Organization (`src/components/`)
+
+- `ui/sections/` — Page-specific section components (organized by page: `about-us/`, `blog-detail/`, etc.)
+- `ui/pr_header/`, `ui/pr_footer/` — Site header and footer
+- `ui/common/` — Shared widgets and popups
+- `ui/graphs/` — Chart components (D3, Nivo)
+- `svgs/` — SVG icon components
+- `seo/` — JSON-LD and structured data
+
+### Authentication
+
+- Cookie-based: `.AspNetCore.Cookies` for logged-in state.
+- `useAuth()` hook checks `/api/auth` endpoint (returns `{ isLoggedIn }`).
+- API requests use `x-auth-token` header (not user auth — it's a service key).
+
+### Forms & CAPTCHA
+
+- `fetchQuickFormAPI()` for JSON submissions, `fetchFormDataAPI()` for multipart.
+- Canvas-based CAPTCHA: generated client-side via `generateCaptchaToken()` in `src/utils/helpers.ts`, rendered on canvas in `CaptchaInputV2`, and verified frontend-only in `FormProviderv2.tsx` by comparing user input against the generated token. The API routes (`/api/captcha/generate` and `/api/captcha/verify`) exist but are **not in use**.
+
+### Performance Patterns
+
+- `ClientOnlyWidgets` uses dynamic imports + `requestIdleCallback` to defer non-critical widgets (LiveChat, Cookies, Toast).
+- Font preloading (Inter for body, Lora for headings).
+- Next.js Image component with allowed domains configured in `next.config.ts`.
+
+### Tailwind Theme
+
+Custom breakpoints use `desk-lg/md/sm`, `tab-lg/md/sm`, `mob-lg/md/sm` naming. Primary color is `#6B46C1`. Font families: Inter (body), Lora (headings).
+
+### Path Alias
+
+`@/*` maps to `src/*` (configured in `tsconfig.json`).
