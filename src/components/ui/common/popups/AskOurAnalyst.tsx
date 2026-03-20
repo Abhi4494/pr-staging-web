@@ -88,10 +88,10 @@ function AskOurAnalyst(props: Props) {
 
   React.useEffect(() => {
     // setChallenge(captcha);
-    if (captchaToken) {
-      drawCaptcha(captchaToken, canvasRef);
+    if (captcha) {
+      drawCaptcha(captcha, canvasRef);
     }
-  }, [captchaToken]);
+  }, [captcha]);
 
   // Check if form has any filled fields and notify parent
   useEffect(() => {

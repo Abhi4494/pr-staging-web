@@ -71,10 +71,10 @@ function PCRPurchaseForm(props: Props) {
 
   React.useEffect(() => {
     // setChallenge(captcha);
-    if (defaultCaptcha) {
-      drawCaptcha(defaultCaptcha, canvasRef);
+    if (captcha) {
+      drawCaptcha(captcha, canvasRef);
     }
-  }, [defaultCaptcha]);
+  }, [captcha]);
 
   // Handle input changes
   const handleChange = (
