@@ -72,3 +72,6 @@ Custom breakpoints use `desk-lg/md/sm`, `tab-lg/md/sm`, `mob-lg/md/sm` naming. P
 ### Path Alias
 
 `@/*` maps to `src/*` (configured in `tsconfig.json`).
+
+### Intructions
+- whatever images, console logs or any other data you get save or add it inside dummy folder
