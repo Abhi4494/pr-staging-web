@@ -45,3 +45,4 @@ dummy/*
 
 # claude code
 .mcp.json
+.claude
