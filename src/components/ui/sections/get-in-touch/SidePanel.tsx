@@ -17,7 +17,7 @@
 const CONTACT_INFO = [
   {
     label: "Phone Support",
-    value: "+1 (800) 123-4567",
+    value: "+1-307-363-1045",
     /** Telephone handset icon (Heroicons outline style) */
     icon: (
       <svg
@@ -110,7 +110,7 @@ export default function SidePanel() {
       </p>
 
       {/* Contact information list — matches HTML: gap 16px, mb-32px */}
-      <div className="flex flex-col gap-[16px] md:mb-[32px]">
+      <div className="flex flex-col gap-[16px] lg:mb-[32px]">
         {CONTACT_INFO.map((item) => (
           <div key={item.label} className="flex items-start gap-[14px]">
             {/* Icon box — purple-light background */}
