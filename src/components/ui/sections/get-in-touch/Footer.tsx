@@ -14,7 +14,7 @@ export default function Footer() {
         </div>
         <span className="text-white text-[13px] font-semibold">Procurement Resource</span>
       </div>
-      <span className="text-[#555] text-[12px]">&copy; 2025 procurementresource.com &middot; All rights reserved</span>
+      <span className="text-[#555] text-[12px]">&copy; {new Date().getFullYear()} procurementresource.com &middot; All rights reserved</span>
     </footer>
   );
 }

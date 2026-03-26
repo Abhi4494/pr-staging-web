@@ -26,7 +26,7 @@ export default function GetInTouchPage() {
       <Hero />
 
       {/* Page body — matches HTML: max-width 1080px, grid 300px + 1fr, gap 52px, padding 52px */}
-      <div className="w-full max-w-[1080px] mx-auto px-[52px] pt-[52px] pb-[80px] grid grid-cols-[300px_1fr] gap-[52px] tab-sm:grid-cols-1 tab-sm:px-[20px] tab-sm:pt-[32px] tab-sm:pb-[60px] tab-sm:gap-[32px]">
+      <div className="w-full max-w-[1080px] mx-auto px-[52px] pt-[52px] pb-[80px] grid grid-cols-[300px_1fr] gap-[52px] tab-lg:grid-cols-1 tab-lg:px-[20px] tab-lg:pt-[32px] tab-lg:pb-[60px] tab-lg:gap-[32px]">
         <SidePanel />
         <ContactForm />
       </div>
