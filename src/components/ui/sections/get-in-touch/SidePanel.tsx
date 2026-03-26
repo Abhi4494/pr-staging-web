@@ -10,6 +10,8 @@
  * All styling uses Tailwind utility classes. No external CSS is required.
  */
 
+import React from "react";
+
 /**
  * Contact information entries rendered as icon + label + value rows.
  * SVG markup is kept inline to avoid extra component files.
@@ -18,6 +20,7 @@ const CONTACT_INFO = [
   {
     label: "Phone Support",
     value: "+1-307-363-1045",
+    href: "tel:+13073631045",
     /** Telephone handset icon (Heroicons outline style) */
     icon: (
       <svg
@@ -38,6 +41,7 @@ const CONTACT_INFO = [
   {
     label: "Email Us",
     value: "info@procurementresource.com",
+    href: "mailto:info@procurementresource.com",
     /** Envelope icon */
     icon: (
       <svg
@@ -77,7 +81,7 @@ const CONTACT_INFO = [
       </svg>
     ),
   },
-] as const;
+] as { label: string; value: string; href?: string; icon: React.ReactElement }[];
 
 /**
  * Bullet points for the "Why Procurement Resource?" section.
@@ -121,7 +125,13 @@ export default function SidePanel() {
               <span className="text-[13px] font-semibold text-[#1a1a1a]">
                 {item.label}
               </span>
-              <span className="text-[13px] text-[#888]">{item.value}</span>
+              {item.href ? (
+                <a href={item.href} className="text-[13px] text-[#888] hover:text-[#7847DC] transition-colors">
+                  {item.value}
+                </a>
+              ) : (
+                <span className="text-[13px] text-[#888]">{item.value}</span>
+              )}
             </div>
           </div>
         ))}
