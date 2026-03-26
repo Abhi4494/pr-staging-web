@@ -21,11 +21,11 @@ function ImageComp({
   ...props
 }: CustomImageProps) {
   const { src, width, height, alt, ...rest } = props;
-  const [imgSrc, setImgSrc] = React.useState(src);
+  const [imgSrc, setImgSrc] = React.useState(src || fallbackSrc);
 
     React.useEffect(() => {
-      setImgSrc(src);
-    }, [src]);
+      setImgSrc(src || fallbackSrc);
+    }, [src, fallbackSrc]);
 
   return (
     <>

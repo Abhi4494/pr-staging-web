@@ -39,29 +39,8 @@ async function fetchRedirectUrlEdge(
 }
 
 export async function middleware(req: NextRequest) {
-  const { href, pathname, search } = req.nextUrl;
+  const { pathname, search } = req.nextUrl;
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL;
-
-  // Exclude static assets, images, and other non-relevant paths from middleware
-  const excludePatterns = [
-    "/_next/", // Exclude Next.js build files
-    "/static/", // Exclude static assets
-    "/_next/image", // Exclude image optimization requests
-    "image", // Exclude static assets
-    "api", // Exclude static assets
-    ".webp", // Exclude webp image files
-    ".svg", // Exclude svg image files
-    ".jpg", // Exclude svg image files
-    ".png", // Exclude svg image files
-    ".xml", // Exclude svg image files
-    ".json",
-    ".ico",
-  ];
-
-  // If the requested URL contains any of the above patterns, allow it through
-  if (excludePatterns.some((pattern) => href.includes(pattern))) {
-    return NextResponse.next();
-  }
 
   const normalizedUrl = `${hostUrl}${pathname}${search}`;
 
@@ -74,7 +53,12 @@ export async function middleware(req: NextRequest) {
   return NextResponse.next();
 }
 
-// This tells Next.js to apply this middleware to all paths
+// Middleware matcher — excludes static assets at the framework level.
+// Next.js will NOT invoke the middleware function for any path matching
+// the negative lookahead (static files, images, fonts, etc.)
+// This eliminates the overhead of spinning up the function for every request.
 export const config = {
-  matcher: ["/:path*"], // Apply middleware to all URLs
+  matcher: [
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|woff|woff2|xml|json|txt)$).*)",
+  ],
 };

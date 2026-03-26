@@ -1,0 +1,112 @@
+/**
+ * Cached API functions for Root Layout
+ *
+ * These use native fetch() (NOT Axios) so that Next.js ISR caching works.
+ * Axios bypasses Next.js's built-in fetch cache — these functions exist
+ * specifically for the root layout where caching is critical.
+ *
+ * How it works:
+ * - React.cache() deduplicates calls within a single render/request
+ *   (e.g., if layout.tsx and page.tsx both call fetchCategoriesCached,
+ *   only 1 actual fetch happens)
+ * - next: { revalidate } caches the response across ALL requests via ISR
+ *   (e.g., revalidate: 3600 means the API is called at most once per hour,
+ *   all users get the cached version instantly)
+ *
+ * These functions are ONLY used in layout.tsx. Other pages/components
+ * continue using the original Axios-based functions from api.ts.
+ */
+import { cache } from "react";
+
+const BASE_URL = process.env.NEXT_PUBLIC_LOCAL_BASE_URL;
+const API_KEY = process.env.NEXT_PUBLIC_API_KEY;
+
+/** Common headers for all API calls */
+const headers: HeadersInit = {
+  "Content-Type": "application/json",
+  "x-auth-token": API_KEY || "",
+};
+
+/**
+ * Cached categories for header navigation menu.
+ * Revalidates every 1 hour (3600s) — categories rarely change.
+ * Deduped within a single request via React.cache().
+ */
+export const fetchCategoriesCached = cache(async () => {
+  try {
+    const res = await fetch(`${BASE_URL}master/industries/list`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ name: "" }),
+      next: { revalidate: 3600 },
+    });
+
+    if (!res.ok) return null;
+
+    const data = await res.json();
+
+    if (
+      data?.statusCode === 200 &&
+      data?.data !== undefined &&
+      Array.isArray(data.data) &&
+      data.data.length > 0
+    ) {
+      return data;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+});
+
+/**
+ * Cached counter values for header (report counts, subscriptions, etc).
+ * Revalidates every 1 hour (3600s) — counters change infrequently.
+ * Deduped within a single request via React.cache().
+ */
+export const fetchCounterValuesCached = cache(async () => {
+  try {
+    const res = await fetch(`${BASE_URL}master/setting`, {
+      method: "GET",
+      headers,
+      next: { revalidate: 3600 },
+    });
+
+    if (!res.ok) return null;
+
+    const data = await res.json();
+
+    if (data?.statusCode === 200 && data?.data) {
+      return data;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+});
+
+/**
+ * Cached analytics/SEO head scripts (GTM, Clarity, webmaster tags).
+ * Revalidates every 24 hours (86400s) — scripts almost never change.
+ * Deduped within a single request via React.cache().
+ */
+export const fetchHeadScriptCached = cache(async () => {
+  try {
+    const res = await fetch(`${BASE_URL}master/seo-setting`, {
+      method: "GET",
+      headers,
+      next: { revalidate: 86400 },
+    });
+
+    if (!res.ok) return null;
+
+    const data = await res.json();
+
+    if (data?.statusCode === 200 && data?.data) {
+      return data;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+});

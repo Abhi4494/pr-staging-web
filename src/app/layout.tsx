@@ -4,9 +4,12 @@ import "./globals.css"; // ← critical only now (no footer/sections/gradients)
 import { Inter, Lora } from "next/font/google";
 import PR_Header from "@/components/ui/pr_header";
 import PR_Footer from "@/components/ui/pr_footer";
-import { fetchCategories, fetchCounterValues } from "@/lib/common/api";
+import {
+  fetchCategoriesCached,
+  fetchCounterValuesCached,
+  fetchHeadScriptCached,
+} from "@/lib/common/api.cached";
 import { API_COUNTER_TYPE } from "@/types";
-import { fetchHeadScript } from "@/lib/seo-data/api";
 import { parseHeadHTML } from "@/lib/parseHeadHtml";
 import ClientOnlyWidgets from "@/components/ui/common/ClientOnlyWidgets";
 
@@ -41,9 +44,9 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const results = await Promise.allSettled([
-    fetchCounterValues(),
-    fetchCategories(),
-    fetchHeadScript(),
+    fetchCounterValuesCached(),
+    fetchCategoriesCached(),
+    fetchHeadScriptCached(),
   ]);
 
   let headerValues = {};
