@@ -15,7 +15,7 @@ const useCountryData = (isNeeded = true) => {
   const [inputRef, setInputRef] = useState<HTMLInputElement | null>(null); // Manage ref internally
   const [allCountryData, setAllCountryData] = useState<AllCountryData>([]); // New state to store all country data
   const [countryData, setCountryData] = useState<CountryData | null>(null); // New state to store all country data
-  const [countryCode, setCountryCode] = useState<string>("");
+  const [countryCode, setCountryCode] = useState<string>("+1");
 
   useEffect(() => {
     if (!isNeeded) return;

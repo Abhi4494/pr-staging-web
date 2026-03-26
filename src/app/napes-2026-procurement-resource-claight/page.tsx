@@ -1,5 +1,5 @@
 /**
- * /get-in-touch page — standalone contact page with its own header/footer.
+ * /napes-2026-procurement-resource-claight page — standalone contact page with its own header/footer.
  * Root PR_Header and PR_Footer are hidden via layout.tsx.
  */
 import type { Metadata } from "next";

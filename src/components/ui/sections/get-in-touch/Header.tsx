@@ -5,35 +5,32 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
-const NAV_ITEMS = [
-  { label: "Home", href: "/", active: false },
-  { label: "Reports", href: "/reports", active: false },
-  { label: "Insights", href: "/blog", active: false },
-  { label: "Contact", href: "/get-in-touch", active: true },
-] as const;
+// const NAV_ITEMS = [
+//   { label: "Home", href: "/", active: false },
+//   { label: "Reports", href: "/reports", active: false },
+//   { label: "Insights", href: "/blog", active: false },
+//   { label: "Contact", href: "/get-in-touch", active: true },
+// ];
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-[100] bg-white border-b border-[#e5e5e5] h-[64px] flex items-center justify-between px-[52px] tab-sm:px-[20px] a1">
-      {/* Logo — matches HTML: logo-mark 36x36 rounded-9px + logo-name Sora 15px */}
-      <Link href="/" className="flex items-center gap-[10px] no-underline">
-        <div
-          className="w-[36px] h-[36px] rounded-[9px] bg-[#7847DC] flex items-center justify-center text-white font-bold text-[13px]"
-          style={{ fontFamily: "var(--font-lora), serif" }}
-        >
-          PR
-        </div>
-        <span
-          className="text-[15px] font-bold text-black"
-          style={{ fontFamily: "var(--font-lora), serif" }}
-        >
-          Procurement <em className="text-[#7847DC] not-italic">Resource</em>
-        </span>
+    <header className="sticky top-0 z-[100] bg-white border-b border-[#e5e5e5] h-[64px] flex items-center justify-between px-[52px] tab-sm:px-[20px]">
+      {/* Logo */}
+      <Link href="/" className="block">
+        <Image
+          src="/pr_claight_logo.webp"
+          width={214}
+          height={38}
+          alt="Procurement Resource Logo"
+          priority
+          className="object-contain"
+        />
       </Link>
 
-      {/* Nav — matches HTML: gap 30px, 13.5px, #555 color, active = purple + font-600 */}
-      <nav className="flex gap-[30px] tab-sm:hidden">
+      {/* Nav — commented out for now */}
+      {/* <nav className="flex gap-[30px] tab-sm:hidden">
         {NAV_ITEMS.map((item) => (
           <Link
             key={item.label}
@@ -47,7 +44,7 @@ export default function Header() {
             {item.label}
           </Link>
         ))}
-      </nav>
+      </nav> */}
     </header>
   );
 }

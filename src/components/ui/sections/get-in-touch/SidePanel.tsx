@@ -110,7 +110,7 @@ export default function SidePanel() {
       </p>
 
       {/* Contact information list — matches HTML: gap 16px, mb-32px */}
-      <div className="flex flex-col gap-[16px] mb-[32px]">
+      <div className="flex flex-col gap-[16px] md:mb-[32px]">
         {CONTACT_INFO.map((item) => (
           <div key={item.label} className="flex items-start gap-[14px]">
             {/* Icon box — purple-light background */}

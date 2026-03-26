@@ -1,5 +1,5 @@
 /**
- * Layout for /get-in-touch — hides root PR_Header and PR_Footer
+ * Layout for /napes-2026-procurement-resource-claight — hides root PR_Header and PR_Footer
  * and removes the main spacing since this page has its own layout.
  *
  * Uses inline <style> to hide the root header/footer wrappers and
