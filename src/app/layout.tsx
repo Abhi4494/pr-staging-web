@@ -139,12 +139,16 @@ export default async function RootLayout({
         {parsedWebmaster.scriptTags}
       </head>
       <body className={`${inter.variable} ${lora.variable} antialiased`}>
-        <PR_Header
-          headerValues={headerValues as API_COUNTER_TYPE}
-          categories={categories}
-        />
+        <div id="root-header">
+          <PR_Header
+            headerValues={headerValues as API_COUNTER_TYPE}
+            categories={categories}
+          />
+        </div>
         <main className="space-y-[50px]">{children}</main>
-        <PR_Footer categories={categories} />
+        <div id="root-footer">
+          <PR_Footer categories={categories} />
+        </div>
         <ClientOnlyWidgets />
       </body>
     </html>
