@@ -13,9 +13,13 @@ export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: "Get in Touch — Procurement Resource",
+    title: "Napes 2026 Procurement Resource Claight",
     description:
       "Contact our procurement experts for tailored market intelligence, pricing data and supply chain insights. We respond within 24 hours.",
+    robots: {
+      index: false,
+      follow: false,
+    },
   };
 }
 
