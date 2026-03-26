@@ -74,7 +74,7 @@ const FIELDS: Field[] = [
     value: "",
     placeholder:
       "Tell us about your procurement needs or the markets you\u2019re interested in\u2026",
-    required: true,
+    required: false,
     row: 5,
     style: { containerClass: "col-span-full" },
   },
@@ -191,7 +191,7 @@ function ContactFormInner({ onSuccess }: { onSuccess: () => void }) {
                   className="text-[12px] font-semibold text-black"
                 >
                   {field.label}{" "}
-                  {field.required && <span className="text-[#7847DC]">*</span>}
+                  {field.required && <span className="text-red-500">*</span>}
                 </label>
 
                 {/* Phone field uses custom PhoneInput matching HTML design */}
