@@ -1,6 +1,5 @@
-import { fetchRedirectUrl } from "@/lib/common/api";
+// import { fetchRedirectUrl } from "@/lib/common/api";
 import { NextResponse } from "next/server";
-// import { parseString } from 'xml2js';
 
 // This function will handle requests to dynamic `.xml` routes
 export async function GET(req: Request) {
@@ -8,30 +7,20 @@ export async function GET(req: Request) {
 
   const { pathname } = temp;
 
+  // Only handle .xml requests (sitemaps) — skip everything else
+  if (pathname.split(".").at(-1) !== "xml") {
+    return;
+  }
+
   try {
-    if (pathname.split(".").at(-1) !== "xml") {
-      // notFound();
-      const response = await fetchRedirectUrl(req.url);
-      if (response) {
-        const data = response.data;
-        const redirectUrl = data.NewUrl;
-        return NextResponse.redirect(redirectUrl, 301);
-      }
-      return NextResponse.redirect(new URL("/error-404", req.url));
-      // Manually render your custom 404 page HTML or use an HTML file
-    }
-    // Fetch the sitemap XML based on the dynamic `page` parameter
     const response = await fetch(
-      // `https://your-api-endpoint.com/${temp}-sitemap.xml`
       `${process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${pathname}`,
     );
     if (response.status !== 200) {
-      // notFound();
-      return NextResponse.redirect(new URL("/error-404", req.url));
+      return;
     }
     const xmlText = await response.text();
 
-    // Return the XML content with the correct content type
     return new NextResponse(xmlText, {
       headers: {
         "Content-Type": "application/xml",
@@ -39,9 +28,7 @@ export async function GET(req: Request) {
     });
   } catch (err) {
     console.error("Error fetching sitemap:", err);
-    // return NextResponse.error();
-    // notFound();
-    return NextResponse.redirect(new URL("/error-404", req.url));
+    return;
   }
 }
 

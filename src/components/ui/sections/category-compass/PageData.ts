@@ -1,6 +1,3 @@
-import { Category } from "@/interfaces";
-import { fetchCategories } from "@/lib/common/api";
-
 const constantVariables = {
   imageCommonUrl: "/category-compass/",
   altText: "",
@@ -132,16 +129,6 @@ export const categoryCompassData = {
     h2Text: "Industries we served",
     paraText:
       "Gain valuable insights with our customizable reports, tailored to your industry needs and designed to drive informed business",
-    carouselData: ((await fetchCategories()).data as Category[]).map(
-      (category) => {
-        return {
-          id: Number(category.CategoryId),
-          type: "card",
-          imageUrl: category.CategoryImage,
-          altText: category.CategoryName,
-          text: category.CategoryName,
-        };
-      },
-    ),
+    carouselData: [] as { id: number; type: string; imageUrl: string; altText: string; text: string }[],
   },
 };

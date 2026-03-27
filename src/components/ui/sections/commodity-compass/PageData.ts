@@ -1,6 +1,3 @@
-import { Category } from "@/interfaces";
-import { fetchCategories } from "@/lib/common/api";
-
 const constantVariables = {
   imageCommonUrl: "/commodity-compass/",
   carouselImageUrl: "/category-compass/",
@@ -107,88 +104,6 @@ export const CommodityCompassData = {
     h2Text: "Markets we covered",
     paraText:
       "Gain commodity intelligence across agriculture, food, chemicals, energy, metals, packaging, and other core industrial markets.",
-    carouselData: ((await fetchCategories()).data as Category[]).map(
-      (category) => {
-        return {
-          id: Number(category.CategoryId),
-          type: "card",
-          imageUrl: category.CategoryImage,
-          altText: category.CategoryName,
-          text: category.CategoryName,
-        };
-      }
-    ),
-    // carouselData: [
-    //   {
-    //     id: 1,
-    //     type: "card",
-    //     imageUrl: `${constantVariables.carouselImageUrl}slider06.webp`,
-    //     altText: "",
-    //     text: constantVariables.carouselCommonText,
-    //   },
-    //   {
-    //     id: 2,
-    //     type: "card",
-    //     imageUrl: `${constantVariables.carouselImageUrl}slider07.webp`,
-    //     altText: "",
-    //     text: constantVariables.carouselCommonText,
-    //   },
-    //   {
-    //     id: 3,
-    //     type: "card",
-    //     imageUrl: `${constantVariables.carouselImageUrl}slider08.webp`,
-    //     altText: "",
-    //     text: constantVariables.carouselCommonText,
-    //   },
-    //   {
-    //     id: 4,
-    //     type: "card",
-    //     imageUrl: `${constantVariables.carouselImageUrl}slider09.webp`,
-    //     altText: "",
-    //     text: constantVariables.carouselCommonText,
-    //   },
-    //   {
-    //     id: 5,
-    //     type: "card",
-    //     imageUrl: `${constantVariables.carouselImageUrl}slider10.webp`,
-    //     altText: "",
-    //     text: constantVariables.carouselCommonText,
-    //   },
-    //   {
-    //     id: 6,
-    //     type: "card",
-    //     imageUrl: `${constantVariables.carouselImageUrl}slider01.webp`,
-    //     altText: "",
-    //     text: constantVariables.carouselCommonText,
-    //   },
-    //   {
-    //     id: 7,
-    //     type: "card",
-    //     imageUrl: `${constantVariables.carouselImageUrl}slider02.webp`,
-    //     altText: "",
-    //     text: constantVariables.carouselCommonText,
-    //   },
-    //   {
-    //     id: 8,
-    //     type: "card",
-    //     imageUrl: `${constantVariables.carouselImageUrl}slider03.webp`,
-    //     altText: "",
-    //     text: constantVariables.carouselCommonText,
-    //   },
-    //   {
-    //     id: 9,
-    //     type: "card",
-    //     imageUrl: `${constantVariables.carouselImageUrl}slider04.webp`,
-    //     altText: "",
-    //     text: constantVariables.carouselCommonText,
-    //   },
-    //   {
-    //     id: 10,
-    //     type: "card",
-    //     imageUrl: `${constantVariables.carouselImageUrl}slider05.webp`,
-    //     altText: "",
-    //     text: constantVariables.carouselCommonText,
-    //   },
-    // ],
+    carouselData: [] as { id: number; type: string; imageUrl: string; altText: string; text: string }[],
   },
 };

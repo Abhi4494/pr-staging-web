@@ -1,0 +1,60 @@
+"use client";
+
+/**
+ * Global error boundary — catches unhandled runtime errors (including chunk load failures)
+ * and shows a recovery UI instead of crashing the entire page.
+ *
+ * Common triggers:
+ * - Stale JS chunks after a new deployment (hash mismatch)
+ * - Network failures loading dynamic imports
+ * - Unexpected API responses crashing client components
+ */
+
+import { useEffect } from "react";
+
+export default function GlobalError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+  useEffect(() => {
+    // If the error is a chunk load failure, a full reload fetches fresh HTML with correct chunk hashes
+    const isChunkError =
+      error.message?.includes("Loading chunk") ||
+      error.message?.includes("Failed to fetch") ||
+      error.message?.includes("ChunkLoadError") ||
+      error.message?.includes("Loading CSS chunk");
+
+    if (isChunkError) {
+      window.location.reload();
+    }
+  }, [error]);
+
+  return (
+    <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-4 text-center">
+      <h2 className="text-2xl font-heading font-semibold text-black-1">
+        Something went wrong
+      </h2>
+      <p className="text-black-2 max-w-md">
+        We encountered an unexpected error. Please try again or refresh the
+        page.
+      </p>
+      <div className="flex gap-3">
+        <button
+          onClick={() => reset()}
+          className="px-6 py-2.5 bg-purple-1 text-white rounded-lg hover:opacity-90 transition-opacity"
+        >
+          Try Again
+        </button>
+        <button
+          onClick={() => window.location.reload()}
+          className="px-6 py-2.5 border border-gray-4 text-black-1 rounded-lg hover:bg-gray-1 transition-colors"
+        >
+          Refresh Page
+        </button>
+      </div>
+    </div>
+  );
+}

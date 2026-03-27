@@ -3,6 +3,8 @@ import { seoImage, seoImageObj } from "@/utils/helpers";
 import { pageSeoData } from "@/utils/api.helpers";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { fetchCategories } from "@/lib/common/api";
+import { Category } from "@/interfaces";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -59,11 +61,28 @@ async function CommodityComapassPage() {
   let h1Text = "Commodity Compass";
   let breadCrumb = "Commodity Compass";
 
-  const seoResp = await pageSeoData(apiBody);
-  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
-    h1Text = seoResp.data.page_name || h1Text;
-    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  const [seoResp, categoriesResp] = await Promise.allSettled([
+    pageSeoData(apiBody),
+    fetchCategories(),
+  ]);
+
+  if (seoResp.status === "fulfilled" && seoResp.value?.statusCode === 200 && seoResp.value.data) {
+    h1Text = seoResp.value.data.page_name || h1Text;
+    breadCrumb = seoResp.value.data.BreadCrumb || breadCrumb;
   }
+
+  const carouselData =
+    categoriesResp.status === "fulfilled" &&
+    categoriesResp.value?.data &&
+    Array.isArray(categoriesResp.value.data)
+      ? (categoriesResp.value.data as Category[]).map((category) => ({
+          id: Number(category.CategoryId),
+          type: "card",
+          imageUrl: category.CategoryImage,
+          altText: category.CategoryName,
+          text: category.CategoryName,
+        }))
+      : [];
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Service", href: "service" },
@@ -73,7 +92,7 @@ async function CommodityComapassPage() {
   return (
     <>
       <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
-      <PageContainer h1Text={h1Text} breadCrumb={breadCrumb} />
+      <PageContainer h1Text={h1Text} breadCrumb={breadCrumb} carouselData={carouselData} />
     </>
   );
 }

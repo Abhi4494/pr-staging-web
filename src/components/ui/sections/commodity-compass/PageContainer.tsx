@@ -10,18 +10,26 @@ import { CommodityCompassData } from "./PageData";
 import Icon from "@/components/svgs";
 import CommodityNewsletter from "./CommodityNewsletter";
 
+type CarouselItem = { id: number; type: string; imageUrl: string; altText: string; text: string };
+
 interface Props {
   h1Text?: string;
   breadCrumb?: string;
+  carouselData?: CarouselItem[];
 }
 
-function PageContainer({ h1Text, breadCrumb }: Props) {
+function PageContainer({ h1Text, breadCrumb, carouselData }: Props) {
   const {
     bannerData,
     sliderSectionData: { sliderData },
     commodityListData,
     marketWeServeData,
   } = CommodityCompassData;
+
+  const resolvedMarketData = {
+    ...marketWeServeData,
+    carouselData: carouselData || marketWeServeData.carouselData,
+  };
 
   const newBannerData = {
     ...bannerData,
@@ -82,7 +90,7 @@ function PageContainer({ h1Text, breadCrumb }: Props) {
       </div>
       <CommodityNewsletter fileUrl="/pdfs/dummy.pdf" />
       <CommodityList {...commodityListData} />
-      <MarketWeServe {...marketWeServeData} />
+      <MarketWeServe {...resolvedMarketData} />
     </>
   );
 }
