@@ -40,8 +40,9 @@ const CONTACT_INFO = [
   },
   {
     label: "Email Us",
-    value: "info@procurementresource.com",
-    href: "mailto:info@procurementresource.com",
+    // value: "info@procurementresource.com",
+    value: "sales@procurementresource.com",
+    href: "mailto:sales@procurementresource.com",
     /** Envelope icon */
     icon: (
       <svg
