@@ -38,8 +38,19 @@ async function fetchRedirectUrlEdge(
   }
 }
 
+/** Routes that should bypass the redirect-lookup entirely */
+const SKIP_REDIRECT_ROUTES = [
+  "/napes-2026-procurement-resource-claight",
+];
+
 export async function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
+
+  // Skip redirect lookup for known local routes
+  if (SKIP_REDIRECT_ROUTES.some((route) => pathname.startsWith(route))) {
+    return NextResponse.next();
+  }
+
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL;
 
   const normalizedUrl = `${hostUrl}${pathname}${search}`;
