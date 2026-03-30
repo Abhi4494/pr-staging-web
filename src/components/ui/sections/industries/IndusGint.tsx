@@ -8,7 +8,7 @@ interface IndusGintProps {
   headingText?: string;
 }
 
-const IndusGint = ({ headingText = "Looking for Tailored Solution ? Contact Us" }: IndusGintProps) => {
+const IndusGint = ({ headingText = "Looking for a Tailored Solution ? Contact Us" }: IndusGintProps) => {
   return (
         <section className="mx-auto 2xl:max-w-7xl px-4 stn-pad-x pb-[25px] md:pb-[50px]">
             <h2 className="stn-h2 font-normal! text-purple-1 text-center md:mb-8 mb-6">{headingText}</h2>
