@@ -19,7 +19,7 @@ function ProductListNote({
         <p className={`${pClassNames ?? ""}`}>
           {pText}
           <Link
-            href={"#"}
+            href={"/contact-us"}
             className={`pl-2 text-blue-1 font-bold ${linkClassNames ?? ""}`}
           >
             Contact Us
