@@ -58,7 +58,7 @@ const EsgNewsletter = async () => {
       return {
         title: data.title,
         description: data.description || "",
-        link: `/newsletter${data.slug}`,
+        link: `/newsletter/${data.slug}`,
       };
     });
   } else {
