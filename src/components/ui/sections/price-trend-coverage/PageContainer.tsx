@@ -160,9 +160,9 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
     loadInitialData();
   }, [categoryId]);
 
+  // Fetch products on any filter change (debounced)
   useEffect(() => {
     if (isIndustryLoading) return;
-    handleScrollIntoView(productListRef, "start", "smooth", "start");
     fetchPriceTrendProducts(page, pageSize, activeIndustry, searchTerm);
   }, [
     activeIndustry,
@@ -172,6 +172,12 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
     isIndustryLoading,
     fetchPriceTrendProducts,
   ]);
+
+  // Scroll to product list only on page or industry change, not on search typing
+  useEffect(() => {
+    if (isIndustryLoading) return;
+    handleScrollIntoView(productListRef, "start", "smooth", "start");
+  }, [activeIndustry, page, pageSize ,isIndustryLoading]);
 
   return (
     <>
