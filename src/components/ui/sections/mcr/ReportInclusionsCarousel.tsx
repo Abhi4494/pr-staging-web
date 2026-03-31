@@ -7,7 +7,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Section from "../../containers/Section";
 import { H2, H3 } from "../../containers/Header";
@@ -191,7 +191,8 @@ export default function ReportInclusionsCarousel() {
   const [reportIsHover, setReportIsHover] = useState(false);
 
   const swiperRef = useRef<{ swiper: SwiperType } | null>(null);
-  // const swiperRef = useRef(null);
+  const sectionRef = useRef<HTMLDivElement>(null!);
+  const isVisibleRef = useRef(false);
 
   const totalSlides = reportInclusions.length;
 
@@ -205,7 +206,7 @@ export default function ReportInclusionsCarousel() {
     return 1;
   };
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (!swiperRef.current) return;
     const swiper = swiperRef.current.swiper;
     const slidesPerView = Math.floor(getSlidesPerView());
@@ -223,9 +224,9 @@ export default function ReportInclusionsCarousel() {
       // Normal navigation (move by page)
       swiper.slideNext();
     }
-  };
+  }, [activeIndex, totalSlides]);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     if (!swiperRef.current) return;
     const swiper = swiperRef.current.swiper;
     const slidesPerView = Math.floor(getSlidesPerView());
@@ -241,10 +242,45 @@ export default function ReportInclusionsCarousel() {
       // Normal navigation (move by page)
       swiper.slidePrev();
     }
-  };
+  }, [activeIndex, totalSlides]);
+
+  // Track whether the carousel section is in the viewport via IntersectionObserver
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Only handle arrow keys when the carousel section is visible on screen
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent) => {
+      if (!isVisibleRef.current) return;
+
+      if (e.key === "ArrowLeft") {
+        handlePrev();
+      } else if (e.key === "ArrowRight") {
+        handleNext();
+      }
+    },
+    [handlePrev, handleNext]
+  );
+
+  useEffect(() => {
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [handleKeyDown]);
 
   return (
-    <Section className="bg-white text-center py-[50px]">
+    <Section containerRef={sectionRef} className="bg-white text-center py-[50px]">
       <H2 className="mb-6 font-regular">Report Inclusions</H2>
 
       <Swiper

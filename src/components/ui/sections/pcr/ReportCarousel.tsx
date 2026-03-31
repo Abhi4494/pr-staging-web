@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -97,14 +97,49 @@ const reportData = [
 const ReportCarousel = () => {
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
+  const swiperRef = useRef<SwiperType | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const isVisibleRef = useRef(false);
 
   const handleSlideChange = (swiper: SwiperType) => {
     setIsBeginning(swiper.isBeginning);
     setIsEnd(swiper.isEnd);
   };
 
+  // Track whether the carousel section is in the viewport via IntersectionObserver
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0.3 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  // Only handle arrow keys when the carousel section is visible on screen
+  const handleKeyDown = useCallback((e: KeyboardEvent) => {
+    if (!isVisibleRef.current || !swiperRef.current) return;
+
+    if (e.key === "ArrowLeft") {
+      swiperRef.current.slidePrev();
+    } else if (e.key === "ArrowRight") {
+      swiperRef.current.slideNext();
+    }
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [handleKeyDown]);
+
   return (
-    <section className="mb-0">
+    <section ref={sectionRef} className="mb-0">
       <div className="bg-[url('/pcr-images/report-inc-bg.webp')] bg-cover w-full stn-pad-x py-[25px] md:py-[50px] relative text-white lg:pt-16">
         <div className="flex items-center justify-between gap-4 md:gap-6 xl:gap-8 mb-6 xl:mb-10">
           <h2 className="text-xl md:text-2xl stn-h2 font-normal text-white">
@@ -133,7 +168,10 @@ const ReportCarousel = () => {
         </div>
         <div>
           <Swiper
-            onInit={handleSlideChange}
+            onInit={(swiper) => {
+              swiperRef.current = swiper;
+              handleSlideChange(swiper);
+            }}
             onSlideChange={handleSlideChange}
             modules={[Navigation]}
             //   slidesPerView="auto"
