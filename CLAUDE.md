@@ -73,5 +73,6 @@ Custom breakpoints use `desk-lg/md/sm`, `tab-lg/md/sm`, `mob-lg/md/sm` naming. P
 
 `@/*` maps to `src/*` (configured in `tsconfig.json`).
 
-### Intructions
+### Instructions
 - whatever images, console logs or any other data you get save or add it inside dummy folder
+- **V3 Porting Prompt**: Before completing any git commit or push, ask the user: "Should I port this change to the V3 procurement project as well?"
