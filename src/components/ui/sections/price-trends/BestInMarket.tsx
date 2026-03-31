@@ -74,7 +74,9 @@ const BestInMarket = () => {
           </div>
 
           {/* Card 2 - Chart/Graph */}
-          <div className="rounded-xl min-h-80 bg-[url('/price-trends/dashbaord.webp')] relative  bg-cover bg-center p-6"></div>
+          <div className="bg-white rounded-xl">
+            <div className="min-h-80 bg-[url('/price-trends/dashbaord.webp')] relative  bg-contain bg-no-repeat bg-center"></div>
+          </div>
 
           {/* Card 3 - Stats */}
           <div
