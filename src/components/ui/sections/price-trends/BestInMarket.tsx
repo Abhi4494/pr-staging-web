@@ -59,7 +59,7 @@ const BestInMarket = () => {
         </div>
 
         {/* BOTTOM BLOCK GRID */}
-        <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="lg:col-span-3 grid grid-cols-1 lg:grid-cols-3 gap-4">
           {/* Card 1 - Latest Tech */}
           <div
             className={`relative rounded-xl min-h-80  bg-[url('/price-trends/latest.webp')] bg-cover bg-bottom-right  text-white p-6 ${backDrop}`}
@@ -67,7 +67,7 @@ const BestInMarket = () => {
             <p className="text-2xl font-medium mb-2 relative z-1">
               Procurement-Ready Tools
             </p>
-            <p className="text-lg mb-4 relative z-1 xl:w-1/2 max-sm:min-[375px]:w-1/2">
+            <p className="text-lg mb-4 relative z-1 xl:w-1/2 min-md:max-lg:w-1/3 max-sm:min-[375px]:w-1/2">
               Built for sourcing teams — with customization, multi-currency
               views, and expert support.
             </p>
@@ -85,7 +85,7 @@ const BestInMarket = () => {
             <p className="text-2xl font-medium mb-2 relative z-1">
               Verified Stats
             </p>
-            <p className="text-lg mb-4 relative z-1 xl:w-1/2 max-sm:min-[375px]:w-3/4">
+            <p className="text-lg mb-4 relative z-1 xl:w-1/2 min-md:max-lg:w-1/3 max-sm:min-[375px]:w-3/4">
               Sourced directly from manufacturers, traders, and on-ground market
               participants, then validated by analysts for accuracy and
               consistency.
