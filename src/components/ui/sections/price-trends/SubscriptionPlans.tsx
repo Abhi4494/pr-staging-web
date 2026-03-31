@@ -20,7 +20,7 @@ const features = [
 ];
 
 const featuresList = [
-  "Price trends across a diverse portfolio of categories amd products, spanning board to niche chemicas",
+  "Price trends across a diverse portfolio of categories and products, spanning board to niche chemicals",
   "Coverage extendable to grade-specific chemicals based on procurement requirements",
   "Regular price tracking supported by robust historical datasets",
   "News, policy updates, and key market drivers impacting price movements",

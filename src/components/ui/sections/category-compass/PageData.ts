@@ -64,7 +64,7 @@ export const categoryCompassData = {
         content: {
           h2text: "Should Cost Model",
           paraText:
-            "Build AI-enabled Should cost models that break down raw materials, conversion costs, overheads, and margins so you canz benchmark supplier quotes and negotiate with data-backed confidence.",
+            "Build AI-enabled Should cost models that break down raw materials, conversion costs, overheads, and margins so you can benchmark supplier quotes and negotiate with data-backed confidence.",
         },
         url: "should-cost-model",
       },

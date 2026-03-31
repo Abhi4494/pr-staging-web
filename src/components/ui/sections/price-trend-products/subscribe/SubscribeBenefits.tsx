@@ -23,7 +23,7 @@ function SubscribeBenefits() {
               <p className="mb-4">
                 We aim to provide one-stop solution for all procurement and
                 sourcing information by engaging newest form of technology and
-                methodology. Our team of analysts offers compete and all-round
+                methodology. Our team of analysts offers complete and all-round
                 support and are ready with answers to any questions related to
                 the reports after they are purchased by our clients.
               </p>

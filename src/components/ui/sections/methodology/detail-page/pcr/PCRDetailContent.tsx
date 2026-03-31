@@ -6,7 +6,7 @@ function PCRDetailContent() {
           Our Descriptive Methodology
         </h2>
         <p className="text-black-2">
-          Our Production Cost Reports are built on a disciplined analytical
+          Our Production Cost Reports (PCR) are built on a disciplined analytical
           approach designed to deliver accurate and market-aligned cost
           insights. Each report integrates primary intelligence with extensive
           secondary research to provide a transparent assessment of production

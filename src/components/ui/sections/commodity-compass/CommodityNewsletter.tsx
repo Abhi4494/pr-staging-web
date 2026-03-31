@@ -75,7 +75,7 @@ function CommodityNewsletter({ fileUrl }: Props) {
                 <Button
                   className="flex gap-2 w-fit group bg-purple-1 text-white rounded-xl p-2 lg:p-3 lg:scale-80 origin-left"
                   link="/"
-                  label={"View All Newsletter"}
+                  label={"View All Newsletters"}
                   Icon={ArrowRight}
                   iconClassNames="-rotate-45 text-white"
                 />
