@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: UrlParams) {
   });
   const seoData = resp ? resp : undefined;
 
-  if (seoData === undefined) return;
+  if (!seoData) return;
 
   return {
     title: seoData.MetaTitle || "Procurement Resource",

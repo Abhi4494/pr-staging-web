@@ -21,7 +21,7 @@ export async function generateMetadata() {
 
   const seoData = response.data;
 
-  if (seoData === undefined) return;
+  if (!seoData) return;
 
   return {
     title: seoData.MetaTitle || "Procurement Resource",
@@ -66,7 +66,7 @@ async function CategoryCompassPage() {
     fetchCategories(),
   ]);
 
-  if (seoResp.status === "fulfilled" && seoResp.value?.statusCode === 200 && seoResp.value.data) {
+  if (seoResp.status === "fulfilled" && seoResp.value && seoResp.value?.statusCode === 200 && seoResp.value.data) {
     h1Text = seoResp.value.data.page_name || h1Text;
     breadCrumb = seoResp.value.data.BreadCrumb || breadCrumb;
   }

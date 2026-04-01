@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: UrlParams) {
   const resp = await pageData(apiParams);
   const seoData = resp ? resp : undefined;
 
-  if (seoData === undefined) return;
+  if (!seoData) return;
 
   return {
     title: seoData.MetaTitle,

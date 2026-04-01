@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: UrlParams) {
   // const { price_trend_seo_data: seoData } = response.data;
   const seoData = response.data;
 
-  if (seoData === undefined) return;
+  if (!seoData) return;
 
   return {
     title: seoData.MetaTitle,

@@ -24,6 +24,7 @@ export function getServiceUrl(servicePath: string) {
 export function createServiceClient(servicePath: string) {
   return axios.create({
     baseURL: getServiceUrl(servicePath),
+    timeout: 30000,
     headers: {
       "x-auth-token": `${apiKey}`,  // Send the x-auth-token in the header
       "Content-Type": "application/json",   // Optional: ensure the correct content type
@@ -34,6 +35,7 @@ export function createServiceClient(servicePath: string) {
 export function createServiceClientWithoutSettingContent(servicePath: string) {
   return axios.create({
     baseURL: getServiceUrl(servicePath),
+    timeout: 30000,
     headers: {
       "x-auth-token": `${apiKey}`,  // Send the x-auth-token in the header
       // "Content-Type": "application/json",   // Optional: ensure the correct content type
