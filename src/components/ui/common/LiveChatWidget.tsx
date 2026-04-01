@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 // Dynamically import LiveChat only when needed
 const LiveChatWidget = dynamic(
   () => import("@livechat/widget-react").then((mod) => mod.LiveChatWidget),
-  { ssr: false }
+  { ssr: false },
 );
 
 /**
@@ -36,7 +36,7 @@ function LiveChat() {
       window.addEventListener(event, loadLiveChat, {
         capture: true,
         once: true,
-        passive: true
+        passive: true,
       });
     });
 
@@ -57,7 +57,14 @@ function LiveChat() {
     return null;
   }
 
-  return <LiveChatWidget license="12358764" />;
+  const licenseKey = process.env.NEXT_PUBLIC_LIVE_CHAT_LICENSE;
+
+  if (!licenseKey) {
+    console.warn("LiveChat license key is missing.");
+    return null;
+  }
+
+  return <LiveChatWidget license={licenseKey} />;
 }
 
 export default LiveChat;
