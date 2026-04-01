@@ -6,9 +6,6 @@ import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { fetchCategories } from "@/lib/common/api";
 import { Category } from "@/interfaces";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
 export async function generateMetadata() {
   const apiBody = {
     slug: "category-compass",

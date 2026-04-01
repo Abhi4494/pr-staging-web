@@ -12,9 +12,6 @@ import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 // import SupplierScouting from "@/components/ui/sections/supplier-compass/SupplierScouting";
 import React from "react";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
 export async function generateMetadata() {
   const apiBody = {
     slug: "supplier-compass",

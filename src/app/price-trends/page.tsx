@@ -18,9 +18,6 @@ import { seoImage, seoImageObj } from "@/utils/helpers";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
 export async function generateMetadata() {
   const apiBody = {
     slug: "price-trends",

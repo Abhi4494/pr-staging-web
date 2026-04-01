@@ -7,9 +7,6 @@ import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { capitalize } from "@/utils/helpers";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
-
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
