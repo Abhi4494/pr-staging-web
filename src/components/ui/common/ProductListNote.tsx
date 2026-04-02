@@ -30,7 +30,7 @@ function ProductListNote({
           Click on a product below to check available reports. In case your
           desired product is not available in the list.
           <Link
-            href={"#"}
+            href={"/contact-us"}
             className={`pl-2 text-blue-1 font-bold ${linkClassNames ?? ""}`}
           >
             Contact Us
