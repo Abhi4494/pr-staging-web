@@ -36,7 +36,7 @@ const style = {
 
 const SubscriptionPlans = ({ url }: { url?: string }) => {
   return (
-    <section className="w-full bg-gray-1 stn-pad-x px-4 py-[25px] md:py-[50px]">
+    <section className="text-justify w-full bg-gray-1 stn-pad-x px-4 py-[25px] md:py-[50px]">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between md:gap-12 gap-8 items-start">
         {/* LEFT */}
         <div className="flex-1">

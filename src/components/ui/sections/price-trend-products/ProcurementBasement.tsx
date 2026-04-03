@@ -15,7 +15,7 @@ const ProcurementBasement = () => {
   // new-bg-for-proc-base
   return (
     <>
-      <section className="w-full py-[25px] md:py-[50px]">
+      <section className="w-full py-[25px] md:py-[50px] text-justify">
         <div className="text-center rounded-md">
           <h2 className="text-purple-1 font-light stn-h2 mb-5 md:mb-12">
             Procurement Resource Database
@@ -32,7 +32,7 @@ const ProcurementBasement = () => {
               />
             </div>
 
-            <div className="w-full lg:w-1/2 mt-6 lg:mt-0 p-5 lg:p-8 text-left">
+            <div className="w-full lg:w-1/2 mt-6 lg:mt-0 p-5 lg:p-8 text-justify">
               <p className="text-black-1 leading-[1.8] mb-6">
                 Turn price intelligence into action with the Procurement
                 Resource Database. Log in or subscribe to unlock live price

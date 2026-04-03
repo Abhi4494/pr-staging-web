@@ -139,7 +139,7 @@ const HistoricalNav = () => {
   }, [tabs]);
 
   return (
-    <section className="w-full">
+    <section className="w-full text-justify">
       <div
         ref={navContainerRef}
         // className="max-w-full bg-white shadow-[0px_4px_18.399999618530273px_0px_rgba(190,190,190,1.00)] sticky top-0 z-20 stn-pad-x"

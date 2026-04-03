@@ -127,7 +127,7 @@ export default async function MCRReportDetailLayout({
       rightSection: (
         <div className="min-w-[250px]">
           <Image
-            src={"/banner-right-img.webp"} // Replace with your actual path
+            src={"/mcr-book-image.webp"} // Replace with your actual path
             alt="Production Cost Report"
             width={500}
             height={500}

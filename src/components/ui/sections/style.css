@@ -826,6 +826,13 @@
   @apply text-lg md:text-2xl text-purple-2 font-medium;
 }
 
+.price-trend-analytic-description ul {
+  @apply list-disc list-outside text-base font-normal flex flex-col gap-2 my-2 ml-4 text-justify text-black-2;
+}
+.price-trend-analytic-description ul li strong {
+  @apply text-black-1;
+}
+
 .price-trend-product-overview a {
   @apply mt-6 text-[var(--blue-1)];
 }
@@ -1128,6 +1135,12 @@
 
 .article-description ul {
   @apply list-disc pl-4;
+}
+
+.article-description table,
+.article-description table td,
+.article-description table th {
+  @apply border border-collapse p-2 text-left;
 }
 
 /* press release detail  */

@@ -90,6 +90,11 @@ function AnchorGroup() {
   );
 }
 
+// Number of results to display per category
+const RESULTS_PER_CATEGORY = 10;
+// Minimum characters required before triggering search
+const MIN_SEARCH_CHARS = 3;
+
 export default function SearchModal({ isOpen }: { isOpen: boolean }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchResults, setSearchResults] = useState<
@@ -133,7 +138,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
   }, [isOpen, searchTerm, searchResults]);
 
   const debounceResults = useDebounce(async (value: string) => {
-    setLoading(true);
+    if(!loading) setLoading(true);
     setErrorMsg(""); // Reset error message before fetching
     const apiBody = {
       search_text: value,
@@ -295,14 +300,20 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             onChange={(e) => {
               const value = e.target.value;
               setSearchTerm(value);
-              debounceResults(value);
+              if (value.length >= MIN_SEARCH_CHARS) {
+                setLoading(true);
+                debounceResults(value);
+              } else {
+                setSearchResults(null);
+                setErrorMsg("");
+              }
             }}
             value={searchTerm}
           />
           {
             <button
               type="button"
-              className={`"absolute -z-1 bg-blue-1 hover:bg-[#6b38b1] rounded-full text-white rounded-[40px] p-[10px_19px] ${
+              className={`"absolute -z-1 bg-blue-1 hover:bg-[#6b38b1] text-white rounded-[40px] p-[10px_19px] ${
                 searchTerm === "" ? "opacity-100" : "opacity-0 w-0"
               }`}
               onClick={() => setSearchTerm("")}
@@ -313,6 +324,16 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
         </div>
         {searchTerm === "" ? (
           <AnchorGroup />
+        ) : searchTerm.length < MIN_SEARCH_CHARS ? (
+          <div className="col-span-full mx-auto text-center">
+            <Search size={40} className="text-gray-300 mb-3 mx-auto" />
+            <p className="text-gray-500 text-lg">
+              Please enter at least {MIN_SEARCH_CHARS} characters to start searching
+            </p>
+            <p className="text-gray-400 text-sm mt-1">
+              Try searching for a product, report, or commodity name
+            </p>
+          </div>
         ) : (
           <div
             className={`mx-auto grid grid-cols-1 sm:grid-cols-${Math.floor(
@@ -353,7 +374,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
                       />
                     ) : (
                       <>
-                        {result.data.slice(0, 6).map((item) => (
+                        {result.data.slice(0, RESULTS_PER_CATEGORY).map((item) => (
                           <li
                             key={item.id}
                             className="text-purple-1 text-sm hover:text-purple-2 cursor-pointer"

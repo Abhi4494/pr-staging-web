@@ -19,7 +19,7 @@ function ReportFAQ({ productName, className, faqs }: Props) {
       {faqs && (
         <div className={`bg-white py-6 ${className} ${productName ?? ""}`}>
           <div
-            className="stn-pad-x space-y-6 faqs-list"
+            className="stn-pad-x space-y-6 faqs-list text-justify"
             dangerouslySetInnerHTML={{ __html: modifiedFaqsHTML ?? "" }}
           />
         </div>

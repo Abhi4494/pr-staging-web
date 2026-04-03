@@ -56,7 +56,7 @@ function ProductDetails({ productName, reportDetails }: props) {
                 priority
               />
 
-              <div className="relative table-area-main top-2 p-2.5 md:p-8 w-full">
+              <div className="relative table-area-main top-2 p-2.5 md:p-8 w-full text-justify">
                 {/* <p>Product Title</p>
                   {data.productName && <h3>{data.productName} </h3>} */}
                 <div
