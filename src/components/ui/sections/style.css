@@ -1134,7 +1134,7 @@
 }
 
 .article-description ul {
-  @apply list-disc pl-4;
+  @apply list-disc pl-4 ml-4;
 }
 
 .article-description table,
