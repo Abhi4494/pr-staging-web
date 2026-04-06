@@ -2,19 +2,22 @@ export const aboutData = [
   {
     id: 1,
     color: "#0D1A2D",
-    icon: "/spend-analytics/about-image-1.webp",
+    // icon: "/spend-analytics/about-image-1.webp",
+    icon: "/spend-analytics/s1.webp",
     altText:"	Procurement professionals analyzing supply chain and cost data",
   },
   {
     id: 2,
     color: "linear-gradient(180deg, #0062C0 0%, #67B8F1 100%)",
-    icon: "/spend-analytics/about-image-2.webp",
+    // icon: "/spend-analytics/about-image-2.webp",
+    icon: "/spend-analytics/s2.webp",
     altText:"Procurement analytics team working on data-driven sourcing strategy",
   },
   {
     id: 3,
     color: "#F7F8FC",
-    icon: "/spend-analytics/about-image-3.webp",
+    // icon: "/spend-analytics/about-image-3.webp",
+    icon: "/spend-analytics/s3.webp",
     altText:"Business analytics team reviewing procurement performance insights",
   },
 ];

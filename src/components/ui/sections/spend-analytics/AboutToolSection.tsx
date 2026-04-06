@@ -33,7 +33,7 @@ function AboutToolSection() {
         <div className="flex gap-6 flex-col md:flex-row">
           {data.map((item, index) => {
             return (
-              <div key={index} className={"rounded-3xl flex w-full h-full min-h-[200px] xl:min-h-[300px] justify-end items-end"}
+              <div key={index} className={"rounded-3xl flex w-full h-full min-h-[200px] md:min-h-[150px] lg:min-h-[200px] xl:min-h-[250px] justify-end items-end"}
               style={{
                 background: item.color
               }}>
@@ -42,8 +42,9 @@ function AboutToolSection() {
                   width={500}
                   height={500}
                   alt={item.altText}
-                  defaultClassName="rounded-3xl relative w-[80%] h-[65%]"
+                  defaultClassName="rounded-3xl relative w-[90%] h-auto"
                 //   defaultImageClassName="w-full h-full "
+                customImageClassName="aspect-[895/498] object-left"
                 />
               </div>
             );

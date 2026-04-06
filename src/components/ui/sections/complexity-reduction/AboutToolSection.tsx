@@ -8,9 +8,12 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 const sliderImages = [
-  "/complexity-reduction/about-1.webp",
-  "/complexity-reduction/about-2.webp",
-  "/complexity-reduction/about-3.webp",
+  // "/complexity-reduction/c-about-1.webp",
+  // "/complexity-reduction/c-about-2.webp",
+  // "/complexity-reduction/c-about-3.webp",
+  "/complexity-reduction/c1.webp",
+  "/complexity-reduction/c2.webp",
+  "/complexity-reduction/c3.webp",
 ];
 
 const AboutToolSection = () => {
@@ -40,9 +43,11 @@ const AboutToolSection = () => {
                   <Image
                     src={src}
                     alt={`Slide ${idx + 1}`}
-                    width={800}
-                    height={600}
-                    className="w-full h-auto object-contain"
+                    width={1600}
+                    height={1056}
+                    // width={800}
+                    // height={600}
+                    className="w-full h-full object-cover object-left aspect-[623/411]"
                   />
                 </div>
               </SwiperSlide>
