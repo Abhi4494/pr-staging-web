@@ -27,7 +27,7 @@ const bannerServices = [
     index: 2,
     name: "Cost Model",
     img: "/homepage/cost-model.webp",
-    url: "/should-cost-model",
+    url: "/digital-should-cost-model",
   },
   {
     index: 3,

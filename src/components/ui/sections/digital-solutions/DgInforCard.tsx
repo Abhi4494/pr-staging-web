@@ -76,7 +76,7 @@ const DgInforCard = () => {
           title="Digital Should Cost Model"
           description="Our Digital Should Cost Models translate detailed production cost structures into live, usable tools. Built using validated raw material prices, utilities, labour, overheads, and regional inputs, these models allow teams to test scenarios, benchmark suppliers, and support negotiations with clear, transparent cost logic that updates as market conditions change."
           imageSrc="/digital/ds03.webp"
-          linkHref="should-cost-model"
+          linkHref="digital-should-cost-model"
           linkLabel="Learn More"
         />
 

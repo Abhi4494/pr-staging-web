@@ -90,6 +90,11 @@ const nextConfig: NextConfig = {
         destination: "/production-cost-report-store/:slug/request-sample",
         permanent: true,
       },
+      {
+        source: "/should-cost-model",
+        destination: "/digital-should-cost-model",
+        permanent: true,
+      },
     ];
   },
 
