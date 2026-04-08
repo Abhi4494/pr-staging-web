@@ -104,10 +104,14 @@ async function ComplexityReduction() {
   let h1Text = "Complexity Reduction";
   let breadCrumb = "Complexity Reduction";
 
-  const seoResp = await pageSeoData(apiBody);
-  if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
-    h1Text = seoResp.data.page_name || h1Text;
-    breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+  try {
+    const seoResp = await pageSeoData(apiBody);
+    if (seoResp && seoResp.statusCode === 200 && seoResp.data) {
+      h1Text = seoResp.data.page_name || h1Text;
+      breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
+    }
+  } catch (err) {
+    console.error("Failed to fetch SEO data for complexity-reduction:", err);
   }
 
   const breadcrumbSchema = generateBreadcrumbSchema([

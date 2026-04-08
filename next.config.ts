@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Extend prerendering timeout from 60s to 120s for slow API responses during build
+  staticPageGenerationTimeout: 120,
+
   // Force all user agents to receive blocking metadata
   htmlLimitedBots: /.*/,
 
