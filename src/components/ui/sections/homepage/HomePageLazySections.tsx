@@ -39,7 +39,7 @@ export default function HomePageLazySections() {
         <CommodityNewsletter />
       </LazySection> */}
 
-      <LazySection minHeight="200px">
+      <LazySection className="mb-0" minHeight="200px">
         <OurClients />
       </LazySection>
 

@@ -28,40 +28,70 @@ function PR_Header(props: Props) {
       label: "Procurement Digital Tools",
       menuItems: [
         {
-          label: "Manufacturing Plant Project Report",
-          link: "manufacturing-plant-project-report",
-          value: getFormattedValue(headerValues.total_mrr_reports),
-          // headerValues.total_mrr_reports &&
-          // (headerValues.total_mrr_reports + "+" || "").toString(),
+          label: "Complexity Reduction Tool",
+          link: "complexity-reduction-tool",
         },
         {
-          label: "Dashboard & Subscription",
-          link: redirectUrl,
-          value: getFormattedValue(headerValues.Subscriptions),
-          // headerValues.Subscriptions &&
-          // (headerValues.Subscriptions + "+" || "").toString(),
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
+          label: "Digital Should Cost Model",
+          link: "digital-should-cost-model",
         },
         {
-          label: "Production Cost Report",
-          // link: "#",
-          // link: "pcr",
-          link: "production-cost-report-store",
-          value: getFormattedValue(headerValues.total_pcr_reports),
-          // headerValues.total_pcr_reports &&
-          // (headerValues.total_pcr_reports + "+" || "").toString(),
+          label: "Procure 360",
+          link: "procure-360",
         },
         {
-          label: "Price Trends",
+          label: "Sourcing Compass",
+          link: "sourcing-compass",
+        },
+        {
+          label: "Spend Analytics",
+          link: "spend-analytics",
+        },
+        {
+          label: "Sustainability Tracker",
+          link: "digital-solutions",
+        },
+        {
+          label: "Pricing Dashboard",
           link: "price-trends",
-          value: getFormattedValue(headerValues.total_pt_product),
-          // headerValues.total_pt_product &&
-          // (headerValues.total_pt_product + "+" || "").toString(),
         },
       ],
+      // menuItems: [
+      //   {
+      //     label: "Manufacturing Plant Project Report",
+      //     link: "manufacturing-plant-project-report",
+      //     value: getFormattedValue(headerValues.total_mrr_reports),
+      //     // headerValues.total_mrr_reports &&
+      //     // (headerValues.total_mrr_reports + "+" || "").toString(),
+      //   },
+      //   {
+      //     label: "Dashboard & Subscription",
+      //     link: redirectUrl,
+      //     value: getFormattedValue(headerValues.Subscriptions),
+      //     // headerValues.Subscriptions &&
+      //     // (headerValues.Subscriptions + "+" || "").toString(),
+      //     onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+      //       e.preventDefault();
+      //       console.log("clicked");
+      //     },
+      //   },
+      //   {
+      //     label: "Production Cost Report",
+      //     // link: "#",
+      //     // link: "pcr",
+      //     link: "production-cost-report-store",
+      //     value: getFormattedValue(headerValues.total_pcr_reports),
+      //     // headerValues.total_pcr_reports &&
+      //     // (headerValues.total_pcr_reports + "+" || "").toString(),
+      //   },
+      //   {
+      //     label: "Price Trends",
+      //     link: "price-trends",
+      //     value: getFormattedValue(headerValues.total_pt_product),
+      //     // headerValues.total_pt_product &&
+      //     // (headerValues.total_pt_product + "+" || "").toString(),
+      //   },
+      // ],
     },
     {
       label: "Industries",
@@ -149,34 +179,45 @@ function PR_Header(props: Props) {
           //   e.preventDefault();
           // },
         },
-        {
-          label: "FAQs",
-          link: "faqs",
-          // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-          //   e.preventDefault();
-          // },
-        },
-        {
-          label: "Discussion Forum",
-          link: "#",
-          onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-            e.preventDefault();
-            console.log("clicked");
-          },
-        },
-      ],
-    },
-    {
-      label: "Solutions",
-      menuItems: [
         // {
-        //   label: "Manufacturing Plant Project Report",
-        //   link: "mcr",
+        //   label: "FAQs",
+        //   link: "faqs",
+        //   // onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
+        //   //   e.preventDefault();
+        //   // },
+        // },
+        // {
+        //   label: "Discussion Forum",
+        //   link: "#",
         //   onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
         //     e.preventDefault();
         //     console.log("clicked");
         //   },
         // },
+        {
+          label: "Newsletter",
+          link: "newsletter",
+        },
+      ],
+    },
+    {
+      label: "Reports",
+      menuItems: [
+        {
+          label: "Manufacturing Plant Project Report",
+          link: "manufacturing-plant-project-report",
+          value: getFormattedValue(headerValues.total_mrr_reports),
+        },
+        {
+          label: "Production Cost Report",
+          link: "production-cost-report-store",
+          value: getFormattedValue(headerValues.total_pcr_reports),
+        },
+        {
+          label: "Price Trends",
+          link: "price-trends",
+          value: getFormattedValue(headerValues.total_pt_product),
+        },
       ],
     },
   ];
