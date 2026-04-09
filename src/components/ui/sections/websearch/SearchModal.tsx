@@ -23,19 +23,22 @@ import useAuth from "@/hooks/useAuth";
 const anchorTitles = [
   {
     id: 1,
-    label: "PCR Products",
+    // label: "PCR Products",
+    label: "Production Cost Products",
     url: "/products/industrial-products-covered",
     show: false,
   },
   {
     id: 2,
-    label: "PCR Reports",
+    // label: "PCR Reports",
+    label: "Production Cost Reports",
     url: "/cost-analysis",
     show: true,
   },
   {
     id: 3,
-    label: "MCR Reports",
+    // label: "MCR Reports",
+    label: "Manufacturing Plant Project Reports",
     url: "/reports",
     show: true,
   },
@@ -169,7 +172,8 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
         const resultArray: WebSearch["result"] = [
           {
             id: 1,
-            title: "PCR Products",
+            // title: "PCR Products",
+            title: "Production Cost Products",
             data: (costReport ?? []).map((data: CostReportItem) => ({
               ...data,
               id: data.ProductID,
@@ -179,7 +183,8 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
           },
           {
             id: 2,
-            title: "PCR Reports",
+            // title: "PCR Reports",
+            title: "Production Cost Reports",
             data: (reports ?? []).map((data: ReportItem) => ({
               ...data,
               id: data.PCReportID,
@@ -189,7 +194,8 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
           },
           {
             id: 3,
-            title: "MCR",
+            // title: "MCR",
+            title: "Manufacturing Plant Project Reports",
             data: (indReports ?? []).map((data: IndustryReportItem) => ({
               ...data,
               id: data.ReportId,
@@ -255,7 +261,8 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
     }
   }, 300);
 
-  const removedResults = ["PCR Products", "News Letters"];
+  // const removedResults = ["PCR Products", "News Letters"];
+  const removedResults = ["Production Cost Products", "News Letters"];
   const grid = Math.abs(Number(searchResults?.length) - removedResults.length);
 
   const apiBody = {
