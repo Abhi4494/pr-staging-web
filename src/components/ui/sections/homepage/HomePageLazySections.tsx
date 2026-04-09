@@ -7,10 +7,10 @@ const UpdateCenter = dynamic(
   () => import("@/components/ui/sections/homepage/UpdateCenter"),
   { ssr: false }
 );
-const CommodityNewsletter = dynamic(
-  () => import("@/components/ui/sections/homepage/CommodityNewsletter"),
-  { ssr: false }
-);
+// const CommodityNewsletter = dynamic(
+//   () => import("@/components/ui/sections/homepage/CommodityNewsletter"),
+//   { ssr: false }
+// );
 const OurClients = dynamic(
   () => import("@/components/ui/sections/homepage/OurClients"),
   { ssr: false }
@@ -35,9 +35,9 @@ export default function HomePageLazySections() {
         <UpdateCenter />
       </LazySection>
 
-      <LazySection minHeight="300px">
+      {/* <LazySection minHeight="300px">
         <CommodityNewsletter />
-      </LazySection>
+      </LazySection> */}
 
       <LazySection minHeight="200px">
         <OurClients />

@@ -62,6 +62,7 @@ function CategoryList({
                     width={800}
                     height={800}
                     alt={altText}
+                    className="xl:max-h-[500px] w-full object-cover rounded-xl"
                   />
                 </div>
                 <div

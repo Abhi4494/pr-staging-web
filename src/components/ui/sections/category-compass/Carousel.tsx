@@ -46,7 +46,7 @@ function CustomCarousel({ swiperClassName, carouselData }: Props) {
             const {imageUrl, altText, text} = data;
             return (
               <SwiperSlide key={index} className="flex! justify-center">
-                <div className="group text-white bg-white/10 rounded-lg p-2 space-y-2 h-full">
+                <div className="group w-full text-white bg-white/10 rounded-lg p-2 space-y-2 h-full">
                   <div className="h-[150px]">
                     <Image
                       src={imageUrl}

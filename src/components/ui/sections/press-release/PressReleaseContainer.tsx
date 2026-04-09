@@ -30,8 +30,8 @@ const FILTERS = [
   { label: "All" },
   { label: "Prefeasibility Reports" },
   { label: "Plant Project Reports" },
-  { label: "Forecasting" },
-  { label: "Manufacturing" },
+  // { label: "Forecasting" },
+  // { label: "Manufacturing" },
 ];
 
 export const [PressReleaseProvider, usePressReleasesProps] =

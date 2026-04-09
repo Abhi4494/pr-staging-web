@@ -9,7 +9,7 @@ export async function GET(req: Request) {
 
   // Only handle .xml requests (sitemaps) — skip everything else
   if (pathname.split(".").at(-1) !== "xml") {
-    return;
+    return NextResponse.redirect(new URL("/error-404", req.url));
   }
 
   try {
@@ -17,7 +17,7 @@ export async function GET(req: Request) {
       `${process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${pathname}`,
     );
     if (response.status !== 200) {
-      return;
+      return NextResponse.redirect(new URL("/error-404", req.url));
     }
     const xmlText = await response.text();
 
@@ -28,7 +28,7 @@ export async function GET(req: Request) {
     });
   } catch (err) {
     console.error("Error fetching sitemap:", err);
-    return;
+    return NextResponse.redirect(new URL("/error-404", req.url));
   }
 }
 

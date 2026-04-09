@@ -760,21 +760,26 @@
 .price-trend-analytic-description p + table tbody {
   @apply text-black;
 }
+
 .price-trend-analytic-description p + table tbody tr td {
   @apply px-4 py-2 whitespace-nowrap;
 }
 
 /* dynamic price analytic html change */
 .price-trend-analytic-description .table-container {
-  @apply w-full overflow-x-auto mb-2;
+  @apply w-full overflow-x-auto mb-2 max-h-[200px];
 }
 
 .price-trend-analytic-description .table-container table {
   @apply bg-white border border-gray-4 rounded-md md:min-w-[600px] w-full text-left border-collapse my-4;
 }
 
+.price-trend-analytic-description .table-container table th {
+  @apply px-4 py-2;
+}
+
 .price-trend-analytic-description .table-container table tbody tr:first-child {
-  @apply bg-gray-4 text-purple-2;
+  @apply bg-gray-4 text-purple-2 sticky -top-1;
 }
 
 .price-trend-analytic-description
