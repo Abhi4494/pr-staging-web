@@ -19,13 +19,17 @@ const contentData = {
       isActive: true,
       href: "/complexity-reduction/overview",
       content: {
-        header: "Stronger Supplier Negotiations",
-        subDescription: "",
+        // header: "Stronger Supplier Negotiations",
+        header: "Chemical Manufacturer",
+        subDescription: "Strengthening Negotiation Control Through Should-Cost Intelligence",
         desClass: "flex items-baseline gap-2",
+        // description: [
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Validate supplier cost breakdowns with a detailed should-cost model</span>",
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Separate genuine cost changes from price padding</span>",
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Build fact-based negotiation decks with visuals pulled directly from the dashboards</span>",
+        // ],
         description: [
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Validate supplier cost breakdowns with a detailed should-cost model</span>",
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Separate genuine cost changes from price padding</span>",
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Build fact-based negotiation decks with visuals pulled directly from the dashboards</span>",
+          "A specialty chemical manufacturer lacked clarity on how supplier prices were constructed across key raw materials, limiting negotiation effectiveness. Procurement Resource developed a Digital Cost Model covering 10 materials, including Ammonia, Caustic Soda, Soda Ash, Sodium Sulphate, and Phosphoric Acid. The model detailed cost structures across raw materials, energy, labour, overheads, and CAPEX, enabling accurate should-cost analysis across suppliers and regions. This supported stronger negotiations and improved cost control across critical chemical intermediates.",
         ],
         image: "/mcr-images/case-study.webp",
         buttonText: "View More",
@@ -37,13 +41,18 @@ const contentData = {
       isActive: false,
       href: "/complexity-reduction/impact",
       content: {
-        header: "Budgeting and Forecasting",
-        subDescription: "",
+        // header: "Budgeting and Forecasting",
+        header:
+          "FMCG Company",
+        subDescription: "Improving Price Transparency in Supplier Negotiations",
         desClass: "flex items-baseline gap-2",
+        // description: [
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Use historical cost progression to build realistic budgets</span>",
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Stress-test future scenarios on feedstock, utilities, and FX</span>",
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Align procurement, finance, and operations on one set of numbers</span>",
+        // ],
         description: [
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Use historical cost progression to build realistic budgets</span>",
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Stress-test future scenarios on feedstock, utilities, and FX</span>",
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Align procurement, finance, and operations on one set of numbers</span>",
+          "An FMCG company sourcing shampoo products lacked visibility into supplier price structures across raw materials, packaging, utilities, and overheads. Procurement Resource developed a Digital Cost Model that standardised cost components across suppliers and regions, enabling accurate should-cost analysis and stronger negotiation outcomes.",
         ],
         image: "/mcr-images/case-study.webp",
         buttonText: "View More",
@@ -56,13 +65,17 @@ const contentData = {
       isActive: false,
       href: "/complexity-reduction/overview",
       content: {
-        header: "Make-vs-Buy and CAPEX Decisions ",
-        subDescription: "",
+        // header: "Make-vs-Buy and CAPEX Decisions",
+        header: "Packaging Company",
+        subDescription: "Clarifying Cost Differences Across Grades and Routes",
         desClass: "flex items-baseline gap-2",
+        // description: [
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Compare internal production cost to external supply options</span>",
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Evaluate payback for new capacity, process changes, or technology upgrades</span>",
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Support board-level decisions with clear cost projections</span>",
+        // ],
         description: [
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Compare internal production cost to external supply options</span>",
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Evaluate payback for new capacity, process changes, or technology upgrades</span>",
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Support board-level decisions with clear cost projections</span>",
+          "A packaging manufacturer producing LLDPE products struggled to compare costs across grades and manufacturing routes. Procurement Resource built a Digital Cost Model mapping process-level costs and inputs, supporting clearer pricing decisions, benchmarking, and margin control.",
         ],
 
         image: "/mcr-images/case-study.webp",
@@ -75,13 +88,17 @@ const contentData = {
       isActive: false,
       href: "/complexity-reduction/overview",
       content: {
-        header: "Portfolio and Market Strategy",
-        subDescription: "",
+        // header: "Portfolio and Market Strategy",
+        header: "Agro-Based Company",
+        subDescription: "Controlling Cost Volatility in Fertilizer Production",
         desClass: "flex items-baseline gap-2",
+        // description: [
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Understand which products, grades, and markets offer the best contribution after full cost</span>",
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Prioritise categories for sourcing events and long-term contracts </span>",
+        //   "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Align commercial pricing with the true cost base</span>",
+        // ],
         description: [
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Understand which products, grades, and markets offer the best contribution after full cost</span>",
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Prioritise categories for sourcing events and long-term contracts </span>",
-          "<span class='min-w-3 h-3 bg-purple-1 flex'></span><span class=''>Align commercial pricing with the true cost base</span>",
+          "An agro-based company producing Triple Superphosphate faced ongoing budgeting and pricing challenges due to fluctuations in key raw materials, utilities, and energy inputs. Procurement Resource developed a Digital Cost Model that mapped detailed cost drivers, including phosphate rock, sulfur, energy consumption, and operational overheads. The solution enabled precise sensitivity analysis and scenario planning, helping the client achieve up to 82% improvement in cost visibility, strengthen sourcing decisions, and significantly enhance budgeting accuracy and pricing stability.",
         ],
 
         image: "/mcr-images/case-study.webp",
@@ -178,7 +195,9 @@ const CostModel = async () => {
 
   return (
     <>
-      <JsonLdHead data={{ "@context": "https://schema.org", ...breadcrumbSchema }} />
+      <JsonLdHead
+        data={{ "@context": "https://schema.org", ...breadcrumbSchema }}
+      />
       <div>
         <Banner h1Text={h1Text} breadCrumb={breadCrumb} />
         <AboutOurTool />

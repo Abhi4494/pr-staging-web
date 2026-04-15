@@ -38,7 +38,7 @@ const CaseStudyComplexity = ({ className, content }: Props) => {
   const [activeTab, setActiveTab] = useState(navs.find((nav) => nav.isActive));
 
   return (
-    <Section className="bg-white py-6 md:py-12">
+    <Section className="bg-white py-6 md:py-12 max-w-7xl mx-auto">
       <H2 color="text-purple-1" className="capitalize text-center mb-5">
         {title}
       </H2>
@@ -94,7 +94,7 @@ const CaseStudyComplexity = ({ className, content }: Props) => {
                   activeTab.content.description.map((para, idx) => (
                     <p
                       key={idx}
-                      className={`leading-8 text-base md:text-[17px] 2xl:text-lg mb-3 ${activeTab.content.desClass || ""}`}
+                      className={`leading-8 text-base mb-3 ${activeTab.content.desClass || ""}`}
                       dangerouslySetInnerHTML={{__html: para}}
                     >
                       {/* {para} */}
