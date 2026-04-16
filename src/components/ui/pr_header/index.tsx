@@ -29,7 +29,7 @@ function PR_Header(props: Props) {
       menuItems: [
         {
           label: "Complexity Reduction Tool",
-          link: "complexity-reduction-tool",
+          link: "complexity-reduction",
         },
         {
           label: "Digital Should Cost Model",
