@@ -5,6 +5,8 @@ import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import React from "react";
 
+export const revalidate = 300;
+
 export async function generateMetadata() {
   const apiBody = {
     slug: "pressreleases",
@@ -18,6 +20,7 @@ export async function generateMetadata() {
   const seoData = response.data;
 
   if (seoData === undefined) return;
+  if (!seoData) return;
 
   return {
     title: seoData.MetaTitle || "Procurement Resource",

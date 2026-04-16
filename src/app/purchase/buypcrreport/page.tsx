@@ -37,6 +37,7 @@ export async function generateMetadata(props: PageProps) {
   const seoData = reportresponse.data;
 
   if (seoData === undefined) return;
+  if (!seoData) return;
 
   return {
     title: "Buy Report | Procurement Resource",

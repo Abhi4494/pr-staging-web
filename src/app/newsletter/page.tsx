@@ -5,6 +5,7 @@ import EsgNewsletter from "@/components/ui/sections/newsletter-home/EsgNewslette
 import JoinNewsletter from "@/components/ui/sections/newsletter-home/JoinNewsletter";
 
 // export const adminBaseUrl = process.env.NEXT_PUBLIC_ADMIN_BASE_URL;
+export const revalidate = 300;
 
 const NewsletterHome = () => {
   return (

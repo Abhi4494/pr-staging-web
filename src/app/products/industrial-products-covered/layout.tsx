@@ -6,6 +6,8 @@ interface Props {
   children: Children;
 }
 
+export const revalidate = 300;
+
 export async function generateMetadata() {
   const apiBody = {
     slug: "products/industrial-products-covered",
@@ -19,6 +21,7 @@ export async function generateMetadata() {
   const seoData = response.data;
 
   if (seoData === undefined) return;
+  if (!seoData) return;
 
   return {
     title: seoData.MetaTitle || "Procurement Resource",

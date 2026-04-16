@@ -16,6 +16,8 @@ import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generateNewsArticleSchema } from "@/lib/seo-data/newsArticleSchema";
 
+export const revalidate = 300;
+
 const getArticleData = cache(async (slug: string) => {
   const body = { url: slug };
   const response = await fetchNewsArticleDetail(body);

@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: Params) {
 
   // const { price_trend_seo_data: seoData } = response.data;
   const seoData = response.data;
+  if (!seoData) return;
 
   return {
     robots: {

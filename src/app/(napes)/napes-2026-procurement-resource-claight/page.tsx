@@ -9,8 +9,6 @@ import SidePanel from "@/components/ui/sections/get-in-touch/SidePanel";
 import ContactForm from "@/components/ui/sections/get-in-touch/ContactForm";
 import Footer from "@/components/ui/sections/get-in-touch/Footer";
 
-// export const revalidate = 300;
-export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
