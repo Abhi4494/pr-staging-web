@@ -524,33 +524,43 @@
 }
 
 /* PCR Reports Summary */
-.pcr-reports-summary {
+.pcr-reports-summary p {
+  @apply text-black-2 leading-8 mb-4;
 }
 .pcr-reports-summary p:first-child {
   @apply text-black-2 leading-8 mb-4;
 }
 
 .pcr-reports-summary p strong {
-  @apply font-medium!;
+  @apply font-medium! text-black-1;
 }
 
-.pcr-reports-summary p:nth-child(2) {
+/* .pcr-reports-summary p:nth-child(2) {
   @apply mb-4 font-medium text-black-1;
+} */
+
+.pcr-reports-summary > h3 {
+  @apply text-lg leading-7 font-medium my-4 mb-2;
 }
 
-.pcr-reports-summary > ul {
-  @apply text-lg font-medium text-purple-1;
+/* UL without nested UL */
+.pcr-reports-summary > ul:not(:has(ul)) {
+  @apply text-base leading-7 font-normal list-disc pl-8;
+}
+/* UL with nested UL */
+.pcr-reports-summary > ul:has(ul) {
+  @apply text-lg leading-7 font-medium text-purple-1;
 }
 
-.pcr-reports-summary > ul > li {
+.pcr-reports-summary > ul:has(ul) > li {
   @apply mb-6;
 }
-.pcr-reports-summary > ul > li:last-child {
+.pcr-reports-summary > ul:has(ul) > li:last-child {
   @apply mb-0;
 }
 
-.pcr-reports-summary > ul > li > ul {
-  @apply list-disc list-inside text-base font-normal flex flex-col gap-2 mt-1 ml-4 text-black-1;
+.pcr-reports-summary > ul:has(ul) > li > ul {
+  @apply list-disc text-base leading-6 font-normal flex flex-col gap-2 mt-1 ml-8 text-black-1;
 }
 
 /* .reverse-swiper {
@@ -585,15 +595,15 @@
 }
 
 .mcr-report-summary a {
-  @apply text-blue-1;
+  @apply text-blue-1 underline;
 }
 
 .mcr-report-summary ul {
-  @apply list-disc list-inside pl-4 leading-6 text-black-2;
+  @apply list-disc list-outside pl-8 leading-6 text-black-2;
 }
 
 .mcr-report-summary ol {
-  @apply list-disc list-inside pl-4 leading-6 text-black-2;
+  @apply list-disc list-outside pl-8 leading-6 text-black-2;
 }
 
 .mcr-report-summary ul strong {
@@ -1080,6 +1090,9 @@
 /* pcr-product-overview */
 .pcr-product-overview {
   @apply space-y-4;
+}
+.pcr-product-overview a{
+  @apply text-blue-1 hover:underline;
 }
 .pcr-product-overview ul {
   @apply list-disc pl-4;

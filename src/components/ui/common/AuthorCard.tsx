@@ -1,0 +1,211 @@
+/**
+ * AuthorCard Component
+ *
+ * Displays an author profile card with avatar, name, designation,
+ * short bio, a "Read Full Bio" CTA, and optional LinkedIn link.
+ *
+ * Used across blog detail pages, newsletter pages, and author listings.
+ *
+ * Props:
+ *   - name: Author's full name (displayed as heading)
+ *   - designation: Role/title shown below the name (e.g., "Partner · Market Analyst")
+ *   - bio: Short description/paragraph about the author
+ *   - image: URL path for the author's profile photo
+ *   - linkedinUrl: Optional LinkedIn profile URL
+ *   - profileUrl: URL for the "Read Full Bio" link
+ *   - isVerified: Shows a yellow verified/star badge on the avatar (default: true)
+ */
+
+import React from "react";
+// import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import ImageComp from "./defaults/ImageComp";
+
+/* -------------------------------------------------------------------------- */
+/*                                   Types                                    */
+/* -------------------------------------------------------------------------- */
+
+interface AuthorCardProps {
+  /** Author's full name */
+  name: string;
+  /** Role or title, e.g. "Partner · Market Analyst" */
+  designation: string;
+  /** Short biography paragraph */
+  bio: string;
+  /** Profile image path (relative to /public or absolute URL) */
+  image: string;
+
+  /** Optional fallback image if the main image fails to load */
+  fallbackImage?: string;
+
+  /** Optional LinkedIn profile URL */
+  linkedinUrl?: string;
+  /** URL for "Read Full Bio" CTA */
+  profileUrl: string;
+  /** Whether to show the verified/star badge on the avatar (default: true) */
+  isVerified?: boolean;
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                 Component                                  */
+/* -------------------------------------------------------------------------- */
+
+const AuthorCard = ({
+  name,
+  designation,
+  bio,
+  image,
+  fallbackImage="/generic_user_icon.webp",
+  linkedinUrl,
+  profileUrl,
+  isVerified = false,
+}: AuthorCardProps) => {
+  return (
+    // <section className="relative">
+    <section className="relative overflow-hidden bg-white max-w-6xl mx-auto">
+      <div className="rounded-xl bg-white border border-gray-4 shadow-[1px_2px_8px_0px_rgba(218,218,218,0.25)] p-8 px-9 tab-sm:p-6 tab-sm:px-5">
+        {/* Tilted decorative rectangle */}
+        <div
+          className="absolute top-[-30%] right-[-5%] w-[450px] h-[250px] rounded-xl border border-gray-4 pointer-events-none rotate-[25deg] tab-sm:w-[280px] tab-sm:h-[220px] tab-sm:top-[-20%] tab-sm:right-[-10%]"
+          style={{
+            background: "linear-gradient(43deg, #FFF 47.53%, #EFF2FF 125.98%)",
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute top-0 left-0 p-8 px-9 tab-sm:p-6 tab-sm:px-5 w-[200px] h-full rounded-xl  pointer-events-none"
+          style={{
+            background: "linear-gradient(295deg, #FFF 42.21%, #EBE8FF 77.69%)",
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative flex items-start gap-7 tab-sm:flex-col tab-sm:items-center tab-sm:text-center tab-sm:gap-5">
+          {/* ---- Avatar Section ---- */}
+          <div className="relative shrink-0">
+            {/* Gradient container behind avatar */}
+            <div className="w-[150px] h-[150px] rounded-xl flex items-center justify-center tab-sm:w-[120px] tab-sm:h-[120px]">
+              {/* Circular avatar image */}
+              {/* <div className="w-[140px] h-[140px] rounded-full bg-white border-[2.6px] border-white shadow-[0_8px_16px_-4px_rgba(0,0,0,0.25)] overflow-hidden tab-sm:w-[95px] tab-sm:h-[95px]"> */}
+              <div className="w-[140px] h-[140px] rounded-full border-[2.6px] border-white bg-transparent shadow-[0_8.132px_16.264px_-3.903px_rgba(0,0,0,0.25)] overflow-hidden tab-sm:w-[95px] tab-sm:h-[95px]">
+                <div
+                  className="w-full h-full rounded-full"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(120, 71, 220, 0.20) 0%, rgba(0, 0, 0, 0.00) 100%)",
+                  }}
+                >
+                  <ImageComp
+                    src={image}
+                    fallbackSrc={fallbackImage}
+                    alt={`${name} profile photo`}
+                    width={150}
+                    height={150}
+                    customImageClassName="w-full h-full p-2 object-cover rounded-full text-xs text-gray-500"
+                  />
+                </div>
+              </div>
+            </div>
+            {isVerified && (
+              <span
+                className="absolute bottom-3 right-3 flex items-center justify-center w-7 h-7 rounded-full border-[1.3px] border-white bg-[#FFD700] shadow-[0_6.506px_8.132px_-1.626px_rgba(0,0,0,0.10),0_2.602px_3.253px_-1.952px_rgba(0,0,0,0.10)]"
+                aria-label="Verified author"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M12 2L14.09 8.26L20.18 8.26L15.045 12.24L17.135 18.5L12 14.52L6.865 18.5L8.955 12.24L3.82 8.26L9.91 8.26L12 2Z"
+                    fill="white"
+                  />
+                </svg>
+              </span>
+            )}
+          </div>
+
+          {/* ---- Content Section ---- */}
+          <div className="flex-1 min-w-0">
+            {/* Author name: Inter 24px/32px, 800 weight, #7847DC */}
+            <h3 className="font-body text-2xl font-extrabold text-purple-1 leading-[32px] mb-1 tab-sm:text-[20px]">
+              {name}
+            </h3>
+
+            {/* Designation: Inter 12px/16px, 500 weight, #B49BFF */}
+            <p className="flex items-center gap-1.5 text-[12px] font-medium leading-[16px] text-[#B49BFF] mb-3 tab-sm:justify-center">
+              <span
+                className="inline-block w-[6px] h-[6px] rounded-full bg-[#B49BFF] shrink-0"
+                aria-hidden="true"
+              />
+              {designation}
+            </p>
+
+            {/* Description: Inter 12px/~19px, 400 weight, #000 */}
+            <p className="font-sans text-[12px] font-normal leading-[19px] text-black mb-5">
+              {bio}
+            </p>
+
+            {/* ---- Actions ---- */}
+            <div className="flex items-center gap-3 tab-sm:justify-center">
+              {/* Button: rounded-[10px], bg #EAEEFE, subtle shadow */}
+              {!!profileUrl && (
+                <Link
+                  href={profileUrl}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-[12px] font-semibold leading-[16px] text-[#7847DC] text-center rounded-[10px] bg-[#EAEEFE] shadow-[0_1px_3px_0_rgba(0,0,0,0.10),0_1px_2px_-1px_rgba(0,0,0,0.10)] no-underline whitespace-nowrap transition-all duration-200 hover:shadow-[0_2px_6px_0_rgba(0,0,0,0.15)] hover:brightness-[0.97]"
+                >
+                  Read Full Bio <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              )}
+
+              {/* LinkedIn icon: 32x32, white fill, #EAEEFE stroke, rx 3.5 */}
+              {linkedinUrl && (
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${name} on LinkedIn`}
+                  className="inline-flex items-center justify-center no-underline transition-opacity duration-200 hover:opacity-80"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="32"
+                    height="32"
+                    viewBox="0 0 32 32"
+                    fill="none"
+                  >
+                    <rect
+                      x="0.5"
+                      y="0.5"
+                      width="31"
+                      height="31"
+                      rx="3.5"
+                      fill="white"
+                    />
+                    <rect
+                      x="0.5"
+                      y="0.5"
+                      width="31"
+                      height="31"
+                      rx="3.5"
+                      stroke="#EAEEFE"
+                    />
+                    <path
+                      d="M11.3606 10C10.5406 10 10 10.56 10 11.3001C10 12.0201 10.5203 12.5995 11.3203 12.5995C12.1803 12.5995 12.7202 12.0201 12.7002 11.3001C12.7002 10.56 12.1806 10 11.3606 10ZM19.0398 13.4402C17.6598 13.4402 16.8201 14.2399 16.4801 14.7999H16.4405L16.3201 13.6202H14.1005C14.1205 14.3802 14.1602 15.2603 14.1602 16.3003V22H16.7198V17.1797C16.7198 16.9397 16.7398 16.7 16.7998 16.52C16.9998 16.04 17.4201 15.5397 18.1201 15.5397C19.0601 15.5397 19.4201 16.28 19.4201 17.3601V22H22V17.0604C22 14.5802 20.7197 13.4402 19.0398 13.4402ZM10.0606 13.6202V22H12.6202V13.6202H10.0606Z"
+                      fill="#5E49EC"
+                    />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default AuthorCard;

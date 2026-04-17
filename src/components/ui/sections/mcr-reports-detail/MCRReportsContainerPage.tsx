@@ -20,6 +20,8 @@ import {
   ParaSkeleton,
   SkeletonContainer,
 } from "../../common/loader/LoaderV8";
+import WrittenByStrip from "../../common/WrittenByStrip";
+import AuthorCard from "../../common/AuthorCard";
 
 type SimilarReports = Record<string, string>[];
 
@@ -92,7 +94,7 @@ Props) {
   const isValidPricingData = pricingData && pricingData.length > 0;
   // const isValidTocData = !!tocContent;
   const [reportSummary, setReportSummary] = React.useState<TrustedHTML | null>(
-    null
+    null,
   );
   const [reportSummaryfaqs, setReportSummaryfaqs] =
     React.useState<TrustedHTML | null>(null);
@@ -201,7 +203,9 @@ Props) {
             resourceCategory="Manufacturing Report"
           />
         )}
-        <Banner {...bannerData} />
+        <Banner {...bannerData}>
+          <WrittenByStrip className="max-[1481px]:pt-10" name="Corey Morris" />
+        </Banner>
         <AdditionalLinks />
         <NavLinks seclinks={tabsData} />
         {activeTabPath !== "pricing-details" ? (
@@ -264,6 +268,19 @@ Props) {
                     faqs={reportSummaryfaqs}
                   />
                 )}
+
+                <div className="xl:py-[25px]">
+                  <AuthorCard
+                    name="Corey Morris"
+                    designation="Partner · Market Analyst"
+                    bio="Corey is the owner and President/CEO of Voltage. He has spent nearly 20 years working in strategic and leadership roles, driving innovation and excellence across multiple industries."
+                    isVerified={true}
+                    image=""
+                    profileUrl="w"
+                    linkedinUrl="l"
+                  />
+                </div>
+
                 <section>
                   <NeedMoreHelpSection
                     displayImage={false}

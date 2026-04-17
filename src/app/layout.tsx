@@ -18,7 +18,7 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",  // Changed from "swap" - improves LCP by not waiting for font
   preload: true,  // Enables font preloading
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const lora = Lora({
