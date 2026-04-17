@@ -8,7 +8,9 @@ interface PriceTrendProductSchemaInput {
   category?: string;
 }
 
-export function generatePriceTrendProductSchema(product: PriceTrendProductSchemaInput) {
+export function generatePriceTrendProductSchema(
+  product: PriceTrendProductSchemaInput,
+) {
   const pageUrl = product.url || SEO.BASE_URL;
 
   return {
@@ -25,11 +27,15 @@ export function generatePriceTrendProductSchema(product: PriceTrendProductSchema
     ...(product.category ? { category: product.category } : {}),
     offers: {
       "@type": "Offer",
-      priceSpecification: {
-        "@type": "PriceSpecification",
-        priceCurrency: "USD",
-      },
+      // priceSpecification: {
+      //   "@type": "PriceSpecification",
+      //   priceCurrency: "USD",
+      // },
+      price: "999",
+      priceCurrency: "USD",
       availability: "https://schema.org/InStock",
+      url: pageUrl,
+      itemCondition: "https://schema.org/NewCondition",
       seller: {
         "@type": "Organization",
         name: SEO.ORG_NAME,

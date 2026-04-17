@@ -206,6 +206,7 @@ const PriceTrendProducts = async ({
     description: seoData?.MetaDescription || "",
     url: pageUrl,
     ...(categoryName ? { category: categoryName } : {}),
+      image: "/price-trend-products/dashboard2.webp",
   });
 
   const articleSchema = generatePriceTrendArticleSchema({
