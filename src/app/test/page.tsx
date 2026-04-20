@@ -26,6 +26,7 @@ async function Test() {
   return (
     <div className={`stn-pad-x mx-20 my-5`}>
       <Client />
+      testing vercel live
     </div>
   );
 
