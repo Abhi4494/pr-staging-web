@@ -216,7 +216,6 @@ function ContactForm() {
     <>
       <FormProviderV2
         fields={fields}
-        testing={true}
         additionalData={{
           formId: "contact-us-page-form",
           fw: true,
