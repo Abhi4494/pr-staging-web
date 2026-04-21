@@ -10,6 +10,16 @@ import React from "react";
 import useAuth from "@/hooks/useAuth";
 import { getFormattedValue } from "@/utils/helpers";
 import styles from "./header.module.css";
+// Curated lucide-react icons — one per top-level nav category. Each is shown at the
+// start of every dropdown item under that category so users can visually associate the
+// dropdown content with its parent nav button.
+import {
+  Wrench, // Procurement Digital Tools — "tools" metaphor
+  Factory, // Industries — industrial / manufacturing metaphor
+  Briefcase, // Services — business / professional-services metaphor
+  TrendingUp, // Market Insights — markets / trends metaphor
+  FileText, // Reports — documents / reports metaphor
+} from "lucide-react";
 
 type Props = {
   headerValues: API_COUNTER_TYPE;
@@ -25,8 +35,12 @@ function PR_Header(props: Props) {
   const redirectUrl = isUserLoggedIn ? "Dashboard/Index" : "account/login";
 
   const navLinks = [
+    // Each entry includes an `icon` — rendered at the start of every dropdown item under
+    // this category. Keeping the icons grouped here (next to their labels) keeps the
+    // "what icon belongs to which nav group" decision in one place and easy to audit.
     {
       label: "Procurement Digital Tools",
+      icon: Wrench, // tools / utilities metaphor for digital procurement toolkit
       menuItems: [
         {
           label: "Complexity Reduction Tool",
@@ -61,6 +75,7 @@ function PR_Header(props: Props) {
     {
       label: "Industries",
       href: "/industries",
+      icon: Factory, // industrial sectors — factory evokes manufacturing / industry
       menuItems: isCategoriesEmpty
         ? []
         : categories.map((category) => {
@@ -81,6 +96,7 @@ function PR_Header(props: Props) {
     {
       label: "Services",
       href: "/service",
+      icon: Briefcase, // business services — briefcase is the conventional signal
       menuItems: [
         {
           label: "Category Compass",
@@ -106,6 +122,7 @@ function PR_Header(props: Props) {
     },
     {
       label: "Market Insights",
+      icon: TrendingUp, // market data & trends — upward trend line matches "insights"
       menuItems: [
         {
           label: "Blogs",
@@ -123,6 +140,7 @@ function PR_Header(props: Props) {
     },
     {
       label: "Reports",
+      icon: FileText, // written reports / documents
       menuItems: [
         {
           label: "Manufacturing Plant Project Report",
@@ -147,7 +165,7 @@ function PR_Header(props: Props) {
     <>
       <header className={`bg-white ${styles['header']}`}>
         <nav className={styles['navbar']}>
-          <div className="left-side-container flex items-center gap-10">
+          <div className="left-side-container flex items-center gap-8">
             {/* hamburger menu */}
             <div className="hamburger-menu hidden desk-sm:block ">
               <HamburgerMenu
@@ -176,10 +194,24 @@ function PR_Header(props: Props) {
 
             {/* <!-- Navigation Links --> */}
             <ul className={styles['nav-links']}>
-              {navLinks.map(({ label, menuItems, href }) => {
+              {/* Old (no per-category icon):
+                  navLinks.map(({ label, menuItems, href }) => (
+                    <li key={label}>
+                      <HoverMenu label={label} href={href} menuItems={menuItems} />
+                    </li>
+                  )) */}
+              {/* New — also passes the category's `icon` down to HoverMenu so each
+                  dropdown can render items with a contextual icon instead of a single
+                  shared chevron. */}
+              {navLinks.map(({ label, menuItems, href, icon }) => {
                 return (
                   <li key={label}>
-                    <HoverMenu label={label} href={href} menuItems={menuItems} />
+                    <HoverMenu
+                      label={label}
+                      href={href}
+                      icon={icon}
+                      menuItems={menuItems}
+                    />
                   </li>
                 );
               })}

@@ -65,6 +65,13 @@ export type BreadCrumbProps = {
 export type NavLinks = {
   label: string;
   href?: string;
+  /**
+   * Optional per-nav-category icon rendered at the start of each dropdown item.
+   * Shape matches every `lucide-react` icon (accepts `size` and `className`) so you can
+   * pass a lucide icon directly, or any custom component with the same props.
+   * When omitted, `HoverMenu` falls back to the default `ChevronsRight` icon.
+   */
+  icon?: React.ComponentType<{ size?: number; className?: string }>;
   menuItems: {
     label: string | React.ReactNode;
     link: string;

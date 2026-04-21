@@ -92,7 +92,13 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
 
             {/* Nav items with accordion submenus */}
             <nav>
-              {navLinks.map(({ label, menuItems, href }) => {
+              {/* Destructure `icon` so each category's submenu items can render their own
+                  lucide icon. Falls back to ChevronsRight via `ItemIcon` below. */}
+              {navLinks.map(({ label, menuItems, href, icon }) => {
+                // Per-iteration alias so we can switch freely between the caller-provided
+                // category icon and the default ChevronsRight without repeating the
+                // conditional in JSX.
+                const ItemIcon = icon ?? ChevronsRight;
                 const hasItems = menuItems.length > 0;
                 const isSubmenuOpen = openSubmenu === label;
 
@@ -129,7 +135,10 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
                             }}
                             className="flex items-baseline xl:items-center gap-2 py-2 pl-6 pr-4 text-sm text-black-2 hover:text-purple-1"
                           >
-                            <ChevronsRight size={14} className="text-purple-1 opacity-60 flex-shrink-0" />
+                            {/* Old (hardcoded chevron for every category):
+                                <ChevronsRight size={14} className="text-purple-1 opacity-60 flex-shrink-0" /> */}
+                            {/* New — per-category icon, same styling. */}
+                            <ItemIcon size={14} className="text-purple-1 opacity-60 flex-shrink-0" />
                             {item.label}
                             {item.value && (
                               <span className="ml-2 text-xs text-purple-1 border border-purple-1 px-1.5 rounded">

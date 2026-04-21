@@ -10,6 +10,12 @@ interface HoverMenuProps {
   label: string;
   /** If provided, the nav label becomes a clickable Link */
   href?: string;
+  /**
+   * Optional icon component (e.g. a lucide-react icon) rendered at the start of every
+   * dropdown item. When omitted, falls back to `ChevronsRight` so existing callers
+   * that don't pass an icon still work the same way.
+   */
+  icon?: React.ComponentType<{ size?: number; className?: string }>;
   menuItems: {
     label: string | React.ReactNode;
     link: string;
@@ -22,6 +28,7 @@ interface HoverMenuProps {
 const HoverMenu: React.FC<HoverMenuProps> = ({
   label,
   href,
+  icon,
   menuItems,
   handleToggle,
 }) => {
@@ -29,6 +36,11 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
 
   /** Check if desktop width — desktop nav uses hover, mobile uses drawer */
   const isDesktop = () => typeof window !== "undefined" && window.innerWidth > 1199;
+
+  // Resolve which component to render at the start of each dropdown item. If the caller
+  // provided a category icon (e.g. Wrench / Factory / Briefcase), use that; otherwise
+  // fall back to the original ChevronsRight so legacy usage keeps its look.
+  const ItemIcon = icon ?? ChevronsRight;
 
   return (
     <div
@@ -77,7 +89,12 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
                   if (item.link === "#") e.preventDefault();
                 }}
               >
-                <ChevronsRight size={14} className="text-purple-1 opacity-60 group-hover:opacity-100 flex-shrink-0" />
+                {/* Old (single shared icon for every category):
+                    <ChevronsRight size={14} className="text-purple-1 opacity-60 group-hover:opacity-100 flex-shrink-0" /> */}
+                {/* New — per-category icon passed via the `icon` prop, with ChevronsRight
+                    as a fallback (see `ItemIcon` above). Styling unchanged to preserve
+                    the original visual rhythm of the dropdown. */}
+                <ItemIcon size={14} className="text-purple-1 opacity-60 group-hover:opacity-100 flex-shrink-0" />
                 <span>{item.label}</span>
                 {item.value && (
                   <span className={styles['nav-sub-item-2']}>

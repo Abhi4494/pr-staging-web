@@ -24,7 +24,7 @@
   height: 100%;
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  /* gap: 1rem; */
   align-items: center;
   padding-left: 1rem;
   padding-right: 1rem;
@@ -66,10 +66,20 @@
   border-bottom-width: 3px;
   border-bottom-style: solid;
   border-color: transparent;
+  padding: 0 0.5rem;
 }
 
+/* OLD — purple bottom border only when a nav item is active (dropdown open):
 .nav-item.active {
   border-color: #7847dc;
+}
+*/
+/* NEW — also paints a subtle gray background so the active nav item visually "holds"
+   its open dropdown below. The dropdown menus (`.nav-item-menu-narrow.dropdown-open`,
+   `.nav-item-menu-wide.dropdown-open`) use the same bg — see rules further down. */
+.nav-item.active {
+  border-color: #7847dc;
+  background-color: #f6f6f6; /* --gray-0 */
 }
 
 .nav-item-btn {
@@ -290,4 +300,14 @@
   position: relative;
   z-index: 50;
   background-color: #fff;
+}
+
+/* --- Shared background between the active nav item and its open dropdown ---
+   These selectors are deliberately placed near the bottom of the file so they win
+   the cascade over the earlier `.nav-item-menu-narrow { background-color: #fff }`
+   rule without needing `!important`. Only applies when BOTH the menu class AND
+   `.dropdown-open` are present, i.e. when the dropdown is actually visible.    */
+.nav-item-menu-narrow.dropdown-open,
+.nav-item-menu-wide.dropdown-open {
+  background-color: #f6f6f6; /* --gray-0 — matches `.nav-item.active` */
 }
