@@ -112,6 +112,11 @@ const FormV2: React.FC = (props: Props) => {
                           : undefined
                       }
                       parentClass={field.parentClass}
+                      // Pass-through for `single-select-id` dropdowns only. `hideSelectOption`
+                      // removes the "Select" reset row; `neutralTheme` swaps the blue hover/
+                      // selected colors for neutral gray (to match country / phone dropdowns).
+                      hideSelectOption={field.hideSelectOption}
+                      neutralTheme={field.neutralTheme}
                       className={` px-4 py-2 ${
                         validationErrors[field.name] ? "border-red-500" : ""
                       } ${

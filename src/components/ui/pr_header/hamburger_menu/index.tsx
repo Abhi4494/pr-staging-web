@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import HoverMenu from "../hover_menu";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { ChevronDown, ChevronsRight, X } from "lucide-react";
 import { NavLinks } from "@/types";
 
 interface HamburgerMenuProps {
@@ -13,275 +13,151 @@ interface HamburgerMenuProps {
 const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
   onToggle,
   navLinks,
-  isUserLoggedIn=false,
-  redirectUrl="account/login"
+  isUserLoggedIn = false,
+  redirectUrl = "account/login",
 }) => {
   const [open, setOpen] = useState(false);
+  const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
 
-  // const navLinks = [
-  //   {
-  //     label: "Procurement Digital Tools",
-  //     menuItems: [
-  //       {
-  //         label: "Plant Project Report",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Dashboard & Subscription",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Prefeasibility Reports",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Price Trends",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     label: "Industries",
-  //     menuItems: [
-  //       {
-  //         label: "Agriculture, Farming and Commodity",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Chemicals",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Machinery, Electronics and Durables",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Energy Metals and Minerals",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Packaging",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Flavors and Fragnances",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Food and Beverages",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Operating Costs, Logistics and Utilities",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Healthcare",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     label: "Services",
-  //     menuItems: [
-  //       {
-  //         label: "Market Intelligence",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Category Insights",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Procurement Analytics",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Supply Chain Intelligence",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     label: "Market Insights",
-  //     menuItems: [
-  //       {
-  //         label: "Blogs",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "News & Articles",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "FAQs",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //       {
-  //         label: "Discussion Forum",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //     ],
-  //   },
-  //   {
-  //     label: "Solutions",
-  //     menuItems: [
-  //       {
-  //         label: "Plant Project Report",
-  //         link: "/procurement-digital-tools",
-  //         onClick: function (e: React.MouseEvent<HTMLLIElement, MouseEvent>) {
-  //           e.preventDefault();
-  //           console.log("clicked");
-  //         },
-  //       },
-  //     ],
-  //   },
-  // ];
+  const toggleSubmenu = useCallback((label: string) => {
+    setOpenSubmenu((prev) => (prev === label ? null : label));
+  }, []);
 
-  const handleToggle = () => {
+  const handleToggle = useCallback(() => {
     setOpen((prev) => {
       const newState = !prev;
       onToggle?.(newState);
       return newState;
     });
-  };
+  }, [onToggle]);
+
+  const closeDrawer = useCallback(() => {
+    setOpen(false);
+    onToggle?.(false);
+  }, [onToggle]);
+
+  /* Lock body scroll when drawer is open */
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
+
+  /* Close on Escape */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && open) closeDrawer(); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, closeDrawer]);
 
   return (
     <>
+      {/* Hamburger button — animated to X when open */}
       <button
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={handleToggle}
         className="flex flex-col justify-center items-center w-10 h-10 p-0 bg-none border-none cursor-pointer relative"
         type="button"
       >
-        <span
-          className={`block w-7 h-[3px] rounded bg-neutral-800 transition-all duration-300
-      ${open ? "absolute rotate-45 top-1/2" : "relative rotate-0 my-1"}
-    `}
-        />
-        <span
-          className={`block w-7 h-[3px] rounded bg-neutral-800 transition-all duration-300
-      ${open ? "opacity-0" : "opacity-100 my-1"}
-    `}
-        />
-        <span
-          className={`block w-7 h-[3px] rounded bg-neutral-800 absolute transition-all duration-300
-      ${open ? "absolute -rotate-45 top-1/2" : "relative rotate-0 my-1"}
-    `}
-        />
+        <span className={`block w-7 h-[3px] rounded bg-neutral-800 transition-all duration-300 ${open ? "absolute rotate-45 top-1/2" : "relative rotate-0 my-1"}`} />
+        <span className={`block w-7 h-[3px] rounded bg-neutral-800 transition-all duration-300 ${open ? "opacity-0" : "opacity-100 my-1"}`} />
+        <span className={`block w-7 h-[3px] rounded bg-neutral-800 absolute transition-all duration-300 ${open ? "absolute -rotate-45 top-1/2" : "relative rotate-0 my-1"}`} />
       </button>
 
+      {/* Overlay + Drawer — only rendered when open to prevent horizontal scroll leak */}
       {open && (
-        <div className="hamburger-menu-dd absolute w-[100%] top-[83px] left-0 z-100 md:px-[40px] py-4">
-          {/* <!-- Navigation Links --> */}
-          <ul className="nav-links divide-y divide-gray-5">
-            {navLinks.map(({ label, menuItems }) => {
-              return (
-                <li key={label}>
-                  <HoverMenu
-                    label={label}
-                    menuItems={menuItems}
-                    handleToggle={handleToggle}
-                  />
-                </li>
-              );
-            })}
-            <li className="md:hidden py-2 pb-[16px]">
-              <Link href="/contact-us" onClick={handleToggle}>
-                Contact Us
-              </Link>
-            </li>
-            <li className="md:hidden py-2 pb-[16px]">
-              <Link href={`/${redirectUrl}`}>
-                {isUserLoggedIn ? "Dashboard" : "Login"}
-              </Link>
-            </li>
-          </ul>
-        </div>
+        <>
+          {/* Backdrop — fades in from opacity 0 so the reveal isn't jarring.
+              `motion-reduce:animate-none` respects the OS "reduce motion" setting. */}
+          <div
+            className="fixed inset-0 bg-black/40 z-[9999] animate-fade-in motion-reduce:animate-none"
+            onClick={closeDrawer}
+            aria-hidden="true"
+          />
+          {/* Drawer panel — slides in from the right edge (translateX 100% → 0).
+              Both animations animate GPU-composited properties only (opacity / transform),
+              so they're effectively free runtime-wise. `motion-reduce:animate-none` disables
+              the slide for users who opt out of motion in their OS. */}
+          <div
+            className="fixed top-0 right-0 w-[320px] max-w-[85vw] mob-md:w-full mob-md:max-w-full h-dvh bg-white z-[10000] overflow-y-auto shadow-[-4px_0_16px_rgba(0,0,0,0.1)] animate-slide-in-right motion-reduce:animate-none"
+            role="dialog"
+            aria-modal="true"
+          >
+            {/* Drawer header */}
+            <div className="flex items-center justify-between p-4 border-b border-gray-2">
+              <span className="font-medium text-sm text-gray-6">Menu</span>
+              <button onClick={closeDrawer} aria-label="Close menu" className="p-1 rounded-md hover:bg-gray-0 cursor-pointer">
+                <X size={22} />
+              </button>
+            </div>
+
+            {/* Nav items with accordion submenus */}
+            <nav>
+              {navLinks.map(({ label, menuItems, href }) => {
+                const hasItems = menuItems.length > 0;
+                const isSubmenuOpen = openSubmenu === label;
+
+                return (
+                  <div key={label} className="border-b border-gray-2">
+                    {/* Entire row is clickable — toggles submenu on mobile (no link navigation) */}
+                    <button
+                      onClick={() => hasItems ? toggleSubmenu(label) : (href && (window.location.href = href))}
+                      className="flex items-center w-full py-3 px-4 text-sm text-black-1 cursor-pointer border-none bg-transparent text-left"
+                    >
+                      <span className="flex-1">{label}</span>
+                      {hasItems && (
+                        <ChevronDown
+                          size={16}
+                          className={`text-gray-6 transition-transform duration-300 ${isSubmenuOpen ? "rotate-180" : ""}`}
+                        />
+                      )}
+                    </button>
+
+                    {/* Submenu accordion */}
+                    {hasItems && (
+                      <div
+                        className={`overflow-hidden transition-all duration-300 bg-gray-0 ${
+                          isSubmenuOpen ? "max-h-[600px] pb-2" : "max-h-0"
+                        }`}
+                      >
+                        {menuItems.map((item, idx) => (
+                          <Link
+                            key={idx}
+                            href={`/${item.link}`}
+                            onClick={(e) => {
+                              if (item.link === "#") { e.preventDefault(); return; }
+                              closeDrawer();
+                            }}
+                            className="flex items-baseline xl:items-center gap-2 py-2 pl-6 pr-4 text-sm text-black-2 hover:text-purple-1"
+                          >
+                            <ChevronsRight size={14} className="text-purple-1 opacity-60 flex-shrink-0" />
+                            {item.label}
+                            {item.value && (
+                              <span className="ml-2 text-xs text-purple-1 border border-purple-1 px-1.5 rounded">
+                                {item.value}
+                              </span>
+                            )}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+
+              {/* Extra links */}
+              <div className="border-b border-gray-2">
+                <Link href="/contact-us" onClick={closeDrawer} className="block py-3 px-4 text-sm text-black-1">
+                  Contact Us
+                </Link>
+              </div>
+              <div className="border-b border-gray-2">
+                <Link href={`/${redirectUrl}`} onClick={closeDrawer} className="block py-3 px-4 text-sm text-black-1">
+                  {isUserLoggedIn ? "Dashboard" : "Login"}
+                </Link>
+              </div>
+            </nav>
+          </div>
+        </>
       )}
     </>
   );

@@ -64,9 +64,11 @@ export type BreadCrumbProps = {
 
 export type NavLinks = {
   label: string;
+  href?: string;
   menuItems: {
     label: string | React.ReactNode;
     link: string;
+    value?: string;
     onClick?: (e: React.MouseEvent<HTMLLIElement, MouseEvent>) => void;
   }[];
 };

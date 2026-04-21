@@ -1,12 +1,47 @@
 import { fetchFormDataAPI } from "@/lib/forms/api";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
-import { OBJECT } from "@/types";
+import { OBJECT, Option } from "@/types";
 import { objectToFormData } from "@/utils/helpers";
 import { InputFields } from "@/data/Inputs";
 
+/**
+ * Inquiry-type options for the "How can we help?" dropdown on /contact-us.
+ * Labels and values are intentionally identical so the backend receives the human-readable string.
+ * `id` is what SingleSelectIdInput stores in form state — mapping back to the label happens
+ * automatically because the input matches on `id`.
+ */
+const inquiryTypeOptions: Option[] = [
+  { id: 1, label: "Connect With Us", value: "Connect With Us" },
+  { id: 2, label: "Schedule a Demo", value: "Schedule a Demo" },
+  { id: 3, label: "Media Contact", value: "Media Contact" },
+];
+
 function ContactForm() {
   const fields = [
+    // --- Inquiry type ---------------------------------------------------------
+    // First field in the form, spans the full width. Defaults to "Connect With Us" (id 1).
+    // `hideSelectOption: true` removes the reset row; `neutralTheme: true` matches the
+    // country / phone dropdown palette; `showClearButton: false` drops the X icon so the
+    // field looks like a plain select (not a clearable input).
+    {
+      name: "inquiry_type",
+      label: "", // label suppressed — header block above the form provides context
+      apiField: "inquiryType",
+      type: "single-select-id",
+      dropdown: inquiryTypeOptions,
+      hideSelectOption: true,
+      neutralTheme: true,
+      value: "1", // default id — "Connect With Us"
+      required: true,
+      style: {
+        containerClass: "col-span-full", // take the entire form width
+        inputClass:
+          "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
+        labelClass: "hidden", // hides the empty label element entirely
+        showClearButton: false, // no X clear icon
+      },
+    },
     {
       name: InputFields.firstName.name,
       label: InputFields.firstName.label,
@@ -173,18 +208,15 @@ function ContactForm() {
   ];
 
   const handleFormSubmit = async (body: OBJECT) => {
-    // Handle form submission
-    // cout(body, "Submitting form with body:");
-    //   body[`ReportId`] = String(report?.id ?? 0);
     const newBody = objectToFormData(body);
     await fetchFormDataAPI("contact", newBody);
-    // return response;
   };
 
   return (
     <>
       <FormProviderV2
         fields={fields}
+        testing={true}
         additionalData={{
           formId: "contact-us-page-form",
           fw: true,

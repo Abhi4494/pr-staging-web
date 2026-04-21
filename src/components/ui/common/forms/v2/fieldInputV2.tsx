@@ -26,6 +26,11 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
       className,
       parentClass,
       row = 4,
+      // Passthrough props consumed only by the `single-select-id` input type.
+      //   hideSelectOption — suppresses the "Select" reset row inside the dropdown
+      //   neutralTheme     — switches the hover/selected palette from blue to neutral gray
+      hideSelectOption,
+      neutralTheme,
     } = props;
     const isTextArea = type === "textarea";
     const isPhoneInput = type === "phone";
@@ -195,6 +200,8 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
           required={required}
           pattern={pattern}
           error={error}
+          hideSelectOption={hideSelectOption}
+          neutralTheme={neutralTheme}
         />
       );
     }

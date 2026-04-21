@@ -4,6 +4,16 @@ import { InputChangeEvent, Option } from "@/types";
 import { highLightMatch } from "@/utils/helpers";
 import { useOutsideClickV2 } from "@/hooks/useOutsideClickV2";
 
+/**
+ * SingleSelectIdInput — readonly click-to-open select dropdown.
+ *
+ * Used for closed lists of 1..N choices where the selected VALUE is an id (numeric).
+ * The input itself is `readOnly` — users cannot type; they can only open the list and pick.
+ *
+ * Supports two optional props forwarded from the field config:
+ *   - `hideSelectOption` — hides the top "Select" reset row
+ *   - `neutralTheme`     — swaps blue hover/selected colors for neutral gray
+ */
 type Props = {
   id: string;
   name: string;
@@ -20,6 +30,10 @@ type Props = {
   required?: boolean;
   pattern?: string;
   error?: string;
+  /** Hides the top "Select" reset row. Use when the field is always required and can never be empty. */
+  hideSelectOption?: boolean;
+  /** Switches hover/selected colors from default blue to neutral gray (matches country/phone dropdowns). */
+  neutralTheme?: boolean;
 };
 
 function SingleSelectIdInput(props: Props) {
@@ -36,7 +50,19 @@ function SingleSelectIdInput(props: Props) {
     required = false,
     pattern,
     error = "",
+    hideSelectOption = false,
+    neutralTheme = false,
   } = props;
+
+  // Dropdown color tokens — default is the original blue theme (unchanged behavior).
+  // `neutralTheme: true` opts into the gray hover/selected palette used by country / phone
+  // dropdowns so the UI reads consistently across the site.
+  const hoverClass = neutralTheme
+    ? "hover:bg-gray-200"
+    : "hover:bg-blue-600 hover:text-white";
+  const selectedClass = neutralTheme
+    ? "bg-gray-100"
+    : "bg-blue-700 text-white";
 
   const isDropDownMenuValid = Array.isArray(dropdown) && dropdown.length > 0;
   const defaultValue =
@@ -147,36 +173,38 @@ function SingleSelectIdInput(props: Props) {
             } border-t-0 rounded-md shadow-lg country-dropdown w-full overflow-y-auto min-h-20 max-h-60 translate-y-1`}
           >
             <ul className="bg-white divide-y divide-gray-4">
-              <li
-                className={`flex gap-2 items-center px-4 py-2 text-[#8e8e8e] hover:bg-blue-600 hover:text-white cursor-pointer ${
-                  dropdown?.every((option) => option.id !== selectedValue)
-                    ? "bg-blue-700 text-white"
-                    : ""
-                }`}
-                tabIndex={0}
-                onClick={() => {
-                  setSelectedValue(null);
-                  setDisplayValue("Select");
-                  setIsDropdownOpen(false);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
+              {/* "Select" reset row — clears the selection. Suppressed when `hideSelectOption` is true
+                  (typical for always-required fields where empty is not a valid state). */}
+              {!hideSelectOption && (
+                <li
+                  className={`flex gap-2 items-center px-4 py-2 text-[#8e8e8e] ${hoverClass} cursor-pointer ${
+                    dropdown?.every((option) => option.id !== selectedValue)
+                      ? selectedClass
+                      : ""
+                  }`}
+                  tabIndex={0}
+                  onClick={() => {
                     setSelectedValue(null);
                     setDisplayValue("Select");
                     setIsDropdownOpen(false);
-                  }
-                }}
-              >
-                <span>Select</span>
-              </li>
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      setSelectedValue(null);
+                      setDisplayValue("Select");
+                      setIsDropdownOpen(false);
+                    }
+                  }}
+                >
+                  <span>Select</span>
+                </li>
+              )}
               {isDropDownMenuValid ? (
                 dropdown.map((dropdown, index: number) => (
                   <li
                     key={index}
-                    className={`flex gap-2 items-center px-4 py-2 hover:bg-blue-600 hover:text-white cursor-pointer ${
-                      selectedValue === dropdown.id
-                        ? "bg-blue-700 text-white"
-                        : ""
+                    className={`flex gap-2 items-center px-4 py-2 ${hoverClass} cursor-pointer ${
+                      selectedValue === dropdown.id ? selectedClass : ""
                     }`}
                     tabIndex={0}
                     onClick={() => handleDropDownChange(dropdown)}

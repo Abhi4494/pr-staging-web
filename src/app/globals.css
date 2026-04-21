@@ -7,7 +7,11 @@
 
 @import "react-toastify/dist/ReactToastify.css";
 
-@import "../components/ui/pr_header/style.css";
+/* Old global header stylesheet — intentionally commented out, not deleted.
+   Replaced by the scoped CSS module at `src/components/ui/pr_header/header.module.css`,
+   which co-locates styles with the redesigned header component and avoids polluting the
+   global namespace. Keep this line so the change is traceable in the file history. */
+/* @import "../components/ui/pr_header/style.css"; */
 @import "../components/ui/pr_footer/style.css";
 @import "../components/ui/sections/style.css";
 @import "../components/ui/common/gradients/style.css";

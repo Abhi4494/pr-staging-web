@@ -17,6 +17,10 @@ export type Field = {
   row?: number;
   countryCodeRequired?: boolean;
   parentClass?: string;
+  /** `single-select-id` only — hides the "Select" reset row in the dropdown. */
+  hideSelectOption?: boolean;
+  /** `single-select-id` only — swaps hover/selected colors to neutral gray (vs default blue). */
+  neutralTheme?: boolean;
   style?: {
     containerClass?: string;
     inputClass?: string;
@@ -42,6 +46,10 @@ export type FieldInputProps = {
   pattern?: string;
   error?: string;
   parentClass?: string;
+  /** Mirrors `Field.hideSelectOption` — forwarded through FormV2 → fieldInputV2. */
+  hideSelectOption?: boolean;
+  /** Mirrors `Field.neutralTheme` — forwarded through FormV2 → fieldInputV2. */
+  neutralTheme?: boolean;
   onChange?: (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
     countryCode?: string

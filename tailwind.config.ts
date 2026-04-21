@@ -46,6 +46,14 @@ module.exports = {
           "0%": { opacity: "0" },
           "100%": { opacity: "1" },
         },
+        // Drawer entry animation — used by the mobile hamburger drawer in `pr_header`.
+        // Translates from off-screen right (100%) to resting position (0). Transform is
+        // GPU-composited so this is essentially free. Paired with `motion-reduce:animate-none`
+        // in the drawer JSX to respect the "reduce motion" accessibility setting.
+        "slide-in-right": {
+          "0%": { transform: "translateX(100%)" },
+          "100%": { transform: "translateX(0)" },
+        },
         flash: {
           "0%": { backgroundColor: "transparent" },
           "50%": { backgroundColor: "rgba(255, 255, 255, 0.4)" },
@@ -57,6 +65,9 @@ module.exports = {
         "ping-once": "ping-once 0.3s ease-out forwards",
         blink: "blink 0.8s infinite",
         "fade-in": "fade-in 0.2s ease-out forwards",
+        // Utility: `animate-slide-in-right`. 250ms ease-out; `forwards` keeps the end state
+        // so the drawer stays put at translateX(0) after the animation completes.
+        "slide-in-right": "slide-in-right 0.25s ease-out forwards",
         flash: "flash 0.2s ease-out",
       },
     },
