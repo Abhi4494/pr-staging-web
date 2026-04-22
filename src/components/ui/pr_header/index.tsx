@@ -181,13 +181,68 @@ function PR_Header(props: Props) {
             {/* <!-- Logo --> */}
             <div className="logo">
               <Link href="/" className="block w-full h-full">
+                {/*
+                  CLS fix (2026-04-22) — the logo previously caused a sitewide
+                  ~41 px header shift at the moment the image finished loading.
+
+                  ROOT CAUSE — `h-full` in the className:
+                    The className used to include `h-full` (= `height: 100%`),
+                    which overrode the HTML `height` attribute. With no
+                    resolved parent height, the browser reserved ~0 px for the
+                    image before it loaded, then grew to the natural height
+                    once it did → sitewide layout shift on every page.
+
+                  FIX APPLIED — drop `h-full` from the className:
+                    With `h-full` gone, the declared `height={38}` attribute
+                    is honoured from first paint. The image box reserves its
+                    declared height immediately and no longer pops from 0 →
+                    natural on load. Header height is stable from the start.
+
+                  DIMENSION UPDATE — considered, then reverted:
+                    The asset file's natural size is 256×45 while the
+                    declared attributes are 214×38. Matching the declared
+                    dimensions to the natural asset (256×45) would eliminate
+                    even the small aspect-ratio residual. That change was
+                    tried and then reverted because the rendered header
+                    visually grew taller than the current design calls for.
+                    Kept the 256/45 values as commented-out constants below
+                    so the option stays documented; flip them back on if the
+                    design ever accommodates the larger logo.
+
+                  OLD DECLARATION (commented out — do not delete, per repo rule):
+
+                    <Image
+                      src="/pr_claight_logo.webp"
+                      width={214}
+                      height={38}
+                      alt="Procurement Resource Logo"
+                      priority={true}
+                      className="w-full h-full object-contain"
+                    />
+
+                  NEW DECLARATION:
+                    • width/height kept at 214×38 (current design target).
+                    • className drops `h-full`. Keeps `w-full object-contain`
+                      so the image still flexes horizontally and preserves
+                      aspect ratio inside its parent column.
+                */}
                 <Image
                   src="/pr_claight_logo.webp"
+                  // Natural asset is 256×45. Keeping these commented out so
+                  // the alternate values are documented and easy to switch to
+                  // later if the design accommodates the larger logo. When
+                  // re-enabled, comment out the 214/38 pair below them.
+                  // width={256}
+                  // height={45}
                   width={214}
                   height={38}
                   alt="Procurement Resource Logo"
                   priority={true}
-                  className="w-full h-full object-contain"
+                  // `h-full` removed — this is the CLS-fixing edit. `w-full`
+                  // and `object-contain` are kept so the image still flexes
+                  // horizontally in its parent column and preserves aspect
+                  // ratio when the container resizes.
+                  className="w-full object-contain"
                 />
               </Link>
             </div>
