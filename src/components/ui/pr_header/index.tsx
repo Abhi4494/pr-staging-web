@@ -183,33 +183,56 @@ function PR_Header(props: Props) {
               <Link href="/" className="block w-full h-full">
                 {/*
                   CLS fix (2026-04-22) — the logo previously caused a sitewide
-                  ~41 px header shift at the moment the image finished loading.
+                  ~41 px header shift at the moment the image finished loading,
+                  plus a secondary cross-breakpoint variance because the image
+                  was responsive-width.
 
-                  ROOT CAUSE — `h-full` in the className:
-                    The className used to include `h-full` (= `height: 100%`),
-                    which overrode the HTML `height` attribute. With no
-                    resolved parent height, the browser reserved ~0 px for the
-                    image before it loaded, then grew to the natural height
-                    once it did → sitewide layout shift on every page.
+                  ROOT CAUSE #1 — `h-full` on the image className:
+                    `h-full` (= `height: 100%`) overrode the HTML `height`
+                    attribute. With no resolved parent height, the browser
+                    reserved ~0 px for the image before it loaded, then grew
+                    to the natural height once it did → big layout shift.
 
-                  FIX APPLIED — drop `h-full` from the className:
-                    With `h-full` gone, the declared `height={38}` attribute
-                    is honoured from first paint. The image box reserves its
-                    declared height immediately and no longer pops from 0 →
-                    natural on load. Header height is stable from the start.
+                  ROOT CAUSE #2 — `w-full` made rendered height a function
+                  of viewport width:
+                    With `w-full` the image's rendered width = 100% of its
+                    parent, and the browser preserved aspect ratio, so
+                    rendered height = parent_width × (height/width). That
+                    meant the `.logo` container (and therefore the header
+                    height) grew/shrank across breakpoints. On viewports
+                    < 375 px it compressed below the natural height; on
+                    wider mobiles it stretched above it.
 
-                  DIMENSION UPDATE — considered, then reverted:
-                    The asset file's natural size is 256×45 while the
-                    declared attributes are 214×38. Matching the declared
-                    dimensions to the natural asset (256×45) would eliminate
-                    even the small aspect-ratio residual. That change was
-                    tried and then reverted because the rendered header
-                    visually grew taller than the current design calls for.
-                    Kept the 256/45 values as commented-out constants below
-                    so the option stays documented; flip them back on if the
-                    design ever accommodates the larger logo.
+                  FIX APPLIED — lock the image to a fixed 256×45 box:
+                    className changed from `w-full h-full object-contain` to
+                    `h-[45px] w-auto object-contain`:
+                      • `h-[45px]` — rendered height is always 45 px.
+                      • `w-auto` — width scales to preserve aspect ratio,
+                        resolving to 45 × (256/45) = 256 px. Always.
+                      • `object-contain` — kept so if a mismatched asset is
+                        ever swapped in, it still fits inside the 256×45 box
+                        cleanly without distortion.
+                    Declared attributes updated to `width={256} height={45}`
+                    to match the natural asset, so the SSR-reserved box
+                    exactly matches the final rendered box.
 
-                  OLD DECLARATION (commented out — do not delete, per repo rule):
+                  WHY 45 (NOT 38):
+                    On every viewport ≥ 375 px the image naturally rendered
+                    at 45 px anyway (natural dimensions). Only on
+                    sub-375 px screens did it shrink below that. Locking at
+                    45 keeps the common case visually identical to what was
+                    shipping before, and eliminates the small-screen
+                    variance that was shifting the header.
+
+                  PREVIOUS ATTEMPT (intermediate state kept below for
+                  traceability — do not delete per repo rule):
+                    We first tried just dropping `h-full` while leaving
+                    `w-full` + declared 214×38. That fixed the initial
+                    image-load shift on wide mobiles but still let the
+                    rendered height scale with viewport width, so narrow
+                    viewports (< 375 px) still shifted.
+
+                  OLD DECLARATION:
 
                     <Image
                       src="/pr_claight_logo.webp"
@@ -220,29 +243,37 @@ function PR_Header(props: Props) {
                       className="w-full h-full object-contain"
                     />
 
-                  NEW DECLARATION:
-                    • width/height kept at 214×38 (current design target).
-                    • className drops `h-full`. Keeps `w-full object-contain`
-                      so the image still flexes horizontally and preserves
-                      aspect ratio inside its parent column.
+                  INTERMEDIATE DECLARATION (dropped h-full but kept w-full):
+
+                    <Image
+                      src="/pr_claight_logo.webp"
+                      width={214}
+                      height={38}
+                      alt="Procurement Resource Logo"
+                      priority={true}
+                      className="w-full object-contain"
+                    />
                 */}
                 <Image
                   src="/pr_claight_logo.webp"
-                  // Natural asset is 256×45. Keeping these commented out so
-                  // the alternate values are documented and easy to switch to
-                  // later if the design accommodates the larger logo. When
-                  // re-enabled, comment out the 214/38 pair below them.
-                  // width={256}
-                  // height={45}
-                  width={214}
-                  height={38}
+                  // width/height match the natural asset — the SSR-reserved
+                  // box equals the final rendered box, so the browser does
+                  // not have to reflow when the image finishes loading.
+                  width={256}
+                  height={45}
+                  // Previous declared dimensions — kept commented for the
+                  // audit trail. Safe to remove once this fix has been in
+                  // production a few releases.
+                  // width={214}
+                  // height={38}
                   alt="Procurement Resource Logo"
                   priority={true}
-                  // `h-full` removed — this is the CLS-fixing edit. `w-full`
-                  // and `object-contain` are kept so the image still flexes
-                  // horizontally in its parent column and preserves aspect
-                  // ratio when the container resizes.
-                  className="w-full object-contain"
+                  // `h-[45px] w-auto` locks the rendered box to 256×45 on
+                  // every viewport. That removes two CLS sources at once:
+                  //   1. the image-load pop from the original `h-full`
+                  //   2. the cross-breakpoint variance from `w-full`
+                  // `object-contain` kept defensively for future asset swaps.
+                  className="h-[45px] w-auto object-contain"
                 />
               </Link>
             </div>
