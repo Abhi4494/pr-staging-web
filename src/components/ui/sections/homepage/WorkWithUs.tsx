@@ -18,7 +18,7 @@ function WorkWithUs() {
           <div className="work-with-us-content-area">
             <div className="grid grid-cols-1 lg:grid-cols-2">
               {/* Left Column - Top Card */}
-              <div className=" grid grid-cols-1 md:grid-cols-2">
+              <div className=" grid grid-cols-1 sm:grid-cols-2">
                 <div className="bg-white shadow-sm flex flex-col">
                   <div className="w-full h-1/2">
                     <Image
@@ -26,7 +26,7 @@ function WorkWithUs() {
                       alt="Team Meeting"
                       width={500}
                       height={300}
-                      className="h-full"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="flex flex-col justify-center items-center text-center p-4 h-1/2">
@@ -48,13 +48,13 @@ function WorkWithUs() {
 
                 {/* Left Column - Bottom Card */}
                 <div className="bg-white shadow-sm flex flex-col">
-                  <div className="w-full md:order-2 h-1/2">
+                  <div className="w-full sm:order-2 h-1/2">
                     <Image
                       src="/work-with-us-img-2.webp"
                       alt="Training Session"
                       width={500}
                       height={300}
-                      className="h-full object-cover"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                   <div className="flex flex-col justify-center items-center text-center p-4 order-1 h-1/2">
