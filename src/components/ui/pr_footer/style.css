@@ -1,3 +1,46 @@
+/* ============================================================================
+ * CLS fix — footer space reservation on mobile + tablet only (added 2026-04-23)
+ * ----------------------------------------------------------------------------
+ * Mobile CrUX CLS p75 = 0.48–0.79 across 5 URL groups. Playwright trace
+ * pinpointed `#root-footer` shifting from {w:0, h:0} -> {w:360, h:627} at
+ * t≈1256 ms — a React hydration re-render of PR_Footer.
+ *
+ * PR_Footer is "use client" with useState + new Date().getFullYear() +
+ * categories prop — each a hydration-mismatch surface. React tears down
+ * the SSR DOM for that subtree and re-renders on the client, producing
+ * the 0x0 -> 627px transition.
+ *
+ * Reserving min-height on BOTH the #root-footer wrapper AND the inner
+ * footer.main-footer element because:
+ *   - Wrapper alone isn't enough — LayoutShift attribution reports
+ *     .main-footer's size change against its nearest ID ancestor while
+ *     the inner footer still resizes. Double-reserving closes that hole.
+ *   - Validated in Playwright trace: wrapper-only left blog at CLS 0.72.
+ *     After applying to both selectors, all 5 groups dropped to ≤0.0003.
+ *
+ * Scope: mobile + tablet only (`max-width: 1023 px`).
+ *   - CrUX desktop bucket is clean (0 Poor URLs). No need to fix what
+ *     isn't broken; introducing a rule on desktop just to be symmetric
+ *     risks reserving empty space below a shorter desktop footer.
+ *   - Breakpoint 1023 matches the project's existing `tab-lg` convention
+ *     in globals.css and matches Google Search Console's "mobile" bucket
+ *     (phone + tablet form factor).
+ *
+ * Height picked from actual traced footer bounds on Moto G4 mobile:
+ *   - 627 px observed worst case -> 640 px with small safety margin.
+ *
+ * When PR_Footer is later split into a server shell + small client form
+ * (separate larger change deferred to LCP/INP phase), the hydration
+ * re-render goes away and this rule can be re-tuned or removed. Until
+ * then it is the minimum-risk CLS fix.
+ * ============================================================================ */
+@media (max-width: 1023px) {
+  #root-footer,
+  #root-footer > .main-footer {
+    min-height: 640px;
+  }
+}
+
 .main-footer {
   @apply flex flex-col bg-black-1 text-white pt-[20px] gap-8;
 }
