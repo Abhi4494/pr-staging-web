@@ -1,0 +1,343 @@
+/**
+ * Author domain API handlers.
+ *
+ * Contains three endpoints:
+ *   - POST report/mrr/report-authors   (authors for a given MCR report)
+ *   - POST report/pcr/report-authors   (authors for a given PCR report)
+ *   - POST author/details              (full author profile by slug)
+ *
+ * Design notes
+ * ------------
+ * - Uses Axios (`prLocalClientApi`) to stay consistent with the rest of
+ *   the codebase. Axios does NOT participate in Next.js's fetch-based
+ *   Data Cache, so we manually wrap each raw fetcher in `createCachedHandler`
+ *   (which composes `unstable_cache` for cross-request ISR + `React.cache()`
+ *   for per-render dedup). See `src/lib/common/createCachedHandler.ts`.
+ *
+ * - Status-code handling is driven by the API ENVELOPE
+ *   (`{ statusCode, message, data }`), not the HTTP status, because the
+ *   backend returns 200 HTTP for every path and encodes the real outcome
+ *   inside `statusCode`.
+ *     * 200 + non-empty `data` → returns the full envelope (caller reads `.data`)
+ *     * 404 ("Report/Author not found") → returns `null`
+ *     * 502 / other statusCodes / network / abort → returns `null`
+ *
+ * - All public handlers return `null` on ANY failure path. Callers can
+ *   safely `const x = await fetchX(...); if (!x) return <Fallback/>;`
+ */
+
+// Axios instance pre-configured with base URL + x-auth-token header.
+import prLocalClientApi from "../axios/prLocalClientApi";
+// Shared template: unstable_cache (cross-request) + React.cache (per-render).
+import { createCachedHandler } from "../common/createCachedHandler";
+
+// ---- Cache durations ----------------------------------------------------
+// Authors data is near-static (editorial content); cache aggressively.
+// 1 hour for report→authors mapping (rarely re-assigned after publish).
+const REPORT_AUTHORS_TTL = 3600;
+// 1 hour for per-author profile (bio/image updates are infrequent).
+const AUTHOR_DETAILS_TTL = 3600;
+
+// Minimal shape of the API envelope the backend returns.
+// `data` is deliberately `unknown` here — callers narrow it themselves.
+type ApiEnvelope = {
+  statusCode?: number;
+  message?: string;
+  data?: unknown;
+};
+
+// =========================================================================
+// Shared helper: low-level "report authors" POST + envelope validation.
+// =========================================================================
+// Both MCR (`report/mrr/report-authors`) and PCR (`report/pcr/report-authors`)
+// share identical contract:
+//   - request body:  { url: "<report-slug>" }
+//   - 200 envelope:  { statusCode: 200, data: Author[] }
+//   - 404 envelope:  { statusCode: 404, message: "Report not found" }
+//   - failure:       axios throw / non-200 HTTP / parse error → null
+// Extracting into a helper keeps MCR and PCR paths in lock-step.
+async function postReportAuthors(
+  // Fully-qualified endpoint path, e.g. "report/mrr/report-authors".
+  endpoint: string,
+  // Report slug sent in the JSON body.
+  url: string,
+  // Log-label prefix so errors stay identifiable per-caller.
+  label: string
+): Promise<ApiEnvelope | null> {
+  try {
+    // POST via the shared Axios client (sets Content-Type + x-auth-token).
+    const res = await prLocalClientApi.post(endpoint, { url });
+
+    // Axios only reaches here on a 2xx (by default) — but be defensive and
+    // verify both the HTTP status and the envelope statusCode explicitly.
+    const envelope = res?.data as ApiEnvelope | undefined;
+
+    // Only 200 HTTP + 200 envelope + non-empty `data` ARRAY counts as success.
+    // 404 ("Report not found"), other statusCodes, empty arrays → null.
+    if (
+      res?.status === 200 &&
+      envelope?.statusCode === 200 &&
+      Array.isArray(envelope?.data) &&
+      envelope.data.length > 0
+    ) {
+      return envelope;
+    }
+
+    return null;
+  } catch (err) {
+    // Axios throws on non-2xx HTTP, network errors, DNS issues, aborts, etc.
+    // Swallow + log; never let API failures crash the render tree.
+    console.log(`[${label}]`, err);
+    return null;
+  }
+}
+
+// =========================================================================
+// 1) fetchMCRReportAuthors — POST report/mrr/report-authors
+// =========================================================================
+// Raw fetcher (no caching). Takes the report slug directly.
+async function fetchMCRReportAuthorsRaw(
+  url: string
+): Promise<ApiEnvelope | null> {
+  // Guard: `url` is required by the backend contract.
+  // Short-circuit with null to avoid a wasted network round-trip.
+  if (!url || !url.trim()) {
+    console.log("[fetchMCRReportAuthors] missing or invalid `url`");
+    return null;
+  }
+
+  // Delegate to the shared POST+envelope helper.
+  return postReportAuthors(
+    "report/mrr/report-authors",
+    url.trim(),
+    "fetchMCRReportAuthors"
+  );
+}
+
+/**
+ * MCR report → list of authors. Usage:
+ *   const envelope = await fetchMCRReportAuthors("1243-whey-...");
+ *   const authors  = envelope?.data ?? [];
+ *
+ * Returns `null` on any failure (missing url, 404, 502, network, etc.).
+ * Cached for REPORT_AUTHORS_TTL seconds; invalidate with
+ *   `revalidateTag("mcr-report-authors")` from a route handler.
+ */
+export const fetchMCRReportAuthors = createCachedHandler(
+  fetchMCRReportAuthorsRaw,
+  {
+    keyPrefix: "mcr-report-authors",
+    revalidate: REPORT_AUTHORS_TTL,
+    tags: ["mcr-report-authors"],
+  }
+);
+
+// =========================================================================
+// 2) fetchPCReportAuthors — POST report/pcr/report-authors
+// =========================================================================
+// PCR (Production Cost Report) counterpart to the MCR authors endpoint.
+// Same envelope contract, separate cache namespace/tag so revalidation
+// can target MCR and PCR independently.
+async function fetchPCReportAuthorsRaw(
+  url: string
+): Promise<ApiEnvelope | null> {
+  // Guard: `url` required.
+  if (!url || !url.trim()) {
+    console.log("[fetchPCReportAuthors] missing or invalid `url`");
+    return null;
+  }
+
+  return postReportAuthors(
+    "report/pcr/report-authors",
+    url.trim(),
+    "fetchPCReportAuthors"
+  );
+}
+
+/**
+ * PCR report → list of authors. Usage:
+ *   const envelope = await fetchPCReportAuthors("ammonium-oxide-...");
+ *   const authors  = envelope?.data ?? [];
+ *
+ * Returns `null` on any failure (missing url, 404, 502, network, etc.).
+ * Cached for REPORT_AUTHORS_TTL seconds; invalidate with
+ *   `revalidateTag("pcr-report-authors")`.
+ */
+export const fetchPCReportAuthors = createCachedHandler(
+  fetchPCReportAuthorsRaw,
+  {
+    keyPrefix: "pcr-report-authors",
+    revalidate: REPORT_AUTHORS_TTL,
+    tags: ["pcr-report-authors"],
+  }
+);
+
+// =========================================================================
+// 3) fetchAuthorDetails — POST author/details
+// =========================================================================
+// Raw fetcher. `data` here is an OBJECT (not an array), so validation
+// differs slightly from the report-authors variants.
+async function fetchAuthorDetailsRaw(
+  slug: string
+): Promise<ApiEnvelope | null> {
+  // Guard: `slug` is required.
+  if (!slug || !slug.trim()) {
+    console.log("[fetchAuthorDetails] missing or invalid `slug`");
+    return null;
+  }
+
+  try {
+    // POST slug to author/details via the shared Axios client.
+    const res = await prLocalClientApi.post("author/details", {
+      slug: slug.trim(),
+    });
+
+    const envelope = res?.data as ApiEnvelope | undefined;
+
+    // Success: 200 HTTP + 200 envelope + truthy non-array `data` object.
+    if (
+      res?.status === 200 &&
+      envelope?.statusCode === 200 &&
+      envelope?.data &&
+      typeof envelope.data === "object" &&
+      !Array.isArray(envelope.data)
+    ) {
+      return envelope;
+    }
+
+    // 404 ("Author not found") / other statusCodes / empty data → null.
+    return null;
+  } catch (err) {
+    // Axios / network / abort / parse errors all land here.
+    console.log("[fetchAuthorDetails]", err);
+    return null;
+  }
+}
+
+/**
+ * Author profile lookup by slug. Usage:
+ *   const envelope = await fetchAuthorDetails("arjun-kapoor");
+ *   const author   = envelope?.data;
+ *
+ * Returns `null` on any failure (missing slug, 404, 502, network, etc.).
+ * Cached for AUTHOR_DETAILS_TTL seconds; invalidate with
+ *   `revalidateTag("author-details")`.
+ */
+export const fetchAuthorDetails = createCachedHandler(fetchAuthorDetailsRaw, {
+  keyPrefix: "author-details",
+  revalidate: AUTHOR_DETAILS_TTL,
+  tags: ["author-details"],
+});
+
+// =========================================================================
+// PREVIOUS IMPLEMENTATION (native fetch + manual unstable_cache/cache)
+// =========================================================================
+// Preserved per repo convention. Replaced on 2026-04-24 because:
+//   (a) the rest of the codebase uses Axios (`prLocalClientApi`),
+//   (b) we introduced `createCachedHandler` as the canonical template
+//       for Axios + unstable_cache + React.cache composition.
+// -------------------------------------------------------------------------
+// import { unstable_cache } from "next/cache";
+// import { cache } from "react";
+//
+// const BASE_URL = process.env.NEXT_PUBLIC_LOCAL_BASE_URL;
+// const API_KEY = process.env.NEXT_PUBLIC_API_KEY;
+// const headers: HeadersInit = {
+//   "Content-Type": "application/json",
+//   "x-auth-token": API_KEY || "",
+// };
+//
+// async function postReportAuthors(
+//   endpoint: string,
+//   url: string,
+//   tag: string,
+//   label: string
+// ): Promise<ApiEnvelope | null> {
+//   if (!BASE_URL) {
+//     console.log(`[${label}] NEXT_PUBLIC_LOCAL_BASE_URL missing`);
+//     return null;
+//   }
+//   try {
+//     const res = await fetch(`${BASE_URL}${endpoint}`, {
+//       method: "POST",
+//       headers,
+//       body: JSON.stringify({ url }),
+//       next: { revalidate: REPORT_AUTHORS_TTL, tags: [tag] },
+//     });
+//     if (!res.ok) {
+//       console.log(`[${label}] non-ok HTTP status`, res.status, url);
+//       return null;
+//     }
+//     const data = (await res.json()) as ApiEnvelope;
+//     if (
+//       data?.statusCode === 200 &&
+//       Array.isArray(data?.data) &&
+//       data.data.length > 0
+//     ) {
+//       return data;
+//     }
+//     return null;
+//   } catch (err) {
+//     console.log(`[${label}]`, err);
+//     return null;
+//   }
+// }
+//
+// const getMCRReportAuthorsFromApi = unstable_cache(
+//   async (url: string) =>
+//     postReportAuthors("report/mrr/report-authors", url, "mcr-report-authors", "fetchMCRReportAuthors"),
+//   ["mcr-report-authors"],
+//   { revalidate: REPORT_AUTHORS_TTL, tags: ["mcr-report-authors"] }
+// );
+// export const fetchMCRReportAuthors = cache(async (body?: { url?: string }) => {
+//   const url = body?.url?.trim() ?? "";
+//   if (!url) return null;
+//   return getMCRReportAuthorsFromApi(url);
+// });
+//
+// const getPCReportAuthorsFromApi = unstable_cache(
+//   async (url: string) =>
+//     postReportAuthors("report/pcr/report-authors", url, "pcr-report-authors", "fetchPCReportAuthors"),
+//   ["pcr-report-authors"],
+//   { revalidate: REPORT_AUTHORS_TTL, tags: ["pcr-report-authors"] }
+// );
+// export const fetchPCReportAuthors = cache(async (body?: { url?: string }) => {
+//   const url = body?.url?.trim() ?? "";
+//   if (!url) return null;
+//   return getPCReportAuthorsFromApi(url);
+// });
+//
+// const getAuthorDetailsFromApi = unstable_cache(
+//   async (slug: string): Promise<ApiEnvelope | null> => {
+//     if (!BASE_URL) return null;
+//     try {
+//       const res = await fetch(`${BASE_URL}author/details`, {
+//         method: "POST",
+//         headers,
+//         body: JSON.stringify({ slug }),
+//         next: { revalidate: AUTHOR_DETAILS_TTL, tags: ["author-details"] },
+//       });
+//       if (!res.ok) return null;
+//       const data = (await res.json()) as ApiEnvelope;
+//       if (
+//         data?.statusCode === 200 &&
+//         data?.data &&
+//         typeof data.data === "object" &&
+//         !Array.isArray(data.data)
+//       ) {
+//         return data;
+//       }
+//       return null;
+//     } catch (err) {
+//       console.log("[fetchAuthorDetails]", err);
+//       return null;
+//     }
+//   },
+//   ["author-details"],
+//   { revalidate: AUTHOR_DETAILS_TTL, tags: ["author-details"] }
+// );
+// export const fetchAuthorDetails = cache(async (body?: { slug?: string }) => {
+//   const slug = body?.slug?.trim() ?? "";
+//   if (!slug) return null;
+//   return getAuthorDetailsFromApi(slug);
+// });

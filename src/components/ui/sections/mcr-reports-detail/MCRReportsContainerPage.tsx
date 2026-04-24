@@ -20,8 +20,8 @@ import {
   ParaSkeleton,
   SkeletonContainer,
 } from "../../common/loader/LoaderV8";
-// import WrittenByStrip from "../../common/WrittenByStrip";
-// import AuthorCard from "../../common/AuthorCard";
+import WrittenByStrip from "../../common/WrittenByStrip";
+import AuthorCard from "../../common/AuthorCard";
 
 type SimilarReports = Record<string, string>[];
 
@@ -204,7 +204,7 @@ Props) {
           />
         )}
         <Banner {...bannerData}>
-          {/* <WrittenByStrip className="max-[1481px]:pt-10" name="Corey Morris" /> */}
+        <WrittenByStrip className="max-[1481px]:pt-10" name="Corey Morris" />
         </Banner>
         <AdditionalLinks />
         <NavLinks seclinks={tabsData} />
@@ -269,7 +269,7 @@ Props) {
                   />
                 )}
 
-                {/* <div className="xl:py-[25px]">
+                <div className="xl:py-[25px]">
                   <AuthorCard
                     name="Corey Morris"
                     designation="Partner · Market Analyst"
@@ -279,7 +279,7 @@ Props) {
                     profileUrl="w"
                     linkedinUrl="l"
                   />
-                </div> */}
+                </div>
 
                 <section>
                   <NeedMoreHelpSection
