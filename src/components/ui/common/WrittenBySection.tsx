@@ -115,8 +115,15 @@ const WrittenBySection = ({ authors, className = "" }: WrittenBySectionProps) =>
   const joined = joinNames(authors.map((a) => a.author_name));
 
   return (
+    // OLD (preserved per repo rule "never delete old code"):
+    //   `overflow-hidden` mirrored WrittenByStrip's outer pill but was
+    //   never needed here (this multi-author path has no decorative
+    //   stripe). Same symptom as the strip: the cap of "W" in
+    //   "Written By" was being clipped at non-100% browser zoom levels
+    //   due to subpixel rounding pushing the glyph above the line-box.
+    //   Removed in lockstep with WrittenByStrip.tsx.
     <div
-      className={`relative inline-flex items-center gap-3 overflow-hidden rounded-[10px] ${className || "pr-2 py-2"}`}
+      className={`relative inline-flex items-center gap-3 rounded-[10px] ${className || "pr-2 py-2"}`}
     >
       {/*
         Text block. Mirrors WrittenByStrip's right-hand "Written By" + name

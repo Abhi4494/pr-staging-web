@@ -329,7 +329,7 @@ Props) {
                 */}
                 {authors && authors.length > 0 && (
                   <div className="xl:py-[25px]">
-                    <AuthorsSection className="max-w-6xl mx-auto stn-pad-x" authors={authors} />
+                    <AuthorsSection className="stn-pad-x" authors={authors} />
                   </div>
                 )}
 

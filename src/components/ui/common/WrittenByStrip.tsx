@@ -66,8 +66,19 @@ const WrittenByStrip = ({
   className = "",
 }: WrittenByStripProps) => {
   return (
+    // OLD (preserved per repo rule "never delete old code"):
+    //   `overflow-hidden` was on this outer div to clip a decorative
+    //   diagonal stripe (see commented JSX at the bottom of this file).
+    //   The stripe is no longer rendered, so the only thing
+    //   `overflow-hidden` was clipping was the rendered text itself —
+    //   specifically the cap of "W" in "Written By" got clipped at
+    //   non-100% browser zoom levels (e.g. 90%) due to subpixel
+    //   rounding pushing the glyph 1px above the line-box. Removed.
+    //   If the diagonal stripe is ever re-enabled, restore `overflow-hidden`
+    //   here AND add explicit padding (`pt-1` or similar) to give the
+    //   text breathing room above the line-box.
     <div
-      className={`relative inline-flex items-center gap-3 overflow-hidden rounded-[10px] ${className || "pr-2 py-2"}`}
+      className={`relative inline-flex items-center gap-3 rounded-[10px] ${className || "pr-2 py-2"}`}
     >
 
       {/* ---- Avatar ---- */}
