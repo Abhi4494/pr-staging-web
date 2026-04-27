@@ -13,7 +13,7 @@ function AuthorBanner({
 }: Props) {
   const breadcrumbsList = [
     { name: "Home", href: "/", isCurrent: false },
-    { name: "Blogs", href: "/blogs", isCurrent: false },
+    // { name: "Author", href: "/blogs", isCurrent: false },
     { name: authorName, isCurrent: true },
   ];
 
