@@ -7,6 +7,14 @@ interface ReportSchemaInput {
   image?: string;
   datePublished?: string;
   dateModified?: string;
+  // Author Module (2026-04-25) — OPTIONAL list of Person `@id` refs to
+  // attribute authorship to. When provided, overrides the default
+  // Organization author with an array of Person references. The Person
+  // nodes themselves should be emitted as standalone @graph entries via
+  // `generateAuthorPersonSchema` (see `src/lib/seo-data/authorSchema.tsx`).
+  // Backwards-compatible: callers that don't pass this still get the
+  // Organization author, so existing surfaces (PCR, etc.) are unaffected.
+  authorRefs?: Array<{ id: string }>;
 }
 
 export function generateReportSchema(report: ReportSchemaInput) {
@@ -24,10 +32,28 @@ export function generateReportSchema(report: ReportSchemaInput) {
     dateModified: formatSeoDate(report.dateModified || report.datePublished || ""),
     inLanguage: "en",
     isAccessibleForFree: false,
-    author: {
-      "@type": "Organization",
-      name: SEO.ORG_NAME,
-    },
+    // OLD (preserved per memory rule "never delete old code"):
+    //   Always emitted Organization author. Now overridden when authorRefs
+    //   are passed in so Google attributes the report to actual humans.
+    // author: {
+    //   "@type": "Organization",
+    //   name: SEO.ORG_NAME,
+    // },
+    author:
+      report.authorRefs && report.authorRefs.length > 0
+        ? // When real authors exist, emit an array of @id references that
+          // point at the Person nodes elsewhere in the @graph. Google
+          // resolves @id references within a single JSON-LD payload, so
+          // the Person nodes (with full name, sameAs, jobTitle) get
+          // attributed as the authors of this report.
+          report.authorRefs.map((a) => ({ "@id": a.id }))
+        : // Fallback: no authors passed → keep prior Organization author.
+          // This preserves behavior for any future caller that hasn't been
+          // wired to the Author Module yet.
+          {
+            "@type": "Organization",
+            name: SEO.ORG_NAME,
+          },
     publisher: {
       "@type": "Organization",
       name: SEO.ORG_NAME,

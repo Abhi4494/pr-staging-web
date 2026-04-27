@@ -1,12 +1,24 @@
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import Image from "next/image";
+// Author Module (2026-04-27 — PCR pass): byline pill that mirrors the
+// MCR banner's `<WrittenBySection>` placement. Wrapper handles all four
+// shapes — null/empty (renders nothing), 1 author (avatar + name pill),
+// 2+ authors (no avatar, names joined "A, B and C"). The filter has
+// already been applied upstream in the layout, so this component just
+// consumes the curated array.
+import WrittenBySection from "../../common/WrittenBySection";
+import type { Author } from "@/lib/author/api";
 
 type Props = {
   reportDetail: Record<string, unknown>;
   pricingDetails?: Record<string, string | number>[];
+  // Author Module (2026-04-27): real authors from `fetchPCReportAuthors`,
+  // pre-filtered through `hasPublicProfile`. Optional + nullable so the
+  // legacy callers (none currently, but defensive) don't break.
+  authors?: Author[] | null;
 };
 
-function Banner({ reportDetail, pricingDetails }: Props) {
+function Banner({ reportDetail, pricingDetails, authors }: Props) {
   const plan = pricingDetails?.[0];
 
   if(!reportDetail) return (null)
@@ -101,6 +113,14 @@ function Banner({ reportDetail, pricingDetails }: Props) {
               </div>
             </div>
           </div>
+          {/* Author Module byline pill — sits at the BOTTOM of the banner
+              content, inside the section's outer `py-[25px]` padding so it
+              doesn't extend the banner height past the gradient. User
+              spec 2026-04-27: "very bottom of content but above the
+              padding given to the entire section". Renders nothing when
+              `authors` is null/empty so the banner collapses cleanly for
+              reports with no qualifying authors. */}
+          <WrittenBySection authors={authors} />
         </div>
       </section>
     </>

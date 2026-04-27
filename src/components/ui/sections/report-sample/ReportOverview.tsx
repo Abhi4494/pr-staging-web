@@ -4,6 +4,15 @@ import { usePathname, useRouter } from "next/navigation";
 import React, { ReactNode } from "react";
 import PCRPricingCard from "../preseability-report/PCRPricingCard";
 import { PCRPricingPlan } from "@/interfaces";
+// Author Module (2026-04-27 — PCR pass):
+//   AuthorsSection USED to live inside this component below the children
+//   (gated on the summary-tab pathname). Moved out 2026-04-27 per user
+//   spec — now rendered at the LAYOUT level between ReportFAQ and
+//   PricingDetails (`src/app/cost-analysis/[slug]/layout.tsx`). Imports
+//   for AuthorsSection / Author kept commented (not deleted) per memory
+//   rule "never delete old code" so reverting is a one-line uncomment.
+// import AuthorsSection from "../../common/AuthorsSection";
+// import type { Author } from "@/lib/author/api";
 
 type tab = {
   id: number;
@@ -21,6 +30,12 @@ type Props = {
   report?: Record<string, unknown>;
   slug?: string;
   pricingDetails?: PCRPricingPlan[];
+  // OLD (preserved per memory rule "never delete old code"):
+  //   `authors` prop fed the in-grid AuthorsSection. The card now lives at
+  //   the layout level, so this component no longer needs to know about
+  //   authors. Kept commented in case a future spec asks for the in-grid
+  //   layout again.
+  // authors?: Author[] | null;
 };
 
 export const ActiveTabContext = React.createContext<{
@@ -96,6 +111,18 @@ function ReportOverview({
               })}
             </nav>
             {children}
+            {/* OLD (preserved per memory rule "never delete old code"):
+                AuthorsSection used to live HERE — inside the left column,
+                gated on the summary-tab pathname. Moved 2026-04-27 to
+                the layout level (between ReportFAQ and PricingDetails)
+                per user spec — closer to MCR's vertical position and out
+                of the grid's column constraints.
+            {isSummaryTab && authors && authors.length > 0 && (
+              <div className="xl:py-[25px]">
+                <AuthorsSection authors={authors} />
+              </div>
+            )}
+            */}
           </div>
           <div className="col-span-12 lg:col-span-4 xl:col-span-3 tab-lg:px-[36px] tab-sm:px-4 mt-0">
             <PCRPricingCard

@@ -47,6 +47,64 @@ type ApiEnvelope = {
 };
 
 // =========================================================================
+// Author shape — single source of truth, exported so UI wrappers
+// (AuthorsSection, WrittenBySection, /author/[slug] page) can import it
+// instead of re-declaring fields. Mirrors the SUMMARY shape returned by
+// `report-authors` endpoints. The richer shape returned by `author/details`
+// (description HTML, areas_of_expertise, past_experience, education, SEO meta)
+// is intentionally NOT modeled here — that lives close to the detail page
+// once we build it.
+// -------------------------------------------------------------------------
+// Why nullable on slug/designation/profile_image/linkedin_url:
+//   The backend genuinely sends `null` for some authors (legacy entries).
+//   Callers MUST guard:
+//     - `author_slug: null` → render card without a profile link
+//     - `profile_image: null` → AuthorCard's <ImageComp> falls back to
+//       /generic_user_icon.webp via `fallbackSrc`
+//     - `linkedin_url: null` → AuthorCard hides the LinkedIn icon
+//     - `designation: null` → render an empty/placeholder string in the UI
+export type Author = {
+  id: number;
+  author_name: string;
+  author_slug: string | null;
+  short_description: string;
+  designation: string | null;
+  profile_image: string | null;
+  linkedin_url: string | null;
+};
+
+// =========================================================================
+// hasPublicProfile — display-eligibility predicate
+// =========================================================================
+// Editorial rule (set by user 2026-04-25): an author is shown ON ANY UI
+// SURFACE (AuthorsSection card, WrittenBySection byline pill, future
+// /author/[slug] page link, JSON-LD `author` array) only when BOTH:
+//   - `author_slug`  → non-null, non-empty (so the card can link to the
+//                      author detail page; no slug = orphan card)
+//   - `linkedin_url` → non-null, non-empty (so the LinkedIn icon has a
+//                      target; the rule is "verified profile or hide")
+//
+// Why both, not either:
+//   The author detail page + LinkedIn together establish the trust signal
+//   the module is built for (E-E-A-T). An author missing one of them is
+//   a half-built profile and should stay hidden until completed in admin,
+//   rather than rendering a partial card with broken/missing CTAs.
+//
+// Where to apply:
+//   Call this once at the data boundary (server layout / page) right
+//   after `fetchMCRReportAuthors` / `fetchPCReportAuthors`, then pass the
+//   FILTERED array down to wrappers. Wrappers don't re-filter — single
+//   source of truth.
+//
+// Behavior on empty backend strings:
+//   The backend occasionally sends "" instead of null. Treat both as
+//   missing. The `!!str?.trim()` guard handles null, undefined, empty
+//   string, and whitespace-only strings uniformly.
+export function hasPublicProfile(author: Author): boolean {
+  return !!author.author_slug?.trim() && !!author.linkedin_url?.trim();
+}
+
+// =========================================================================
 // Shared helper: low-level "report authors" POST + envelope validation.
 // =========================================================================
 // Both MCR (`report/mrr/report-authors`) and PCR (`report/pcr/report-authors`)

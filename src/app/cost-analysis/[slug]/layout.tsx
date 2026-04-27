@@ -14,6 +14,34 @@ import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generateCostAnalysisReportSchema } from "@/lib/seo-data/costAnalysisReportSchema";
 import { generateCostAnalysisProductSchema } from "@/lib/seo-data/costAnalysisProductSchema";
+// Author Module wiring (2026-04-27 — PCR pass):
+//   `fetchPCReportAuthors` → POST report/pcr/report-authors. Cached 1h via
+//     createCachedHandler; returns null on any failure (handler swallows
+//     errors so the page can't crash on a bad authors response).
+//   `hasPublicProfile` → editorial gate set 2026-04-25: only authors with
+//     BOTH author_slug AND linkedin_url are surfaced anywhere on the page.
+//   `Author` type → shared SUMMARY shape used by AuthorsSection /
+//     WrittenBySection / future /author/[slug] page (single source of truth).
+import {
+  fetchPCReportAuthors,
+  hasPublicProfile,
+  type Author,
+} from "@/lib/author/api";
+// Author Module JSON-LD (2026-04-27 — PCR pass):
+//   `generateAuthorsPersonSchemas` builds Person nodes for each filtered
+//   author. The nodes are spread into the page's @graph alongside
+//   breadcrumb/report/product schemas; their stable `@id`s
+//   (`<base>/author/<slug>#person`) are referenced from the Report
+//   schema's `author` field via the `authorRefs` param so Google can
+//   resolve the article-author attribution it needs for E-E-A-T.
+import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
+// Author Module UI (2026-04-27 — PCR pass, position revised):
+//   Below-report card moved from inside ReportOverview's grid to the
+//   layout level between ReportFAQ and PricingDetails per user spec.
+//   See `src/components/ui/common/AuthorsSection.tsx` for layout rules
+//   (1 author = full-width card; 2+ = lg:grid-cols-2 grid; null/empty
+//   renders nothing).
+import AuthorsSection from "@/components/ui/common/AuthorsSection";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -78,16 +106,48 @@ export default async function Layout({
 
   const body = { url: slug };
 
-  const response = (await fetchPostProductReportSummary(body)) as {
-    seoData: SeoMetaDeta;
-    reportDetail: Record<string, unknown>;
-  };
+  // ----------------------------------------------------------------------
+  // Parallel fetch: report summary + authors. Both depend on `slug` only,
+  // so there's no reason to await them serially. Mirrors the MCR pattern
+  // in `src/app/reports/[slug]/layout.tsx`.
+  //   - summary failure → notFound() below (page must die)
+  //   - authors failure → handler returns null → wrappers render nothing
+  //     (no UI surface, no fake byline, no JSON-LD Person nodes)
+  // CWV: saves one network roundtrip on cold cache vs sequential.
+  //
+  // Pricing is intentionally NOT in this Promise.all — it depends on
+  // `reportDetail.cid` (ClusterId), which only exists after the summary
+  // resolves. See MCR session-2 changelog (2026-04-25) for the structural
+  // blocker; same constraint applies here. Do not parallelize pricing
+  // without backend confirmation that it accepts a slug-based body.
+  // ----------------------------------------------------------------------
+  // OLD (preserved per memory rule "never delete old code"):
+  //   const response = (await fetchPostProductReportSummary(body)) as { ... };
+  const [response, authorsEnvelope] = await Promise.all([
+    fetchPostProductReportSummary(body) as Promise<{
+      seoData: SeoMetaDeta;
+      reportDetail: Record<string, unknown>;
+    }>,
+    fetchPCReportAuthors(slug),
+  ]);
 
   const { seoData, reportDetail } = response;
 
   if (!seoData || !reportDetail) {
     notFound();
   }
+
+  // Editorial gate (user spec 2026-04-25): drop any author missing
+  // `author_slug` OR `linkedin_url`. Filter applied ONCE here at the
+  // data boundary so AuthorsSection + WrittenBySection both consume the
+  // same already-filtered array — no duplicated filter logic in wrappers.
+  // `null` (handler swallowed an error) and an empty post-filter array
+  // both flow into the wrappers as "render nothing" — banner pill and
+  // below-summary card both vanish, no fallback UI, no shift.
+  const rawAuthors =
+    (authorsEnvelope?.data as Author[] | undefined) ?? null;
+  const authors: Author[] | null =
+    rawAuthors?.filter(hasPublicProfile) ?? null;
 
   const pricingBody = {
     price_type: "PCR", //Pass "PCR" or "MRR"
@@ -135,6 +195,19 @@ export default async function Layout({
     },
   ]);
 
+  // Author Module JSON-LD (2026-04-27 — PCR pass):
+  //   Build standalone Person nodes for each FILTERED author (those that
+  //   passed `hasPublicProfile` — guaranteed to have author_slug + linkedin_url).
+  //   Each Person has a stable `@id` of `<base>/author/<slug>#person`.
+  //   Empty array when `authors` is null/empty → safe to spread either way.
+  const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
+
+  // `@id` refs the Report schema's `author` field will point at. Google
+  // resolves these against the Person nodes we'll spread into the @graph
+  // below. Empty array → generateCostAnalysisReportSchema falls back to
+  // its prior Organization author (backwards-compat).
+  const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
+
   const reportSchema = generateCostAnalysisReportSchema({
     name: seoData?.MetaTitle || productName,
     description:
@@ -144,6 +217,9 @@ export default async function Layout({
     url: pageUrl,
     productName,
     location: country,
+    // Pass real-author refs through; falls back to Organization author
+    // inside the generator when the array is empty.
+    authorRefs,
   });
 
   const productSchema = generateCostAnalysisProductSchema({
@@ -166,11 +242,31 @@ export default async function Layout({
       <JsonLdHead
         data={{
           "@context": "https://schema.org",
-          "@graph": [breadcrumbSchema, reportSchema, productSchema],
+          // OLD (preserved per memory rule "never delete old code"):
+          //   @graph without Person nodes.
+          // "@graph": [breadcrumbSchema, reportSchema, productSchema],
+          // Author Module: spread the Person nodes into @graph so crawlers
+          // resolve the `@id` refs that reportSchema.author points at.
+          // Empty `authorPersonSchemas` (no qualifying authors) → spread
+          // is a no-op and @graph reduces to the prior 3-element shape.
+          "@graph": [
+            breadcrumbSchema,
+            reportSchema,
+            productSchema,
+            ...authorPersonSchemas,
+          ],
         }}
       />
       <div className="space-y-[50px] bg-gray-1 mb-[50px]">
-        <Banner reportDetail={reportDetail} pricingDetails={pricingDetails} />
+        {/* Author Module — pass `authors` to Banner so the dark byline pill
+            (WrittenBySection) can render in the banner header, mirroring
+            the MCR placement. Banner short-circuits to the legacy layout
+            when authors is null/empty. */}
+        <Banner
+          reportDetail={reportDetail}
+          pricingDetails={pricingDetails}
+          authors={authors}
+        />
         <ReportOverview
           tabs={navTabsList}
           report={reportDetail}
@@ -182,6 +278,19 @@ export default async function Layout({
         <section className="mb-0">
           <ReportFAQ productName={productName} className="py-[50px]" />
         </section>
+        {/* Author Module — below-report author card. User spec 2026-04-27:
+            sits BETWEEN the report content (Banner / ReportOverview /
+            ReportFAQ) and the bottom PricingDetails section so it visually
+            closes the report-content block and introduces the pricing
+            block. Renders nothing when `authors` is null / empty so the
+            `stn-pad-x` wrapper doesn't appear as an orphan section.
+            Not tab-gated (PricingDetails / ReportFAQ also render on both
+            tabs at the layout level — staying consistent with that). */}
+        {authors && authors.length > 0 && (
+          <section className="stn-pad-x">
+            <AuthorsSection authors={authors} />
+          </section>
+        )}
         <PricingDetails
           reportId={reportDetail.id as string}
           pricingDetails={pricingDetails}

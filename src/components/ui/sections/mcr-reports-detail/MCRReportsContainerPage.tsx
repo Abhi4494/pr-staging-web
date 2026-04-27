@@ -20,8 +20,22 @@ import {
   ParaSkeleton,
   SkeletonContainer,
 } from "../../common/loader/LoaderV8";
-import WrittenByStrip from "../../common/WrittenByStrip";
-import AuthorCard from "../../common/AuthorCard";
+// Author Module (2026-04-25): direct WrittenByStrip / AuthorCard usage
+// replaced by the WrittenBySection / AuthorsSection wrappers below. Imports
+// kept commented (not deleted) per memory rule "never delete old code" so
+// reverting to the hardcoded version is a one-line uncomment.
+// import WrittenByStrip from "../../common/WrittenByStrip";
+// import AuthorCard from "../../common/AuthorCard";
+// Author Module wiring (2026-04-25): wrappers that take the raw authors
+// array from `fetchMCRReportAuthors` and render the right shape:
+//   - WrittenBySection: 1 author = avatar+name pill, N authors = no avatar,
+//     names joined with commas + "and" before the last.
+//   - AuthorsSection:   1 author = full-width AuthorCard, N authors = grid.
+// Both render `null` when authors is null/empty → no fake "Corey Morris"
+// shows up if the API fails or returns no authors.
+import WrittenBySection from "../../common/WrittenBySection";
+import AuthorsSection from "../../common/AuthorsSection";
+import type { Author } from "@/lib/author/api";
 
 type SimilarReports = Record<string, string>[];
 
@@ -34,6 +48,11 @@ type Props = {
   tabsData: SectionLink[];
   pricingData?: CommonPricingPlan[];
   slug: string;
+  // Author Module (2026-04-25): real authors from `fetchMCRReportAuthors`,
+  // threaded down by the parent server layout. Nullable so failure paths
+  // (handler returned null, empty array, prop missing) all flow into
+  // wrappers that render nothing — avoids the legacy "Corey Morris" stub.
+  authors?: Author[] | null;
   // reportSummary: TrustedHTML;
   // similarReports?: Record<string, string>[];
   // tocContent: TrustedHTML;
@@ -75,6 +94,9 @@ function MCRReportsContainer({
   children,
   pricingData,
   slug,
+  // Author Module (2026-04-25): consumed by <WrittenBySection /> in the
+  // banner and <AuthorsSection /> below the report summary.
+  authors,
 }: // reportSummary,
 // similarReports,
 // tocContent,
@@ -204,7 +226,20 @@ Props) {
           />
         )}
         <Banner {...bannerData}>
+        {/*
+          Author Module (2026-04-25): replaced hardcoded
+          <WrittenByStrip name="Corey Morris" /> with the real authors array
+          via WrittenBySection. The wrapper:
+            - 1 author  → renders <WrittenByStrip image name /> (same UX as before)
+            - 2+ authors → renders the dark pill with no avatar and names
+                           joined "A, B and C" (per user spec 2026-04-25)
+            - 0 / null  → renders nothing (banner stays clean)
+          className positions the pill exactly where the hardcoded version sat.
+        */}
+        {/* OLD (preserved per memory rule "never delete old code"):
         <WrittenByStrip className="max-[1481px]:pt-10" name="Corey Morris" />
+        */}
+        <WrittenBySection className="max-[1481px]:pt-10" authors={authors} />
         </Banner>
         <AdditionalLinks />
         <NavLinks seclinks={tabsData} />
@@ -269,6 +304,17 @@ Props) {
                   />
                 )}
 
+                {/*
+                  Author Module (2026-04-25): replaced hardcoded
+                  <AuthorCard name="Corey Morris" .../> with the real authors
+                  array via AuthorsSection. Wrapper handles 1, 2, 3+ authors
+                  and renders nothing when authors is null/empty (so the
+                  outer `xl:py-[25px]` spacer also disappears, avoiding an
+                  orphan empty div).
+                  Position preserved per user spec 2026-04-25 — same slot,
+                  same vertical rhythm.
+                */}
+                {/* OLD (preserved per memory rule "never delete old code"):
                 <div className="xl:py-[25px]">
                   <AuthorCard
                     name="Corey Morris"
@@ -280,6 +326,12 @@ Props) {
                     linkedinUrl="l"
                   />
                 </div>
+                */}
+                {authors && authors.length > 0 && (
+                  <div className="xl:py-[25px]">
+                    <AuthorsSection className="max-w-6xl mx-auto stn-pad-x" authors={authors} />
+                  </div>
+                )}
 
                 <section>
                   <NeedMoreHelpSection

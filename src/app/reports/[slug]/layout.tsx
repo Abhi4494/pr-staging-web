@@ -5,6 +5,18 @@ import {
   // fetchMCRReportSummary,
   // fetchMCRReportTOC,
 } from "@/lib/mcr/api";
+// Author Module wiring (2026-04-25):
+//   `fetchMCRReportAuthors` fetches the authors array for an MCR report.
+//   Cached 1h via createCachedHandler — repeat visits are free.
+//   Returns null on any failure path; the UI wrappers degrade silently.
+//   `hasPublicProfile` — editorial gate set by user 2026-04-25: only
+//   authors with BOTH author_slug AND linkedin_url are surfaced anywhere
+//   in the UI. See predicate JSDoc in author/api.ts for the full rule.
+import {
+  fetchMCRReportAuthors,
+  hasPublicProfile,
+  type Author,
+} from "@/lib/author/api";
 import { UrlParams } from "@/types";
 
 // import { generatePageMetaData } from "@/utils/api.helpers";
@@ -16,6 +28,14 @@ import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generateReportSchema } from "@/lib/seo-data/reportSchema";
 import { generateProductSchema } from "@/lib/seo-data/productSchema";
+// Author Module JSON-LD (2026-04-25):
+//   `generateAuthorsPersonSchemas` → Person nodes for each filtered author,
+//   spread into the @graph alongside breadcrumb/report/product schemas so
+//   crawlers pick them up as standalone entities.
+//   The Person nodes also expose stable `@id`s that the Report's `author`
+//   field references, giving Google the article-author attribution it
+//   needs for E-E-A-T rich-result eligibility.
+import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -76,13 +96,45 @@ export default async function MCRReportDetailLayout({
     url: slug,
   };
 
-  const response = await fetchMCRReportCommonDetails(body);
+  // -----------------------------------------------------------------------
+  // Parallel fetch: commonDetails + authors. Both depend on `slug` only,
+  // so there's no reason to await them serially. `Promise.all` is fine here
+  // because:
+  //   - commonDetails failure → `notFound()` below (page must die)
+  //   - authors failure → handler returns null → wrappers render nothing
+  //   - therefore an "all" rejection only happens if commonDetails throws,
+  //     which we want to bubble (the report itself can't render).
+  // CWV: this saves one network roundtrip on cold cache vs. sequential.
+  // -----------------------------------------------------------------------
+  // const response = await fetchMCRReportCommonDetails(body);  // old serial path, preserved per memory rule
+  const [response, authorsEnvelope] = await Promise.all([
+    fetchMCRReportCommonDetails(body),
+    fetchMCRReportAuthors(slug),
+  ]);
 
   // const response = await fetchMCRReportSummary(body);
   // // if (response.statusCode !== 200) return ;
   if (!response) notFound();
   if (response.statusCode !== 200) notFound();
   const data = response.data;
+
+  // Narrow the authors envelope to a typed array. The handler guarantees
+  // `data` is `Author[]` when statusCode === 200 + non-empty, otherwise
+  // returns null entirely.
+  // const authors = (authorsEnvelope?.data as Author[] | undefined) ?? null;  // pre-filter version (preserved per memory rule)
+
+  // Editorial gate (user spec 2026-04-25): drop any author missing
+  // `author_slug` OR `linkedin_url`. Filter applied ONCE here at the
+  // data boundary so AuthorsSection + WrittenBySection both consume the
+  // same already-filtered array — no duplicated filter logic in the
+  // wrappers, and the count-based branching (1 vs 2+ authors) inside
+  // each wrapper operates on the post-filter count by definition.
+  // `null` (handler error) and an empty post-filter array both flow into
+  // the wrappers as "render nothing" — banner and below-summary section
+  // both vanish, no fallback UI, no shift.
+  const rawAuthors =
+    (authorsEnvelope?.data as Author[] | undefined) ?? null;
+  const authors = rawAuthors?.filter(hasPublicProfile) ?? null;
 
   const {
     ReportId: id,
@@ -176,6 +228,11 @@ export default async function MCRReportDetailLayout({
     imageAltText,
     reportSummary: description,
     pricingData,
+    // Author Module — surfaced to the client container via prop drilling.
+    // `null` when handler swallowed an error or returned no authors;
+    // both wrappers (AuthorsSection / WrittenBySection) handle null/empty
+    // by rendering nothing, so consumers don't need defensive checks.
+    authors,
     // tocContent:
     //   tocResponse.statusCode === 200 ? tocResponse.data.TableOfContent : "",
     // reportSummaryfaqs,
@@ -191,6 +248,19 @@ export default async function MCRReportDetailLayout({
     { name: breadCrumb || slug, url: `${slug}` },
   ]);
 
+  // Author Module JSON-LD (2026-04-25):
+  //   Build standalone Person nodes for each FILTERED author (those that
+  //   passed `hasPublicProfile` — guaranteed to have author_slug + linkedin_url).
+  //   Each Person has a stable `@id` of `<base>/author/<slug>#person`.
+  //   Empty array when `authors` is null/empty → safe to spread either way.
+  const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
+
+  // Build the array of `@id` refs the Report schema's `author` field
+  // points at. Google resolves these refs against the Person nodes also
+  // sitting in the @graph below. When no authors → empty array →
+  // generateReportSchema falls back to the Organization author.
+  const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
+
   const reportSchema = generateReportSchema({
     name: data.MetaTitle || title,
     description: data.MetaDescription || shortDescription,
@@ -198,6 +268,10 @@ export default async function MCRReportDetailLayout({
     image: `${baseUrl}/banner-right-img.webp`,
     datePublished: data.CreatedDate || "",
     dateModified: data.CreatedDate || "",
+    // Pass the Person `@id` refs so the Report's `author` field is an
+    // array of references instead of the default Organization. Backwards
+    // compatible: empty/missing → Organization fallback inside the generator.
+    authorRefs,
   });
 
   const firstPrice = pricingData.length > 0
@@ -220,7 +294,19 @@ export default async function MCRReportDetailLayout({
       <JsonLdHead
         data={{
           "@context": "https://schema.org",
-          "@graph": [breadcrumbSchema, reportSchema, productSchema],
+          // OLD (preserved per memory rule): @graph without Person nodes.
+          // "@graph": [breadcrumbSchema, reportSchema, productSchema],
+          // Author Module: spread the Person nodes into the @graph so
+          // crawlers can resolve the `@id` refs that reportSchema.author
+          // points at. When `authorPersonSchemas` is empty (no qualifying
+          // authors), the spread is a no-op and the @graph reduces to
+          // the prior 3-element shape.
+          "@graph": [
+            breadcrumbSchema,
+            reportSchema,
+            productSchema,
+            ...authorPersonSchemas,
+          ],
         }}
       />
       <ScrollToTop slug={slug} />
