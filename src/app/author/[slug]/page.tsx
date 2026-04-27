@@ -1,0 +1,310 @@
+/**
+ * /author/[slug] — Author detail page (server component).
+ *
+ * Hydrates the existing UI sections under `src/components/ui/sections/author/`
+ * with real data fetched from `POST author/details`. The UI structure is
+ * intentionally preserved 1:1 with the static demo at
+ * `src/app/author/page.tsx` — only the props change.
+ *
+ * SSR boundary: the fetch lives here (server) and renders to HTML before
+ * shipping to the browser, so the page is CLS-safe (no client mount → no
+ * shift). Cache: 1 hour via `createCachedHandler` keyed by slug.
+ *
+ * Failure paths:
+ *   - missing/empty slug      → handler returns null → notFound()
+ *   - 404 envelope             → handler returns null → notFound()
+ *   - 502 / network / parse    → handler returns null → notFound()
+ *   No fallback UI by design — matches the report-detail behaviour
+ *   (open question in the pickup prompt; default chosen here for
+ *   consistency with `/reports/[slug]` and `/cost-analysis/[slug]`).
+ *
+ * SEO: emits Person JSON-LD via `generateAuthorPersonSchema`. Per the
+ * 2026-04-25 spec we hydrate the schema's `description` from the richer
+ * `description` HTML field on the detail envelope (stripped to plain
+ * text — schema.org `description` should not contain markup), falling
+ * back to `short_description` if the rich field is empty.
+ */
+
+import { fetchAuthorDetails } from "@/lib/author/api";
+import type { Author } from "@/lib/author/api";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+
+// 7 existing section components — the dummy `app/author/page.tsx` already
+// wires these up with hardcoded defaults. We pass real props sourced from
+// the detail envelope; defaults only apply when a prop is undefined.
+import AuthorBanner from "@/components/ui/sections/author/Banner";
+import AuthorIntroduction from "@/components/ui/sections/author/Introduction";
+import AreasOfExpertise from "@/components/ui/sections/author/AreasOfExpertise";
+// PublishedReports requires a "reports by this author" endpoint that the
+// backend has not yet shipped (see `dummy/docs/module.md` "Out of scope"
+// note). Imported but commented; uncomment + wire when the endpoint lands.
+// import PublishedReports from "@/components/ui/sections/author/PublishedReports";
+import PastExperience from "@/components/ui/sections/author/PastExperience";
+import Education from "@/components/ui/sections/author/Education";
+import ContactCta from "@/components/ui/sections/author/ContactCta";
+
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { generateAuthorPersonSchema } from "@/lib/seo-data/authorSchema";
+
+// =========================================================================
+// AuthorDetail — local type that mirrors the detail envelope's `data` shape.
+// =========================================================================
+// Intentionally NOT exported from `lib/author/api.ts` — the SUMMARY shape
+// (`Author`) is shared widely; this richer shape is only used here. Keeping
+// it co-located with its sole consumer avoids a premature shared type.
+// If a second consumer appears, lift to `lib/author/api.ts`.
+type AuthorDetail = {
+  id: number;
+  author_name: string;
+  author_slug: string;
+  designation: string | null;
+  profile_image: string | null;
+  short_description: string;
+  // Rich HTML bio — may contain <p>, <a>, <strong>, <em>, <ul>/<li>.
+  // Backend MUST sanitize <script>/<iframe>/event handlers (see the
+  // backend test-cases doc for the contract — TC-C1).
+  description: string;
+  areas_of_expertise: string[];
+  past_experience: Array<{ title: string; subtitle: string }>;
+  education: Array<{ title: string; subtitle: string }>;
+  linkedin_url: string | null;
+  // SEO envelope fields — read by generateMetadata.
+  MetaTitle: string;
+  MetaDescription: string;
+  MetaKeywords: string;
+  CanonicalUrl: string;
+  BreadCrumb: string;
+  MetaScripts: string | null;
+  IsFollow: boolean;
+  IsIndex: boolean;
+};
+
+// =========================================================================
+// Helpers — minimal HTML utilities. No external libs (codebase convention:
+// 10+ existing dangerouslySetInnerHTML usages without sanitization, since
+// trust is placed on backend output — see test-cases doc TC-C1).
+// =========================================================================
+
+// Strip all tags + collapse whitespace. Used for:
+//   1) JSON-LD `description` (schema.org expects plain text)
+//   2) Each paragraph extracted from the rich `description` HTML
+function stripHtml(html: string | null | undefined): string {
+  if (!html) return "";
+  return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+// Convert the rich `description` HTML into a string[] suitable for
+// `AuthorIntroduction`'s `paragraphs` prop. The component renders each entry
+// as its own <p>. Strategy:
+//   - If the HTML contains <p> tags → split into one entry per <p>, strip
+//     inner tags so visual styling is consistent (inline <a>/<strong>/<em>
+//     are lost — acceptable v1 trade-off; revisit if UX flags it).
+//   - If no <p> tags → treat the whole string (stripped) as one paragraph.
+//   - If empty → return [] so the consumer can hide the section.
+function descriptionToParagraphs(html: string | null | undefined): string[] {
+  if (!html) return [];
+  // Match each <p>...</p> block (non-greedy; allows nested tags to survive
+  // until stripHtml flattens them).
+  const matches = html.match(/<p[^>]*>([\s\S]*?)<\/p>/gi);
+  if (matches && matches.length > 0) {
+    return matches.map((m) => stripHtml(m)).filter((s) => s.length > 0);
+  }
+  // No <p> blocks — fallback: treat the entire (stripped) string as one
+  // paragraph. Handles cases where backend sends plain text or other HTML
+  // tags without paragraph wrapping.
+  const single = stripHtml(html);
+  return single ? [single] : [];
+}
+
+// =========================================================================
+// generateMetadata — populate <head> from the envelope's SEO fields.
+// =========================================================================
+// Uses the same fetchAuthorDetails call as the page below — Next.js's
+// React.cache() (composed inside createCachedHandler) dedupes the two
+// invocations within the same request, so this is FREE on warm cache.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const envelope = await fetchAuthorDetails(slug);
+  // No data → return empty metadata. notFound() will fire in the page
+  // component below; metadata is harmless to emit for a 404 response since
+  // the body is the styled 404 page.
+  if (!envelope) return {};
+
+  const data = envelope.data as AuthorDetail | undefined;
+  if (!data) return {};
+
+  return {
+    title: data.MetaTitle,
+    description: data.MetaDescription,
+    keywords: data.MetaKeywords,
+    alternates: {
+      canonical: data.CanonicalUrl,
+    },
+    robots: {
+      // Coerce defensively — if backend ever returns a string ("false") the
+      // `!!` would flip a no-index flag to indexed (test-cases TC-C6
+      // explicitly calls out this trap). True booleans pass through clean.
+      index: !!data.IsIndex,
+      follow: !!data.IsFollow,
+    },
+    other: {
+      breadcrumb: data.BreadCrumb,
+    },
+  };
+}
+
+// =========================================================================
+// AuthorDetailPage — the route component itself.
+// =========================================================================
+export default async function AuthorDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  // Single fetch — handler is cached + dedup'd via createCachedHandler.
+  // Note: parallelizing is not useful here (only one upstream call needed).
+  const envelope = await fetchAuthorDetails(slug);
+  if (!envelope) notFound();
+
+  // Type-narrow the envelope's `data`. The handler guarantees `data` is a
+  // non-array object on success, but we still cast explicitly so TS
+  // doesn't widen everything to `unknown`.
+  const data = envelope.data as AuthorDetail | undefined;
+  if (!data) notFound();
+
+  // -----------------------------------------------------------------------
+  // Derive section props from the detail envelope.
+  // -----------------------------------------------------------------------
+
+  // Convert the rich HTML bio → paragraphs[] for the Introduction section.
+  // See `descriptionToParagraphs` JSDoc for the strategy + trade-offs.
+  // Falls back to short_description if the rich field is empty.
+  const paragraphs = descriptionToParagraphs(
+    data.description || data.short_description,
+  );
+
+  // Map detail-shape past_experience → Experience-shape expected by
+  // PastExperience component (`{ title, subtitle }` → `{ company, role }`).
+  // Done at the data boundary so the consumer component stays unchanged.
+  const experiences = (data.past_experience ?? []).map((p) => ({
+    company: p.title,
+    role: p.subtitle,
+  }));
+
+  // Same shape-mapping for education (`{ title, subtitle }` →
+  // `{ institution, degree }`).
+  const educationItems = (data.education ?? []).map((e) => ({
+    institution: e.title,
+    degree: e.subtitle,
+  }));
+
+  // First name for the "Find <name> on LinkedIn" CTA inside Education.
+  // Falls back to the full name if there's no whitespace to split on.
+  const firstName = data.author_name.split(" ")[0] || data.author_name;
+
+  // -----------------------------------------------------------------------
+  // SEO — JSON-LD @graph: breadcrumb + Person.
+  // -----------------------------------------------------------------------
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "https://www.procurementresource.com";
+
+  // Breadcrumb path: Home → Authors → <author name>. Using author_slug as
+  // the URL segment (matches the canonical /author/<slug> pattern).
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Authors", url: "author" },
+    { name: data.BreadCrumb || data.author_name, url: data.author_slug },
+  ]);
+
+  // Build a SUMMARY-shaped Author for `generateAuthorPersonSchema`. The
+  // generator uses `short_description` as the JSON-LD `description` field —
+  // we override it with the richer (HTML-stripped) bio so the schema
+  // carries the full E-E-A-T-relevant blurb. Falls back to the original
+  // short_description if the rich field is empty.
+  // NB: `author_slug` and `linkedin_url` are guaranteed non-null on the
+  // detail endpoint (per the backend contract — TC-C1 asserts this; null
+  // slug returns a 404 envelope, not a partial record).
+  const summaryAuthor: Author = {
+    id: data.id,
+    author_name: data.author_name,
+    author_slug: data.author_slug,
+    short_description: stripHtml(data.description) || data.short_description || "",
+    designation: data.designation,
+    profile_image: data.profile_image,
+    linkedin_url: data.linkedin_url,
+  };
+  const personSchema = generateAuthorPersonSchema(summaryAuthor, baseUrl);
+
+  // -----------------------------------------------------------------------
+  // Render — same DOM order as the static demo at app/author/page.tsx,
+  // with conditional rendering for sections backed by potentially-empty
+  // arrays (so an empty grid never appears as an orphan).
+  // -----------------------------------------------------------------------
+  return (
+    <>
+      <JsonLdHead
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [breadcrumbSchema, personSchema],
+        }}
+      />
+      <div>
+        <AuthorBanner
+          authorName={data.author_name}
+          description={data.short_description}
+          breadcrumb={data.BreadCrumb || data.author_name}
+        />
+
+        {/* Introduction — only renders when there's bio text. If both the
+            rich description and short_description are empty, hide the
+            entire section to avoid an empty title block. */}
+        {paragraphs.length > 0 && (
+          <AuthorIntroduction title="Introduction" paragraphs={paragraphs} />
+        )}
+
+        {/* Areas of expertise — hide when backend returns []. Component's
+            grid would otherwise render an empty 2-column grid with just the
+            title, which looks broken. */}
+        {data.areas_of_expertise && data.areas_of_expertise.length > 0 && (
+          <AreasOfExpertise items={data.areas_of_expertise} />
+        )}
+
+        {/* Published reports — backend doesn't yet expose a "reports by
+            author" endpoint (see `dummy/docs/module.md` Out of scope).
+            Re-enable once that lands. Intentionally NOT deleted, per the
+            "never delete old code" repo rule. */}
+        {/* <PublishedReports /> */}
+
+        {/* Past experience — hide when empty for the same reason as
+            AreasOfExpertise. */}
+        {experiences.length > 0 && (
+          <PastExperience experiences={experiences} />
+        )}
+
+        {/* Education — render when EITHER education items exist OR a
+            linkedin_url is available, since this section also hosts the
+            LinkedIn CTA button. The button is meaningful even without
+            education entries. Falls back to "#" if linkedin is null
+            (degraded but doesn't break the page). */}
+        {(educationItems.length > 0 || !!data.linkedin_url) && (
+          <Education
+            items={educationItems}
+            authorName={firstName}
+            linkedinUrl={data.linkedin_url ?? "#"}
+          />
+        )}
+
+        {/* Contact CTA — static, always shown. */}
+        <ContactCta />
+      </div>
+    </>
+  );
+}
