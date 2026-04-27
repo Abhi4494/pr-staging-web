@@ -9,12 +9,12 @@ type Props = {
 function AuthorBanner({
   authorName = "Vishal Ranjan",
   description = "Welcome to Procurement Resource. By using our services, including purchasing reports, you agree to our terms. Our offerings are designed for your internal business use, focusing on delivering accurate market research insights, price trends and consulting Services.",
-  breadcrumb = "Efficient Market Research",
+  // breadcrumb = "Efficient Market Research",
 }: Props) {
   const breadcrumbsList = [
     { name: "Home", href: "/", isCurrent: false },
     { name: "Blogs", href: "/blogs", isCurrent: false },
-    { name: breadcrumb, isCurrent: true },
+    { name: authorName, isCurrent: true },
   ];
 
   return (
