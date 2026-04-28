@@ -62,12 +62,27 @@ export function generateAuthorPersonSchema(author: Author, baseUrl: string) {
     name: author.author_name,
     // Canonical URL of the author's profile page on our site.
     url: authorUrl,
-    // `sameAs` is the canonical way to link a Person to their other
-    // identities on the open web. LinkedIn is the most credible single
-    // signal for professional author identity. Wrapped in array so
-    // future fields (X/Twitter, ORCID, GitHub) can be appended without
-    // reshaping the schema.
-    sameAs: [author.linkedin_url],
+    // `sameAs` — links the Person to their other identities on the open
+    // web. LinkedIn is the most credible single signal for professional
+    // author identity. Wrapped in an array so future fields (X/Twitter,
+    // ORCID, GitHub) can be appended without reshaping the schema.
+    //
+    // Why the conditional spread (added 2026-04-28 during D-5 testing):
+    //   The JSDoc above promises this generator only runs after
+    //   `hasPublicProfile` filtering — which guarantees a non-empty
+    //   linkedin_url. But the author DETAIL page (/author/[slug]) calls
+    //   this on the raw envelope without that gate, so a null /
+    //   empty-string linkedin_url leaked into JSON-LD as
+    //     sameAs: [""]   or   sameAs: [null]
+    //   Both are technically schema.org-invalid (sameAs items should be
+    //   real URLs) and Google's Rich Results validator flags them.
+    //   Defensive guard: emit `sameAs` only when there's a real URL.
+    //
+    // Old (always-emit) version preserved for reference:
+    // sameAs: [author.linkedin_url],
+    ...(author.linkedin_url && author.linkedin_url.trim()
+      ? { sameAs: [author.linkedin_url] }
+      : {}),
     // Optional: only emit jobTitle when the backend has a non-empty
     // designation. Empty string would clutter the schema with noise.
     ...(author.designation && author.designation.trim()
