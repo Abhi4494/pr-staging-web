@@ -95,6 +95,50 @@ function stripHtml(html: string | null | undefined): string {
   return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }
 
+// Trim "visually empty" trailing content from rich-text HTML.
+//
+// Why this exists (2026-04-28):
+//   The CKEditor / rich text editor output frequently leaves filler at
+//   the end of the bio HTML — e.g.
+//     "<p>...real content...</p>\r\n\r\n<p>&nbsp;</p>\r\n"
+//   Rendered via dangerouslySetInnerHTML, the trailing empty <p> shows
+//   up as a blank line below the bio (vertical-rhythm break + extra
+//   whitespace before the next section). Editors keep adding these
+//   blocks faster than we can ask them to clean drafts, so we strip
+//   them frontend-side at the data boundary.
+//
+// What gets stripped (when at the very END of the string):
+//   - Whitespace / newlines / \r\n
+//   - <br> / <br/> / <br /> (any case)
+//   - <p> blocks whose ONLY content is whitespace, &nbsp;, &#160;, or <br>
+//   - Repeats of any of the above (loops until stable)
+//
+// What is preserved:
+//   - Empty blocks in the MIDDLE of the HTML (intentional spacing).
+//   - <p> blocks with real text — even if short ("<p>x</p>" stays).
+//   - All inline formatting (<strong>, <em>, <a>, entities).
+//
+// Implementation: regex + loop. Cheap (string ops on <2KB bio HTML);
+// runs once per SSR render; result is cached via createCachedHandler.
+export function trimTrailingEmpty(html: string | null | undefined): string {
+  if (!html) return "";
+  // Pattern matches one OR MORE consecutive "trailing empty" tokens
+  // anchored at end-of-string. The non-capturing group covers:
+  //   whitespace | <br> variants | <p>...</p> with whitespace/&nbsp;/<br> only
+  const trailing =
+    /(?:\s+|<br\s*\/?\s*>|<p[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?\s*>)*<\/p>)+\s*$/gi;
+  let prev = "";
+  let curr = html;
+  // Loop because one pass of `replace` can expose new trailing empties
+  // that weren't visible before (e.g. "<p><p>&nbsp;</p></p>" — pathological
+  // but cheap to defend against).
+  while (prev !== curr) {
+    prev = curr;
+    curr = curr.replace(trailing, "");
+  }
+  return curr;
+}
+
 // Convert the rich `description` HTML into a string[] suitable for
 // `AuthorIntroduction`'s `paragraphs` prop. The component renders each entry
 // as its own <p>. Strategy:
@@ -103,7 +147,14 @@ function stripHtml(html: string | null | undefined): string {
 //     are lost — acceptable v1 trade-off; revisit if UX flags it).
 //   - If no <p> tags → treat the whole string (stripped) as one paragraph.
 //   - If empty → return [] so the consumer can hide the section.
-function descriptionToParagraphs(html: string | null | undefined): string[] {
+//
+// NOTE (2026-04-28): no longer called. Replaced by passing the raw HTML
+// directly to AuthorIntroduction's `html` prop, which renders via
+// dangerouslySetInnerHTML and preserves <br>/<strong>/<em>/<a> + entities.
+// Kept here per the "never delete old code" repo rule — re-enable if a
+// future caller needs string-array bio output.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function descriptionToParagraphs(html: string | null | undefined): string[] {
   if (!html) return [];
   // Match each <p>...</p> block (non-greedy; allows nested tags to survive
   // until stripHtml flattens them).
@@ -184,11 +235,30 @@ export default async function AuthorDetailPage({
   // Derive section props from the detail envelope.
   // -----------------------------------------------------------------------
 
-  // Convert the rich HTML bio → paragraphs[] for the Introduction section.
-  // See `descriptionToParagraphs` JSDoc for the strategy + trade-offs.
-  // Falls back to short_description if the rich field is empty.
-  const paragraphs = descriptionToParagraphs(
-    data.description || data.short_description,
+  // Bio HTML for the Introduction section.
+  //
+  // 2026-04-28: switched from paragraphs[] (split on </p>) to passing the
+  // raw HTML straight through. The split approach lost <br>, <strong>,
+  // <em>, inline <a> hrefs, and HTML entities (&mdash;, &nbsp;) — D-7c
+  // failed in QA. The new path uses dangerouslySetInnerHTML inside the
+  // Introduction component, which matches the codebase convention of
+  // trusting backend output (~10 existing usages elsewhere).
+  //
+  // We still fall back to short_description when the rich field is empty
+  // — it's stored as plain text but renders fine inside a <div> via
+  // dangerouslySetInnerHTML (browser treats it as a single text node).
+  //
+  // Old (paragraphs[]) version preserved for reference:
+  // const paragraphs = descriptionToParagraphs(
+  //   data.description || data.short_description,
+  // );
+  // Pick the rich `description` (preferred — full bio with formatting),
+  // fall back to short_description, then to "" so the consumer can hide
+  // the section. Pipe through `trimTrailingEmpty` to drop the empty
+  // <p>&nbsp;</p> trailers that the rich-text editor leaves behind —
+  // see that function's JSDoc for the full list of stripped tokens.
+  const introHtml = trimTrailingEmpty(
+    data.description || data.short_description || "",
   );
 
   // Map detail-shape past_experience → Experience-shape expected by
@@ -293,9 +363,16 @@ export default async function AuthorDetailPage({
 
         {/* Introduction — only renders when there's bio text. If both the
             rich description and short_description are empty, hide the
-            entire section to avoid an empty title block. */}
-        {paragraphs.length > 0 && (
-          <AuthorIntroduction title="Introduction" paragraphs={paragraphs} />
+            entire section to avoid an empty title block.
+            2026-04-28: pass `html` instead of `paragraphs` (see introHtml
+            comment above for rationale).
+            Old (paragraphs[]) version preserved for reference:
+            // {paragraphs.length > 0 && (
+            //   <AuthorIntroduction title="Introduction" paragraphs={paragraphs} />
+            // )}
+        */}
+        {!!introHtml && (
+          <AuthorIntroduction title="Introduction" html={introHtml} />
         )}
 
         {/* Areas of expertise — hide when backend returns []. Component's
