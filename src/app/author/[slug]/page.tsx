@@ -217,11 +217,39 @@ export default async function AuthorDetailPage({
     process.env.NEXT_PUBLIC_APP_URL ||
     "https://www.procurementresource.com";
 
-  // Breadcrumb path: Home → Authors → <author name>. Using author_slug as
-  // the URL segment (matches the canonical /author/<slug> pattern).
+  // Breadcrumb path: Home → <author name>.
+  //
+  // Why only TWO crumbs (Home + Author) instead of the natural
+  // Home → Authors → <Author Name> trail:
+  //   1. The bare `/author` index route is currently out of scope (see
+  //      D-14 in `dummy/docs/author-detail-page-test-cases.md`). Linking
+  //      to a URL that returns the static demo / 404 would emit a broken
+  //      breadcrumb item to crawlers.
+  //   2. Once the index page lands, restore the parent crumb by
+  //      uncommenting the line below.
+  //
+  // Why use `data.author_name` and NOT `data.BreadCrumb` for the leaf:
+  //   The backend's `BreadCrumb` field returns the FULL display trail
+  //   (e.g. "Home > Authors > Ananya Sharma") intended for the on-page
+  //   breadcrumb widget, not a single-leaf label. Feeding it into the
+  //   JSON-LD ListItem name produced
+  //     position 3 → name: "Home > Authors > Ananya Sharma"
+  //   which trips Google's Rich Results validator (name should be the
+  //   leaf only). Using `author_name` keeps the JSON-LD clean while the
+  //   AuthorBanner component continues to use `BreadCrumb` for display.
+  //
+  // Why concatenate "author/<slug>" into one URL segment:
+  //   `generateBreadcrumbSchema` accumulates segments via
+  //   `cumulativePath += "/${url}"`. Passing "author/<slug>" yields the
+  //   correct absolute URL `<base>/author/<slug>` in a single crumb.
+  //
+  // Old (3-crumb) version preserved for the day the /author index ships:
+  // const breadcrumbSchema = generateBreadcrumbSchema([
+  //   { name: "Authors", url: "author" },
+  //   { name: data.BreadCrumb || data.author_name, url: data.author_slug },
+  // ]);
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Authors", url: "author" },
-    { name: data.BreadCrumb || data.author_name, url: data.author_slug },
+    { name: data.author_name, url: `author/${data.author_slug}` },
   ]);
 
   // Build a SUMMARY-shaped Author for `generateAuthorPersonSchema`. The
