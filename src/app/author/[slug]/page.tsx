@@ -320,13 +320,22 @@ export default async function AuthorDetailPage({
         {/* Education — render when EITHER education items exist OR a
             linkedin_url is available, since this section also hosts the
             LinkedIn CTA button. The button is meaningful even without
-            education entries. Falls back to "#" if linkedin is null
-            (degraded but doesn't break the page). */}
+            education entries.
+            Updated 2026-04-28 (D-4 fix): pass linkedin_url through as-is
+            (string | null). Education.tsx now hides the LinkedIn CTA when
+            the URL is null / "" / "#", instead of rendering a dead button
+            pointing at "#". The wrapper condition still gates the whole
+            section on items OR a real linkedin URL, so an author with
+            zero education AND no LinkedIn still skips the section
+            entirely.
+            Old (fallback to "#") version preserved for reference:
+            // linkedinUrl={data.linkedin_url ?? "#"}
+        */}
         {(educationItems.length > 0 || !!data.linkedin_url) && (
           <Education
             items={educationItems}
             authorName={firstName}
-            linkedinUrl={data.linkedin_url ?? "#"}
+            linkedinUrl={data.linkedin_url}
           />
         )}
 

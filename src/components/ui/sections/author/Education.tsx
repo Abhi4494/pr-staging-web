@@ -7,7 +7,12 @@ type Props = {
   title?: string;
   items?: EducationItem[];
   authorName?: string;
-  linkedinUrl?: string;
+  // linkedinUrl: string | null | undefined.
+  //   Originally typed `string` only with a "#" default (see "Old default"
+  //   note below). Widened to allow null/undefined so the consumer can
+  //   omit it explicitly and the component can hide the CTA — instead of
+  //   rendering a dead button pointing to "#".
+  linkedinUrl?: string | null;
 };
 
 function LinkedInIcon() {
@@ -75,16 +80,35 @@ function Education({
             ))}
           </div>
 
-          {/* LinkedIn CTA */}
-          <a
-            href={linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-[60px] inline-flex items-center gap-2.5 bg-[#2C0065] border-[0.8px] border-[#D1D5DC] text-white text-[16px] font-normal leading-[24px] px-6 py-3 rounded-lg hover:bg-[#3d0087] transition-colors"
-          >
-            <LinkedInIcon />
-            Find {authorName} on LinkedIn
-          </a>
+          {/* LinkedIn CTA — only render when a real URL is provided.
+              Why the guard:
+                Previously the prop defaulted to "#" so the button always
+                rendered, even for authors with no LinkedIn. Clicking it
+                navigated nowhere — UX called it out during D-4 testing
+                on 2026-04-28. We now hide the button entirely when
+                linkedinUrl is null/undefined/"" or the placeholder "#".
+              Old (always-render) version preserved for reference:
+              // <a
+              //   href={linkedinUrl}
+              //   target="_blank"
+              //   rel="noopener noreferrer"
+              //   className="..."
+              // >
+              //   <LinkedInIcon />
+              //   Find {authorName} on LinkedIn
+              // </a>
+          */}
+          {linkedinUrl && linkedinUrl !== "#" && (
+            <a
+              href={linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-[60px] inline-flex items-center gap-2.5 bg-[#2C0065] border-[0.8px] border-[#D1D5DC] text-white text-[16px] font-normal leading-[24px] px-6 py-3 rounded-lg hover:bg-[#3d0087] transition-colors"
+            >
+              <LinkedInIcon />
+              Find {authorName} on LinkedIn
+            </a>
+          )}
         </div>
       </div>
     </section>
