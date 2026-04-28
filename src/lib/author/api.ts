@@ -33,10 +33,20 @@ import { createCachedHandler } from "../common/createCachedHandler";
 
 // ---- Cache durations ----------------------------------------------------
 // Authors data is near-static (editorial content); cache aggressively.
-// 1 hour for report→authors mapping (rarely re-assigned after publish).
-const REPORT_AUTHORS_TTL = 3600;
-// 1 hour for per-author profile (bio/image updates are infrequent).
-const AUTHOR_DETAILS_TTL = 3600;
+//
+// 2026-04-28: dropped from 1 hour → 5 minutes so editorial team can
+// preview backend updates faster. The `/admin/revalidate-authors`
+// admin page (calls POST /api/revalidate/authors) clears the tag on
+// demand for cases where 5 minutes is still too long.
+//
+// Old (1 hour) values preserved per the "never delete old code" rule:
+// const REPORT_AUTHORS_TTL = 3600;
+// const AUTHOR_DETAILS_TTL = 3600;
+//
+// 5 min for report→authors mapping.
+const REPORT_AUTHORS_TTL = 300;
+// 5 min for per-author profile (bio/image updates).
+const AUTHOR_DETAILS_TTL = 300;
 
 // Minimal shape of the API envelope the backend returns.
 // `data` is deliberately `unknown` here — callers narrow it themselves.

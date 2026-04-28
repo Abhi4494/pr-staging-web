@@ -36,10 +36,16 @@ import type { Metadata } from "next";
 import AuthorBanner from "@/components/ui/sections/author/Banner";
 import AuthorIntroduction from "@/components/ui/sections/author/Introduction";
 import AreasOfExpertise from "@/components/ui/sections/author/AreasOfExpertise";
-// PublishedReports requires a "reports by this author" endpoint that the
-// backend has not yet shipped (see `dummy/docs/module.md` "Out of scope"
-// note). Imported but commented; uncomment + wire when the endpoint lands.
-// import PublishedReports from "@/components/ui/sections/author/PublishedReports";
+// PublishedReports — wired forward-compatibly on 2026-04-28.
+// The backend's "reports by this author" field is OPTIONAL on the
+// envelope today (the dedicated endpoint hasn't shipped — see
+// `dummy/docs/module.md` "Out of scope"). The page reads
+// `data.published_reports` when present and renders the section; when
+// absent or empty, the section is hidden entirely (no orphan title).
+// This means we don't need a follow-up code change once the field
+// lands — backend just starts populating the array and the section
+// auto-appears.
+import PublishedReports from "@/components/ui/sections/author/PublishedReports";
 import PastExperience from "@/components/ui/sections/author/PastExperience";
 import Education from "@/components/ui/sections/author/Education";
 import ContactCta from "@/components/ui/sections/author/ContactCta";
@@ -47,6 +53,34 @@ import ContactCta from "@/components/ui/sections/author/ContactCta";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generateAuthorPersonSchema } from "@/lib/seo-data/authorSchema";
+
+// HTML-shaping helpers — extracted to a sibling `_helpers.ts` (the
+// leading underscore tells Next.js to skip it as a route). Inlining
+// them here previously hit two walls:
+//   1) page.tsx exports are limited to a strict allowlist (default,
+//      metadata, generateMetadata, dynamic, ...). `export function foo`
+//      breaks the Next.js types check.
+//   2) Non-exported helpers that only the legacy code path needs (like
+//      `descriptionToParagraphs`) trigger ESLint unused-var errors when
+//      preserved per the "never delete old code" repo rule.
+// Importing from `_helpers.ts` solves both — see that file for the
+// helper-by-helper rationale and code.
+//
+// `descriptionToParagraphs` is intentionally imported even though no
+// runtime caller exists yet, so the helper doesn't drift behind a
+// dead-code dropdown if a future consumer needs it.
+import {
+  stripHtml,
+  trimTrailingEmpty,
+  descriptionToParagraphs,
+} from "./_helpers";
+
+// Re-reference the legacy helper at module scope so ESLint sees it as
+// "used" without us having to call it. `void` is a no-op at runtime;
+// the assignment isn't kept (TS will tree-shake it). Removing this
+// line if/when descriptionToParagraphs is wired back into a real call
+// site again is safe.
+void descriptionToParagraphs;
 
 // =========================================================================
 // AuthorDetail — local type that mirrors the detail envelope's `data` shape.
@@ -69,6 +103,18 @@ type AuthorDetail = {
   areas_of_expertise: string[];
   past_experience: Array<{ title: string; subtitle: string }>;
   education: Array<{ title: string; subtitle: string }>;
+  // published_reports — OPTIONAL forward-compat field. Mirrors the
+  // generic `{ title, subtitle }` shape used by past_experience and
+  // education, plus an optional `href` for the "view report" link.
+  // Today the backend doesn't return this key at all; the page reads
+  // it when present and skips the section when absent. When the
+  // backend ships the field, no frontend change is required — start
+  // populating the array and the section appears automatically.
+  published_reports?: Array<{
+    title: string;
+    subtitle: string;
+    href?: string | null;
+  }>;
   linkedin_url: string | null;
   // SEO envelope fields — read by generateMetadata.
   MetaTitle: string;
@@ -82,92 +128,12 @@ type AuthorDetail = {
 };
 
 // =========================================================================
-// Helpers — minimal HTML utilities. No external libs (codebase convention:
-// 10+ existing dangerouslySetInnerHTML usages without sanitization, since
-// trust is placed on backend output — see test-cases doc TC-C1).
+// Helpers — moved to ./_helpers.ts (see import block at top of file for
+// the full rationale). The previous inline definitions of `stripHtml`,
+// `trimTrailingEmpty`, and `descriptionToParagraphs` lived here; they
+// were extracted on 2026-04-28 to escape the page.tsx exports allowlist
+// and the ESLint unused-var trap. The helpers themselves are unchanged.
 // =========================================================================
-
-// Strip all tags + collapse whitespace. Used for:
-//   1) JSON-LD `description` (schema.org expects plain text)
-//   2) Each paragraph extracted from the rich `description` HTML
-function stripHtml(html: string | null | undefined): string {
-  if (!html) return "";
-  return html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-}
-
-// Trim "visually empty" trailing content from rich-text HTML.
-//
-// Why this exists (2026-04-28):
-//   The CKEditor / rich text editor output frequently leaves filler at
-//   the end of the bio HTML — e.g.
-//     "<p>...real content...</p>\r\n\r\n<p>&nbsp;</p>\r\n"
-//   Rendered via dangerouslySetInnerHTML, the trailing empty <p> shows
-//   up as a blank line below the bio (vertical-rhythm break + extra
-//   whitespace before the next section). Editors keep adding these
-//   blocks faster than we can ask them to clean drafts, so we strip
-//   them frontend-side at the data boundary.
-//
-// What gets stripped (when at the very END of the string):
-//   - Whitespace / newlines / \r\n
-//   - <br> / <br/> / <br /> (any case)
-//   - <p> blocks whose ONLY content is whitespace, &nbsp;, &#160;, or <br>
-//   - Repeats of any of the above (loops until stable)
-//
-// What is preserved:
-//   - Empty blocks in the MIDDLE of the HTML (intentional spacing).
-//   - <p> blocks with real text — even if short ("<p>x</p>" stays).
-//   - All inline formatting (<strong>, <em>, <a>, entities).
-//
-// Implementation: regex + loop. Cheap (string ops on <2KB bio HTML);
-// runs once per SSR render; result is cached via createCachedHandler.
-export function trimTrailingEmpty(html: string | null | undefined): string {
-  if (!html) return "";
-  // Pattern matches one OR MORE consecutive "trailing empty" tokens
-  // anchored at end-of-string. The non-capturing group covers:
-  //   whitespace | <br> variants | <p>...</p> with whitespace/&nbsp;/<br> only
-  const trailing =
-    /(?:\s+|<br\s*\/?\s*>|<p[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?\s*>)*<\/p>)+\s*$/gi;
-  let prev = "";
-  let curr = html;
-  // Loop because one pass of `replace` can expose new trailing empties
-  // that weren't visible before (e.g. "<p><p>&nbsp;</p></p>" — pathological
-  // but cheap to defend against).
-  while (prev !== curr) {
-    prev = curr;
-    curr = curr.replace(trailing, "");
-  }
-  return curr;
-}
-
-// Convert the rich `description` HTML into a string[] suitable for
-// `AuthorIntroduction`'s `paragraphs` prop. The component renders each entry
-// as its own <p>. Strategy:
-//   - If the HTML contains <p> tags → split into one entry per <p>, strip
-//     inner tags so visual styling is consistent (inline <a>/<strong>/<em>
-//     are lost — acceptable v1 trade-off; revisit if UX flags it).
-//   - If no <p> tags → treat the whole string (stripped) as one paragraph.
-//   - If empty → return [] so the consumer can hide the section.
-//
-// NOTE (2026-04-28): no longer called. Replaced by passing the raw HTML
-// directly to AuthorIntroduction's `html` prop, which renders via
-// dangerouslySetInnerHTML and preserves <br>/<strong>/<em>/<a> + entities.
-// Kept here per the "never delete old code" repo rule — re-enable if a
-// future caller needs string-array bio output.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function descriptionToParagraphs(html: string | null | undefined): string[] {
-  if (!html) return [];
-  // Match each <p>...</p> block (non-greedy; allows nested tags to survive
-  // until stripHtml flattens them).
-  const matches = html.match(/<p[^>]*>([\s\S]*?)<\/p>/gi);
-  if (matches && matches.length > 0) {
-    return matches.map((m) => stripHtml(m)).filter((s) => s.length > 0);
-  }
-  // No <p> blocks — fallback: treat the entire (stripped) string as one
-  // paragraph. Handles cases where backend sends plain text or other HTML
-  // tags without paragraph wrapping.
-  const single = stripHtml(html);
-  return single ? [single] : [];
-}
 
 // =========================================================================
 // generateMetadata — populate <head> from the envelope's SEO fields.
@@ -276,6 +242,20 @@ export default async function AuthorDetailPage({
     degree: e.subtitle,
   }));
 
+  // Map detail-shape published_reports → Report-shape expected by
+  // PublishedReports component (`{ title, subtitle, href? }` →
+  // `{ title, category, href? }`). Mirrors the past_experience /
+  // education boundary mapping. When the backend omits the field
+  // entirely (current state) `?? []` falls through to an empty array
+  // and the conditional render below hides the section.
+  const reports = (data.published_reports ?? []).map((r) => ({
+    title: r.title,
+    category: r.subtitle,
+    // Coerce null → undefined so the component's optional href type
+    // is satisfied (Report.href is `string | undefined`, not `| null`).
+    ...(r.href ? { href: r.href } : {}),
+  }));
+
   // First name for the "Find <name> on LinkedIn" CTA inside Education.
   // Falls back to the full name if there's no whitespace to split on.
   const firstName = data.author_name.split(" ")[0] || data.author_name;
@@ -382,11 +362,20 @@ export default async function AuthorDetailPage({
           <AreasOfExpertise items={data.areas_of_expertise} />
         )}
 
-        {/* Published reports — backend doesn't yet expose a "reports by
-            author" endpoint (see `dummy/docs/module.md` Out of scope).
-            Re-enable once that lands. Intentionally NOT deleted, per the
-            "never delete old code" repo rule. */}
-        {/* <PublishedReports /> */}
+        {/* Published reports — wired forward-compatibly on 2026-04-28.
+            Today the `published_reports` envelope field is absent (the
+            dedicated backend endpoint hasn't shipped — see
+            `dummy/docs/module.md` "Out of scope"). When absent or empty,
+            the array boundary mapping above produces `[]` and this
+            conditional skips the section. When the backend starts
+            populating the field, the section auto-appears with no
+            frontend change required.
+            Old (commented) version preserved for reference:
+            // {/-* <PublishedReports /> *-/}
+        */}
+        {reports.length > 0 && (
+          <PublishedReports reports={reports} />
+        )}
 
         {/* Past experience — hide when empty for the same reason as
             AreasOfExpertise. */}
