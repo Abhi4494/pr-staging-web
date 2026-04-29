@@ -40,6 +40,28 @@ function ProductOverview({ ref }: Props) {
       secondTable as Record<string, string>[],
     );
 
+    // ── Product Detail box visibility flags ───────────────────────────────
+    // The rounded-2xl white box used to render even when every cell inside
+    // it was empty, leaving a hollow padded card under the "Product Detail"
+    // heading (see screenshot bug). We now compute presence per-field and
+    // hide the whole heading+box when nothing inside has data.
+    const showHsCode = !!HSCode;
+    const showChemicalFormula = !!ChemicalFormula;
+    const showCasNumber = !!CASNumber;
+    const showMolecularWeight = !!MolecularWeight;
+    // firstTable can also be undefined from the API — using the array helper
+    // both gates the .map below and prevents a crash when the field is null.
+    const showFirstTable = isArrayValidAndNotEmpty(
+      firstTable as Record<string, string>[],
+    );
+    // Master flag: any of the 4 grid cells OR any row in the first k/v table.
+    const showProductDetailBox =
+      showHsCode ||
+      showChemicalFormula ||
+      showCasNumber ||
+      showMolecularWeight ||
+      showFirstTable;
+
     return (
       <>
         <div ref={ref} className="price-trend-product-overview">
@@ -48,142 +70,153 @@ function ProductOverview({ ref }: Props) {
             dangerouslySetInnerHTML={{ __html: upperContent }}
           ></div>
           <div className="gradient-header-acetoin md:px-[36px] px-4 md:py-12 py-6">
-            <div className="w-full mx-auto">
-              <h5
-                className="text-center md:text-3xl text-2xl  font-normal text-purple-2 mb-6"
-                //   dangerouslySetInnerHTML={{ __html: h3[1] }}
-              >
-                {productName} Product Detail
-              </h5>
-              <div className="rounded-2xl  md:p-10 p-6  bg-[rgba(255,255,255,0.5)]">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-                  {!!HSCode && (
-                    <div>
-                      <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
-                        Hs Code
+            {/* Heading + white card render only when there's at least one
+                field/row to display. Otherwise we end up with a padded empty
+                box under "Acetoin Product Detail" (the original bug). */}
+            {showProductDetailBox && (
+              <div className="w-full mx-auto">
+                <h5
+                  className="text-center md:text-3xl text-2xl  font-normal text-purple-2 mb-6"
+                  //   dangerouslySetInnerHTML={{ __html: h3[1] }}
+                >
+                  {productName} Product Detail
+                </h5>
+                <div className="rounded-2xl  md:p-10 p-6  bg-[rgba(255,255,255,0.5)]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+                    {showHsCode && (
+                      <div>
+                        <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
+                          Hs Code
+                        </div>
+                        <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
+                          {/* 29012400 */}
+                          {HSCode as string}
+                        </div>
                       </div>
-                      <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
-                        {/* 29012400 */}
-                        {HSCode as string}
+                    )}
+                    {showChemicalFormula && (
+                      <div>
+                        <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
+                          Chemical Formula
+                        </div>
+                        <div
+                          className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center"
+                          dangerouslySetInnerHTML={{
+                            __html: ChemicalFormula as TrustedHTML,
+                          }}
+                        ></div>
                       </div>
-                    </div>
-                  )}
-                  {!!ChemicalFormula && (
-                    <div>
-                      <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
-                        Chemical Formula
+                    )}
+                    {showCasNumber && (
+                      <div>
+                        <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg main-lora  font-normal">
+                          Cas Number
+                        </div>
+                        <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
+                          {/* 513-86-0 */}
+                          {CASNumber as string}
+                        </div>
                       </div>
-                      <div
-                        className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center"
-                        dangerouslySetInnerHTML={{
-                          __html: ChemicalFormula as TrustedHTML,
-                        }}
-                      ></div>
-                    </div>
-                  )}
-                  {!!CASNumber && (
-                    <div>
-                      <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg main-lora  font-normal">
-                        Cas Number
+                    )}
+                    {showMolecularWeight && (
+                      <div>
+                        <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
+                          Molecular Weight
+                        </div>
+                        <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
+                          {/* 88.104g/mol */}
+                          {MolecularWeight as string}
+                        </div>
                       </div>
-                      <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
-                        {/* 513-86-0 */}
-                        {CASNumber as string}
-                      </div>
-                    </div>
-                  )}
-                  {!!MolecularWeight && (
-                    <div>
-                      <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
-                        Molecular Weight
-                      </div>
-                      <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
-                        {/* 88.104g/mol */}
-                        {MolecularWeight as string}
-                      </div>
-                    </div>
-                  )}
-                </div>
+                    )}
+                  </div>
 
-                {(firstTable as Record<string, string>[]).map(
-                  (row, index: number, arr) => {
-                    const { key, value } = row;
-                    const isLastIndex = index === arr.length - 1;
-                    return (
-                      <div
-                        key={index}
-                        className={`${
-                          !isLastIndex ? "mb-2" : ""
-                        } bg-white border border-gray-4 rounded-md py-4 px-6 flex items-center flex-wrap md:gap-10`}
-                      >
-                        <span className="font-medium text-lg  block  md:w-[20%]">
-                          {key}
-                        </span>
-                        <p className="text-black-1 leading-[1.8] md:w-[70%] mt-1">
-                          {value}
-                        </p>
-                      </div>
-                    );
-                  },
-                )}
-              </div>
-            </div>
-
-            {(showRegions || showSecondTable) && <div className="mt-4 pt-8 space-y-6">
-              {showRegions && (
-                <>
-                  <h5 className="md:text-3xl text-2xl font-medium text-purple-1  mb-8">
-                    Regional Coverage
-                  </h5>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-                    {(regions as Record<string, string>[]).map(
-                      (region, index) => {
-                        const { key, value } = region;
+                  {/* Gate the .map on showFirstTable — firstTable can be
+                      undefined/null from the API and the unguarded .map
+                      would crash the page. */}
+                  {showFirstTable &&
+                    (firstTable as Record<string, string>[]).map(
+                      (row, index: number, arr) => {
+                        const { key, value } = row;
+                        const isLastIndex = index === arr.length - 1;
                         return (
                           <div
                             key={index}
-                            className="bg-white-50  rounded-lg  hover:shadow-lg transition-shadow duration-300"
+                            className={`${
+                              !isLastIndex ? "mb-2" : ""
+                            } bg-white border border-gray-4 rounded-md py-4 px-6 flex items-center flex-wrap md:gap-10`}
                           >
-                            <h3 className="text-xl rounded-t-lg  text-center bg-purple-2 text-white p-2 font-medium mb-2">
+                            <span className="font-medium text-lg  block  md:w-[20%]">
                               {key}
-                            </h3>
-                            <div className="list-disc py-2 px-4 leading-[1.8] text-black-1 space-y-1">
+                            </span>
+                            <p className="text-black-1 leading-[1.8] md:w-[70%] mt-1">
                               {value}
-                            </div>
+                            </p>
                           </div>
                         );
                       },
                     )}
-                  </div>
-                </>
-              )}
-
-              {showSecondTable && (
-                <div className=" bg-white-50 p-6  rounded-lg  hover:shadow-lg transition-shadow duration-300">
-                  <div className="space-y-2">
-                    {(secondTable as Record<string, string>[]).map(
-                      (row, index: number) => {
-                        const { key, value } = row;
-                        return (
-                          <p
-                            key={index}
-                            className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4"
-                          >
-                            <span className="text-black-1 main-lora font-medium text-lg mb-2 sm:mb-0 w-full sm:w-3/10">
-                              {key}
-                            </span>
-                            <span className="text-black-2 w-full sm:w-7/10">
-                              {/* {US$ (Data can also be provided in local currency)} */}
-                              {value}
-                            </span>
-                          </p>
-                        );
-                      },
-                    )}
-                  </div>
                 </div>
-              )}
-            </div>}
+              </div>
+            )}
+
+            {(showRegions || showSecondTable) && (
+              <div className={`space-y-6 ${showProductDetailBox ? "pt-8 mt-4" : ""}`}>
+                {showRegions && (
+                  <>
+                    <h5 className="md:text-3xl text-2xl font-medium text-purple-1  mb-8">
+                      Regional Coverage
+                    </h5>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+                      {(regions as Record<string, string>[]).map(
+                        (region, index) => {
+                          const { key, value } = region;
+                          return (
+                            <div
+                              key={index}
+                              className="bg-white-50  rounded-lg  hover:shadow-lg transition-shadow duration-300"
+                            >
+                              <h3 className="text-xl rounded-t-lg  text-center bg-purple-2 text-white p-2 font-medium mb-2">
+                                {key}
+                              </h3>
+                              <div className="list-disc py-2 px-4 leading-[1.8] text-black-1 space-y-1">
+                                {value}
+                              </div>
+                            </div>
+                          );
+                        },
+                      )}
+                    </div>
+                  </>
+                )}
+
+                {showSecondTable && (
+                  <div className=" bg-white-50 p-6  rounded-lg  hover:shadow-lg transition-shadow duration-300">
+                    <div className="space-y-2">
+                      {(secondTable as Record<string, string>[]).map(
+                        (row, index: number) => {
+                          const { key, value } = row;
+                          return (
+                            <p
+                              key={index}
+                              className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4"
+                            >
+                              <span className="text-black-1 main-lora font-medium text-lg mb-2 sm:mb-0 w-full sm:w-3/10">
+                                {key}
+                              </span>
+                              <span className="text-black-2 w-full sm:w-7/10">
+                                {/* {US$ (Data can also be provided in local currency)} */}
+                                {value}
+                              </span>
+                            </p>
+                          );
+                        },
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <div
