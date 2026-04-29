@@ -842,7 +842,7 @@
 }
 
 .price-trend-analytic-description ul {
-  @apply list-disc list-outside text-base font-normal flex flex-col gap-2 my-2 ml-4 text-justify text-black-2;
+  @apply list-disc list-outside text-base font-normal flex flex-col gap-2 my-2 ml-8 text-justify text-black-2;
 }
 .price-trend-analytic-description ul li strong {
   @apply text-black-1;
