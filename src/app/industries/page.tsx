@@ -69,8 +69,14 @@ const Industries = async () => {
     breadCrumb = seoResp.data.BreadCrumb || breadCrumb;
   }
 
+  // fetchCategories() returns null on non-200 / empty / thrown error
+  // (see src/lib/common/api.ts). Reading `.data` on null crashes prerender
+  // with: "Cannot read properties of null (reading 'data')".
+  // Guard with optional chaining + Array.isArray so the page degrades to an
+  // empty grid (handled below by isCategoriesEmpty) instead of failing build.
   const response = await fetchCategories();
-  const categories = Array.isArray(response.data) ? response.data : [];
+  // const categories = Array.isArray(response.data) ? response.data : []; // pre-fix: crashed when response === null
+  const categories = Array.isArray(response?.data) ? response.data : [];
   const isCategoriesEmpty = categories.length === 0;
 
   const counterValues = {};

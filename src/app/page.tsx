@@ -159,6 +159,8 @@ export default async function Home() {
 
   const organizationSchema = generateOrganizationSchema();
 
+  console.log("--- Git is Connected---");
+
   return (
     <>
       <JsonLdHead data={{ "@context": "https://schema.org", ...organizationSchema }} />
