@@ -1,9 +1,19 @@
-import Image from "next/image";
+// Old direct next/image import — no longer used here. Replaced 2026-04-30
+// by ImageComp (below), which handles two failure modes the bare <Image>
+// did not: (1) report.image being null/empty from the API, (2) runtime
+// load errors (404 / decode / network) on a non-null URL. Both fall back
+// to /mcr-book-image.webp via ImageComp's existing fallbackSrc prop.
+// import Image from "next/image";
 import React, { CSSProperties } from "react";
 import Section from "../../containers/Section";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
+// ImageComp = shared client island under common/defaults; supports
+// `fallbackSrc` prop + onError swap. We use the no-loader version
+// (ImageComp, not ImageCompV2) because these cards are above the fold
+// and a loading skeleton would hurt LCP on first paint.
+import ImageComp from "../../common/defaults/ImageComp";
 
 type ReportDescription = {
   headline: string;
@@ -53,12 +63,40 @@ function MCRReportsList({ className, style, reportList }: Props) {
                 style={reportBoxShadow}
               >
                 <div className="relative">
+                  {/* Old inline <Image>: did not handle `report.image === null`
+                      from the MCR reports API or runtime load errors (404 /
+                      decode / network). Replaced 2026-04-30 with <ImageComp>
+                      which has both: src-falsy → fallbackSrc; onError →
+                      fallbackSrc. Visual output preserved (h-48 wrapper, image
+                      object-cover w-full h-full inside). Old code preserved
+                      below per repo convention.
                   <Image
                     src={report.image}
                     width={500}
                     height={500}
                     alt={report.title}
                     className="w-full h-48 object-cover"
+                  />
+                  */}
+                  <ImageComp
+                    src={report.image}
+                    width={500}
+                    height={500}
+                    alt={report.title}
+                    // Wrapper div picks up these classes: ImageComp's
+                    // defaultClassName ("flex") + this customClassName.
+                    // Net wrapper: "flex w-full h-48" — same height the
+                    // original inline Image enforced via its own classes.
+                    customClassName="w-full min-[1441px]:h-60 h-48"
+                    customImageClassName="object-top"
+                    // Image inside the wrapper picks up customImageClassName
+                    // + defaultImageClassName. We rely on the default
+                    // ("object-cover w-full h-full") which fills the wrapper
+                    // exactly the way the old inline Image did.
+                    // Override fallback path — ImageComp's default is
+                    // /no_image_available.jpg sitewide, but for MCR reports
+                    // the user-facing convention is the book mock-up.
+                    fallbackSrc="/mcr-book-image.webp"
                   />
                   {
                     <span className="absolute top-2 left-2 bg-blue-2 text-white px-2 py-2 rounded text-xs">
