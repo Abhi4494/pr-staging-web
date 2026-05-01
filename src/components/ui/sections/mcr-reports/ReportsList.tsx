@@ -87,8 +87,9 @@ function MCRReportsList({ className, style, reportList }: Props) {
                     // defaultClassName ("flex") + this customClassName.
                     // Net wrapper: "flex w-full h-48" — same height the
                     // original inline Image enforced via its own classes.
-                    customClassName="w-full min-[1441px]:h-60 h-48"
-                    customImageClassName="object-top"
+                    // customClassName="w-full min-[1441px]:h-60 h-48"
+                    customClassName="w-full h-48"
+                    customImageClassName="object-center"
                     // Image inside the wrapper picks up customImageClassName
                     // + defaultImageClassName. We rely on the default
                     // ("object-cover w-full h-full") which fills the wrapper
@@ -96,7 +97,8 @@ function MCRReportsList({ className, style, reportList }: Props) {
                     // Override fallback path — ImageComp's default is
                     // /no_image_available.jpg sitewide, but for MCR reports
                     // the user-facing convention is the book mock-up.
-                    fallbackSrc="/mcr-book-image.webp"
+                    // fallbackSrc="/mcr-book-image.webp"
+                    fallbackSrc="/procurement_book_mockup.webp"
                   />
                   {
                     <span className="absolute top-2 left-2 bg-blue-2 text-white px-2 py-2 rounded text-xs">
