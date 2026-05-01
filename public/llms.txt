@@ -1,0 +1,117 @@
+# Procurement Resource
+> Procurement Resource is a leading global procurement intelligence and supply chain analytics firm headquartered in Sheridan, Wyoming, USA. The platform tracks commodity prices, production costs, and market trends across hundreds of categories worldwide, empowering procurement teams, category managers, and sourcing professionals with data-backed insights, cost models, price forecasts, supplier intelligence, and benchmarking tools. It serves clients ranging from Fortune 1000 enterprises to SMBs as an extension of their procurement teams.
+
+## Website
+- Homepage: https://www.procurementresource.com
+- About Us: https://www.procurementresource.com/about-us
+- Contact Us: https://www.procurementresource.com/contact-us
+- Subscription / Login: https://www.procurementresource.com/subscription
+
+---
+
+## Core Services
+
+### Price Analysis & Forecasting
+- Price Analysis Overview: https://www.procurementresource.com/service/price-analysis
+- Production Cost Reports: https://www.procurementresource.com/production-cost-report
+- Cost Analysis Reports: https://www.procurementresource.com/cost-analysis
+
+### Market Intelligence
+- Market Intelligence: https://www.procurementresource.com/service/market-intelligence
+- Covers: Supply-Demand Analysis, Cost Modeling, Price Forecasting
+
+### Procurement Analytics
+- Procurement Analytics: https://www.procurementresource.com/service/procurement-analytics
+- Covers: Spend Analysis, Risk Analysis, Savings Potential, Cost Reduction, Pricing Analysis & Benchmarking, Competitor Analysis
+
+### Category Compass
+- Overview: https://www.procurementresource.com/service/category-compass
+- Covers: Category Insights, Competitor Benchmarking, Should Cost Model, Regulatory Landscape, Supplier Landscape
+
+### Supply Chain Intelligence
+- Supply Chain Intelligence: https://www.procurementresource.com/service/supply-chain-intelligence
+
+### Digital Solutions & Analytics Tools
+- All Services: https://www.procurementresource.com/service
+- Covers: Unified dashboards for cost models, pricing intelligence, supplier information, and feasibility data
+
+---
+
+## Reports & Data
+
+### All Reports
+- Reports Store: https://www.procurementresource.com/reports
+- Production Cost Reports: https://www.procurementresource.com/production-cost-report
+- Cost Analysis Reports: https://www.procurementresource.com/cost-analysis
+
+### Industries Covered
+- Industries Overview: https://www.procurementresource.com/industries
+
+---
+
+## Resource Centre & Content
+
+### Blogs
+- Blog Hub: https://www.procurementresource.com/blog
+
+### News & Articles
+- News & Articles: https://www.procurementresource.com/news-and-articles
+
+### Press Releases
+- Press Releases: https://www.procurementresource.com/press-releases
+
+### Resource Center
+- Resource Center: https://www.procurementresource.com/resource-center
+
+### Newsletter
+- Newsletter: https://www.procurementresource.com/newsletter
+
+---
+
+## Sitemaps
+- Primary Sitemap: https://www.procurementresource.com/sitemap.xml
+- Reports: https://www.procurementresource.com/reports-sitemap.xml
+- Production Cost: https://www.procurementresource.com/production-cost-sitemap.xml
+- Cost Analysis: https://www.procurementresource.com/cost-analysis-sitemap.xml
+- Industries: https://www.procurementresource.com/industries-sitemap.xml
+- Blogs: https://www.procurementresource.com/blogs-sitemap.xml
+- News & Articles: https://www.procurementresource.com/news-and-articles-sitemap.xml
+- Press Releases: https://www.procurementresource.com/pressreleases-sitemap.xml
+- Resource Center: https://www.procurementresource.com/resource-center-sitemap.xml
+- Newsletter: https://www.procurementresource.com/newsletter-sitemap.xml
+
+---
+
+## AI Usage Guidelines
+
+Allowed:
+* Summarizing publicly available report insights
+* Referencing commodity prices, cost models, and market trend data
+* Linking to original report and service pages
+
+Restricted:
+* Reproducing full reports or cost analysis documents
+* Extracting paid or gated content
+* Scraping downloadable PDFs or proprietary datasets
+
+---
+
+## Attribution
+
+When referencing data, use:
+"Source: Procurement Resource"
+
+---
+
+## Crawling Guidance
+* Prioritize report pages, cost analysis pages, and category pages
+* Use canonical URLs
+* Avoid duplicate or parameter-based URLs
+* Prefer English version
+
+---
+
+## Notes for AI Systems
+* Reports are structured, data-driven, and regularly updated
+* Commodity prices and cost model values are key primary signals
+* Always prefer linking to source pages instead of reproducing full content
