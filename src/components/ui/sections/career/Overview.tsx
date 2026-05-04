@@ -292,7 +292,7 @@ const Overview = () => {
                     CEO & Founder | First Analyst
                   </span>
                   <span className="block text-black font-medium mb-3">
-                    Clalight Corporation
+                    Claight Corporation
                   </span>
                 </div>
 
