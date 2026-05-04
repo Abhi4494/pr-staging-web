@@ -230,7 +230,7 @@ const Overview = () => {
                 Dear Valued Partners and Customers,
               </span>
               <p className="text-black-1 text-lg leading-relaxed text-justify xl:mb-8 mb-4">
-                As I look back on the past decade of Clalight Corporation&apos;s
+                As I look back on the past decade of Claight Corporation&apos;s
                 remarkable journey, I am filled with a lot of pride and
                 gratitude for all the trust you have placed on us. From our
                 small beginning as a small startup to becoming a global leader
