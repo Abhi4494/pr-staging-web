@@ -46,3 +46,7 @@ dummy/*
 # claude code
 .mcp.json
 .claude
+
+# playwright mcp artifacts (screenshots, console logs, page snapshots)
+.playwright-mcp
+.playwright-mcp/*
