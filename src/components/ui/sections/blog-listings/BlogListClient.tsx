@@ -11,7 +11,7 @@ import {
   isArrayValidAndNotEmpty,
 } from "@/utils/helpers";
 import React, { useState } from "react";
-import { BlogContent } from "@/app/blogs/page";
+import { BlogContent } from "@/app/(site)/(public)/blogs/page";
 
 interface Props {
   latestBlogs: BlogContent[];

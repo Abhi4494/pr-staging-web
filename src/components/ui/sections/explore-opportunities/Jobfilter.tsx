@@ -2,7 +2,7 @@ import React, { Ref, useState } from "react";
 import { ChevronDown, Globe, ArrowDown } from "lucide-react";
 // import Link from "next/link";
 // import JobCards from "./JobCards";
-import { Job } from "@/app/explore-opportunities/page";
+import { Job } from "@/app/(site)/(public)/explore-opportunities/page";
 import SearchRoleModal from "../../common/popups/careers/FilterModal";
 import { Option } from "@/types";
 import { useSearch } from "../../common/new_context_providers/SearchContext";

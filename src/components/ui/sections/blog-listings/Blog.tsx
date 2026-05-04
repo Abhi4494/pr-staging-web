@@ -1,4 +1,4 @@
-import { BlogContent } from "@/app/blog-listings/page";
+import { BlogContent } from "@/app/(site)/(public)/blog-listings/page";
 import { handleShareV2 } from "@/utils/helpers";
 import { Share2 } from "lucide-react";
 import Image from "next/image";
