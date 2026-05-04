@@ -213,7 +213,12 @@ const HistoricalNav = () => {
                 width={1200}
                 height={450}
                 layout="responsive"
-                priority
+                // `priority` removed 2026-05-04 (follow-up sweep — first
+                // sweep caught the OurMethod.tsx copy but missed this
+                // HistoricalNav copy). HistoricalNav is the methodology
+                // section on /resource-center/[slug] (price-trend product
+                // detail) — well below the fold, never the LCP.
+                // priority
               />
             </div>
 
