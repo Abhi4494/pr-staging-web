@@ -28,7 +28,11 @@ function IndustrialProductsList() {
   const [searchItem, setSearchItem] = useState("");
   const [displayProducts, setDisplayProducts] = useState<Product[]>([]);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [applyShadow, setApplyShadow] = useState(false);
+  // Dead code paired with the commented-out <SearchProductSection> below —
+  // the sticky-shadow mechanism (applyShadow + topRef/belowRef + scroll
+  // useEffect) drove the legacy sticky search bar's drop-shadow on scroll.
+  // Commented out (not deleted) so a one-line revert restores the feature.
+  // const [applyShadow, setApplyShadow] = useState(false);
   const [isloading, setIsloading] = useState(true);
   const [hasMoreProducts, setHasMoreProducts] = useState(true);
   const [page, setPage] = useState(1);
@@ -39,8 +43,11 @@ function IndustrialProductsList() {
   const [isIndustryLoading, setIsIndustryLoading] = useState(true);
   // const [lastPage, setLastPage] = useState(1);
   // const [pageSize, setPageSize] = useState(1000);
-  const belowRef = useRef<HTMLDivElement>(null);
-  const topRef = useRef<HTMLDivElement>(null);
+  // Dead refs paired with the commented-out <SearchProductSection> + scroll
+  // handler effect — they fed `getBoundingClientRect()` into the sticky
+  // shadow toggle. Commented out (not deleted) for one-line revert.
+  // const belowRef = useRef<HTMLDivElement>(null);
+  // const topRef = useRef<HTMLDivElement>(null);
   // Scroll target for the "Search" button — lands the user just above the
   // product grid so they immediately see the filtered list.
   const productListRef = useRef<HTMLDivElement>(null);
@@ -141,24 +148,29 @@ function IndustrialProductsList() {
     else setPage((prev) => prev + 1);
   }
 
-  useEffect(() => {
-    function handleScroll() {
-      const topRect = topRef.current?.getBoundingClientRect();
-      const belowRect = belowRef.current?.getBoundingClientRect();
-
-      if (!topRect || !belowRect) return;
-
-      const isBelowFullyAbove = belowRect.bottom <= topRect.bottom;
-      setApplyShadow(isBelowFullyAbove);
-    }
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Call once to set initial state
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  // Dead code paired with the commented-out <SearchProductSection> below.
+  // This effect computed a "stuck" boolean (applyShadow) used to apply a
+  // drop-shadow on the legacy sticky search bar once the band above scrolled
+  // out of view. With the sticky search removed, none of these refs/state
+  // are read anywhere. Kept commented for one-line revert.
+  // useEffect(() => {
+  //   function handleScroll() {
+  //     const topRect = topRef.current?.getBoundingClientRect();
+  //     const belowRect = belowRef.current?.getBoundingClientRect();
+  //
+  //     if (!topRect || !belowRect) return;
+  //
+  //     const isBelowFullyAbove = belowRect.bottom <= topRect.bottom;
+  //     setApplyShadow(isBelowFullyAbove);
+  //   }
+  //
+  //   window.addEventListener("scroll", handleScroll);
+  //   handleScroll(); // Call once to set initial state
+  //
+  //   return () => {
+  //     window.removeEventListener("scroll", handleScroll);
+  //   };
+  // }, []);
 
   useEffect(() => {
     // 3-char threshold gate: skip the API call while the user has typed
