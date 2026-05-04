@@ -9,7 +9,7 @@ import ProductListSection from "@/components/ui/sections/industrial-products-lis
 import BrowseByCategoryV2 from "@/components/ui/sections/industrial-products-covered/BrowseByCategoryV2";
 import type { Industry } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import { useDebounce } from "@/hooks/useDebounce";
-import Link from "next/link";
+// import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 // import { fetchProducts } from "@/lib/pcr/api";
 // import { fetchPostProducts } from "@/lib/common/api";
