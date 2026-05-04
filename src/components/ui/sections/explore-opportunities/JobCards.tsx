@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import Icon from "@/components/svgs";
-import { Job } from "@/app/explore-opportunities/page";
+import { Job } from "@/app/(site)/(public)/explore-opportunities/page";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 
 type Props = {

@@ -1,31 +1,51 @@
+/**
+ * Root layout — bare shell shared by EVERY route group.
+ *
+ * Owns ONLY:
+ *   - <html> element
+ *   - Font CSS variables (cascaded from <html> so descendants inherit)
+ *   - globals.css critical styles
+ *   - Default metadata + viewport
+ *
+ * Does NOT own (delegated to children — see /docs of each layout):
+ *   - <head> / <body>          → (site) provides for site routes; (dashboard)
+ *                                and (ops) provide their own bodies (no head).
+ *   - PR_Header / PR_Footer    → (site)/(public) only
+ *   - Counter / categories     → (site)/(public)
+ *   - Analytics / Webmaster    → (site) (admin/ops surfaces skip them)
+ *   - ClientOnlyWidgets        → (site)
+ *
+ * Why so thin: each child group can opt in to the chrome and scripts it
+ * actually needs. Admin and ops surfaces ship zero analytics, no header, no
+ * categories fetch — saves bytes + API hits.
+ *
+ * Historical note: pre-route-groups, this layout fetched all 3 cached APIs
+ * (counter / categories / headScript), rendered <head>+<body>+PR_Header+
+ * PR_Footer+ClientOnlyWidgets, and the napes campaign page used inline CSS
+ * to display:none the header/footer it didn't want. That hack is no longer
+ * needed because (napes) is now a sibling of (public), not a child.
+ */
 import type { Metadata, Viewport } from "next";
-import "./globals.css"; // ← critical only now (no footer/sections/gradients)
+import "./globals.css"; // ← critical only (no footer/sections/gradients)
 
 import { Inter, Lora } from "next/font/google";
-import PR_Header from "@/components/ui/pr_header";
-import PR_Footer from "@/components/ui/pr_footer";
-import {
-  fetchCategoriesCached,
-  fetchCounterValuesCached,
-  fetchHeadScriptCached,
-} from "@/lib/common/api.cached";
-import { API_COUNTER_TYPE } from "@/types";
-import { parseHeadHTML } from "@/lib/parseHeadHtml";
-import ClientOnlyWidgets from "@/components/ui/common/ClientOnlyWidgets";
 
+// Inter — body font. Variable attached to <html> so every descendant
+// resolves var(--font-inter) without needing it on <body>.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  display: "swap",  // Changed from "swap" - improves LCP by not waiting for font
-  preload: true,  // Enables font preloading
+  display: "swap",
+  preload: true,
   weight: ["400", "500", "600", "700", "800"],
 });
 
+// Lora — heading font.
 const lora = Lora({
   subsets: ["latin"],
   variable: "--font-lora",
-  display: "swap",  // Changed from "swap" - improves LCP by not waiting for font
-  preload: true,  // Enables font preloading
+  display: "swap",
+  preload: true,
   weight: ["400", "500", "600", "700"],
 });
 
@@ -40,117 +60,13 @@ export const viewport: Viewport = {
   initialScale: 1.0,
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const results = await Promise.allSettled([
-    fetchCounterValuesCached(),
-    fetchCategoriesCached(),
-    fetchHeadScriptCached(),
-  ]);
-
-  let headerValues = {};
-  const counterReponse = results[0].status === "fulfilled" ? results[0].value : null;
-  if (counterReponse && typeof counterReponse !== "string" && counterReponse.statusCode === 200 && counterReponse.data) {
-    headerValues = counterReponse.data;
-  }
-
-  const response = results[1].status === "fulfilled" ? results[1].value : null;
-  const categories = response && Array.isArray(response.data) ? response.data : [];
-
-  const headScriptResponse = results[2].status === "fulfilled" ? results[2].value : null;
-  const { Analytics = "", Webmaster = "" } = headScriptResponse?.data || {};
-
-  const parsedAnalytics = parseHeadHTML(Analytics);
-  const parsedWebmaster = parseHeadHTML(Webmaster);
-
+  // No <head>, no <body>, no fetches. Each route group provides its own.
   return (
-    <html lang="en">
-      <head>
-        {/* =============================================
-            FONT PRELOADS: Break HTML → CSS → Font chain
-            Fonts start downloading immediately with HTML
-            ============================================= */}
-        <link
-          rel="preload"
-          as="font"
-          type="font/woff2"
-          href="/_next/static/media/5c0c2bcbaa4149ca-s.p.woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          as="font"
-          type="font/woff2"
-          href="/_next/static/media/e4af272ccee01ff0-s.p.woff2"
-          crossOrigin="anonymous"
-        />
-
-        {/* =============================================
-            IMAGE PRELOADS: LCP banner image
-            HomePageBanner is a client component so
-            Next.js Image priority= can't inject this
-            at SSR time — we must do it manually.
-            ============================================= */}
-        <link
-          rel="preload"
-          as="image"
-          href="/_next/image?url=%2Fhomepage-banner.webp&w=828&q=75"
-          imageSrcSet="/_next/image?url=%2Fhomepage-banner.webp&w=640&q=75 640w, /_next/image?url=%2Fhomepage-banner.webp&w=828&q=75 828w, /_next/image?url=%2Fhomepage-banner.webp&w=1200&q=75 1200w, /_next/image?url=%2Fhomepage-banner.webp&w=1920&q=75 1920w"
-          imageSizes="100vw"
-          fetchPriority="high"
-        />
-
-        {/* Logo preload */}
-        <link
-          rel="preload"
-          as="image"
-          // href="/pr-logo.webp"
-          href="/pr_claight_logo.webp"
-          type="image/webp"
-          fetchPriority="high"
-        />
-
-        {/* =============================================
-            PRECONNECTS: Reduce DNS/TLS overhead
-            ============================================= */}
-        {/* API preconnect - saves ~100-150ms on first API call */}
-        <link
-          rel="preconnect"
-          href="https://adminportal-new.procurementresource.com"
-          crossOrigin="anonymous"
-        />
-
-        {/* GTM preconnect (even though deferred) */}
-        <link
-          rel="preconnect"
-          href="https://www.googletagmanager.com"
-          crossOrigin="anonymous"
-        />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-        {/* Only add fw-cdn preconnect back if Freshworks chat loads immediately */}
-        {/* <link rel="preconnect" href="https://in.fw-cdn.com" crossOrigin="anonymous" /> */}
-
-        {parsedAnalytics.metaTags}
-        {parsedAnalytics.linkTags}
-        {parsedWebmaster.metaTags}
-        {parsedWebmaster.linkTags}
-        {parsedAnalytics.scriptTags}
-        {parsedWebmaster.scriptTags}
-      </head>
-      <body className={`${inter.variable} ${lora.variable} antialiased`}>
-        <div id="root-header">
-          <PR_Header
-            headerValues={headerValues as API_COUNTER_TYPE}
-            categories={categories}
-          />
-        </div>
-        <main className="space-y-[50px]">{children}</main>
-        <div id="root-footer">
-          <PR_Footer categories={categories} />
-        </div>
-        <ClientOnlyWidgets />
-      </body>
+    <html lang="en" className={`${inter.variable} ${lora.variable}`}>
+      {children}
     </html>
   );
 }

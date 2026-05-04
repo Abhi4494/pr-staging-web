@@ -1,5 +1,5 @@
 "use client";
-import Banner from '../../components/ui/sections/newsletter-home/Banner';
+import Banner from '@/components/ui/sections/newsletter-home/Banner';
 import React from 'react'
 import PrCommodityNewsletter from '@/components/ui/sections/newsletter-home/PrCommodityNewsletter';
 import EsgNewsletter from '@/components/ui/sections/newsletter-home/EsgNewsletter';

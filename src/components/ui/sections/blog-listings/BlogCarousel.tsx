@@ -8,7 +8,7 @@ import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { BlogContent } from "@/app/blogs/page";
+import { BlogContent } from "@/app/(site)/(public)/blogs/page";
 
 interface Props {
   blogs: BlogContent[];

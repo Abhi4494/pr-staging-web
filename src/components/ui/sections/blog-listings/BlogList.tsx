@@ -1,4 +1,4 @@
-import { BlogContent } from "@/app/blog-listings/page";
+import { BlogContent } from "@/app/(site)/(public)/blog-listings/page";
 // import CustomPagination from "../../common/CustomPagination";
 import Blog from "./Blog";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
