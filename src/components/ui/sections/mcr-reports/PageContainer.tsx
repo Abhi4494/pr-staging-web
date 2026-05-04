@@ -1,10 +1,18 @@
 "use client";
 
 import OurClientsPcr from "@/components/ui/sections/pcr/OurClientsPcr";
+// `BrowseIndustry` retained for the `Industry` type only; the visual
+// component is now superseded by the new combined `BrowseByCategoryV2` below.
+// Import kept (not deleted) so legacy callers and types stay intact.
 import BrowseIndustry, {
   Industry,
 } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
+// New combined search + industry-filter component (2026-05-04 figma).
+import BrowseByCategoryV2 from "@/components/ui/sections/industrial-products-covered/BrowseByCategoryV2";
 import MCRReportsBanner from "@/components/ui/sections/mcr-reports/Banner";
+// Legacy SearchSection (autocomplete dropdown) — JSX usage commented out
+// below in favour of the search row inside `BrowseByCategoryV2`. Import kept
+// so future revert is a one-line uncomment.
 import SearchSection from "@/components/ui/sections/mcr-reports/SearchSection";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import ProductDBBenefits from "@/components/ui/sections/industrial-products-covered/ProductDBBenefits";
@@ -20,11 +28,23 @@ import { StaticPageData } from "@/interfaces";
 
 //Constants
 const DEFAULT_PAGE_SIZE = 12;
+// Min-chars threshold for the autocomplete dropdown + API call gate. Mirrors
+// the value passed to BrowseByCategoryV2 so the helper text and the actual
+// fetch behaviour stay in sync.
+const SEARCH_MIN_CHARS = 3;
 
 const INDUSTRY_BG: CSSProperties = {
   background:
     "linear-gradient(258deg, #FFF 1.15%, #D3DDF8 47.52%, #F3E9F4 98.84%)",
 };
+
+// Intentional no-op references: keep legacy imports (BrowseIndustry,
+// SearchSection, INDUSTRY_BG) addressable so the commented-out JSX below can
+// be re-enabled with a one-line revert. `void` tells TS we know these are
+// referenced on purpose without actually using them at runtime.
+void BrowseIndustry;
+void SearchSection;
+void INDUSTRY_BG;
 
 export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   const defaultH1Text = "Reports";
@@ -140,6 +160,13 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   }, []);
 
   useEffect(() => {
+    // 3-char threshold gate: skip the API call while the user has typed
+    // 1 or 2 characters. Empty string still goes through (means "no filter,
+    // show everything"); industry / pagination changes also go through
+    // regardless of search length so the page stays responsive.
+    if (searchTerm.length > 0 && searchTerm.trim().length < SEARCH_MIN_CHARS) {
+      return;
+    }
     fetchProductList(page, pageSize, activeIndustry, searchTerm);
   }, [page, pageSize, activeIndustry, searchTerm, fetchProductList]);
 
@@ -150,7 +177,10 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
           h1Text={h1Text || defaultH1Text}
           breadCrumb={breadCrumb}
         />
-        <SearchSection
+        {/* OLD: dedicated SearchSection with autocomplete. Superseded by the
+            search input baked into BrowseByCategoryV2 (figma 2026-05-04).
+            Left commented for easy revert — do NOT delete. */}
+        {/* <SearchSection
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
           isDataLoading={loading}
@@ -158,14 +188,60 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
           onSearchBtnClick={() =>
             handleScrollIntoView(reportsListRef, "start", "smooth", "start")
           }
-        />
-        <BrowseIndustry
+        /> */}
+        {/* OLD: BrowseIndustry filter grid. Superseded by BrowseByCategoryV2.
+            Left commented for easy revert — do NOT delete. */}
+        {/* <BrowseIndustry
           industryList={industryList}
           onIndustrySelect={handleIndustryFilter}
           style={INDUSTRY_BG}
           description={
             "Explore plant project reports across multiple sectors, each offering structured process insights, cost breakdowns, and full project economics."
           }
+        /> */}
+        {/* NEW: combined search + industry filter (figma 2026-05-04). */}
+        <BrowseByCategoryV2
+          className="py-6"
+          industryList={industryList}
+          onIndustrySelect={handleIndustryFilter}
+          isIndustryLoading={industryList.length === 0 && loading}
+          searchTerm={searchTerm}
+          onSearchChange={(value) => {
+            setLoading(true);
+            setSearchTerm(value);
+          }}
+          onSearchSubmit={() =>
+            handleScrollIntoView(reportsListRef, "start", "smooth", "start")
+          }
+          // Inline autocomplete dropdown — feeds the same `mcrReports` the
+          // grid below renders, so users can either click a result to jump
+          // straight to the report or press Search to scroll to the full grid.
+          // No `maxResultsShown` cap — the dropdown's own max-h + overflow
+          // keeps it visually bounded.
+          // Link template mirrors `MCRReportsList.tsx` below, which renders
+          // each report as `/reports/${report.url}`.
+          searchResults={(
+            mcrReports as Array<{
+              id: number;
+              title: string;
+              url: string;
+              description: { headline: string };
+            }>
+          ).map((r) => ({
+            id: r.id,
+            name: r.title,
+            link: `/reports/${r.url}`,
+            description: r.description?.headline,
+          }))}
+          isSearchResultsLoading={loading}
+          searchMinChars={SEARCH_MIN_CHARS}
+          description="Explore plant project reports across multiple sectors, each offering structured process insights, cost breakdowns, and full project economics."
+          onAllProductsSelect={() => {
+            // Clear any active industry — same shape `handleIndustryFilter`
+            // expects when the user toggles the active pill off.
+            const active = industryList.find((i) => i.isActive);
+            if (active) handleIndustryFilter(active.id, active.name, false);
+          }}
         />
         <div ref={reportsListRef}>
           {loading ? (

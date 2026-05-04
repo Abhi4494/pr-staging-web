@@ -4,13 +4,18 @@ import React, { useEffect, useState, CSSProperties } from "react";
 import Link from "next/link";
 
 import Banner from "@/components/ui/sections/industrial-products-covered/Bannner";
+// Legacy filter (kept for `Industry` type + commented JSX revert path).
 import BrowseIndustry, {
   Industry,
 } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
+// New combined search + industry-filter component (figma 2026-05-04).
+import BrowseByCategoryV2 from "@/components/ui/sections/industrial-products-covered/BrowseByCategoryV2";
 import Coverage from "@/components/ui/sections/industrial-products-covered/Coverage";
 import ProductDBBenefits from "@/components/ui/sections/industrial-products-covered/ProductDBBenefits";
 import ProductList from "@/components/ui/sections/industrial-products-covered/ProductList";
 import { SearchTermContext } from "@/contexts";
+// Legacy purple-band SearchSection — JSX usage commented below; import kept
+// so reverting is a one-line uncomment.
 import SearchSection from "@/components/ui/sections/industrial-products-covered/SearchSection";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 import { useDebounce } from "@/hooks/useDebounce";
@@ -23,6 +28,10 @@ import { StaticPageData } from "@/interfaces";
 
 // Constants
 const DEFAULT_PAGE_SIZE = 12;
+// Min-chars threshold for the autocomplete dropdown + API call gate. Mirrors
+// the value passed to BrowseByCategoryV2 so helper text and fetch behaviour
+// stay in sync.
+const SEARCH_MIN_CHARS = 3;
 
 const INDUSTRY_BG: CSSProperties = {
   background:
@@ -32,6 +41,13 @@ const INDUSTRY_BG: CSSProperties = {
 const PRODUCT_BG: CSSProperties = {
   background: "linear-gradient(34deg, #EDF2FF 20.02%, #D3DDF8 79.98%)",
 };
+
+// Intentional no-op references: keep legacy imports/constants addressable so
+// the commented-out JSX below can be re-enabled with a one-line revert. This
+// silences TS "unused" hints without losing the revert breadcrumb.
+void BrowseIndustry;
+void SearchSection;
+void INDUSTRY_BG;
 
 export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   const defaultH1Text = "Industrial Products Covered";
@@ -149,6 +165,12 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   }, []);
 
   useEffect(() => {
+    // 3-char threshold gate: skip the API call while the user has typed
+    // 1 or 2 characters. Empty string still goes through (no filter); industry
+    // and pagination changes also go through regardless of search length.
+    if (searchTerm.length > 0 && searchTerm.trim().length < SEARCH_MIN_CHARS) {
+      return;
+    }
     fetchProductList(page, pageSize, activeIndustry, searchTerm);
   }, [page, pageSize, activeIndustry, searchTerm, fetchProductList]);
 
@@ -156,10 +178,15 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
     <div className="bg-gray-1 space-y-[50px]">
       <SearchTermContext.Provider value={{ searchTerm, setSearchTerm }}>
         <Banner h1Text={h1Text || defaultH1Text} breadCrumb={breadCrumb} />
-        <Coverage />
+        <div className="py-3 mb-0">
+          <Coverage />
+        </div>
 
         <div className="mb-0">
-          {!isIndustryLoading
+          {/* OLD: BrowseIndustry filter grid w/ INDUSTRY_BG gradient. Replaced
+              by the new combined `BrowseByCategoryV2` below. Kept commented
+              out for easy revert — do NOT delete. */}
+          {/* {!isIndustryLoading
             ? displayIndustry === "show" && (
                 <BrowseIndustry
                   style={INDUSTRY_BG}
@@ -177,8 +204,54 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
                 >
                   <CustomLoader />
                 </div>
-              )}
-          <SearchSection isLoading={setLoading} />
+              )} */}
+          {/* OLD: dedicated purple-band SearchSection (search + "View All
+              Products" CTA). Superseded by the search row inside
+              BrowseByCategoryV2. Kept commented for revert. */}
+          {/* <SearchSection isLoading={setLoading} /> */}
+
+          {/* NEW: combined search + industry filter (figma 2026-05-04). */}
+          {displayIndustry === "show" ? (
+            <BrowseByCategoryV2
+              className="py-6"
+              industryList={industryList}
+              onIndustrySelect={handleIndustryFilter}
+              isIndustryLoading={isIndustryLoading}
+              searchTerm={searchTerm}
+              onSearchChange={(value) => {
+                setLoading(true);
+                setSearchTerm(value);
+              }}
+              onSearchSubmit={() =>
+                handleScrollIntoView(productListRef, "start", "smooth", "start")
+              }
+              // Inline autocomplete dropdown — feeds the same `products` array
+              // the grid below renders. No `maxResultsShown` cap → full list,
+              // scrollable inside the dropdown's max-h container.
+              // Link template mirrors `ProductList.tsx` below, which renders
+              // each product as `/production-cost-report-store/${product.url}`.
+              searchResults={(
+                products as Array<{
+                  id: number;
+                  title: string;
+                  url: string;
+                  industryName: string;
+                }>
+              ).map((p) => ({
+                id: p.id,
+                name: p.title,
+                link: `/production-cost-report-store/${p.url}`,
+                description: p.industryName,
+              }))}
+              isSearchResultsLoading={loading}
+              searchMinChars={SEARCH_MIN_CHARS}
+              description="Explore Production Cost Reports across major sectors, each offering clear insights into manufacturing routes and cost components."
+              onAllProductsSelect={() => {
+                const active = industryList.find((i) => i.isActive);
+                if (active) handleIndustryFilter(active.id, active.name, false);
+              }}
+            />
+          ) : null}
 
           <div ref={productListRef} className="pb-[50px]">
             {loading ? (

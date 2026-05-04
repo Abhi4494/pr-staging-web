@@ -7,7 +7,7 @@ function Banner({
 }: StaticPageData) {
   return (
     <>
-      <section>
+      <section className="mb-0">
         <div className="stn-pad-x py-[25px] pr-gradient-1 text-white">
           <div>
             <h1 className="stn-h1">
