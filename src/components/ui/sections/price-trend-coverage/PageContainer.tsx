@@ -248,6 +248,7 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
             onIndustrySelect={handleIndustryFilter}
             isIndustryLoading={isIndustryLoading}
             searchTerm={searchTerm}
+            searchPlaceholder="Search by product name (e.g. Acetone, Benzene, Toluene…)"
             onSearchChange={(value) => {
               setLoading(true);
               setSearchTerm(value);

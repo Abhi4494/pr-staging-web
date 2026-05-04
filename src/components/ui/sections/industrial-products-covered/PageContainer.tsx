@@ -218,6 +218,7 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
               onIndustrySelect={handleIndustryFilter}
               isIndustryLoading={isIndustryLoading}
               searchTerm={searchTerm}
+              searchPlaceholder="Search for production cost reports (e.g. Polyethylene, Methanol, Caustic Soda…)"
               onSearchChange={(value) => {
                 setLoading(true);
                 setSearchTerm(value);

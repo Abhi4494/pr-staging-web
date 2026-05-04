@@ -206,6 +206,7 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
           onIndustrySelect={handleIndustryFilter}
           isIndustryLoading={industryList.length === 0 && loading}
           searchTerm={searchTerm}
+          searchPlaceholder="Search by report title (e.g. Ethanol, Sugar, Cement…)"
           onSearchChange={(value) => {
             setLoading(true);
             setSearchTerm(value);
