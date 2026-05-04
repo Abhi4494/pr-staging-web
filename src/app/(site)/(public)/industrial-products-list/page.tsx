@@ -266,6 +266,7 @@ function IndustrialProductsList() {
         isIndustryLoading={isIndustryLoading}
         searchTerm={searchItem}
         onSearchChange={(value) => setSearchItem(value)}
+        searchPlaceholder="Search for production cost reports (e.g. Polyethylene, Methanol, Caustic Soda…)"
         // "Search" button → scroll user down to the (already-filtered)
         // product grid. The list re-fetches reactively as searchItem changes;
         // submit just acts as a "go to results" affordance, matching the
