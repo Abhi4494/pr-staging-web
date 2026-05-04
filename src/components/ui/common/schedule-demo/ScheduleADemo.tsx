@@ -21,7 +21,12 @@ const ScheduleaDemo = ({
             alt="Schedule Demo"
             fill
             className="object-cover rounded-xl"
-            priority
+            // `priority` removed 2026-05-04 (follow-up sweep — first sweep
+            // missed this common/ copy of the Schedule-A-Demo card). It's a
+            // below-fold CTA on every page that imports it (resource-center/
+            // [slug], price-trend-products, supplier-compass, industry-details,
+            // procure-360, sourcing-compass) — none of those use it as LCP.
+            // priority
           />
 
           <div className="absolute bottom-0 w-full p-3 md:p-4">
