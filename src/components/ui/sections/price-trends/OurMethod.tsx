@@ -26,7 +26,12 @@ const OurMethod = ({ className }: Props) => {
           width={1200}
           height={450}
           layout="responsive"
-          priority
+          // `priority` removed 2026-05-04 — this methodology illustration is
+          // below the fold on every route that renders OurMethod (price-trends,
+          // resource-center/[slug], etc.). Preloading it stole bandwidth from
+          // the real LCP resource and bloated <head> with a srcset preload.
+          // Default lazy loading is correct for below-fold imagery.
+          // priority
         />
         <Link
           //  href="/procurement-resource-product-coverage"

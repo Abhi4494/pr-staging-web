@@ -17,7 +17,10 @@ const ScheduleaDemo = ({ maxWidthClass = "max-w-6xl" }) => {
             alt="Schedule Demo"
             fill
             className="object-cover rounded-xl"
-            priority
+            // `priority` removed 2026-05-04 — below the fold on every render
+            // surface; preload was bloating <head> on resource-center/[slug]
+            // and competing with the real LCP resource.
+            // priority
           />
 
           <div className="absolute bottom-0 w-full p-3 md:p-4">

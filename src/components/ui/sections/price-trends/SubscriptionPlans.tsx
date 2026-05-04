@@ -92,7 +92,14 @@ const SubscriptionPlans = ({ url }: { url?: string }) => {
                   width={152}
                   height={77}
                   layout="responsive"
-                  priority
+                  // `priority` removed 2026-05-04. These payment icons are
+                  // (a) below the fold and (b) inside a `hidden!` container —
+                  // they're not even displayed. Each priority Image emitted
+                  // a full responsive srcset preload, putting 4 useless
+                  // <link rel="preload"> entries into <head> on every route
+                  // that renders SubscriptionPlans (price-trends and
+                  // resource-center/[slug] both do). Default lazy is correct.
+                  // priority
                   className="w-auto h-auto"
                 />
               </div>

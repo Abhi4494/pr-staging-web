@@ -52,6 +52,63 @@ export type SearchResultItem = {
   description?: string;
 };
 
+/**
+ * Shared pill className for the "All Products" + each industry pill. Pulled
+ * out so both buttons render identically — earlier the trailing "All Products"
+ * pill used a slightly different border-radius / font-size, breaking visual
+ * parity with the industry pills next to it.
+ */
+function pillClasses(isActive: boolean): string {
+  return `inline-flex items-center gap-2 rounded-[10px] border-2 px-4 py-2 transition ${
+    isActive
+      ? "bg-purple-1 border-purple-1 text-white"
+      : "bg-white border-gray-4 text-black-1 hover:border-purple-1"
+  }`;
+}
+
+/**
+ * Round a "120+ products" / "232+" / "232" style count string to the nearest
+ * multiple of 5 and re-attach the `+` suffix if the original had one. Used to
+ * smooth out exact API counts so pills read "230+" instead of "232+", per
+ * product request 2026-05-04.
+ *
+ * Algorithm: standard "nearest" rounding via `Math.round(n / 5) * 5`. So
+ * 232 → 230, 233 → 235, 234 → 235, 237 → 235, 238 → 240.
+ *
+ * Returns the input verbatim when no numeric part is present, so a malformed
+ * value like "TBD" or "" passes through unchanged instead of becoming "0+".
+ */
+function roundCountToNearestFive(raw: string | undefined | null): string {
+  if (!raw) return "";
+  // Pull the first run of digits — handles "120", "120+", "120+ products".
+  const match = raw.match(/(\d+)/);
+  if (!match) return raw;
+  const n = parseInt(match[1], 10);
+  if (!Number.isFinite(n)) return raw;
+  const rounded = Math.round(n / 5) * 5;
+  // Preserve the "+" suffix iff the original carried one (it's the marketing
+  // signal that "this is a floor, not an exact figure").
+  const hasPlus = raw.includes("+");
+  return `${rounded}${hasPlus ? "+" : ""}`;
+}
+
+/**
+ * Sum the numeric parts of each industry's productCount string. Used to
+ * auto-derive the "All Products" pill count when the caller doesn't pass an
+ * explicit `allProductsCount` prop — keeps the pill self-consistent with the
+ * industries shown next to it (the totals always add up).
+ *
+ * Industries with un-parseable counts contribute 0. The "+" suffix is added
+ * by the caller (because the per-industry counts already use "+", the sum is
+ * itself a floor, not an exact figure).
+ */
+function sumIndustryProductCounts(list: Industry[]): number {
+  return list.reduce((sum, ind) => {
+    const m = (ind.productCount ?? "").match(/(\d+)/);
+    return sum + (m ? parseInt(m[1], 10) : 0);
+  }, 0);
+}
+
 type Props = {
   // ---- industry pills (required) ------------------------------------------
   /** List of industries to render as filter pills. */
@@ -162,6 +219,15 @@ function BrowseByCategoryV2({
   // True when at least one industry is active. Drives the highlight state of
   // the trailing "All Products" pill (purple when nothing is selected).
   const anyActive = industryList.some((i) => i.isActive);
+
+  // "All Products" count: prefer the explicit prop, else derive from the
+  // industry list so the pill always carries a number. Sum is rounded to the
+  // nearest 5 by the renderer (`roundCountToNearestFive`) for visual smoothing.
+  const derivedAllCount = (() => {
+    if (allProductsCount) return allProductsCount;
+    const total = sumIndustryProductCounts(industryList);
+    return total > 0 ? `${total}+` : "";
+  })();
 
   // ---- dropdown visibility state ---------------------------------------
   // Track focus within the search row so the dropdown can hide when the user
@@ -389,14 +455,52 @@ function BrowseByCategoryV2({
             </div>
           ) : (
             <>
+              {/* "All Products" pill renders FIRST so it acts as the leading
+                  / default state (matches the 2026-05-04 product request).
+                  Uses the shared `pillClasses` helper so it's pixel-identical
+                  to the industry pills next to it. */}
+              {showAllProductsPill && industryList.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => onAllProductsSelect?.()}
+                  aria-pressed={!anyActive}
+                  className={pillClasses(!anyActive)}
+                >
+                  <span className="text-[13px] font-medium whitespace-nowrap">
+                    All Products
+                  </span>
+                  {derivedAllCount ? (
+                    <>
+                      <span
+                        aria-hidden
+                        className={
+                          !anyActive ? "text-white/60" : "text-purple-1"
+                        }
+                      >
+                        •
+                      </span>
+                      <span
+                        className={`${!anyActive ? "text-white/85" : "text-gray-6"} text-xs`}
+                      >
+                        {/* Round to nearest 5 for visual smoothing — see
+                            roundCountToNearestFive doc above. */}
+                        {roundCountToNearestFive(derivedAllCount)}
+                      </span>
+                    </>
+                  ) : null}
+                </button>
+              ) : null}
+
               {industryList.map(
                 ({ id, name, productCount, icon, alt, isActive }) => {
                   // The API helper formats counts as "120+ products". Strip
                   // the trailing "products" so the pill matches the Figma
-                  // ("Agriculture • 120+"), but keep the "+" suffix.
-                  const count = (productCount ?? "")
+                  // ("Agriculture • 120+"), keep the "+" suffix, then round
+                  // the numeric part to the nearest 5 (e.g. 232+ → 230+).
+                  const stripped = (productCount ?? "")
                     .replace(/\s*products?\s*/i, "")
                     .trim();
+                  const count = roundCountToNearestFive(stripped);
 
                   return (
                     <button
@@ -404,11 +508,7 @@ function BrowseByCategoryV2({
                       key={id ?? name}
                       onClick={() => onIndustrySelect(id, name, !isActive)}
                       aria-pressed={!!isActive}
-                      className={`inline-flex items-center gap-2 rounded-[10px] border-2 px-4 py-2 transition ${
-                        isActive
-                          ? "bg-purple-1 border-purple-1 text-white"
-                          : "bg-white border-gray-4 text-black-1 hover:border-purple-1"
-                      }`}
+                      className={pillClasses(!!isActive)}
                     >
                       {/* Icon thumbnail (off by default — figma uses text-only pills) */}
                       {showIndustryIcons && typeof icon === "string" ? (
@@ -446,37 +546,6 @@ function BrowseByCategoryV2({
                   );
                 },
               )}
-
-              {/* Trailing "All Products" pill — active when nothing else is. */}
-              {showAllProductsPill && industryList.length > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => onAllProductsSelect?.()}
-                  aria-pressed={!anyActive}
-                  className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 transition ${
-                    !anyActive
-                      ? "bg-purple-1 border-purple-1 text-white"
-                      : "bg-white border-gray-4 text-black-1 hover:border-purple-1"
-                  }`}
-                >
-                  <span className="text-sm font-medium">All Products</span>
-                  {allProductsCount ? (
-                    <>
-                      <span
-                        aria-hidden
-                        className={
-                          !anyActive ? "text-white/70" : "text-purple-1"
-                        }
-                      >
-                        •
-                      </span>
-                      <span className="text-xs font-medium">
-                        {allProductsCount}
-                      </span>
-                    </>
-                  ) : null}
-                </button>
-              ) : null}
             </>
           )}
         </div>
