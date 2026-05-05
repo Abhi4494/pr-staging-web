@@ -10,7 +10,18 @@ import axios from "axios";
 
 const message = "Error Fetching Required Data!!! Please Try Again.";
 
-export async function loadIndustries() {
+// Discriminator for which count field the caller wants surfaced on the
+// industry tile / pill. The /industries endpoint returns three parallel
+// counts per category — one per product-line surface — and the caller
+// picks the one that matches the page they are rendering:
+//   - "pcr" → industrial products (default; preserves legacy callers)
+//   - "mrr" → MCR market research reports
+//   - "pt"  → price-trend products
+// Keeping this internal (not exported) on purpose: callers pass the
+// string literal directly and TS narrows it through the union below.
+type IndustryCountKind = "pcr" | "mrr" | "pt";
+
+export async function loadIndustries(kind: IndustryCountKind = "pcr") {
   const INDUSTRIES = [
     {
       id: 1,
@@ -91,24 +102,57 @@ export async function loadIndustries() {
   if (resp && resp.statusCode !== 200) {
     return [];
   }
+
+  console.log("Industries API Response: ", resp,"industries api response");
+
   const range = INDUSTRIES.length - 1;
   const industryData = resp.data.map(
     (
       d: {
-        CategoryId: number;
+        // The new endpoint returns CategoryId as a string ("3"), even
+        // though the legacy contract typed it as number. Widening the
+        // union keeps both shapes valid; downstream callers already
+        // wrap with Number(industry.id) where they need a numeric id.
+        CategoryId: string | number;
         CategoryName: string;
-        productCount: number;
-        CategoryIcon: string;
         Url: string;
+        CategoryIcon: string;
+        // Three parallel count buckets returned in every category:
+        //   productCount           → PCR (industrial products)
+        //   PricetrendproductCount → Price Trend coverage
+        //   mrrReportCount         → MCR reports
+        // We pick exactly one based on the `kind` arg below.
+        productCount: number;
+        PricetrendproductCount: number;
+        mrrReportCount: number;
+        // CategoryImage / ShortDescription are also returned by the API
+        // but currently unused on these listing surfaces — kept here
+        // commented for future reference so we don't have to rediscover
+        // the response shape.
+        // CategoryImage?: string;
+        // ShortDescription?: string;
       },
       // i: number
     ) => {
       const defaultIcon = INDUSTRIES[randInt(0, range)].icon;
 
+      // Resolve the count source per the requested kind. Default branch
+      // ("pcr") preserves legacy behavior for callers that don't pass an
+      // arg (industrial-products-*, news-article-listings).
+      // The `?? 0` guard keeps the rendered "X+ products" sane in case
+      // the API ever returns null/undefined for a bucket.
+      const rawCount =
+        kind === "mrr"
+          ? d.mrrReportCount
+          : kind === "pt"
+            ? d.PricetrendproductCount
+            : d.productCount;
+
       return {
         id: d.CategoryId,
         name: d.CategoryName,
-        productCount: `${d.productCount}+ products`,
+        // productCount: `${d.productCount}+ products`,
+        productCount: `${rawCount ?? 0}+ products`,
         // icon: `/industrial-products-covered/${d.Url}.webp`,
         icon: d.CategoryIcon ? d.CategoryIcon : defaultIcon,
         alt: "No Image Avaialble",

@@ -194,7 +194,10 @@ function MCRReports() {
 
   useEffect(() => {
     if (IS_ENV_LOCAL) {
-      loadIndustries().then((res) => setIndustryList(res));
+      // "mrr" — this page lists MCR market research reports, so the count
+      // shown on each industry tile must come from mrrReportCount, not
+      // the PCR product count or price-trend count.
+      loadIndustries("mrr").then((res) => setIndustryList(res));
     } else {
       setIndustryList(INDUSTRIES);
       setActiveIndustry(INDUSTRIES.find((i) => i.isActive)?.id || null);

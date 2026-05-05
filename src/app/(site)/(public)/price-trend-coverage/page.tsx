@@ -104,7 +104,9 @@ function PriceTrendCoverage() {
 
   useEffect(() => {
     setIsIndustryLoading(true);
-    loadIndustries().then((res) => {
+    // "pt" — surface PricetrendproductCount on the industry pills, since
+    // this page lists price-trend products specifically (not PCR products).
+    loadIndustries("pt").then((res) => {
       if (res.length === 0) {
         setDisplayIndustry("hide");
       } else {
