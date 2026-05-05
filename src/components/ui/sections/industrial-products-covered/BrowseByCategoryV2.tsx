@@ -543,7 +543,20 @@ function BrowseByCategoryV2({
                           alt={alt ?? name ?? "industry"}
                         />
                       ) : null}
-                      <span className="text-[13px] font-medium whitespace-nowrap">
+                      {/* Was unconditional `whitespace-nowrap` — gated to `md:`
+                          on 2026-05-05 after a 320px-viewport bug report. Long
+                          industry labels like "Operating Costs, Logistics and
+                          Utilities" rendered on one line are wider than the
+                          smallest mobile viewport, which pushes
+                          `document.scrollWidth` past viewport and crops every
+                          section below the pill row on the right. Allowing the
+                          label to wrap below `md` keeps the pill bounded on
+                          320px while preserving the original single-line look
+                          from md+ upward where there's room. The pill row
+                          already uses `flex-wrap` + `min-h-[80px]` on the
+                          parent, so a multi-line label inside one pill is a
+                          CLS-safe layout (no shift on load). */}
+                      <span className="text-[13px] font-medium sm:whitespace-nowrap">
                         {name}
                       </span>
                       {count ? (
