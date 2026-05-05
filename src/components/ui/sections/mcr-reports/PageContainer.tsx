@@ -239,6 +239,16 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
           isSearchResultsLoading={loading}
           searchMinChars={SEARCH_MIN_CHARS}
           description="Explore plant project reports across multiple sectors, each offering structured process insights, cost breakdowns, and full project economics."
+          // BrowseByCategoryV2's defaults are written for product listings
+          // ("No products matched…", "Can't find your product?"). MCR is a
+          // reports listing, so override every "product"-flavoured string
+          // to keep the surface's copy consistent end-to-end (review 2026-05-05).
+          noResultsText="No reports matched your search."
+          contactPrefix="Can't find your report?"
+          // Trailing pill on this surface lists "reports", not "products" —
+          // override the BrowseByCategoryV2 default so the copy matches the
+          // listing's content type (figma + product copy review 2026-05-05).
+          allProductsLabel="All Reports"
           onAllProductsSelect={() => {
             // Clear any active industry — same shape `handleIndustryFilter`
             // expects when the user toggles the active pill off.
