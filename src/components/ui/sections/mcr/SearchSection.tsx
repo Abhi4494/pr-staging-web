@@ -65,7 +65,7 @@ function SearchSection() {
             className="w-full md:w-8/12 lg:w-9/12 xl:w-10/12"
           >
             <Search
-              placeHolder={"Search for Products"}
+              placeHolder={"Search for Reports"}
               searchTerm={searchTerm} // This should be managed by a state in the parent component
               handleChange={(value) => setSearchTerm(value)} // Replace with actual handler
               containerClassName="bg-white border border-purple-1 focus-within:outline outline-purple-1 relative z-12"
