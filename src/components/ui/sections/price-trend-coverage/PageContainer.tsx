@@ -1,8 +1,13 @@
 "use client";
 
+// Legacy filter (kept for `Industry` type + commented JSX revert path).
 import BrowseIndustry, {
   Industry,
 } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
+// New combined search + industry-filter component (figma 2026-05-04).
+import BrowseByCategoryV2 from "@/components/ui/sections/industrial-products-covered/BrowseByCategoryV2";
+// Legacy dark-purple SearchSection — JSX usage commented below; import kept
+// so reverting is a one-line uncomment.
 import SearchSection from "@/components/ui/sections/price-trend-coverage/SearchSection";
 import PriceTrendCoverageBanner from "@/components/ui/sections/price-trend-coverage/Banner";
 import Coverage from "@/components/ui/sections/price-trend-coverage/Coverage";
@@ -17,6 +22,9 @@ import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import { handleScrollIntoView } from "@/utils/helpers";
 import { useSearchParams } from "next/navigation";
 import { StaticPageData } from "@/interfaces";
+// Mirrors the auth-aware URL the ProductList below uses (logged-in users go
+// to the dashboard, anonymous visitors go to the public price-trends page).
+import useAuth from "@/hooks/useAuth";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -26,6 +34,17 @@ const INDUSTRY_BG: CSSProperties = {
 };
 
 const DEFAULT_PAGE_SIZE = 100;
+// Min-chars threshold for the autocomplete dropdown + API call gate. Mirrors
+// the value passed to BrowseByCategoryV2 so helper text and fetch behaviour
+// stay in sync.
+const SEARCH_MIN_CHARS = 3;
+
+// Intentional no-op references: keep legacy imports/constants addressable so
+// the commented-out JSX above can be re-enabled with a one-line revert.
+void BrowseIndustry;
+void SearchSection;
+void INDUSTRY_BG;
+void CustomLoader;
 
 export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   const defaultH1Text = "Price Trend Coverage";
@@ -33,6 +52,12 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
 
   const searchParams = useSearchParams();
   const categoryId = searchParams.get("cat");
+  // Read login state at the page level so the autocomplete dropdown links
+  // line up exactly with whatever the ProductList below renders. (Auth
+  // returns false on first render, then settles to the real value once the
+  // /api/auth check resolves — same as ProductList itself, so the two stay
+  // consistent.)
+  const isUserLoggedIn = useAuth();
 
   const [searchTerm, setSearchTerm] = useState("");
   const [industryList, setIndustryList] = useState<Industry[]>([]);
@@ -163,6 +188,12 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   // Fetch products on any filter change (debounced)
   useEffect(() => {
     if (isIndustryLoading) return;
+    // 3-char threshold gate: skip the API call while the user has typed
+    // 1 or 2 characters. Empty string still goes through (no filter); industry
+    // and pagination changes also go through regardless of search length.
+    if (searchTerm.length > 0 && searchTerm.trim().length < SEARCH_MIN_CHARS) {
+      return;
+    }
     fetchPriceTrendProducts(page, pageSize, activeIndustry, searchTerm);
   }, [
     activeIndustry,
@@ -177,7 +208,7 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   useEffect(() => {
     if (isIndustryLoading) return;
     handleScrollIntoView(productListRef, "start", "smooth", "start");
-  }, [activeIndustry, page, pageSize ,isIndustryLoading]);
+  }, [activeIndustry, page, pageSize, isIndustryLoading]);
 
   return (
     <>
@@ -187,7 +218,9 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
           breadCrumb={breadCrumb || defaultBreadCrumb}
         />
         <Coverage />
-        {!isIndustryLoading
+        {/* OLD: BrowseIndustry filter w/ INDUSTRY_BG gradient — replaced by
+            BrowseByCategoryV2 (figma 2026-05-04). Kept commented for revert. */}
+        {/* {!isIndustryLoading
           ? displayIndustry === "show" && (
               <BrowseIndustry
                 style={INDUSTRY_BG}
@@ -203,8 +236,48 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
               >
                 <CustomLoader />
               </div>
-            )}
-        <SearchSection searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+            )} */}
+        {/* OLD: dedicated dark-purple SearchSection — superseded by the
+            search row inside BrowseByCategoryV2. Kept commented for revert. */}
+        {/* <SearchSection searchTerm={searchTerm} setSearchTerm={setSearchTerm} /> */}
+
+        {/* NEW: combined search + industry filter (figma 2026-05-04). */}
+        {displayIndustry === "show" ? (
+          <BrowseByCategoryV2
+            industryList={industryList}
+            onIndustrySelect={handleIndustryFilter}
+            isIndustryLoading={isIndustryLoading}
+            searchTerm={searchTerm}
+            searchPlaceholder="Search by product name (e.g. Acetone, Benzene, Toluene…)"
+            onSearchChange={(value) => {
+              setLoading(true);
+              setSearchTerm(value);
+            }}
+            onSearchSubmit={() =>
+              handleScrollIntoView(productListRef, "start", "smooth", "start")
+            }
+            // Inline autocomplete dropdown — feeds the same `productList` the
+            // grid below renders. Link template mirrors `ProductList.tsx`
+            // exactly: logged-in users get routed into the dashboard, anon
+            // visitors get the public `/resource-center/...-price-trends`
+            // page. Keeping the two URL constructions in lockstep avoids the
+            // dropdown deep-linking somewhere different from a card click.
+            searchResults={productList.map((p) => ({
+              id: p.id,
+              name: p.name,
+              link: isUserLoggedIn
+                ? `price-trend-dashboard${p.link}`
+                : `/resource-center${p.link}-price-trends`,
+            }))}
+            isSearchResultsLoading={loading}
+            searchMinChars={SEARCH_MIN_CHARS}
+            description="Explore all industries we track and access price trends and market insights for thousands of products."
+            onAllProductsSelect={() => {
+              const active = industryList.find((i) => i.isActive);
+              if (active) handleIndustryFilter(active.id, active.name, false);
+            }}
+          />
+        ) : null}
         <div ref={productListRef}>
           <ProductList productList={productList} isLoading={loading} />
         </div>

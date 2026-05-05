@@ -53,30 +53,28 @@ export default async function SiteLayout({
         />
 
         {/* =============================================
-            IMAGE PRELOADS: LCP banner + logo.
-            HomePageBanner is a client component so Next.js Image
-            priority= can't inject this at SSR time — must be manual.
-            NOTE: This preload is homepage-specific. Non-public surfaces
-            still receive it (cheap — preload is async, browser drops it
-            if not used). If it ever becomes a problem, move to (public).
-            ============================================= */}
-        <link
-          rel="preload"
-          as="image"
-          href="/_next/image?url=%2Fhomepage-banner.webp&w=828&q=75"
-          imageSrcSet="/_next/image?url=%2Fhomepage-banner.webp&w=640&q=75 640w, /_next/image?url=%2Fhomepage-banner.webp&w=828&q=75 828w, /_next/image?url=%2Fhomepage-banner.webp&w=1200&q=75 1200w, /_next/image?url=%2Fhomepage-banner.webp&w=1920&q=75 1920w"
-          imageSizes="100vw"
-          fetchPriority="high"
-        />
+            IMAGE PRELOADS — moved out of the site shell 2026-05-04.
 
-        {/* Logo preload (PR_Header LCP candidate on most public routes) */}
-        <link
-          rel="preload"
-          as="image"
-          href="/pr_claight_logo.webp"
-          type="image/webp"
-          fetchPriority="high"
-        />
+            Both preloads below used to live here. Removed:
+
+            (a) homepage-banner.webp preload — was ALSO firing on every
+                non-homepage public route (resource-center/[slug], reports,
+                etc.), bloating their <head> with a full responsive srcset
+                they never used. The "browser drops unused preloads" defense
+                is true but they still cost head bytes + parser cycles +
+                competed with each route's actual LCP for priority. Moved
+                to the homepage page.tsx so it only fires where the banner
+                is actually rendered.
+
+            (b) pr_claight_logo.webp preload — was a duplicate. PR_Header's
+                <Image priority={true}> already emits a preload at SSR for
+                the same asset. Two preloads for one resource just bloated
+                the head. Removed the manual one; PR_Header keeps owning it.
+
+            If a non-homepage route ever needs a manual preload (e.g. a
+            client-component LCP image where Next.js can't inject one at
+            SSR), put it in that route's page.tsx, NOT here.
+            ============================================= */}
 
         {/* =============================================
             PRECONNECTS: Reduce DNS/TLS overhead.

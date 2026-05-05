@@ -22,7 +22,10 @@ const IndusGint = ({ headingText = "Looking for a Tailored Solution? Contact Us"
                         alt="Schedule Demo"
                         fill
                         className="object-cover rounded-xl"
-                        priority
+                        // `priority` removed 2026-05-04 (follow-up sweep —
+                        // first sweep missed this industries-page copy).
+                        // Below-fold CTA section, not the LCP.
+                        // priority
                     />
 
           {/* <div className="absolute bottom-0 w-full p-3 md:p-4">

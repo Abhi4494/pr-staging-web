@@ -17,7 +17,11 @@ const ScheduleaDemo = ({ maxWidthClass = "max-w-6xl" }) => {
             alt="Schedule Demo"
             fill
             className="object-cover rounded-xl"
-            priority
+            // `priority` removed 2026-05-04 — Schedule-A-Demo card is below
+            // the fold on every route that renders it (price-trends, resource-
+            // center/[slug], etc.). The preload it generated competed with the
+            // real LCP resource for bandwidth.
+            // priority
           />
 
           <div className="absolute bottom-0 w-full p-3 md:p-4">

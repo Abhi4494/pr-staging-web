@@ -164,6 +164,20 @@ export default async function Home() {
   return (
     <>
       <JsonLdHead data={{ "@context": "https://schema.org", ...organizationSchema }} />
+      {/* Manual preload for the homepage banner (LCP candidate). Lives here
+          rather than in (site)/layout.tsx so it ONLY fires on the homepage.
+          HomePageBanner is a client component so Next.js can't auto-inject
+          a preload from its <Image priority> at SSR — must be done by hand.
+          Moved here 2026-05-04 to stop leaking onto every other public route
+          (resource-center/[slug], reports, etc.). */}
+      <link
+        rel="preload"
+        as="image"
+        href="/_next/image?url=%2Fhomepage-banner.webp&w=828&q=75"
+        imageSrcSet="/_next/image?url=%2Fhomepage-banner.webp&w=640&q=75 640w, /_next/image?url=%2Fhomepage-banner.webp&w=828&q=75 828w, /_next/image?url=%2Fhomepage-banner.webp&w=1200&q=75 1200w, /_next/image?url=%2Fhomepage-banner.webp&w=1920&q=75 1920w"
+        imageSizes="100vw"
+        fetchPriority="high"
+      />
       {/* Above-the-fold - render immediately */}
       <HomePageBanner />
       <CommodityDashboard

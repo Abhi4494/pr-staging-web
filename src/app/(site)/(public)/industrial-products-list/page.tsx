@@ -1,16 +1,22 @@
 "use client";
 
 import BannerSection from "@/components/ui/sections/industrial-products-list/BannerSection";
+// Legacy sticky search component — JSX usage commented below in favour of
+// the search row baked into BrowseByCategoryV2. Import kept for revert path.
 import SearchProductSection from "@/components/ui/sections/industrial-products-list/StickySearchSection";
 import ProductListSection from "@/components/ui/sections/industrial-products-list/ProductListSection";
+// New combined search + industry-filter component (figma 2026-05-04).
+import BrowseByCategoryV2 from "@/components/ui/sections/industrial-products-covered/BrowseByCategoryV2";
+import type { Industry } from "@/components/ui/sections/industrial-products-covered/BrowseIndustry";
 import { useDebounce } from "@/hooks/useDebounce";
-import Link from "next/link";
+// import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 // import { fetchProducts } from "@/lib/pcr/api";
 // import { fetchPostProducts } from "@/lib/common/api";
 import { useInView } from "react-intersection-observer";
-import { loadPostProducts } from "@/utils/api.helpers";
+import { loadIndustries, loadPostProducts } from "@/utils/api.helpers";
 import { useStaticPageData } from "@/hooks/useStaticPageData";
+import { handleScrollIntoView } from "@/utils/helpers";
 
 type Product = {
   id: number;
@@ -22,14 +28,32 @@ function IndustrialProductsList() {
   const [searchItem, setSearchItem] = useState("");
   const [displayProducts, setDisplayProducts] = useState<Product[]>([]);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [applyShadow, setApplyShadow] = useState(false);
+  // Dead code paired with the commented-out <SearchProductSection> below —
+  // the sticky-shadow mechanism (applyShadow + topRef/belowRef + scroll
+  // useEffect) drove the legacy sticky search bar's drop-shadow on scroll.
+  // Commented out (not deleted) so a one-line revert restores the feature.
+  // const [applyShadow, setApplyShadow] = useState(false);
   const [isloading, setIsloading] = useState(true);
   const [hasMoreProducts, setHasMoreProducts] = useState(true);
   const [page, setPage] = useState(1);
+  // Industries are new on this page (added 2026-05-04 alongside BrowseByCategoryV2).
+  // `activeIndustry` is the currently selected category id, or null for "All".
+  const [industryList, setIndustryList] = useState<Industry[]>([]);
+  const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
+  const [isIndustryLoading, setIsIndustryLoading] = useState(true);
   // const [lastPage, setLastPage] = useState(1);
   // const [pageSize, setPageSize] = useState(1000);
-  const belowRef = useRef<HTMLDivElement>(null);
-  const topRef = useRef<HTMLDivElement>(null);
+  // Dead refs paired with the commented-out <SearchProductSection> + scroll
+  // handler effect — they fed `getBoundingClientRect()` into the sticky
+  // shadow toggle. Commented out (not deleted) for one-line revert.
+  // const belowRef = useRef<HTMLDivElement>(null);
+  // const topRef = useRef<HTMLDivElement>(null);
+  // Scroll target for the "Search" button — lands the user just above the
+  // product grid so they immediately see the filtered list.
+  const productListRef = useRef<HTMLDivElement>(null);
+  // Min-chars threshold for the autocomplete dropdown + API call gate.
+  // Mirrors the value passed to BrowseByCategoryV2 so both stay in sync.
+  const SEARCH_MIN_CHARS = 3;
 
   const loadMoreProductsRef = useRef(false); // guard for “load more”
   // const abortRef = useRef<AbortController | null>(null);
@@ -53,7 +77,9 @@ function IndustrialProductsList() {
     };
     const apiBody = {
       product_type: "PCR",
-      category_id: "",
+      // Active industry id (or "" for "All Products"). Wired in 2026-05-04
+      // when the new BrowseByCategoryV2 introduced industry filtering here.
+      category_id: activeIndustry ?? "",
       search_text: searchItem,
     };
     const resp = await loadPostProducts(apiParams, apiBody);
@@ -91,7 +117,9 @@ function IndustrialProductsList() {
     };
     const apiBody = {
       product_type: "PCR",
-      category_id: "",
+      // Carry the active industry through paginated "load more" too, so
+      // infinite scroll respects the current filter.
+      category_id: activeIndustry ?? "",
       search_text: searchItem,
     };
     const resp = await loadPostProducts(apiParams, apiBody);
@@ -120,26 +148,38 @@ function IndustrialProductsList() {
     else setPage((prev) => prev + 1);
   }
 
+  // Dead code paired with the commented-out <SearchProductSection> below.
+  // This effect computed a "stuck" boolean (applyShadow) used to apply a
+  // drop-shadow on the legacy sticky search bar once the band above scrolled
+  // out of view. With the sticky search removed, none of these refs/state
+  // are read anywhere. Kept commented for one-line revert.
+  // useEffect(() => {
+  //   function handleScroll() {
+  //     const topRect = topRef.current?.getBoundingClientRect();
+  //     const belowRect = belowRef.current?.getBoundingClientRect();
+  //
+  //     if (!topRect || !belowRect) return;
+  //
+  //     const isBelowFullyAbove = belowRect.bottom <= topRect.bottom;
+  //     setApplyShadow(isBelowFullyAbove);
+  //   }
+  //
+  //   window.addEventListener("scroll", handleScroll);
+  //   handleScroll(); // Call once to set initial state
+  //
+  //   return () => {
+  //     window.removeEventListener("scroll", handleScroll);
+  //   };
+  // }, []);
+
   useEffect(() => {
-    function handleScroll() {
-      const topRect = topRef.current?.getBoundingClientRect();
-      const belowRect = belowRef.current?.getBoundingClientRect();
-
-      if (!topRect || !belowRect) return;
-
-      const isBelowFullyAbove = belowRect.bottom <= topRect.bottom;
-      setApplyShadow(isBelowFullyAbove);
+    // 3-char threshold gate: skip the API call while the user has typed
+    // 1 or 2 characters. Empty string still goes through (means "no filter,
+    // show everything"); industry filter changes also go through regardless
+    // of search length.
+    if (searchItem.length > 0 && searchItem.trim().length < SEARCH_MIN_CHARS) {
+      return;
     }
-
-    window.addEventListener("scroll", handleScroll);
-    handleScroll(); // Call once to set initial state
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  useEffect(() => {
     debouncedProductsList();
     // const isLocal = process.env.NEXT_PUBLIC_ENV === "development";
     // if (isLocal) {
@@ -149,7 +189,33 @@ function IndustrialProductsList() {
     //   setDisplayProducts(Products);
     //   setIsloading(false);
     // }
-  }, [searchItem]);
+  }, [searchItem, activeIndustry]);
+
+  // Load industry pills once on mount (added 2026-05-04 alongside
+  // BrowseByCategoryV2). Uses the same loader the other listing pages call.
+  useEffect(() => {
+    setIsIndustryLoading(true);
+    loadIndustries()
+      .then((res) => {
+        setIndustryList(res ?? []);
+        setIsIndustryLoading(false);
+      })
+      .catch(() => {
+        setIndustryList([]);
+        setIsIndustryLoading(false);
+      });
+  }, []);
+
+  // Industry pill click — flip active state on the matched id, clear others.
+  function handleIndustryFilter(id: number, _name: string, isActive: boolean) {
+    setIndustryList((prev) =>
+      prev.map((industry) => ({
+        ...industry,
+        isActive: industry.id === id ? isActive : false,
+      })),
+    );
+    setActiveIndustry(isActive ? id : null);
+  }
 
   useEffect(() => {
     // const isLocal = process.env.NEXT_PUBLIC_ENV === "development";
@@ -180,14 +246,58 @@ function IndustrialProductsList() {
   return (
     <div className="bg-gray-1 space-y-[20px] mb-[50px]">
       <BannerSection h1Text={h1Text} breadCrumb={breadCrumb} />
-      <SearchProductSection
+      {/* OLD: sticky search bar with shadow-on-scroll. Superseded by the
+          search row inside BrowseByCategoryV2 (figma 2026-05-04). The
+          shadow-on-scroll mechanism (topRef/belowRef/applyShadow) is no
+          longer driven by anything visible — kept in state for revert. */}
+      {/* <SearchProductSection
         searchItem={searchItem}
         setSearchItem={setSearchItem}
         // debouncedSearchResults={debouncedSearchResults}
         applyShadow={applyShadow}
         topRef={topRef}
+      /> */}
+
+      {/* NEW: combined search + industry filter (figma 2026-05-04). */}
+      <BrowseByCategoryV2
+        className="py-6 mb-0"
+        industryList={industryList}
+        onIndustrySelect={handleIndustryFilter}
+        isIndustryLoading={isIndustryLoading}
+        searchTerm={searchItem}
+        onSearchChange={(value) => setSearchItem(value)}
+        searchPlaceholder="Search for production cost reports (e.g. Polyethylene, Methanol, Caustic Soda…)"
+        // "Search" button → scroll user down to the (already-filtered)
+        // product grid. The list re-fetches reactively as searchItem changes;
+        // submit just acts as a "go to results" affordance, matching the
+        // user's stated UX ("either access in search bar or click search btn
+        // to go down the list").
+        onSearchSubmit={() =>
+          handleScrollIntoView(productListRef, "start", "smooth", "start")
+        }
+        // Inline autocomplete: shows the same filtered products so the user
+        // can jump straight to a detail page without scrolling. Loading state
+        // mirrors the page's `isloading` so users see a spinner while the
+        // debounced fetch is in flight.
+        // Link template MUST mirror what ProductListSection renders below
+        // (see `industrial-products-list/ProductListSection.tsx` — it uses
+        // `/production-cost-report-store${link}`). The API returns `link`
+        // already prefixed with "/", so simple concat keeps it as one slash.
+        searchResults={displayProducts.map((p) => ({
+          id: p.id,
+          name: p.name,
+          link: `/production-cost-report-store${p.link}`,
+        }))}
+        isSearchResultsLoading={isloading}
+        searchMinChars={SEARCH_MIN_CHARS}
+        onAllProductsSelect={() => {
+          // "All Products" pill — clear any active industry filter.
+          const active = industryList.find((i) => i.isActive);
+          if (active) handleIndustryFilter(active.id, active.name, false);
+        }}
       />
-      <div
+
+      {/* <div
         ref={belowRef}
         className={`stn-pad-x bg-white pb-4 ${
           !applyShadow && "shadow-[1px_2px_8px_0px_rgba(218,218,218,0.25)]"
@@ -201,16 +311,26 @@ function IndustrialProductsList() {
             Contact Us
           </Link>
         </p>
+      </div> */}
+      {/* Wrap the product list in a ref'd div so the "Search" button (which
+          calls onSearchSubmit) can smooth-scroll the user down to the grid.
+          The intersection-observer ref stays on ProductListSection itself. */}
+      <div ref={productListRef}>
+        <ProductListSection
+          ref={ref}
+          productList={displayProducts}
+          isLoading={isloading}
+          hasMoreProducts={hasMoreProducts}
+        />
       </div>
-      <ProductListSection
-        ref={ref}
-        productList={displayProducts}
-        isLoading={isloading}
-        hasMoreProducts={hasMoreProducts}
-      />
     </div>
   );
 }
+
+// Intentional no-op reference: the legacy `SearchProductSection` import is
+// retained so the commented-out JSX above can be re-enabled with a one-line
+// revert. Without this, TS would flag the import as unused.
+void SearchProductSection;
 
 export default IndustrialProductsList;
 
