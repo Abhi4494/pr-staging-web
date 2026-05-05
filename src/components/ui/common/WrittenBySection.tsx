@@ -56,6 +56,17 @@ interface WrittenBySectionProps {
    * MCR banner) layer on positional classes like `max-[1481px]:pt-10`.
    */
   className?: string;
+
+  /**
+   * Forwarded to <WrittenByStrip /> (single-author path) AND mirrored on
+   * the multi-author pill. When true, flips the avatar/text order to
+   * "text-LEFT, avatar-RIGHT" at lg+ ONLY (sub-lg keeps the default
+   * order). Default false.
+   *
+   * Opted into by the resource-center [slug] banner per Figma; MCR/PCR
+   * banners leave it unset.
+   */
+  reverse?: boolean;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -82,9 +93,12 @@ function joinNames(names: string[]): string {
 /*                                 Component                                  */
 /* -------------------------------------------------------------------------- */
 
-const WrittenBySection = ({ authors, className = "" }: WrittenBySectionProps) => {
+const WrittenBySection = ({ authors, className = "", reverse = false }: WrittenBySectionProps) => {
 
-  // No-op render when there's nothing to show. Banner stays clean.
+  // No-op render when there's nothing to show. Banner stays clean —
+  // this is the contract the resource-center banner relies on so the
+  // yellow CTA can be the only right-column element until the
+  // resource-center authors API is wired.
   if (!authors || authors.length === 0) return null;
 
   // ---- Single-author path: delegate entirely to the existing primitive. ----
@@ -92,6 +106,8 @@ const WrittenBySection = ({ authors, className = "" }: WrittenBySectionProps) =>
   // <WrittenByStrip name="Corey Morris" /> — same dark pill, same avatar
   // size, same fallback to GenericUserIcon when image is empty. Zero
   // visual diff vs the hardcoded version (other than the actual name).
+  // `reverse` is forwarded so the resource-center banner gets its
+  // lg+-only avatar-on-right layout for a single author too.
   if (authors.length === 1) {
     const a = authors[0];
     return (
@@ -103,6 +119,7 @@ const WrittenBySection = ({ authors, className = "" }: WrittenBySectionProps) =>
         image={a.profile_image || undefined}
         name={a.author_name}
         className={className}
+        reverse={reverse}
       />
     );
   }
@@ -112,6 +129,10 @@ const WrittenBySection = ({ authors, className = "" }: WrittenBySectionProps) =>
   // dark text on transparent bg) but drops the avatar column. Padding
   // (`pr-2 py-2`) matches WrittenByStrip's default so the strip sits at
   // the same vertical rhythm inside the banner regardless of count.
+  // `reverse` adds `lg:items-end` so the joined names right-align at lg+
+  // — visually consistent with the single-author flipped layout. Below
+  // lg the names left-align (default), matching the strip's sub-lg
+  // behavior.
   const joined = joinNames(authors.map((a) => a.author_name));
 
   return (
@@ -128,9 +149,11 @@ const WrittenBySection = ({ authors, className = "" }: WrittenBySectionProps) =>
       {/*
         Text block. Mirrors WrittenByStrip's right-hand "Written By" + name
         layout exactly so the multi-author pill reads as the same component
-        family — only the leading avatar is removed.
+        family — only the leading avatar is removed. `lg:items-end` (when
+        reverse is on) right-aligns both lines at lg+, matching the
+        avatar-on-right Figma for the resource-center banner.
       */}
-      <div className="relative flex flex-col leading-tight">
+      <div className={`relative flex flex-col leading-tight ${reverse ? "lg:items-end" : ""}`}>
         <span
           className="text-white font-semibold text-xs capitalize"
           style={{ lineHeight: "9.34px" }}

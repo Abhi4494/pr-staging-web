@@ -25,6 +25,25 @@ interface WrittenByStripProps {
   badge?: string | number;
   /** Optional extra classes for the outer container */
   className?: string;
+  /**
+   * Reverse the visual order so the avatar sits to the RIGHT of the
+   * "Written By / <name>" text block (text-on-left, image-on-right) —
+   * but ONLY at the `lg` breakpoint and above. Below `lg`, the default
+   * avatar-left/text-right layout is preserved (matches Figma's mobile
+   * & tablet spec for the resource-center banner: avatar-left on small
+   * screens, avatar-right on desktop).
+   *
+   * Default false — leaves the original avatar-on-left layout used by
+   * the MCR/PCR banners and every other consumer untouched at every
+   * breakpoint. Opted into by the price-trend product detail banner
+   * per design handoff (2026-05-05).
+   *
+   * Implementation: adds `lg:flex-row-reverse` to the outer pill and
+   * `lg:items-end` (cross-axis right-alignment, lg+ only) to the inner
+   * text column so "Written By" + the name right-align with the avatar's
+   * left edge on desktop, and left-align beside the avatar on mobile.
+   */
+  reverse?: boolean;
 }
 
 /* Generic user icon used when no author image is supplied */
@@ -64,6 +83,7 @@ const WrittenByStrip = ({
   image,
   badge="",
   className = "",
+  reverse = false,
 }: WrittenByStripProps) => {
   return (
     // OLD (preserved per repo rule "never delete old code"):
@@ -77,8 +97,19 @@ const WrittenByStrip = ({
     //   If the diagonal stripe is ever re-enabled, restore `overflow-hidden`
     //   here AND add explicit padding (`pt-1` or similar) to give the
     //   text breathing room above the line-box.
+    //
+    // `reverse` (opt-in, default false) toggles the avatar/text order
+    // via `lg:flex-row-reverse` — applied at lg+ ONLY so below lg the
+    // default avatar-left/text-right order is preserved (matches the
+    // resource-center Figma's mobile/tablet spec). Sits OUTSIDE the
+    // `className || "pr-2 py-2"` ternary so callers passing a custom
+    // className (e.g. the MCR banner's `max-[1481px]:pt-10`) can still
+    // combine it with reverse without losing the responsive flip. Only
+    // one consumer (resource-center [slug] banner) uses reverse today;
+    // every other consumer gets the avatar-on-left layout at every
+    // breakpoint.
     <div
-      className={`relative inline-flex items-center gap-3 rounded-[10px] ${className || "pr-2 py-2"}`}
+      className={`relative inline-flex items-center gap-3 rounded-[10px] ${reverse ? "lg:flex-row-reverse" : ""} ${className || "pr-2 py-2"}`}
     >
 
       {/* ---- Avatar ---- */}
@@ -107,8 +138,14 @@ const WrittenByStrip = ({
         )}
       </div>
 
-      {/* ---- Text ---- */}
-      <div className="relative flex flex-col leading-tight">
+      {/* ---- Text ----
+          When `reverse` is on AT LG+, the text column sits to the LEFT
+          of the avatar; to match the Figma (both lines hugging the
+          avatar's left edge), cross-axis-align the children to the end
+          of the column via `lg:items-end`. Below `lg` the text stays
+          naturally left-aligned beside the avatar (default layout, no
+          alignment override). */}
+      <div className={`relative flex flex-col leading-tight ${reverse ? "lg:items-end" : ""}`}>
         <span
           className="text-white font-semibold text-xs capitalize"
           style={{ lineHeight: "9.34px" }}
