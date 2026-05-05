@@ -156,7 +156,9 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   };
 
   useEffect(() => {
-    loadIndustries().then((res) => setIndustryList(res));
+    // "mrr" — MCR reports surface; pull mrrReportCount per category so the
+    // industry tiles show the report count rather than the PCR product count.
+    loadIndustries("mrr").then((res) => setIndustryList(res));
   }, []);
 
   useEffect(() => {

@@ -139,7 +139,9 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
       const categoryIdNumber = categoryId ? Number(categoryId) : null;
 
       const [industriesRes, productsRes] = await Promise.allSettled([
-        loadIndustries(),
+        // "pt" — count shown next to each industry tile reflects the number
+        // of price-trend products in that category, not the PCR catalog.
+        loadIndustries("pt"),
         loadProducts(
           {
             product_type: "price-trend",
