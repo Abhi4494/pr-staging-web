@@ -12,6 +12,7 @@ import { wrapTagWithContainer } from "@/utils/helpers";
 
 type Props = {
   description?: string | TrustedHTML;
+  top?: string | null;
 };
 
 // const clientLogos = [
@@ -40,8 +41,7 @@ type Props = {
 // ];
 
 // main===com===
-const PriceCarousel = ({ description }: Props) => {
-
+const PriceCarousel = ({ description, top }: Props) => {
   const { clientLogos, testimonials } = usePriceTrendProduct();
 
   const isRightSectionOnDisplay =
@@ -52,7 +52,7 @@ const PriceCarousel = ({ description }: Props) => {
 
   const newDescription = wrapTagWithContainer(
     (!!description ? description : "") as string,
-    "table"
+    "table",
   );
 
   return (
@@ -80,7 +80,7 @@ const PriceCarousel = ({ description }: Props) => {
             isLeftSectionOnDisplay ? "xl:w-3/10 lg:w-4/10" : ""
           }`}
         >
-          <CustomCarouselProduct fullWidth={isLeftSectionOnDisplay} />
+          <CustomCarouselProduct fullWidth={isLeftSectionOnDisplay} top={top} />
         </div>
       )}
     </section>
@@ -91,7 +91,13 @@ export default PriceCarousel;
 // main comp end ===
 
 // ======sub===comp1 ====
-const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
+const CustomCarouselProduct = ({
+  fullWidth,
+  top,
+}: {
+  fullWidth: boolean;
+  top?: string | null;
+}) => {
   const { clientLogos, testimonials } = usePriceTrendProduct();
 
   const style = {
@@ -100,7 +106,15 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   };
 
   return (
-    <div className="main-swiper space-y-8 sticky top-0">
+    // Sticky right column: pins the testimonial/clients card just below
+    // the lg+-pinned banner while the long left-side description scrolls
+    // past it. `top` is taken from the optional prop so callers in other
+    // routes can pass their own offset class (e.g. `top-[180px]`); the
+    // fallback `top-[140px]` is the approximate banner height on the
+    // resource-center detail route at lg+. Sticky has no effect below
+    // lg because the banner isn't pinned there, so a slightly-off value
+    // on small screens is harmless.
+    <div className={`main-swiper space-y-8 sticky ${top || "top-[140px]"}`}>
       {clientLogos && clientLogos.length > 0 && (
         <div
           style={style}
