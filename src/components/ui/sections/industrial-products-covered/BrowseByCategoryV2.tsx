@@ -169,6 +169,18 @@ type Props = {
   // ---- "All Products" trailing pill ---------------------------------------
   showAllProductsPill?: boolean;
   allProductsCount?: string;
+  /**
+   * Label for the trailing pill. Defaults to "All Products" so PCR and
+   * price-trend surfaces can omit the prop. Other surfaces override:
+   *   - MCR reports listing → "All Reports"
+   *   - Resource-center listing pages → caller-defined ("All Articles",
+   *     "All Resources", etc., depending on the listing's content type)
+   * The Figma copy treats this as the single source of truth for the pill —
+   * none of the other strings (description / search placeholder) auto-derive
+   * from it, so callers needing fully-rebranded copy override those props
+   * separately.
+   */
+  allProductsLabel?: string;
   /** Called when the "All Products" pill is clicked (typically clears industry). */
   onAllProductsSelect?: () => void;
 
@@ -205,6 +217,11 @@ function BrowseByCategoryV2({
   contactPrefix = "Can't find your product?",
   showAllProductsPill = true,
   allProductsCount,
+  // Default matches the legacy hardcoded literal that lived inline at the
+  // pill <span> below — keeping the default here means the 3 product /
+  // price-trend surfaces don't need any wiring change to keep their
+  // current copy. Only MCR (and future resource-center) callers override.
+  allProductsLabel = "All Products",
   onAllProductsSelect,
   className,
   containerClassName,
@@ -467,7 +484,12 @@ function BrowseByCategoryV2({
                   className={pillClasses(!anyActive)}
                 >
                   <span className="text-[13px] font-medium whitespace-nowrap">
-                    All Products
+                    {/* Was hardcoded "All Products"; now driven by the
+                        `allProductsLabel` prop (default still "All Products")
+                        so the MCR reports listing renders "All Reports" and
+                        resource-center listings render whatever fits their
+                        content type. */}
+                    {allProductsLabel}
                   </span>
                   {derivedAllCount ? (
                     <>
