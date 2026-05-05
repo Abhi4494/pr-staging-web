@@ -108,9 +108,37 @@ function PriceTrendDetailContainer({
           seoData
         }}
       >
-        <Banner productName={productName ?? ""} heading={heading || ""} seoData={seoData || {}} />
-        <PriceCarousel description={analyticsDescription ?? ""} />
-        <ProcurementBasement />
+        {/*
+          Sticky orchestration on this route (lg+ only):
+
+          - Banner-wrapper pins the banner at top:0 z:10 once the user
+            scrolls past it. `lg:`-gated because below lg the banner is
+            tall enough that pinning it would eat most of the viewport.
+          - PriceCarousel's inner `main-swiper` column is sticky with a
+            default offset of `top-[140px]` (≈ banner height on this
+            route at lg+). PriceCarousel exposes a `top` prop so callers
+            in other routes can override the offset; this route uses the
+            default and doesn't pass `top`.
+          - HistoricalNav has its own `sticky top-0 z-20` on its inner
+            nav strip (see HistoricalNav.tsx) — its higher z-index lets
+            it visually take over the pinned slot when its natural top
+            reaches the viewport.
+          - Outer scope <div> is the common containing block: it gives
+            the sticky wrapper a defined release point at the bottom of
+            ProcurementBasement, just before HistoricalNav.
+
+          `url` (slug-without-`-price-trends`) is threaded into Banner so
+          the "Enquire for Regular Price" CTA can build the
+          /resource-center/{url}-price-trends/pricerequest deep-link
+          without re-deriving the slug from useParams().
+        */}
+        <div>
+          <div className="lg:sticky lg:top-0 lg:z-10 flex flex-col">
+            <Banner productName={productName ?? ""} heading={heading || ""} seoData={seoData || {}} url={url ?? ""} />
+          </div>
+          <PriceCarousel description={analyticsDescription ?? ""} />
+          <ProcurementBasement />
+        </div>
         {/* <SubscriptionBanner /> */}
         <HistoricalNav />
         <SubscriptionPlans url={url ? url : undefined} />
