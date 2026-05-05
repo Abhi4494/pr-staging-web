@@ -1,4 +1,7 @@
-import { SEO, seoLogo, seoUrl } from "@/data/seoConstants";
+// `seoUrl` import temporarily dropped 2026-05-05 — only used inside the
+// now-commented `offers.hasMerchantReturnPolicy` block. Restore alongside
+// the `offers` block when pricing is reinstated.
+import { SEO, seoLogo /*, seoUrl */ } from "@/data/seoConstants";
 
 interface PriceTrendProductSchemaInput {
   name: string;
@@ -25,30 +28,36 @@ export function generatePriceTrendProductSchema(
       name: SEO.ORG_NAME,
     },
     ...(product.category ? { category: product.category } : {}),
-    offers: {
-      "@type": "Offer",
-      // priceSpecification: {
-      //   "@type": "PriceSpecification",
-      //   priceCurrency: "USD",
-      // },
-      price: "999",
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-      url: pageUrl,
-      itemCondition: "https://schema.org/NewCondition",
-      seller: {
-        "@type": "Organization",
-        name: SEO.ORG_NAME,
-        url: SEO.BASE_URL,
-        logo: {
-          "@type": "ImageObject",
-          url: seoLogo(),
-        },
-      },
-      hasMerchantReturnPolicy: {
-        "@type": "MerchantReturnPolicy",
-        url: seoUrl("/return-policy"),
-      },
-    },
+    // `offers` block commented out 2026-05-05 — price was removed per
+    // requirement (may return in future). An Offer without `price` or
+    // `priceSpecification` is invalid for Google Product rich results
+    // and triggers Search Console "missing field 'price'" warnings, so
+    // the entire block is hidden rather than left dangling. Restore the
+    // whole block (and re-add `price`) when pricing is reinstated.
+    // offers: {
+    //   "@type": "Offer",
+    //   // priceSpecification: {
+    //   //   "@type": "PriceSpecification",
+    //   //   priceCurrency: "USD",
+    //   // },
+    //   // price: "999",
+    //   priceCurrency: "USD",
+    //   availability: "https://schema.org/InStock",
+    //   url: pageUrl,
+    //   itemCondition: "https://schema.org/NewCondition",
+    //   seller: {
+    //     "@type": "Organization",
+    //     name: SEO.ORG_NAME,
+    //     url: SEO.BASE_URL,
+    //     logo: {
+    //       "@type": "ImageObject",
+    //       url: seoLogo(),
+    //     },
+    //   },
+    //   hasMerchantReturnPolicy: {
+    //     "@type": "MerchantReturnPolicy",
+    //     url: seoUrl("/return-policy"),
+    //   },
+    // },
   };
 }
