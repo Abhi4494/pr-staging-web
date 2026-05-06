@@ -30,11 +30,28 @@ type SwiperList = {
 
 const DEFAULT_SWIPER_LIST_LENGTH = 12;
 
-export default function UpdateCenter() {
-  const [swiperList, setSwiperList] = React.useState<SwiperList[] | null>(null);
-  const [isLoading, setIsLoading] = React.useState(true);
+// 2026-05-06 — V3-port (homepage SSR/Suspense pass).
+// Optional `initialData` prop lets a server wrapper (ServerSections.tsx)
+// pre-fetch news+blogs and hand the merged swiper list down. When present,
+// the client-side useEffect fetch below is skipped — single source of truth.
+type UpdateCenterProps = {
+  initialData?: SwiperList[] | null;
+};
+
+export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
+  // Initialize state from server data if available, else null.
+  const [swiperList, setSwiperList] = React.useState<SwiperList[] | null>(
+    initialData ?? null,
+  );
+  // Skip the loading state entirely when server already supplied data.
+  const [isLoading, setIsLoading] = React.useState(!initialData);
 
   React.useEffect(() => {
+    // Server-provided data path: skip the client fetch (avoids double-fetch).
+    // `undefined` (prop not passed) means "client should fetch"; `null` from
+    // server (fetch failed) is still a valid "we tried, no data" signal.
+    if (initialData !== undefined) return;
+
     async function loadPosts() {
       setIsLoading(true);
       const newsResponse = await fetchNewsAndArticles();
@@ -47,6 +64,13 @@ export default function UpdateCenter() {
           { length: DEFAULT_SWIPER_LIST_LENGTH },
           (_, i) => i,
         )
+          // 2026-05-06 — Ported guard from V3. Without this, if either
+          // response returns fewer than DEFAULT_SWIPER_LIST_LENGTH items
+          // the .map below throws (cannot read .ArticleID/.BlogID of
+          // undefined). Critical now that the same data path runs server-side
+          // via Suspense — an uncaught throw escalates to the Suspense error
+          // state and blanks the section.
+          .filter((i) => blogsResponse.data[i] && newsResponse.data[i])
           .map((d) => {
             const blogData = blogsResponse.data[d];
             const newsData = newsResponse.data[d];
@@ -80,7 +104,7 @@ export default function UpdateCenter() {
       setIsLoading(false);
     }
     loadPosts();
-  }, []);
+  }, [initialData]);
 
   // Show skeleton while loading
   if (isLoading) {

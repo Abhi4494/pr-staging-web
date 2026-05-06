@@ -24,17 +24,29 @@ export type Testimonial = {
   date: string;
 };
 
+// 2026-05-06 — V3-port (homepage SSR/Suspense pass).
+// `initialTestimonials` lets ServerSections.tsx fetch + map the API
+// response on the server and pass already-shaped data; the client fetch
+// + mapping below is skipped when present.
 type Props = {
   containerClassName?: string;
+  initialTestimonials?: Testimonial[];
 };
 
 export default function TestimonialCarousel({
   containerClassName = "",
+  initialTestimonials,
 }: Props) {
-  const [testimonials, setTestimonials] = React.useState([]);
-  const [isLoading, setIsLoading] = React.useState(true);
+  const [testimonials, setTestimonials] = React.useState<Testimonial[]>(
+    initialTestimonials ?? [],
+  );
+  // No loading state when the server already delivered data.
+  const [isLoading, setIsLoading] = React.useState(!initialTestimonials);
 
   React.useEffect(() => {
+    // Skip client fetch when server hand-off already happened.
+    if (initialTestimonials !== undefined) return;
+
     setIsLoading(true);
     fetchTestimonials()
       .then((res) => {
@@ -61,7 +73,7 @@ export default function TestimonialCarousel({
         setTestimonials([]);
         setIsLoading(false);
       });
-  }, []);
+  }, [initialTestimonials]);
 
   // Show skeleton while loading
   if (isLoading) {
