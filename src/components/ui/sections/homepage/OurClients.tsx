@@ -11,13 +11,28 @@ import { fetchClientLogos } from "@/lib/common/api";
 import { ClientLogos } from "../pcr/OurClientsPcr";
 import OurClientsSkeleton from "./skeletons/OurClientsSkeleton";
 
-function OurClients() {
+// 2026-05-06 — V3-port (homepage SSR/Suspense pass).
+// Optional `initialLogos` lets ServerSections.tsx pre-fetch the client
+// logo list on the server and pass them down — when supplied the
+// useEffect fetch below short-circuits.
+type OurClientsProps = {
+  initialLogos?: ClientLogos[];
+};
+
+function OurClients({ initialLogos }: OurClientsProps = {}) {
   const swiperRef = useRef<SwiperType | null>(null);
 
-  const [clientLogos, setClientLogos] = React.useState<ClientLogos[]>([]);
-  const [isLoading, setIsLoading] = React.useState(true);
+  const [clientLogos, setClientLogos] = React.useState<ClientLogos[]>(
+    initialLogos ?? [],
+  );
+  // No loading flicker when the server already supplied logos.
+  const [isLoading, setIsLoading] = React.useState(!initialLogos);
 
   React.useEffect(() => {
+    // Skip client-side fetch when server already provided data — single
+    // source of truth, prevents double-fetch + brief skeleton flash.
+    if (initialLogos !== undefined) return;
+
     async function loadClientsLogos() {
       setIsLoading(true);
       const response = await fetchClientLogos();
@@ -30,7 +45,7 @@ function OurClients() {
     }
 
     loadClientsLogos();
-  }, []);
+  }, [initialLogos]);
 
   // Show skeleton while loading
   if (isLoading) {

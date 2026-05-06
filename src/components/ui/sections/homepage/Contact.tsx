@@ -8,9 +8,20 @@ import ContactForm from "./ContactForm";
 import { useInView } from "react-intersection-observer";
 import { round } from "@/utils/helpers";
 
-const ContactSection: React.FC = () => {
+// 2026-05-06 — V3-port (homepage SSR/Suspense pass).
+// `initialCounterValues` lets ServerSections.tsx pre-fetch the counter
+// numbers (Reports / Countries / Customers / Subscribers) on the server
+// and pass them down. Counter animations still trigger via `inView` on
+// the client — only the *data fetch* moves server-side.
+type ContactSectionProps = {
+  initialCounterValues?: API_COUNTER_TYPE | null;
+};
+
+const ContactSection: React.FC<ContactSectionProps> = ({
+  initialCounterValues,
+}) => {
   const [counterValues, setCounterValues] =
-    React.useState<API_COUNTER_TYPE | null>(null);
+    React.useState<API_COUNTER_TYPE | null>(initialCounterValues ?? null);
 
   const { ref, inView } = useInView({
     triggerOnce: true, // run only the first time it comes into view
@@ -18,13 +29,18 @@ const ContactSection: React.FC = () => {
   });
 
   React.useEffect(() => {
+    // Skip client fetch when the server wrapper already handed data down.
+    // `undefined` = prop omitted (legacy / standalone use → fetch on client);
+    // `null`     = server tried + failed (don't retry on client, hide gracefully).
+    if (initialCounterValues !== undefined) return;
+
     fetchCounterValues()
       .then((res) => setCounterValues(res.data))
       .catch((err) => {
         setCounterValues(null);
         return err;
       });
-  }, []);
+  }, [initialCounterValues]);
 
   return (
     <>
