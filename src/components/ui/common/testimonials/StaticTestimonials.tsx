@@ -13,6 +13,22 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import React, { useState } from "react";
 import { Testimonial } from "../../sections/homepage/TestimonialCarousel";
+// 2026-05-07 — Earlier today this imported TestimonialCarouselSkeleton
+// (cross-folder common→sections) for use as the skeleton-until-init
+// fallback. Reverted same day: that skeleton has its own heading-area
+// + pagination-area baked in (correct for its other consumer,
+// TestimonialCarousel data-fetch loading), but inside this component
+// the parent already renders the real "What They Say About Us"
+// heading + nav buttons just above the swap area — so reusing it
+// produced (a) a duplicate heading visual during init and (b) a
+// ~152 px height overshoot that translated directly into a CLS
+// jump on swap. The replacement is an inline cards-only skeleton
+// (no heading, no pagination) sized per breakpoint to match real-
+// swiper heights measured on the local dev server — see the JSX
+// inside the `showTestimonials ? …` ternary below. The previous
+// import line is preserved as a comment for one-line rollback if
+// the inline approach ever stops working.
+// import TestimonialCarouselSkeleton from "../../sections/homepage/skeletons/TestimonialCarouselSkeleton";
 import NoSearchResults from "../defaults/NoSearchResults";
 
 type Props = {
@@ -32,6 +48,12 @@ const StaticTestimonial = ({
 
   const [isBeginning, setIsBeginning] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
+  // 2026-05-07 — Option 4 (skeleton-until-init). Flips to true once
+  // Swiper has finished instantiating — at that point slide widths
+  // are written, so revealing the swiper does not surface the pre-
+  // init full-width-stacked state. See JSX below for how this state
+  // gates absolute-positioning vs. in-flow rendering.
+  const [swiperReady, setSwiperReady] = useState(false);
 
   const handleSlideChange = (swiper: SwiperType) => {
     setIsBeginning(swiper.isBeginning);
@@ -86,17 +108,91 @@ const StaticTestimonial = ({
 
           {/* Swiper Carousel */}
           {showTestimonials ? (
-            <Swiper
-              onSlideChange={handleSlideChange}
-              onInit={handleSlideChange}
-              spaceBetween={30}
-              slidesPerView={1}
-              breakpoints={{
-                320: { slidesPerView: 1 },
-                768: { slidesPerView: 1.8 },
-                1024: { slidesPerView: 2 },
-                1280: { slidesPerView: 2.8 },
-              }}
+            // 2026-05-07 — Option 4 (skeleton-until-init):
+            //   • Wrap the Swiper in a `relative` parent so the
+            //     absolute-positioned Swiper container below has a
+            //     positioned ancestor to anchor to.
+            //   • Render the skeleton in normal flow when
+            //     !swiperReady — its height defines the wrapper's
+            //     height while the Swiper is out of flow.
+            //   • Render the Swiper always (so it can mount, measure
+            //     container width, and fire `onSwiper`) — but
+            //     position absolute + opacity-0 + pointer-events-none
+            //     while !swiperReady so it does NOT contribute to
+            //     layout height and cannot catch focus/clicks.
+            //   • `aria-hidden` keeps it out of the AT tree during
+            //     init.
+            //   • Caveat: brief duplicate-heading visual during init
+            //     because TestimonialCarouselSkeleton has its own
+            //     heading skeleton. Acceptable for a ~50-200ms
+            //     window; refine in a follow-up if it bothers users.
+            <div className="relative">
+              {/* 2026-05-07 — Inline cards-only skeleton (replacement
+                  for the previous `<TestimonialCarouselSkeleton />`
+                  reuse). Sized per breakpoint to match real-swiper
+                  heights measured on the local dev server:
+                    <md  : real ≈ 469 → min-h-[470px]
+                    md   : real ≈ 419 → md:min-h-[420px]
+                    lg   : real ≈ 341 → lg:min-h-[340px]
+                    xl   : real ≈ 393 (1280) / 367 (1366) → xl:min-h-[380px]
+                           (compromise across the xl band)
+                    2xl  : real ≈ 335 → 2xl:min-h-[335px]
+                  Card visibility tracks real swiper's `slidesPerView`
+                  (1 / 1.8 / 2 / 2.8 across breakpoints) so the
+                  skeleton renders 1 / 2 / 2 / 3 cards in 1 row at
+                  each band — total skeleton height equals tallest
+                  card in the row, keeping skeleton↔swiper height
+                  delta within ~5-15 px at every common viewport.
+                  No heading/pagination inside this skeleton: the
+                  parent already renders the real heading + nav
+                  buttons just above this region, and the real
+                  swiper has its own pagination inside it. */}
+              {!swiperReady && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                  {[1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className={`rounded-lg border border-gray-4 bg-white animate-pulse min-h-[470px] md:min-h-[420px] lg:min-h-[340px] xl:min-h-[380px] 2xl:min-h-[335px] ${
+                        i === 1
+                          ? ""
+                          : i === 2
+                            ? "hidden md:block"
+                            : "hidden xl:block"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+              <div
+                style={
+                  swiperReady
+                    ? undefined
+                    : {
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        opacity: 0,
+                        pointerEvents: "none",
+                      }
+                }
+                aria-hidden={!swiperReady}
+              >
+                <Swiper
+                  // 2026-05-07 — Option 4. Fires after Swiper is
+                  // instantiated and slide widths are calculated;
+                  // safe to reveal the carousel at that point.
+                  onSwiper={() => setSwiperReady(true)}
+                  onSlideChange={handleSlideChange}
+                  onInit={handleSlideChange}
+                  spaceBetween={30}
+                  slidesPerView={1}
+                  breakpoints={{
+                    320: { slidesPerView: 1 },
+                    768: { slidesPerView: 1.8 },
+                    1024: { slidesPerView: 2 },
+                    1280: { slidesPerView: 2.8 },
+                  }}
               navigation={{
                 nextEl: ".swiper-button-next-custom-complex",
                 prevEl: ".swiper-button-prev-custom-complex",
@@ -143,6 +239,8 @@ const StaticTestimonial = ({
               ))}
               <div className="custom-pagination-complex mt-4 md:mt-6 flex justify-center gap-1"></div>
             </Swiper>
+              </div>
+            </div>
           ) : (
             <div className="p-10 text-center text-gray-500  border border-gray-5">
               {/* No Tesminials Available!!! */}

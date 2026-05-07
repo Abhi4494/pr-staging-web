@@ -45,6 +45,14 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
   );
   // Skip the loading state entirely when server already supplied data.
   const [isLoading, setIsLoading] = React.useState(!initialData);
+  // 2026-05-07 — Option 4 (skeleton-until-init). Flips to true on
+  // Swiper's `onSwiper` callback, AFTER Swiper has measured the
+  // container width and applied final slide widths. Keeps the
+  // skeleton on screen during the brief init window so users never
+  // see the pre-init "one full-width stacked slide" flash. Resets to
+  // false if `initialData` later flips and the component re-mounts a
+  // fresh Swiper (rare path — only in dev with HMR).
+  const [swiperReady, setSwiperReady] = React.useState(false);
 
   React.useEffect(() => {
     // Server-provided data path: skip the client fetch (avoids double-fetch).
@@ -121,8 +129,50 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
   }
 
   return (
-    <section className="update-center-section bg-gray-1 py-8 px-[36px] tab-sm:px-4">
-      <div className="uc-container">
+    // 2026-05-07 — Option 4 (skeleton-until-init):
+    //   • Wrap the section in a `relative` parent so the absolute-
+    //     positioned section below has a positioned ancestor to anchor
+    //     to (instead of escaping all the way out to the viewport).
+    //   • Render the skeleton in normal flow when !swiperReady — its
+    //     height defines the wrapper's height while the real section
+    //     is out of flow, so the page below sees a stable height for
+    //     this region during the swiper-init window.
+    //   • Render the real <section> always (so Swiper can mount,
+    //     measure container width, and fire `onSwiper`) — but
+    //     position it absolute + opacity-0 + pointer-events-none
+    //     while !swiperReady so it does NOT contribute to layout
+    //     height and cannot catch focus/clicks while invisible.
+    //   • `aria-hidden` keeps the still-mounted-but-invisible swiper
+    //     out of the AT tree during init.
+    //   • Caveat (deliberately not addressed in this commit): if the
+    //     skeleton's height differs from the real swiper's natural
+    //     height, the swap from skeleton → static section still
+    //     produces a CLS event. Option 4 alone is being measured in
+    //     isolation; if residual CLS remains after this lands, follow
+    //     up with option 2 (min-height) or a skeleton-grid fix.
+    <div className="relative">
+      {!swiperReady && (
+        <div className="stn-pad-x">
+          <UpdateCenterSkeleton />
+        </div>
+      )}
+      <section
+        className="update-center-section bg-gray-1 py-8 px-[36px] tab-sm:px-4"
+        style={
+          swiperReady
+            ? undefined
+            : {
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                opacity: 0,
+                pointerEvents: "none",
+              }
+        }
+        aria-hidden={!swiperReady}
+      >
+        <div className="uc-container">
         <div className="heading-area text-center mb-8">
           <h2 className="stn-h2 font-medium text-purple-1 ">Update Center</h2>
           <p className="text-center text-gray-600 mx-auto">
@@ -180,6 +230,12 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
 
           {/* Cards */}
           <Swiper
+            // 2026-05-07 — Option 4 (skeleton-until-init). Fires once
+            // Swiper has been instantiated and slide widths have been
+            // calculated and applied — at that point it is safe to
+            // reveal the section without users seeing the pre-init
+            // full-width-stacked-slides flash.
+            onSwiper={() => setSwiperReady(true)}
             spaceBetween={30}
             slidesPerView={2}
             grid={{
@@ -263,6 +319,7 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
         </div>
       </div>
     </section>
+    </div>
   );
 }
 

@@ -14,7 +14,24 @@ export default function TestimonialCarouselSkeleton() {
           <ParaSkeleton line={1} className="w-1/2" />
         </div>
 
-        {/* Testimonial Cards Skeleton */}
+        {/* Testimonial Cards Skeleton.
+            2026-05-07 — Earlier today this had breakpoint-tiered
+            `min-h-*` applied to match real swiper heights, but it was
+            REVERTED in the same day's session: the min-h was applied
+            to the cards-grid, while this skeleton ALSO has a heading-
+            area (~112px) and pagination-dots-area (~40px) wrapping
+            it that the real swiper does NOT have — so total skeleton
+            height ended up ~152px taller than the min-h target,
+            producing a worse jump than baseline. The cards-only-with-
+            no-heading-or-pagination skeleton sized correctly for that
+            in-StaticTestimonials use case is now inlined directly in
+            StaticTestimonials.tsx. This component reverts to natural
+            sizing for its remaining consumer (TestimonialCarousel.tsx
+            data-fetch loading state, where it stands alone with no
+            surrounding heading). The reverted min-h tier left in a
+            comment below for archaeology / re-enable if a similar
+            standalone consumer ever needs it. */}
+        {/* min-h-[490px] md:min-h-[440px] lg:min-h-[365px] xl:min-h-[415px] 2xl:min-h-[370px] */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[1, 2, 3].map((i) => (
             <div key={i} className="rounded-lg p-6 shadow-sm">

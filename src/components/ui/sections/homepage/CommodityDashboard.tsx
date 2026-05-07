@@ -125,9 +125,15 @@ export default function CommodityDashboard(props: Props) {
   // Function to scroll the tab into view
   const handleTabClick = (name: string, index: number) => {
     //find Clicked Tab
+    // 2026-05-07 — `c.category?.CategoryName` defensive chain. A single
+    // entry with a missing/null `category` field would otherwise crash
+    // on the user's first tab click. Now that this section sits behind
+    // a Suspense boundary in page.tsx (TTFB win), an unguarded throw
+    // surfaces as the boundary's error state instead of a soft section
+    // hide — visible above the fold, far worse than the original.
     const newActiveCommodity =
       commodityPriceDatabase.find((c) => {
-        const category = c.category.CategoryName;
+        const category = c.category?.CategoryName;
         return category === name;
       }) ?? commodityPriceDatabase[0];
 
@@ -213,8 +219,12 @@ export default function CommodityDashboard(props: Props) {
   React.useEffect(() => {
     if (!commodityPriceDatabase.length || isHovered) return;
 
+    // 2026-05-07 — `c.category?.CategoryName` defensive chain. Crashes
+    // here would re-fire on the 3-second auto-slide interval, surfacing
+    // a permanent error UI for any user whose data set contains a
+    // single malformed entry.
     let currentIndex = commodityPriceDatabase.findIndex(
-      (c) => c.category.CategoryName === activeCommodityTab?.CategoryName,
+      (c) => c.category?.CategoryName === activeCommodityTab?.CategoryName,
     );
 
     const interval = setInterval(() => {
@@ -237,8 +247,12 @@ export default function CommodityDashboard(props: Props) {
   const handleCommodityArrowClick = (direction: "left" | "right") => {
     if (!commodityPriceDatabase.length || !activeCommodityTab) return;
 
+    // 2026-05-07 — same defensive `c.category?.` as above. Note the
+    // RHS (`activeCommodityTab.CategoryName`) is fine without `?.`
+    // because the early return on line above already guarantees
+    // `activeCommodityTab` is non-null at this point.
     const currentIndex = commodityPriceDatabase.findIndex(
-      (c) => c.category.CategoryName === activeCommodityTab.CategoryName,
+      (c) => c.category?.CategoryName === activeCommodityTab.CategoryName,
     );
 
     if (currentIndex === -1) return;
@@ -392,9 +406,17 @@ export default function CommodityDashboard(props: Props) {
                             </span>
                           );
 
+                        // 2026-05-07 — defensive chains on `ProductUrl`.
+                        // Previously crashed on `.replace(...)` when a
+                        // row arrived without a ProductUrl (renders the
+                        // *whole* dashboard's first paint, not just one
+                        // row — `.map` propagates the throw). Falls back
+                        // to an empty slug so the `<Link>` becomes a
+                        // soft-broken route root rather than bringing
+                        // the entire above-fold section down.
                         const productUrl = isUserLoggedIn
-                          ? `price-trend-dashboard/${item.ProductUrl.replace("-price-trends", "")}`
-                          : `/resource-center/${item.ProductUrl}`;
+                          ? `price-trend-dashboard/${item.ProductUrl?.replace("-price-trends", "") ?? ""}`
+                          : `/resource-center/${item.ProductUrl ?? ""}`;
 
                         return (
                           <div
@@ -411,7 +433,15 @@ export default function CommodityDashboard(props: Props) {
                               {trendIcon}
                             </span>
                             <span className="flex-shrink-0 flex-grow-1 w-20 whitespace-nowrap">
-                              {(item.price_index[0]?.NewPrice ?? 0).toFixed(2)}
+                              {/* 2026-05-07 — `price_index?.[0]`. The
+                                  `?.` was previously placed AFTER `[0]`,
+                                  which is too late: indexing into an
+                                  `undefined` / `null` `price_index`
+                                  throws *before* any optional chain on
+                                  the result runs. Same row-render-throw
+                                  → whole-dashboard-crash path as the
+                                  ProductUrl fix above. */}
+                              {(item.price_index?.[0]?.NewPrice ?? 0).toFixed(2)}
                             </span>
                             <span className="flex-shrink-0 flex-grow-1 w-20 whitespace-nowrap">
                               {item.Unit || "N/A"}
