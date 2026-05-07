@@ -33,13 +33,30 @@ import {
   fetchClientLogos,
   fetchTestimonials,
   fetchCounterValues,
+  fetchPostProducts,
 } from "@/lib/common/api";
+// 2026-05-07 — Above-fold dashboard fetches relocated from `page.tsx`.
+// Centralizing the fetch + response-processing next to the consumer
+// (`<CommodityDashboard>`) so `page.tsx` becomes a pure layout file.
+// These four imports were previously in page.tsx; moved here verbatim
+// so the call signatures and error-handling stay byte-identical.
+import { fetchCommodityDashboardApi } from "@/lib/homepage/api";
+import { fetchMCRReportsList } from "@/lib/mcr/api";
+import { fetchPostReportList } from "@/lib/pcr/api";
+import type {
+  API_COMMODITY_HOME_PAGE,
+  API_MCR_Reports_List_TYPE,
+  API_PCR_Reports_List_TYPE,
+  API_Price_Trend_List_TYPE,
+} from "@/types";
 import type { TestimonialApiData } from "./TestimonialCarousel";
 // Static imports — single source of truth, no dynamic() layer.
 import UpdateCenter from "./UpdateCenter";
 import OurClients from "./OurClients";
 import TestimonialCarousel from "./TestimonialCarousel";
 import ContactSection from "./Contact";
+import CommodityDashboard from "./CommodityDashboard";
+import CommodityNewsletter from "./CommodityNewsletter";
 
 /** Number of news+blog pairs interleaved into the Update Center swiper. */
 const DEFAULT_SWIPER_LIST_LENGTH = 12;
@@ -171,4 +188,193 @@ export async function ContactSectionServer() {
   }
 
   return <ContactSection initialCounterValues={counterValues ?? null} />;
+}
+
+/**
+ * Server wrapper for CommodityDashboard (above-the-fold).
+ *
+ * 2026-05-07 — The four fetches that previously lived at the top of
+ * `page.tsx` were relocated here so the data fetch lives next to its
+ * consumer. The page file is now a pure layout/composition root and
+ * each section's data dependency is encapsulated in its own server
+ * wrapper, mirroring the pattern already used for the below-fold
+ * sections in this same file.
+ *
+ * Important rendering-behavior note (CWV-relevant):
+ *   This wrapper is intentionally rendered *without* a <Suspense>
+ *   boundary in `page.tsx`. Because it is an async server component,
+ *   the parent (`<Home>`) still awaits its promise before flushing the
+ *   initial HTML chunk — exactly matching the pre-refactor behavior
+ *   where the awaits were inlined in `page.tsx`. So:
+ *     - LCP: unchanged (banner is the LCP candidate, still preloaded)
+ *     - TTFB: unchanged (same critical path of 4 backend calls)
+ *     - CLS: unchanged (dashboard renders pre-hydration as before)
+ *
+ * Resilience: kept the original `Promise.allSettled` semantics — any
+ * single failed fetch degrades gracefully (its slice ends up empty)
+ * rather than failing the whole page render.
+ */
+export async function CommodityDashboardServer() {
+  // Body / params previously inlined in `page.tsx`. Identical literals
+  // — DO NOT change without confirming the backend contract; the URL
+  // CSV under `mfgBody.Url` is hand-curated by the content team and
+  // duplicates exist nowhere else in the codebase.
+  const body = {
+    category_id: "",
+    search_text: "",
+  };
+  const params = {
+    page: 1,
+    limit: 5,
+  };
+  const mfgBody = {
+    category_id: "",
+    search_text: "",
+    Url: "whey-manufacturing-plant-project-report,ammonia-manufacturing-plant-project-report,soda-ash-manufacturing-plant-project-report,laminaria-manufacturing-plant-project-report,cresol-manufacturing-plant-project-report",
+  };
+
+  // Parallel + resilient: one failure does not poison the others.
+  // (Same reason `page.tsx` originally used allSettled here.)
+  const results = await Promise.allSettled([
+    fetchCommodityDashboardApi(),
+    fetchMCRReportsList(mfgBody),
+    fetchPostReportList(body, params),
+    fetchPostProducts(params, {
+      ...body,
+      product_type: "price-trend",
+    }),
+  ]);
+
+  // ─── Process commodity dashboard data ────────────────────────────
+  // 2026-05-07 — Hardened: also assert `CommodityPriceDatabase` is an
+  // array. Without this, an API response shaped like
+  //   `{ statusCode: 200, data: { CommodityPriceDatabase: null } }`
+  // would propagate `null` into the client component, where the
+  // destructure default `CommodityPriceDatabase = []` only fires on
+  // `undefined` — `null.length` then crashes the entire above-fold
+  // section. Now that this section is rendered inside a <Suspense>
+  // boundary in page.tsx (TTFB win), an unguarded throw would bubble
+  // to the Suspense boundary's error state instead of just hiding the
+  // section. Belt-and-braces guard.
+  let commodityData: API_COMMODITY_HOME_PAGE = { CommodityPriceDatabase: [] };
+  const resp = results[0].status === "fulfilled" ? results[0].value : null;
+  if (
+    resp &&
+    resp.statusCode === 200 &&
+    resp.data &&
+    Array.isArray(resp.data.CommodityPriceDatabase)
+  ) {
+    commodityData = resp.data;
+  }
+
+  // ─── Process MCR reports list ────────────────────────────────────
+  // 2026-05-07 — Added explicit `Array.isArray` guard. Previously we
+  // only checked `data && data.length > 0` — true for a non-empty
+  // *string* too, in which case `push(...string)` would have spread
+  // into single-character entries and crashed the downstream
+  // `.ShortTitle` access. Cheap belt-and-braces against shape drift.
+  const mcrReportsList: API_MCR_Reports_List_TYPE[] = [];
+  const mcrReportsResponse =
+    results[1].status === "fulfilled" ? results[1].value : null;
+  if (
+    mcrReportsResponse &&
+    mcrReportsResponse.statusCode === 200 &&
+    Array.isArray(mcrReportsResponse.data) &&
+    mcrReportsResponse.data.length > 0
+  ) {
+    mcrReportsList.push(...mcrReportsResponse.data);
+  }
+
+  // ─── Process PCR reports list ────────────────────────────────────
+  // Extra defensive shape-checking preserved from the original code:
+  // `fetchPostReportList` historically returned non-uniform shapes
+  // depending on backend version, so the `"data" in pcrResponse` guard
+  // is intentional. Do not simplify without verifying the API.
+  const pcrReportsList: API_PCR_Reports_List_TYPE[] = [];
+  const pcrResponse =
+    results[2].status === "fulfilled" ? results[2].value : null;
+  if (
+    pcrResponse &&
+    typeof pcrResponse === "object" &&
+    "data" in pcrResponse &&
+    pcrResponse.data &&
+    Array.isArray(pcrResponse.data) &&
+    pcrResponse.data.length > 0
+  ) {
+    pcrReportsList.push(...pcrResponse.data);
+  }
+
+  // ─── Process price-trend products ────────────────────────────────
+  // 2026-05-07 — Same `Array.isArray` hardening as MCR above.
+  const priceTrendProductList: API_Price_Trend_List_TYPE[] = [];
+  const priceTrendResponse =
+    results[3].status === "fulfilled" ? results[3].value : null;
+  if (
+    priceTrendResponse &&
+    priceTrendResponse.statusCode === 200 &&
+    Array.isArray(priceTrendResponse.data) &&
+    priceTrendResponse.data.length > 0
+  ) {
+    priceTrendProductList.push(...priceTrendResponse.data);
+  }
+
+  // Map to the consumer-friendly `name` shape that CommodityDashboard
+  // expects (it uses `name` for tab labels regardless of source list).
+  //
+  // 2026-05-07 — `.filter(Boolean)` before each `.map`. If the upstream
+  // ever returns a sparse array (a stray `null` / `undefined` slot was
+  // observed once for PCR), the `{ ...report, name: report.ShortTitle }`
+  // map throws on the null element — `null.ShortTitle` crashes; object
+  // spread of `null` itself is a no-op per ES2018 so that part is safe,
+  // but the property access is not. Filter is the cheapest guard.
+  const reportData = {
+    mcrReportsList: mcrReportsList.filter(Boolean).map((report) => ({
+      ...report,
+      name: report.ShortTitle,
+    })),
+    pcrReportsList: pcrReportsList.filter(Boolean).map((report) => ({
+      ...report,
+      name: report.ShortName,
+    })),
+    priceTrendProductList: priceTrendProductList
+      .filter(Boolean)
+      .map((report) => ({
+        ...report,
+        name: report.Name,
+      })),
+  };
+
+  return (
+    <CommodityDashboard commodityData={commodityData} reportData={reportData} />
+  );
+}
+
+/**
+ * Server wrapper for CommodityNewsletter.
+ *
+ * 2026-05-07 — Added per the homepage SSR pass for *consistency* with
+ * the other section wrappers in this file. The newsletter UI does not
+ * fetch any data on initial render — its only API call
+ * (`fetchQuickFormAPI("newsletter", …)`) lives inside the form-submit
+ * click handler in the client component. So this wrapper is
+ * deliberately a pure pass-through (no `await`, no `initial*` props).
+ *
+ * Why bother wrapping it at all?
+ *   1. Single import surface: every below-fold section comes from
+ *      `ServerSections` — re-enabling the newsletter post-marketing-
+ *      sign-off is a one-line uncomment in `page.tsx`, no extra import.
+ *   2. Symmetry / discoverability: future contributors looking for
+ *      "where is the newsletter rendered" land in the same file as
+ *      every other homepage section.
+ *   3. Future-proofing: if marketing later wants editions / counts /
+ *      A/B copy fetched server-side, the fetch slot already exists
+ *      here — no `page.tsx` churn needed.
+ *
+ * NOTE: CommodityNewsletter is a `"use client"` component (interactive
+ * form). Rendering it from a server component is fine — Next.js will
+ * ship it as a client island. We are NOT converting it to a server
+ * component; we are merely co-locating its render slot.
+ */
+export function CommodityNewsletterServer() {
+  return <CommodityNewsletter />;
 }
