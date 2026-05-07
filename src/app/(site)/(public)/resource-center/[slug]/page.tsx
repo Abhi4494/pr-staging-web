@@ -14,7 +14,7 @@ import React from "react";
 import { cache } from "react";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
-import { generatePriceTrendProductSchema } from "@/lib/seo-data/priceTrendProductSchema";
+// import { generatePriceTrendProductSchema } from "@/lib/seo-data/priceTrendProductSchema";
 import { generatePriceTrendArticleSchema } from "@/lib/seo-data/priceTrendArticleSchema";
 import { generatePriceTrendDatasetSchema } from "@/lib/seo-data/priceTrendDatasetSchema";
 
@@ -190,7 +190,7 @@ const PriceTrendProducts = async ({
     { name: seoData?.BreadCrumb || productName, url: `${slug}` },
   ]);
 
-  const categoryName = (category as Record<string, string>)?.CategoryName || "";
+  // const categoryName = (category as Record<string, string>)?.CategoryName || "";
 
   const regions: string[] = Array.isArray(
     (priceTrendProductDetail as Record<string, unknown>)?.country_region
@@ -201,13 +201,13 @@ const PriceTrendProducts = async ({
       ).map((r) => r.key)
     : [];
 
-  const productSchema = generatePriceTrendProductSchema({
-    name: `${productName} Price Database & Dashboard`,
-    description: seoData?.MetaDescription || "",
-    url: pageUrl,
-    ...(categoryName ? { category: categoryName } : {}),
-      image: "/price-trend-products/dashboard2.webp",
-  });
+  // const productSchema = generatePriceTrendProductSchema({
+  //   name: `${productName} Price Database & Dashboard`,
+  //   description: seoData?.MetaDescription || "",
+  //   url: pageUrl,
+  //   ...(categoryName ? { category: categoryName } : {}),
+  //     image: "/price-trend-products/dashboard2.webp",
+  // });
 
   const articleSchema = generatePriceTrendArticleSchema({
     headline: seoData?.MetaTitle || `${productName} ${heading || "Price Trend and Forecast"}`,
@@ -235,7 +235,7 @@ const PriceTrendProducts = async ({
           "@context": "https://schema.org",
           "@graph": [
             breadcrumbSchema,
-            productSchema,
+            // productSchema,
             articleSchema,
             datasetSchema,
           ],
