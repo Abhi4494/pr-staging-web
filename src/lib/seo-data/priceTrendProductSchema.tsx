@@ -28,18 +28,21 @@ export function generatePriceTrendProductSchema(
       name: SEO.ORG_NAME,
     },
     ...(product.category ? { category: product.category } : {}),
+    offers: {
+      "@type": "Offer",
+      url: pageUrl,
+      priceCurrency: "USD",
+      "availability": "https://schema.org/InStock",
+    },
     // `offers` block commented out 2026-05-05 — price was removed per
     // requirement (may return in future). An Offer without `price` or
     // `priceSpecification` is invalid for Google Product rich results
     // and triggers Search Console "missing field 'price'" warnings, so
     // the entire block is hidden rather than left dangling. Restore the
     // whole block (and re-add `price`) when pricing is reinstated.
-    // offers: {
-    //   "@type": "Offer",
-    //   // priceSpecification: {
-    //   //   "@type": "PriceSpecification",
-    //   //   priceCurrency: "USD",
-    //   // },
+      // priceSpecification: {
+      //   "@type": "PriceSpecification",
+      // },
     //   // price: "999",
     //   priceCurrency: "USD",
     //   availability: "https://schema.org/InStock",
