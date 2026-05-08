@@ -7,12 +7,20 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 
-// Dynamically import Swiper - defers ~30KB of JS until after initial render
+// Dynamically import Swiper - defers ~30KB of JS until after initial render.
+// 2026-05-08 — Loading fallback changed from `<StaticCarouselFallback/>` to
+// `null`. As part of the skeleton-until-init refactor below, the parent
+// component now ALWAYS renders `<StaticCarouselFallback/>` in normal layout
+// flow (provides the visible carousel height) until the swiper signals it
+// has finished initialising via `onReady`. Letting the dynamic-import's
+// own loading callback render the same fallback would cause a double-render
+// (one in flow, one absolute-positioned), which is precisely the kind of
+// stacked-render artefact the new pattern is designed to avoid.
 const SwiperComponent = dynamic(
   () => import("./HomePageBannerSwiper"),
   {
     ssr: false,
-    loading: () => <StaticCarouselFallback />,
+    loading: () => null,
   }
 );
 
@@ -77,6 +85,14 @@ function StaticCarouselFallback() {
 
 function HomePageBanner() {
   const [showSwiper, setShowSwiper] = useState(false);
+  // 2026-05-08 — `swiperReady` lifted from `HomePageBannerSwiper` (where it
+  // was a local useState) up to the parent. The swiper signals readiness
+  // via the new `onReady` prop, called from its existing `onInit` +
+  // 300ms timeout. Lifting the state up is what enables the
+  // skeleton-until-init pattern below: the parent needs to know whether
+  // the swiper is ready in order to decide which child holds the visible
+  // carousel slot vs. which is rendered out-of-layout-flow.
+  const [swiperReady, setSwiperReady] = useState(false);
 
   // Defer Swiper loading until after LCP
   useEffect(() => {
@@ -139,12 +155,104 @@ function HomePageBanner() {
             </button>
           </div>
 
-          {/* Carousel - Static fallback until Swiper loads */}
-          <div className="carousel md:mr-[-36px] mob-sm:pb-4">
-            {showSwiper ? (
-              <SwiperComponent bannerServices={bannerServices} />
-            ) : (
-              <StaticCarouselFallback />
+          {/*
+              2026-05-08 — SKELETON-UNTIL-INIT pattern (Option 4 of the
+              carousel-CLS plan, mirrors the `b598aac2` UpdateCenter +
+              StaticTestimonials fix).
+
+              Why this rewrite:
+                Desktop perf-trace `dummy/ss-videos/Recording 2026-05-08
+                114838.mp4` (recorded against prod 2026-05-08 11:48 IST)
+                surfaced CLS = 0.13 — Insights tagged the top 3 layout-shift
+                culprits as "Animation" with the worst cluster at the 5 s
+                mark. Visual evidence + code review pinpointed the cause:
+                a two-step height jump on the banner carousel.
+                  1. Initial render: `<StaticCarouselFallback/>` (3 cards,
+                     `aspect-[431/216]`, ~160 px tall on desktop). Correct.
+                  2. After `requestIdleCallback`: ternary swap to
+                     `<SwiperComponent/>`. Swiper renders BUT `onInit`
+                     hasn't fired — slides have no `slidesPerView` width
+                     yet. Even with the `max-w-[431px] max-h-[216px]`
+                     band-aid in HomePageBannerSwiper.tsx, slides briefly
+                     stack taller than the fallback. **Container grows.**
+                  3. `onInit` + 300 ms: `swiperReady` flips, max constraints
+                     drop, Swiper assigns proper slide widths. **Container
+                     shrinks back.**
+                Steps 2 & 3 are two layout shifts within ~400 ms — chrome
+                tagged them "Animation" because Swiper's internal slide-
+                translate / max-width transitions are CSS-animated.
+
+              Old code kept commented (per the "never delete old code"
+              repo rule) so the diff is reversible without git checkout:
+
+              <div className="carousel md:mr-[-36px] mob-sm:pb-4">
+                {showSwiper ? (
+                  <SwiperComponent bannerServices={bannerServices} />
+                ) : (
+                  <StaticCarouselFallback />
+                )}
+                <div className="custom-pagination mt-4 md:mt-6 flex justify-center gap-2 mob-sm:hidden"></div>
+              </div>
+
+              New shape: keep `<StaticCarouselFallback/>` ALWAYS in normal
+              layout flow until the swiper has finished initialising. When
+              `showSwiper` flips, render the swiper concurrently in an
+              ABSOLUTE-positioned wrapper (`position: absolute; opacity: 0;
+              pointer-events: none; aria-hidden`) so its noisy pre-init
+              geometry is invisible AND outside layout flow — the visible
+              container height is dictated entirely by the still-mounted
+              fallback, which holds steady. When the swiper signals ready
+              via `onReady` (called from its `onInit` + 300 ms timeout),
+              the parent flips `swiperReady` → fallback unmounts and the
+              swiper drops the absolute positioning + opacity to claim the
+              flow slot. Because both the fallback (3 cards × aspect 431/216
+              with `gap-[30px]`) and the swiper (2.9 slides per view ×
+              same aspect with `spaceBetween: 30`) compute to effectively
+              the same container height at every breakpoint, the swap is
+              height-stable.
+
+              The `relative` on the wrapper is REQUIRED — it's the
+              positioning context for the absolute-positioned swiper child
+              while it's hidden during init.
+          */}
+          <div className="carousel md:mr-[-36px] mob-sm:pb-4 relative">
+            {/* Fallback stays mounted in NORMAL FLOW until the swiper is
+                ready. It is the source of truth for the carousel container
+                height during phase A (initial render), phase B (dynamic
+                module download), and phase C (swiper rendered but pre-
+                init). Unmounted only once the swiper has settled into a
+                final layout, at which point the swiper takes over the
+                flow slot at the same height. */}
+            {!swiperReady && <StaticCarouselFallback />}
+
+            {/* Swiper rendered concurrently with the fallback once the
+                dynamic-import gate (`showSwiper`) opens. While
+                `!swiperReady`, the wrapper takes the swiper out of layout
+                flow (`absolute inset-0`), hides it visually
+                (`opacity-0`), prevents accidental interaction
+                (`pointer-events-none`), and removes it from the
+                accessibility tree (`aria-hidden`). The parallel render of
+                fallback + invisible swiper is what lets the swiper run its
+                full init / measurement / animation cycle without ever
+                touching the visible container's height. Once the swiper
+                fires `onReady` (after `onInit` + 300 ms — see
+                HomePageBannerSwiper.tsx), `swiperReady` flips, the
+                wrapper drops every isolation class, the fallback
+                unmounts, and the swiper claims the flow slot. */}
+            {showSwiper && (
+              <div
+                className={
+                  swiperReady
+                    ? ""
+                    : "absolute inset-0 opacity-0 pointer-events-none"
+                }
+                aria-hidden={!swiperReady}
+              >
+                <SwiperComponent
+                  bannerServices={bannerServices}
+                  onReady={() => setSwiperReady(true)}
+                />
+              </div>
             )}
             <div className="custom-pagination mt-4 md:mt-6 flex justify-center gap-2 mob-sm:hidden"></div>
           </div>
