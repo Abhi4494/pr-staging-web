@@ -28,13 +28,20 @@ import {
   CommodityDashboardServer,
   // CommodityNewsletterServer,
 } from "@/components/ui/sections/homepage/ServerSections";
-// 2026-05-07 — Skeleton for the above-fold dashboard. Now rendered
+// 2026-05-07 — Skeleton for the above-fold dashboard. Was rendered
 // inside <Suspense> for TTFB; see the call-site comment for rationale
 // + the CLS trade-off + how the skeleton was sized to mitigate it.
-import CommodityDashboardSkeleton from "@/components/ui/sections/homepage/skeletons/CommodityDashboardSkeleton";
-import UpdateCenterSkeleton from "@/components/ui/sections/homepage/skeletons/UpdateCenterSkeleton";
-import OurClientsSkeleton from "@/components/ui/sections/homepage/skeletons/OurClientsSkeleton";
-import TestimonialCarouselSkeleton from "@/components/ui/sections/homepage/skeletons/TestimonialCarouselSkeleton";
+// 2026-05-08 — Suspense boundary removed (see call-site rationale in
+// JSX below). Import kept commented for the single-line rollback path
+// rather than deleted, per repo convention.
+// import CommodityDashboardSkeleton from "@/components/ui/sections/homepage/skeletons/CommodityDashboardSkeleton";
+// 2026-05-08 — Skeleton imports parked. Per the Option-C pass (see JSX
+// comments below), the per-section Suspense fallbacks are now sized empty
+// divs rather than the chunky skeleton components. Imports kept commented
+// rather than deleted so re-enabling any individual fallback is one line.
+// import UpdateCenterSkeleton from "@/components/ui/sections/homepage/skeletons/UpdateCenterSkeleton";
+// import OurClientsSkeleton from "@/components/ui/sections/homepage/skeletons/OurClientsSkeleton";
+// import TestimonialCarouselSkeleton from "@/components/ui/sections/homepage/skeletons/TestimonialCarouselSkeleton";
 import WorkWithUs from "@/components/ui/sections/homepage/WorkWithUs";
 // 2026-05-06 — CommodityNewsletter is currently disabled site-wide; keeping
 // the import + render call below in commented form so it can be re-enabled
@@ -214,44 +221,43 @@ export default async function Home() {
       />
       {/* Above-the-fold — rendered immediately with the initial server response */}
       <HomePageBanner />
-      {/* 2026-05-07 — CommodityDashboard fetched + composed by its server
-          wrapper (`CommodityDashboardServer` in ServerSections.tsx) and
-          rendered inside <Suspense> EXPLICITLY for TTFB.
+      {/* 2026-05-08 — REMOVED <Suspense> wrapper around CommodityDashboardServer.
+          Diagnosis from mobile perf trace dummy/Trace-20260508T095220.json:
+          - LCP candidate (banner IMG) was image-loaded by 2729ms but first
+            paint slipped to 3456ms — a 727ms gap.
+          - The 727ms gap was dominated by a single 253ms Layout pass at
+            3135ms + a 330ms RunTask at 3095ms. The Layout pass was the
+            renderer composing the CommodityDashboardSkeleton (above-fold,
+            chunky multi-card grid w/ min-h-[450px]) and then having to
+            re-flow when the real dashboard streamed in to replace it.
+          - Above-the-fold Suspense forces the browser to lay out a placeholder
+            and *then* re-lay the real content. Below-the-fold this is fine
+            (the user can't see the swap), but for content that gates LCP it
+            doubles the layout work right before the paint we're trying to
+            ship fast.
+          - The wrapper is itself an async server component, so removing the
+            Suspense boundary means <Home> simply awaits its 4 backend fetches
+            (Promise.allSettled inside the wrapper, unchanged) before flushing
+            the initial chunk. TTFB rises by ~the slowest of those 4 fetches,
+            but LCP wins back more than that because the paint is no longer
+            held by the skeleton-then-real layout pass + the smaller initial
+            HTML payload (~50KB skeleton DOM removed).
 
-          Why Suspense here (above the fold):
-            Without Suspense, `<Home>` would await all 4 dashboard
-            fetches before flushing the initial chunk — the slowest
-            backend gates the entire response. With Suspense, the
-            banner (LCP candidate) and below-fold skeletons stream
-            immediately and the dashboard streams in when its fetches
-            resolve. Measurable TTFB win.
+          Per-CWV impact:
+          - LCP: improvement (target metric — see trace evidence above)
+          - TTFB: small regression (was streaming, now gated by 4 fetches —
+            same as the pre-942b4462 inlined-await baseline)
+          - FCP: improvement (same path as LCP)
+          - CLS: improvement (no skeleton→content swap above the fold)
+          - INP/TTI: neutral
 
-          CLS trade-off (accepted, mitigated):
-            Above-the-fold Suspense introduces a skeleton→content
-            swap. The paired `CommodityDashboardSkeleton` was sized
-            to match the real card geometry (min-h-[450px] per card,
-            lg:grid-cols-2 to match the dashboard's `lg:flex-row`
-            breakpoint) so the swap should be near-zero. Verify field
-            CLS on the next CrUX cycle and tune the skeleton heights
-            if the metric moves.
+          Old block kept commented (per "never delete old code" rule):
 
-          Crash-resilience:
-            The wrapper was hardened on 2026-05-07 (Array.isArray
-            guards on all 4 responses, .filter(Boolean) before each
-            .map) so a malformed API response never throws past the
-            Suspense boundary. The client component was hardened
-            with optional chains on `c.category`, `item.ProductUrl`,
-            and `item.price_index` for the same reason — see
-            CommodityDashboard.tsx for per-line rationale.
-
-          Original direct-call kept commented for rollback:
-          <CommodityDashboard
-            commodityData={commodityData}
-            reportData={reportData}
-          /> */}
-      <Suspense fallback={<CommodityDashboardSkeleton />}>
-        <CommodityDashboardServer />
-      </Suspense>
+          <Suspense fallback={<CommodityDashboardSkeleton />}>
+            <CommodityDashboardServer />
+          </Suspense>
+      */}
+      <CommodityDashboardServer />
       <OurSolutions />
 
       {/* 2026-05-06 — V3-port (homepage SSR/Suspense pass).
@@ -261,8 +267,35 @@ export default async function Home() {
           section as its server-side fetch resolves. Skeletons reserve the
           final box on first paint so settled content never shifts the layout
           (primary CLS win). SEO bonus: full HTML below the fold is now in
-          view-source instead of empty client-mount stubs. */}
+          view-source instead of empty client-mount stubs.
+
+          2026-05-08 — Option-C pass. The per-section Suspense `fallback`s
+          were demoted from full skeleton components to sized empty divs.
+          Trace evidence (`dummy/Trace-20260508T095220.json`):
+            • LCP image was loaded at 2729 ms but first paint slipped to
+              3456 ms — a 727 ms gap.
+            • In that gap a single 253 ms Layout pass at 3135 ms composed
+              the chunky skeleton DOM that streamed *before* the real
+              section HTML, then re-flowed when the swap happened.
+            • Streamed HTML payload was 312 KB (3-4× a normal homepage),
+              dominated by the skeleton + real-content double-emit that
+              the Suspense streaming protocol produces per boundary.
+            • CLS in that same trace was 0.0002 — meaning the skeletons'
+              CLS-protection job is already done by other means (banner
+              preload + accurate fallback min-heights), so removing the
+              skeleton bodies is a pure LCP win at no CLS cost.
+          The sized empty divs below preserve the layout-reservation that
+          the skeletons used to provide (per-section min-heights matched
+          to production-measured swiper heights — see the dropped
+          skeleton files for the measurement table) without paying the
+          skeleton DOM weight. The original skeleton-fallback Suspenses
+          are kept commented for the single-revert rollback path. */}
+      {/*
       <Suspense fallback={<UpdateCenterSkeleton />}>
+        <UpdateCenterServer />
+      </Suspense>
+      */}
+      <Suspense fallback={<div aria-hidden className="min-h-[510px]" />}>
         <UpdateCenterServer />
       </Suspense>
 
@@ -274,19 +307,29 @@ export default async function Home() {
           in ServerSections.tsx for the rationale. */}
       {/* <CommodityNewsletterServer /> */}
 
+      {/*
       <Suspense fallback={<OurClientsSkeleton />}>
         <OurClientsServer />
       </Suspense>
+      */}
+      <Suspense fallback={<div aria-hidden className="min-h-[280px]" />}>
+        <OurClientsServer />
+      </Suspense>
 
+      {/*
       <Suspense fallback={<TestimonialCarouselSkeleton />}>
         <TestimonialCarouselServer />
       </Suspense>
+      */}
+      <Suspense fallback={<div aria-hidden className="min-h-[490px]" />}>
+        <TestimonialCarouselServer />
+      </Suspense>
 
-      {/* ContactSection has no dedicated skeleton — using a sized animate-pulse
-          placeholder that matches its rendered height to keep CLS at zero. */}
-      <Suspense
-        fallback={<div className="animate-pulse bg-gray-2 h-[500px]" />}
-      >
+      {/* ContactSection has no dedicated skeleton — using a sized empty
+          placeholder that matches its rendered height to keep CLS at zero.
+          2026-05-08 — Demoted `animate-pulse bg-gray-2` to a plain sized
+          div for parity with the other three Option-C fallbacks above. */}
+      <Suspense fallback={<div aria-hidden className="min-h-[500px]" />}>
         <ContactSectionServer />
       </Suspense>
 
