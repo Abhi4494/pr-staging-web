@@ -141,10 +141,10 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
   }, [isOpen, searchTerm, searchResults]);
 
   const debounceResults = useDebounce(async (value: string) => {
-    if(!loading) setLoading(true);
+    if (!loading) setLoading(true);
     setErrorMsg(""); // Reset error message before fetching
     const apiBody = {
-      search_text: value,
+      search_text: value.trim(),
     };
     const apiParams = {};
     const controller = new AbortController();
@@ -335,7 +335,8 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
           <div className="col-span-full mx-auto text-center">
             <Search size={40} className="text-gray-300 mb-3 mx-auto" />
             <p className="text-gray-500 text-lg">
-              Please enter at least {MIN_SEARCH_CHARS} characters to start searching
+              Please enter at least {MIN_SEARCH_CHARS} characters to start
+              searching
             </p>
             <p className="text-gray-400 text-sm mt-1">
               Try searching for a product, report, or commodity name
@@ -381,16 +382,18 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
                       />
                     ) : (
                       <>
-                        {result.data.slice(0, RESULTS_PER_CATEGORY).map((item) => (
-                          <li
-                            key={item.id}
-                            className="text-purple-1 text-sm hover:text-purple-2 cursor-pointer"
-                          >
-                            <Link href={`/${result.prefix}/${item.Url}`}>
-                              {item.name}
-                            </Link>
-                          </li>
-                        ))}
+                        {result.data
+                          .slice(0, RESULTS_PER_CATEGORY)
+                          .map((item) => (
+                            <li
+                              key={item.id}
+                              className={`text-purple-1 text-sm hover:text-purple-2 cursor-pointer ${result.prefix==="reports"?"line-clamp-2":""}`}
+                            >
+                              <Link href={`/${result.prefix}/${item.Url}`}>
+                                {item.name}
+                              </Link>
+                            </li>
+                          ))}
                         <Button
                           link={`/${result.prefix}`}
                           className="flex gap-1 w-fit group"
