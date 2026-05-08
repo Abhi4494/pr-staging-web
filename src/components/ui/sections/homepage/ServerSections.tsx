@@ -20,11 +20,18 @@
  * then flushes each below-fold section as its server fetch resolves —
  * non-blocking, no skeleton-thrash from late client mounts.
  *
- * NOTE: We deliberately import the client components statically here
- * (no `next/dynamic` wrapper, no separate `DynamicImports.tsx` layer).
- * The components are server-rendered (no `ssr: false`); their JS lives
- * in the homepage route chunk. This is a simpler import graph and avoids
- * the double-import (dynamic + static) that V3 had.
+ * 2026-05-08 — UPDATE: pivoted to V3 parity. The four below-fold client
+ * components are now imported via `next/dynamic` re-exports in
+ * `./DynamicImports.tsx` (server-rendered — no `ssr: false`), so each
+ * section lives in its own client-side JS chunk and the homepage main
+ * bundle shrinks. The earlier "static imports for simpler import graph"
+ * note still describes the V2 history but is no longer the current state.
+ * See `DynamicImports.tsx` file-header for the full rationale + per-CWV
+ * impact + the perf-trace evidence (`dummy/Trace-20260508T095220.json`)
+ * that drove the change.
+ *
+ * `CommodityDashboard` and `CommodityNewsletter` continue to be statically
+ * imported — see the import-block comment below for why.
  */
 
 import { fetchNewsAndArticles } from "@/lib/news-and-articles/api";
@@ -50,11 +57,30 @@ import type {
   API_Price_Trend_List_TYPE,
 } from "@/types";
 import type { TestimonialApiData } from "./TestimonialCarousel";
-// Static imports — single source of truth, no dynamic() layer.
-import UpdateCenter from "./UpdateCenter";
-import OurClients from "./OurClients";
-import TestimonialCarousel from "./TestimonialCarousel";
-import ContactSection from "./Contact";
+// 2026-05-08 — V3-parity: the four BELOW-FOLD sections are now imported
+// via `next/dynamic` re-exports in `DynamicImports.tsx` so each lives in
+// its own client-side JS chunk instead of bloating the homepage main
+// bundle. Server-side rendering is preserved (no `ssr: false`) — the HTML
+// in the streamed response is identical, only the client-side JS
+// partitioning changes. See DynamicImports.tsx file-header for the full
+// rationale + per-CWV impact breakdown. The original static imports are
+// kept commented per the "never delete old code" repo rule.
+//
+// import UpdateCenter from "./UpdateCenter";
+// import OurClients from "./OurClients";
+// import TestimonialCarousel from "./TestimonialCarousel";
+// import ContactSection from "./Contact";
+import {
+  DynamicUpdateCenter as UpdateCenter,
+  DynamicOurClients as OurClients,
+  DynamicTestimonialCarousel as TestimonialCarousel,
+  DynamicContactSection as ContactSection,
+} from "./DynamicImports";
+// CommodityDashboard intentionally stays a STATIC import — it is the
+// above-the-fold dashboard, code-splitting it would only delay its own
+// hydration with no upside. CommodityNewsletter is currently disabled
+// site-wide (commented out in page.tsx) so a dynamic split would also
+// give zero benefit there.
 import CommodityDashboard from "./CommodityDashboard";
 import CommodityNewsletter from "./CommodityNewsletter";
 
