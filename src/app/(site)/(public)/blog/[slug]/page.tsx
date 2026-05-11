@@ -1,24 +1,65 @@
 // "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import BlogDetailBanner from "@/components/ui/sections/blog-detail/Banner";
+// 2026-05-11 — LCP Fix 3 (revised): `next/image` re-enabled for direct use
+// on the LCP hero image (was commented out in Fix 2 once SocialIcons
+// switched to inline-SVG `<Icon>`). The hero now bypasses the `ImageComp`
+// client wrapper entirely and renders as a pure server-side `<Image>` —
+// see the `<HeroBannerImage>` helper below this import block.
 import Image from "next/image";
 import RelatedBlogs from "@/components/ui/sections/blog-detail/RelatedBlogs";
 import Tags from "@/components/ui/sections/blog-detail/Tags";
-import ContactUs from "@/components/ui/sections/blog-detail/ContactUs";
+// 2026-05-11 — LCP Fix 1: ContactUs is `"use client"` with FormProviderV2 +
+// FormV2 + fetchFormDataAPI, and renders below-fold on mobile (sidebar stacks
+// under the main blog content at viewport < lg). On the Slow-4G / 4× CPU trace
+// of /blog/sulphuric-acid-producers-in-the-world (2026-05-11), the FCP→LCP
+// window was bottlenecked by ~750 ms of CPU starvation from below-fold client
+// hydration. Loading ContactUs's client bundle inline with the page chunk
+// forced its parse+hydrate cost into that window. Dynamic-importing with
+// `ssr: true` keeps the SSR'd HTML intact (no SEO/CLS regression — same
+// HTML, same dimensions on first paint) but splits the client bundle into
+// a separate chunk that hydrates AFTER the LCP image paints. Expected
+// LCP delta: −150 to −250 ms mobile (variable by route).
+// OLD (preserved per repo convention — "never delete old code"):
+//   import ContactUs from "@/components/ui/sections/blog-detail/ContactUs";
+const ContactUs = dynamic(
+  () => import("@/components/ui/sections/blog-detail/ContactUs"),
+  { ssr: true },
+);
 import Icon from "@/components/svgs";
 // import LeaveAComment from "@/components/ui/sections/blog-detail/LeaveAComment";
 import {
   //  Comments,
   Comment,
 } from "@/components/ui/sections/blog-detail/Comments";
-import OtherBlogs from "@/components/ui/sections/blog-detail/OtherBlogs";
+// 2026-05-11 — LCP Fix 1: OtherBlogs is `"use client"` and imports Swiper
+// (heavy — full carousel runtime + CSS). Renders at topPx ≈ 8722 in the
+// 2026-05-11 mobile trace — i.e. ~10 viewports below the fold. The Swiper
+// init runs during initial hydration and accounted for several of the 28
+// long tasks in the FCP→LCP window. Same pattern as ContactUs above:
+// dynamic with `ssr: true` keeps SSR HTML unchanged (no CLS) but splits
+// the Swiper client bundle out of the LCP-critical hydration path.
+// Expected LCP delta: −200 to −350 ms mobile.
+// OLD:
+//   import OtherBlogs from "@/components/ui/sections/blog-detail/OtherBlogs";
+const OtherBlogs = dynamic(
+  () => import("@/components/ui/sections/blog-detail/OtherBlogs"),
+  { ssr: true },
+);
 import { fetchBlogDetails } from "@/lib/blog-detail/api";
 // const blogCardGradient = "linear-gradient(90deg, #FFF 33.98%, #EAEEFE 83.54%)";
 // const blogIdGradient = "linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%)";
 import "./style.css";
 import { Blog } from "@/interfaces";
-import ImageComp from "@/components/ui/common/defaults/ImageComp";
+// 2026-05-11 — LCP Fix 3: `ImageComp` is no longer used on this page. The
+// hero image now renders through the server-only `<HeroBannerImage>`
+// helper (defined below the imports), which calls `next/image` directly
+// with server-side structural src validation in place of the client-side
+// `onError` fallback the wrapper used to provide. ImageComp remains the
+// right choice for non-LCP images elsewhere — this swap is LCP-element-only.
+// OLD: import ImageComp from "@/components/ui/common/defaults/ImageComp";
 // import { loadIndustries } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
 import { UrlParams } from "@/types";
@@ -108,27 +149,46 @@ const COMMENTS: Comment[] = [];
 // OPTIMIZATION 5: Extracted Social Icons Component
 // Reduces code duplication and bundle size
 // ========================================
+// 2026-05-11 — LCP Fix 2: replaced the per-icon `src: "/blog-detail/*.webp"`
+// fields with `iconName` references that map into the inline-SVG registry
+// at src/components/svgs/index.tsx. The 2026-05-11 Slow-4G / 4× CPU trace
+// of /blog/sulphuric-acid-producers-in-the-world (see
+// dummy/perf-traces/blog-slug-lcp-analysis-2026-05-11.md §4) showed these
+// 4 icons firing as separate `_next/image` round-trips at t≈3970–3975 ms —
+// i.e. right inside the FCP→LCP window — taking 615–783 ms each on Slow 4G
+// and burning 4 of the 6 HTTP/2 stream slots that the LCP image's preload
+// was also trying to use. Inlining as SVG drops 4 round-trips and 4
+// connection slots from the critical window.
+// OLD (preserved per repo convention — "never delete old code"):
+//   src: "/blog-detail/facebook-logo.webp",      // also -twitter-logo-2 / -linkedin- / -whatsapp-
 const SOCIAL_ICONS = [
   {
-    src: "/blog-detail/facebook-logo.webp",
+    // 2026-05-11 LCP Fix 2: `iconName` resolves into the inline-SVG
+    // registry. The old `src` path is kept commented above each entry so a
+    // future reader can trace what the WebP file used to be.
+    // OLD: src: "/blog-detail/facebook-logo.webp"
+    iconName: "facebook-logo",
     alt: "facebook logo",
     href: "https://www.facebook.com/procurementresourceofficial",
     show: true,
   },
   {
-    src: "/blog-detail/twitter-logo-2.webp",
+    // OLD: src: "/blog-detail/twitter-logo-2.webp"
+    iconName: "twitter-logo",
     alt: "twitter logo",
     href: "https://twitter.com/procurementres",
     show: true,
   },
   {
-    src: "/blog-detail/linkedin-logo.webp",
+    // OLD: src: "/blog-detail/linkedin-logo.webp"
+    iconName: "linkedin-logo",
     alt: "linkedin logo",
     href: "https://www.linkedin.com/company/procurement-resource-official/",
     show: true,
   },
   {
-    src: "/blog-detail/whatsapp-logo.webp",
+    // OLD: src: "/blog-detail/whatsapp-logo.webp"
+    iconName: "whatsapp-logo",
     alt: "whatsapp logo",
     href: "https://wa.me/?text=Check%20this%20out%20https://www.procurementresource.com",
     show: true,
@@ -136,6 +196,15 @@ const SOCIAL_ICONS = [
 ] as const;
 
 function SocialIcons({ size = 24 }: { size?: number }) {
+  // 2026-05-11 — LCP Fix 2: the parent passes `size = 24` for the in-article
+  // share row at topPx ≈ 565 and `size = 32` for the bottom-of-page row at
+  // topPx ≈ 9602. We translate that into the parent <span> wrapper's
+  // Tailwind sizing classes — the inline SVG inside has
+  // `className="w-full h-full"` so it fills whatever the span size is.
+  // Using a static map (not template-literal class names) so Tailwind's
+  // JIT picks up the classes during build.
+  const sizeClass = size === 24 ? "w-6 h-6" : "w-8 h-8";
+
   return (
     <>
       {SOCIAL_ICONS.map(
@@ -147,14 +216,21 @@ function SocialIcons({ size = 24 }: { size?: number }) {
               className="w-full"
               aria-label={icon.alt}
             >
-              <Image
-                className={`w-${size === 24 ? 6 : 8} h-${size === 24 ? 6 : 8}`}
-                src={icon.src}
-                alt={icon.alt}
-                width={size}
-                height={size}
-                loading="lazy"
-              />
+              {/* OLD (replaced 2026-05-11, LCP Fix 2):
+                  <Image
+                    className={`w-${size === 24 ? 6 : 8} h-${size === 24 ? 6 : 8}`}
+                    src={icon.src}
+                    alt={icon.alt}
+                    width={size}
+                    height={size}
+                    loading="lazy"
+                  />
+                  Replaced with the inline-SVG `<Icon>` dispatch so this row
+                  costs zero HTTP round-trips at FCP. Brand colours are baked
+                  into the SVG paths in `components/svgs/index.tsx` so no
+                  Tailwind colour wiring is needed at the call site.
+              */}
+              <Icon name={icon.iconName} className={sizeClass} />
             </Link>
           ),
       )}
@@ -179,6 +255,128 @@ function BLOGCONTENT({ content }: { content?: string }) {
         </div>
       )}
     </>
+  );
+}
+
+// ──────────────────────────────────────────────────────────────────────────
+// 2026-05-11 — LCP Fix 3: server-side hero-image helper
+// ──────────────────────────────────────────────────────────────────────────
+// Replaces the `<ImageComp>` wrapper on the LCP element (the blog banner)
+// with a direct `next/image` render. Trace evidence and design notes are
+// in dummy/perf-traces/blog-slug-lcp-analysis-2026-05-11.md §3 + §5 Fix 3.
+//
+// Why bypass `ImageComp` for THIS image specifically:
+//   1. `ImageComp` is `"use client"` and carries useState(src) + useEffect
+//      resync. On the LCP element that hydration step costs ~50–100 ms of
+//      main-thread time during the FCP→LCP window — exactly the budget
+//      we're trying to free.
+//   2. The 2026-05-11 SSR-HTML inspection showed the rendered `<img>`
+//      lacks `fetchpriority="high"` and `loading="eager"` even though
+//      Next.js DID inject the `<link rel="preload">` (i.e. the priority
+//      preload path fires, but the matching img attributes don't make it
+//      onto the DOM). Suspected cause is the `useState`-wrapped src
+//      interacting with React 19's prop normalization. Switching to a
+//      direct `<Image>` removes the wrapper variable entirely and
+//      restores the standard Next.js priority-attribute serialization.
+//
+// Why a SERVER component (no `"use client"` / no `onError`):
+//   `onError` is a DOM event handler — it inherently requires client JS
+//   and a useState container. That's what we're trying to eliminate. So
+//   instead of a runtime error fallback, we do server-side structural
+//   validation of `src` BEFORE the `<img>` ever reaches the DOM. For a
+//   CMS-driven URL pipeline (admin portal → Next ISR), structural
+//   failures (null / "" / wrong type / no extension) are far more common
+//   than runtime 404s on existing-looking URLs, so this catches more
+//   real-world bad cases than `onError` ever did — with zero client JS.
+//
+// User-specified validation rules (2026-05-11):
+//   - `null` / `undefined`     → fallback
+//   - non-string               → fallback
+//   - malformed URL            → fallback (must start with "/" or
+//                                  "http://" or "https://")
+//   - no recognised image ext  → fallback (.jpg / .jpeg / .png / .webp /
+//                                  .gif / .avif / .svg — optionally
+//                                  followed by a query string)
+//   - otherwise                → use src as-is
+//
+// What this does NOT catch:
+//   A `src` that LOOKS valid (string, well-formed URL, has an image
+//   extension) but returns 404 at request time. The price of going
+//   server-only. If we ever observe broken-image icons in production on
+//   this surface, the smallest follow-up is a thin `"use client"` shim
+//   purely for `onError` — but that's exactly the cost we just paid to
+//   eliminate, so adding it back without evidence would be premature.
+//   See `dummy/perf-traces/blog-slug-lcp-analysis-2026-05-11.md §5 Fix 3`
+//   for the full tradeoff table.
+// ──────────────────────────────────────────────────────────────────────────
+
+const HERO_FALLBACK_SRC = "/no_image_available.jpg";
+// Matches a recognised image extension at the END of the URL path,
+// optionally followed by a `?` query string or end-of-string. Permits
+// uppercase via `i` flag so "FOO.WEBP" still passes (admin portal
+// occasionally uppercases extensions on legacy uploads).
+const IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|avif|svg)(\?|$)/i;
+// Matches the URL prefix patterns we allow on `<Image>` — absolute path
+// or absolute http(s) URL. Anything else (data: / blob: / relative
+// fragments / mailto: typos / etc.) falls through to the fallback.
+const VALID_URL_PREFIX_RE = /^(\/|https?:\/\/)/i;
+
+function getValidatedHeroSrc(src: unknown): string {
+  // null, undefined, empty string, or any falsy value
+  if (!src) return HERO_FALLBACK_SRC;
+  // Wrong runtime type — catches the case where the API returns a number,
+  // an object envelope, or an array by accident.
+  if (typeof src !== "string") return HERO_FALLBACK_SRC;
+  // Strip whitespace before checking — admin portal has been known to
+  // store padded strings.
+  const trimmed = src.trim();
+  if (trimmed.length === 0) return HERO_FALLBACK_SRC;
+  // Must be an absolute path or an http(s) URL.
+  if (!VALID_URL_PREFIX_RE.test(trimmed)) return HERO_FALLBACK_SRC;
+  // Must end in a recognised image extension (with optional query
+  // string). This catches the common CMS bug of pasting a page URL into
+  // the image field.
+  if (!IMAGE_EXT_RE.test(trimmed)) return HERO_FALLBACK_SRC;
+  return trimmed;
+}
+
+type HeroBannerImageProps = {
+  src: unknown;
+  alt: string;
+};
+
+function HeroBannerImage({ src, alt }: HeroBannerImageProps) {
+  // Server-side validation runs once at render — the validated value
+  // either matches the CMS field or coalesces to the fallback. The
+  // `<Image>` below never sees an invalid src, so the broken-image icon
+  // is impossible without a runtime 404 (and the structural validation
+  // above eliminates the vast majority of real-world bad-src cases).
+  const validatedSrc = getValidatedHeroSrc(src);
+
+  return (
+    <Image
+      src={validatedSrc}
+      // 800 × 450 = same dimensions as the previous `<ImageComp>` so the
+      // SSR'd `width`/`height` attributes + intrinsic aspect-ratio are
+      // unchanged — no CLS impact from this fix.
+      width={800}
+      height={450}
+      alt={alt}
+      // Visual classNames preserved verbatim from the previous
+      // `<ImageComp>` call so the rendered look is byte-identical.
+      className="w-full h-auto object-cover rounded"
+      // priority={true} drives both the `<link rel="preload">` (which
+      // was already firing on the old wrapper — verified in the SSR HTML
+      // on 2026-05-11) AND the `fetchpriority="high"` + `loading="eager"`
+      // attributes on the rendered `<img>` (which the wrapper was eating
+      // — verified missing in the same SSR-HTML inspection). The
+      // explicit `fetchPriority` prop below is belt-and-braces — Next 15
+      // applies it automatically when priority is true, but stating it
+      // explicitly survives any future internal refactor that might
+      // tighten which truthy-prop combos trigger the attribute.
+      priority={true}
+      fetchPriority="high"
+    />
   );
 }
 
@@ -269,15 +467,37 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
           <section className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
             <div className="col-span-full xl:col-span-8 lg:col-span-8 space-y-4 w-full h-max">
               {/* OPTIMIZATION 4: Priority loading for hero image */}
-              <ImageComp
-                // src={DUMMYBLOGDETAIL.mainImage}
-                src={blogDetail?.BannerImage || ""}
-                width={800}
-                height={450}
+              {/* 2026-05-11 — LCP Fix 3: switched from <ImageComp> to the
+                  server-only <HeroBannerImage> helper defined above. Same
+                  rendered DOM (next/image at 800×450, same Tailwind
+                  classes), but: (a) zero client-side hydration on the LCP
+                  element, (b) priority preload + fetchPriority="high" +
+                  loading="eager" all correctly serialised by Next 15, and
+                  (c) server-side structural src validation replaces the
+                  old `onError` runtime fallback (which required a client
+                  wrapper). See the helper's header block above and
+                  dummy/perf-traces/blog-slug-lcp-analysis-2026-05-11.md §5
+                  Fix 3 for the full rationale.
+
+                  OLD (preserved per repo convention — "never delete old
+                  code") — kept the original `<ImageComp>` call here so a
+                  future reader can diff the prop surface (className,
+                  defaultClassName, etc.):
+
+                  <ImageComp
+                    // src={DUMMYBLOGDETAIL.mainImage}
+                    src={blogDetail?.BannerImage || ""}
+                    width={800}
+                    height={450}
+                    alt={blogDetail?.BannerAltTag || ""}
+                    className="w-full h-auto object-cover rounded"
+                    defaultClassName="w-full h-full" //max-h-[300px]
+                    priority={true}
+                  />
+              */}
+              <HeroBannerImage
+                src={blogDetail?.BannerImage}
                 alt={blogDetail?.BannerAltTag || ""}
-                className="w-full h-auto object-cover rounded"
-                defaultClassName="w-full h-full" //max-h-[300px]
-                priority={true}
               />
               <div className="flex  justify-between items-center">
                 <div className="flex flex-col md:flex-row gap-4 md:divide-x divide-gray-5 text-black-1">
