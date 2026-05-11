@@ -122,7 +122,7 @@ function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
                       defensive against future callers. */}
                   <Link
                     href={slug ? `/cost-analysis/${slug}/requestsample` : "#"}
-                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#4908D9] hover:from-[#FF6A2E] to-[#FF6A2E] hover:to-[#4908D9]  text-white font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted"
+                    className="inline-flex items-center justify-center gap-2 bg-[#FFB83C] hover:bg-[#FFC72C] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted"
                   >
                     Request Sample
                   </Link>
