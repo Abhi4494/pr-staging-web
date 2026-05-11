@@ -19,6 +19,11 @@ export function generatePriceTrendDatasetSchema(dataset: {
       ? { spatialCoverage: dataset.spatialCoverage }
       : {}),
     variableMeasured: dataset.variableMeasured || `${dataset.name} (USD/MT)`,
+    creator: {
+      "@type": "Organization",
+      name: SEO.ORG_NAME,
+      url: SEO.BASE_URL,
+    },
     provider: {
       "@type": "Organization",
       name: SEO.ORG_NAME,
