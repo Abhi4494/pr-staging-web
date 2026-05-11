@@ -96,12 +96,12 @@ export default async function SiteLayout({
         {parsedAnalytics.linkTags}
         {parsedWebmaster.metaTags}
         {parsedWebmaster.linkTags}
-        {parsedAnalytics.scriptTags}
-        {parsedWebmaster.scriptTags}
       </head>
       <body className="antialiased">
         {children}
         <ClientOnlyWidgets />
+        {parsedAnalytics.scriptTags}
+        {parsedWebmaster.scriptTags}
       </body>
     </>
   );
