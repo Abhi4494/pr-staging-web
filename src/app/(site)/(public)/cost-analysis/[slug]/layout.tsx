@@ -262,10 +262,14 @@ export default async function Layout({
             (WrittenBySection) can render in the banner header, mirroring
             the MCR placement. Banner short-circuits to the legacy layout
             when authors is null/empty. */}
+        {/* 2026-05-11: pass `slug` so the new "Request Sample" CTA in
+            the banner can route to `/cost-analysis/<slug>/requestsample`
+            — same target as navTabsList[1] below and the PCR card lists. */}
         <Banner
           reportDetail={reportDetail}
           pricingDetails={pricingDetails}
           authors={authors}
+          slug={slug}
         />
         <ReportOverview
           tabs={navTabsList}

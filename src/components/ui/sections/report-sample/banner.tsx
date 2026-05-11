@@ -17,9 +17,15 @@ type Props = {
   // pre-filtered through `hasPublicProfile`. Optional + nullable so the
   // legacy callers (none currently, but defensive) don't break.
   authors?: Author[] | null;
+  // 2026-05-11: slug threaded through from `cost-analysis/[slug]/layout.tsx`
+  // so the new "Request Sample" CTA can link to the `[tab]` child route.
+  // The matching href pattern is the same one the second tab in
+  // `navTabsList` uses (href: "requestsample") and what PCR card lists
+  // build (PCRReportListItem / PCRCardsList → `/cost-analysis/<slug>/requestsample`).
+  slug?: string;
 };
 
-function Banner({ reportDetail, pricingDetails, authors }: Props) {
+function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
   const plan = pricingDetails?.[0];
   if (false) console.log(plan);
 
@@ -107,11 +113,18 @@ function Banner({ reportDetail, pricingDetails, authors }: Props) {
                       </div>
                     </div>
                   )} */}
+                  {/* 2026-05-11: link target mirrors the second tab in
+                      `cost-analysis/[slug]/layout.tsx` navTabsList
+                      (href: "requestsample") and the existing PCR card
+                      lists (PCRReportListItem / PCRCardsList). Falls back
+                      to "#" only if `slug` somehow isn't threaded — the
+                      layout always passes it, so the fallback is purely
+                      defensive against future callers. */}
                   <Link
-                    href=""
+                    href={slug ? `/cost-analysis/${slug}/requestsample` : "#"}
                     className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#4908D9] hover:from-[#FF6A2E] to-[#FF6A2E] hover:to-[#4908D9]  text-white font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted"
                   >
-                    Request Sample 
+                    Request Sample
                   </Link>
                 </div>
               </div>
