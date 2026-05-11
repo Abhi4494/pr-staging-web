@@ -6,6 +6,8 @@ import "swiper/css";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { API_COMMODITY_HOME_PAGE } from "@/types";
 import LineGraph from "../../graphs/MyLine";
+import useAuth from "@/hooks/useAuth";
+import Link from "next/link";
 
 type Props = {
   commodityData: API_COMMODITY_HOME_PAGE;
@@ -25,6 +27,7 @@ const MarketReview = (props: Props) => {
     .map((product) => {
       const {
         ProductName,
+        ProductUrl,
         Incoterm,
         cal_value,
         Region,
@@ -45,6 +48,7 @@ const MarketReview = (props: Props) => {
         Number(cal_value) === 0 ? "" : Number(cal_value) > 0 ? "red" : "green";
       return {
         name: ProductName,
+        url: ProductUrl,
         price: price_index[0]?.NewPrice,
         date: price_index[0]?.month_year,
         change: cal_value,
@@ -62,16 +66,21 @@ const MarketReview = (props: Props) => {
               : color === "green"
                 ? "var(--trend-up)"
                 : "",
-          data: price_index.slice().reverse().map((line) => {
-            return {
-              x: line.Date,
-              y: line.NewPrice,
-            };
-          }),
+          data: price_index
+            .slice()
+            .reverse()
+            .map((line) => {
+              return {
+                x: line.Date,
+                y: line.NewPrice,
+              };
+            }),
         },
       };
     })
     .filter((product) => !!product.price);
+
+  const isUserLoggedIn = useAuth();
 
   return (
     <section className="w-full px-4 stn-pad-x py-[25px] md:py-[50px] flex flex-col">
@@ -128,73 +137,84 @@ const MarketReview = (props: Props) => {
           loop={true}
         >
           {swiperArray.map((item, idx) => (
-            <SwiperSlide key={idx} className="h-auto!">
-              <div className="bg-gray-1 border-1 border-gray-4 flex flex-col gap-5 items-start justify-between rounded-lg p-5 w-full h-full">
-                <p className="font-medium basis-full sm:max-xl:truncate">
-                  <span className="text-dark-purple-2 text-lg">
-                    {item.name}
-                  </span>{" "}
-                  <span className="text-black-2 text-sm">{`(${item.incoterm}, ${item.region}, ${item.unit})`}</span>
-                </p>
-                <div className="flex gap-2 justify-between w-full">
-                  <div className="flex flex-col gap-2 basis-[40%]">
-                    <div className="flex justify-between gap-4">
-                      <div className="text-lg font-medium text-black-1">
-                        {item.price.toFixed(2)}
+            <SwiperSlide key={idx} className="h-auto! md:max-h-[190px] md:max-w-[540px]">
+              <Link
+                href={
+                  isUserLoggedIn
+                    ? `/price-trend-dashboard/${item.name.toLowerCase()}`
+                    : `/resource-center/${item.url}`
+                }
+                className="group"
+              >
+                <div className="bg-gray-1 border-1 border-gray-4 flex flex-col gap-5 items-start justify-between rounded-lg p-5 w-full h-full">
+                  <p className="font-medium basis-full sm:max-xl:truncate">
+                    <span className="text-dark-purple-2 text-lg group-hover:underline">
+                      {item.name}
+                    </span>{" "}
+                    <span className="text-black-2 text-sm">{`(${item.incoterm}, ${item.region}, ${item.unit})`}</span>
+                  </p>
+                  <div className="flex gap-2 justify-between w-full">
+                    <div className="flex flex-col gap-2 basis-[40%]">
+                      <div className="flex justify-between gap-4">
+                        <div className="text-lg font-medium text-black-1">
+                          {item.price.toFixed(2)}
+                        </div>
+                        <div
+                          className={`flex  items-center text-${
+                            item.color === "red"
+                              ? "trend-down"
+                              : item.color === "green"
+                                ? "trend-up"
+                                : ""
+                          } text-lg font-medium`}
+                        >
+                          <p>{item.change}%</p>
+                          {item.trendIcon}
+                        </div>
                       </div>
-                      <div
-                        className={`flex  items-center text-${
-                          item.color === "red"
-                            ? "trend-down"
-                            : item.color === "green"
-                              ? "trend-up"
-                              : ""
-                        } text-lg font-medium`}
-                      >
-                        <p>{item.change}%</p>
-                        {item.trendIcon}
+                      <div className="flex justify-between items-center gap-4 sm:truncate">
+                        <div className="text-base text-black-2">
+                          {item.date}
+                        </div>
+                        <div className="text-base text-black-2">
+                          {item.changeLabel}
+                        </div>
                       </div>
                     </div>
-                    <div className="flex justify-between items-center gap-4 sm:truncate">
-                      <div className="text-base text-black-2">{item.date}</div>
-                      <div className="text-base text-black-2">
-                        {item.changeLabel}
-                      </div>
+                    <div className="basis-[50%]">
+                      {item.color !== "" ? (
+                        <LineGraph
+                          data={[item.lineData]}
+                          colors={{ datum: "color" }}
+                          pointSize={0}
+                          enableGridX={false}
+                          enableGridY={false}
+                          axisBottom={null}
+                          axisLeft={null}
+                        />
+                      ) : (
+                        <div className="w-full border border-black-1 mt-3"></div>
+                      )}
                     </div>
                   </div>
-                  <div className="basis-[50%]">
-                    {item.color !== "" ? (
-                      <LineGraph
-                        data={[item.lineData]}
-                        colors={{ datum: "color" }}
-                        pointSize={0}
-                        enableGridX={false}
-                        enableGridY={false}
-                        axisBottom={null}
-                        axisLeft={null}
-                      />
-                    ) : (
-                      <div className="w-full border border-black-1 mt-3"></div>
-                    )}
-                  </div>
-                </div>
 
-                <div className="mt-3 hidden">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="127"
-                    height="38"
-                    viewBox="0 0 127 38"
-                    fill="none"
-                  >
-                    <path
-                      d="M1 35.5L15.5028 13.1571L26.5525 35.5L36.9116 18.9857H45.1989H51.4144L67.2983 13.1571L85.2541 8.3L99.0663 18.9857L126 1.5"
-                      stroke="#32C08B"
-                      strokeWidth="2"
-                    />
-                  </svg>
+                  <div className="mt-3 hidden">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="127"
+                      height="38"
+                      viewBox="0 0 127 38"
+                      fill="none"
+                    >
+                      <path
+                        d="M1 35.5L15.5028 13.1571L26.5525 35.5L36.9116 18.9857H45.1989H51.4144L67.2983 13.1571L85.2541 8.3L99.0663 18.9857L126 1.5"
+                        stroke="#32C08B"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </div>
                 </div>
-              </div>
+              </Link>{" "}
             </SwiperSlide>
           ))}
         </Swiper>

@@ -8,6 +8,7 @@ import Image from "next/image";
 // consumes the curated array.
 import WrittenBySection from "../../common/WrittenBySection";
 import type { Author } from "@/lib/author/api";
+import Link from "next/link";
 
 type Props = {
   reportDetail: Record<string, unknown>;
@@ -20,8 +21,9 @@ type Props = {
 
 function Banner({ reportDetail, pricingDetails, authors }: Props) {
   const plan = pricingDetails?.[0];
+  if (false) console.log(plan);
 
-  if(!reportDetail) return (null)
+  if (!reportDetail) return null;
 
   return (
     <>
@@ -86,29 +88,31 @@ function Banner({ reportDetail, pricingDetails, authors }: Props) {
                       - based plant {reportDetail.quarter as string}
                     </p>
                   </div>
-                  {plan && (
+                  {/* {plan && (
                     <div className="bg-white/11 sm:self-end p-2 rounded flex flex-col mt-2 md:mt-0">
                       <span className="text-gray-4">
-                        {/* {report.tag} */}
-                        {/* Basic Report From */}
                         {plan.Name} Report From
                       </span>
                       <div className="text-lg  flex gap-3">
                         {!!Number(plan.StrikePrice) && (
                           <span className="line-through text-purple-lg mr-1 mob-sm:block">
-                            {/* {report.price.old}$ 2499.00 USD */}$
-                            {plan.StrikePrice}
+                            ${plan.StrikePrice}
                           </span>
                         )}
                         {!!Number(plan.ClusterPrice) && (
                           <span className="mob-sm:block">
-                            {/* {report.price.current}$ 2499.00 USD */}$
-                            {plan.ClusterPrice}
+                            ${plan.ClusterPrice}
                           </span>
                         )}
                       </div>
                     </div>
-                  )}
+                  )} */}
+                  <Link
+                    href=""
+                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#4908D9] hover:from-[#FF6A2E] to-[#FF6A2E] hover:to-[#4908D9]  text-white font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted"
+                  >
+                    Request Sample 
+                  </Link>
                 </div>
               </div>
             </div>

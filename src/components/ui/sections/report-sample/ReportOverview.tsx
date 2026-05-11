@@ -101,7 +101,7 @@ function ReportOverview({
                   <button
                     key={label}
                     onClick={() => handleClick(id)}
-                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${
+                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "bg-gradient-to-r to-[#4908D9] from-[#FF6A2E]" : ""} ${
                       activeTab ? "bg-purple-1 font-medium" : ""
                     }`}
                   >
@@ -126,11 +126,11 @@ function ReportOverview({
           </div>
           <div className="col-span-12 lg:col-span-4 xl:col-span-3 tab-lg:px-[36px] tab-sm:px-4 mt-0">
             <PCRPricingCard
-                reportId={report?.id as string}
-                className="top-0!"
-                pricingDetails={pricingDetails}
-                displayPayementMethods={true}
-              />
+              reportId={report?.id as string}
+              className="top-0!"
+              pricingDetails={pricingDetails}
+              displayPayementMethods={true}
+            />
           </div>
         </div>
       </ActiveTabContext.Provider>
