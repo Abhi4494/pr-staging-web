@@ -140,6 +140,37 @@ const HistoricalNav = () => {
 
   return (
     <section className="w-full text-justify">
+      {/* ─────────────────────────────────────────────────────────────────
+          Sentinel for the price-trend mobile compact-bar handoff.
+          Consumed by <Banner /> (Banner.tsx) via the
+          `[data-pr-historical-nav-sentinel]` selector.
+          ─────────────────────────────────────────────────────────────────
+          0-height, non-sticky, in normal flow, placed IMMEDIATELY before
+          the sticky nav strip below. Banner.tsx attaches an
+          IntersectionObserver to it: once `boundingClientRect.bottom <= 0`
+          (sentinel has scrolled above the viewport top) the sticky strip
+          below has pinned at top:0, and Banner's mobile compact bar must
+          yield so this nav strip "takes over" — mirroring desktop where
+          <Banner>'s lg:sticky wrapper is naturally bounded by its
+          containing block and HistoricalNav's `sticky top-0 z-20` then
+          takes over.
+          ─────────────────────────────────────────────────────────────────
+          Why a sentinel and NOT observing the sticky strip directly
+          (which is what the previous iteration tried): position:sticky
+          elements remain visible AND intersecting both before pinning
+          (in natural-flow, partially in viewport) and after pinning
+          (rendered at top:0). IntersectionObserver `threshold:0` only
+          fires on intersection-edge crossings, so the natural→pinned
+          transition produces no event — the bug we just fixed where the
+          compact bar persisted on top of the pinned strip during
+          scroll-down (it only happened to look correct on hard refresh
+          because IO fires once on mount with the strip already pinned).
+          A non-sticky sentinel changes intersection state cleanly at
+          exactly the pinning moment (its bottom crosses y=0).
+          ─────────────────────────────────────────────────────────────────
+          aria-hidden + 0 visible height + no padding/margin = zero
+          visual, a11y, or layout impact. CLS-neutral. */}
+      <div data-pr-historical-nav-sentinel="" aria-hidden="true" />
       <div
         ref={navContainerRef}
         // className="max-w-full bg-white shadow-[0px_4px_18.399999618530273px_0px_rgba(190,190,190,1.00)] sticky top-0 z-20 stn-pad-x"
