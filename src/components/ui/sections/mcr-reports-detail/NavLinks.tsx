@@ -59,9 +59,17 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
               // const isActiveTab2 = link.tab === context?.activeTab;
               const isActiveTab = link.href === pathName;
               const ref = linkRefs.current[idx];
+              // Request-Sample move (2026-05-12): the Request Sample tab was
+              // promoted into <AdditionalLinks/> (the purple-btn strip above)
+              // to mirror PCR's product detail UI. We keep the entry in
+              // `tabsData` so the route-validity guard in MCRReportsContainerPage
+              // (`if (!tabsData.some(t => t.href === pathName))`) still allows
+              // /reports/{slug}/request-sample to render — but we suppress its
+              // rendering in this strip via `!isReportSample` below.
               const isReportSample = link.label === "Request Sample";
               return (
-                link.isActive && (
+                link.isActive &&
+                !isReportSample && (
                   <button
                     key={link.index}
                     ref={ref}
@@ -73,11 +81,22 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
                     }`}
                     onClick={() => handleButtonClick(link.tab, idx)}
                   >
-                    {isReportSample ? (
-                      <span className="self-center py-2 px-3 md:px-4 btn-highlight ">{link.label}</span>
-                    ) : (
-                      <span className="md:py-4 py-2 ">{link.label}</span>
-                    )}
+                    {/*
+                      OLD (preserved per memory rule "never delete old code"):
+                      the Request Sample tab used to render with the highlighted
+                      pill (`btn-highlight`) right here. Now unreachable because
+                      `isReportSample` filters this branch out above, but kept
+                      as a one-block revert anchor if the move is rolled back.
+
+                      {isReportSample ? (
+                        <span className="self-center py-2 px-3 md:px-4 btn-highlight ">
+                          {link.label}
+                        </span>
+                      ) : (
+                        <span className="md:py-4 py-2 ">{link.label}</span>
+                      )}
+                    */}
+                    <span className="md:py-4 py-2 ">{link.label}</span>
                   </button>
                 )
               );

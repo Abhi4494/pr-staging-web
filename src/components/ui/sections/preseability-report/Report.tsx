@@ -197,7 +197,7 @@ function Report({ productName, faqs, reportList }: props) {
                   </div>
                   <div className="right-area lg:w-1/2 w-full lg:max-h-[450px] order-1 lg:order-2">
                     <Image
-                      src={"/report-help-img.webp"}
+                      src={"/report_help_image.webp"}
                       width={600} // Replace with your actual path
                       height={600} // Replace with your actual path
                       alt="call center"
