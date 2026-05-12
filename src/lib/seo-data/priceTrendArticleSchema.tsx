@@ -13,6 +13,7 @@ export function generatePriceTrendArticleSchema(article: Record<string, string>)
     author: {
       "@type": "Organization",
       name: SEO.ORG_NAME,
+      url: SEO.BASE_URL,
     },
     publisher: {
       "@type": "Organization",

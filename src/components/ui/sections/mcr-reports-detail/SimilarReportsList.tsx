@@ -21,10 +21,30 @@ function SimilarReportSList() {
                 className="group flex flex-col lg:w-auto md:w-[49%] gap-4 p-3 bg-white border border-gray-2 rounded-lg"
               >
                 <div className="flex gap-2 bg-gray-1 border border-gray-4 rounded p-2">
+                  {/* Old <ImageComp> had no `fallbackSrc`, so when the
+                      similar-reports API returned `Image: null/""` or the
+                      URL 404'd at runtime the card showed a broken image
+                      (ImageComp's sitewide default is /no_image_available.jpg,
+                      not the MCR book mock-up). Updated 2026-05-12 to match
+                      the MCR reports listing page convention (see
+                      ReportsList.tsx — fallbackSrc="/procurement_book_mockup.webp").
+                      Old code preserved below per repo convention.
                   <ImageComp
                     customClassName="w-1/4 md:w-1/3"
                     src={report.Image}
                     alt={report.ImageAltTag ? report.ImageAltTag : ""}
+                  />
+                  */}
+                  <ImageComp
+                    customClassName="w-1/4 md:w-1/3"
+                    src={report.Image}
+                    alt={report.ImageAltTag ? report.ImageAltTag : ""}
+                    // Override ImageComp's sitewide default
+                    // (/no_image_available.jpg) with the MCR-specific book
+                    // mock-up — same fallback used on the MCR reports
+                    // listing page so detail-page similar-reports cards
+                    // stay visually consistent with the listing grid.
+                    fallbackSrc="/procurement_book_mockup.webp"
                   />
                   <p>
                     Price Starting From <br></br>
