@@ -1098,7 +1098,7 @@
   @apply list-disc pl-4;
 }
 .pcr-product-overview h2 {
-  @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[41px] md:text-[30px] text-[25px];
+  @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[41px] md:text-[30px] text-[25px] xl:leading-normal;
 }
 .pcr-product-overview h2 strong {
   @apply font-medium;
