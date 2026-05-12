@@ -35,6 +35,8 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import RevalidateAuthorsButton from "@/components/admin/RevalidateAuthorsButton";
+import RevalidateRobotsButton from "@/components/admin/RevalidateRobotsButton";
+import RevalidateHeadScriptButton from "@/components/admin/RevalidateHeadScriptButton";
 
 export const metadata: Metadata = {
   title: "Revalidate Caches — Admin",
@@ -177,14 +179,109 @@ export default async function RevalidateAdminPage() {
         </section>
 
         {/* ----------------------------------------------------------------
+            Section: Robots.txt
+            ----------------------------------------------------------------
+            Path revalidated:
+              - /robots.txt   (route handler reads admin RobotFile URL +
+                               fetches the file content from the admin
+                               base URL on each render)
+            API: POST /api/revalidate/robots
+            Why separate from Author Module:
+              Different revalidation primitive — robots.txt uses
+              revalidatePath (the route doesn't sit on a tagged
+              unstable_cache like the author endpoints do).
+         ---------------------------------------------------------------- */}
+        <section className="bg-white rounded-lg shadow-sm p-8 border border-gray-200 mb-6">
+          <h2 className="font-heading text-2xl font-medium text-[#101828] mb-2">
+            Robots.txt
+          </h2>
+          <p className="text-base text-[#4A5565] leading-7 mb-4">
+            Re-fetches the robots.txt body from the admin panel
+            (RobotFile URL → file content). Use after SEO updates the
+            robots.txt file in the admin panel and the change needs to
+            go live immediately rather than waiting for the next
+            natural cache cycle.
+          </p>
+
+          <div className="border-t border-gray-200 pt-4 mb-6">
+            <h3 className="font-heading text-base font-medium text-[#101828] mb-2">
+              Path
+            </h3>
+            <ul className="list-disc pl-5 space-y-1 text-sm text-[#4A5565]">
+              <li>
+                <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+                  /robots.txt
+                </code>{" "}
+                — site-wide crawler directives + sitemap pointer
+              </li>
+            </ul>
+          </div>
+
+          <RevalidateRobotsButton />
+        </section>
+
+        {/* ----------------------------------------------------------------
+            Section: Head Scripts (GTM, Clarity, webmaster tags)
+            ----------------------------------------------------------------
+            Tag revalidated:
+              - head-script   (set on the fetch inside
+                               fetchHeadScriptCached() in
+                               src/lib/common/api.cached.ts, ISR
+                               TTL: 24h / 86400s)
+            API: POST /api/revalidate/head-script
+            Surfaces affected:
+              - (site) root layout — analytics + webmaster <script>
+                tags injected near </body>
+              - (ops) layout — same envelope reused
+              - global-error.tsx — error fallback that still loads
+                head scripts for tracking
+            NOT affected:
+              - /robots.txt — that route uses the axios-based
+                fetchHeadScript() in src/lib/seo-data/api.ts, which
+                bypasses Next.js's data cache entirely. Bust it via
+                the Robots.txt section above instead.
+         ---------------------------------------------------------------- */}
+        <section className="bg-white rounded-lg shadow-sm p-8 border border-gray-200 mb-6">
+          <h2 className="font-heading text-2xl font-medium text-[#101828] mb-2">
+            Head Scripts
+          </h2>
+          <p className="text-base text-[#4A5565] leading-7 mb-4">
+            Clears the cached analytics/SEO head-script payload (GTM
+            container, Clarity ID, webmaster verification tags,
+            RobotFile URL, etc.) read by{" "}
+            <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+              fetchHeadScriptCached()
+            </code>
+            . Use after SEO/marketing pushes a script change in the
+            admin panel and cannot wait the 24-hour TTL.
+          </p>
+
+          <div className="border-t border-gray-200 pt-4 mb-6">
+            <h3 className="font-heading text-base font-medium text-[#101828] mb-2">
+              Cache tag
+            </h3>
+            <ul className="list-disc pl-5 space-y-1 text-sm text-[#4A5565]">
+              <li>
+                <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+                  head-script
+                </code>{" "}
+                — site + ops layout head/end-of-body scripts
+              </li>
+            </ul>
+          </div>
+
+          <RevalidateHeadScriptButton />
+        </section>
+
+        {/* ----------------------------------------------------------------
             FUTURE SECTIONS go here — copy the Author Module <section>
             above as a template. Each new group needs:
               1. POST /api/revalidate/<group>/route.ts
               2. <Group>RevalidateButton client component
               3. A section here with title, description, tag list, button
             Examples we may add:
-              - Homepage (homepage banner + counters)
-              - SEO data (per-route SEO envelopes)
+              - Categories (fetchCategoriesCached, 1h TTL)
+              - Counter values (fetchCounterValuesCached, 1h TTL)
               - Reports listing pages (MCR / PCR index)
               - Price trends
          ---------------------------------------------------------------- */}

@@ -89,13 +89,21 @@ export const fetchCounterValuesCached = cache(async () => {
  * Cached analytics/SEO head scripts (GTM, Clarity, webmaster tags).
  * Revalidates every 24 hours (86400s) — scripts almost never change.
  * Deduped within a single request via React.cache().
+ *
+ * Tagged with "head-script" (2026-05-12) so the admin revalidate
+ * endpoint at `/api/revalidate/head-script` can bust the cache
+ * on-demand via `revalidateTag("head-script")` — used when SEO
+ * pushes a GTM/Clarity/webmaster-tag update and the 24h TTL is too
+ * slow. The tag string MUST match the constant in
+ * `src/app/api/revalidate/head-script/route.ts`; if you rename it
+ * here, rename it there too.
  */
 export const fetchHeadScriptCached = cache(async () => {
   try {
     const res = await fetch(`${BASE_URL}master/seo-setting`, {
       method: "GET",
       headers,
-      next: { revalidate: 86400 },
+      next: { revalidate: 86400, tags: ["head-script"] },
     });
 
     if (!res.ok) return null;
