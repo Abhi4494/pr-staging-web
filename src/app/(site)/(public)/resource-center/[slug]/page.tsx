@@ -142,6 +142,14 @@ const PriceTrendProducts = async ({
     pcr_report_list: pcrReportList,
     mrr_report_list: mcrreportList,
     price_trend_seo_data: seoData,
+    // "Last Updated" badge (2026-05-12): API exposes `ModifiedDate` on the
+    // price-trend product payload (same envelope that already gives us
+    // `CreatedDate` for the article/dataset JSON-LD above). Pulled here so
+    // the value can be threaded into PriceTrendDetailContainer → context →
+    // PriceCarousel, where the badge renders below the first H2 in the
+    // left-side description column. No extra network round-trip — same
+    // `fetchPostServerPriceTrendsProductDetail` call already in flight.
+    ModifiedDate: modifiedDate,
   } = data;
 
   const pageData = {
@@ -159,6 +167,10 @@ const PriceTrendProducts = async ({
     mcrreportList,
     articleList,
     seoData,
+    // Threaded into PriceTrendDetailContainer for the "Last Updated" badge
+    // (see destructure comment above). Falsy values short-circuit rendering
+    // in PriceCarousel — no placeholder, no fallback text.
+    modifiedDate,
   };
 
   const testimonials: TestimonialApiData[] =

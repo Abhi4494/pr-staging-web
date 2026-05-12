@@ -32,6 +32,10 @@ type Props = Nullable<{
   clientLogos?: ClientLogos[];
   counterValues?: API_COUNTER_TYPE;
   seoData?: Record<string, string>;
+  // "Last Updated" badge (2026-05-12): server-fetched `ModifiedDate` from
+  // the price-trend product payload, threaded through to PriceCarousel via
+  // context. Falsy → badge does not render (see PriceCarousel.tsx).
+  modifiedDate?: string;
 }>;
 
 type PriceTrendProductDetailContext = Nullable<{
@@ -52,6 +56,10 @@ type PriceTrendProductDetailContext = Nullable<{
   clientLogos: ClientLogos[];
   counterValues: API_COUNTER_TYPE;
   seoData?: Record<string, string>;
+  // Mirror of the `Props.modifiedDate` field — exposed on the context so
+  // PriceCarousel (and any future consumer) can pull it without further
+  // prop-drilling. See usePriceTrendProduct() consumers.
+  modifiedDate?: string;
 }>;
 
 const PriceTrendProduct =
@@ -84,6 +92,11 @@ function PriceTrendDetailContainer({
   clientLogos = [],
   counterValues = null,
   seoData,
+  // "Last Updated" badge (2026-05-12): forwarded from the server page
+  // (resource-center/[slug]/page.tsx) where it was pulled off the API
+  // payload as `ModifiedDate`. Threaded straight onto context so
+  // PriceCarousel can read it without explicit prop wiring.
+  modifiedDate,
 }: Props) {
   return (
     <>
@@ -105,40 +118,27 @@ function PriceTrendDetailContainer({
           testimonials,
           clientLogos,
           counterValues,
-          seoData
+          seoData,
+          // Mirror onto context (see context-type comment above).
+          modifiedDate,
         }}
       >
         {/*
-          Sticky orchestration on this route (lg+ only):
-
-          - Banner-wrapper pins the banner at top:0 z:10 once the user
-            scrolls past it. `lg:`-gated because below lg the banner is
-            tall enough that pinning it would eat most of the viewport.
-          - PriceCarousel's inner `main-swiper` column is sticky with a
-            default offset of `top-[140px]` (≈ banner height on this
-            route at lg+). PriceCarousel exposes a `top` prop so callers
-            in other routes can override the offset; this route uses the
-            default and doesn't pass `top`.
-          - HistoricalNav has its own `sticky top-0 z-20` on its inner
-            nav strip (see HistoricalNav.tsx) — its higher z-index lets
-            it visually take over the pinned slot when its natural top
-            reaches the viewport.
-          - Outer scope <div> is the common containing block: it gives
-            the sticky wrapper a defined release point at the bottom of
-            ProcurementBasement, just before HistoricalNav.
-
           `url` (slug-without-`-price-trends`) is threaded into Banner so
           the "Enquire for Regular Price" CTA can build the
           /resource-center/{url}-price-trends/pricerequest deep-link
           without re-deriving the slug from useParams().
+
+          (NOTE — 2026-05-12: the lg+ sticky-banner orchestration that
+          previously wrapped Banner in `lg:sticky lg:top-0 lg:z-10` and
+          paired with a mobile-compact fixed bar inside Banner.tsx has
+          been REMOVED per stakeholder ask. See Banner.tsx for the
+          companion revert. Banner now renders as a normal in-flow
+          section with no pin behavior on any breakpoint.)
         */}
-        <div>
-          <div className="lg:sticky lg:top-0 lg:z-10 flex flex-col">
-            <Banner productName={productName ?? ""} heading={heading || ""} seoData={seoData || {}} url={url ?? ""} />
-          </div>
-          <PriceCarousel description={analyticsDescription ?? ""} />
-          <ProcurementBasement />
-        </div>
+        <Banner productName={productName ?? ""} heading={heading || ""} seoData={seoData || {}} url={url ?? ""} />
+        <PriceCarousel description={analyticsDescription ?? ""} />
+        <ProcurementBasement />
         {/* <SubscriptionBanner /> */}
         <HistoricalNav />
         <SubscriptionPlans url={url ? url : undefined} />

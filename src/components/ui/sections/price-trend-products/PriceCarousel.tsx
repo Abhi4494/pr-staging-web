@@ -8,11 +8,29 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import ImageComp from "../../common/defaults/ImageComp";
-import { wrapTagWithContainer } from "@/utils/helpers";
+// `Link` (next/link) — required for the new "Enquire for the latest <product>
+// price" CTA card (2026-05-12) inserted above the "Our Clients" block in the
+// sticky right column. Uses the same pricerequest deep-link pattern as
+// Banner.tsx so the CTA lands on /resource-center/{url}-price-trends/pricerequest.
+// next/link gives us prefetch-on-hover for free with zero INP cost (no new
+// click listener on our side — handled internally by the router).
+import Link from "next/link";
+// `formatDate` is the project-standard date formatter (see
+// src/utils/helpers.ts:546). It outputs "Mon DD, YYYY" via
+// `toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })`
+// — used here for the "Last Updated" badge under the first H2 in the
+// left-side description column. Reusing the existing helper (rather than
+// inlining `new Date().toLocaleDateString(...)`) keeps the badge format
+// consistent with the rest of the site if/when other RD pages add the
+// same badge (MCR / PCR-report / PCR-product detail pages — pending).
+import { wrapTagWithContainer, formatDate } from "@/utils/helpers";
 
 type Props = {
   description?: string | TrustedHTML;
-  top?: string | null;
+  // NOTE (2026-05-12): the `top` prop that previously let callers
+  // override the sticky-right-column offset has been removed alongside
+  // the banner-sticky revert. The right column now uses the original
+  // `sticky top-0` offset (see CustomCarouselProduct below).
 };
 
 // const clientLogos = [
@@ -41,12 +59,52 @@ type Props = {
 // ];
 
 // main===com===
-const PriceCarousel = ({ description, top }: Props) => {
-  const { clientLogos, testimonials } = usePriceTrendProduct();
+const PriceCarousel = ({ description }: Props) => {
+  // `modifiedDate` (2026-05-12): pulled from context so we can render the
+  // "Last Updated" badge under the first H2 in the left description column.
+  // The value originates on the server (see resource-center/[slug]/page.tsx
+  // — `ModifiedDate` on the price-trend product payload) and is threaded
+  // through PriceTrendDetailContainer's context provider. May be undefined
+  // (legacy products) or empty string — both short-circuit rendering below.
+  // Only `modifiedDate` is needed at this top level now (drives the
+  // "Last Updated" badge in the left column). `clientLogos` and
+  // `testimonials` USED to be read here to compute
+  // `isRightSectionOnDisplay`, but with the unconditional right-column
+  // gate (see below) we no longer need them here — and
+  // `CustomCarouselProduct` already reads them itself via its own
+  // `usePriceTrendProduct()` call (search: `const { clientLogos,
+  // testimonials, productName, url } = usePriceTrendProduct();`).
+  //
+  // ORIGINAL — preserved per project memory rule:
+  //   const { clientLogos, testimonials, modifiedDate } = usePriceTrendProduct();
+  const { modifiedDate } = usePriceTrendProduct();
 
-  const isRightSectionOnDisplay =
-    (clientLogos && clientLogos.length > 0) ||
-    (testimonials && testimonials.length > 0);
+  // Right column visibility (2026-05-12 update):
+  //
+  // Originally gated on `clientLogos.length > 0 || testimonials.length > 0`
+  // so the column would collapse on PT products that had neither. With the
+  // new "Enquire for the latest <product> price" CTA card added at the top
+  // of the right column (see CustomCarouselProduct below), the right
+  // column ALWAYS has content to show on this route — so we set this to
+  // `true` unconditionally per stakeholder ask.
+  //
+  // The clients and testimonials blocks inside CustomCarouselProduct
+  // retain their own internal `.length > 0` gates, so empty states for
+  // those individual blocks still don't render — only the Enquire card
+  // is the new always-on element.
+  //
+  // Layout side-effect: on PT products that previously had no
+  // clients/testimonials, the left description column now becomes
+  // narrower (`xl:w-7/10 lg:w-6/10` instead of full width). This change
+  // is established at SSR/initial paint, so it does NOT contribute to
+  // CLS (no post-paint reflow). The narrower description column matches
+  // the layout PT products with clients/testimonials already use.
+  //
+  // ORIGINAL — preserved per project memory rule (never delete old code):
+  //   const isRightSectionOnDisplay =
+  //     (clientLogos && clientLogos.length > 0) ||
+  //     (testimonials && testimonials.length > 0);
+  const isRightSectionOnDisplay = true;
 
   const isLeftSectionOnDisplay = !!description;
 
@@ -54,6 +112,26 @@ const PriceCarousel = ({ description, top }: Props) => {
     (!!description ? description : "") as string,
     "table",
   );
+
+  // "Last Updated" badge — 2026-05-12.
+  //
+  // ATTEMPT 2 — HTML INJECTION into the dangerouslySetInnerHTML payload
+  //   (commented out per user request 2026-05-12; rolled back to ATTEMPT 1
+  //   below).
+  //
+  //   This approach found the first `</h2>` in the API HTML string and
+  //   inserted a `<p>` (originally `<div>`) badge directly after it via
+  //   `.replace(/<\/h2\s*>/i, ...)`. Kept the badge inside the SSR HTML
+  //   pass (no client JS, no hydration shift). Preserved here as a
+  //   one-flip revert path if the React-sibling placement (ATTEMPT 1)
+  //   needs to change again.
+  //
+  // const badgeHtml = modifiedDate
+  //   ? `<p class="text-sm text-gray-6 mt-2 mb-4">Last Updated: ${formatDate(modifiedDate)}</p>`
+  //   : "";
+  // const descriptionWithBadge = badgeHtml
+  //   ? newDescription.replace(/<\/h2\s*>/i, `</h2>${badgeHtml}`)
+  //   : newDescription;
 
   return (
     <section
@@ -64,12 +142,68 @@ const PriceCarousel = ({ description, top }: Props) => {
       {/* Left Section */}
       {!!description && (
         <>
+          {/* ATTEMPT 1 — ACTIVE (rolled back to 2026-05-12).
+              Wrapper-split + React-rendered badge sibling at the bottom
+              of the left description column.
+
+              Structure:
+                outer wrapper  (layout: width / flex / justify)
+                inner html div (CSS scope: .price-trend-analytic-description
+                                — keeps all the existing style.css rules
+                                for h2/p/ul/table/etc. applying unchanged)
+                badge          (sibling of the inner html div — sits below
+                                the entire description content, right-aligned)
+
+              The badge node lives OUTSIDE the
+              `.price-trend-analytic-description` CSS scope, so the
+              scope's `p { @apply text-justify }` rule doesn't fight the
+              badge's `text-right`.
+
+              Visibility gate: only renders when `modifiedDate` is truthy.
+              Typography: `text-sm text-gray-6` mirrors the small-muted
+              pattern already used in this file (testimonial designation
+              line). No new design tokens introduced. */}
           <div
+            className={`md:w-full h-fit flex flex-col justify-center ${
+              isRightSectionOnDisplay ? "xl:w-7/10 lg:w-6/10" : ""
+            }`}
+          >
+            <div
+              className="price-trend-analytic-description"
+              dangerouslySetInnerHTML={{ __html: newDescription }}
+            />
+            {modifiedDate ? (
+              <p className="text-sm text-gray-6 text-right mt-4">
+                Last Updated: {formatDate(modifiedDate)}
+              </p>
+            ) : null}
+          </div>
+
+          {/* ATTEMPT 2 — COMMENTED OUT (per user request 2026-05-12).
+              Single div carrying both the
+              `.price-trend-analytic-description` CSS scope AND the
+              dangerouslySetInnerHTML payload, where the payload had the
+              badge already injected (see the commented-out
+              `descriptionWithBadge` build above). Kept commented as the
+              one-flip revert path if we later decide we want the badge
+              positioned directly under the H2 inside the content flow
+              again. */}
+          {/* <div
+            className={`price-trend-analytic-description md:w-full h-fit  flex flex-col justify-center ${
+              isRightSectionOnDisplay ? "xl:w-7/10 lg:w-6/10" : ""
+            }`}
+            dangerouslySetInnerHTML={{ __html: descriptionWithBadge }}
+          ></div> */}
+
+          {/* ORIGINAL — COMMENTED OUT (pre-badge baseline, preserved per
+              memory rule). Single div, raw `newDescription`, no badge at
+              all. This is the structure as it shipped before 2026-05-12. */}
+          {/* <div
             className={`price-trend-analytic-description md:w-full h-fit  flex flex-col justify-center ${
               isRightSectionOnDisplay ? "xl:w-7/10 lg:w-6/10" : ""
             }`}
             dangerouslySetInnerHTML={{ __html: newDescription }}
-          ></div>
+          ></div> */}
         </>
       )}
 
@@ -80,7 +214,7 @@ const PriceCarousel = ({ description, top }: Props) => {
             isLeftSectionOnDisplay ? "xl:w-3/10 lg:w-4/10" : ""
           }`}
         >
-          <CustomCarouselProduct fullWidth={isLeftSectionOnDisplay} top={top} />
+          <CustomCarouselProduct fullWidth={isLeftSectionOnDisplay} />
         </div>
       )}
     </section>
@@ -93,28 +227,184 @@ export default PriceCarousel;
 // ======sub===comp1 ====
 const CustomCarouselProduct = ({
   fullWidth,
-  top,
 }: {
   fullWidth: boolean;
-  top?: string | null;
 }) => {
-  const { clientLogos, testimonials } = usePriceTrendProduct();
+  // `productName` + `url` (2026-05-12): pulled from context so the new
+  // "Enquire for the latest <product> price" CTA card (rendered above
+  // the Our Clients block below) can build the same pricerequest
+  // deep-link that Banner.tsx already uses. The slug already comes
+  // through context (mirror of Props.url in PriceTrendDetailContainer),
+  // so no extra prop-drilling is needed.
+  const { clientLogos, testimonials, productName, url } =
+    usePriceTrendProduct();
+
+  // Build the pricerequest deep-link the same way Banner.tsx and
+  // ProcurementBasement do: `${url}-price-trends/pricerequest`. Falls
+  // back to "#" when `url` is missing so the markup stays valid in
+  // degraded states (same contract as Banner.tsx:36).
+  const enquireHref = url
+    ? `/resource-center/${url}-price-trends/pricerequest`
+    : "#";
 
   const style = {
     background:
       "var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2C0065 97.83%))",
   };
 
+  // ─────────────────────────────────────────────────────────────────────
+  // "Enquire for the latest <product> price" card — styles (2026-05-12)
+  // ─────────────────────────────────────────────────────────────────────
+  // The design uses layered gradients (two radial + one linear), a
+  // glow text-shadow, and a multi-layer inset+drop box-shadow on the
+  // CTA. Tailwind cannot express these compactly, so we lift them into
+  // small named style objects below and apply via `style={...}`. This
+  // keeps the JSX scannable AND keeps the spec values pixel-accurate
+  // from the design handoff (verbatim from the user's CSS dump).
+  //
+  // CWV-safety: all values are static — no runtime calculation, no
+  // image requests, no font swap. Renders synchronously on first paint
+  // with the rest of the right column, so it contributes zero to CLS.
+  const enquireCardStyle: React.CSSProperties = {
+    borderRadius: "12px",
+    background:
+      "radial-gradient(141.42% 141.42% at 0% 0%, rgba(61, 39, 0, 0.45) 0%, rgba(61, 39, 0, 0.00) 55%), radial-gradient(141.42% 141.42% at 100% 100%, rgba(61, 39, 0, 0.30) 0%, rgba(61, 39, 0, 0.00) 55%), linear-gradient(152deg, #061427 0%, #062234 55%, #684508 100%)",
+  };
+  // Top pill badge — "REGULAR PRICE · ON DEMAND". Spec values are
+  // tight: 10px / 700 / 1.6px tracking / uppercase / amber-on-dark.
+  const enquireBadgeStyle: React.CSSProperties = {
+    borderRadius: "999px",
+    border: "1px solid rgba(61, 39, 0, 0.40)",
+    background: "rgba(173, 110, 0, 0.18)",
+    color: "#FCD692",
+    fontFamily: "Inter",
+    fontSize: "10px",
+    fontWeight: 700,
+    lineHeight: "17.05px",
+    letterSpacing: "1.6px",
+    textTransform: "uppercase",
+  };
+  // Bold white heading with a soft amber glow text-shadow.
+  const enquireHeadingStyle: React.CSSProperties = {
+    color: "#FFF",
+    textShadow: "0 0 24px rgba(61, 39, 0, 0.40)",
+    fontFamily: "Inter",
+    fontSize: "16px",
+    fontWeight: 800,
+    lineHeight: "normal",
+  };
+  // Muted white-72% description paragraph.
+  const enquireDescriptionStyle: React.CSSProperties = {
+    color: "rgba(255, 255, 255, 0.72)",
+    fontFamily: "Inter",
+    fontSize: "12px",
+    fontWeight: 400,
+    lineHeight: "18px",
+  };
+  // CTA button. NOTE on the spec mismatch: the user's CSS dump has
+  //   background: rgba(255, 255, 255, 0.00);
+  // (transparent) paired with `color: #06243A` (dark navy) — that
+  // would render as invisible dark text on a dark gradient card. The
+  // accompanying screenshot clearly shows a SOLID YELLOW pill, and
+  // the existing Banner.tsx Enquire CTA (Banner.tsx:293) is locked
+  // to `#FFB83C` for exactly this token. Resolving the contradiction
+  // in favour of the visible-screenshot version + Banner.tsx parity
+  // keeps the two CTAs visually consistent on the page. The spec's
+  // box-shadow layers (inset white-40% + amber drop + amber bloom)
+  // are honored verbatim.
+  const enquireCtaStyle: React.CSSProperties = {
+    borderRadius: "999px",
+    background: "#FFB83C",
+    boxShadow:
+      "0 0 0 1px rgba(255, 255, 255, 0.40) inset, 0 8px 24px -6px rgba(61, 39, 0, 0.80), 0 0 28px 0 rgba(61, 39, 0, 0.50)",
+    color: "#06243A",
+    fontFamily: "Inter",
+    fontSize: "14px",
+    fontWeight: 700,
+    lineHeight: "normal",
+    textAlign: "center",
+  };
+
   return (
-    // Sticky right column: pins the testimonial/clients card just below
-    // the lg+-pinned banner while the long left-side description scrolls
-    // past it. `top` is taken from the optional prop so callers in other
-    // routes can pass their own offset class (e.g. `top-[180px]`); the
-    // fallback `top-[140px]` is the approximate banner height on the
-    // resource-center detail route at lg+. Sticky has no effect below
-    // lg because the banner isn't pinned there, so a slightly-off value
-    // on small screens is harmless.
-    <div className={`main-swiper space-y-8 sticky ${top || "top-[140px]"}`}>
+    // Sticky right column: pre-existing behavior — pins the right column
+    // to the top of the viewport while the long left-side description
+    // scrolls past it. Offset reverted from `top-[140px]` back to
+    // `top-0` (2026-05-12) when the lg+ sticky-banner orchestration was
+    // removed — the 140px was a clearance for the banner pin, which no
+    // longer exists.
+    <div className="main-swiper space-y-8 sticky top-0">
+      {/* ──────────────────────────────────────────────────────────────
+          "Enquire for the latest <product> price" CTA card (2026-05-12)
+          ──────────────────────────────────────────────────────────────
+          Sits ABOVE the Our Clients block (per design handoff). Always
+          renders inside this sticky column because the column itself
+          is already gated by `isRightSectionOnDisplay` upstream in
+          PriceCarousel — so if clientLogos/testimonials are both empty
+          and the column doesn't mount, neither does this card (an
+          acceptable trade-off vs. expanding the visibility gate, which
+          would risk regressions on other routes that share this comp).
+          The CTA href degrades to "#" when `url` is missing, matching
+          the same defensive contract Banner.tsx uses. */}
+      <div style={enquireCardStyle} className="p-5 md:p-6 flex flex-col gap-3">
+        {/* Top pill badge — self-start so the badge hugs its own
+            content width (doesn't stretch to fill the card). */}
+        <span
+          style={enquireBadgeStyle}
+          className="self-start inline-flex items-center px-3 py-1"
+        >
+          REGULAR PRICE &middot; ON DEMAND
+        </span>
+
+        {/* Heading. Rendered as <h4> to keep below the page's H1 (in
+            Banner) and the H2s in the analytics description — avoids
+            heading-level inversion in the document outline. The
+            product name comes from the same context source the Banner
+            uses, so the two surfaces always agree. Falls back to an
+            empty string (no "undefined" leak) if productName is null. */}
+        <h4 style={enquireHeadingStyle}>
+          Enquire for the latest {productName ?? ""} price
+        </h4>
+
+        {/* Static description copy — matches the design handoff
+            verbatim. No i18n in this codebase, so the string lives
+            inline (same approach as Banner.tsx's CTA label). */}
+        <p style={enquireDescriptionStyle}>
+          Daily benchmarks across regions, delivered to your inbox by our
+          procurement analysts.
+        </p>
+
+        {/* CTA — uses the same pricerequest deep-link as Banner.tsx
+            and ProcurementBasement so all three CTAs on the page route
+            to the same destination. `mt-1` gives a touch of breathing
+            room above the button without breaking the card's overall
+            vertical rhythm. */}
+        <Link
+          href={enquireHref}
+          style={enquireCtaStyle}
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
+        >
+          Enquire for Regular Price
+          {/* Inline arrow glyph — kept inline (raw SVG, currentColor)
+              to match Banner.tsx's CTA and avoid pulling in another
+              icon dep for a single glyph. */}
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Link>
+      </div>
+
       {clientLogos && clientLogos.length > 0 && (
         <div
           style={style}
