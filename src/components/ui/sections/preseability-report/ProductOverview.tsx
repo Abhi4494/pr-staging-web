@@ -110,7 +110,7 @@ function ProductOverview({
             <div className="col-span-12 lg:col-span-8 xl:col-span-9 space-y-8 flex flex-col">
               <div className="space-y-4">
                 <div className="bg-gray-4 stn-pad-x py-4 leading-12">
-                  <h2 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
+                  <h2 className="stn-h2 font-normal! text-purple-2">
                     Product Overview
                   </h2>
                 </div>

@@ -82,7 +82,7 @@ function Report({ productName, faqs, reportList }: props) {
         <div className="report-container">
           <div className="space-y-6">
             <div className="bg-gray-4 stn-pad-x py-4 leading-14">
-              <h2 className="stn-h2 font-normal! text-purple-2 pl-4 border-l border-dark-purple-1">
+              <h2 className="stn-h2 font-normal! text-purple-2">
                 {productName} Reports
               </h2>
             </div>
