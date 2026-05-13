@@ -1098,7 +1098,7 @@
   @apply list-disc pl-4;
 }
 .pcr-product-overview h2 {
-  @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[41px] md:text-[30px] text-[25px] xl:leading-normal;
+  @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[41px] md:text-[30px] text-[25px] xl:leading-normal text-left;
 }
 .pcr-product-overview h2 strong {
   @apply font-medium;
@@ -1107,10 +1107,7 @@
   @apply font-medium leading-normal;
 }
 .pcr-product-overview h3 {
-  @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[38px] md:text-[25px] text-[18px];
-}
-.pcr-product-overview h3 {
-  @apply font-medium;
+  @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[38px] md:text-[25px] text-[18px] text-left font-medium;
 }
 
 /* News and Articel */
