@@ -1,20 +1,30 @@
 import Image from "next/image";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 import Link from "next/link";
+// Author Module NOT yet wired on this route (pending API). Reused here
+// purely for its standalone "Last Updated <date>" line: when `authors`
+// is null/empty WrittenBySection renders ONLY that line (no byline pill),
+// and self-hides entirely if the date is also blank. When the PCR
+// product author API lands, pass `authors` here too — no other change.
+import WrittenBySection from "../../common/WrittenBySection";
 
 type props = {
   productName: string;
   h1Text?: string;
+  // API `ModifiedDate` (pre-formatted human string, e.g. "August, 2024"),
+  // threaded from PCRPageContainer → productDetails. Optional/nullable so
+  // failure paths compile and the line just self-hides.
+  lastUpdated?: string | null;
 };
 
-function PreseabilityReportBanner({ productName, h1Text="" }: props) {
+function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null }: props) {
   return (
     <>
       <section className="preseability-report-banner-section mb-0 relative overflow-hidden">
         <div className="banner-container pcr-banner-gradient py-[50px] px-[36px] tab-sm:p-4">
           <div className="flex flex-col-reverse md:flex-row xl:gap-28 gap-2">
             {/* Left Content */}
-            <div className="text-left text-white lg:w-11/12 my-auto">
+            <div className="flex flex-col text-left text-white lg:w-11/12">
               <h1 className="stn-h1 font-medium mb-4 capitalize">
                 {h1Text || `${productName} Production Cost Reports`} 
               </h1>
@@ -27,7 +37,7 @@ function PreseabilityReportBanner({ productName, h1Text="" }: props) {
               </p> */}
               <Link
                 href="/cost-analysis"
-                className="py-3 px-5 relative z-50 font-light text-white inline-block mb-6 bg-white/16 hover:bg-white hover:text-black border border-white rounded-xl"
+                className="py-3 px-5 w-fit relative z-50 font-light text-white inline-block mb-6 bg-white/16 hover:bg-white hover:text-black border border-white rounded-xl"
                 >
                 View All Reports
               </Link>
@@ -45,6 +55,18 @@ function PreseabilityReportBanner({ productName, h1Text="" }: props) {
                   classes="capitalize"
                 />
               </BreadCrumbs>
+
+              {/* "Last Updated <date>" line (2026-05-18). Author byline is
+                  not wired on this route yet, so WrittenBySection renders
+                  this line standalone (authors null → no pill). Sits at
+                  the bottom of the left banner content, mirroring the
+                  MCR / cost-analysis banner placement. `pt-4` gives it
+                  rhythm below the breadcrumbs. */}
+              <WrittenBySection
+                authors={null}
+                lastUpdated={lastUpdated}
+                className="pt-4 mt-auto"
+              />
             </div>
 
             {/* Right Image */}

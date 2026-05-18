@@ -141,6 +141,7 @@ const PriceTrendProducts = async ({
     article_list: articleList,
     pcr_report_list: pcrReportList,
     mrr_report_list: mcrreportList,
+    product_faqs: productFaqs,
     price_trend_seo_data: seoData,
     // "Last Updated" badge (2026-05-12): API exposes `ModifiedDate` on the
     // price-trend product payload (same envelope that already gives us
@@ -166,6 +167,7 @@ const PriceTrendProducts = async ({
     pcrReportList,
     mcrreportList,
     articleList,
+    productFaqs,
     seoData,
     // Threaded into PriceTrendDetailContainer for the "Last Updated" badge
     // (see destructure comment above). Falsy values short-circuit rendering

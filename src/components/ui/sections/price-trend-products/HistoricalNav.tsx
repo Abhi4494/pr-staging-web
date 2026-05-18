@@ -5,6 +5,7 @@ import Button from "../../common/Button";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import ProductOverview from "./ProductOverview";
+import ProductFaqs from "./ProductFaqs";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import HistoricalPriceTrend from "./HistoricalPriceTrend";
 import RelatedReports from "./RelatedReports";
@@ -18,6 +19,8 @@ const HistoricalNav = () => {
     historicalPriceTrend,
     pcrReportList,
     mcrreportList,
+    productName,
+    productFaqs,
   } = usePriceTrendProduct();
 
   const IsReportsDataEmpty =
@@ -212,6 +215,11 @@ const HistoricalNav = () => {
       {/* {All other diss cards } */}
       <div className={`${tabs[0].show ? "" : "py-8 "} all-others-components`}>
         <ProductOverview ref={sectionRefs[2]} />
+
+        {/* FAQ accordion — sits inside the product-overview area, directly
+            above the "Our Price Analysis Methodology" block. Data-driven
+            from `product_faqs` (via context); self-hides when empty. */}
+        <ProductFaqs productName={productName} faqs={productFaqs} />
 
         <div ref={sectionRefs[3]}>
           <div className="relative w-full">

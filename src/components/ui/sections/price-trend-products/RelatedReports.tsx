@@ -58,7 +58,7 @@ function RelatedReports({ ref }: Props) {
                     className="bg-white border border-gray-4 rounded-xl shadow-sm hover:shadow-md transition"
                   >
                     <div className="pt-6 pl-6 bg-gradient-to-b from-white to-indigo-50 md:rounded-br-4xl w-full md:max-w-3xl">
-                      <h3 className="md:text-2xl font-medium main-inter text-lg text-purple-1 pb-4">
+                      <h3 className="md:text-2xl font-medium main-inter text-lg text-purple-1 pb-4 text-left">
                         {report.ShortTitle}
                       </h3>
                     </div>
