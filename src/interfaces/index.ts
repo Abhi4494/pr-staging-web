@@ -246,6 +246,20 @@ export interface API_FAQs {
   FaqContent: string;
 }
 
+// `product_faqs` on the price-trend product-detail response
+// (/api/v1/product/price-trend). Confirmed live shape (sample payload):
+//   { "id": "1", "faq_heading": "...", "faq_content": "..." }
+// Keys are snake_case and `id` is a STRING-encoded number ("1", "10").
+// Every field is left optional + id widened to string|number because the
+// backend is CMS-driven: rows can be half-filled and the numeric vs string
+// id form is not contractually guaranteed. Coerce, don't trust, at the use
+// site (see ProductFaqs.tsx).
+export interface API_ProductFaqs {
+  id?: string | number;
+  faq_heading?: string;
+  faq_content?: string;
+}
+
 export interface API_Category {
   CategoryId: string;
   CategoryName: string;

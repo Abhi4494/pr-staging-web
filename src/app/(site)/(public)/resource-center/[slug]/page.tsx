@@ -141,6 +141,7 @@ const PriceTrendProducts = async ({
     article_list: articleList,
     pcr_report_list: pcrReportList,
     mrr_report_list: mcrreportList,
+    product_faqs: productFaqs,
     price_trend_seo_data: seoData,
   } = data;
 
@@ -158,6 +159,7 @@ const PriceTrendProducts = async ({
     pcrReportList,
     mcrreportList,
     articleList,
+    productFaqs,
     seoData,
   };
 

@@ -136,8 +136,18 @@ function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
               spec 2026-04-27: "very bottom of content but above the
               padding given to the entire section". Renders nothing when
               `authors` is null/empty so the banner collapses cleanly for
-              reports with no qualifying authors. */}
-          <WrittenBySection authors={authors} />
+              reports with no qualifying authors.
+
+              `lastUpdated` (2026-05-18, PCR pass): API `ModifiedDate`,
+              carried inside the reportDetail bag (see pcr/api.ts) and
+              forwarded as the "Last Updated <date>" line stacked above
+              the byline. Blank/missing → WrittenBySection drops the line
+              (and the whole component still self-hides when authors are
+              also empty). */}
+          <WrittenBySection
+            authors={authors}
+            lastUpdated={reportDetail.lastUpdated as string | null | undefined}
+          />
         </div>
       </section>
     </>

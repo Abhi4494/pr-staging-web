@@ -11,6 +11,7 @@ import RelatedNews from "@/components/ui/sections/price-trend-products/RelatedNe
 // import SubscriptionBanner from "@/components/ui/sections/price-trend-products/SubscriptionBanner";
 import SubscriptionPlans from "@/components/ui/sections/price-trends/SubscriptionPlans";
 import { API_COUNTER_TYPE, Nullable } from "@/types";
+import { API_ProductFaqs } from "@/interfaces";
 import React from "react";
 import { TestimonialApiData } from "../homepage/TestimonialCarousel";
 
@@ -28,6 +29,7 @@ type Props = Nullable<{
   pcrReportList: Record<string, string>[];
   mcrreportList: Record<string, string>[];
   articleList: Record<string, string>[];
+  productFaqs?: API_ProductFaqs[];
   testimonials?: TestimonialApiData[];
   clientLogos?: ClientLogos[];
   counterValues?: API_COUNTER_TYPE;
@@ -48,6 +50,7 @@ type PriceTrendProductDetailContext = Nullable<{
   pcrReportList: Record<string, string>[];
   mcrreportList: Record<string, string>[];
   articleList: Record<string, string>[];
+  productFaqs: API_ProductFaqs[];
   testimonials: TestimonialApiData[];
   clientLogos: ClientLogos[];
   counterValues: API_COUNTER_TYPE;
@@ -80,6 +83,7 @@ function PriceTrendDetailContainer({
   pcrReportList,
   mcrreportList,
   articleList,
+  productFaqs = [],
   testimonials = [],
   clientLogos = [],
   counterValues = null,
@@ -102,6 +106,7 @@ function PriceTrendDetailContainer({
           pcrReportList,
           mcrreportList,
           articleList,
+          productFaqs,
           testimonials,
           clientLogos,
           counterValues,

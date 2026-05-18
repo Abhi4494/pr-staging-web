@@ -67,6 +67,22 @@ interface WrittenBySectionProps {
    * banners leave it unset.
    */
   reverse?: boolean;
+
+  /**
+   * "Last Updated <date>" line rendered ABOVE the byline pill inside the
+   * report banner (user spec 2026-05-18, MCR report route first). The
+   * value is the API's pre-formatted `ModifiedDate` string (e.g.
+   * "December, 2025") — rendered verbatim, NOT re-parsed/re-formatted,
+   * because the backend already returns a human string and its exact
+   * shape varies per report.
+   *
+   * null / undefined / blank → the line is omitted entirely (no "Last
+   * Updated " dangling, no empty node, CLS-safe). When BOTH this and
+   * `authors` are empty the whole component still returns null, exactly
+   * as before — so non-MCR callers that never pass this prop are
+   * byte-identical.
+   */
+  lastUpdated?: string | null;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -93,77 +109,139 @@ function joinNames(names: string[]): string {
 /*                                 Component                                  */
 /* -------------------------------------------------------------------------- */
 
-const WrittenBySection = ({ authors, className = "", reverse = false }: WrittenBySectionProps) => {
+const WrittenBySection = ({
+  authors,
+  className = "",
+  reverse = false,
+  lastUpdated = null,
+}: WrittenBySectionProps) => {
 
-  // No-op render when there's nothing to show. Banner stays clean —
-  // this is the contract the resource-center banner relies on so the
+  // Normalise the "Last Updated" value once. CMS/API-fed, so coerce
+  // defensively: null/undefined → "", then trim so a whitespace-only
+  // value also counts as "no date" and the line is dropped (no dangling
+  // "Last Updated " label, CLS-safe — nothing renders rather than an
+  // empty node that would later collapse).
+  const lastUpdatedClean = String(lastUpdated ?? "").trim();
+  const hasLastUpdated = lastUpdatedClean.length > 0;
+
+  const hasAuthors = !!authors && authors.length > 0;
+
+  // No-op render when there's nothing to show AT ALL. Banner stays clean
+  // — this is the contract the resource-center banner relies on so the
   // yellow CTA can be the only right-column element until the
-  // resource-center authors API is wired.
-  if (!authors || authors.length === 0) return null;
+  // resource-center authors API is wired. NOTE: the early-return guard
+  // is now "no authors AND no date" (was "no authors"): a report with a
+  // ModifiedDate but no qualifying authors still surfaces the
+  // "Last Updated" line on its own.
+  if (!hasAuthors && !hasLastUpdated) return null;
 
-  // ---- Single-author path: delegate entirely to the existing primitive. ----
-  // Preserves the exact UX the page had with the hardcoded
-  // <WrittenByStrip name="Corey Morris" /> — same dark pill, same avatar
-  // size, same fallback to GenericUserIcon when image is empty. Zero
-  // visual diff vs the hardcoded version (other than the actual name).
-  // `reverse` is forwarded so the resource-center banner gets its
-  // lg+-only avatar-on-right layout for a single author too.
-  if (authors.length === 1) {
-    const a = authors[0];
-    return (
+  // ---- Build the byline element (author pill) — or null. ----
+  // Extracted into a variable (was an early `return`) so it can sit
+  // BELOW the new "Last Updated" line inside the shared column wrapper.
+  let byline: React.ReactNode = null;
+
+  if (hasAuthors && authors!.length === 1) {
+    // Single-author path: delegate entirely to the existing primitive.
+    // Preserves the exact UX the page had with the hardcoded
+    // <WrittenByStrip name="Corey Morris" /> — same dark pill, same
+    // avatar size, same GenericUserIcon fallback. `reverse` is forwarded
+    // so the resource-center banner keeps its lg+-only avatar-on-right
+    // layout. NOTE: `className` is NO LONGER forwarded here — it now sits
+    // on the column wrapper below (see comment there) so the banner
+    // positioning class (e.g. MCR's `max-[1481px]:pt-10`) moves the date
+    // line + pill together as one block instead of only the pill. The
+    // strip therefore falls back to its own default `pr-2 py-2` padding.
+    const a = authors![0];
+    byline = (
       <WrittenByStrip
+        // OLD (preserved per repo rule "never delete old code"):
+        //   className={className}  — pre-2026-05-18, before the
+        //   "Last Updated" line wrapped the byline in a column and the
+        //   positioning class was lifted to that wrapper.
         // `image` is optional on WrittenByStrip; empty string would still
-        // hit the `image ?` truthy check inside the strip and try to render
-        // <ImageComp src="" />. Pass undefined when the API returns null
-        // so the strip falls back to its built-in GenericUserIcon SVG.
+        // hit the `image ?` truthy check inside the strip and try to
+        // render <ImageComp src="" />. Pass undefined when the API
+        // returns null so the strip falls back to its GenericUserIcon.
         image={a.profile_image || undefined}
         name={a.author_name}
-        className={className}
         reverse={reverse}
       />
     );
+  } else if (hasAuthors) {
+    // Multi-author path: bespoke pill, no avatar, joined names.
+    // Mirrors WrittenByStrip's outer pill styling (rounded-[10px],
+    // gap-3, dark text on transparent bg) but drops the avatar column.
+    // `pr-2 py-2` matches WrittenByStrip's default so the pill sits at
+    // the same vertical rhythm regardless of author count. `reverse`
+    // adds `lg:items-end` so the joined names right-align at lg+,
+    // visually consistent with the single-author flipped layout.
+    const joined = joinNames(authors!.map((a) => a.author_name));
+
+    byline = (
+      // OLD (preserved per repo rule "never delete old code"):
+      //   `overflow-hidden` mirrored WrittenByStrip's outer pill but was
+      //   never needed here (no decorative stripe). Same symptom as the
+      //   strip: the cap of "W" in "Written By" was clipped at non-100%
+      //   browser zoom. Removed in lockstep with WrittenByStrip.tsx.
+      //   ALSO previously: `${className || "pr-2 py-2"}` — the
+      //   positioning class moved to the column wrapper on 2026-05-18,
+      //   so this pill now always uses the default `pr-2 py-2`.
+      <div className="relative inline-flex items-center gap-3 rounded-[10px] pr-2 py-2">
+        {/*
+          Text block. Mirrors WrittenByStrip's right-hand "Written By" +
+          name layout exactly so the multi-author pill reads as the same
+          component family — only the leading avatar is removed.
+          `lg:items-end` (when reverse is on) right-aligns both lines at
+          lg+, matching the avatar-on-right Figma for resource-center.
+        */}
+        <div className={`relative flex flex-col leading-tight ${reverse ? "lg:items-end" : ""}`}>
+          <span
+            className="text-white font-semibold text-xs capitalize"
+            style={{ lineHeight: "9.34px" }}
+          >
+            Written By
+          </span>
+          <span className="text-white font-semibold text-base leading-normal mt-1">
+            {joined}
+          </span>
+        </div>
+      </div>
+    );
   }
 
-  // ---- Multi-author path: bespoke pill, no avatar, joined names. ----
-  // Mirrors WrittenByStrip's outer pill styling (rounded-[10px], gap-3,
-  // dark text on transparent bg) but drops the avatar column. Padding
-  // (`pr-2 py-2`) matches WrittenByStrip's default so the strip sits at
-  // the same vertical rhythm inside the banner regardless of count.
-  // `reverse` adds `lg:items-end` so the joined names right-align at lg+
-  // — visually consistent with the single-author flipped layout. Below
-  // lg the names left-align (default), matching the strip's sub-lg
-  // behavior.
-  const joined = joinNames(authors.map((a) => a.author_name));
-
+  // ---- Column wrapper: "Last Updated" line stacked above the byline. ----
+  // `className` (banner positioning, e.g. MCR's `max-[1481px]:pt-10`)
+  // moved here from the inner strip/pill so the date line and the byline
+  // travel together as one block. `inline-flex` keeps the wrapper
+  // shrink-to-content (matches the old inline pill footprint) so it
+  // doesn't stretch across the banner column. `gap-2` is the small
+  // vertical rhythm between the date line and the pill seen in the
+  // 2026-05-18 design. For callers that pass no className and no
+  // lastUpdated (price-trend / report-sample banners) this is a single
+  // child inside an inline-flex column — visually identical to the
+  // pre-change bare strip, so those routes are unaffected.
   return (
-    // OLD (preserved per repo rule "never delete old code"):
-    //   `overflow-hidden` mirrored WrittenByStrip's outer pill but was
-    //   never needed here (this multi-author path has no decorative
-    //   stripe). Same symptom as the strip: the cap of "W" in
-    //   "Written By" was being clipped at non-100% browser zoom levels
-    //   due to subpixel rounding pushing the glyph above the line-box.
-    //   Removed in lockstep with WrittenByStrip.tsx.
-    <div
-      className={`relative inline-flex items-center gap-3 rounded-[10px] ${className || "pr-2 py-2"}`}
-    >
-      {/*
-        Text block. Mirrors WrittenByStrip's right-hand "Written By" + name
-        layout exactly so the multi-author pill reads as the same component
-        family — only the leading avatar is removed. `lg:items-end` (when
-        reverse is on) right-aligns both lines at lg+, matching the
-        avatar-on-right Figma for the resource-center banner.
-      */}
-      <div className={`relative flex flex-col leading-tight ${reverse ? "lg:items-end" : ""}`}>
-        <span
-          className="text-white font-semibold text-xs capitalize"
-          style={{ lineHeight: "9.34px" }}
+    <div className={`inline-flex flex-col gap-2 ${className}`}>
+      {hasLastUpdated && (
+        // Spec (user 2026-05-18): Inter 12/500, line-height 20px, white
+        // @ 0.63 opacity. Exact values via inline style (mirrors
+        // WrittenByStrip's `style={{ lineHeight: "9.34px" }}` precedent)
+        // so the design tokens aren't approximated by Tailwind scale
+        // steps. `font-body` = the project's Inter face.
+        <p
+          className="font-body"
+          style={{
+            color: "#FFF",
+            fontSize: "12px",
+            fontWeight: 500,
+            lineHeight: "20px",
+            opacity: 0.63,
+          }}
         >
-          Written By
-        </span>
-        <span className="text-white font-semibold text-base leading-normal mt-1">
-          {joined}
-        </span>
-      </div>
+          Last Updated {lastUpdatedClean}
+        </p>
+      )}
+      {byline}
     </div>
   );
 };

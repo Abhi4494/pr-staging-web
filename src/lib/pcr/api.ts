@@ -55,6 +55,14 @@ export async function fetchPostProductsDetail(
       pcr_report_list: reportList,
       price_section: pricingDetails,
       CreatedDate,
+      // "Last Updated" banner line (user spec 2026-05-18, PCR product
+      // pass). `product/production-cost-report` returns `ModifiedDate`
+      // as a pre-formatted human string (probe: "August, 2024") — same
+      // shape/contract as the MCR + cost-analysis `ModifiedDate`.
+      // Surfaced now so the line shows on this route even before the
+      // author API is wired here (WrittenBySection renders the line
+      // standalone when `authors` is null/empty).
+      ModifiedDate,
     } = data;
 
     return {
@@ -71,6 +79,9 @@ export async function fetchPostProductsDetail(
       reportList,
       pricingDetails,
       CreatedDate,
+      // Forwarded verbatim (no re-parsing). Falsy/missing → "" so
+      // <WrittenBySection> drops the line entirely (no shell, CLS-safe).
+      lastUpdated: ModifiedDate || "",
     };
   } catch (err) {
     // log server-side (optional)
@@ -121,6 +132,18 @@ export async function fetchPostProductReportSummary(
       country_data: country,
       category_data: category,
       CreatedDate,
+      // "Last Updated" banner line (user spec 2026-05-18, PCR pass).
+      // `report/pcr/report-summary` returns `ModifiedDate` as a
+      // pre-formatted human string (probe: "January, 2025") — same
+      // shape/contract as the MCR report-details `ModifiedDate`. Carried
+      // verbatim (no re-parsing) and surfaced via reportDetail below.
+      ModifiedDate,
+      // `report_faqs` on report/pcr/report-summary — the cost-analysis
+      // analog of MCR's `report_faqs` / price-trend's `product_faqs`.
+      // Same CMS feature + (presumed) same {id, faq_heading, faq_content}
+      // shape; currently empty for every report (backend not yet
+      // populated). Default to [] here so downstream is never undefined.
+      report_faqs: reportFaqs,
     } = data;
 
     return {
@@ -139,6 +162,15 @@ export async function fetchPostProductReportSummary(
         country,
         category,
         CreatedDate,
+        // Carried inside reportDetail (a Record<string,unknown> bag) so the
+        // function's return shape stays stable for existing callers; the
+        // cost-analysis layout reads `reportDetail.reportFaqs`.
+        reportFaqs: Array.isArray(reportFaqs) ? reportFaqs : [],
+        // Same Record-bag carry pattern as reportFaqs: the cost-analysis
+        // Banner reads `reportDetail.lastUpdated` and forwards it to
+        // <WrittenBySection lastUpdated />. Falsy/missing → "" so the
+        // line self-hides (no shell, CLS-safe).
+        lastUpdated: ModifiedDate || "",
       },
       seoData: {
         MetaTitle,
