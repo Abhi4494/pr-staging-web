@@ -12,8 +12,13 @@ import SimilarReportSList from "./SimilarReportsList";
 import NeedMoreHelpSection from "../../common/defaults/NeedMoreHelp";
 import ErrorSec from "@/components/ui/sections/error-404/ErrorPage";
 import RenderPopUp from "../../common/popups";
-import { CommonPricingPlan } from "@/interfaces";
+import { CommonPricingPlan, API_ProductFaqs } from "@/interfaces";
 import ReportFAQ from "../../common/ReportFAQ";
+// Shared dynamic FAQ accordion (built for /resource-center/[slug], made
+// route-portable via heading props). Reused here for /reports/[slug] — same
+// accordion body, but no banner bg + left-aligned heading sized to this
+// page's section-heading convention (stn-h3 / purple-1).
+import ProductFaqs from "../price-trend-products/ProductFaqs";
 import KeyInsightsReports from "./KeyInsightsReports";
 import {
   ImageSkeleton,
@@ -53,6 +58,15 @@ type Props = {
   // (handler returned null, empty array, prop missing) all flow into
   // wrappers that render nothing — avoids the legacy "Corey Morris" stub.
   authors?: Author[] | null;
+  // MCR FAQ rows from report-details `report_faqs`, defaulted to [] at the
+  // layout boundary. Optional + nullable so older callers / failure paths
+  // still compile and the accordion just self-hides.
+  reportFaqs?: API_ProductFaqs[] | null;
+  // "Last Updated <date>" banner line (user spec 2026-05-18). The API's
+  // pre-formatted `ModifiedDate` string, threaded down by the layout and
+  // forwarded verbatim to <WrittenBySection />. Optional + nullable so
+  // older callers / failure paths compile and the line just self-hides.
+  lastUpdated?: string | null;
   // reportSummary: TrustedHTML;
   // similarReports?: Record<string, string>[];
   // tocContent: TrustedHTML;
@@ -97,6 +111,10 @@ function MCRReportsContainer({
   // Author Module (2026-04-25): consumed by <WrittenBySection /> in the
   // banner and <AuthorsSection /> below the report summary.
   authors,
+  // MCR FAQ rows — rendered just below the author card (see render site).
+  reportFaqs,
+  // "Last Updated <date>" — forwarded to <WrittenBySection /> in banner.
+  lastUpdated,
 }: // reportSummary,
 // similarReports,
 // tocContent,
@@ -239,7 +257,15 @@ Props) {
         {/* OLD (preserved per memory rule "never delete old code"):
         <WrittenByStrip className="max-[1481px]:pt-10" name="Corey Morris" />
         */}
-        <WrittenBySection className="max-[1481px]:pt-10" authors={authors} />
+        {/* `lastUpdated` (2026-05-18): API ModifiedDate, rendered as the
+            "Last Updated <date>" line stacked above the byline. The
+            `max-[1481px]:pt-10` positioning class now wraps the whole
+            date+byline block (see WrittenBySection column wrapper). */}
+        <WrittenBySection
+          className="max-[1481px]:pt-10"
+          authors={authors}
+          lastUpdated={lastUpdated}
+        />
         </Banner>
         <AdditionalLinks />
         <NavLinks seclinks={tabsData} />
@@ -332,6 +358,31 @@ Props) {
                     <AuthorsSection className="stn-pad-x" authors={authors} />
                   </div>
                 )}
+
+                {/*
+                  Shared FAQ accordion — sits directly below the author card
+                  and above the "Need More Help" section (user spec).
+                  Data: report-details `report_faqs` (empty until backend
+                  fills it → component renders null, no shell/CLS).
+                  Heading differs from the price-trend route per the SS:
+                    - no band background (headingBgClassName="")
+                    - left-aligned (headingAlign="left")
+                    - sized to this page's section-heading convention
+                      (stn-h3 / font-normal! / text-purple-1 — same as the
+                      legacy ReportFAQ <h2>→<h3> rewrite above)
+                    - headingBandClassName carries stn-pad-x so the heading
+                      lines up with the stn-pad-x accordion cards (there's
+                      no full-bleed band here to anchor it).
+                */}
+                <ProductFaqs
+                  faqs={reportFaqs}
+                  headingAs="h3"
+                  sectionBandClassName="mb-[42px] -mt-2 xl:-mt-8"
+                  headingBgClassName=""
+                  headingAlign="left"
+                  headingTextClassName="stn-h3 font-normal! text-purple-1 main-lora"
+                  headingBandClassName="stn-pad-x pb-0"
+                />
 
                 <section>
                   <NeedMoreHelpSection

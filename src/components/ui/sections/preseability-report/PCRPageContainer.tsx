@@ -82,6 +82,10 @@ function PCRPageContainer(props: Props) {
             `${productName} ${productDetails.titleSuffix || ""}` as string
           }
           productName={productName}
+          // "Last Updated <date>" — API ModifiedDate surfaced by
+          // fetchPostProductsDetail as `lastUpdated`. Shown standalone
+          // until the PCR product author API is wired on this route.
+          lastUpdated={productDetails.lastUpdated as string | null | undefined}
         />
         <ExtLinks
           handleHowToOrderReport={handleHowToOrderReport}

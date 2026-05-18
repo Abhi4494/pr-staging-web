@@ -150,6 +150,12 @@ export default async function MCRReportDetailLayout({
     // KeyQuestion: reportSummaryfaqs,
     // TableData: reportSummarytableData,
     ClusterId: cId,
+    // `report_faqs` on report/mrr/report-details — the MCR analog of
+    // price-trend's `product_faqs`. Same CMS feature + (presumed) same
+    // {id, faq_heading, faq_content} shape; currently empty for every
+    // report (backend not yet populated). Threaded down so the shared
+    // ProductFaqs accordion self-hides until it's filled, with no shell.
+    report_faqs: reportFaqs,
   } = data;
 
   const pricingResponse = await fetchPostPricingDetails({
@@ -233,6 +239,16 @@ export default async function MCRReportDetailLayout({
     // both wrappers (AuthorsSection / WrittenBySection) handle null/empty
     // by rendering nothing, so consumers don't need defensive checks.
     authors,
+    // MCR FAQ accordion data (see destructure note above). Default to []
+    // at this boundary so the value is never undefined/null downstream;
+    // the component still re-guards.
+    reportFaqs: Array.isArray(reportFaqs) ? reportFaqs : [],
+    // "Last Updated" banner line (user spec 2026-05-18). `ModifiedDate`
+    // is already present on the report-details payload destructured into
+    // `data` above — a pre-formatted human string (e.g. "December,
+    // 2025"), so it's forwarded verbatim (no re-parsing). Falsy/missing
+    // → "" so WrittenBySection drops the line entirely (no shell, no CLS).
+    lastUpdated: data.ModifiedDate || "",
     // tocContent:
     //   tocResponse.statusCode === 200 ? tocResponse.data.TableOfContent : "",
     // reportSummaryfaqs,

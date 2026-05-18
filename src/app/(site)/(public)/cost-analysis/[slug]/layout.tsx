@@ -42,6 +42,13 @@ import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 //   (1 author = full-width card; 2+ = lg:grid-cols-2 grid; null/empty
 //   renders nothing).
 import AuthorsSection from "@/components/ui/common/AuthorsSection";
+// Shared dynamic FAQ accordion (built for /resource-center/[slug], made
+// route-portable via heading props; reused on /reports/[slug]). Same
+// accordion body here, MCR-style heading (no band bg, left-aligned,
+// stn-h3/purple-1). Data: report/pcr/report-summary `report_faqs`
+// (empty until backend fills it → component renders null, no shell/CLS).
+import ProductFaqs from "@/components/ui/sections/price-trend-products/ProductFaqs";
+import { API_ProductFaqs } from "@/interfaces";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -279,6 +286,24 @@ export default async function Layout({
         >
           {children}
         </ReportOverview>
+        {/*
+          Shared FAQ accordion — sits directly below the Report Overview
+          and above the legacy ReportFAQ section (user spec). Data:
+          report/pcr/report-summary `report_faqs` (empty until backend
+          fills it → renders null, no shell/CLS). Heading matches the
+          /reports/[slug] (MCR) treatment: no band bg, left-aligned,
+          sized to this page's section-heading convention
+          (stn-h3 / font-normal! / text-purple-1, same as the legacy
+          ReportFAQ <h2>→<h3> rewrite); headingBandClassName carries
+          stn-pad-x so the heading lines up with the accordion cards.
+        */}
+        <ProductFaqs
+          faqs={reportDetail.reportFaqs as API_ProductFaqs[] | null}
+          headingBgClassName=""
+          headingAlign="left"
+          headingTextClassName="stn-h3 font-normal! text-purple-1 main-lora"
+          headingBandClassName="stn-pad-x pb-0"
+        />
         <section className="mb-0">
           <ReportFAQ productName={productName} className="py-[50px]" />
         </section>
