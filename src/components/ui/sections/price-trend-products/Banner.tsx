@@ -14,6 +14,16 @@ import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 // automatically without any code change here).
 import WrittenBySection from "../../common/WrittenBySection";
 import type { Author } from "@/lib/author/api";
+// `usePriceTrendProduct` — reads the server-fetched `modifiedDate`
+// (`ModifiedDate` on the price-trend product payload, threaded via
+// PriceTrendDetailContainer's context) so it can be forwarded to
+// <WrittenBySection lastUpdated> as the "Last Updated <date>" banner
+// line. Moved here 2026-05-18 from the retired in-column PriceCarousel
+// badge so this route's "Last Updated" treatment matches the MCR / PCR /
+// cost-analysis / preseability report routes. Same circular-import shape
+// PriceCarousel already relies on safely (context read at call time, not
+// module-eval time).
+import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 
 type Props = {
   productName?: string;
@@ -33,6 +43,13 @@ type Props = {
   authors?: Author[] | null;
 };
 const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
+  // "Last Updated <date>" banner line (2026-05-18) — pulled off the
+  // shared price-trend context (origin: server `ModifiedDate`). Forwarded
+  // to <WrittenBySection lastUpdated> below; falsy/blank → that wrapper
+  // drops the line entirely and, with authors also empty, still renders
+  // nothing (no shell, CLS-safe — unchanged fallback). This replaces the
+  // retired in-column PriceCarousel "Last Updated" badge.
+  const { modifiedDate } = usePriceTrendProduct();
   // Build the pricerequest deep-link the same way <ProcurementBasement />
   // does it (`${url}-price-trends/pricerequest`) so the strip CTA lands
   // on the existing /resource-center/[slug]/pricerequest route. Falls
@@ -278,7 +295,17 @@ const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
                 code change here.
                 `reverse` flips the avatar/text order at lg+ ONLY (per
                 Figma for this route); MCR/PCR banners leave it unset. */}
-            <WrittenBySection authors={authors} reverse />
+            {/* `lastUpdated` (2026-05-18): the "Last Updated <date>"
+                line now lives here via the shared WrittenBySection (was
+                the in-column PriceCarousel badge) so this route matches
+                the MCR/PCR/cost-analysis/preseability banners. With
+                `authors` still empty on this route the wrapper renders
+                ONLY the date line; blank `modifiedDate` → nothing. */}
+            <WrittenBySection
+              authors={authors}
+              lastUpdated={modifiedDate}
+              reverse
+            />
 
             {/* Yellow CTA. Pill-shaped, golden bg with dark text + trailing
                 right-arrow glyph, matching the design spec screenshot.

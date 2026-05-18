@@ -23,7 +23,15 @@ import Link from "next/link";
 // inlining `new Date().toLocaleDateString(...)`) keeps the badge format
 // consistent with the rest of the site if/when other RD pages add the
 // same badge (MCR / PCR-report / PCR-product detail pages — pending).
-import { wrapTagWithContainer, formatDate } from "@/utils/helpers";
+// OLD (preserved per repo rule "never delete old code") — `formatDate`
+// was used by the in-column "Last Updated" badge, commented out
+// 2026-05-18 in favour of the shared <WrittenBySection lastUpdated>
+// banner line (route consistency with MCR / PCR / cost-analysis /
+// preseability). `formatDate` is no longer referenced in this file, so
+// it's dropped from the import to keep eslint (no-unused-vars) clean.
+// Restore it together with the badge block + context read below.
+//   import { wrapTagWithContainer, formatDate } from "@/utils/helpers";
+import { wrapTagWithContainer } from "@/utils/helpers";
 
 type Props = {
   description?: string | TrustedHTML;
@@ -77,7 +85,17 @@ const PriceCarousel = ({ description }: Props) => {
   //
   // ORIGINAL — preserved per project memory rule:
   //   const { clientLogos, testimonials, modifiedDate } = usePriceTrendProduct();
-  const { modifiedDate } = usePriceTrendProduct();
+  //
+  // 2026-05-18: the in-column "Last Updated" badge was retired in favour
+  // of the shared <WrittenBySection lastUpdated> line rendered in
+  // Banner.tsx, so this route's "Last Updated" treatment now matches the
+  // MCR / PCR / cost-analysis / preseability report routes. `modifiedDate`
+  // is therefore no longer consumed in this component — Banner.tsx reads
+  // the same value off the same context directly. This hook call was its
+  // only consumer here, so it's commented out to avoid an unused binding
+  // (CustomCarouselProduct still has its own usePriceTrendProduct() call).
+  // Restore together with the badge block below + the `formatDate` import.
+  //   const { modifiedDate } = usePriceTrendProduct();
 
   // Right column visibility (2026-05-12 update):
   //
@@ -172,11 +190,21 @@ const PriceCarousel = ({ description }: Props) => {
               className="price-trend-analytic-description"
               dangerouslySetInnerHTML={{ __html: newDescription }}
             />
-            {modifiedDate ? (
+            {/* "Last Updated" badge — COMMENTED OUT 2026-05-18.
+                Retired in favour of the shared <WrittenBySection
+                lastUpdated> line rendered in the banner (Banner.tsx) so
+                the resource-center/[slug] route's "Last Updated"
+                treatment is consistent with the MCR / PCR / cost-analysis
+                / preseability report routes. Preserved verbatim per repo
+                rule (never delete old code) — restore this block, the
+                `const { modifiedDate } = usePriceTrendProduct();` read,
+                and the `formatDate` import together to bring the
+                in-column badge back. */}
+            {/* {modifiedDate ? (
               <p className="text-sm text-gray-6 text-right mt-4">
                 Last Updated: {formatDate(modifiedDate)}
               </p>
-            ) : null}
+            ) : null} */}
           </div>
 
           {/* ATTEMPT 2 — COMMENTED OUT (per user request 2026-05-12).
