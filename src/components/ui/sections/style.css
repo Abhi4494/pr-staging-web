@@ -981,9 +981,9 @@
 /* pcr pages */
 
 @media only screen and (min-width: 1200px) {
-  .pcr-key-insights-table .stn-pad-x {
+  /* .pcr-key-insights-table .stn-pad-x {
     height: 920px;
-  }
+  } */
 }
 .pcr-key-insights-table h3 {
   font-size: 38px;
@@ -1010,7 +1010,15 @@
   position: relative;
 }
 @media only screen and (min-width: 1200px) {
-  .pcr-key-insights-table .key-in-image-area {
+  /* .pcr-key-insights-table .key-in-image-area {
+    height: 372px;
+  } */
+  /* Container height removed above so it grows with the table (was capping the
+     section and causing tall tables to overflow into the Reports section below).
+     Pin the decorative bg <Image> to Figma's 372px instead — it's position:absolute
+     (Tailwind), so it stays at the top of .key-in-image-area and the table content
+     past 372px lands on .table-area's own gradient (see below) with no visual break. */
+  .pcr-key-insights-table .key-in-image-area > img {
     height: 372px;
   }
 }
