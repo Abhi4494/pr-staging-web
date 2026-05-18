@@ -103,8 +103,6 @@ export async function loadIndustries(kind: IndustryCountKind = "pcr") {
     return [];
   }
 
-  console.log("Industries API Response: ", resp,"industries api response");
-
   const range = INDUSTRIES.length - 1;
   const industryData = resp.data.map(
     (
