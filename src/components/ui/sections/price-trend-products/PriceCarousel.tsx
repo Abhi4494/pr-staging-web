@@ -337,14 +337,15 @@ const CustomCarouselProduct = ({
           "Enquire for the latest <product> price" CTA card (2026-05-12)
           ──────────────────────────────────────────────────────────────
           Sits ABOVE the Our Clients block (per design handoff). Always
-          renders inside this sticky column because the column itself
-          is already gated by `isRightSectionOnDisplay` upstream in
-          PriceCarousel — so if clientLogos/testimonials are both empty
-          and the column doesn't mount, neither does this card (an
-          acceptable trade-off vs. expanding the visibility gate, which
-          would risk regressions on other routes that share this comp).
-          The CTA href degrades to "#" when `url` is missing, matching
-          the same defensive contract Banner.tsx uses. */}
+          renders on this route: `isRightSectionOnDisplay` upstream in
+          PriceCarousel is now hardcoded `true` (2026-05-12 — see the
+          comment on that const), so the sticky right column always
+          mounts regardless of whether clientLogos/testimonials are
+          present, and therefore this card always renders too. The
+          clients/testimonials blocks below keep their own `.length > 0`
+          gates, so only this card is the always-on element. The CTA
+          href degrades to "#" when `url` is missing, matching the same
+          defensive contract Banner.tsx uses. */}
       <div style={enquireCardStyle} className="p-5 md:p-6 flex flex-col gap-3">
         {/* Top pill badge — self-start so the badge hugs its own
             content width (doesn't stretch to fill the card). */}
