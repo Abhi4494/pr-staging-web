@@ -8,8 +8,14 @@ export function drawCaptcha(
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const maxLength = 7;
-  const text = code.slice(0, maxLength);
+  // OLD (pre-2026-05-19): maxLength was hard-coded to 7 and chars were sliced to fit.
+  //   Once CAPTCHA_LENGTH dropped to 4, the spacing math (canvas.width / (maxLength + 1))
+  //   still spread "slots" for 7 chars while only 4 were drawn → big empty space on the right.
+  //   That's why popups + purchase routes looked uneven while CaptchaInputV2 (already fixed) was fine.
+  // const maxLength = 7;
+  // const text = code.slice(0, maxLength);
+  const text = code; // draw exactly what was generated, no slicing
+  const maxLength = text.length || 1; // guard against div-by-zero in charSpacing below
 
   // Clear canvas
   ctx.clearRect(0, 0, canvas.width, canvas.height);

@@ -430,11 +430,43 @@ export function isArrayValidAndNotEmpty<T>(
   return Array.isArray(arr) && arr.length > 0;
 }
 
+// ─── CAPTCHA CONFIG (single source of truth — flip these to change behavior site-wide) ───
+// CAPTCHA_LENGTH: how many characters the captcha shows. Used as default length everywhere.
+// CAPTCHA_MODE: which character set to pick from.
+//   - "alphanumeric" → A–Z, a–z, 0–9 (current default; case-sensitive verification)
+//   - "numeric"      → 0–9 only  (back-door switch for the future; flip this constant and ship)
+// NOTE: verification is a plain string compare in FormProviderv2 (`captcha !== formData["captchaInput"]`),
+//       so switching mode requires no verification-side changes.
+export type CaptchaMode = "alphanumeric" | "numeric";
+export const CAPTCHA_LENGTH: number = 4;
+export const CAPTCHA_MODE: CaptchaMode = "alphanumeric";
+
+// Canvas dimensions for the rendered captcha image — used by EVERY canvas instance
+// site-wide (CaptchaInputV2 + the 5 inline canvases in popups/purchase forms).
+// Sized to fit CAPTCHA_LENGTH=4 comfortably (≈32px per slot). If CAPTCHA_LENGTH ever
+// changes, bump CAPTCHA_CANVAS_WIDTH accordingly (rule of thumb: ~32px per char + 32px padding).
+// OLD (pre-2026-05-19): 230×42 — sized for 7 chars, looked over-spaced/uneven once length dropped to 4.
+export const CAPTCHA_CANVAS_WIDTH: number = 150;
+export const CAPTCHA_CANVAS_HEIGHT: number = 42;
+
+// Character pools per mode — kept separate so adding new modes later is a one-line change.
+const CAPTCHA_CHARSETS: Record<CaptchaMode, string> = {
+  alphanumeric: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",
+  numeric: "0123456789",
+};
+
 // Function to generate a random CAPTCHA token (string)
-export const generateCaptchaToken = (length: number = 7): string => {
+// Defaults to CAPTCHA_LENGTH + CAPTCHA_MODE so all call-sites pick up changes from the config above.
+// Both args are optional overrides — callers can still force a specific length/mode (e.g. tests).
+export const generateCaptchaToken = (
+  length: number = CAPTCHA_LENGTH,
+  mode: CaptchaMode = CAPTCHA_MODE,
+): string => {
   // const length = 6; // Define the length of the CAPTCHA token
-  const characters =
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  // OLD (pre-2026-05-19): length defaulted to 7 and charset was hard-coded inline.
+  // const characters =
+  //   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  const characters = CAPTCHA_CHARSETS[mode]; // resolve charset from mode (back-door switch lives here)
   let captcha = "";
 
   for (let i = 0; i < length; i++) {

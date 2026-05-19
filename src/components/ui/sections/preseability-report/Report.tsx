@@ -76,22 +76,50 @@ function Report({ productName, faqs, reportList }: props) {
       tag: "Basic Report From",
     })) || [];
 
+  // ----------------------------------------------------------------------
+  // Empty-reports gate (2026-05-19).
+  //
+  // When a PCR product has no report listings, the backend returns
+  // `reportList` as an empty array (or undefined → falls through to []
+  // above). Without this gate the section still rendered:
+  //   1. A bold "{productName} Reports" heading band, and
+  //   2. The "{productName} Production Cost Processes with Cost Analysis"
+  //      descriptor line directly below it,
+  // followed by literally nothing — the `.map()` produces zero children.
+  // That reads as a broken/empty stub.
+  //
+  // What we hide vs. keep (per user request — see screenshot in 2026-05-19
+  // thread): hide ONLY the heading band + descriptor + list iteration.
+  // KEEP the ReportFAQ block and the "Need more help?" / contact card
+  // below — those are valuable regardless of whether the product ships
+  // with report listings, and removing them would gut the section.
+  //
+  // The matching tab-filter in [slug]/page.tsx removes the "Reports" entry
+  // from the floating section navbar in the same condition, so the user
+  // never lands here via a tab click when this is false. The section
+  // element with id="reports-section" still mounts (ReportFAQ + help
+  // block live inside it) — only its leading heading + listing UI hide.
+  // ----------------------------------------------------------------------
+  const hasReports = modifiedReportList.length > 0;
+
   return (
     <>
       <section id="reports-section" className="report-section scroll-m-[140px]">
         <div className="report-container">
           <div className="space-y-6">
-            <div className="bg-gray-4 stn-pad-x py-4 leading-14">
-              <h2 className="stn-h2 font-normal! text-purple-2">
-                {productName} Reports
-              </h2>
-            </div>
-            {/* Report List */}
-            <div className="stn-pad-x text-black-2 space-y-4">
-              <p className="text-black-1">
-                {productName} Production Cost Processes with Cost Analysis
-              </p>
-              {modifiedReportList.map((report, id) => {
+            {hasReports && (
+              <>
+                <div className="bg-gray-4 stn-pad-x py-4 leading-14">
+                  <h2 className="stn-h2 font-normal! text-purple-2">
+                    {productName} Reports
+                  </h2>
+                </div>
+                {/* Report List */}
+                <div className="stn-pad-x text-black-2 space-y-4">
+                  <p className="text-black-1">
+                    {productName} Production Cost Processes with Cost Analysis
+                  </p>
+                  {modifiedReportList.map((report, id) => {
                 return (
                   <div
                     key={id}
@@ -155,7 +183,9 @@ function Report({ productName, faqs, reportList }: props) {
                   </div>
                 );
               })}
-            </div>
+                </div>
+              </>
+            )}
             {/* FAQs */}
             <ReportFAQ productName={productName} faqs={faqs} />
             {/* <FAQS /> */}

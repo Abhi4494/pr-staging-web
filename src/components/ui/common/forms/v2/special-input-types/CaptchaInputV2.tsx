@@ -3,6 +3,7 @@ import { RefreshCcw } from "lucide-react";
 import React, { useCallback } from "react";
 import LoaderV6 from "../../../loader/LoaderV6";
 import { useFormContextV2 } from "../FormProviderv2";
+import { CAPTCHA_CANVAS_HEIGHT, CAPTCHA_CANVAS_WIDTH } from "@/utils/helpers";
 
 type Props = {
   id: string;
@@ -56,8 +57,11 @@ function CaptchaInputV2(props: Props) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const maxLength = 7;
-    const text = code.slice(0, maxLength);
+    // OLD (pre-2026-05-19): const maxLength = 7;  // hard-coded — truncated longer codes and over-spaced shorter ones.
+    // Now we draw whatever the FormProvider generated. Length is controlled centrally via
+    // CAPTCHA_LENGTH in src/utils/helpers.ts (the "back door" — flip there, the canvas adapts).
+    const maxLength = code.length || 1; // guard against div-by-zero in charSpacing below if code is ever empty
+    const text = code; // no slicing — render the full generated token
 
     // Clear canvas
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -151,14 +155,21 @@ function CaptchaInputV2(props: Props) {
           className={`md:py-auto rounded-lg select-none pointer-events-none child-wrapper`}
         >
           {isCaptchaLoading ? (
-            <div className="w-[232px] h-[44px] flex items-center justify-center">
+            // Loader placeholder sized to match canvas (+2px for border) so there's no layout shift when refresh toggles.
+            // OLD: w-[232px] h-[44px] (hardcoded for 230×42 canvas).
+            <div
+              style={{ width: CAPTCHA_CANVAS_WIDTH + 2, height: CAPTCHA_CANVAS_HEIGHT + 2 }}
+              className="flex items-center justify-center"
+            >
               <LoaderV6 dotBG="bg-gray-6" />
             </div>
           ) : (
+            // canvas dimensions come from central config in src/utils/helpers.ts.
+            // OLD: width={230} height={42} (sized for 7 chars — too wide once CAPTCHA_LENGTH dropped to 4).
             <canvas
               ref={canvasRef}
-              width={230}
-              height={42}
+              width={CAPTCHA_CANVAS_WIDTH}
+              height={CAPTCHA_CANVAS_HEIGHT}
               className="border border-gray-200 rounded-md"
               role="img"
               aria-label="Imagen de captcha"

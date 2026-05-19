@@ -15,8 +15,20 @@ import ProductDetails from "@/components/ui/sections/preseability-report/Product
 import ProductOverview from "@/components/ui/sections/preseability-report/ProductOverview";
 import Report from "@/components/ui/sections/preseability-report/Report";
 import { transformSlug } from "@/utils/helpers";
-import { PCRPricingPlan } from "@/interfaces";
+import { PCRPricingPlan, API_ProductFaqs } from "@/interfaces";
 import { useLayoutProps } from "@/providers/LayoutPropsProvider";
+// Shared dynamic FAQ accordion (2026-05-19 — PCR product pass). Built for
+// /resource-center/[slug], made route-portable via heading props; already
+// reused on /reports/[slug] (MCR) and /cost-analysis/[slug] (PCR report).
+// Same {id, faq_heading, faq_content} accordion body; heading override
+// matches the PCR-report (cost-analysis) treatment — no band bg, left
+// aligned, stn-h3 / purple-1 / Lora — so the two PCR family routes share
+// the same FAQ visual rhythm. Data source: `product_faqs` on
+// `product/production-cost-report`, threaded through fetchPostProductsDetail
+// → LayoutPropsProvider → useLayoutProps as `productFaqs`. When the array
+// is empty (older deployments / products with no FAQs configured), the
+// component returns null — no shell, CLS-safe.
+import ProductFaqs from "@/components/ui/sections/price-trend-products/ProductFaqs";
 
 const seclinks = [
   {
@@ -91,6 +103,42 @@ function PreseabilityProductDetail({
 
   const productName = (productDetails.name as string) || transformSlug(slug);
 
+  // ------------------------------------------------------------------
+  // Conditional "Reports" tab (2026-05-19).
+  //
+  // Not every PCR product ships with a report listing — for those, the
+  // backend returns `reportList` as an empty array (or omits it). Showing
+  // the navbar "Reports" tab on a product with zero reports would scroll
+  // the user into an empty stub (just an `<h2>{name} Reports</h2>` band
+  // with no items beneath), which reads as broken.
+  //
+  // Approach:
+  //   - Detect "no reports" here (single source of truth at the page
+  //     level — both the navbar tab AND the in-section heading are
+  //     gated off the same boolean).
+  //   - Filter the Reports entry out of `seclinks` so the floating
+  //     section navbar (SectionLinks) doesn't render it. Filter returns
+  //     a new array, the module-scope `seclinks` const is untouched.
+  //   - Pair with the matching gate inside Report.tsx, which hides the
+  //     heading band + descriptor line + list iteration when this is
+  //     false, while keeping ReportFAQ + "Need more help?" rendered.
+  //
+  // We intentionally do NOT remove the `<section id="reports-section">`
+  // wrapper itself — ReportFAQ and the "Need more help?" block still
+  // live inside it and are valuable on a product without reports.
+  // Because the section element stays mounted, the IntersectionObserver
+  // in SectionLinks only ever observes whatever tabs we hand it (it
+  // iterates `seclinks` not the DOM), so filtering the tab cleanly
+  // removes both the click target AND the scroll-tracking for it.
+  // ------------------------------------------------------------------
+  const reportList = productDetails.reportList as
+    | Record<string, unknown>[]
+    | undefined;
+  const hasReports = Array.isArray(reportList) && reportList.length > 0;
+  const filteredSeclinks = hasReports
+    ? seclinks
+    : seclinks.filter((link) => link.secId !== "reports-section");
+
   return (
     <>
       {/* {popUpName && (
@@ -111,7 +159,10 @@ function PreseabilityProductDetail({
         handlePopUpOpen={handlePopUpOpen}
         requestSampleLink={`${slug}/request-sample`}
       /> */}
-      <SectionLinks seclinks={seclinks} />
+      {/* Pass the report-aware filtered list — when `hasReports` is false
+          the "Reports" entry is stripped, so the floating section navbar
+          renders without it. See the block above for the full rationale. */}
+      <SectionLinks seclinks={filteredSeclinks} />
       <ProductOverview
         productId={productDetails.id as string}
         productName={productName}
@@ -127,6 +178,29 @@ function PreseabilityProductDetail({
       />
       {/* <Application /> */}
       {/* <ManufacturingDetails productName={productName} /> */}
+      {/*
+        Shared FAQ accordion (2026-05-19 — PCR product pass). Sits between
+        ProductDetails and the legacy <Report/> section (which renders the
+        report list + KeyQuestion HTML blob via ReportFAQ). Order mirrors
+        the cost-analysis layout: NEW structured accordion BEFORE legacy
+        HTML FAQ, so the two never visually conflict on products that ship
+        with both. Data: `product_faqs` from product/production-cost-report
+        (snake_case → camelCased on the API boundary in fetchPostProductsDetail).
+        Empty/missing on a given product → ProductFaqs returns null and the
+        section is invisible (no shell, no CLS). Heading treatment 1:1 with
+        the cost-analysis route (PCR-family visual consistency): no band
+        background, left-aligned, stn-h3 / font-normal / purple-1 / Lora.
+        `stn-pad-x` on the heading band lines its left edge up with the
+        accordion cards below.
+      */}
+      <ProductFaqs
+        sectionBandClassName="py-0"
+        faqs={productDetails.productFaqs as API_ProductFaqs[] | null}
+        headingBgClassName=""
+        headingAlign="left"
+        headingTextClassName="stn-h3 font-normal! text-purple-1 main-lora"
+        headingBandClassName="stn-pad-x pb-0"
+      />
       <Report
         productName={productName}
         reportList={productDetails.reportList as Record<string, unknown>[]}

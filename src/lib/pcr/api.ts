@@ -63,6 +63,17 @@ export async function fetchPostProductsDetail(
       // author API is wired here (WrittenBySection renders the line
       // standalone when `authors` is null/empty).
       ModifiedDate,
+      // `product_faqs` (2026-05-19 — PCR product pass). Backend shipped the
+      // structured FAQ accordion data on `product/production-cost-report`
+      // (confirmed live for slug "plasterboard-liner"; older deployments
+      // omit the field, so this is field-optional and array-defended). Same
+      // {id, faq_heading, faq_content} shape as the MCR `report_faqs`,
+      // cost-analysis `report_faqs`, and price-trend `product_faqs` — so it
+      // reuses the existing <ProductFaqs/> accordion verbatim. Edge cases
+      // (missing, null, non-array, empty, missing fields, HTML body) are
+      // collapsed via the Array.isArray guard here + the component's
+      // internal filtering, so downstream is never undefined.
+      product_faqs: productFaqs,
     } = data;
 
     return {
@@ -82,6 +93,11 @@ export async function fetchPostProductsDetail(
       // Forwarded verbatim (no re-parsing). Falsy/missing → "" so
       // <WrittenBySection> drops the line entirely (no shell, CLS-safe).
       lastUpdated: ModifiedDate || "",
+      // Defensive [] fallback so the PCR product layout / PCRPageContainer
+      // never sees `undefined` or a non-array (e.g. backend returns null
+      // for products with no FAQs). With []`<ProductFaqs/>` returns null
+      // and the section disappears — no shell, no CLS.
+      productFaqs: Array.isArray(productFaqs) ? productFaqs : [],
     };
   } catch (err) {
     // log server-side (optional)
