@@ -83,8 +83,29 @@ function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
                 </p>
                 <div className="flex flex-col  lg:flex-row justify-between gap-4 lg:mt-2 pb-2 pr-2">
                   {/* <p className="text-purple-2 mt-1">{report.details}</p> */}
+                  {/*
+                    2026-05-19 — client request via Akanksha: the purple
+                    "Details : <country> - based plant <quarter>" line was
+                    dropped from this slot and replaced with the API's
+                    "Last Updated <date>" value (previously only shown at
+                    the bottom of the banner inside WrittenBySection).
+                    Wrapper div + `text-purple-lg` class are intentionally
+                    untouched so the CSS / position is byte-identical to
+                    the line it replaces — only the inner text changes.
+                    The duplicate "Last Updated" line at the bottom of the
+                    banner is suppressed via `showLastUpdated={false}` on
+                    the <WrittenBySection /> call below; that prop was
+                    added in WrittenBySection.tsx for exactly this swap
+                    while keeping every other caller (MCR / PCR product /
+                    resource-center banners) byte-identical.
+
+                    Old "Details : <country> - based plant <quarter>" JSX
+                    preserved below (commented out, per repo rule "never
+                    delete old code") in case the client asks to restore.
+                  */}
                   <div className="flex text-purple-lg lg:p-2 pl-0">
                     {/* <p>Details : Germany - based plant Q1 2025</p> */}
+                    {/* OLD (pre-2026-05-19):
                     <p>
                       Details :{" "}
                       {
@@ -92,6 +113,10 @@ function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
                           .CountryName
                       }{" "}
                       - based plant {reportDetail.quarter as string}
+                    </p>
+                    */}
+                    <p>
+                      Last Updated {reportDetail.lastUpdated as string}
                     </p>
                   </div>
                   {/* {plan && (
@@ -143,10 +168,23 @@ function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
               forwarded as the "Last Updated <date>" line stacked above
               the byline. Blank/missing → WrittenBySection drops the line
               (and the whole component still self-hides when authors are
-              also empty). */}
+              also empty).
+
+              2026-05-19 (client request via Akanksha): the date now also
+              renders in the PURPLE "Details : ..." slot above (beside the
+              report description). To avoid showing the exact same value
+              twice on this banner, we suppress the duplicate line here
+              with `showLastUpdated={false}`. The `lastUpdated` prop is
+              intentionally kept attached so that if the spec ever flips
+              back, removing the one boolean restores the prior render —
+              no hunting for the date source. Every OTHER consumer of
+              WrittenBySection (MCR banner, resource-center banner, PCR
+              product banner) omits `showLastUpdated` and therefore keeps
+              the default `true` → byte-identical render. */}
           <WrittenBySection
             authors={authors}
             lastUpdated={reportDetail.lastUpdated as string | null | undefined}
+            showLastUpdated={false}
           />
         </div>
       </section>

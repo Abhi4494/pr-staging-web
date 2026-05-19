@@ -83,6 +83,23 @@ interface WrittenBySectionProps {
    * byte-identical.
    */
   lastUpdated?: string | null;
+
+  /**
+   * Visibility toggle for the "Last Updated <date>" line (user spec
+   * 2026-05-19, PCR cost-analysis banner ask via Akanksha). The
+   * cost-analysis/[slug] banner has been redesigned so the date now
+   * lives inside the PURPLE "Details : ..." slot beside the report
+   * description — meaning the byline column at the bottom of the
+   * banner must DROP its own "Last Updated" line to avoid showing the
+   * exact same value twice. Default `true` so every other consumer
+   * (MCR banner, resource-center banner, PCR product banner) renders
+   * the line exactly as before — only the cost-analysis route opts
+   * out with `showLastUpdated={false}`. When false, the line is
+   * suppressed even if a non-empty `lastUpdated` was passed AND the
+   * presence-check treats it as absent so the early-return guard
+   * (no-authors + no-date → null) still fires correctly.
+   */
+  showLastUpdated?: boolean;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -114,6 +131,14 @@ const WrittenBySection = ({
   className = "",
   reverse = false,
   lastUpdated = null,
+  // Defaults to `true` so the prop is purely opt-OUT — every existing
+  // caller (MCR banner, resource-center banner, PCR product banner)
+  // keeps rendering the "Last Updated" line exactly as before. Only
+  // the cost-analysis/[slug] PCR report banner currently passes
+  // `false` (2026-05-19, client request via Akanksha) because the
+  // date has been hoisted into the purple "Details : ..." slot beside
+  // the report description and showing it again here would duplicate.
+  showLastUpdated = true,
 }: WrittenBySectionProps) => {
 
   // Normalise the "Last Updated" value once. CMS/API-fed, so coerce
@@ -122,7 +147,12 @@ const WrittenBySection = ({
   // "Last Updated " label, CLS-safe — nothing renders rather than an
   // empty node that would later collapse).
   const lastUpdatedClean = String(lastUpdated ?? "").trim();
-  const hasLastUpdated = lastUpdatedClean.length > 0;
+  // `showLastUpdated === false` short-circuits BEFORE the length check
+  // so that an opted-out caller with a non-empty date is treated the
+  // same as a caller that passed nothing at all — both the render-gate
+  // below AND the no-op early return ("no authors AND no date → null")
+  // see this as "no date present", which is the intended posture.
+  const hasLastUpdated = showLastUpdated && lastUpdatedClean.length > 0;
 
   const hasAuthors = !!authors && authors.length > 0;
 
