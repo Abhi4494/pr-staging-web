@@ -116,7 +116,7 @@ function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
                     </p>
                     */}
                     <p>
-                      Last Updated {reportDetail.lastUpdated as string}
+                      Last Updated: {reportDetail.lastUpdated as string}
                     </p>
                   </div>
                   {/* {plan && (

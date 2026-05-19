@@ -105,7 +105,7 @@ function ExtLinks({
         <div className="extlinks-container px-[36px] tab-sm:px-4">
           <Buttons
             className={
-              "justify-evenly py-4 overflow-x-auto flex-nowrap! scrollbar-hide truncate" //tab-sm:flex-col
+              "py-4 overflow-x-auto flex-nowrap! scrollbar-hide truncate" //tab-sm:flex-col
             }
           >
             {links.map((link, idx) => {
@@ -124,14 +124,14 @@ function ExtLinks({
                 );
 
                 return (
-                  <div key={idx} ref={linkRefs.current[idx]}>
+                  <div key={idx} ref={linkRefs.current[idx]}  className="flex-[1_1_max-content]">
                     <EnhancedTextLink
                       href={linkHref}
                       icon={linkIcon}
                       iconPosition="left"
                       className={`${
                         !isOnRequestSample && "animated-gradient"
-                      } bg-blue-5 text-white rounded-sm px-4 py-2 h-full lg:flex-1 justify-center whitespace-nowrap hover:opacity-90 transition-opacity`}
+                      } bg-blue-5 text-white rounded-sm px-4 py-2 w-full h-full lg:flex-1 justify-center whitespace-nowrap hover:opacity-90 transition-opacity`}
                     >
                       {linkLabel}
                     </EnhancedTextLink>
@@ -141,13 +141,13 @@ function ExtLinks({
 
               // Other buttons use ButtonItem
               return (
-                <div key={idx} ref={linkRefs.current[idx]}>
+                <div key={idx} ref={linkRefs.current[idx]}  className="flex-[1_1_max-content]">
                   <ButtonItem
                     type={link.type}
                     label={link.label}
                     href={undefined}
                     icon={link.icon}
-                    className="bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center whitespace-nowrap"
+                    className="w-full h-full bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center whitespace-nowrap"
                     onClick={() => {
                       if (link.type === "button") {
                         handleScrollIntoView(idx);
