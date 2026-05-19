@@ -154,7 +154,7 @@ export default function FloatingNav() {
           //   - `a1` (global fadeUp class, 0.55s, see app/globals.css) gives
           //     the popover a soft slide-up entrance instead of popping in.
           //     One-shot CSS animation — no INP cost beyond the first frame.
-          className="a1 fixed bottom-20 left-[80px] z-[9999] w-[280px] overflow-hidden rounded-2xl border border-gray-2 bg-white shadow-2xl shadow-purple-1/20"
+          className="a1 fixed bottom-5 left-[75px] z-[9999] md:w-[280px] overflow-hidden rounded-2xl border border-gray-2 bg-white shadow-2xl shadow-purple-1/20"
           role="menu"
         >
           {/* Panel header strip — small uppercase eyebrow on a faint
@@ -283,7 +283,7 @@ export default function FloatingNav() {
         aria-label={expanded ? "Close navigation menu" : "Open navigation menu"}
         title={expanded ? "Close menu" : "Open menu"}
         style={{ width: FAB_SIZE, height: FAB_SIZE }}
-        className="fixed bottom-20 left-6 z-[9999] flex items-center justify-center rounded-full bg-gradient-to-br from-purple-1 to-purple-2 text-white shadow-lg shadow-purple-1/50 transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-purple-1/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-3 focus-visible:ring-offset-2"
+        className="fixed bottom-5 left-5 z-[9999] flex items-center justify-center rounded-full bg-gradient-to-br from-purple-1 to-purple-2 text-white shadow-lg shadow-purple-1/50 transition-all duration-300 hover:scale-110 hover:shadow-xl hover:shadow-purple-1/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-3 focus-visible:ring-offset-2"
       >
         <span
           className="transition-transform duration-300"
