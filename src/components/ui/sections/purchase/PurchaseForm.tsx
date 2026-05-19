@@ -5,6 +5,8 @@ import React, { useEffect, useRef, useState } from "react";
 import ImageComp from "../../common/defaults/ImageComp";
 import {
   areKeysFilled,
+  CAPTCHA_CANVAS_HEIGHT,
+  CAPTCHA_CANVAS_WIDTH,
   handleCaptchaRefresh,
   handleNotify,
   isArrayValidAndNotEmpty,
@@ -384,15 +386,21 @@ function PurchaseForm(props: Props) {
             <span className="rounded-lg border border-dotted border-gray-4 bg-gray-4 text-center select-none">
               {spin ? (
                 // <LoaderV6 className="justify-center" dotBG="bg-gray-6" />
-                <div className="w-[232px] h-[44px] flex items-center justify-center">
+                // Loader placeholder sized to match canvas (+2px for border) so there's no layout shift when refresh toggles.
+                // OLD: w-[232px] h-[44px] (hardcoded for 230×42 canvas).
+                <div
+                  style={{ width: CAPTCHA_CANVAS_WIDTH + 2, height: CAPTCHA_CANVAS_HEIGHT + 2 }}
+                  className="flex items-center justify-center"
+                >
                   <LoaderV6 dotBG="bg-gray-6" />
                 </div>
               ) : (
-                // captcha
+                // captcha — dimensions come from central config in src/utils/helpers.ts.
+                // OLD: width={230} height={42} (sized for 7 chars — too wide once CAPTCHA_LENGTH dropped to 4).
                 <canvas
                   ref={canvasRef}
-                  width={230}
-                  height={42}
+                  width={CAPTCHA_CANVAS_WIDTH}
+                  height={CAPTCHA_CANVAS_HEIGHT}
                   className="border border-gray-200 rounded-md"
                   role="img"
                   aria-label="Imagen de captcha"

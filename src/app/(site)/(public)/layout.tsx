@@ -25,6 +25,16 @@
  */
 import PR_HeaderServer from "@/components/ui/pr_header/PR_HeaderServer";
 import PR_FooterServer from "@/components/ui/pr_footer/PR_FooterServer";
+// FloatingNav — bottom-right quick-access widget (FAQs / Contact Us / Login
+// + scroll-to-top / scroll-to-bottom). Mirrors the V3 floating nav, trimmed
+// per user request.
+// Direct import (not `next/dynamic`): this file is a Server Component, and
+// Next.js 15 forbids `dynamic(..., { ssr: false })` in Server Components.
+// FloatingNav is itself marked "use client" so it still forms its own
+// client boundary — it's just included in the RSC payload normally. The
+// component renders nothing visible until hydration (scroll listeners,
+// state, etc. only kick in client-side), so CLS / LCP stay untouched.
+import FloatingNav from "@/components/ui/common/FloatingNav";
 
 // OLD imports (kept for traceability — fetches moved into the wrappers above):
 // import PR_Header from "@/components/ui/pr_header";
@@ -78,6 +88,10 @@ export default function PublicLayout({
       <div id="root-footer">
         <PR_FooterServer />
       </div>
+      {/* Floating quick-access widget — public chrome only. Rendered last so
+          it sits on top of the page; positioning is `fixed` so it doesn't
+          affect document flow / CLS. */}
+      <FloatingNav />
     </>
   );
 }

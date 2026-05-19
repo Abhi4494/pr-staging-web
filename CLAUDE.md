@@ -58,6 +58,8 @@ No test runner is configured.
 
 - `fetchQuickFormAPI()` for JSON submissions, `fetchFormDataAPI()` for multipart.
 - Canvas-based CAPTCHA: generated client-side via `generateCaptchaToken()` in `src/utils/helpers.ts`, rendered on canvas in `CaptchaInputV2`, and verified frontend-only in `FormProviderv2.tsx` by comparing user input against the generated token. The API routes (`/api/captcha/generate` and `/api/captcha/verify`) exist but are **not in use**.
+- Captcha length + charset are controlled site-wide by `CAPTCHA_LENGTH` and `CAPTCHA_MODE` constants at the top of `src/utils/helpers.ts`. Current: 4 chars, alphanumeric. Future back-door: flip `CAPTCHA_MODE` to `"numeric"` for numbers-only — no other code changes required (`CaptchaInputV2` canvas adapts to whatever length is generated).
+- Canvas dimensions (`CAPTCHA_CANVAS_WIDTH`, `CAPTCHA_CANVAS_HEIGHT` — same file) are consumed by all 6 captcha canvas instances (`CaptchaInputV2` + the 5 inline copies in `purchase/PurchaseForm`, `purchase/pcr/PCRPurchaseForm`, `popups/AskOurAnalyst`, `popups/InquiryBeforeBuying`, `popups/RequestCustomisation`) and by the shared `src/utils/drawCaptcha.ts`. If `CAPTCHA_LENGTH` ever changes, bump `CAPTCHA_CANVAS_WIDTH` accordingly (~32px per char + 32px padding) — `drawCaptcha` auto-derives char spacing from canvas width.
 
 ### Performance Patterns
 
