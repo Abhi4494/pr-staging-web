@@ -268,7 +268,7 @@ const WrittenBySection = ({
             opacity: 0.63,
           }}
         >
-          Last Updated {lastUpdatedClean}
+          Last Updated: {lastUpdatedClean}
         </p>
       )}
       {byline}
