@@ -620,6 +620,18 @@
   @apply hidden;
 }
 
+/* Force every heading coming from the report summary API to be left-aligned.
+   The summary wrapper is text-justify, so headings would otherwise inherit
+   justified alignment — only the headings get text-left, body text unchanged. */
+.mcr-report-summary h1,
+.mcr-report-summary h2,
+.mcr-report-summary h3,
+.mcr-report-summary h4,
+.mcr-report-summary h5,
+.mcr-report-summary h6 {
+  @apply text-left;
+}
+
 .mcr-report-summary table,
 .mcr-report-summary table td,
 .mcr-report-summary table th {
