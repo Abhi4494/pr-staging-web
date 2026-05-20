@@ -103,9 +103,14 @@ const AuthorsSection = ({ authors, className = "" }: AuthorsSectionProps) => {
   // for the 99%-of-reports-today case.
   if (authors.length === 1) {
     return (
-      <div className={className}>
+      // Single outer <section> is the one author landmark. Each AuthorCard
+      // is now an <article> (not a <section>), so this is the only region.
+      <section
+        className={`${className} bg-gray-1 py-10`}
+        aria-label="Author of this report"
+      >
         <AuthorCard {...mapAuthorToCardProps(authors[0])} />
-      </div>
+      </section>
     );
   }
 
@@ -116,7 +121,9 @@ const AuthorsSection = ({ authors, className = "" }: AuthorsSectionProps) => {
   // tailwind.config.ts in HANDOVER §5. The `lg:` and beyond stay 2-col;
   // upgrade to 3-col only if backend starts returning 5+ authors regularly.
   return (
-    <div
+    // Single <section> landmark wrapping N <article> cards — the correct
+    // outline: one "Authors" region containing self-contained author units.
+    <section
       className={`grid grid-cols-1 lg:grid-cols-2 gap-6 ${className || ""}`}
       // aria-label gives screen readers a single labelled landmark instead
       // of N independent "section" landmarks — important when the count > 1.
@@ -126,9 +133,10 @@ const AuthorsSection = ({ authors, className = "" }: AuthorsSectionProps) => {
         <AuthorCard
           key={author.id}
           {...mapAuthorToCardProps(author)}
+          showTiltedDecor={false} // Multi-author layout uses a shared background, so hide the per-card decor.
         />
       ))}
-    </div>
+    </section>
   );
 };
 

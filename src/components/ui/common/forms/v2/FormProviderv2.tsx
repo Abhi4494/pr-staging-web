@@ -5,8 +5,16 @@ import useCountryData, {
 } from "@/hooks/useCountryData";
 import { OBJECT, SetState } from "@/types";
 import React, { createContext, useContext, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Field } from "../type";
 import { generateCaptchaToken, handleNotify, removeKey } from "@/utils/helpers";
+
+// Default destination after a successful submit. Every multi-field form that
+// goes through FormProviderV2 (contact-us, request-sample, subscribe, etc.)
+// inherits this redirect. Purchase/checkout forms and 1–2 field forms (e.g. the
+// newsletter) are self-contained and don't use this provider, so they're
+// naturally excluded.
+const THANK_YOU_ROUTE = "/thank-you";
 
 type FormProviderProps = {
   // getFormFields?: SetState<Field[]>;
@@ -20,6 +28,9 @@ type FormProviderProps = {
   buttonText: string;
   apiEndpoint: string;
   clearAfterSubmit?: boolean;
+  // Where to send the user after a successful submit. Defaults to the thank-you
+  // page; pass redirectTo={null} to opt a specific form out of the redirect.
+  redirectTo?: string | null;
   onSubmit?: (body: OBJECT, ...args: unknown[]) => Promise<unknown>; // Callback for success
   style?: {
     defaultGridClass?: string;
@@ -74,9 +85,11 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   apiEndpoint,
   onSubmit,
   clearAfterSubmit = true,
+  redirectTo = THANK_YOU_ROUTE,
   style = { gridCols: 1, gap: 4, submitErrorClass: "", SubmitbuttonClass: "" },
   additionalData,
 }) => {
+  const router = useRouter();
   const {
     selectedCountryCode,
     setSelectedCountryCode,
@@ -244,6 +257,15 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     try {
       if (onSubmit) {
         await onSubmit(apiBody);
+        // On success, redirect to the thank-you page (default behaviour). When a
+        // redirect target is set we're navigating away, so the in-page success
+        // toast + form clear below are skipped — the thank-you page is the
+        // confirmation. Forms that opt out (redirectTo={null}) keep the old
+        // toast + clear flow.
+        if (redirectTo) {
+          router.push(redirectTo);
+          return;
+        }
         handleNotify({
           type: "success",
           message: "Form submitted successfully!",

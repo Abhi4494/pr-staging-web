@@ -17,6 +17,7 @@ import {
   UserRound,
 } from "lucide-react";
 import React, { useEffect, useState, useCallback, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import LoaderV6 from "../loader/LoaderV6";
 import Icon from "@/components/svgs";
 import CommonPhoneInput from "../common-inputs/PhoneInput";
@@ -75,6 +76,7 @@ function RequestCustomisation(props: Props) {
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [captcha, setCaptcha] = useState("");
   const [spin, setSpin] = React.useState<boolean>(false);
+  const router = useRouter();
   const captchaContainerRef = React.useRef<HTMLDivElement | null>(null);
   const captchaInputRef = React.useRef<HTMLInputElement | null>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
@@ -238,6 +240,9 @@ function RequestCustomisation(props: Props) {
         setFormData(initialFormData);
         // force close true to prevent confirmation popup since form is reset
         closeForm?.(true);
+        // Redirect to the thank-you page after a successful submit (popups have
+        // 9 fields, so they fall under the "3+ field" redirect rule).
+        router.push("/thank-you");
       } catch (err) {
         handleNotify({
           type: "error",
@@ -262,6 +267,7 @@ function RequestCustomisation(props: Props) {
       validate,
       initialFormData,
       selectedCountryData?.dialCodePlus,
+      router,
     ],
   );
 

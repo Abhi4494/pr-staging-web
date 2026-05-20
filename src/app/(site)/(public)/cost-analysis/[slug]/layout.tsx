@@ -151,10 +151,8 @@ export default async function Layout({
   // `null` (handler swallowed an error) and an empty post-filter array
   // both flow into the wrappers as "render nothing" — banner pill and
   // below-summary card both vanish, no fallback UI, no shift.
-  const rawAuthors =
-    (authorsEnvelope?.data as Author[] | undefined) ?? null;
-  const authors: Author[] | null =
-    rawAuthors?.filter(hasPublicProfile) ?? null;
+  const rawAuthors = (authorsEnvelope?.data as Author[] | undefined) ?? null;
+  const authors: Author[] | null = rawAuthors?.filter(hasPublicProfile) ?? null;
 
   const pricingBody = {
     price_type: "PCR", //Pass "PCR" or "MRR"
@@ -297,16 +295,18 @@ export default async function Layout({
           ReportFAQ <h2>→<h3> rewrite); headingBandClassName carries
           stn-pad-x so the heading lines up with the accordion cards.
         */}
-        <ProductFaqs
-          faqs={reportDetail.reportFaqs as API_ProductFaqs[] | null}
-          headingBgClassName=""
-          headingAlign="left"
-          headingTextClassName="stn-h3 font-normal! text-purple-1 main-lora"
-          headingBandClassName="stn-pad-x pb-0"
-        />
-        <section className="mb-0">
+        <div className="mb-0">
+          <ProductFaqs
+            faqs={reportDetail.reportFaqs as API_ProductFaqs[] | null}
+            headingBgClassName=""
+            headingAlign="left"
+            headingTextClassName="stn-h3 font-normal! text-purple-1 main-lora"
+            headingBandClassName="stn-pad-x pb-0"
+          />
+        </div>
+        <>
           <ReportFAQ productName={productName} className="py-[50px]" />
-        </section>
+        </>
         {/* Author Module — below-report author card. User spec 2026-04-27:
             sits BETWEEN the report content (Banner / ReportOverview /
             ReportFAQ) and the bottom PricingDetails section so it visually
@@ -316,9 +316,9 @@ export default async function Layout({
             Not tab-gated (PricingDetails / ReportFAQ also render on both
             tabs at the layout level — staying consistent with that). */}
         {authors && authors.length > 0 && (
-          <section className="stn-pad-x">
-            <AuthorsSection authors={authors} />
-          </section>
+          <>
+            <AuthorsSection className="stn-pad-x bg-white mb-0" authors={authors} />
+          </>
         )}
         <PricingDetails
           reportId={reportDetail.id as string}

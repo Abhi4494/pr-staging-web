@@ -354,9 +354,7 @@ Props) {
                 </div>
                 */}
                 {authors && authors.length > 0 && (
-                  <div className="xl:py-[25px]">
                     <AuthorsSection className="stn-pad-x" authors={authors} />
-                  </div>
                 )}
 
                 {/*
@@ -377,7 +375,7 @@ Props) {
                 <ProductFaqs
                   faqs={reportFaqs}
                   headingAs="h3"
-                  sectionBandClassName="mb-[42px] -mt-2 xl:-mt-8"
+                  sectionBandClassName="mb-[42px] -mt-2"
                   headingBgClassName=""
                   headingAlign="left"
                   headingTextClassName="stn-h3 font-normal! text-purple-1 main-lora"
