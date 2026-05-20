@@ -55,10 +55,30 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
   const [swiperReady, setSwiperReady] = React.useState(false);
 
   React.useEffect(() => {
-    // Server-provided data path: skip the client fetch (avoids double-fetch).
-    // `undefined` (prop not passed) means "client should fetch"; `null` from
-    // server (fetch failed) is still a valid "we tried, no data" signal.
-    if (initialData !== undefined) return;
+    // Server-provided data path: skip the client fetch (avoids double-fetch)
+    // ONLY when the server actually handed us data (a real array).
+    //
+    // 2026-05-20 — Bug fix. The three prop states are:
+    //   • `undefined`     → prop not passed; client must fetch.
+    //   • `SwiperList[]`  → server fetch succeeded; use it as-is, no refetch.
+    //   • `null`          → server fetch FAILED / non-200 (see ServerSections
+    //                       `UpdateCenterServer`, which inits `swiperList = null`).
+    //
+    // The previous guard `if (initialData !== undefined) return;` bailed for
+    // BOTH the array AND the `null` case. Combined with the `isLoading` init
+    // of `!initialData` (true for `null`), a failed server fetch left
+    // `isLoading` stuck `true` forever — `setIsLoading(false)` lived past the
+    // early-return and never ran — so the section showed the loading skeleton
+    // permanently and the `swiperList === null` hide branch below was never
+    // reached.
+    //
+    // New semantics: treat server `null` as "server tried and failed — let the
+    // client retry". Only a truthy (array) `initialData` short-circuits the
+    // fetch. On `null` we fall through, the client re-fetches, and if THAT
+    // also fails we `setSwiperList(null)` + `setIsLoading(false)` → the
+    // `swiperList === null` branch hides the section cleanly.
+    // if (initialData !== undefined) return;
+    if (initialData) return;
 
     async function loadPosts() {
       setIsLoading(true);
