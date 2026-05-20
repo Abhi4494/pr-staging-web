@@ -305,6 +305,7 @@ const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
               authors={authors}
               lastUpdated={modifiedDate}
               reverse
+              showLastUpdated={false} // Explicitly hide the "Last Updated" line for now since its not required yet
             />
 
             {/* Yellow CTA. Pill-shaped, golden bg with dark text + trailing
