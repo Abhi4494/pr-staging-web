@@ -228,7 +228,7 @@ const PriceTrendProducts = async ({
     description: seoData?.MetaDescription || "",
     url: pageUrl,
     datePublished: data.CreatedDate || "",
-    dateModified: data.CreatedDate || "",
+    dateModified: data.ModifiedDate || "",
   });
 
   const datasetSchema = generatePriceTrendDatasetSchema({
