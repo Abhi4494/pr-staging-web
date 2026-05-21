@@ -108,6 +108,18 @@ const AboutOurTool = () => {
                   <Play className="w-7 h-7 md:w-8 md:h-8 text-white fill-white translate-x-0.5" />
                 </span>
               </span>
+
+              {/* Hover tooltip — makes it obvious the thumbnail is a video.
+                  Sits just below the play circle (translate-y past its radius),
+                  fades in on hover. pointer-events-none so it never blocks the
+                  click. The play button is `absolute inset-0`, so this is
+                  positioned relative to the button (centered, then nudged down). */}
+              <span
+                role="tooltip"
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 translate-y-14 whitespace-nowrap rounded-md bg-black-1/80 px-3 py-1.5 text-xs md:text-sm font-medium text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              >
+                Watch the video
+              </span>
             </button>
           </div>
         </div>
