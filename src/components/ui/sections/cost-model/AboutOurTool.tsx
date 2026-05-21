@@ -101,11 +101,33 @@ const AboutOurTool = () => {
               aria-label="Play video"
               className="absolute inset-0 z-20 flex items-center justify-center cursor-pointer group"
             >
-              {/* Outer translucent halo ring */}
-              <span className="flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-purple-1/25 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
-                {/* Inner solid purple circle with glow (cost-blur-btn) */}
-                <span className="cost-blur-btn flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-purple-1 bg-opacity-90 transition group-hover:bg-opacity-100">
-                  <Play className="w-7 h-7 md:w-8 md:h-8 text-white fill-white translate-x-0.5" />
+              {/* Play-control cluster (2026-05-21) — `relative` so the
+                  pulsing ring can sit absolutely BEHIND the halo without
+                  taking layout space (and so it never nudges the box → no
+                  CLS). Previously the halo span below was the button's only
+                  child; it's now wrapped so we can layer the ping ring. */}
+              <span className="relative flex items-center justify-center">
+                {/* Pulsing ring — Tailwind's built-in `animate-ping`
+                    (transform: scale + opacity, looped). Motion is the
+                    single clearest "this is playable media" signal at rest,
+                    so it directly answers the "looks like an image"
+                    feedback. animate-ping is compositor-only (no layout, no
+                    paint of new pixels per frame) → negligible INP/CPU and
+                    ZERO CLS. aria-hidden: purely decorative. */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inline-flex w-20 h-20 md:w-24 md:h-24 rounded-full bg-purple-1/40 animate-ping"
+                />
+                {/* Outer translucent halo ring — `shadow-2xl` +
+                    `shadow-black-1/40` (2026-05-21) drops a soft dark shadow
+                    beneath the control so it lifts off the (now dimmed)
+                    poster and never visually merges into it. Shadow is a
+                    paint-only effect → no layout change, ZERO CLS. */}
+                <span className="relative flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-purple-1/25 backdrop-blur-sm shadow-2xl shadow-black-1/40 transition-transform duration-300 group-hover:scale-105">
+                  {/* Inner solid purple circle with glow (cost-blur-btn) */}
+                  <span className="cost-blur-btn flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-purple-1 bg-opacity-90 transition group-hover:bg-opacity-100">
+                    <Play className="w-7 h-7 md:w-8 md:h-8 text-white fill-white translate-x-0.5" />
+                  </span>
                 </span>
               </span>
 

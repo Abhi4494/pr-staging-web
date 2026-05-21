@@ -377,7 +377,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           style={enquireBadgeStyle}
           className="self-start inline-flex items-center px-3 py-1"
         >
-          LATEST PRICE DATA &middot; EXPERT MARKET ANALYSIS
+          LATEST PRICE TRENDS &middot; MARKET EXPERT ANALYSIS
         </span>
 
         {/* Heading. Rendered as <h4> to keep below the page's H1 (in
@@ -387,15 +387,15 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             uses, so the two surfaces always agree. Falls back to an
             empty string (no "undefined" leak) if productName is null. */}
         <h4 style={enquireHeadingStyle}>
-          Need current {productName ?? ""} pricing?
+          Need latest {productName ?? ""} prices?
         </h4>
 
         {/* Static description copy — matches the design handoff
             verbatim. No i18n in this codebase, so the string lives
             inline (same approach as Banner.tsx's CTA label). */}
         <p style={enquireDescriptionStyle}>
-          Get real-time price assessments, periodic trends, and supply chain
-          insights across key global markets.
+          Get real-time price assessments, periodic trends, forecasts and price
+          driver insights across key global markets.
         </p>
 
         {/* CTA — uses the same pricerequest deep-link as Banner.tsx
@@ -408,7 +408,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           style={enquireCtaStyle}
           className="inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
         >
-          Unlock Price Insights
+          Unlock Price Insights Now
           {/* Inline arrow glyph — kept inline (raw SVG, currentColor)
               to match Banner.tsx's CTA and avoid pulling in another
               icon dep for a single glyph. */}
