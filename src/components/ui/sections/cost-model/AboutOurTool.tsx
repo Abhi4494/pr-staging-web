@@ -1,6 +1,6 @@
-"use client"; // Needs client-side interactivity: clicking the thumbnail swaps in the <video>.
+"use client"; // Needs client-side interactivity: clicking the thumbnail opens the video popup.
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -8,17 +8,26 @@ import {
   Play,
   // Pause,
   ArrowUpRight,
+  X,
 } from "lucide-react";
 // import { useEffect, useRef, useState } from "react";
+import { useOutsideClickV2 } from "@/hooks/useOutsideClickV2";
+import useScrollLock from "@/hooks/useScrollLock";
 
 const AboutOurTool = () => {
-  // Whether the user has clicked play — controls thumbnail-vs-video swap.
-  const [isPlaying, setIsPlaying] = useState(false);
-  // Ref to the <video> so we can kick off playback once it mounts.
+  // Whether the video popup is open. The in-page thumbnail is now PERMANENT —
+  // we no longer swap a <video> into the page flow (which forced the 16:9 clip
+  // to squish into the 929/293 box and caused the jerk). Instead the video
+  // plays at full 16:9 inside a fixed-position modal, so the page box never
+  // shifts (zero CLS) and the video is never scaled down.
+  const [isOpen, setIsOpen] = useState(false);
+  // Ref to the <video> so we can kick off playback once the modal mounts.
   const videoRef = useRef<HTMLVideoElement>(null);
+  // Ref to the modal panel for outside-click close.
+  const modalRef = useRef<HTMLDivElement>(null);
 
-  const handlePlay = () => {
-    setIsPlaying(true);
+  const handleOpen = () => {
+    setIsOpen(true);
     // The <video> mounts in the same render; play after the paint tick.
     requestAnimationFrame(() => {
       videoRef.current?.play().catch(() => {
@@ -26,6 +35,27 @@ const AboutOurTool = () => {
       });
     });
   };
+
+  const handleClose = () => {
+    // Pause + rewind so reopening starts clean and audio doesn't keep playing.
+    videoRef.current?.pause();
+    setIsOpen(false);
+  };
+
+  // Close the popup with the Escape key (only while it's open).
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") handleClose();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
+
+  // Click outside the video panel closes the popup.
+  useOutsideClickV2(modalRef, handleClose);
+  // Lock body scroll while the popup is open (preserves scrollbar gutter → no shift).
+  useScrollLock(isOpen);
 
   return (
     <section>
@@ -45,57 +75,92 @@ const AboutOurTool = () => {
             </span>
           </Link>
         </div>
-        {/* Thumbnail (about-v3.webp) doubles as the video poster. Clicking the
-            play button swaps it for the actual <video>. */}
+        {/* Thumbnail (about-v3.webp) is a PERMANENT static poster — it never
+            gets replaced in the page flow, so the box can never shift. The
+            play button opens the video in a fixed-position popup instead. */}
         <div className="max-w-5xl mx-auto">
-          {/* Box is locked to the image's aspect ratio (929/293) so swapping
-              the image for the video causes ZERO layout shift. The 16:9 video
-              scales down to this height and is centered with side gutters. */}
+          {/* Box is locked to the image's aspect ratio (929/293). Since the
+              video now lives in a modal (not here), this box is fully static
+              → ZERO layout shift. */}
           <div className="relative w-full aspect-[929/293] overflow-hidden rounded-lg">
-            {!isPlaying ? (
-              <>
-                <Image
-                  // src="/cost-model/about.webp"
-                  src="/cost-model/about-v3.webp"
-                  alt="About Our Tool"
-                  width={929}
-                  height={293}
-                  className="w-full h-full object-contain"
-                  priority
-                />
+            <Image
+              // src="/cost-model/about.webp"
+              src="/cost-model/about-v3.webp"
+              alt="About Our Tool"
+              width={929}
+              height={293}
+              className="w-full h-full object-contain"
+              priority
+            />
 
-                {/* Play button overlay — styled to match the purple button
-                    baked into about-v2.webp (reference image). */}
-                <button
-                  type="button"
-                  onClick={handlePlay}
-                  aria-label="Play video"
-                  className="absolute inset-0 z-20 flex items-center justify-center cursor-pointer group"
-                >
-                  {/* Outer translucent halo ring */}
-                  <span className="flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-purple-1/25 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
-                    {/* Inner solid purple circle with glow (cost-blur-btn) */}
-                    <span className="cost-blur-btn flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-purple-1 bg-opacity-90 transition group-hover:bg-opacity-100">
-                      <Play className="w-7 h-7 md:w-8 md:h-8 text-white fill-white translate-x-0.5" />
-                    </span>
-                  </span>
-                </button>
-              </>
-            ) : (
-              <video
-                ref={videoRef}
-                src="/cost-model/digital_should_cost_showcase4.mp4"
-                poster="/cost-model/about-v3.webp"
-                controls
-                playsInline
-                // h-full + w-auto: scale 16:9 video down to the box height,
-                // mx-auto centers it horizontally (gutters on the sides).
-                className="h-full w-auto max-w-full mx-auto"
-              />
-            )}
+            {/* Play button overlay — styled to match the purple button
+                baked into about-v2.webp (reference image). */}
+            <button
+              type="button"
+              onClick={handleOpen}
+              aria-label="Play video"
+              className="absolute inset-0 z-20 flex items-center justify-center cursor-pointer group"
+            >
+              {/* Outer translucent halo ring */}
+              <span className="flex items-center justify-center w-20 h-20 md:w-24 md:h-24 rounded-full bg-purple-1/25 backdrop-blur-sm transition-transform duration-300 group-hover:scale-105">
+                {/* Inner solid purple circle with glow (cost-blur-btn) */}
+                <span className="cost-blur-btn flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-purple-1 bg-opacity-90 transition group-hover:bg-opacity-100">
+                  <Play className="w-7 h-7 md:w-8 md:h-8 text-white fill-white translate-x-0.5" />
+                </span>
+              </span>
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Video popup — fixed overlay, so mounting/unmounting it does NOT shift
+          any in-page content. Plays the full 16:9 video at its natural ratio
+          (no squishing), centered on a dark backdrop. */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 px-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="About Our Tool video"
+        >
+          <div ref={modalRef} className="relative w-full max-w-5xl">
+            {/* Close button. At ≥1280px it sits just OUTSIDE the video's
+                top-right edge (room to spare at max-w-5xl). Below 1280px
+                (desk-md = max-width:1279px) the modal stretches near
+                full-width, so we tuck it just INSIDE the top corner to avoid
+                clipping off-screen. Solid high-contrast fill so it never
+                merges into the video frame or the backdrop. */}
+            <button
+              type="button"
+              onClick={handleClose}
+              aria-label="Close video"
+              className="absolute top-0 right-[-3rem] desk-md:top-2 desk-md:right-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-purple-1 shadow-lg ring-1 ring-black/10 transition hover:bg-gray-100 hover:scale-105"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            {/* The WRAPPER is locked to 16:9 (aspect-video) so the modal box is
+                the same size from the instant it opens (poster showing) right
+                through playback — no resize snap. The <video> just fills this
+                box; object-contain keeps the frame undistorted with letterbox
+                gutters if the source isn't exactly 16:9. */}
+            <div className="relative w-full aspect-video overflow-hidden rounded-lg bg-black">
+              <video
+                ref={videoRef}
+                // Hosted on CloudFront (off-repo) instead of the 62MB in-repo
+                // file — keeps the bundle/git history light and serves via CDN
+                // with range-requests so playback starts fast.
+                // Old in-repo path (kept for reference):
+                // src="/cost-model/digital_should_cost_showcase4.mp4"
+                src="https://d3jmviwbyolu2u.cloudfront.net/procurement/digital_should_cost_showcase4.mp4"
+                poster="/cost-model/about-v3.webp"
+                controls
+                playsInline
+                className="absolute inset-0 h-full w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
       {/* <VideoPlayer />
       <CounterSection /> */}
     </section>
