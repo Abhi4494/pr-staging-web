@@ -37,6 +37,7 @@ import { notFound } from "next/navigation";
 import RevalidateAuthorsButton from "@/components/admin/RevalidateAuthorsButton";
 import RevalidateRobotsButton from "@/components/admin/RevalidateRobotsButton";
 import RevalidateHeadScriptButton from "@/components/admin/RevalidateHeadScriptButton";
+import RevalidatePathTool from "@/components/admin/RevalidatePathTool";
 
 export const metadata: Metadata = {
   title: "Revalidate Caches — Admin",
@@ -129,6 +130,36 @@ export default async function RevalidateAdminPage() {
             and re-fetch from the backend.
           </p>
         </header>
+
+        {/* ----------------------------------------------------------------
+            Section: Revalidate ANY page by path  (revalidatePath)
+            ----------------------------------------------------------------
+            The most general tool here, and the one to reach for first when
+            a page is "stuck" rendering without data. The ~57 plain-axios
+            read APIs in src/lib have NO cache tag — the only way to refresh
+            their data is to revalidate the PAGE they render on. Paste the
+            stuck page's exact path (or click a preset) and the next request
+            regenerates it from the backend for all users.
+            API: POST /api/revalidate/path  { path, type? }
+            Why this sits ABOVE the tag sections:
+              Tag busts (Author / Head Scripts) are narrow, specialist
+              tools. Path revalidation is the broad "heal a stuck page"
+              workhorse — most incidents are solved here, so it leads.
+         ---------------------------------------------------------------- */}
+        <section className="bg-white rounded-lg shadow-sm p-8 border border-gray-200 mb-6">
+          <h2 className="font-heading text-2xl font-medium text-[#101828] mb-2">
+            Revalidate a Page (by path)
+          </h2>
+          <p className="text-base text-[#4A5565] leading-7 mb-4">
+            Force a single page to drop its cached render. Use this when a
+            page got cached without its data (e.g. a backend API hiccupped
+            while the page regenerated) and is now serving that empty
+            version to everyone. The next visit re-fetches from the backend
+            and re-caches the good version for all users.
+          </p>
+
+          <RevalidatePathTool />
+        </section>
 
         {/* ----------------------------------------------------------------
             Section: Author Module
