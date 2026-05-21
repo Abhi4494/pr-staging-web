@@ -98,6 +98,56 @@ const RESULTS_PER_CATEGORY = 10;
 // Minimum characters required before triggering search
 const MIN_SEARCH_CHARS = 3;
 
+// Escape characters that have special meaning inside a RegExp so the user's
+// raw query (e.g. "ferro-silicon (75%)") is matched literally, not as a pattern.
+const escapeRegExp = (value: string) =>
+  value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Splits `text` on every (case-insensitive) occurrence of any word in the
+ * search query and wraps the matched fragments in a themed <mark>. Returns the
+ * original string untouched when there is nothing to highlight.
+ */
+const highlightMatch = (text: string, query: string): React.ReactNode => {
+  const trimmed = query.trim();
+  if (!text || !trimmed) return text;
+
+  // Match the full query first, then individual words, so multi-word queries
+  // light up both the exact phrase and its parts. Longest-first ordering keeps
+  // the phrase match from being pre-empted by a shorter word match.
+  const terms = Array.from(
+    new Set(
+      [trimmed, ...trimmed.split(/\s+/)]
+        .map((t) => t.trim())
+        .filter(Boolean),
+    ),
+  ).sort((a, b) => b.length - a.length);
+
+  if (terms.length === 0) return text;
+
+  const pattern = `(${terms.map(escapeRegExp).join("|")})`;
+  // `splitRegex` keeps the matched fragments (capture group); `testRegex` is a
+  // separate non-global instance so its lastIndex never advances mid-loop.
+  const splitRegex = new RegExp(pattern, "gi");
+  const testRegex = new RegExp(`^${pattern}$`, "i");
+  const parts = text.split(splitRegex);
+
+  return parts.map((part, index) =>
+    testRegex.test(part) ? (
+      // Light-purple (--light-purple) wash with darker-purple text — on theme
+      // and legible against the purple-1 link colour the name is rendered in.
+      <mark
+        key={index}
+        className="bg-purple-lg/40 text-purple-2 font-semibold rounded-[3px] px-0.5"
+      >
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
+};
+
 export default function SearchModal({ isOpen }: { isOpen: boolean }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [searchResults, setSearchResults] = useState<
@@ -390,7 +440,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
                               className={`text-purple-1 text-sm hover:text-purple-2 cursor-pointer ${result.prefix==="reports"?"line-clamp-2":""}`}
                             >
                               <Link href={`/${result.prefix}/${item.Url}`}>
-                                {item.name}
+                                {highlightMatch(item.name, searchTerm)}
                               </Link>
                             </li>
                           ))}
