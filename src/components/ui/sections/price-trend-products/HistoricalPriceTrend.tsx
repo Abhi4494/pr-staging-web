@@ -9,6 +9,13 @@ type Props = {
 };
 
 function HistoricalPriceTrend({ ref }: Props) {
+  // SEO (2026-05-21): keep the FIRST item open by default (index 0 = latest
+  // year). Googlebot reads the server-rendered HTML, so item 0's description
+  // ships in the SSR payload and Google can quote the *latest-year* data in the
+  // search snippet — which is what we want. Every other item (older historical
+  // years) stays collapsed AND its description is gated behind a click (see the
+  // `{isOpen && ...}` render below); Googlebot never clicks, so the historical
+  // years never reach the SSR payload and can't be pulled into the snippet.
   const [openIndex, setOpenIndex] = React.useState(0);
   const { historicalPriceTrend } = usePriceTrendProduct();
 
@@ -114,14 +121,33 @@ function HistoricalPriceTrend({ ref }: Props) {
                       isOpen ? "py-0 px-6" : "max-h-0"
                     } bg-white`}
                   >
-                    <div
+                    {/* SEO (2026-05-21): the description HTML is now injected
+                        ONLY when the item is open (`isOpen &&`), instead of
+                        always rendering it and hiding with `max-h-0`. Previously
+                        the full historical-price-trend description (including the
+                        big tables) sat in the DOM on page load for every item,
+                        so Google could pull old-year data into the snippet.
+                        Gating it behind the user click keeps it out of the
+                        server HTML and out of Googlebot's reach (it never
+                        clicks). Old always-rendered version preserved below. */}
+                    {/* <div
                       className={`${cn(
                         "p",
                         ["text-base md:text-lg text-black-2 leading-relaxed"],
                         "direct",
                       )} historical-price-trend-container`}
                       dangerouslySetInnerHTML={{ __html: newDescription }}
-                    ></div>
+                    ></div> */}
+                    {isOpen && (
+                      <div
+                        className={`${cn(
+                          "p",
+                          ["text-base md:text-lg text-black-2 leading-relaxed"],
+                          "direct",
+                        )} historical-price-trend-container`}
+                        dangerouslySetInnerHTML={{ __html: newDescription }}
+                      ></div>
+                    )}
                   </div>
                 </div>
               );

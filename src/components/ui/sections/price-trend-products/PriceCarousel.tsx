@@ -253,11 +253,7 @@ export default PriceCarousel;
 // main comp end ===
 
 // ======sub===comp1 ====
-const CustomCarouselProduct = ({
-  fullWidth,
-}: {
-  fullWidth: boolean;
-}) => {
+const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   // `productName` + `url` (2026-05-12): pulled from context so the new
   // "Enquire for the latest <product> price" CTA card (rendered above
   // the Our Clients block below) can build the same pricerequest
@@ -381,7 +377,7 @@ const CustomCarouselProduct = ({
           style={enquireBadgeStyle}
           className="self-start inline-flex items-center px-3 py-1"
         >
-          REGULAR PRICE &middot; ON DEMAND
+          LATEST PRICE DATA &middot; EXPERT MARKET ANALYSIS
         </span>
 
         {/* Heading. Rendered as <h4> to keep below the page's H1 (in
@@ -391,15 +387,15 @@ const CustomCarouselProduct = ({
             uses, so the two surfaces always agree. Falls back to an
             empty string (no "undefined" leak) if productName is null. */}
         <h4 style={enquireHeadingStyle}>
-          Enquire for the latest {productName ?? ""} price
+          Need current {productName ?? ""} pricing?
         </h4>
 
         {/* Static description copy — matches the design handoff
             verbatim. No i18n in this codebase, so the string lives
             inline (same approach as Banner.tsx's CTA label). */}
         <p style={enquireDescriptionStyle}>
-          Daily benchmarks across regions, delivered to your inbox by our
-          procurement analysts.
+          Get real-time price assessments, periodic trends, and supply chain
+          insights across key global markets.
         </p>
 
         {/* CTA — uses the same pricerequest deep-link as Banner.tsx
@@ -412,7 +408,7 @@ const CustomCarouselProduct = ({
           style={enquireCtaStyle}
           className="inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
         >
-          Enquire for Regular Price
+          Unlock Price Insights
           {/* Inline arrow glyph — kept inline (raw SVG, currentColor)
               to match Banner.tsx's CTA and avoid pulling in another
               icon dep for a single glyph. */}
