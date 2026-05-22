@@ -1,0 +1,454 @@
+// ============================================================================
+// PriceTrendCleanPage  —  clean-room, zero-CLS rebuild of resource-center/[slug]
+// ----------------------------------------------------------------------------
+// PURPOSE (diagnostic): the production /resource-center/[slug] price-trend page
+// ships its entire body as ONE `"use client"` tree (PriceTrendDetailContainer
+// + React context) whose Swiper carousels, JS sticky-strip IntersectionObserver
+// and dangerouslySetInnerHTML tables all re-measure AFTER hydration — the prime
+// CLS suspects. This page reproduces the SAME real product data — EVERY section
+// the production page renders, nothing dropped — with a UI engineered so CLS
+// cannot occur, to isolate which elements actually move.
+//
+// HARD CONSTRAINTS (max priority, per the task brief):
+//   1. CLS = 0 in every case / network / viewport.
+//   2. LCP + INP in the "good" band; Lighthouse perf 95+.
+//   3. The Enquire CTA card is KEPT verbatim and is always above the fold AND
+//      sticky / present on screen, on every breakpoint.
+//
+// HOW (per-CWV, traceable against CrUX):
+//   • CLS — Almost entirely a Server Component. The only client islands are
+//     small, fixed-dimension, CLS-safe pieces: PtCarousel (scroll-snap),
+//     PtSectionNav (style-only scroll-spy), the reused ContactForm /
+//     ProcurementTabs / ProductFaqs / SubscriptionPlans. No Swiper. Sticky CTA
+//     = CSS sticky. Mobile CTA = CSS fixed (out of flow). Tables = fixed-height
+//     scroll boxes. Images carry reserved boxes.
+//   • LCP — above-fold is text (H1 in preloaded Lora) + a gradient CTA card.
+//   • INP — no page-level scroll handlers; islands do minimal work.
+//
+// The DATA-DRIVEN sections live in ./Sections (server). The interactive bits
+// are ./PtCarousel + ./PtSectionNav (client islands).
+// ============================================================================
+
+import React from "react";
+import Link from "next/link";
+import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
+import { wrapTagWithContainer } from "@/utils/helpers";
+import type { ClientLogos } from "../pcr/OurClientsPcr";
+import type { TestimonialApiData } from "../homepage/TestimonialCarousel";
+import ProductFaqs from "../price-trend-products/ProductFaqs";
+import SubscriptionPlans from "../price-trends/SubscriptionPlans";
+import type { API_ProductFaqs } from "@/interfaces";
+import PtSectionNav, { PtNavTab } from "./PtSectionNav";
+import {
+  DatabaseSection,
+  Counters,
+  HistoricalAccordion,
+  ProductOverviewSection,
+  MethodologySection,
+  DemoSection,
+  StillNeedHelp,
+  RelatedReportsSection,
+  RelatedNewsSection,
+  ClientsSection,
+  TestimonialsSection,
+  WhyDatabaseSection,
+} from "./Sections";
+
+// ── Props ────────────────────────────────────────────────────────────────
+// Plain serialisable data resolved by the route — the FULL data surface of
+// the production page (no list omitted; sections self-hide when empty).
+export type PriceTrendCleanData = {
+  productName: string;
+  heading: string;
+  categoryName: string;
+  modifiedDate: string;
+  url: string;
+  analyticsDescription: string;
+  otherDescription: string;
+  metaDescription: string;
+  priceTrendProductDetail: Record<string, unknown> | null;
+  historicalPriceTrend: Record<string, string>[];
+  productFaqs: Record<string, unknown>[];
+  pcrReportList: Record<string, string>[];
+  mcrReportList: Record<string, string>[];
+  articleList: Record<string, string>[];
+  counterValues: Record<string, number | string> | null;
+};
+
+type Props = {
+  data: PriceTrendCleanData;
+  clientLogos: ClientLogos[];
+  testimonials: TestimonialApiData[];
+};
+
+// ── Enquire CTA card (KEPT VERBATIM — constraint #3; DO NOT change) ─────────
+const EnquireCard = ({
+  productName,
+  href,
+}: {
+  productName: string;
+  href: string;
+}) => {
+  const cardStyle: React.CSSProperties = {
+    borderRadius: "16px",
+    background:
+      "radial-gradient(141.42% 141.42% at 0% 0%, rgba(61, 39, 0, 0.45) 0%, rgba(61, 39, 0, 0.00) 55%), radial-gradient(141.42% 141.42% at 100% 100%, rgba(61, 39, 0, 0.30) 0%, rgba(61, 39, 0, 0.00) 55%), linear-gradient(152deg, #061427 0%, #062234 55%, #684508 100%)",
+  };
+  const badgeStyle: React.CSSProperties = {
+    borderRadius: "999px",
+    border: "1px solid rgba(61, 39, 0, 0.40)",
+    background: "rgba(173, 110, 0, 0.18)",
+    color: "#FCD692",
+    fontFamily: "Inter",
+    fontSize: "10px",
+    fontWeight: 700,
+    lineHeight: "17.05px",
+    letterSpacing: "1.6px",
+    textTransform: "uppercase",
+  };
+  const headingStyle: React.CSSProperties = {
+    color: "#FFF",
+    textShadow: "0 0 24px rgba(61, 39, 0, 0.40)",
+    fontFamily: "Inter",
+    fontSize: "18px",
+    fontWeight: 800,
+    lineHeight: "normal",
+  };
+  const descStyle: React.CSSProperties = {
+    color: "rgba(255, 255, 255, 0.72)",
+    fontFamily: "Inter",
+    fontSize: "12.5px",
+    fontWeight: 400,
+    lineHeight: "19px",
+  };
+  const ctaStyle: React.CSSProperties = {
+    borderRadius: "999px",
+    background: "#FFB83C",
+    boxShadow:
+      "0 0 0 1px rgba(255, 255, 255, 0.40) inset, 0 8px 24px -6px rgba(61, 39, 0, 0.80), 0 0 28px 0 rgba(61, 39, 0, 0.50)",
+    color: "#06243A",
+    fontFamily: "Inter",
+    fontSize: "14px",
+    fontWeight: 700,
+    lineHeight: "normal",
+    textAlign: "center",
+  };
+
+  return (
+    <div style={cardStyle} className="p-5 md:p-6 flex flex-col gap-3.5">
+      <span
+        style={badgeStyle}
+        className="self-start inline-flex items-center px-3 py-1"
+      >
+        LATEST PRICE TRENDS &middot; MARKET EXPERT ANALYSIS
+      </span>
+      <h2 style={headingStyle}>Need latest {productName} prices?</h2>
+      <p style={descStyle}>
+        Get real-time price assessments, periodic trends, forecasts and price
+        driver insights across key global markets.
+      </p>
+      <Link
+        href={href}
+        style={ctaStyle}
+        className="inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap hover:brightness-[1.03] transition-[filter]"
+      >
+        Unlock Price Insights Now
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 12h14M13 6l6 6-6 6"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </Link>
+    </div>
+  );
+};
+
+// ── Sidebar trust block (KEPT VERBATIM — DO NOT change) ─────────────────────
+const TRUST_POINTS = [
+  "Region-wise pricing across global markets",
+  "Historical data, forecasts & price drivers",
+  "Analyst-validated, procurement-ready intelligence",
+];
+const WhyCard = () => (
+  <div className="rounded-2xl border border-gray-4 bg-white p-5 shadow-[0_1px_3px_rgba(16,24,40,0.04)]">
+    <p className="text-xs font-semibold uppercase tracking-wider text-purple-1">
+      Why Procurement Resource
+    </p>
+    <ul className="mt-3 space-y-3">
+      {TRUST_POINTS.map((point) => (
+        <li key={point} className="flex items-start gap-2.5">
+          <svg
+            className="mt-0.5 shrink-0 text-green-2"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 6 9 17l-5-5"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="text-sm leading-6 text-black-2">{point}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+// ── Banner (text-only → text LCP) ──────────────────────────────────────────
+const Banner = ({
+  productName,
+  heading,
+  categoryName,
+  modifiedDate,
+}: {
+  productName: string;
+  heading: string;
+  categoryName: string;
+  modifiedDate: string;
+}) => (
+  <section className="pr-gradient-1">
+    {/* Container pattern MUST match the body sections (DatabaseSection, the
+        two-column body, etc.): `stn-pad-x` (36px) on the OUTER full-width div,
+        `max-w-7xl mx-auto` on an INNER div. Previously stn-pad-x + max-w-7xl
+        were on the same element, so the 36px padding sat INSIDE the centred
+        1280px box and pushed the banner text ~36px to the right of the header
+        logo and the content below it (reported 2026-05-22). */}
+    <div className="stn-pad-x py-10 md:py-14">
+      <div className="">
+        <BreadCrumbs>
+          <BreadCrumb
+            name="Home"
+            classes="text-gray-2/100"
+            href="/"
+            separator={<span className="mx-1 text-gray-2">/</span>}
+          />
+          <BreadCrumb
+            classes="text-gray-2/100"
+            href="/price-trends"
+            name="Price Trends"
+            separator={<span className="mx-1 text-gray-2">/</span>}
+          />
+          <BreadCrumb name={productName} isCurrent />
+        </BreadCrumbs>
+
+        {/* xl-only H1 override (≥1280px): drop from the shared `.stn-h1` 43px
+            down to 38px per request. `!` is required because `.stn-h1` (in the
+            imported style.css implicit layer) outranks a plain utility on equal
+            specificity + later source order. Scoped to THIS page only — the
+            shared `.stn-h1` is untouched (used by ~48 other banners). */}
+        <h1 className="stn-h1 xl:!text-[38px] mt-4 text-white">
+          {productName} {heading}
+        </h1>
+
+        {/* Meta pills — static chips, nothing loads async. (Author chip will
+          slot in here when the PT author API lands — same visual language.) */}
+        <div className="mt-5 flex flex-wrap items-center gap-2.5">
+          {categoryName ? (
+            <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-[2px]">
+              {categoryName}
+            </span>
+          ) : null}
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-[2px]">
+            <span className="h-1.5 w-1.5 rounded-full bg-green-1" />
+            Live market pricing
+          </span>
+          {modifiedDate ? (
+            <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-[2px]">
+              Updated {modifiedDate}
+            </span>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+// ── Mobile fixed CTA bar (CSS-only, out of flow → CLS-safe) ──────────────────
+const MobileCtaBar = ({
+  productName,
+  href,
+}: {
+  productName: string;
+  href: string;
+}) => {
+  const barStyle: React.CSSProperties = {
+    background:
+      "radial-gradient(141.42% 141.42% at 0% 0%, rgba(61, 39, 0, 0.45) 0%, rgba(61, 39, 0, 0.00) 55%), linear-gradient(152deg, #061427 0%, #062234 55%, #684508 100%)",
+  };
+  const ctaStyle: React.CSSProperties = {
+    borderRadius: "999px",
+    background: "#FFB83C",
+    color: "#06243A",
+    fontFamily: "Inter",
+    fontSize: "13px",
+    fontWeight: 700,
+  };
+  return (
+    <div
+      style={barStyle}
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 lg:hidden"
+    >
+      <div className="stn-pad-x flex items-center justify-between gap-3 py-2.5">
+        <p className="min-w-0 flex-1 truncate text-sm font-bold text-white">
+          Latest {productName} prices
+        </p>
+        <Link
+          href={href}
+          style={ctaStyle}
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-4 py-2.5"
+        >
+          Enquire
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12h14M13 6l6 6-6 6"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Link>
+      </div>
+    </div>
+  );
+};
+
+// ── Page composition ───────────────────────────────────────────────────────
+const PriceTrendCleanPage = ({ data, clientLogos, testimonials }: Props) => {
+  const {
+    productName,
+    heading,
+    categoryName,
+    modifiedDate,
+    url,
+    analyticsDescription,
+    otherDescription,
+    priceTrendProductDetail,
+    historicalPriceTrend,
+    productFaqs,
+    pcrReportList,
+    mcrReportList,
+    articleList,
+    counterValues,
+  } = data;
+
+  const pricerequestHref = url
+    ? `/resource-center/${url}-price-trends/pricerequest`
+    : "#";
+
+  const analyticsHtml = wrapTagWithContainer(
+    analyticsDescription || "",
+    "table",
+  );
+
+  const hasReports =
+    (pcrReportList && pcrReportList.length > 0) ||
+    (mcrReportList && mcrReportList.length > 0);
+
+  // Section-nav tabs — built server-side so only sections with data get a tab.
+  const navTabs: PtNavTab[] = [
+    historicalPriceTrend.length > 0
+      ? { label: "Historical Price Trends", targetId: "pt-historical" }
+      : null,
+    otherDescription
+      ? { label: "Product Overview", targetId: "pt-overview" }
+      : null,
+    { label: "Methodology", targetId: "pt-methodology" },
+    { label: "Schedule a demo", targetId: "pt-demo" },
+    hasReports ? { label: "Other Reports", targetId: "pt-reports" } : null,
+  ].filter(Boolean) as PtNavTab[];
+
+  return (
+    // `.pt-clean-bottompad` reserves the mobile fixed-bar height (static → no
+    // shift). Cleared at lg+.
+    <div className="pt-clean-bottompad bg-white">
+      <Banner
+        productName={productName}
+        heading={heading}
+        categoryName={categoryName}
+        modifiedDate={modifiedDate}
+      />
+
+      {/* ── Two-column body — analytics LEFT, sticky CTA rail RIGHT ──
+          CSS-grid explicit placement: the CTA <aside> is first in DOM (above
+          the fold on mobile) and placed into col 2 / row 1 on lg+ where it's
+          sticky. The right-side cards (Enquire + Why) are unchanged. */}
+      <div className="stn-pad-x py-9 md:py-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-10">
+          <aside className="lg:col-start-2 lg:row-start-1">
+            <div className="space-y-5 lg:sticky lg:top-2">
+              <EnquireCard productName={productName} href={pricerequestHref} />
+              <WhyCard />
+            </div>
+          </aside>
+
+          <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+            {analyticsDescription ? (
+              <article
+                className="pt-clean-prose"
+                dangerouslySetInnerHTML={{ __html: analyticsHtml }}
+              />
+            ) : null}
+          </div>
+        </div>
+      </div>
+
+      {/* Procurement Database (mockup + CTAs + dashboard image + info tabs) */}
+      <DatabaseSection productName={productName} url={url} />
+      <Counters counterValues={counterValues} />
+
+      {/* Sticky in-page nav — sits above the long content sections it links to */}
+      <PtSectionNav tabs={navTabs} />
+
+      <HistoricalAccordion items={historicalPriceTrend} />
+      <ProductOverviewSection
+        productName={productName}
+        otherDescription={otherDescription}
+        detail={priceTrendProductDetail}
+      />
+      {/* Reused FAQ accordion (client island, CLS-safe; self-hides when empty) */}
+      <ProductFaqs
+        productName={productName}
+        faqs={productFaqs as unknown as API_ProductFaqs[]}
+      />
+      <MethodologySection />
+      <DemoSection />
+      <StillNeedHelp />
+      <RelatedReportsSection pcr={pcrReportList} mcr={mcrReportList} />
+
+      {/* Reused subscription plans (url-driven CTA) */}
+      <SubscriptionPlans url={url || undefined} />
+
+      <RelatedNewsSection articles={articleList} />
+      <ClientsSection logos={clientLogos} />
+      <TestimonialsSection items={testimonials} />
+      <WhyDatabaseSection />
+
+      <MobileCtaBar productName={productName} href={pricerequestHref} />
+    </div>
+  );
+};
+
+export default PriceTrendCleanPage;
