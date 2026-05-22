@@ -272,7 +272,8 @@ export const ProductOverviewSection = ({
         <div className="gradient-header-acetoin px-4 py-6 md:px-[36px] md:py-12">
           {showProductDetailBox && (
             <div className="mx-auto w-full">
-              <h5 className="mb-6 text-center text-2xl font-normal text-purple-2 md:text-3xl">
+              {/* sub-heading rung (24px) — below the 30px section headings */}
+              <h5 className="mb-6 text-center text-xl font-normal text-purple-2 md:text-2xl">
                 {productName} Product Detail
               </h5>
               <div className="rounded-2xl bg-[rgba(255,255,255,0.5)] p-6 md:p-10">
@@ -344,7 +345,7 @@ export const ProductOverviewSection = ({
             <div className={`space-y-6 ${showProductDetailBox ? "mt-4 pt-8" : ""}`}>
               {showRegions && (
                 <>
-                  <h5 className="mb-8 text-2xl font-medium text-purple-1 md:text-3xl">
+                  <h5 className="mb-8 text-xl font-medium text-purple-1 md:text-2xl">
                     Regional Coverage
                   </h5>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -741,7 +742,8 @@ export const TestimonialsSection = ({ items }: { items: Testimonial[] }) => {
   return (
     <section className="stn-pad-x bg-gray-1 py-10 md:py-14">
       <div className="mx-auto max-w-7xl">
-        <h2 className="mb-8 font-['Lora',serif] text-2xl font-medium text-purple-2 md:text-[32px]">
+        {/* section-heading rung (30px), aligned with the stn-h2 sections */}
+        <h2 className="mb-8 font-['Lora',serif] text-2xl font-medium text-purple-2 md:text-[30px]">
           What our clients say
         </h2>
         <PtCarousel ariaLabel="Client testimonials" autoPlay interval={4000} showArrows showDots>
@@ -828,7 +830,7 @@ export const WhyDatabaseSection = () => (
                 className="rounded-md object-cover"
               />
               <div className="absolute bottom-0 left-0 w-[70%] rounded-tr-2xl bg-white py-2 pr-6 md:w-[75%]">
-                <h3 className="text-lg font-medium text-purple-1 md:text-3xl">{item.title}</h3>
+                <h3 className="text-lg font-medium text-purple-1 md:text-2xl">{item.title}</h3>
               </div>
             </div>
             <p className="line-clamp-4 text-justify text-base leading-relaxed text-black-1">
