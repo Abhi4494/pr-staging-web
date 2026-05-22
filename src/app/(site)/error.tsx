@@ -33,7 +33,13 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-4 text-center">
+    // min-h-screen (was min-h-[60vh]): the site-wide cookie strip is `sticky
+    // bottom-0` and only pins to the viewport bottom when the body overflows it.
+    // A short error page left the body shorter than the viewport, so the strip
+    // dropped to its natural flow position (mid-screen). Forcing full-viewport
+    // height here gives the sticky strip something to clamp to. Mirrors the
+    // websearch-route fix (commit 6706cec6).
+    <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-4 text-center">
       <h2 className="text-2xl font-heading font-semibold text-black-1">
         Something went wrong
       </h2>

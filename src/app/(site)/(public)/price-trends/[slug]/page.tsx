@@ -1,0 +1,238 @@
+// ============================================================================
+// /price-trends/[slug]  —  CLEAN-ROOM, zero-CLS price-trend product page
+// ----------------------------------------------------------------------------
+// Sibling experiment to the production /resource-center/[slug]-price-trends
+// route. Same backend payload (POST product/price-trend), but rendered by a
+// pure Server Component tree (PriceTrendCleanPage) engineered for CLS = 0,
+// text-LCP and near-zero INP. See PriceTrendCleanPage.tsx for the full CWV
+// rationale.
+//
+// URL: /price-trends/<product-slug>-price-trends. The "-price-trends" suffix is
+// KEPT (decided 2026-05-22) to avoid confusion with the resource-center URLs;
+// the route still strips it internally (see toProductSlug) for the API call and
+// the pilot allowlist, so the bare form resolves too. INDEXED with a
+// self-referential canonical on the SUFFIXED form (matches what the listings
+// link to) — note this competes with the resource-center URL until one side is
+// canonicalised/redirected.
+//
+// Decoupled from PR-MCP / docs: this is a real Next.js route hitting the same
+// `fetchPostServerPriceTrendsProductDetail` the production page uses.
+// ============================================================================
+
+import { cache } from "react";
+import { notFound } from "next/navigation";
+import PriceTrendCleanPage, {
+  PriceTrendCleanData,
+} from "@/components/ui/sections/price-trend-clean/PriceTrendCleanPage";
+import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
+import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
+import {
+  fetchClientLogos,
+  fetchTestimonials,
+  fetchCounterValues,
+} from "@/lib/common/api";
+import type { ClientLogos } from "@/components/ui/sections/pcr/OurClientsPcr";
+import type { TestimonialApiData } from "@/components/ui/sections/homepage/TestimonialCarousel";
+import { UrlParams } from "@/types";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { generatePriceTrendArticleSchema } from "@/lib/seo-data/priceTrendArticleSchema";
+import { generatePriceTrendDatasetSchema } from "@/lib/seo-data/priceTrendDatasetSchema";
+
+// ISR — same family cadence as the homepage/RD pages. A cached HTML document
+// is what keeps TTFB (and therefore LCP) fast for this indexed page.
+export const revalidate = 300;
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+
+// The clean URL carries the bare product slug; the backend `Url` field is also
+// the bare slug (verified), so we pass it straight through. We still strip a
+// trailing "-price-trends" defensively in case someone links the suffixed form.
+const toProductSlug = (slug: string) => slug.replace(/-price-trends$/i, "");
+
+// Public URL keeps the suffix (see header) — build it from the bare slug so the
+// canonical + JSON-LD are self-referential to the form the listings link to.
+const toPublicSlug = (productSlug: string) => `${productSlug}-price-trends`;
+
+// React.cache() dedupes the fetch between generateMetadata and the page render
+// (single network round-trip per request).
+const getDetail = cache(async (productSlug: string) => {
+  const response = await fetchPostServerPriceTrendsProductDetail({
+    url: productSlug,
+  });
+  if (typeof response !== "object" || response?.statusCode !== 200) return null;
+  return response.data;
+});
+
+export async function generateMetadata({ params }: UrlParams) {
+  const { slug } = await params;
+  const productSlug = toProductSlug(slug);
+
+  // Outside the pilot allowlist → noindex "Page Not Found" meta (the route
+  // itself 404s below). Skip the fetch entirely for disallowed slugs.
+  if (!isPriceTrendPilotSlug(productSlug)) {
+    return {
+      title: "Page Not Found",
+      description: "Page Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const data = await getDetail(productSlug);
+
+  if (!data) {
+    return {
+      title: "Page Not Found",
+      description: "Page Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const seoData = data.price_trend_seo_data || {};
+  const productName = data.Name || productSlug;
+  const canonical = `${BASE_URL}/price-trends/${toPublicSlug(productSlug)}`;
+
+  return {
+    title:
+      seoData.MetaTitle ||
+      `${productName} Price Trend, Index, Forecast & Analysis`,
+    description: seoData.MetaDescription || "",
+    alternates: { canonical },
+    keywords: seoData.MetaKeywords,
+    // INDEXED per the product decision (overrides the source row's IsIndex,
+    // which is false for the resource-center variant).
+    robots: { index: true, follow: true },
+    openGraph: {
+      title: seoData.MetaTitle || productName,
+      description: seoData.MetaDescription || "",
+      url: canonical,
+      siteName: "Procurement Resource",
+      type: "website",
+    },
+  };
+}
+
+const PriceTrendsCleanRoute = async ({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) => {
+  const { slug } = await params;
+  const productSlug = toProductSlug(slug);
+
+  // Pilot allowlist gate — every non-pilot product 404s (stays on the
+  // production /resource-center route). Bail before any fetch.
+  if (!isPriceTrendPilotSlug(productSlug)) notFound();
+
+  const results = await Promise.allSettled([
+    getDetail(productSlug),
+    fetchTestimonials(),
+    fetchClientLogos(),
+    fetchCounterValues(),
+  ]);
+
+  const detail = results[0].status === "fulfilled" ? results[0].value : null;
+  const testimonialResp =
+    results[1].status === "fulfilled" ? results[1].value : null;
+  const clientResp =
+    results[2].status === "fulfilled" ? results[2].value : null;
+  const counterResp =
+    results[3].status === "fulfilled" ? results[3].value : null;
+
+  if (!detail) notFound();
+
+  const testimonials: TestimonialApiData[] =
+    testimonialResp?.statusCode === 200 && testimonialResp?.data
+      ? testimonialResp.data
+      : [];
+
+  const clientLogos: ClientLogos[] =
+    typeof clientResp !== "string" &&
+    clientResp?.statusCode === 200 &&
+    clientResp?.data?.length > 0
+      ? clientResp.data
+      : [];
+
+  const counterValues =
+    typeof counterResp !== "string" &&
+    counterResp?.statusCode === 200 &&
+    counterResp?.data
+      ? (counterResp.data as Record<string, number | string>)
+      : null;
+
+  const seoData = detail.price_trend_seo_data || {};
+  const productName: string = detail.Name || productSlug;
+  const heading: string = detail.Heading || "Price Trend Analysis";
+
+  // Helper: coerce a possibly-null/undefined API list into a real array so the
+  // section components can rely on Array methods. The backend returns [] for
+  // empty lists on most products, but null shows up on some.
+  const arr = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
+
+  const data: PriceTrendCleanData = {
+    productName,
+    heading,
+    categoryName:
+      (detail.category as Record<string, string>)?.CategoryName || "",
+    modifiedDate: detail.ModifiedDate || "",
+    url: detail.Url || productSlug,
+    analyticsDescription: (detail.AnalyticsDescription as string) || "",
+    otherDescription: (detail.OtherDescription as string) || "",
+    metaDescription: seoData.MetaDescription || "",
+    // Full data surface — every list the production page binds, threaded so no
+    // section is silently dropped (sections self-hide when their list is empty).
+    priceTrendProductDetail:
+      (detail.price_trend_product_detail as Record<string, unknown>) || null,
+    historicalPriceTrend: arr<Record<string, string>>(detail.historical_price_trend),
+    productFaqs: arr<Record<string, unknown>>(detail.product_faqs),
+    pcrReportList: arr<Record<string, string>>(detail.pcr_report_list),
+    mcrReportList: arr<Record<string, string>>(detail.mrr_report_list),
+    articleList: arr<Record<string, string>>(detail.article_list),
+    counterValues,
+  };
+
+  // ── JSON-LD (SEO) — breadcrumb + article + dataset, same generators the
+  // production route uses, pointed at the clean canonical URL (suffixed form,
+  // matching the metadata canonical + the listing links). ──
+  const publicSlug = toPublicSlug(productSlug);
+  const pageUrl = `${BASE_URL}/price-trends/${publicSlug}`;
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Price Trends", url: "price-trends" },
+    { name: seoData.BreadCrumb || productName, url: publicSlug },
+  ]);
+  const articleSchema = generatePriceTrendArticleSchema({
+    headline: seoData.MetaTitle || `${productName} ${heading}`,
+    description: seoData.MetaDescription || "",
+    url: pageUrl,
+    datePublished: detail.CreatedDate || "",
+    dateModified: detail.ModifiedDate || "",
+  });
+  const datasetSchema = generatePriceTrendDatasetSchema({
+    name: `${productName} Price Trend Data`,
+    description: seoData.MetaDescription || "",
+    url: pageUrl,
+    keywords: seoData.MetaKeywords
+      ? seoData.MetaKeywords.split(",").map((k: string) => k.trim())
+      : [],
+    variableMeasured: `${productName} Price (USD/MT)`,
+  });
+
+  return (
+    <>
+      <JsonLdHead
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [breadcrumbSchema, articleSchema, datasetSchema],
+        }}
+      />
+      <PriceTrendCleanPage
+        data={data}
+        clientLogos={clientLogos}
+        testimonials={testimonials}
+      />
+    </>
+  );
+};
+
+export default PriceTrendsCleanRoute;

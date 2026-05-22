@@ -16,6 +16,9 @@
 @import "../components/ui/sections/style.css";
 @import "../components/ui/common/gradients/style.css";
 @import "../components/ui/sections/new-style.css";
+/* Clean-room zero-CLS price-trend route (/price-trends/[slug]) — isolated so
+   its layout is fully self-owned and not subject to legacy rule quirks. */
+@import "../components/ui/sections/price-trend-clean.css";
 
 /* Custom breakpoints */
 @custom-variant desk-xl (@media (min-width: 1536px));
