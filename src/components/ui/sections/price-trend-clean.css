@@ -150,7 +150,31 @@
    tint the gap gray since the band has a bg. CLS CONTRACT: paint + margin only,
    set at first paint → never reflows after load. */
 .pt-clean-bottompad .price-trend-product-overview .data-container h2 {
-  @apply relative mt-8 bg-gray-4 px-4 md:px-[36px] py-3 text-lg md:text-4xl font-normal! text-purple-2 text-left;
+  @apply relative mt-8 bg-gray-4 px-4 md:px-[36px] py-3 text-[20px] md:text-[30px] font-normal! text-purple-2 text-left;
+}
+
+/* ── Clean-route heading scale ───────────────────────────────────────────── */
+/* Rolling the section + Product Overview UI back to the legacy design also
+   pulled in the legacy heading SIZES, which are tuned for a much bigger layout:
+   `.stn-h2` is 41px and the API band headings render at 36–38px — i.e. AT OR
+   ABOVE this route's H1 (38px on xl), so the hierarchy read inverted. Re-scale
+   the clean route's headings into a coherent descending ladder below the 38px
+   H1:  H1 38  →  section headings 30  →  sub-headings 24.
+   Scoped to `.pt-clean-bottompad` (clean route only) at full specificity so the
+   WHOLE responsive curve is owned and the legacy pages keep their own sizes
+   (the higher specificity also beats the legacy `.stn-h2` desk-sm/tab-sm
+   variants at every breakpoint). Paint-only (font-size) → CLS-safe.
+   NB: the matching one-off JSX headings (testimonials title, the Product-Detail
+   /Regional-Coverage h5s, the Why-DB card title) are stepped into this ladder
+   directly in Sections.tsx. */
+.pt-clean-bottompad .stn-h2 {
+  @apply text-[30px] desk-sm:text-[26px] tab-sm:text-[22px];
+}
+/* API <h3> band: the shared rule lands it at ~38px (the `.data-container-2 h3`
+   rule wins on source order) — drop it a step below the h2 band to 24px. Only
+   the size is overridden; the lavender band styling from the shared rule stays. */
+.pt-clean-bottompad .price-trend-product-overview .data-container h3 {
+  @apply text-base md:text-[24px];
 }
 
 /* ── Product Overview: API <ul> spacing ──────────────────────────────────── */
@@ -163,6 +187,22 @@
    section + clean route only. CLS-safe (margin only, set at first paint). */
 .pt-clean-bottompad .price-trend-product-overview .data-container ul {
   @apply my-6;
+}
+
+/* ── Product Overview: body copy cap (≤16px) ─────────────────────────────── */
+/* The legacy `.data-container-2 p` and `.data-container-2 table` rules bump body
+   + table text to 18px (text-lg) on md+, which is too large for this layout —
+   body copy here must not exceed 16px. Cap the API body text (paragraphs, list
+   items, table cells) at text-base. Higher specificity (3 classes + element)
+   out-ranks the legacy `.data-container-2 …` rules. Same double scope
+   (product-overview section + clean route). The analytics column
+   (`.pt-clean-prose`) is already ≤16px, so it's unaffected. Headings keep the
+   scale above. Paint-only → CLS-safe. */
+.pt-clean-bottompad .price-trend-product-overview .data-container p,
+.pt-clean-bottompad .price-trend-product-overview .data-container li,
+.pt-clean-bottompad .price-trend-product-overview .data-container td,
+.pt-clean-bottompad .price-trend-product-overview .data-container th {
+  @apply text-base;
 }
 
 /* ── carousel track (PtCarousel) ─────────────────────────────────────────── */
