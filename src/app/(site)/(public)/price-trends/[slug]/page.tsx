@@ -10,10 +10,10 @@
 // URL: /price-trends/<product-slug>-price-trends. The "-price-trends" suffix is
 // KEPT (decided 2026-05-22) to avoid confusion with the resource-center URLs;
 // the route still strips it internally (see toProductSlug) for the API call and
-// the pilot allowlist, so the bare form resolves too. INDEXED with a
-// self-referential canonical on the SUFFIXED form (matches what the listings
-// link to) — note this competes with the resource-center URL until one side is
-// canonicalised/redirected.
+// the pilot allowlist, so the bare form resolves too. NOINDEX + NOFOLLOW
+// (product requirement 2026-05-22) — the pilot is kept out of the search index
+// (it duplicates the resource-center price-trend URLs). The self-referential
+// canonical on the SUFFIXED form is retained but moot while noindex is set.
 //
 // Decoupled from PR-MCP / docs: this is a real Next.js route hitting the same
 // `fetchPostServerPriceTrendsProductDetail` the production page uses.
@@ -100,9 +100,13 @@ export async function generateMetadata({ params }: UrlParams) {
     description: seoData.MetaDescription || "",
     alternates: { canonical },
     keywords: seoData.MetaKeywords,
-    // INDEXED per the product decision (overrides the source row's IsIndex,
-    // which is false for the resource-center variant).
-    robots: { index: true, follow: true },
+    // NOINDEX + NOFOLLOW (2026-05-22, product requirement) — the pilot pages are
+    // intentionally kept out of the search index (they duplicate the
+    // resource-center price-trend URLs). Note this is an SEO directive only: it
+    // does NOT remove these pages from CrUX field data — real Chrome visits
+    // still feed the ORIGIN-level CrUX for procurementresource.com regardless of
+    // robots. Was `{ index: true, follow: true }`.
+    robots: { index: false, follow: false },
     openGraph: {
       title: seoData.MetaTitle || productName,
       description: seoData.MetaDescription || "",
