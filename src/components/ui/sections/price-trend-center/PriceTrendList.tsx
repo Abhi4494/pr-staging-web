@@ -6,6 +6,7 @@ import CustomLoader from "../../common/loader/LoaderV5";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import useAuth from "@/hooks/useAuth";
+import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
 
 interface Props {
   products: Price_Trend_Product_TYPE[];
@@ -19,9 +20,14 @@ interface ProductProps extends Price_Trend_Product_TYPE {
 
 function Product(props: ProductProps) {
   const { name, link, isUserLoggedIn } = props;
+  // Pilot products (clean /price-trends route) override only the PUBLIC link —
+  // the logged-in dashboard link is left intact. All non-pilot products keep
+  // the existing /resource-center destination. Suffix kept (decided 2026-05-22).
   const productUrl = isUserLoggedIn
     ? `price-trend-dashboard${link}`
-    : `/resource-center${link}-price-trends`;
+    : isPriceTrendPilotSlug(link)
+      ? `/price-trends${link}-price-trends`
+      : `/resource-center${link}-price-trends`;
   return (
     <div
       //   key={id}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import CustomLoader from "../../common/loader/LoaderV5";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import useAuth from "@/hooks/useAuth";
+import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -45,9 +46,14 @@ function ProductList({ productList, isLoading }: Props) {
               productList && productList.length > 0 ? (
                 productList.map((product) => {
                   const { id, name, link } = product;
+                  // Pilot products override only the PUBLIC link → clean
+                  // /price-trends route (suffix kept). Logged-in dashboard +
+                  // all non-pilot products unchanged. (decided 2026-05-22)
                   const url = isUserLoggedIn
                     ? `price-trend-dashboard${link}`
-                    : `/resource-center${link}-price-trends`;
+                    : isPriceTrendPilotSlug(link)
+                      ? `/price-trends${link}-price-trends`
+                      : `/resource-center${link}-price-trends`;
                   return (
                     <div
                       key={id}
