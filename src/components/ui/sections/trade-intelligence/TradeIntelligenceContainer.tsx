@@ -1,18 +1,17 @@
 "use client";
 
 // ============================================================================
-// TradingIntelligenceContainer  —  client section for /trading-intelligence
+// TradeIntelligenceContainer  —  client section for /trade-intelligence
 // ----------------------------------------------------------------------------
 // Purpose (2026-05-22): a clean, presentation-ready landing page built to show
 // a single product/marketing video to a client. The hero + video stage are the
 // whole page; everything else is brand chrome.
 //
-// CDN SWAP POINT: the video file is hosted off-repo (CloudFront / CDN — link
-// pending). When the link arrives, set `VIDEO_SRC` below to the full URL and
-// (optionally) `POSTER_SRC` to a poster frame. That is the ONLY change needed —
-// the component flips from the "coming soon" placeholder to a real <video>
-// automatically. Until then it renders a static placeholder card so the page is
-// already demo-able and the layout never shifts.
+// CDN SWAP POINT: the video file is hosted off-repo (CloudFront / CDN). It's
+// wired via `VIDEO_SRC` below; swap that URL (and optionally `POSTER_SRC`) to
+// change the video. That is the ONLY change needed — clearing `VIDEO_SRC` to ""
+// flips the component back to the "coming soon" placeholder card. Either way the
+// reserved 16:9 box means the layout never shifts.
 //
 // CLS note: the video stage is locked to a 16:9 box (`aspect-video`) at all
 // times — placeholder, poster, and playback all live inside the SAME reserved
@@ -31,7 +30,7 @@ const VIDEO_SRC =
 const POSTER_SRC = "";
 // ───────────────────────────────────────────────────────────────────────────
 
-const TradingIntelligenceContainer = () => {
+const TradeIntelligenceContainer = () => {
   // Ref to the <video> so the play button can kick off playback.
   const videoRef = useRef<HTMLVideoElement>(null);
   // Whether the user has pressed play (controls the poster/overlay state).
@@ -155,4 +154,4 @@ const TradingIntelligenceContainer = () => {
   );
 };
 
-export default TradingIntelligenceContainer;
+export default TradeIntelligenceContainer;
