@@ -35,6 +35,12 @@ const ScheduleaDemo = dynamic(
 const PtHistoricalAccordion = dynamic(
   () => import("./PtHistoricalAccordion"),
 );
+// WhyDatabaseCard — client island for the "Why Procurement Database" carousel.
+// Wraps each card's title/content in TruncatableText (reveals full text on
+// hover/tap when the line-clamp clips) and renders a "Read more" pill as a
+// mobile-discoverability affordance. Dynamic-imported so its client chunk
+// stays out of the route's main bundle (LCP-critical phase).
+const WhyDatabaseCard = dynamic(() => import("./WhyDatabaseCard"));
 // ── Fix 3 (2026-05-25) — Suspense-streaming wrapper types ────────────────
 // The Suspense wrappers (CountersServer / ClientsServer / TestimonialsServer
 // at the bottom of this file) each `await` one of these promises and render
@@ -813,30 +819,43 @@ export const TestimonialsSection = ({ items }: { items: Testimonial[] }) => {
 // (~88% / 48% / 40%) mimic the old slidesPerView 1 / 2 / 2.4; autoplay 3s.
 // Cards are server-rendered children → CLS-safe. Previous custom numbered-card
 // version preserved commented below.
+// ----------------------------------------------------------------------------
+// 2026-05-25 update — content + interaction parity with the
+// price-trend-products ProcurementDatabase swiper:
+//   1. WHY_DB_CARDS data replaced 1:1 with the data array used in
+//      ProcurementDatabase.tsx (real value-prop copy instead of the
+//      placeholder Q1-acetoin lorem-ipsum). The earlier WHY_DB_CARDS body
+//      is preserved at the bottom of this block as the revert hook.
+//   2. The card markup is now <WhyDatabaseCard /> (client island) — adds the
+//      truncation-tooltip + Read-more pill behaviour. Hover (desktop) or tap
+//      (mobile) on clipped title/content reveals the full text in a
+//      portaled tooltip; a purple "Read more" pill renders at the
+//      bottom-right of any card whose copy is actually clipped, so mobile
+//      users have a visible affordance for the same reveal.
 const WHY_DB_CARDS = [
   {
     image: "/price-trend-products/assistance-from-experts.webp",
-    title: "Assistance from Experts",
+    title: "Extensive Commodity Price Database",
     content:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. Post-S...",
+      "Track prices, market movements, supply-demand dynamics, and industry developments across hundreds of commodities through a centralized intelligence platform built for informed procurement decisions.",
   },
   {
     image: "/price-trend-products/client-satisfaction.webp",
-    title: "Client's Satisfaction",
+    title: "Reliable Price Forecasting & Market Outlooks",
     content:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. Post-S...",
+      "Understand market fluctuations using analyst-backed forecasts, historical pricing patterns, and evolving industry trends to strengthen sourcing strategies and budget planning.",
   },
   {
     image: "/price-trend-products/assured-quality.webp",
-    title: "Assured Collaboration",
+    title: "Data Driven Cost & Procurement Optimization",
     content:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. Post-S...",
+      "Leverage cost models, pricing benchmarks, and procurement insights to evaluate purchasing opportunities, improve negotiations, and enhance operational efficiency.",
   },
   {
     image: "/price-trend-products/client-satisfaction.webp",
-    title: "Global Insights",
+    title: "Global Coverage with region-specific Market Insights",
     content:
-      "Throughout 2024, the Asian acetoin market experienced fluctuating trends with regional variations. Q1 began with moderate price increases driven by supply constraints from Chang Chun Plastics' maintenance shutdown in Taiwan. Post-S...",
+      "Access region-specific price trends, trade activities, capacity changes, and supply chain developments influencing commodity markets worldwide.",
   },
 ];
 export const WhyDatabaseSection = () => (
@@ -851,28 +870,40 @@ export const WhyDatabaseSection = () => (
         showDots
       >
         {WHY_DB_CARDS.map((item, i) => (
-          <div key={i} className="w-[88%] shrink-0 snap-start p-2 sm:w-[48%] lg:w-[40%]">
-            <div className="relative mb-3 h-[300px] w-full overflow-hidden">
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="(max-width: 768px) 88vw, (max-width: 1024px) 48vw, 40vw"
-                className="rounded-md object-cover"
-              />
-              <div className="absolute bottom-0 left-0 w-[70%] rounded-tr-2xl bg-white py-2 pr-6 md:w-[75%]">
-                <h3 className="text-lg font-medium text-purple-1 md:text-2xl">{item.title}</h3>
-              </div>
-            </div>
-            <p className="line-clamp-4 text-justify text-base leading-relaxed text-black-1">
-              {item.content}
-            </p>
-          </div>
+          // Client island per card — owns its own truncation state and
+          // renders the per-element TruncatableText + the card-level
+          // "Read more" pill. See ./WhyDatabaseCard.tsx for behaviour.
+          <WhyDatabaseCard key={i} item={item} />
         ))}
       </PtCarousel>
     </div>
   </section>
 );
+
+/* --- PREVIOUS WHY_DB_CARDS placeholder copy (kept for revert) ---------------
+const WHY_DB_CARDS_PREV = [
+  { image: "/price-trend-products/assistance-from-experts.webp", title: "Assistance from Experts",
+    content: "Throughout 2024, the Asian acetoin market experienced fluctuating trends ... Post-S..." },
+  { image: "/price-trend-products/client-satisfaction.webp",    title: "Client's Satisfaction",
+    content: "Throughout 2024, the Asian acetoin market experienced fluctuating trends ... Post-S..." },
+  { image: "/price-trend-products/assured-quality.webp",        title: "Assured Collaboration",
+    content: "Throughout 2024, the Asian acetoin market experienced fluctuating trends ... Post-S..." },
+  { image: "/price-trend-products/client-satisfaction.webp",    title: "Global Insights",
+    content: "Throughout 2024, the Asian acetoin market experienced fluctuating trends ... Post-S..." },
+];
+// Previous inline card markup (pre-2026-05-25, before WhyDatabaseCard extraction):
+//   <div className="w-[88%] shrink-0 snap-start p-2 sm:w-[48%] lg:w-[40%]">
+//     <div className="relative mb-3 h-[300px] w-full overflow-hidden">
+//       <Image src={item.image} alt={item.title} fill sizes="..." className="rounded-md object-cover" />
+//       <div className="absolute bottom-0 left-0 w-[70%] rounded-tr-2xl bg-white py-2 pr-6 md:w-[75%]">
+//         <h3 className="text-lg font-medium text-purple-1 md:text-2xl">{item.title}</h3>
+//       </div>
+//     </div>
+//     <p className="line-clamp-4 text-justify text-base leading-relaxed text-black-1">
+//       {item.content}
+//     </p>
+//   </div>
+--------------------------------------------------------------------------- */
 
 /* --- PREVIOUS custom numbered-card "Why the Procurement Database" (revert) ---
 const WHY_CARDS = [
