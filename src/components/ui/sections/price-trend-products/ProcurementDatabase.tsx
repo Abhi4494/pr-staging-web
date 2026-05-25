@@ -1,12 +1,21 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperType } from "swiper";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
+// TruncatableText + ReadMorePill — extracted to common/TruncatableText.tsx so
+// the same truncation-tooltip + Read-more discoverability affordances can be
+// reused by Sections.tsx → WhyDatabaseSection. See that module for the full
+// behavior contract (portaled tooltip, pointer-type-aware hover/tap, etc.).
+import {
+  TruncatableText,
+  ReadMorePill,
+} from "@/components/ui/common/TruncatableText";
 
 const data = [
   {
@@ -39,10 +48,106 @@ const data = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// SlideCard
+// ---------------------------------------------------------------------------
+// Extracted to give every slide its own truncation state — hooks can't live
+// inside a .map() loop, so each card needs its own component instance.
+// Tracks whether title/content are currently clipped and renders the
+// ReadMorePill when either is.
+// ---------------------------------------------------------------------------
+type SlideCardProps = {
+  item: (typeof data)[number];
+  onTooltipOpenChange: (open: boolean) => void;
+};
+
+const SlideCard: React.FC<SlideCardProps> = ({ item, onTooltipOpenChange }) => {
+  const [titleTruncated, setTitleTruncated] = useState(false);
+  const [contentTruncated, setContentTruncated] = useState(false);
+  const showPill = titleTruncated || contentTruncated;
+
+  return (
+    <div className="overflow-hidden relative  p-2 h-full">
+      <div className="relative w-full h-[300px]  overflow-hidden mb-3">
+        <Image
+          src={item.image}
+          alt={item.title}
+          layout="fill"
+          className="rounded-md object-cover"
+        />
+
+        <div className="absolute left-0 bottom-0 w-[70%] md:w-[75%] bg-white rounded-tr-2xl pr-6 py-2">
+          {/* Original (kept for reference — replaced by TruncatableText below): */}
+          {/* <h3 className="text-purple-1 md:text-3xl text-lg  font-medium line-clamp-1">
+            {item.title}
+          </h3> */}
+          <TruncatableText
+            as="h3"
+            text={item.title}
+            lineClamp={1}
+            className="text-purple-1 md:text-3xl text-lg  font-medium"
+            onOpenChange={onTooltipOpenChange}
+            onTruncatedChange={setTitleTruncated}
+          />
+        </div>
+      </div>
+
+      {/* Original (kept for reference — replaced by TruncatableText below): */}
+      {/* <p className="text-base text-black-1 text-justify leading-relaxed line-clamp-4">
+        {item.content}
+      </p> */}
+      <TruncatableText
+        as="p"
+        text={item.content}
+        lineClamp={4}
+        className="text-base text-black-1 text-justify leading-relaxed"
+        onOpenChange={onTooltipOpenChange}
+        onTruncatedChange={setContentTruncated}
+      />
+
+      {/* Pill slot — ALWAYS rendered (with min-h reserving the pill's height)
+          so the slide's outer dimensions never change between SSR and
+          post-hydration. Previously this whole wrapper was inside
+          `{showPill && (...)}`, so cards that turned out to be truncated
+          grew by ~30+12 px during hydration and pushed the Swiper wrapper
+          (and the pagination beneath it) down — the layout shift the user
+          reported. The pill itself is still conditional inside the slot, so
+          cards with short copy don't render an unused button. */}
+      <div className="mt-3 flex justify-end min-h-[30px]">
+        {showPill && (
+          <ReadMorePill
+            title={item.title}
+            content={item.content}
+            onOpenChange={onTooltipOpenChange}
+          />
+        )}
+      </div>
+    </div>
+  );
+};
+
 const ProcurementDatabase = () => {
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(1);
+
+  // Swiper instance + open-tooltip counter so autoplay pauses while ANY
+  // card's tooltip is showing (especially relevant on mobile, where
+  // pauseOnMouseEnter doesn't fire).
+  const swiperRef = useRef<SwiperType | null>(null);
+  const openCountRef = useRef(0);
+
+  const handleTooltipOpenChange = useCallback((open: boolean) => {
+    openCountRef.current += open ? 1 : -1;
+    if (openCountRef.current < 0) openCountRef.current = 0;
+    const autoplay = swiperRef.current?.autoplay;
+    if (!autoplay) return;
+    if (openCountRef.current > 0) {
+      autoplay.stop();
+    } else {
+      autoplay.start();
+    }
+  }, []);
 
   return (
     <section className="stn-pad-x md:py-14 xl:pr-0! py-8">
@@ -58,9 +163,13 @@ const ProcurementDatabase = () => {
         autoplay={{
           delay: 3000,
           disableOnInteraction: false,
+          // Desktop nicety: pause rotation while user is reading a card.
+          // Mobile pause is handled imperatively via handleTooltipOpenChange.
+          pauseOnMouseEnter: true,
         }}
         loop={true}
         onSwiper={(swiper) => {
+          swiperRef.current = swiper;
           setTimeout(() => {
             if (
               swiper?.params?.navigation &&
@@ -91,49 +200,50 @@ const ProcurementDatabase = () => {
       >
         {data.map((item) => (
           <SwiperSlide key={item.id}>
-            <div className="overflow-hidden relative  p-2 h-full">
-              <div className="relative w-full h-[300px]  overflow-hidden mb-3">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  layout="fill"
-                  className="rounded-md object-cover"
-                />
-
-                <div className="absolute left-0 bottom-0 w-[70%] md:w-[75%] bg-white rounded-tr-2xl pr-6 py-2">
-                  <h3 className="text-purple-1 md:text-3xl text-lg  font-medium line-clamp-1">
-                    {item.title}
-                  </h3>
-                </div>
-              </div>
-
-              <p className="text-base text-black-1 text-justify leading-relaxed line-clamp-4">
-                {item.content}
-              </p>
-            </div>
+            <SlideCard
+              item={item}
+              onTooltipOpenChange={handleTooltipOpenChange}
+            />
           </SwiperSlide>
         ))}
 
-        {/* Custom Navigation Controls */}
-        <div className="flex justify-center items-center gap-4 mt-6">
+        {/* Custom Navigation Controls
+            2026-05-25 — normalized for layout consistency:
+              • row gains `min-h-[40px]` so its vertical footprint is reserved
+                up-front (placeholder for the pagination, regardless of which
+                slide is active or whether the buttons have wired up yet)
+              • buttons gain explicit `w-10 h-10` (was just `p-2`)
+              • arrows are fixed at `w-5 h-5` (was responsive
+                `w-7 h-7 mob-lg:w-4 mob-lg:h-4`)
+              • counter span drops its `lg:w-[2%]` width override
+            Net result: the pagination renders the SAME size on every
+            breakpoint, and the reserved height matches the actual pagination
+            height — no shift on hydration, no breakpoint-driven resize.
+            Originals preserved in the inline comments next to each line. */}
+        <div className="flex justify-center items-center gap-4 mt-6 min-h-[40px]">
           <button
             ref={prevRef}
-            className="flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 p-2 transition"
+            // prev: "flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 p-2 transition"
+            className="flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 transition w-10 h-10"
             aria-label="Previous Slide"
           >
-            <ArrowLeft className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" />
+            {/* prev: <ArrowLeft className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" /> */}
+            <ArrowLeft className="w-5 h-5" />
           </button>
 
-          <span className="text-base w-auto lg:w-[2%] block text-black-2 font-medium">
+          {/* prev: className="text-base w-auto lg:w-[2%] block text-black-2 font-medium" */}
+          <span className="text-base w-auto block text-black-2 font-medium">
             {activeIndex}/{data.length}
           </span>
 
           <button
             ref={nextRef}
-            className="flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 p-2 transition"
+            // prev: "flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 p-2 transition"
+            className="flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 transition w-10 h-10"
             aria-label="Next Slide"
           >
-            <ArrowRight className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" />
+            {/* prev: <ArrowRight className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" /> */}
+            <ArrowRight className="w-5 h-5" />
           </button>
         </div>
       </Swiper>
