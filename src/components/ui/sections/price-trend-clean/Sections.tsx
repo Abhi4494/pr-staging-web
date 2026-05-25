@@ -12,17 +12,48 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 // wrapTagWithContainer no longer used here after the 2026-05-22 ProductOverview
 // rollback (raw `.data-container` HTML) + accordion move to PtHistoricalAccordion.
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { ArrowUpRight, FileDown } from "lucide-react";
-import PtCarousel from "./PtCarousel";
+// ── Fix B (2026-05-25) — dynamic-import the below-fold client islands ──────
+// Each of these has its OWN client-JS chunk (carousel state, demo form +
+// canvas captcha, accordion state). Wrapping with `next/dynamic` (ssr:true
+// default) chunk-splits the JS out of the route's main bundle so it no
+// longer parses/executes during the LCP-critical phase. The components still
+// render server-side, so their markup ships in the SSR'd HTML → CLS-safe.
+//
+// Previous form (kept as plain `import` lines, commented for revert):
+//   import PtCarousel from "./PtCarousel";
+//   import ScheduleaDemo from "../../common/schedule-demo/ScheduleADemo";
+//   import PtHistoricalAccordion from "./PtHistoricalAccordion";
+const PtCarousel = dynamic(() => import("./PtCarousel"));
+const ScheduleaDemo = dynamic(
+  () => import("../../common/schedule-demo/ScheduleADemo"),
+);
+const PtHistoricalAccordion = dynamic(
+  () => import("./PtHistoricalAccordion"),
+);
+// ── Fix 3 (2026-05-25) — Suspense-streaming wrapper types ────────────────
+// The Suspense wrappers (CountersServer / ClientsServer / TestimonialsServer
+// at the bottom of this file) each `await` one of these promises and render
+// the matching content section. Typed via `ReturnType<typeof fetchX>` so the
+// promise shape stays in lockstep with the API client.
+import {
+  fetchClientLogos,
+  fetchTestimonials,
+  fetchCounterValues,
+} from "@/lib/common/api";
+import type { ClientLogos } from "../pcr/OurClientsPcr";
+import type { TestimonialApiData } from "../homepage/TestimonialCarousel";
 // import PtInfoTabs from "./PtInfoTabs"; // removed 2026-05-22 (see DatabaseSection)
 // DemoForm no longer used here after the Schedule-a-Demo UI was rolled back to
 // the shared ScheduleaDemo (which has its own ContactForm). Kept for revert.
 // import DemoForm from "./DemoForm";
-import ScheduleaDemo from "../../common/schedule-demo/ScheduleADemo";
-import PtHistoricalAccordion from "./PtHistoricalAccordion";
+// `ScheduleaDemo` + `PtHistoricalAccordion` are now `dynamic(() => import(...))`
+// up top — see the Fix B block above. The original static imports are kept in
+// the comment there as the revert hook.
 
 type KV = { key: string; value: string };
 type ProductDetail = {
@@ -852,3 +883,98 @@ const WHY_CARDS = [
 ];
 // Rendered 210px-tall numbered cards (1..4) in PtCarousel with showArrows + showDots.
 --------------------------------------------------------------------------- */
+
+// =============================================================================
+// Suspense-streaming server wrappers + CLS-safe fallbacks  (Fix 3, 2026-05-25)
+// -----------------------------------------------------------------------------
+// PURPOSE: the H1 / banner / analytics body of this page can render the moment
+// `getDetail` resolves, but the page used to also block on three GLOBAL fetches
+// — counter values, client logos, testimonials — that every product page
+// makes. On cache-miss / regeneration that held the HTML stream open for ~4s
+// (measured 2026-05-25), which is exactly the LCP we saw.
+//
+// Fix: each global fetch lives INSIDE its own self-contained async server
+// component below. PriceTrendCleanPage drops them under <Suspense> boundaries.
+// React renders the fallback first, then streams the resolved markup the
+// moment that wrapper's `await` lands. page.tsx no longer touches these
+// fetches at all — wrapping a section in <Suspense> is the ONLY contract
+// needed to make a slow data source non-blocking for LCP.
+//
+// PARALLELISM: Suspense siblings all start rendering concurrently — React
+// dispatches each `await` in parallel, same effective parallelism as the old
+// Promise.allSettled but without coupling them to the page-detail fetch.
+//
+// CLS — each fallback below reserves the same outer dimensions as the section
+// it stands in for, so the fallback→resolved swap doesn't move anything
+// beneath it.
+// =============================================================================
+
+export const CountersServer = async () => {
+  const resp = await fetchCounterValues();
+  const counterValues =
+    typeof resp !== "string" && resp?.statusCode === 200 && resp?.data
+      ? (resp.data as Record<string, number | string>)
+      : null;
+  return <Counters counterValues={counterValues} />;
+};
+
+export const ClientsServer = async () => {
+  const resp = await fetchClientLogos();
+  const logos: ClientLogos[] =
+    typeof resp !== "string" &&
+    resp?.statusCode === 200 &&
+    Array.isArray(resp?.data) &&
+    resp.data.length > 0
+      ? resp.data
+      : [];
+  return <ClientsSection logos={logos} />;
+};
+
+export const TestimonialsServer = async () => {
+  const resp = await fetchTestimonials();
+  const items: TestimonialApiData[] =
+    resp?.statusCode === 200 && resp?.data ? resp.data : [];
+  return <TestimonialsSection items={items} />;
+};
+
+// ── Fallbacks — visually present but unfocusable / hidden from assistive tech.
+//    Each reserves the outer-dimension footprint of the real section so the
+//    swap from fallback → resolved is a no-op for the layout below.
+
+export const CountersFallback = () => (
+  <section className="stn-pad-x py-[25px] md:py-[50px]" aria-hidden>
+    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-3">
+      {[0, 1, 2].map((i) => (
+        <div
+          key={i}
+          className="h-[128px] rounded-2xl border border-gray-4 bg-gray-1"
+        />
+      ))}
+    </div>
+  </section>
+);
+
+export const ClientsFallback = () => (
+  <section className="stn-pad-x py-10 md:py-12" aria-hidden>
+    <div className="mx-auto h-[152px] max-w-7xl rounded-3xl bg-dark-purple-1" />
+  </section>
+);
+
+export const TestimonialsFallback = () => (
+  <section className="stn-pad-x bg-gray-1 py-10 md:py-14" aria-hidden>
+    <div className="mx-auto max-w-7xl">
+      {/* Heading rung placeholder — matches the `mb-8 text-[30px]` heading
+          height above the real carousel so the carousel itself stays at the
+          same Y while resolving. */}
+      <div className="mb-8 h-9 w-72 max-w-full rounded bg-gray-3" />
+      <div className="flex gap-4 overflow-hidden">
+        {[0, 1, 2].map((i) => (
+          <div
+            key={i}
+            className="h-[280px] w-full shrink-0 rounded-2xl border border-gray-4 bg-white sm:w-[46%] lg:w-[31.5%]"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+);

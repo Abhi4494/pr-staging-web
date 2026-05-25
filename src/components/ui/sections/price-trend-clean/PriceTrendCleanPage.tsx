@@ -29,19 +29,39 @@
 // are ./PtCarousel + ./PtSectionNav (client islands).
 // ============================================================================
 
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 import { wrapTagWithContainer } from "@/utils/helpers";
-import type { ClientLogos } from "../pcr/OurClientsPcr";
-import type { TestimonialApiData } from "../homepage/TestimonialCarousel";
-import ProductFaqs from "../price-trend-products/ProductFaqs";
+// `ClientLogos` / `TestimonialApiData` type imports removed 2026-05-25 (Fix 3
+// redo) — the resolved data is now consumed inside the Suspense wrappers in
+// Sections.tsx, not here. The two arrays no longer appear in this file's Props.
 import SubscriptionPlans from "../price-trends/SubscriptionPlans";
 import type { API_ProductFaqs } from "@/interfaces";
-import PtSectionNav, { PtNavTab } from "./PtSectionNav";
+// PtNavTab is a TYPE — keeps its static import (types erase at build, no chunk
+// effect). The runtime component is dynamic'd below.
+import type { PtNavTab } from "./PtSectionNav";
+// ── Fix B (2026-05-25) — defer heavy below-fold client islands ────────────
+// Both PtSectionNav (scroll-spy with IntersectionObserver) and ProductFaqs
+// (the FAQs accordion with `useState`) ship their own client-JS chunks.
+// next/dynamic(ssr:true) chunk-splits them out of the route's main bundle so
+// the JS doesn't parse/execute during the LCP-critical phase. Markup still
+// ships SSR → CLS-safe. SubscriptionPlans was considered but is a pure
+// server component (no "use client") so it has no client-JS chunk to defer.
+//
+// Previous static imports (kept commented as the revert hook):
+//   import ProductFaqs from "../price-trend-products/ProductFaqs";
+//   import PtSectionNav, { PtNavTab } from "./PtSectionNav";
+const PtSectionNav = dynamic(() => import("./PtSectionNav"));
+const ProductFaqs = dynamic(() => import("../price-trend-products/ProductFaqs"));
 import {
   DatabaseSection,
-  Counters,
+  // Counters/ClientsSection/TestimonialsSection are no longer rendered
+  // directly here — they now go through their Suspense-streaming wrappers
+  // (CountersServer / ClientsServer / TestimonialsServer) below. Each wrapper
+  // owns its own global fetch internally, so this file never touches the
+  // counter-values / client-logos / testimonials API.
   HistoricalAccordion,
   ProductOverviewSection,
   MethodologySection,
@@ -49,9 +69,14 @@ import {
   StillNeedHelp,
   RelatedReportsSection,
   RelatedNewsSection,
-  ClientsSection,
-  TestimonialsSection,
   WhyDatabaseSection,
+  // ── Fix 3 (2026-05-25) — self-contained Suspense-streaming wrappers ──
+  CountersServer,
+  CountersFallback,
+  ClientsServer,
+  ClientsFallback,
+  TestimonialsServer,
+  TestimonialsFallback,
 } from "./Sections";
 
 // ── Props ────────────────────────────────────────────────────────────────
@@ -72,13 +97,19 @@ export type PriceTrendCleanData = {
   pcrReportList: Record<string, string>[];
   mcrReportList: Record<string, string>[];
   articleList: Record<string, string>[];
-  counterValues: Record<string, number | string> | null;
+  // counterValues moved out of `data` (2026-05-25, Fix 3 redo) — it now arrives
+  // as a Promise on Props (see below) and resolves under its own <Suspense>.
 };
 
 type Props = {
   data: PriceTrendCleanData;
-  clientLogos: ClientLogos[];
-  testimonials: TestimonialApiData[];
+  // ── Fix 3 (2026-05-25) — the three global fetches (counter values, client
+  // logos, testimonials) are no longer passed through here. Each one lives
+  // INSIDE its matching `CountersServer` / `ClientsServer` / `TestimonialsServer`
+  // wrapper (see Sections.tsx) and streams in under its own <Suspense>. This
+  // file's props stay minimal: just the page-detail `data` it composes the
+  // sections from. Previously: `clientLogos: ClientLogos[]` +
+  // `testimonials: TestimonialApiData[]` + `counterValues` on `data`.
 };
 
 // ── Enquire CTA card (KEPT VERBATIM — constraint #3; DO NOT change) ─────────
@@ -336,7 +367,7 @@ const MobileCtaBar = ({
 };
 
 // ── Page composition ───────────────────────────────────────────────────────
-const PriceTrendCleanPage = ({ data, clientLogos, testimonials }: Props) => {
+const PriceTrendCleanPage = ({ data }: Props) => {
   const {
     productName,
     heading,
@@ -351,7 +382,8 @@ const PriceTrendCleanPage = ({ data, clientLogos, testimonials }: Props) => {
     pcrReportList,
     mcrReportList,
     articleList,
-    counterValues,
+    // counterValues no longer on `data` (2026-05-25) — its promise streams in
+    // under <Suspense> via CountersServer below.
   } = data;
 
   const pricerequestHref = url
@@ -417,7 +449,12 @@ const PriceTrendCleanPage = ({ data, clientLogos, testimonials }: Props) => {
 
       {/* Procurement Database (mockup + CTAs + dashboard image + info tabs) */}
       <DatabaseSection productName={productName} url={url} />
-      <Counters counterValues={counterValues} />
+      {/* Counters — streamed in via Suspense (Fix 3, 2026-05-25). The
+          counter-values fetch lives INSIDE CountersServer; this file never
+          touches it. Fallback reserves 3×128px so the swap is CLS-neutral. */}
+      <Suspense fallback={<CountersFallback />}>
+        <CountersServer />
+      </Suspense>
 
       {/* Sticky in-page nav — sits above the long content sections it links to */}
       <PtSectionNav tabs={navTabs} />
@@ -442,8 +479,16 @@ const PriceTrendCleanPage = ({ data, clientLogos, testimonials }: Props) => {
       <SubscriptionPlans url={url || undefined} />
 
       <RelatedNewsSection articles={articleList} />
-      <ClientsSection logos={clientLogos} />
-      <TestimonialsSection items={testimonials} />
+      {/* Clients + Testimonials — Suspense-streamed (Fix 3, 2026-05-25). Each
+          wrapper owns its own global fetch; this file never touches the
+          clients / testimonials API. Fallbacks reserve the resolved sections'
+          footprints (152px logo strip / 280px testimonial row) → CLS-neutral. */}
+      <Suspense fallback={<ClientsFallback />}>
+        <ClientsServer />
+      </Suspense>
+      <Suspense fallback={<TestimonialsFallback />}>
+        <TestimonialsServer />
+      </Suspense>
       <WhyDatabaseSection />
 
       <MobileCtaBar productName={productName} href={pricerequestHref} />
