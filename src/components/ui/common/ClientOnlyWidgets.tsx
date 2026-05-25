@@ -18,6 +18,39 @@ const Toastify = dynamic(
   { ssr: false }
 );
 
+// ── Fix 1a (2026-05-25) — FloatingNav moved here from the public layout. ────
+//
+// PREVIOUS ARRANGEMENT
+//   `(site)/(public)/layout.tsx` imported FloatingNav directly:
+//     `import FloatingNav from "@/components/ui/common/FloatingNav";`
+//   That made its JS chunk part of the public-layout client bundle. The browser
+//   downloaded + parsed + hydrated FloatingNav BEFORE the LCP H1 was allowed to
+//   paint, even though FloatingNav itself renders `null` until the user has
+//   scrolled past 200 px (see FloatingNav.tsx:115).
+//
+// WHY MOVE IT
+//   FloatingNav has zero above-the-fold render output. It only matters once the
+//   user scrolls. So it belongs alongside LiveChat / CookiesStrip / Toastify —
+//   "non-critical client widgets" deferred via requestIdleCallback until AFTER
+//   the page has painted. Same `ssr: false` dynamic-import shape; same rIC
+//   defer; just one more widget in the post-paint bucket.
+//
+// CWV IMPACT (per the standing per-change rule):
+//   LCP:  ⬇ (FloatingNav's chunk no longer parses pre-LCP)
+//   FCP:  ⬇ small (less paint-blocking JS)
+//   CLS:  unchanged (still `position: fixed`, returns null on first paint)
+//   INP:  unchanged
+//   TBT:  ⬇ small (parse/hydration shifts to idle time)
+//   TTFB: unchanged
+//
+// NOTE: FloatingNav still self-gates on `scrollY > 200` once it mounts, so the
+// only user-visible change is a ~tens-of-ms later first appearance for users
+// who scroll within the very first idle frame after paint — within tolerance.
+// ───────────────────────────────────────────────────────────────────────────
+const FloatingNav = dynamic(() => import("@/components/ui/common/FloatingNav"), {
+  ssr: false,
+});
+
 export default function ClientOnlyWidgets() {
   // Delay rendering until after the browser has painted the page.
   // This keeps ALL three widgets completely out of the critical path.
@@ -41,6 +74,10 @@ export default function ClientOnlyWidgets() {
       <Toastify />
       <LiveChat />
       <CookiesStrip />
+      {/* FloatingNav joined this bucket 2026-05-25 (Fix 1a). It already
+          self-hides until scrollY > 200, so positioning here just defers its
+          JS chunk from "pre-LCP" to "post-paint idle". */}
+      <FloatingNav />
     </>
   );
 }

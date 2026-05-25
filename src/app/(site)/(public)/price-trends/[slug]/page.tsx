@@ -26,13 +26,11 @@ import PriceTrendCleanPage, {
 } from "@/components/ui/sections/price-trend-clean/PriceTrendCleanPage";
 import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
 import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
-import {
-  fetchClientLogos,
-  fetchTestimonials,
-  fetchCounterValues,
-} from "@/lib/common/api";
-import type { ClientLogos } from "@/components/ui/sections/pcr/OurClientsPcr";
-import type { TestimonialApiData } from "@/components/ui/sections/homepage/TestimonialCarousel";
+// Note (2026-05-25, Fix 3 redo): `fetchClientLogos` / `fetchTestimonials` /
+// `fetchCounterValues` are NO LONGER imported here. Each fetch now lives
+// inside its matching Suspense-wrapped server component in Sections.tsx
+// (CountersServer / ClientsServer / TestimonialsServer). This file only
+// awaits the page-detail fetch — the one the H1 / LCP element needs.
 import { UrlParams } from "@/types";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
@@ -129,41 +127,41 @@ const PriceTrendsCleanRoute = async ({
   // production /resource-center route). Bail before any fetch.
   if (!isPriceTrendPilotSlug(productSlug)) notFound();
 
-  const results = await Promise.allSettled([
-    getDetail(productSlug),
-    fetchTestimonials(),
-    fetchClientLogos(),
-    fetchCounterValues(),
-  ]);
-
-  const detail = results[0].status === "fulfilled" ? results[0].value : null;
-  const testimonialResp =
-    results[1].status === "fulfilled" ? results[1].value : null;
-  const clientResp =
-    results[2].status === "fulfilled" ? results[2].value : null;
-  const counterResp =
-    results[3].status === "fulfilled" ? results[3].value : null;
-
+  // ── Fix 3 (redo 2026-05-25) — Suspense streaming ────────────────────────
+  // Only the page-detail fetch is awaited here: the H1 / banner / analytics
+  // body all need its payload before they can render, and the H1 is the LCP
+  // element on this page. The three global fetches (counter values, client
+  // logos, testimonials) have moved INSIDE their matching server components
+  // (CountersServer / ClientsServer / TestimonialsServer in Sections.tsx),
+  // each wrapped in <Suspense> inside PriceTrendCleanPage — so this file
+  // doesn't even know they exist anymore. When the slowest global fetch
+  // holds the stream open, the H1 has already flushed.
+  //
+  // For cache hits (Vercel ISR `revalidate=300`), the full HTML is already
+  // resolved in cache, so the Suspense boundaries are transparent — no
+  // visible swap. The win fires on cache miss / regeneration requests (the
+  // 4,175ms responseEnd case we measured 2026-05-25), where the HTML for the
+  // H1 + analytics body can flush BEFORE the global fetches resolve.
+  const detail = await getDetail(productSlug);
   if (!detail) notFound();
 
-  const testimonials: TestimonialApiData[] =
-    testimonialResp?.statusCode === 200 && testimonialResp?.data
-      ? testimonialResp.data
-      : [];
-
-  const clientLogos: ClientLogos[] =
-    typeof clientResp !== "string" &&
-    clientResp?.statusCode === 200 &&
-    clientResp?.data?.length > 0
-      ? clientResp.data
-      : [];
-
-  const counterValues =
-    typeof counterResp !== "string" &&
-    counterResp?.statusCode === 200 &&
-    counterResp?.data
-      ? (counterResp.data as Record<string, number | string>)
-      : null;
+  // Previous implementation (kept commented per repo "do not delete old code"
+  // rule — revert by restoring this block + the imports above):
+  //
+  // const results = await Promise.allSettled([
+  //   getDetail(productSlug),
+  //   fetchTestimonials(),
+  //   fetchClientLogos(),
+  //   fetchCounterValues(),
+  // ]);
+  // const detail = results[0].status === "fulfilled" ? results[0].value : null;
+  // const testimonialResp = results[1].status === "fulfilled" ? results[1].value : null;
+  // const clientResp = results[2].status === "fulfilled" ? results[2].value : null;
+  // const counterResp = results[3].status === "fulfilled" ? results[3].value : null;
+  // if (!detail) notFound();
+  // const testimonials: TestimonialApiData[] = testimonialResp?.statusCode === 200 && testimonialResp?.data ? testimonialResp.data : [];
+  // const clientLogos: ClientLogos[] = typeof clientResp !== "string" && clientResp?.statusCode === 200 && clientResp?.data?.length > 0 ? clientResp.data : [];
+  // const counterValues = typeof counterResp !== "string" && counterResp?.statusCode === 200 && counterResp?.data ? (counterResp.data as Record<string, number | string>) : null;
 
   const seoData = detail.price_trend_seo_data || {};
   const productName: string = detail.Name || productSlug;
@@ -193,7 +191,10 @@ const PriceTrendsCleanRoute = async ({
     pcrReportList: arr<Record<string, string>>(detail.pcr_report_list),
     mcrReportList: arr<Record<string, string>>(detail.mrr_report_list),
     articleList: arr<Record<string, string>>(detail.article_list),
-    counterValues,
+    // counterValues moved out of `data` (2026-05-25, Fix 3 redo) — the counter
+    // values fetch now streams in under its own Suspense boundary via the
+    // counterValuesPromise prop on PriceTrendCleanPage. See Sections.tsx →
+    // CountersServer / CountersFallback.
   };
 
   // ── JSON-LD (SEO) — breadcrumb + article + dataset, same generators the
@@ -230,11 +231,7 @@ const PriceTrendsCleanRoute = async ({
           "@graph": [breadcrumbSchema, articleSchema, datasetSchema],
         }}
       />
-      <PriceTrendCleanPage
-        data={data}
-        clientLogos={clientLogos}
-        testimonials={testimonials}
-      />
+      <PriceTrendCleanPage data={data} />
     </>
   );
 };

@@ -28,13 +28,21 @@ import PR_FooterServer from "@/components/ui/pr_footer/PR_FooterServer";
 // FloatingNav — bottom-right quick-access widget (FAQs / Contact Us / Login
 // + scroll-to-top / scroll-to-bottom). Mirrors the V3 floating nav, trimmed
 // per user request.
-// Direct import (not `next/dynamic`): this file is a Server Component, and
-// Next.js 15 forbids `dynamic(..., { ssr: false })` in Server Components.
-// FloatingNav is itself marked "use client" so it still forms its own
-// client boundary — it's just included in the RSC payload normally. The
-// component renders nothing visible until hydration (scroll listeners,
-// state, etc. only kick in client-side), so CLS / LCP stay untouched.
-import FloatingNav from "@/components/ui/common/FloatingNav";
+//
+// 2026-05-25 (Fix 1a) — IMPORT MOVED into ClientOnlyWidgets, where it now
+// lives alongside LiveChat / CookiesStrip / Toastify. Reason: it had no
+// above-the-fold render output (returns null until scrollY > 200), yet its
+// JS chunk was being downloaded + parsed + hydrated BEFORE the LCP H1 paint
+// because of the eager server-layout import below. Deferring it via the
+// rIC-driven ClientOnlyWidgets bucket shifts that work past first paint
+// without changing user-visible behaviour. CLS-safe (position:fixed, first
+// paint still returns null).
+//
+// OLD eager import — kept commented for traceability per the repo "do not
+// delete old code" rule:
+//   import FloatingNav from "@/components/ui/common/FloatingNav";
+// and the <FloatingNav /> JSX usage at the bottom of PublicLayout was
+// removed in the same diff.
 
 // OLD imports (kept for traceability — fetches moved into the wrappers above):
 // import PR_Header from "@/components/ui/pr_header";
@@ -88,10 +96,13 @@ export default function PublicLayout({
       <div id="root-footer">
         <PR_FooterServer />
       </div>
-      {/* Floating quick-access widget — public chrome only. Rendered last so
-          it sits on top of the page; positioning is `fixed` so it doesn't
-          affect document flow / CLS. */}
-      <FloatingNav />
+      {/* OLD: FloatingNav was rendered here directly, as the last child of
+          the public layout. Moved into ClientOnlyWidgets 2026-05-25 (Fix 1a)
+          — same widget, just deferred via requestIdleCallback so its JS
+          stops parsing before the LCP H1 can paint. CLS-safe (position:
+          fixed; still returns null on first paint). Kept commented per the
+          repo "do not delete old code" rule.
+          <FloatingNav /> */}
     </>
   );
 }
