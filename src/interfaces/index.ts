@@ -21,6 +21,10 @@ export interface CostReportItem {
   ProductID: string;
   Name: string;
   Url: string;
+  // websearch API update: PriceTrends items now also return a `Heading` field
+  // which we concatenate onto `Name` for display. Optional because `cost_report`
+  // items (which reuse this shape) do not carry it.
+  Heading?: string;
 }
 
 export type PriceTrendItem = CostReportItem;
