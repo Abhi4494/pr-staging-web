@@ -377,7 +377,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           style={enquireBadgeStyle}
           className="self-start inline-flex items-center px-3 py-1"
         >
-          LATEST PRICE TRENDS &middot; MARKET EXPERT ANALYSIS
+          LATEST PRICE TRENDS &middot; EXPERT MARKET ANALYSIS
         </span>
 
         {/* Heading. Rendered as <h4> to keep below the page's H1 (in
