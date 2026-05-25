@@ -51,11 +51,22 @@ export async function generateMetadata({ params }: UrlParams) {
       },
     };
 
+  // Canonical for the subscribe/pricerequest variant: the parent canonical with
+  // `/pricerequest` appended (defensively stripping a trailing slash first so we
+  // don't end up with `…/coal-price-trends//pricerequest`). The previous behaviour
+  // — using `seoData.CanonicalUrl` verbatim — pointed at the PARENT URL, which
+  // makes this variant invisible/duplicated for SEO crawlers. Per user 2026-05-25:
+  // the pricerequest variant should self-canonicalise to its own URL.
+  const parentCanonical = (seoData.CanonicalUrl || "").replace(/\/$/, "");
+  const pricerequestCanonical = parentCanonical
+    ? `${parentCanonical}/pricerequest`
+    : seoData.CanonicalUrl;
+
   return {
     title: seoData.MetaTitle,
     description: seoData.MetaDescription,
     alternates: {
-      canonical: seoData.CanonicalUrl,
+      canonical: pricerequestCanonical,
     },
     keywords: seoData.MetaKeywords,
     // Exception vs. parent route: always noindex + nofollow here.
@@ -70,7 +81,9 @@ export async function generateMetadata({ params }: UrlParams) {
     openGraph: {
       title: seoData.MetaTitle || "Procurement Resource",
       description: seoData.MetaDescription,
-      url: seoData.CanonicalUrl,
+      // Mirror the canonical (parent + "/pricerequest") so OG shares point at
+      // the variant they were generated for, not the parent.
+      url: pricerequestCanonical,
       siteName: "Procurement Resource",
       type: "website",
       images: [seoImageObj],
