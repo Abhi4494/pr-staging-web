@@ -11,6 +11,10 @@ permissions:
 jobs:
   merge:
     runs-on: ubuntu-latest
+    # Repo guard: only run on imarcvinayak fork.
+    # If this file ever lands on IMARC-Group/main via a ship PR, the job
+    # is skipped (not failed) - keeps org main quiet.
+    if: github.repository == 'imarcvinayak/Procurement_Resource'
     steps:
       - uses: actions/checkout@v4
         with:
