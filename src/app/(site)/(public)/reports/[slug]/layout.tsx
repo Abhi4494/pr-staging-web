@@ -180,8 +180,7 @@ export default async function MCRReportDetailLayout({
     reportName: breadCrumb || "",
     bannerData: {
       h1text: shortTtitle,
-      // paraText: shortDescription,
-      paraText: title,
+      paraText: shortDescription,
       breadcrumbsList: [
         { name: "home", href: "/", isCurrent: false },
         { name: "Reports", href: "/reports", isCurrent: false },
