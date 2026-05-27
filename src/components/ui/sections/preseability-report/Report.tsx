@@ -192,7 +192,8 @@ function Report({ productName, faqs, reportList }: props) {
             {/* Additional Help and Contact Info */}
             <div className="bg-gray-1">
               <div className="stn-pad-x space-y-6 py-6 xl:py-10">
-                <h3 className="stn-h3 text-purple-1">Need more help?</h3>
+                {/* <h3 className="stn-h3 text-purple-1">Need more help?</h3> */}
+                <p className="stn-h3 text-purple-1 font-heading">Need more help?</p>
                 <div className="flex flex-col lg:flex-row gap-4">
                   <div className="left-area lg:w-1/2 w-full order-2 lg:order-1">
                     <ul className="list-disc pl-6 py-4 text-black-2 flex flex-col justify-between gap-4 h-full">
