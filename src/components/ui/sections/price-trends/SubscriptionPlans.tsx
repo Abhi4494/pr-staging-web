@@ -9,15 +9,15 @@ const paymentIcons = [
   { src: "/price-trends/stripe.webp", alt: "Stripe" },
 ];
 
-const features = [
-  "Unlimited Users",
-  "Historical Monthly Price",
-  "USA, Europe, APAC Covered",
-  "Monthly Forecast",
-  "12 Months validity",
-  "News & Events",
-  "50 Products (Refer Next Page For List)",
-];
+// const features = [
+//   "Unlimited Users",
+//   "Historical Monthly Price",
+//   "USA, Europe, APAC Covered",
+//   "Monthly Forecast",
+//   "12 Months validity",
+//   "News & Events",
+//   "50 Products (Refer Next Page For List)",
+// ];
 
 const featuresList = [
   "Price trends across a diverse portfolio of categories and products, spanning board to niche chemicals",

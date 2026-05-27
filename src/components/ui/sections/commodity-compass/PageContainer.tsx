@@ -1,13 +1,13 @@
 "use client";
-import { Autoplay, Navigation, Pagination } from "swiper/modules";
-import SwiperCarousel from "../../common/carousels/SwiperCarousel.v1";
+// import { Autoplay, Navigation, Pagination } from "swiper/modules";
+// import SwiperCarousel from "../../common/carousels/SwiperCarousel.v1";
 import Banner from "../../common/CustomBanner";
 // import Carousel from "./Carousel";
 import CommodityList from "./CommodityList";
 import MarketWeServe from "./MarketWeCoveredSection";
 import { CommodityCompassData } from "./PageData";
 // import { ChevronUp } from "lucide-react";
-import Icon from "@/components/svgs";
+// import Icon from "@/components/svgs";
 import CommodityNewsletter from "./CommodityNewsletter";
 
 type CarouselItem = { id: number; type: string; imageUrl: string; altText: string; text: string };
@@ -40,6 +40,8 @@ function PageContainer({ h1Text, breadCrumb, carouselData }: Props) {
       { name: breadCrumb || "Commodity Compass", isCurrent: true },
     ],
   };
+
+  if(false) console.log(sliderData);
 
   return (
     <>
