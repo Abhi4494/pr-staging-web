@@ -7,6 +7,16 @@ import Link from "next/link";
 // and self-hides entirely if the date is also blank. When the PCR
 // product author API lands, pass `authors` here too — no other change.
 import WrittenBySection from "../../common/WrittenBySection";
+// Rich CTA slotted under the banner image in the right column
+// (2026-05-27 — user request to add an in-banner CTA on the MCR +
+// PCR-product RD pages). Same component reused on the MCR banner via
+// `reports/[slug]/layout.tsx`. Visible on desktop only (mirrors the
+// image's `hidden lg:flex`), so mobile banner height is unchanged.
+// BarChart3 icon picked because PCR-product detail = production-cost
+// report ("Get Production Cost Insights" reads as analytical/data
+// guidance — chart icon is the canonical visual for that).
+import BannerCta from "../../common/BannerCta";
+import { BarChart3 } from "lucide-react";
 
 type props = {
   productName: string;
@@ -15,9 +25,15 @@ type props = {
   // threaded from PCRPageContainer → productDetails. Optional/nullable so
   // failure paths compile and the line just self-hides.
   lastUpdated?: string | null;
+  // 2026-05-27 — route slug threaded from PCRPageContainer so the new
+  // in-banner BannerCta can deep-link to the page's request-sample
+  // child route (`/production-cost-report-store/${slug}/request-sample`).
+  // Optional + defaulted so callers without it still compile; the
+  // BannerCta falls back to `#` in that case.
+  slug?: string;
 };
 
-function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null }: props) {
+function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, slug = "" }: props) {
   return (
     <>
       <section className="preseability-report-banner-section mb-0 relative overflow-hidden">
@@ -67,18 +83,76 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null }
                 lastUpdated={lastUpdated}
                 className="pt-4 mt-auto"
               />
+
+              {/* Mobile-only CTA twin (2026-05-27). The desktop CTA
+                  lives in the right column with the image, which is
+                  `hidden lg:flex`. Below 1024px that whole column
+                  disappears, so this `lg:hidden` instance keeps the
+                  CTA visible inside the banner on mobile/tablet.
+                  Same href, label, and BarChart3 icon as the desktop
+                  twin. `max-w-sm` prevents the pill from spanning the
+                  full banner width on wider tablet viewports. */}
+              <BannerCta
+                className="lg:hidden w-full max-w-sm mt-4"
+                href={
+                  slug
+                    ? `/production-cost-report-store/${slug}/request-sample`
+                    : "#"
+                }
+                label="Get Production Cost Insights"
+                icon={<BarChart3 size={18} strokeWidth={2.25} />}
+              />
             </div>
 
             {/* Right Image */}
-            <div className="min-w-[250px] hidden lg:flex lg:w-1/12">
+            {/* 2026-05-27 — wrapper switched from plain flex to
+                `flex-col gap-3` so the BannerCta yellow pill stacks
+                directly beneath the image. Image dimensions LEFT
+                UNTOUCHED (user feedback: image size shouldn't change);
+                the pill uses `w-full` so its width matches the column
+                (and therefore the image edges) — aligns left/right
+                edge-to-edge with the image above.
+                OLD (preserved per repo rule "never delete old code"):
+                <div className="min-w-[250px] hidden lg:flex lg:w-1/12">
+                  <Image
+                    src={"/banner-right-img.webp"}
+                    alt="Production Cost Report"
+                    width={500}
+                    height={500}
+                    priority
+                    />
+                </div> */}
+            <div className="min-w-[250px] hidden lg:flex lg:w-1/12 flex-col gap-3">
               <Image
                 src={"/banner-right-img.webp"} // Replace with your actual path
                 alt="Production Cost Report"
                 width={500}
                 height={500}
+                // `w-full h-auto` so the image honors the wrapper's
+                // width (`min-w-[250px]`) instead of its intrinsic
+                // 500×500 — keeps its edges flush with the BannerCta
+                // pill below (also `w-full` of the same wrapper).
+                // Matches the MCR banner image treatment so the two
+                // banners read consistently.
+                // OLD className (preserved per repo rule):
                 // className="w-full xl:w-[85%] h-auto shadow-lg rounded-md"
+                className="w-full h-auto"
                 priority
                 />
+              {/* Request Sample CTA — deep-links to the existing
+                  `/production-cost-report-store/[slug]/request-sample`
+                  child route. `slug` threaded from PCRPageContainer;
+                  falls back to "#" defensively when missing.
+                  Label/icon picked for PCR (production-cost analysis). */}
+              <BannerCta
+                href={
+                  slug
+                    ? `/production-cost-report-store/${slug}/request-sample`
+                    : "#"
+                }
+                label="Get Production Cost Insights"
+                icon={<BarChart3 size={18} strokeWidth={2.25} />}
+              />
             </div>
           </div>
         </div>
