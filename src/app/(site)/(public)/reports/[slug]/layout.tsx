@@ -36,6 +36,15 @@ import { generateProductSchema } from "@/lib/seo-data/productSchema";
 //   field references, giving Google the article-author attribution it
 //   needs for E-E-A-T rich-result eligibility.
 import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
+// Rich CTA slotted into the banner's right column, beneath the book
+// image (2026-05-27 — user request to add an in-banner CTA on the
+// MCR + PCR-product RD pages). Visible on desktop only (mirrors the
+// image's `hidden lg:flex`), so mobile banner height is unchanged.
+// Factory icon picked because MCR detail = manufacturing-plant
+// project report ("Explore Plant Setup Costs" reads as setup cost
+// guidance for a physical plant).
+import BannerCta from "@/components/ui/common/BannerCta";
+import { Factory } from "lucide-react";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -183,14 +192,51 @@ export default async function MCRReportDetailLayout({
       leftColClassName: "lg:w-2/3 my-auto",
       rightColClassName: "hidden lg:flex lg:w-1/4",
       rightSection: (
-        <div className="min-w-[250px]">
+        // 2026-05-27 — wrapped the book image in a flex-col so the new
+        // BannerCta yellow pill can sit beneath it inside the right
+        // column. Image dimensions LEFT UNTOUCHED (user feedback: image
+        // size shouldn't change); the pill uses `w-full` so its width
+        // matches the column (and therefore the image edges) — aligns
+        // left/right edge-to-edge with the image above.
+        // OLD (preserved per repo rule "never delete old code"):
+        // <div className="min-w-[250px]">
+        //   <Image
+        //     src={"/mcr-book-image.webp"}
+        //     alt="Production Cost Report"
+        //     width={500}
+        //     height={500}
+        //     priority
+        //   />
+        // </div>
+        <div className="min-w-[250px] flex flex-col gap-3">
           <Image
             src={"/mcr-book-image.webp"} // Replace with your actual path
             alt="Production Cost Report"
             width={500}
             height={500}
+            // `w-full h-auto` makes the image honor the wrapper's
+            // width (`min-w-[250px]`) instead of its intrinsic 500×500
+            // — so its left/right edges line up with the BannerCta
+            // pill below (which is also `w-full` of the same wrapper).
+            // Without this the image renders wider than the button
+            // and the column reads visually misaligned (user feedback
+            // 2026-05-27). Pattern lifted verbatim from the previously
+            // commented-out className shown below.
+            // OLD className (preserved per repo rule):
             // className="w-full xl:w-[85%] h-auto shadow-lg rounded-md"
+            className="w-full h-auto"
             priority
+          />
+          {/* Request Sample CTA — same route the "Request Sample" tab
+              in `tabsData` below uses (`/reports/${slug}/request-sample`),
+              so clicking either path lands on the same `[tab]` child
+              route. Label/icon picked for MCR (manufacturing plant
+              project reports). */}
+          <BannerCta
+            href={`/reports/${slug}/request-sample`}
+            label="Explore Plant Setup Costs"
+            icon={<Factory size={18} strokeWidth={2.25} />}
+            className="w-11/12 self-end"
           />
         </div>
       ),

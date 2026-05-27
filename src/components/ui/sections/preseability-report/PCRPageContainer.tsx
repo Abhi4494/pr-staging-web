@@ -86,6 +86,10 @@ function PCRPageContainer(props: Props) {
           // fetchPostProductsDetail as `lastUpdated`. Shown standalone
           // until the PCR product author API is wired on this route.
           lastUpdated={productDetails.lastUpdated as string | null | undefined}
+          // 2026-05-27 — threaded so the in-banner BannerCta can build
+          // the `/production-cost-report-store/${slug}/request-sample`
+          // deep-link.
+          slug={slug}
         />
         <ExtLinks
           handleHowToOrderReport={handleHowToOrderReport}

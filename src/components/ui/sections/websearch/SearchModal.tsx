@@ -259,7 +259,13 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             data: (priceTrend ?? []).map((data: PriceTrendItem) => ({
               ...data,
               id: data.ProductID,
-              name: data.Name,
+              // websearch API update: the displayed label is now `Name + Heading`
+              // (space-joined). When `Heading` is missing/empty we fall back to
+              // `Name` alone so there is no dangling separator.
+              // name: data.Name,  // ← old behaviour: name only (pre API update)
+              name: data.Heading
+                ? `${data.Name} ${data.Heading}`
+                : data.Name,
               Url: isUserLoggedIn
                 ? data.Url
                 : data.Url.includes("-price-trends")

@@ -41,6 +41,15 @@ import {
 import WrittenBySection from "../../common/WrittenBySection";
 import AuthorsSection from "../../common/AuthorsSection";
 import type { Author } from "@/lib/author/api";
+// In-banner CTA mobile-only twin (2026-05-27): the desktop instance
+// lives inside `bannerData.rightSection` (built in layout.tsx) and is
+// `hidden lg:flex` along with the book image. Below 1024px that whole
+// right column disappears, so we mount a second BannerCta here with
+// `lg:hidden` to keep the CTA visible inside the banner on mobile/
+// tablet. Same href, label, and Factory icon as the desktop version,
+// so the user gets one consistent CTA regardless of viewport.
+import BannerCta from "../../common/BannerCta";
+import { Factory } from "lucide-react";
 
 type SimilarReports = Record<string, string>[];
 
@@ -265,6 +274,17 @@ Props) {
           className="max-[1481px]:pt-10"
           authors={authors}
           lastUpdated={lastUpdated}
+        />
+        {/* Mobile-only CTA twin — desktop instance is in
+            bannerData.rightSection (with the book image), which is
+            `hidden lg:flex`. `lg:hidden` here flips that, so exactly
+            one CTA renders per viewport. `max-w-sm` keeps it from
+            spanning the full banner width on tablet. */}
+        <BannerCta
+          className="lg:hidden w-full max-w-sm mt-4"
+          href={`/reports/${slug}/request-sample`}
+          label="Explore Plant Setup Costs"
+          icon={<Factory size={18} strokeWidth={2.25} />}
         />
         </Banner>
         <AdditionalLinks />
