@@ -26,7 +26,8 @@ function NeedMoreHelpSection({
     <>
       <div className="bg-gray-1 stn-pad-x py-6">
         <div className="p-2 md:p-6 bg-gray-2" style={innerDivStyle}>
-          <h3 className="stn-h3 text-purple-1">Need more help?</h3>
+          {/* <h3 className="stn-h3 text-purple-1">Need more help?</h3> */}
+          <p className="stn-h3 text-purple-1 font-heading">Need more help?</p>
           <div className="flex flex-col lg:flex-row gap-4">
             <div
               className={`${

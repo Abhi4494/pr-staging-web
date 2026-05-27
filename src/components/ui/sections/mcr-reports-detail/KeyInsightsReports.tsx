@@ -23,7 +23,7 @@ const KeyInsightsReports = () => {
 
           <div className="relative table-area-main top-2 p-2.5 md:p-8 w-full">
             <p>Report Title</p>
-            {context?.reportName && <h3> {context?.reportName}</h3>}
+            {context?.reportName && <p className="font-heading report-title-head"> {context?.reportName}</p>}
             <div
               className="table-area"
               dangerouslySetInnerHTML={{
