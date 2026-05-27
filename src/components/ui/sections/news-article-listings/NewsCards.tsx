@@ -83,9 +83,12 @@ const NewsCards = (props: Props) => {
               {/* <div className="border-b border-gray-2 pt-1.5 mb-1.5"> </div> */}
 
               <div>
-                <h3 className="lg:text-xl text-purple-3 font-semibold text-lg leading-snug mb-2 group-hover:underline cursor-pointer line-clamp-2">
+                {/* <h3 className="lg:text-xl text-purple-3 font-semibold text-lg leading-snug mb-2 group-hover:underline cursor-pointer line-clamp-2">
                   {news.Title}
-                </h3>
+                </h3> */}
+                <h2 className="lg:text-xl text-purple-3 font-semibold text-lg leading-snug mb-2 group-hover:underline cursor-pointer line-clamp-2">
+                  {news.Title}
+                </h2>
               </div>
 
               <p className="text-black-2 text-base leading-relaxed line-clamp-3">

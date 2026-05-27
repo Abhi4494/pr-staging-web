@@ -68,9 +68,12 @@ const CaseStudyBlock: React.FC<CaseStudyBlockProps> = ({
           />
         </div>
         <div className="w-full md:w-1/2">
-          <h2 className="text-2xl md:text-3xl  font-medium text-purple-1 mb-4">
+          {/* <h2 className="text-2xl md:text-3xl  font-medium text-purple-1 mb-4">
             {title}
-          </h2>
+          </h2> */}
+          <h3 className="text-2xl md:text-3xl  font-medium text-purple-1 mb-4">
+            {title}
+          </h3>
           <p className="text-base md:text-lg text-gray-6 leading-relaxed">
             {description}
           </p>
