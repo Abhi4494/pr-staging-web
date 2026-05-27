@@ -75,9 +75,12 @@ function Blog(blogContent: BlogContent) {
             </button>
           </div>
           <div className="flex flex-col pb-4 gap-2">
-            <h4 className="font-semibold line-clamp-2 group-hover:underline text-black-1 text-lg">
+            {/* <h4 className="font-semibold line-clamp-2 group-hover:underline text-black-1 text-lg">
               {headline}
-            </h4>
+            </h4> */}
+            <h2 className="font-semibold line-clamp-2 group-hover:underline text-black-1 text-lg">
+              {headline}
+            </h2>
             <p className="line-clamp-3 text-black-2">{content}</p>
           </div>
         </div>

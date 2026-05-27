@@ -8,25 +8,27 @@ interface IndusGintProps {
   headingText?: string;
 }
 
-const IndusGint = ({ headingText = "Looking for a Tailored Solution? Contact Us" }: IndusGintProps) => {
+const IndusGint = ({
+  headingText = "Looking for a Tailored Solution? Contact Us",
+}: IndusGintProps) => {
   return (
-        <section className="mx-auto 2xl:max-w-7xl px-4 stn-pad-x pb-[25px] md:pb-[50px]">
-            <h2 className="stn-h2 font-normal! text-purple-1 text-center md:mb-8 mb-6">{headingText}</h2>
-            <div className="flex flex-col md:flex-row gap-6 items-stretch">
-
-                
-                {/* LEFT SIDE */}
-                <div className="relative w-full md:w-1/2  border-1 border-gray-4 rounded-xl overflow-hidden min-h-[300px] sm:min-h-[auto] md:min-h-[auto]">
-                    <Image
-                        src="/complexity-reduction/demo.webp"
-                        alt="Schedule Demo"
-                        fill
-                        className="object-cover rounded-xl"
-                        // `priority` removed 2026-05-04 (follow-up sweep —
-                        // first sweep missed this industries-page copy).
-                        // Below-fold CTA section, not the LCP.
-                        // priority
-                    />
+    <section className="mx-auto 2xl:max-w-7xl px-4 stn-pad-x pb-[25px] md:pb-[50px]">
+      <h2 className="stn-h2 font-normal! text-purple-1 text-center md:mb-8 mb-6">
+        {headingText}
+      </h2>
+      <div className="flex flex-col md:flex-row gap-6 items-stretch">
+        {/* LEFT SIDE */}
+        <div className="relative w-full md:w-1/2  border-1 border-gray-4 rounded-xl overflow-hidden min-h-[300px] sm:min-h-[auto] md:min-h-[auto]">
+          <Image
+            src="/complexity-reduction/demo.webp"
+            alt="Schedule Demo"
+            fill
+            className="object-cover rounded-xl"
+            // `priority` removed 2026-05-04 (follow-up sweep —
+            // first sweep missed this industries-page copy).
+            // Below-fold CTA section, not the LCP.
+            // priority
+          />
 
           {/* <div className="absolute bottom-0 w-full p-3 md:p-4">
                         <div className="p-3 complexity-demo  rounded-md">
@@ -62,7 +64,8 @@ const IndusGint = ({ headingText = "Looking for a Tailored Solution? Contact Us"
 
 export default IndusGint;
 
-            {/* <form className="space-y-4">
+{
+  /* <form className="space-y-4">
               <div className="flex flex-col md:flex-row gap-4">
                 <div className="w-full md:w-1/2">
                   <label className="block mb-1 text-black-1 text-base font-normal">
@@ -113,4 +116,5 @@ export default IndusGint;
               >
                 Send Message
               </button>
-            </form> */}
+            </form> */
+}

@@ -82,10 +82,10 @@ const IndustriesGrid = (props: Props) => {
             />
             {/* <div className="absolute inset-0 bg-black/30" /> */}
             <div className="absolute bottom-5 left-5 right-5">
-              <h3 className="text-white font-semibold main-inter text-xl lg:text-2xl  mb-1">
+              <h2 className="text-white font-semibold main-inter text-xl lg:text-2xl  mb-1">
                 {/* {CARD_DATA[1].title} */}
                 {category2.CategoryName}
-              </h3>
+              </h2>
               {category2.ShortDescription && (
                 <p className="text-gray-5 text-base leading-relaxed text-justify line-clamp-2">
                   {category2.ShortDescription || ""}
@@ -112,10 +112,10 @@ const IndustriesGrid = (props: Props) => {
               />
               {/* <div className="absolute inset-0 bg-black/30" /> */}
               <div className="absolute bottom-3 left-4 right-4">
-                <h3 className="text-white font-semibold main-inter text-xl lg:text-2xl mb-1">
+                <h2 className="text-white font-semibold main-inter text-xl lg:text-2xl mb-1">
                   {/* {CARD_DATA[2].title} */}
                   {category3.CategoryName}
-                </h3>
+                </h2>
                 {category3.ShortDescription && (
                   <p className="text-gray-5 text-base leading-relaxed text-justify line-clamp-2">
                     {category3.ShortDescription || ""}
@@ -139,10 +139,10 @@ const IndustriesGrid = (props: Props) => {
               />
               {/* <div className="absolute inset-0 bg-black/30" /> */}
               <div className="absolute bottom-3 left-4 right-4">
-                <h3 className="text-white font-semibold main-inter text-xl lg:text-2xl mb-1">
+                <h2 className="text-white font-semibold main-inter text-xl lg:text-2xl mb-1">
                   {/* {CARD_DATA[3].title} */}
                   {category4.CategoryName}
-                </h3>
+                </h2>
                 {category4.ShortDescription && (
                   <p className="text-gray-5 text-base leading-relaxed text-justify line-clamp-2">
                     {category4.ShortDescription || ""}
@@ -187,10 +187,10 @@ const IndustriesGrid = (props: Props) => {
                 />
                 {/* <div className="absolute inset-0 bg-black/35" /> */}
                 <div className="absolute left-0 bottom-0 p-4 w-full">
-                  <h3 className="text-white font-semibold main-inter text-xl lg:text-2xl mb-1">
+                  <h2 className="text-white font-semibold main-inter text-xl lg:text-2xl mb-1">
                     {/* {CARD_DATA[4].title} */}
                     {category.CategoryName}
-                  </h3>
+                  </h2>
                   {category.ShortDescription && (
                     <p className="text-gray-5 text-base leading-relaxed text-justify line-clamp-2">
                       {category.ShortDescription || ""}
@@ -219,9 +219,9 @@ const IndustriesGrid = (props: Props) => {
             />
             {/* <div className="absolute inset-0 bg-black/35" /> */}
             <div className="absolute left-0 bottom-0 p-4 w-full">
-              <h3 className="text-white font-semibold main-inter text-xl lg:text-2xl mb-1">
+              <h2 className="text-white font-semibold main-inter text-xl lg:text-2xl mb-1">
                 {lastCategory.CategoryName}
-              </h3>
+              </h2>
               {lastCategory.ShortDescription && (
                 <p className="text-gray-5 text-base md:text-lg  leading-relaxed text-justify line-clamp-2">
                   {lastCategory.ShortDescription || ""}

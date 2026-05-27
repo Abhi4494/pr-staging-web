@@ -43,7 +43,24 @@ function CustomCarousel({ swiperClassName, carouselData }: Props) {
             const {imageUrl, altText, text} = data;
             return (
               <SwiperSlide key={index} className="flex! justify-center">
-                <div className="group text-white bg-white/10 rounded-lg p-2 space-y-2 h-full">
+                {/* `w-full` (2026-05-27) — the SwiperSlide is `flex
+                    justify-center`, and this inner card was previously
+                    NOT widthed (no w-full). Under justify-center a flex
+                    item sizes to its content's intrinsic width, so each
+                    card shrank to fit its `<p>` text — "Chemicals" gave
+                    a narrow card while "Energy, Metals and Minerals"
+                    gave a wide one. The Image's `w-full` then inherited
+                    that uneven card width, breaking the visual rhythm
+                    of the carousel (user report 2026-05-27 — screenshot
+                    of production /commodity-compass).
+                    Forcing `w-full` here makes every card occupy the
+                    full slide width Swiper computes from `slidesPerView`
+                    (4.5 on lg → ~22.2% per slide), so every image is
+                    the same width across all slides.
+                    OLD className (preserved per repo rule "never delete
+                    old code"):
+                    className="group text-white bg-white/10 rounded-lg p-2 space-y-2 h-full" */}
+                <div className="group w-full text-white bg-white/10 rounded-lg p-2 space-y-2 h-full">
                   <div className="h-[150px]">
                     <Image
                       src={imageUrl}

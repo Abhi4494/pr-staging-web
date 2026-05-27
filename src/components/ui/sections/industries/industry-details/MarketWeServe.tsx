@@ -160,9 +160,12 @@ const MarketWeServe = () => {
             {/* Header Section */}
             <div className="flex sm:items-center justify-between gap-4 mb-4">
               {/* Title */}
-              <h4 className="text-lg md:text-2xl  font-medium text-black">
+              {/* <h4 className="text-lg md:text-2xl  font-medium text-black">
                 Price Trends
-              </h4>
+              </h4> */}
+              <h3 className="text-lg md:text-2xl  font-medium text-black">
+                Price Trends
+              </h3>
 
               {/* View All Button */}
               <Link

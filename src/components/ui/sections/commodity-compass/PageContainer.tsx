@@ -44,7 +44,7 @@ function PageContainer({ h1Text, breadCrumb, carouselData }: Props) {
   return (
     <>
       <Banner {...newBannerData} />
-      <div className="stn-pad-x hidden">
+      {/* <div className="stn-pad-x hidden">
         <SwiperCarousel
           spaceBetween={30}
           slidesPerView={1}
@@ -87,7 +87,7 @@ function PageContainer({ h1Text, breadCrumb, carouselData }: Props) {
             );
           })}
         </SwiperCarousel>
-      </div>
+      </div> */}
       <CommodityNewsletter fileUrl="/pdfs/dummy.pdf" />
       <CommodityList {...commodityListData} />
       <MarketWeServe {...resolvedMarketData} />

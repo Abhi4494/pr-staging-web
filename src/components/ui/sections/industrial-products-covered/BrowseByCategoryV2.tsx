@@ -307,9 +307,12 @@ function BrowseByCategoryV2({
       >
         {/* ---- heading + description ----------------------------------- */}
         <div className="space-y-1.5">
-          <h2 className="text-purple-1 text-[25px] md:text-[28px] leading-tight">
+          {/* <h2 className="text-purple-1 text-[25px] md:text-[28px] leading-tight">
             {title}
-          </h2>
+          </h2> */}
+          <h3 className="text-purple-1 text-[25px] md:text-[28px] leading-tight">
+            {title}
+          </h3>
           {description ? (
             <p className="text-gray-6 text-sm md:text-base">{description}</p>
           ) : null}

@@ -62,9 +62,12 @@ const WhyProcurementResources = () => {
                 {item.id}
               </div>
               <div className="flex-1">
-                <h4 className="text-2xl md:text-3xl font-medium text-purple-3 mb-1">
+                {/* <h4 className="text-2xl md:text-3xl font-medium text-purple-3 mb-1">
                   {item.title}
-                </h4>
+                </h4> */}
+                <h3 className="text-2xl md:text-3xl font-medium text-purple-3 mb-1">
+                  {item.title}
+                </h3>
                 <p className="text-base md:text-lg text-gray-6 leading-relaxed">
                   {item.desc}
                 </p>
