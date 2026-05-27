@@ -37,7 +37,7 @@
 @media (max-width: 1023px) {
   #root-footer,
   #root-footer > .main-footer {
-    min-height: 640px;
+    min-height: 583px;
   }
 }
 

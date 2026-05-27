@@ -643,7 +643,7 @@
     height: 1260px;
   }
 }
-.mcr-key-insights-table h3 {
+/* .mcr-key-insights-table h3 {
   font-size: 38px;
   margin-bottom: 10px;
   color: #fff;
@@ -656,6 +656,23 @@
 }
 @media only screen and (max-width: 767px) {
   .mcr-key-insights-table h3 {
+    font-size: 22px;
+    font-weight: 500;
+  }
+} */
+.mcr-key-insights-table .report-title-head {
+  font-size: 38px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+@media only screen and (max-width: 1200px) {
+  .mcr-key-insights-table .report-title-head {
+    font-size: 30px;
+    font-weight: 500;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .mcr-key-insights-table .report-title-head {
     font-size: 22px;
     font-weight: 500;
   }
