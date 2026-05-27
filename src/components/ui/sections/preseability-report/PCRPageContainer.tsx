@@ -63,6 +63,21 @@ function PCRPageContainer(props: Props) {
 
   const productName = (productDetails.name as string) || transformSlug(slug);
 
+  // Visible-breadcrumb label for the PCR detail banner.
+  // Previously the banner's last <BreadCrumb> hard-coded `productName`,
+  // which doesn't match the editorial label the SEO team curates in
+  // `seoData.BreadCrumb` (and which the BreadcrumbList JSON-LD schema
+  // in layout.tsx already consumes — see `seoData?.BreadCrumb || productName`
+  // at production-cost-report-store/[slug]/layout.tsx:116). We mirror that
+  // exact precedence here so the visible crumb and the schema agree on
+  // the same string. `seoData` is part of the cached `resp` payload that
+  // layout.tsx hands into LayoutPropsProvider as `productDetails`, so no
+  // extra fetch is needed.
+  const seoData = productDetails.seoData as
+    | { BreadCrumb?: string | null }
+    | undefined;
+  const breadcrumbLabel = seoData?.BreadCrumb || productName;
+
   return (
     <>
       <>
@@ -90,6 +105,11 @@ function PCRPageContainer(props: Props) {
           // the `/production-cost-report-store/${slug}/request-sample`
           // deep-link.
           slug={slug}
+          // Editorial breadcrumb label (seoData.BreadCrumb with productName
+          // fallback). Threaded so the visible last crumb in Banner matches
+          // the BreadcrumbList JSON-LD already emitted in layout.tsx — see
+          // the derivation note above on `breadcrumbLabel`.
+          breadcrumb={breadcrumbLabel}
         />
         <ExtLinks
           handleHowToOrderReport={handleHowToOrderReport}

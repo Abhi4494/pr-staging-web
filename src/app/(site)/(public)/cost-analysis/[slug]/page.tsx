@@ -12,7 +12,7 @@ function Page({ params }: { params: Promise<{ slug: string }> }) {
   return (
     <>
       <ReportSummary
-        className="bg-white px-4 py-4 rounded-b-xl border border-gray-4"
+        className="bg-white px-4 py-4 rounded-b-xl rounded-tr-xl border border-gray-4"
         report={report}
         />
     </>

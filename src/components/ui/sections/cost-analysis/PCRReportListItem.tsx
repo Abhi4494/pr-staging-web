@@ -42,9 +42,12 @@ function PCRReport({ report }: Props) {
         </div>
         <div className="flex flex-col flex-1 pr-4">
           <div>
-            <h2 className=" text-lg font-medium text-purple-1 hover:text-indigo-800">
+            {/* <h2 className="text-lg font-medium text-purple-1 hover:text-indigo-800">
               {name}
-            </h2>
+            </h2> */}
+            <h3 className="text-lg font-medium text-purple-1 hover:text-indigo-800">
+              {name}
+            </h3>
             <p className="mt-2 text-black-2 text-base">{description}</p>
           </div>
           <div className="mt-2 flex flex-col lg:flex-row gap-2 justify-between">

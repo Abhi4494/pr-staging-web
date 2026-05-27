@@ -55,6 +55,14 @@ import type { PtNavTab } from "./PtSectionNav";
 //   import PtSectionNav, { PtNavTab } from "./PtSectionNav";
 const PtSectionNav = dynamic(() => import("./PtSectionNav"));
 const ProductFaqs = dynamic(() => import("../price-trend-products/ProductFaqs"));
+// Mobile top-fixed Enquire-strip — 2026-05-27 replacement for the
+// previous bottom-fixed `MobileCtaBar` (commented out below). Pinned to
+// viewport top so it isn't hidden by the cookie strip / LiveChat /
+// FloatingNav stack that anchors site-wide to the viewport bottom.
+// Dynamic-imported to keep its small IO + matchMedia bundle out of
+// the LCP-critical phase (matches the PtSectionNav / ProductFaqs
+// defer pattern above).
+const PtMobileCtaBar = dynamic(() => import("./PtMobileCtaBar"));
 import {
   DatabaseSection,
   // Counters/ClientsSection/TestimonialsSection are no longer rendered
@@ -253,7 +261,13 @@ const Banner = ({
   categoryName: string;
   modifiedDate: string;
 }) => (
-  <section className="pr-gradient-1">
+  // `data-pt-clean-banner` (2026-05-27) — marker queried by PtMobileCtaBar's
+  // IntersectionObserver to detect when the banner has scrolled fully above
+  // the viewport top (= the moment the mobile top-fixed Enquire-strip turns
+  // ON). No CSS dependency; pure DOM hook. The bare attribute on a
+  // server-rendered element is in the SSR HTML from the first byte, so the
+  // observer that mounts in the client island always finds a target.
+  <section data-pt-clean-banner className="pr-gradient-1">
     {/* Container pattern MUST match the body sections (DatabaseSection, the
         two-column body, etc.): `stn-pad-x` (36px) on the OUTER full-width div,
         `max-w-7xl mx-auto` on an INNER div. Previously stn-pad-x + max-w-7xl
@@ -310,61 +324,78 @@ const Banner = ({
   </section>
 );
 
-// ── Mobile fixed CTA bar (CSS-only, out of flow → CLS-safe) ──────────────────
-const MobileCtaBar = ({
-  productName,
-  href,
-}: {
-  productName: string;
-  href: string;
-}) => {
-  const barStyle: React.CSSProperties = {
-    background:
-      "radial-gradient(141.42% 141.42% at 0% 0%, rgba(61, 39, 0, 0.45) 0%, rgba(61, 39, 0, 0.00) 55%), linear-gradient(152deg, #061427 0%, #062234 55%, #684508 100%)",
-  };
-  const ctaStyle: React.CSSProperties = {
-    borderRadius: "999px",
-    background: "#FFB83C",
-    color: "#06243A",
-    fontFamily: "Inter",
-    fontSize: "13px",
-    fontWeight: 700,
-  };
-  return (
-    <div
-      style={barStyle}
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 lg:hidden"
-    >
-      <div className="stn-pad-x flex items-center justify-between gap-3 py-2.5">
-        <p className="min-w-0 flex-1 truncate text-sm font-bold text-white">
-          Latest {productName} prices
-        </p>
-        <Link
-          href={href}
-          style={ctaStyle}
-          className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-4 py-2.5"
-        >
-          Enquire
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M5 12h14M13 6l6 6-6 6"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </Link>
-      </div>
-    </div>
-  );
-};
+// ── Mobile fixed CTA bar (OLD inline definition — replaced 2026-05-27) ──────
+// This bottom-fixed strip was replaced by the new top-fixed `PtMobileCtaBar`
+// client island (./PtMobileCtaBar.tsx). The bottom anchor was being visually
+// buried by the trio of viewport-bottom floats (cookie-consent strip,
+// LiveChat launcher, FloatingNav) on every `< lg` viewport, so the CTA was
+// unreachable. The new island mirrors the production /resource-center/[slug]
+// route's mobile Enquire-strip: top-fixed with a sentinel-based handoff to
+// the sticky PtSectionNav (strip hides once the section nav pins).
+//
+// Kept here commented per repo rule "never delete old code". Revert hook:
+// 1) Uncomment this definition.
+// 2) Remove the `data-pt-clean-banner` attr from the Banner <section>.
+// 3) Remove the `[data-pt-section-nav-sentinel]` div from PtSectionNav.tsx.
+// 4) Swap `<PtMobileCtaBar ...>` for `<MobileCtaBar ...>` in the page tree.
+// 5) Re-enable `.pt-clean-bottompad`'s `@apply pb-[76px] lg:pb-0` in
+//    price-trend-clean.css.
+// 6) Drop the `PtMobileCtaBar` dynamic import + its file.
+//
+// const MobileCtaBar = ({
+//   productName,
+//   href,
+// }: {
+//   productName: string;
+//   href: string;
+// }) => {
+//   const barStyle: React.CSSProperties = {
+//     background:
+//       "radial-gradient(141.42% 141.42% at 0% 0%, rgba(61, 39, 0, 0.45) 0%, rgba(61, 39, 0, 0.00) 55%), linear-gradient(152deg, #061427 0%, #062234 55%, #684508 100%)",
+//   };
+//   const ctaStyle: React.CSSProperties = {
+//     borderRadius: "999px",
+//     background: "#FFB83C",
+//     color: "#06243A",
+//     fontFamily: "Inter",
+//     fontSize: "13px",
+//     fontWeight: 700,
+//   };
+//   return (
+//     <div
+//       style={barStyle}
+//       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 lg:hidden"
+//     >
+//       <div className="stn-pad-x flex items-center justify-between gap-3 py-2.5">
+//         <p className="min-w-0 flex-1 truncate text-sm font-bold text-white">
+//           Latest {productName} prices
+//         </p>
+//         <Link
+//           href={href}
+//           style={ctaStyle}
+//           className="inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-4 py-2.5"
+//         >
+//           Enquire
+//           <svg
+//             width="14"
+//             height="14"
+//             viewBox="0 0 24 24"
+//             fill="none"
+//             aria-hidden="true"
+//           >
+//             <path
+//               d="M5 12h14M13 6l6 6-6 6"
+//               stroke="currentColor"
+//               strokeWidth="2"
+//               strokeLinecap="round"
+//               strokeLinejoin="round"
+//             />
+//           </svg>
+//         </Link>
+//       </div>
+//     </div>
+//   );
+// };
 
 // ── Page composition ───────────────────────────────────────────────────────
 const PriceTrendCleanPage = ({ data }: Props) => {
@@ -491,7 +522,13 @@ const PriceTrendCleanPage = ({ data }: Props) => {
       </Suspense>
       <WhyDatabaseSection />
 
-      <MobileCtaBar productName={productName} href={pricerequestHref} />
+      {/* Mobile top-fixed Enquire-strip — 2026-05-27 (replaces the
+          bottom-anchored MobileCtaBar that was getting buried under the
+          cookie / LiveChat / FloatingNav viewport-bottom stack on
+          < lg viewports). Hides automatically once <PtSectionNav>
+          pins; see PtMobileCtaBar.tsx + the data-attrs threaded
+          on the Banner + PtSectionNav. */}
+      <PtMobileCtaBar productName={productName} href={pricerequestHref} />
     </div>
   );
 };

@@ -91,7 +91,7 @@ function ReportOverview({
           <div className="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col">
             <nav
               className="text-white flex rounded-t-xl overflow-hidden"
-              style={navGradient}
+              // style={navGradient}
             >
               {tabs.map(({ id, label, classNames, href }) => {
                 const activeTab =
@@ -101,9 +101,10 @@ function ReportOverview({
                   <button
                     key={label}
                     onClick={() => handleClick(id)}
-                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "bg-gradient-to-r to-[#4908D9] from-[#FF6A2E]" : ""} ${
+                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "bg-gradient-to-r to-[#4908D9] from-[#FF6A2E] rounded-tr-xl" : ""} ${
                       activeTab ? "bg-purple-1 font-medium" : ""
                     }`}
+                    style={id === 1 ? navGradient : {}}
                   >
                     {label}
                   </button>

@@ -31,9 +31,18 @@ type props = {
   // Optional + defaulted so callers without it still compile; the
   // BannerCta falls back to `#` in that case.
   slug?: string;
+  // Editorial breadcrumb label sourced from `seoData.BreadCrumb` in
+  // production-cost-report-store/[slug]/layout.tsx and threaded via
+  // PCRPageContainer. Used as the visible label of the last <BreadCrumb>
+  // below so it agrees with the BreadcrumbList JSON-LD already emitted
+  // by the layout (`seoData?.BreadCrumb || productName`). Optional so
+  // callers that don't pass it fall back to `productName` — same string
+  // the visible crumb used before this prop existed (zero-change for
+  // older callers).
+  breadcrumb?: string;
 };
 
-function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, slug = "" }: props) {
+function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, slug = "", breadcrumb = "" }: props) {
   return (
     <>
       <section className="preseability-report-banner-section mb-0 relative overflow-hidden">
@@ -65,8 +74,20 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                   href="/industrial-products-list"
                   separator={<span className={`mx-1 text-gray-2`}>/</span>}
                   />
+                {/* Visible last crumb. Previously hard-coded to `productName`,
+                    which diverged from the BreadcrumbList JSON-LD emitted in
+                    layout.tsx (`seoData?.BreadCrumb || productName`). Now the
+                    editorial `seoData.BreadCrumb` (threaded as `breadcrumb`
+                    from PCRPageContainer) wins, with `productName` as the
+                    safety net — so visible + structured-data labels agree.
+                    OLD (preserved per repo rule "never delete old code"):
+                    <BreadCrumb
+                      name={productName}
+                      isCurrent={true}
+                      classes="capitalize"
+                    /> */}
                 <BreadCrumb
-                  name={productName}
+                  name={breadcrumb || productName}
                   isCurrent={true}
                   classes="capitalize"
                 />

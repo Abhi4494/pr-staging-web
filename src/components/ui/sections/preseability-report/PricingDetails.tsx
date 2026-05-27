@@ -211,9 +211,12 @@ export default function PricingDetails({
       >
         <div className="pricing-container">
           <div className="bg-white stn-pad-x">
-            <h2 className="stn-h2 font-normal! text-purple-1 text-center mb-10">
+            {/* <h2 className="stn-h2 font-normal! text-purple-1 text-center mb-10">
               Compare & Choose the Right Report Version for You
-            </h2>
+            </h2> */}
+            <p className="stn-h2 font-normal! text-purple-1 text-center mb-10 font-heading">
+              Compare & Choose the Right Report Version for You
+            </p>
 
             {/* Payment Methods */}
             <div className="flex justify-center gap-2 mt-10 md:mb-15">
@@ -290,9 +293,12 @@ export default function PricingDetails({
                         {card.discount}% OFF
                       </div>
                     )}
-                    <h3 className="text-left text-2xl font-semibold mb-4">
+                    {/* <h3 className="text-left text-2xl font-semibold mb-4">
                       {card.name}
-                    </h3>
+                    </h3> */}
+                    <p className="text-left text-2xl font-semibold mb-4 font-heading">
+                      {card.name}
+                    </p>
                     <div className="flex gap-4 mb-2 md:mb-4 xl:mb-6">
                       {card.oldPrice && (
                         <p

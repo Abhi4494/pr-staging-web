@@ -273,12 +273,19 @@
   }
 }
 
-/* ── mobile fixed CTA bar offset ─────────────────────────────────────────── */
-/* The page renders a `position:fixed` Enquire bar on < lg (see
-   PriceTrendCleanPage). Fixed = out of flow = zero CLS, but it would overlap
-   the last content / footer, so the page reserves space with this static
-   bottom padding (set at SSR, never changes → no shift). Cleared at lg+ where
-   the bar is hidden and the sticky desktop card takes over. */
+/* ── mobile fixed CTA bar offset (2026-05-27 — rule emptied) ──────────────── */
+/* The clean route's mobile Enquire-strip moved from bottom-fixed to
+   TOP-fixed (see PtMobileCtaBar.tsx — 2026-05-27 user request, because the
+   bottom-anchored strip was being visually buried by the site-wide
+   viewport-bottom stack: cookie strip + LiveChat + FloatingNav). Since the
+   new strip overlays the top of the viewport, no bottom padding is needed
+   on the page body anymore.
+   The CLASS itself is KEPT (still used as a scoping selector for the
+   prose / heading / list rules above — `.pt-clean-bottompad .stn-h2`,
+   `.pt-clean-bottompad .price-trend-product-overview ...` etc.), but the
+   bottom-padding declaration is emptied so the spacer is gone.
+   Old declaration (kept commented per repo "do not delete old code" rule):
+     @apply pb-[76px] lg:pb-0; */
 .pt-clean-bottompad {
-  @apply pb-[76px] lg:pb-0;
+  /* intentionally empty — see header comment above */
 }

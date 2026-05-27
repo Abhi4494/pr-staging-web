@@ -67,11 +67,11 @@ function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
                 )}
               </div>
               <div className="flex-1 flex flex-col space-y-4">
-                <p className="text-lg lg:text-xl">
+                <h2 className="text-lg lg:text-xl">
                   {/* {report.title} */}
                   {/* Isopropyl Alchohol Production from Acetone */}
                   {reportDetail.name as string}
-                </p>
+                </h2>
                 <p className="font-normal mt-1 line-clamp-3 xl:pr-4 lg:mb-5 leading-7">
                   {/* {report.description} */}
                   {/* Colloidal Silica Manufacturing Plant Project Report 2025:
