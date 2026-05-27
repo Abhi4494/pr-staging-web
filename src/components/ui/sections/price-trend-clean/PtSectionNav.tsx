@@ -73,10 +73,28 @@ export default function PtSectionNav({ tabs }: { tabs: PtNavTab[] }) {
   // old `pt-8 pb-0` is dropped for a tight `py-2`. Architecture is unchanged:
   // still a thin scroll-spy client island over server-rendered sections.
   return (
-    <nav
-      aria-label="On this page"
-      className="sticky top-0 z-20 max-w-full bg-white shadow-[0px_9px_16.7px_0px_#DDD] stn-pad-x"
-    >
+    <>
+      {/* ─────────────────────────────────────────────────────────────────
+          Sentinel for the mobile top-fixed Enquire-strip handoff
+          (PtMobileCtaBar — 2026-05-27). Mirrors the
+          `[data-pr-historical-nav-sentinel]` pattern used on the
+          production /resource-center/[slug] route (HistoricalNav.tsx).
+          0-height, non-sticky, in normal flow, placed IMMEDIATELY before
+          the sticky <nav> below. PtMobileCtaBar attaches an
+          IntersectionObserver to it; when this element scrolls fully
+          above viewport top (bottom <= 0) the sticky nav below has
+          pinned at top:0 → mobile Enquire-strip yields (so it doesn't
+          stack with the section nav at the top).
+          Why a sentinel rather than observing the sticky <nav> itself:
+          position:sticky elements stay intersecting both before AND
+          after pinning, so an IO at threshold:0 never fires at the
+          natural→pinned transition. A non-sticky 0-height marker fires
+          cleanly at exactly the pinning moment. */}
+      <div data-pt-section-nav-sentinel aria-hidden="true" />
+      <nav
+        aria-label="On this page"
+        className="sticky top-0 z-20 max-w-full bg-white shadow-[0px_9px_16.7px_0px_#DDD] stn-pad-x"
+      >
       <ul className="flex flex-nowrap items-center justify-between gap-4 overflow-x-auto pt-clean-noscrollbar">
         {tabs.map((t) => {
           const isActive = active === t.targetId;
@@ -121,6 +139,7 @@ export default function PtSectionNav({ tabs }: { tabs: PtNavTab[] }) {
           );
         })}
       </ul>
-    </nav>
+      </nav>
+    </>
   );
 }
