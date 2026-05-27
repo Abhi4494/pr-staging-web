@@ -1,0 +1,80 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+// In-banner CTA designed to live INSIDE an RD-page banner, beneath the
+// banner image in the right column. Visual treatment is richer than a
+// plain pill — borrows the icon + label + arrow + caption layout from
+// the reference design shared 2026-05-27:
+//
+//   ┌────────────────────────────────────┐
+//   │ [icon-tile]  LABEL TEXT       →    │
+//   └────────────────────────────────────┘
+//      Trusted by 200+ Manufacturers
+//
+// Colour tokens match the site's existing yellow Request-Sample pill
+// (`#FFB83C` / `#FF9800` / dark `#06243A` text) — used on the PCR
+// report (cost-analysis) banner and the price-trends Enquire pill — so
+// the three banner families read consistently.
+//
+// Width contract: the consumer pairs `w-full` on the wrapper with
+// `min-w-[250px]` on the parent flex-col column to align the CTA's
+// left/right edges with the banner image above. The caption inherits
+// the same wrapper width so its left edge lines up with the CTA.
+//
+// SEO note: label/caption are real text rendered as <span>/<p>, NOT
+// background images — fully indexable. Use descriptive labels
+// ("Explore Plant Setup Costs", "Get Production Cost Insights") that
+// double as semantically meaningful link anchor text.
+type Props = {
+  href: string;
+  label: string;
+  // Icon node (typically a lucide-react icon at `size={18}`). Rendered
+  // inside a darker translucent tile to the left of the label.
+  icon: React.ReactNode;
+  // Optional trust-line rendered beneath the button. Default copy
+  // ("Trusted by 200+ Manufacturers") matches the MCR/PCR banner
+  // pass 2026-05-27. Pass an empty string or `null` to omit it.
+  caption?: string | null;
+  className?: string;
+};
+
+function BannerCta({
+  href,
+  label,
+  icon,
+  caption = "Trusted by 200+ Clients",
+  className = "w-full",
+}: Props) {
+  return (
+    <div className={`flex flex-col gap-2 ${className}`}>
+      <Link
+        href={href}
+        className="group flex items-center justify-between gap-3 w-full px-3 py-2.5 rounded-xl border border-white/20 bg-gradient-to-br from-[#FFB83C] to-[#FF9800] text-[#06243A] shadow-[0_4px_14px_rgba(255,184,60,0.35)] hover:shadow-[0_6px_18px_rgba(255,184,60,0.5)] hover:from-[#FFC72C] hover:to-[#FFA21F] transition-all btn-highlighted"
+      >
+        <span className="flex items-center gap-2.5 min-w-0">
+          <span
+            className="flex items-center justify-center w-8 h-8 rounded-md bg-[#06243A]/15 shrink-0"
+            aria-hidden="true"
+          >
+            {icon}
+          </span>
+          <span className="font-bold text-sm leading-tight whitespace-normal">
+            {label}
+          </span>
+        </span>
+        <ArrowRight
+          size={18}
+          aria-hidden="true"
+          className="shrink-0 transition-transform group-hover:translate-x-0.5"
+        />
+      </Link>
+      {caption && (
+        <p className="text-[11px] leading-snug italic text-white/80 text-center">
+          {caption}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export default BannerCta;
