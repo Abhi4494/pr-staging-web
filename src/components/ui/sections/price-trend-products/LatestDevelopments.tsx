@@ -114,16 +114,17 @@ const LatestDevelopments = () => {
     // works correctly because the modal call site is at the same
     // tree depth regardless of whether it's open.
     <>
-    {/* Card box (2026-05-28 spacing pass per Figma SS3):
-          • padding-top / -bottom: 16px (`py-4`)
-          • padding-left / -right: 24px (`px-6`)
-          • outer border: kept consistent with sibling right-column cards
-            (Our Clients / testimonials use `border border-gray-4`). The
-            Figma does not specify an outer border explicitly — keeping
-            parity here avoids one-off visual deviation among the three
-            stacked white cards.
-          • rounded-xl: matches Our Clients card radius. */}
-    <div className="bg-white border border-gray-4 rounded-xl py-4 px-6">
+    {/* Card box — Figma spec (2026-05-28, container update):
+          • border-radius 16px       → `rounded-2xl`
+          • border 1px solid #EBEBF0 → arbitrary value (not a project
+                                       token yet — close to but distinct
+                                       from `--gray-4: #eaeefe`)
+          • background #FFF          → `bg-white`
+          • box-shadow 0 4px 16px 0 rgba(13,15,31,0.04) → arbitrary
+                                       value (Tailwind preset shadows
+                                       don't match this y-offset / blur)
+          • py-4 (16) / px-6 (24)    → from SS3 spacing markers */}
+    <div className="bg-white border border-[#EBEBF0] rounded-2xl shadow-[0_4px_16px_0_rgba(13,15,31,0.04)] py-4 px-6">
       {/* Card heading (Figma spec):
             Lora 20px / 500 / color #141414 = --black-1
             margin-bottom 16px (gap to first item per SS3 marker).
@@ -172,7 +173,7 @@ const LatestDevelopments = () => {
                 // `text-[10px]` arbitrary because Tailwind's preset
                 // scale jumps 12 → 11 → 10 only on opt-in extensions;
                 // simpler to hold the exact spec inline.
-                <p className="font-sans text-[10px] font-semibold uppercase text-black-2 mb-2">
+                <p className="font-sans text-xs font-semibold uppercase text-black-2 mb-2">
                   {dateLabel}
                 </p>
               ) : null}
@@ -186,7 +187,7 @@ const LatestDevelopments = () => {
                   `<Link href={...}>` or `<a href={...} target="_blank"
                   rel="noopener">`. The design's visual purple is
                   preserved either way. */}
-              <p className="font-heading text-sm font-medium text-purple-1">
+              <p className="font-heading text-base font-medium text-purple-3">
                 {heading}
               </p>
             </li>
