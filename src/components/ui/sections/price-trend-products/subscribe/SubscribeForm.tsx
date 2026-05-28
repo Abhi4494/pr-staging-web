@@ -40,8 +40,59 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
     ? `price-trend-dashboard/${url}`
     : `/resource-center/${url}`;
 
+  // Split a "Full Name" string into a first / last pair for the hidden
+  // first_name + last_name fields below.
+  //   - 0 words  → { first: "", last: "" }
+  //   - 1 word   → { first: <word>, last: "" }       (e.g. "Madonna")
+  //   - 2 words  → { first: <w0>, last: <w1> }       (e.g. "John Doe")
+  //   - 3+ words → last word goes to `last`, all preceding words join into
+  //                `first` (per user requirement: "Deep prakash pandey" →
+  //                first: "Deep prakash", last: "pandey")
+  // Whitespace is normalised (multiple/leading/trailing spaces collapsed).
+  const splitFullName = (full: string): { first: string; last: string } => {
+    const parts = (full || "").trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return { first: "", last: "" };
+    if (parts.length === 1) return { first: parts[0], last: "" };
+    const last = parts[parts.length - 1];
+    const first = parts.slice(0, -1).join(" ");
+    return { first, last };
+  };
+
   // Define the fields array dynamically for the Form component
   const fields = [
+    // 2026-05-28 — Merged the previously-separate first_name + last_name inputs
+    // into a single "Full Name" field at the user's request. The two original
+    // entries are preserved (commented out, just below) per the project's
+    // never-delete-old-code rule, in case we need to revert.
+    //
+    // Follow-up 2026-05-28 (same day): Freshworks still expects discrete
+    // first_name + last_name fields, so we keep BOTH as `showField: false`
+    // hidden fields further down. Their values are auto-derived from this
+    // visible `full_name` field via FormProviderV2's `derive` callback (see
+    // type.ts) so the user only types once but FW gets both halves at submit
+    // time. `apiField: "Name"` confirmed by the user — matches the /requestpt
+    // backend contract.
+    {
+      name: InputFields.fullName.name,
+      label: InputFields.fullName.label,
+      placeholder: InputFields.fullName.placeholder,
+      apiField: "Name",
+      type: "text",
+      value: "",
+      required: true,
+      customValidator: (value: string) =>
+        value.trim() === "" ? "Full Name is required" : null,
+      style: defaultInputStyle,
+    },
+    // Hidden Freshworks-only mirrors of the visible Full Name field above.
+    // `showField: false` does three things:
+    //   1. FormV2 hides the wrapping container via `display: none`
+    //   2. FormProviderV2.validate() skips them (no required / customValidator)
+    //   3. fieldInputV2's inner <input> becomes type="hidden" (kills browser
+    //      autofill + tab focus — defense in depth)
+    // `derive` runs on every keystroke in `full_name` and writes back the
+    // computed split, so by the time the user clicks Submit, formData
+    // already has both halves filled in for the API + Freshworks DOM scrape.
     {
       name: InputFields.firstName.name,
       label: InputFields.firstName.label,
@@ -49,10 +100,9 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       apiField: "firstName",
       type: "text",
       value: "",
-      required: true,
-      customValidator: (value: string) =>
-        value.trim() === "" ? "Full Name is required" : null,
-      style: defaultInputStyle,
+      showField: false,
+      derive: (d: Record<string, string>) =>
+        splitFullName(d[InputFields.fullName.name] || "").first,
     },
     {
       name: InputFields.lastName.name,
@@ -61,24 +111,51 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       apiField: "lastName",
       type: "text",
       value: "",
-      required: true,
-      customValidator: (value: string) =>
-        value.trim() === "" ? "Last Name is required" : null,
-      style: defaultInputStyle,
+      showField: false,
+      derive: (d: Record<string, string>) =>
+        splitFullName(d[InputFields.fullName.name] || "").last,
     },
+    // {
+    //   name: InputFields.firstName.name,
+    //   label: InputFields.firstName.label,
+    //   placeholder: InputFields.firstName.placeholder,
+    //   apiField: "firstName",
+    //   type: "text",
+    //   value: "",
+    //   required: true,
+    //   customValidator: (value: string) =>
+    //     value.trim() === "" ? "Full Name is required" : null,
+    //   style: defaultInputStyle,
+    // },
+    // {
+    //   name: InputFields.lastName.name,
+    //   label: InputFields.lastName.label,
+    //   placeholder: InputFields.lastName.placeholder,
+    //   apiField: "lastName",
+    //   type: "text",
+    //   value: "",
+    //   required: true,
+    //   customValidator: (value: string) =>
+    //     value.trim() === "" ? "Last Name is required" : null,
+    //   style: defaultInputStyle,
+    // },
     {
+      // Country is submitted to the API + Freshworks but NEVER shown to the
+      // user. Kept as `type: "country"` so CountryInputV2 still mounts and
+      // its useEffect can mirror the form context's `selectedCountryData`
+      // (driven by the phone input's flag dropdown) into formData["Country"].
+      // `showField: false` (added to the Field type 2026-05-28) hides the
+      // wrapping container via `display: none` AND auto-excludes the field
+      // from every validator — cleaner than the prior ad-hoc combo of
+      // `style.containerClass: "hidden"` + needing to remember to set
+      // `required: false` and omit any customValidator.
       name: InputFields.country.name,
       label: InputFields.country.label,
       placeholder: InputFields.country.placeholder,
       apiField: "Country",
       type: "country",
       value: "",
-      required: false,
-      style: {
-        // ...defaultInputStyle,
-        // showClearButton: false,
-        containerClass: "hidden",
-      },
+      showField: false,
     },
     {
       name: InputFields.phnNumber.name,
