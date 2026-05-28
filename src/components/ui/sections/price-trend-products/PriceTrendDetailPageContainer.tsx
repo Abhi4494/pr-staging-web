@@ -38,6 +38,13 @@ type Props = Nullable<{
   // the price-trend product payload, threaded through to PriceCarousel via
   // context. Falsy → badge does not render (see PriceCarousel.tsx).
   modifiedDate?: string;
+  // "Latest Developments" card (2026-05-28): server-fetched news list
+  // for the right-column card. Shape mirrors the API envelope's `data`
+  // array — each item has { id, heading, description, publish_date,
+  // source }. Threaded onto context so LatestDevelopments.tsx can read
+  // it without explicit prop drilling. Empty array → card does not
+  // render (gated inside the component).
+  latestNews?: Array<Record<string, string | null>>;
 }>;
 
 type PriceTrendProductDetailContext = Nullable<{
@@ -63,6 +70,12 @@ type PriceTrendProductDetailContext = Nullable<{
   // PriceCarousel (and any future consumer) can pull it without further
   // prop-drilling. See usePriceTrendProduct() consumers.
   modifiedDate?: string;
+  // Mirror of the `Props.latestNews` field (2026-05-28). Exposed on
+  // the context so the new LatestDevelopments.tsx component (rendered
+  // inside the CustomCarouselProduct subtree) can read the array
+  // without further prop-drilling, same pattern as `clientLogos` and
+  // `testimonials`. Defaults to `[]` in the provider value below.
+  latestNews?: Array<Record<string, string | null>>;
 }>;
 
 const PriceTrendProduct =
@@ -101,6 +114,12 @@ function PriceTrendDetailContainer({
   // payload as `ModifiedDate`. Threaded straight onto context so
   // PriceCarousel can read it without explicit prop wiring.
   modifiedDate,
+  // "Latest Developments" card (2026-05-28): forwarded from the
+  // server page where it was extracted from the
+  // `product/price-trend/latest-news/list` envelope. Defaults to `[]`
+  // so consumers can `latestNews.length > 0` gate without optional-
+  // chaining everywhere.
+  latestNews = [],
 }: Props) {
   return (
     <>
@@ -126,6 +145,10 @@ function PriceTrendDetailContainer({
           seoData,
           // Mirror onto context (see context-type comment above).
           modifiedDate,
+          // Mirror of latestNews onto context (2026-05-28) — picked up
+          // by the new LatestDevelopments.tsx card in the sticky right
+          // column. Same pattern as clientLogos / testimonials above.
+          latestNews,
         }}
       >
         {/*
