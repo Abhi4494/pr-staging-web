@@ -75,7 +75,20 @@ async function PaymentPage(props: PageProps) {
     ClusterId: data.ClusterId,
   };
   const pricingResponse = await fetchPostPricingDetailsV2(priceBody);
+  // OLD (latent crash, same shape as BuyProduct/page.tsx fix 2026-05-28):
+  // fetchPostPricingDetailsV2 returns `null` on any backend failure (5xx,
+  // timeout, network) — so accessing .statusCode unguarded would throw
+  // "Cannot read properties of null (reading 'statusCode')" in prod.
+  // if (
+  //   pricingResponse.statusCode !== 200 ||
+  //   pricingResponse.data === undefined
+  // ) {
+  //   notFound();
+  // }
+
+  // NEW: treat null/non-200 as a 404 (same end behavior, no crash)
   if (
+    !pricingResponse ||
     pricingResponse.statusCode !== 200 ||
     pricingResponse.data === undefined
   ) {

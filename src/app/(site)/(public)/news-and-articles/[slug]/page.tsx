@@ -76,13 +76,31 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
   ]);
 
   const article = results[0].status === "fulfilled" ? results[0].value : null;
-  const tagsResponse =
-    results[1].status === "fulfilled"
-      ? results[1].value
-      : { statusCode: 500, data: null };
 
+  // OLD (crashed in prod 2026-05-28): the `{ statusCode: 500, data: null }` fallback
+  // only fires on promise REJECTION, but fetchTagsList swallows all errors and
+  // returns `null` on failure — so tagsResponse became null and .statusCode threw
+  // "Cannot read properties of null (reading 'statusCode')" on every backend hiccup.
+  // const tagsResponse =
+  //   results[1].status === "fulfilled"
+  //     ? results[1].value
+  //     : { statusCode: 500, data: null };
+  //
+  // const isTagResponseValid =
+  //   tagsResponse.statusCode === 200 && tagsResponse.data !== undefined;
+  //
+  // const tagsList =
+  //   isTagResponseValid && isArrayValidAndNotEmpty(tagsResponse.data)
+  //     ? tagsResponse.data
+  //     : null;
+
+  // NEW: null-guard the fulfilled value too (matches the pattern used in blog/[slug]/page.tsx)
+  const tagsResponse =
+    results[1].status === "fulfilled" ? results[1].value : null;
   const isTagResponseValid =
-    tagsResponse.statusCode === 200 && tagsResponse.data !== undefined;
+    tagsResponse &&
+    tagsResponse.statusCode === 200 &&
+    tagsResponse.data !== undefined;
 
   const tagsList =
     isTagResponseValid && isArrayValidAndNotEmpty(tagsResponse.data)

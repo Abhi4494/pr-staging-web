@@ -233,7 +233,7 @@ function PR_Footer(props: Props) {
         </div>
       </div>
       <div className="footer-links-container">
-        {/* <h4 className="footer-links-header">Procurement</h4> */}
+        <p className="footer-links-header font-heading">Procurement</p>
         <div className="links-wrapper">
           {footerLinks.map(({ id, header, viewAllLink, links }, idx) => {
             const isLinksEmpty = links.length === 0;
