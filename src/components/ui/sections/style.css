@@ -909,13 +909,20 @@
   @apply px-4 md:px-[36px];
 }
 
-.price-trend-product-overview .data-container-2 h3 {
+.price-trend-product-overview .data-container-2 h2 {
+  @apply relative px-4 md:px-[36px] bg-gray-4 py-3 text-[25px] md:text-[38px] font-normal! text-purple-2 text-left;
+}
+
+.price-trend-product-overview .data-container-2 h2 strong {
+  @apply font-medium!;
+}
+/* .price-trend-product-overview .data-container-2 h3 {
   @apply relative px-4 md:px-[36px] bg-gray-4 py-3 text-[25px] md:text-[38px] font-normal! text-purple-2 text-left;
 }
 
 .price-trend-product-overview .data-container-2 h3 strong {
   @apply font-medium!;
-}
+} */
 
 /* .price-trend-product-overview .data-container-2 ul {
   @apply list-disc ml-4 mt-6 text-black-2 space-y-2;
