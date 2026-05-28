@@ -117,8 +117,17 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   const tagsResponse2 = await fetchTagsList({
     tag_for: "Blog", // Blog or News
   });
+  // OLD (same crash class as news-and-articles/[slug]/page.tsx, 2026-05-28):
+  // fetchTagsList returns `null` on any backend failure, so accessing
+  // .statusCode without a null-guard would throw on prod 5xx/timeouts.
+  // const isTagResponseValid =
+  //   tagsResponse2.statusCode === 200 && tagsResponse2.data !== undefined;
+
+  // NEW: null-guard (matches the pattern in blog/[slug]/page.tsx)
   const isTagResponseValid =
-    tagsResponse2.statusCode === 200 && tagsResponse2.data !== undefined;
+    tagsResponse2 &&
+    tagsResponse2.statusCode === 200 &&
+    tagsResponse2.data !== undefined;
 
   const tags =
     isTagResponseValid && isArrayValidAndNotEmpty(tagsResponse2.data)

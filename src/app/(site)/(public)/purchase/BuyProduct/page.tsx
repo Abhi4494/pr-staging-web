@@ -72,7 +72,20 @@ async function PaymentPage(props: PageProps) {
     price_type: "PCR",
   };
   const pricingResponse = await fetchPostPricingDetailsV2(priceBody);
+  // OLD (crashed in prod 2026-05-28, digest 2878552697):
+  // fetchPostPricingDetailsV2 returns `null` on any backend failure
+  // (5xx, timeout, network) — so accessing .statusCode unguarded threw
+  // "Cannot read properties of null (reading 'statusCode')".
+  // if (
+  //   pricingResponse.statusCode !== 200 ||
+  //   pricingResponse.data === undefined
+  // ) {
+  //   notFound();
+  // }
+
+  // NEW: treat null/non-200 as a 404 (same end behavior, no crash)
   if (
+    !pricingResponse ||
     pricingResponse.statusCode !== 200 ||
     pricingResponse.data === undefined
   ) {
