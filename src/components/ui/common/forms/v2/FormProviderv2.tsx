@@ -124,12 +124,22 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     ? apiFields
     : [...apiFields, defaultCaptchaField];
 
-  const [formData, setFormData] = useState<Record<string, string>>(
-    fields.reduce(
+  const [formData, setFormData] = useState<Record<string, string>>(() => {
+    const initial = fields.reduce(
       (acc, field) => ({ ...acc, [field.name]: field.value }),
       {} as Record<string, string>,
-    ),
-  );
+    );
+    // Run `derive` callbacks once on init so that any pre-filled source fields
+    // immediately populate their dependents (e.g. a pre-filled `full_name`
+    // would seed `first_name` / `last_name`). For the common empty-init case
+    // this is a no-op — derive("") returns "" anyway.
+    fields.forEach((field) => {
+      if (field.derive) {
+        initial[field.name] = field.derive(initial);
+      }
+    });
+    return initial;
+  });
 
   const captchaToken = generateCaptchaToken();
   const [captcha, setCaptcha] = useState<string>(captchaToken);
@@ -158,14 +168,25 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     const { name, value } = e.target;
     const fieldType = fields.find((f) => f.name === name)?.type;
     setValidationErrors((prev) => removeKey(prev, name));
-    if (fieldType === "phone") {
-      // For phone input, ensure only numeric characters are allowed
-      const validPhoneNumber = value.replace(/[^0-9]/g, ""); // Remove any non-numeric characters
-      setFormData((prev) => ({ ...prev, [name]: validPhoneNumber }));
-    } else {
-      setFormData((prev) => ({ ...prev, [name]: value }));
-    }
-    // setFormData((prev) => ({ ...prev, [name]: value }));
+    // For phone input, strip any non-numeric characters before storing.
+    const nextValue =
+      fieldType === "phone" ? value.replace(/[^0-9]/g, "") : value;
+    setFormData((prev) => {
+      const updated = { ...prev, [name]: nextValue };
+      // After the user-driven change is merged, walk every field with a
+      // `derive` callback and recompute its value from the latest formData.
+      // This keeps dependent fields (e.g. hidden first_name / last_name
+      // derived from a visible full_name) in lockstep as the user types, so
+      // they hit the API + Freshworks DOM snapshot with the right values at
+      // submit time. Derive functions must be pure / idempotent — running
+      // them on every change is by design.
+      fields.forEach((field) => {
+        if (field.derive) {
+          updated[field.name] = field.derive(updated);
+        }
+      });
+      return updated;
+    });
   };
 
   const validate = (): boolean => {
@@ -173,6 +194,16 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     const errors: Record<string, string> = {};
     // Add your validation logic (similar to the one in the parent component)
     fields.forEach((field) => {
+      // Skip validation entirely for invisible fields. Two cases:
+      // (a) `type: "hidden"` — bare hidden primitive; the user can't see it,
+      //     so error messages would be silent failures.
+      // (b) `showField: false` — field is mounted (e.g. for auto-sync side
+      //     effects) but its container is display: none; same reasoning.
+      // Any `required` / `customValidator` / `pattern` declared on these
+      // fields is treated as a no-op so authors can leave existing validator
+      // wiring in place when they hide a field via `showField: false`.
+      if (field.type === "hidden" || field.showField === false) return;
+
       const value = String(formData[field.name]);
 
       // // Check if required field is filled

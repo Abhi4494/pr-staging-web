@@ -95,12 +95,19 @@ function HistoricalPriceTrend({ ref }: Props) {
                             >
                               {data.sub_title}
                             </span>
+                            {/* SEO (2026-05-28): keep this space as its OWN text
+                                node directly inside <h3>, not trailing inside the
+                                previous span. Heading scrapers that join child
+                                textContent without separators were producing
+                                "Q4 2025Ammonia Price Trend"; a top-level space
+                                node guarantees one space in the joined string. */}
+                            {" "}
                             <span
                               className={`block font-body text-lg font-normal mt-1 ${
                                 isOpen ? "text-gray-5" : "text-black-3-1"
                               }`}
                             >
-                              {data.title}
+                              {" "}{data.title}
                             </span>
                           </h3>
                         </div>

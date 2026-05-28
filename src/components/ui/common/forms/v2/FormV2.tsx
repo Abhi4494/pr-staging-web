@@ -62,6 +62,26 @@ const FormV2: React.FC = (props: Props) => {
             }`}
           >
             {fields.map((field) => {
+              // Hidden fields (type: "hidden") skip ALL wrapper chrome —
+              // no <div>, no <label>, no clear button, no error message slot.
+              // We just emit the bare <input type="hidden" /> directly into
+              // the grid; browser default `display: none` keeps it from
+              // occupying a grid cell, so the visible layout is unaffected.
+              // Mirrors the existing one-off cf_lead_source / cf_query_type
+              // hidden inputs further down — this just routes the same idea
+              // through the framework's field abstraction so callers can
+              // declare hidden values in the `fields` array like any other.
+              if (field.type === "hidden") {
+                return (
+                  <FieldInputV2
+                    key={field.name}
+                    id={field.name}
+                    name={field.name}
+                    type="hidden"
+                    value={formData[field.name] ?? ""}
+                  />
+                );
+              }
               const {
                 containerClass,
                 inputClass,
@@ -71,11 +91,20 @@ const FormV2: React.FC = (props: Props) => {
                 placeholderClass,
                 showClearButton = true,
               } = field.style || {};
+              // `showField: false` keeps the field component mounted (so its
+              // own effects/context-syncs keep firing — e.g. CountryInputV2's
+              // useEffect that mirrors selectedCountryData into formData) but
+              // hides the wrapping container via `display: none`. Validators
+              // also skip the field (see FormProviderV2.validate). Forces the
+              // hidden class to win over any author-supplied containerClass.
+              const hideContainer = field.showField === false;
               return (
                 <div
                   key={field.name}
                   className={`${colSpan || ""} flex flex-col relative ${
-                    containerClass || "tab-sm:col-span-full"
+                    hideContainer
+                      ? "hidden"
+                      : containerClass || "tab-sm:col-span-full"
                   }`}
                 >
                   <label
@@ -117,6 +146,12 @@ const FormV2: React.FC = (props: Props) => {
                       // selected colors for neutral gray (to match country / phone dropdowns).
                       hideSelectOption={field.hideSelectOption}
                       neutralTheme={field.neutralTheme}
+                      // Pass-through for the `showField: false` pattern. The
+                      // wrapper-div hide above takes care of visual hiding;
+                      // forwarding the flag lets input components (currently
+                      // CountryInputV2) ALSO swap their inner <input> to
+                      // type="hidden" for autofill / focus safety.
+                      showField={field.showField}
                       className={` px-4 py-2 ${
                         validationErrors[field.name] ? "border-red-500" : ""
                       } ${

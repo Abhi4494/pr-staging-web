@@ -31,6 +31,9 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
       //   neutralTheme     — switches the hover/selected palette from blue to neutral gray
       hideSelectOption,
       neutralTheme,
+      // Passthrough for the `showField: false` pattern — currently honored
+      // by CountryInputV2 to swap its inner <input> to type="hidden".
+      showField,
     } = props;
     const isTextArea = type === "textarea";
     const isPhoneInput = type === "phone";
@@ -41,6 +44,16 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
     const isCaptchaV2 = type === "captchaV2";
     const isUpload = type === "upload";
     const isSingleSelectId = type === "single-select-id";
+    // `hidden` — submit-but-don't-show field type. Use for values the user
+    // shouldn't see or interact with but that must reach the API (e.g. a
+    // country code derived from the phone field, a system-set ProductId, a
+    // tracking source). Replaces the older `type: "text" + containerClass:
+    // "hidden"` hack which left a visible-text input in the DOM with autofill
+    // / validation surface. The browser default `display: none` on hidden
+    // inputs means they take no grid cell when emitted inside FormV2's
+    // grid wrapper. Caveats: do NOT pair with `required: true` or
+    // `customValidator` — validation errors on a hidden field can't be seen.
+    const isHidden = type === "hidden";
 
     // Handle the change for both input and textarea
     const handleChange = (
@@ -50,6 +63,23 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
       onChange?.(e, countryCode); // Pass the event up to the parent component
     };
 
+    if (isHidden) {
+      // Bare hidden input — no label, no ARIA error wiring (a hidden field
+      // can't show errors to the user anyway). `<input type="hidden">`
+      // never fires events, so we don't wire `onChange`; `readOnly`
+      // silences React's "controlled input without onChange" warning since
+      // the value is set programmatically (via setFormData from elsewhere)
+      // rather than by user typing.
+      return (
+        <input
+          type="hidden"
+          id={id}
+          name={name}
+          value={value ?? ""}
+          readOnly
+        />
+      );
+    }
     if (isTextArea) {
       return (
         <textarea
@@ -95,6 +125,7 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
           required={required}
           pattern={pattern}
           error={error}
+          showField={showField}
         />
       );
     }
@@ -210,7 +241,11 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
       <input
         id={name}
         name={name}
-        type={type}
+        // `showField: false` → swap inner type to "hidden" so the browser
+        // skips autofill against it and it stays out of the tab order, even
+        // if the container's `display: none` hide were ever bypassed.
+        // Matches the same defense-in-depth pattern in CountryInputV2.
+        type={showField === false ? "hidden" : type}
         value={value ?? ""}
         placeholder={placeholder}
         onChange={handleChange}

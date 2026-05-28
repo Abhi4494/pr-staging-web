@@ -386,9 +386,12 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             product name comes from the same context source the Banner
             uses, so the two surfaces always agree. Falls back to an
             empty string (no "undefined" leak) if productName is null. */}
-        <h4 style={enquireHeadingStyle}>
+        {/* <h4 style={enquireHeadingStyle}>
           Need latest {productName ?? ""} prices?
-        </h4>
+        </h4> */}
+        <h3 style={enquireHeadingStyle}>
+          Need latest {productName ?? ""} prices?
+        </h3>
 
         {/* Static description copy — matches the design handoff
             verbatim. No i18n in this codebase, so the string lives
@@ -436,9 +439,12 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           className="bg-white h-fit border rounded-xl  p-2 md:p-4 border-gray-4"
         >
           <div className="flex items-center justify-between w-full mb-4">
-            <h3 className="text-2xl md:text-3xl  font-light text-white">
+            {/* <h3 className="text-2xl md:text-3xl  font-light text-white">
               Our Clients
-            </h3>
+            </h3> */}
+            <p className="text-2xl md:text-3xl  font-light text-white font-heading">
+              Our Clients
+            </p>
             {/* Custom Pagination */}
             <div className="w-[40%] sm:w-[50%] md:w-[45%] lg:w-[50%] 2xl:w-[60%]">
               <div className="custom-pagination-new flex items-center justify-end space-x-2 bg-new-bor rounded-full" />

@@ -24,6 +24,17 @@ type Props = {
   required?: boolean;
   pattern?: string;
   error?: string;
+  /**
+   * Mirrors `Field.showField`. When `false`, the wrapping container in
+   * FormV2 already hides the component via `display: none` — but we ALSO
+   * swap the inner <input>'s type from "text" to "hidden" so browsers
+   * skip autofill against it and it stays out of the tab order, even if
+   * the container hide were ever bypassed. The picker chrome (flag,
+   * dropdown, search) still renders into the React tree so this
+   * component's useEffect can keep mirroring `selectedCountryData` into
+   * formData — the user just never sees or interacts with any of it.
+   */
+  showField?: boolean;
 };
 
 function CountryInputV2(props: Props) {
@@ -39,6 +50,7 @@ function CountryInputV2(props: Props) {
     required = false,
     pattern,
     error = "",
+    showField,
   } = props;
 
   const {
@@ -170,7 +182,11 @@ function CountryInputV2(props: Props) {
             ref={inputRef}
             id={id}
             name={name}
-            type="text"
+            // type="hidden" when the field is opted out of visibility via
+            // `showField: false` — kills browser autofill on the inner input
+            // and keeps it out of the tab order. Otherwise stays a normal
+            // text input so the picker chrome works for users who CAN see it.
+            type={showField === false ? "hidden" : "text"}
             placeholder={placeholder}
             className={`focus:outline-none ml-2 ${inputClass || ""}`}
             // value={selectedCountryData?.name}

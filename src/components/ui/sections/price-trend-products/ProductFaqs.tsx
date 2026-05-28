@@ -189,9 +189,12 @@ function ProductFaqs({
                   className="flex w-full items-center justify-between gap-4 p-4 text-left md:p-5"
                 >
                   {/* Question — Inter 18/500, -0.36px, purple-3 */}
-                  <span className="font-body text-[18px] font-medium leading-normal tracking-[-0.36px] text-purple-3">
+                  {/* <span className="font-body text-[18px] font-medium leading-normal tracking-[-0.36px] text-purple-3">
                     {faq.question}
-                  </span>
+                  </span> */}
+                  <h3 className="font-body text-[18px] font-medium leading-normal tracking-[-0.36px] text-purple-3">
+                    {faq.question}
+                  </h3>
 
                   {/* Toggle — filled purple-1 (#7847DC) circle, white +/- */}
                   <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-purple-1 text-white">
