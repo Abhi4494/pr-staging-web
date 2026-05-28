@@ -11,7 +11,30 @@ const ScheduleaDemo = ({ maxWidthClass = "max-w-6xl" }) => {
     >
       <div className="flex flex-col md:flex-row gap-6 items-stretch">
         {/* LEFT SIDE */}
-        <div className="relative w-full md:w-1/2  border-1 border-gray-4 rounded-xl overflow-hidden min-h-[300px] sm:min-h-[auto] md:min-h-[auto]">
+        {/*
+          Min-height ladder for the image card:
+          - Both children inside this `relative` parent are absolute (the
+            Next/Image with `fill`, and the content overlay at `bottom-0`).
+            That means the parent has NO in-flow children driving its height
+            — without an explicit min-h the parent collapses, the image
+            disappears (it sizes to parent), and the absolute content box
+            overflows out the top and gets clipped by `overflow-hidden`.
+          - Mobile (<sm, ~320–639px): the long descriptive paragraph wraps
+            to ~9–11 lines at narrow widths. With h2 + padding it needs
+            ~400–420px of vertical space; we add headroom for the image to
+            show above it. min-h-[520px] keeps the overlay fully contained
+            even at 320px viewport.
+          - sm (640–767px): still flex-col on this breakpoint, so we still
+            need an explicit min-h here (was previously `min-h-[auto]`,
+            which collapsed the parent to 0 and only worked accidentally
+            because the absolute content box rendered out of flow). Text
+            wraps to ~4 lines at this width → ~420px is enough.
+          - md+ (≥768px): layout switches to flex-row + items-stretch, so
+            the sibling form column drives the height. `min-h-[auto]` is
+            correct here and keeps the image card from being artificially
+            taller than the form.
+        */}
+        <div className="relative w-full md:w-1/2  border-1 border-gray-4 rounded-xl overflow-hidden min-h-[520px] sm:min-h-[420px] md:min-h-[auto]">
           <Image
             src="/complexity-reduction/demo.webp"
             alt="Schedule Demo"
