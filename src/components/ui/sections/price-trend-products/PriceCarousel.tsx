@@ -8,6 +8,11 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import ImageComp from "../../common/defaults/ImageComp";
+// "Latest Developments" card (2026-05-28): new right-column block
+// rendered between the dark Enquire CTA card and the Our Clients
+// carousel. SSR-rendered, text-only, gates on `.length > 0` for empty-
+// state — see component file header for the full CWV contract.
+import LatestDevelopments from "./LatestDevelopments";
 // `Link` (next/link) — required for the new "Enquire for the latest <product>
 // price" CTA card (2026-05-12) inserted above the "Our Clients" block in the
 // sticky right column. Uses the same pricerequest deep-link pattern as
@@ -432,6 +437,15 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           </svg>
         </Link>
       </div>
+
+      {/* "Latest Developments" card (2026-05-28) — sits BETWEEN the
+          dark Enquire CTA card above and the Our Clients block below
+          (per Figma handoff). The component reads its data straight
+          off context (`latestNews`) and returns `null` if the list is
+          empty, so placing it unconditionally here is safe — no empty
+          shell, no CLS. See LatestDevelopments.tsx header for the
+          full CWV contract. */}
+      <LatestDevelopments />
 
       {clientLogos && clientLogos.length > 0 && (
         <div

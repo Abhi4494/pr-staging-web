@@ -6,7 +6,14 @@ import {
   fetchCounterValues,
   fetchTestimonials,
 } from "@/lib/common/api";
-import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
+import {
+  fetchPostServerPriceTrendsProductDetail,
+  // "Latest Developments" card (2026-05-28): server-side fetch for the
+  // right-column news list. Lives in the same server-API module as the
+  // detail call so they share the `cache()` boundary. See api.sever.ts
+  // for the endpoint contract.
+  fetchPostServerPriceTrendsLatestNews,
+} from "@/lib/price-trends/api.sever";
 import { API_COUNTER_TYPE, UrlParams } from "@/types";
 import { containsString, seoImage, seoImageObj } from "@/utils/helpers";
 import { notFound } from "next/navigation";
@@ -108,24 +115,71 @@ const PriceTrendProducts = async ({
     notFound();
   }
 
-  const results = await Promise.allSettled([
-    getPriceTrendDetail(slug),
+  // Performance note (2026-05-28): the "Latest Developments" endpoint
+  // requires `product_id`, which is only known AFTER the product-detail
+  // call resolves. To avoid a serial waterfall (detail → news), the 3
+  // product-agnostic fetches (testimonials / client-logos / counters)
+  // are fired in parallel with the detail call as before, and the news
+  // fetch is fired the moment the detail resolves — overlapping with
+  // whatever's still in-flight. Net effect: the latest-news call adds
+  // ~zero added wall-clock latency unless every other fetch finished
+  // first, in which case the page would have been waiting on detail
+  // anyway. No CrUX regressor here.
+  const detailPromise = getPriceTrendDetail(slug);
+  const sidePromises = Promise.allSettled([
     fetchTestimonials(),
     fetchClientLogos(),
     fetchCounterValues(),
   ]);
 
-  const data = results[0].status === "fulfilled" ? results[0].value : null;
-  const testimonialResp =
-    results[1].status === "fulfilled" ? results[1].value : null;
-  const clientResp =
-    results[2].status === "fulfilled" ? results[2].value : null;
-  const counterValuesResp =
-    results[3].status === "fulfilled" ? results[3].value : null;
+  const data = await detailPromise;
 
   if (!data) {
     notFound();
   }
+
+  // Kick off latest-news fetch now that ProductID is known. Fail-soft:
+  // any error from the endpoint resolves to `null` so the page never
+  // crashes — the card simply doesn't render (see LatestDevelopments
+  // component's empty-state gate).
+  const newsPromise = fetchPostServerPriceTrendsLatestNews(
+    data.ProductID,
+    1,
+    4
+  ).catch(() => null);
+
+  const [sideResults, newsRespRaw] = await Promise.all([
+    sidePromises,
+    newsPromise,
+  ]);
+
+  const testimonialResp =
+    sideResults[0].status === "fulfilled" ? sideResults[0].value : null;
+  const clientResp =
+    sideResults[1].status === "fulfilled" ? sideResults[1].value : null;
+  const counterValuesResp =
+    sideResults[2].status === "fulfilled" ? sideResults[2].value : null;
+
+  // ORIGINAL pre-2026-05-28 fetch block (preserved per repo rule
+  // "never delete old code"). Restored by swapping back to a single
+  // 4-tuple Promise.allSettled and dropping the news fetch. The
+  // restructure above was purely additive — same 4 calls plus news,
+  // no behavior change to the existing 4.
+  //
+  //   const results = await Promise.allSettled([
+  //     getPriceTrendDetail(slug),
+  //     fetchTestimonials(),
+  //     fetchClientLogos(),
+  //     fetchCounterValues(),
+  //   ]);
+  //   const data = results[0].status === "fulfilled" ? results[0].value : null;
+  //   const testimonialResp =
+  //     results[1].status === "fulfilled" ? results[1].value : null;
+  //   const clientResp =
+  //     results[2].status === "fulfilled" ? results[2].value : null;
+  //   const counterValuesResp =
+  //     results[3].status === "fulfilled" ? results[3].value : null;
+  //   if (!data) { notFound(); }
 
   const {
     ProductID: id,
@@ -194,6 +248,25 @@ const PriceTrendProducts = async ({
       ? counterValuesResp.data
       : {};
 
+  // "Latest Developments" data (2026-05-28): defensive extraction of the
+  // `data: [...]` array from the latest-news envelope. Mirrors the same
+  // shape-check pattern used for testimonials / clientLogos /
+  // counterValues above — `statusCode === 200` + `Array.isArray(data)`.
+  // Falls through to an empty array on any failure mode (network error,
+  // non-200, malformed payload, axios error object), so the
+  // LatestDevelopments component's `.length > 0` gate cleanly hides the
+  // card without rendering an empty shell (no CLS risk from a
+  // collapsing card).
+  const latestNews: Array<Record<string, string | null>> =
+    newsRespRaw &&
+    typeof newsRespRaw !== "string" &&
+    (newsRespRaw as Record<string, unknown>)?.statusCode === 200 &&
+    Array.isArray((newsRespRaw as Record<string, unknown>)?.data)
+      ? ((newsRespRaw as Record<string, unknown>).data as Array<
+          Record<string, string | null>
+        >)
+      : [];
+
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
   const pageUrl = `${baseUrl}/resource-center/${slug}`;
@@ -261,6 +334,12 @@ const PriceTrendProducts = async ({
           testimonials={testimonials}
           clientLogos={clientLogos}
           counterValues={counterValues as API_COUNTER_TYPE}
+          // "Latest Developments" card (2026-05-28): server-fetched
+          // news array threaded through to the right-column component
+          // via context. May be `[]` for legacy products / empty
+          // endpoint results — the card gates on length > 0 so the
+          // empty case renders nothing (no empty shell, no CLS).
+          latestNews={latestNews}
         />
       </div>
     </>
