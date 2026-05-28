@@ -219,7 +219,7 @@ const HistoricalNav = () => {
         {/* FAQ accordion — sits inside the product-overview area, directly
             above the "Our Price Analysis Methodology" block. Data-driven
             from `product_faqs` (via context); self-hides when empty. */}
-        <ProductFaqs productName={productName} faqs={productFaqs} />
+        <ProductFaqs productName={productName} faqs={productFaqs} headingAs="h2" />
 
         <div ref={sectionRefs[3]}>
           <div className="relative w-full">
