@@ -814,7 +814,7 @@
 }
 
 .price-trend-analytic-description .table-container table th {
-  @apply px-4 py-2;
+  @apply px-4 py-2 font-medium;
 }
 
 .price-trend-analytic-description .table-container table tbody tr:first-child {
@@ -886,6 +886,13 @@
 }
 
 .price-trend-product-overview .data-container h3 strong {
+  @apply font-medium!;
+}
+.price-trend-product-overview .data-container h2 {
+  @apply relative bg-gray-4 px-4 md:px-[36px] py-3 text-lg md:text-4xl text-purple-2 text-left font-medium;
+}
+
+.price-trend-product-overview .data-container h2 strong {
   @apply font-medium!;
 }
 
