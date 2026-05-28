@@ -157,8 +157,28 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
   const [errorMsg, setErrorMsg] = useState("");
 
   const controllerRef = useRef<AbortController | null>(null);
+  // Ref to the search <input>. Used purely so we can programmatically focus
+  // the field on mount — the user lands on /websearch *to* search, so making
+  // them click into the box first is a wasted interaction.
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const isUserLoggedIn = useAuth();
+
+  // Autofocus the search input the moment the modal becomes visible. We do
+  // this via ref + useEffect rather than the native `autoFocus` prop because:
+  //   1) `autoFocus` is a React-only convenience and can be unreliable when
+  //      the input is mounted inside a conditionally-rendered modal/section.
+  //   2) Calling `.focus()` explicitly here lets us re-trigger focus if
+  //      `isOpen` ever flips from false → true in the future (today it is
+  //      hard-coded to `true` in WebSearchContainer, but this future-proofs
+  //      the behaviour if the modal is ever toggled).
+  // No CLS impact — focusing an already-rendered input does not change
+  // layout, only the active element / caret position.
+  useEffect(() => {
+    if (isOpen) {
+      inputRef.current?.focus();
+    }
+  }, [isOpen]);
 
   const onClose = () => {
     if (window.history.length > 1) {
@@ -358,6 +378,12 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             id="global-search"
             name="global-search"
             type="search"
+            // ref + autoFocus together: ref drives the useEffect-based focus
+            // (reliable across mounts), while `autoFocus` provides a belt-
+            // and-braces hint for the very first hydration tick so there is
+            // zero perceptible delay before the caret lands in the field.
+            ref={inputRef}
+            autoFocus
             placeholder="Search for reports, news & articles"
             className="md:pl-6 pl-2 w-full focus:outline-none"
             onChange={(e) => {
