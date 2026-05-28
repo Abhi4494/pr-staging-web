@@ -75,12 +75,12 @@ function ProductOverview({ ref }: Props) {
                 box under "Acetoin Product Detail" (the original bug). */}
             {showProductDetailBox && (
               <div className="w-full mx-auto">
-                <h5
+                <h3
                   className="text-center md:text-3xl text-2xl  font-normal text-purple-2 mb-6"
                   //   dangerouslySetInnerHTML={{ __html: h3[1] }}
                 >
                   {productName} Product Detail
-                </h5>
+                </h3>
                 <div className="rounded-2xl  md:p-10 p-6  bg-[rgba(255,255,255,0.5)]">
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
                     {showHsCode && (
@@ -164,9 +164,9 @@ function ProductOverview({ ref }: Props) {
               <div className={`space-y-6 ${showProductDetailBox ? "pt-8 mt-4" : ""}`}>
                 {showRegions && (
                   <>
-                    <h5 className="md:text-3xl text-2xl font-medium text-purple-1  mb-8">
+                    <h3 className="md:text-3xl text-2xl font-medium text-purple-1  mb-8">
                       Regional Coverage
-                    </h5>
+                    </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                       {(regions as Record<string, string>[]).map(
                         (region, index) => {
@@ -176,9 +176,9 @@ function ProductOverview({ ref }: Props) {
                               key={index}
                               className="bg-white-50  rounded-lg  hover:shadow-lg transition-shadow duration-300"
                             >
-                              <h3 className="text-xl rounded-t-lg  text-center bg-purple-2 text-white p-2 font-medium mb-2">
+                              <h4 className="text-xl rounded-t-lg  text-center bg-purple-2 text-white p-2 font-medium mb-2">
                                 {key}
-                              </h3>
+                              </h4>
                               <div className="list-disc py-2 px-4 leading-[1.8] text-black-1 space-y-1">
                                 {value}
                               </div>
