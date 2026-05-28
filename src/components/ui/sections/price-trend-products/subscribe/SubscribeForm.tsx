@@ -6,8 +6,15 @@ import { FormProviderV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import FormV2 from "@/components/ui/common/forms/v2/FormV2";
 import { usePriceTrendSubscribe } from "./SubscribeContainer";
 import Link from "next/link";
+import Image from "next/image";
 import { containsString } from "@/utils/helpers";
 import { InputFields } from "@/data/Inputs";
+// Icons for the right-side "What you'll unlock" feature bullets. Picked to
+// align with what a price-trend subscription actually delivers (charts,
+// regional/grade coverage, daily updates, analyst access) — kept distinct
+// from the more generic company-benefits cards in SubscribeBenefits.tsx so
+// the two sections don't visually echo each other.
+import { LineChart, Globe2, BellRing, Headphones } from "lucide-react";
 
 type Props = {
   className?: string;
@@ -66,10 +73,11 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       apiField: "Country",
       type: "country",
       value: "",
-      required: true,
+      required: false,
       style: {
-        ...defaultInputStyle,
-        showClearButton: false,
+        // ...defaultInputStyle,
+        // showClearButton: false,
+        containerClass: "hidden",
       },
     },
     {
@@ -107,16 +115,16 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       required: true,
       style: defaultInputStyle,
     },
-    {
-      name: InputFields.designation.name,
-      label: InputFields.designation.label,
-      placeholder: InputFields.designation.placeholder,
-      apiField: "JobTitle",
-      type: "text",
-      value: "",
-      required: true,
-      style: defaultInputStyle,
-    },
+    // {
+    //   name: InputFields.designation.name,
+    //   label: InputFields.designation.label,
+    //   placeholder: InputFields.designation.placeholder,
+    //   apiField: "JobTitle",
+    //   type: "text",
+    //   value: "",
+    //   required: true,
+    //   style: defaultInputStyle,
+    // },
     {
       name: InputFields.message.name,
       label: InputFields.message.label,
@@ -124,7 +132,7 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       apiField: "Message",
       type: "textarea",
       value: "",
-      required: true,
+      required: false,
       style: {
         ...defaultInputStyle,
         containerClass: "col-span-full",
@@ -145,7 +153,7 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       style: {
         ...defaultInputStyle,
         inputClass: `border-0`,
-        containerClass: "tab-md:col-span-full",
+        containerClass: "col-span-full",
       },
     },
   ];
@@ -184,30 +192,117 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
             </Link>
           </p>
         </div>
-        <div className="p-4 md:p-6 bg-white border border-gray-4 rounded-xl">
-          <FormProviderV2
-            fields={fields}
-            additionalData={{
-              formId: "price-trend-product-form",
-              fw: true,
-              queryType: "Price Trend Product",
-              hiddenField: true,
-              resourceName: productName || "",
-              resourceCategory: "Price Trend Product",
-            }}
-            buttonText="Send Message"
-            apiEndpoint="/api/submit" // Update with your actual API endpoint
-            onSubmit={handleFormSubmit}
-            isCountryDataNeeded={true} // Indicate that this field is a phone input
-            style={{
-              gridCols: 2, // Single column for mobile, can be changed dynamically
-              gap: 4, // Gap between fields
-              SubmitbuttonClass:
-                "w-full bg-purple-3 text-white py-3 rounded hover:bg-purple-43 transition",
-            }}
-          >
-            <FormV2 />
-          </FormProviderV2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 items-stretch">
+          <div className="p-4 md:p-6 bg-white border border-gray-4 rounded-xl">
+            <FormProviderV2
+              fields={fields}
+              additionalData={{
+                formId: "price-trend-product-form",
+                fw: true,
+                queryType: "Price Trend Product",
+                hiddenField: true,
+                resourceName: productName || "",
+                resourceCategory: "Price Trend Product",
+              }}
+              buttonText="Send Message"
+              apiEndpoint="/api/submit" // Update with your actual API endpoint
+              onSubmit={handleFormSubmit}
+              isCountryDataNeeded={true} // Indicate that this field is a phone input
+              style={{
+                gridCols: 2, // Single column for mobile, can be changed dynamically
+                gap: 4, // Gap between fields
+                SubmitbuttonClass:
+                  "w-full bg-purple-3 text-white py-3 rounded hover:bg-purple-43 transition",
+              }}
+            >
+              <FormV2 />
+            </FormProviderV2>
+          </div>
+
+          {/*
+            Right-hand "What you'll unlock" panel.
+            - Filled the empty right grid column on lg+ — the form is shorter
+              than what felt right at full-width on big screens, so the user
+              switched to grid-cols-2 and asked for a contextual visual.
+            - Hidden below lg: on mobile/tablet the form already stacks full
+              width and the generic SubscribeBenefits cards below carry the
+              value-prop weight; we don't want to push the form below the fold.
+            - h-full + items-stretch on the parent grid keeps this card the
+              same height as the form card, so they read as a balanced pair.
+            - Icon-tile gradient matches SubscribeBenefits.tsx (270deg
+              #902EFB → #4578FF) for visual continuity across the page.
+            - Image is the existing /price-trends/dashbaord.webp (note the
+              typo in filename — pre-existing in /public, do NOT rename here),
+              which is the same dashboard preview already used elsewhere on
+              the price-trends route, so the user sees what they're signing
+              up for.
+          */}
+          <aside className="hidden lg:flex flex-col gap-6 p-6 bg-white border border-gray-4 rounded-xl h-full">
+            {/* Heading + intro: lead with the product name (capitalised) so the
+                panel reads as bespoke per-commodity, not boilerplate. */}
+            {/* <div>
+              <h3 className="text-2xl font-semibold text-black mb-2">
+                Track <span className="capitalize">{productName}</span> prices
+                with confidence
+              </h3>
+              <p className="text-black-2">
+                Submit the form to unlock real-time price intelligence built
+                for procurement, sourcing and category teams.
+              </p>
+            </div> */}
+
+            {/* Dashboard preview image. Sized large enough to anchor the panel
+                visually on big screens; object-contain keeps the full chart
+                visible without cropping. Width/height are intrinsic ratios —
+                Next/Image will downscale responsively via the parent width. */}
+            <div className="relative overflow-hidden rounded-lg bg-gray-1 border border-gray-4">
+              <Image
+                src="/price-trend-products/dashboard2.webp"
+                alt={`${productName} price trend dashboard preview`}
+                width={900}
+                height={500}
+                className="w-full h-auto object-contain"
+              />
+            </div>
+
+            {/* Feature bullets — kept tight (4 items) and price-trend specific
+                (charts / coverage / updates / analyst access) so we don't
+                overlap with the generic benefit cards rendered just below in
+                SubscribeBenefits.tsx. */}
+            <ul className="space-y-4">
+              {[
+                {
+                  Icon: LineChart,
+                  label: "Real-time & historical price charts",
+                },
+                {
+                  Icon: Globe2,
+                  label: "Region, grade & currency-level coverage",
+                },
+                {
+                  Icon: BellRing,
+                  label: "Daily updates with forecast trendlines",
+                },
+                {
+                  Icon: Headphones,
+                  label: "Direct support from procurement analysts",
+                },
+              ].map(({ Icon, label }, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span
+                    className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-lg"
+                    style={{
+                      background:
+                        "linear-gradient(270deg, #902EFB 0%, #4578FF 100%)",
+                    }}
+                  >
+                    <Icon color="white" size={18} />
+                  </span>
+                  <span className="pt-1.5 text-black-2">{label}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
