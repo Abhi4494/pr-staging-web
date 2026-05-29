@@ -72,12 +72,11 @@ function SubscribeForm({ className }: Props) {
     //      autofill + tab focus — defense in depth)
     // The `derive` callback runs on every keystroke in `full_name` and writes
     // back the computed split, so by submit time formData already has both
-    // halves filled in for the API + Freshworks DOM scrape.
+    // halves filled in for the Freshworks DOM scrape.
     {
       name: InputFields.firstName.name,
       label: InputFields.firstName.label,
       placeholder: InputFields.firstName.placeholder,
-      apiField: "firstName",
       type: "text",
       value: "",
       showField: false,
@@ -88,7 +87,6 @@ function SubscribeForm({ className }: Props) {
       name: InputFields.lastName.name,
       label: InputFields.lastName.label,
       placeholder: InputFields.lastName.placeholder,
-      apiField: "lastName",
       type: "text",
       value: "",
       showField: false,

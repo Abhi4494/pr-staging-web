@@ -89,12 +89,11 @@ function RequestSample({ className }: Props) {
     //      autofill + tab focus — defense in depth)
     // The `derive` callback runs on every keystroke in `full_name` and writes
     // back the computed split, so by submit time formData already has both
-    // halves filled in for the API + Freshworks DOM scrape.
+    // halves filled in for the Freshworks DOM scrape.
     {
       name: firstName.name,
       label: firstName.label,
       placeholder: firstName.placeholder,
-      apiField: "firstName",
       type: "text",
       value: "",
       showField: false,
@@ -105,7 +104,6 @@ function RequestSample({ className }: Props) {
       name: lastName.name,
       label: lastName.label,
       placeholder: lastName.placeholder,
-      apiField: "lastName",
       type: "text",
       value: "",
       showField: false,

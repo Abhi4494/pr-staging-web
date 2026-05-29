@@ -63,11 +63,10 @@ function PriceTrenForm() {
     //      autofill + tab focus — defense in depth)
     // The `derive` callback runs on every keystroke in `full_name` and writes
     // back the computed split, so by submit time formData already has both
-    // halves filled in for the API + Freshworks DOM scrape.
+    // halves filled in for the Freshworks DOM scrape.
     {
       name: InputFields.firstName.name,
       label: InputFields.firstName.label,
-      apiField: "firstName",
       type: "text",
       placeholder: InputFields.firstName.placeholder,
       value: "",
@@ -78,7 +77,6 @@ function PriceTrenForm() {
     {
       name: InputFields.lastName.name,
       label: InputFields.lastName.label,
-      apiField: "lastName",
       type: "text",
       placeholder: InputFields.lastName.placeholder,
       value: "",

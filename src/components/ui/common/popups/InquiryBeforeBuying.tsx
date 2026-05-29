@@ -289,7 +289,10 @@ function InquiryBeforeBuying(props: Props) {
       setSubmitting(true);
 
       const body = {
-        ...removeKey(formData, "captcha"),
+        ...removeKey(
+          removeKey(removeKey(formData, "captcha"), "firstName"),
+          "lastName",
+        ),
         MobileNumber: `${effectiveCountryCode} ${formData.MobileNumber}`,
       };
       const apiBody =
