@@ -8,7 +8,9 @@ import {
   removeKey,
 } from "@/utils/helpers";
 import {
-  IdCard,
+  // IdCard, // 2026-05-29 — unused since the JobTitle JSX was commented out
+  // sitewide. Kept here as a one-line comment per the never-delete-old-code
+  // rule so a JobTitle revert is just an uncomment + JSX uncomment.
   Mail,
   MessageSquare,
   Send,
@@ -47,12 +49,38 @@ function RequestCustomisation(props: Props) {
     onFormDataChange,
   } = props;
 
+  // Split a "Full Name" string into a first / last pair for the hidden
+  // first_name + last_name fields below.
+  //   - 0 words  → { first: "", last: "" }
+  //   - 1 word   → { first: <word>, last: "" }       (e.g. "Madonna")
+  //   - 2 words  → { first: <w0>, last: <w1> }       (e.g. "John Doe")
+  //   - 3+ words → last word goes to `last`, all preceding words join into
+  //                `first` (per user requirement: "Deep prakash pandey" →
+  //                first: "Deep prakash", last: "pandey")
+  // Whitespace is normalised (multiple/leading/trailing spaces collapsed).
+  // Mirrored from price-trend-products/subscribe/SubscribeForm.tsx (the
+  // 2026-05-28 reference for the Full Name merge across all forms).
+  const splitFullName = (full: string): { first: string; last: string } => {
+    const parts = (full || "").trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return { first: "", last: "" };
+    if (parts.length === 1) return { first: parts[0], last: "" };
+    const last = parts[parts.length - 1];
+    const first = parts.slice(0, -1).join(" ");
+    return { first, last };
+  };
+
   // ========================================
   // OPTIMIZATION: Memoized initialFormData
   // Prevents object recreation on every render
   // ========================================
+  // 2026-05-29 — Added `fullName` (the new visible field) alongside the
+  // legacy `firstName` + `lastName` (now derived + hidden) per the sitewide
+  // Full Name merge. JobTitle stays in state for now (the Designation drop
+  // commented out the JSX but leaves the formData key intact — it just
+  // never gets populated, so the backend receives "" if it reads it).
   const initialFormData = useMemo(
     () => ({
+      fullName: "",
       firstName: "",
       lastName: "",
       Email: "",
@@ -93,6 +121,20 @@ function RequestCustomisation(props: Props) {
     setCaptcha(captchaToken);
   }, []);
 
+  // 2026-05-29 — Country is hidden sitewide but still submitted to the
+  // backend. The CommonCountryInput JSX below is wrapped in display:none,
+  // so its onChange (which would otherwise populate formData.Country) is
+  // never fired by the user. Mirror selectedCountryData (driven by the
+  // phone input's flag dropdown) into formData.Country so the backend
+  // still receives a country at submit time — same trick FormProviderV2
+  // uses for its showField:false country entries.
+  useEffect(() => {
+    const countryName = selectedCountryData?.name || "";
+    if (countryName && formData.Country !== countryName) {
+      setFormData((prev) => ({ ...prev, Country: countryName }));
+    }
+  }, [selectedCountryData, formData.Country]);
+
   React.useEffect(() => {
     // setChallenge(captcha);
     if (captcha) {
@@ -121,13 +163,13 @@ function RequestCustomisation(props: Props) {
     // Perform validation logic here
     const errors: Record<string, string> = {};
 
-    // Name validation
-    if (!formData.firstName.trim()) {
-      errors.firstName = "First name is required.";
-    }
-    // Name validation
-    if (!formData.lastName.trim()) {
-      errors.lastName = "Last name is required.";
+    // 2026-05-29 — Validate the new visible Full Name field (replaces the
+    // pre-2026-05-29 separate firstName + lastName checks, which were:
+    //   if (!formData.firstName.trim()) errors.firstName = "First name is required.";
+    //   if (!formData.lastName.trim())  errors.lastName  = "Last name is required.";
+    // Preserved as comments per the never-delete-old-code rule.).
+    if (!formData.fullName.trim()) {
+      errors.fullName = "Full name is required.";
     }
 
     // Email validation
@@ -148,20 +190,24 @@ function RequestCustomisation(props: Props) {
       errors.CompanyName = "Company name is required.";
     }
 
-    //Country Name
-    if (!formData.Country.trim()) {
-      errors.Country = "Country name is required.";
-    }
-
-    //Job Title
-    if (!formData.JobTitle.trim()) {
-      errors.JobTitle = "Job Title is required.";
-    }
-
-    // Request validation
-    if (!formData.SpecificRequest.trim()) {
-      errors.SpecificRequest = "Please enter your question or request.";
-    }
+    // 2026-05-29 — Country / JobTitle / SpecificRequest are no longer
+    // user-validated. Country is hidden + auto-derived from the phone flag
+    // dropdown (see Country-mirror useEffect above), JobTitle was dropped
+    // sitewide, and SpecificRequest (the message textarea) is now optional.
+    // Original checks preserved as comments per the never-delete-old-code
+    // rule:
+    //   //Country Name
+    //   if (!formData.Country.trim()) {
+    //     errors.Country = "Country name is required.";
+    //   }
+    //   //Job Title
+    //   if (!formData.JobTitle.trim()) {
+    //     errors.JobTitle = "Job Title is required.";
+    //   }
+    //   // Request validation
+    //   if (!formData.SpecificRequest.trim()) {
+    //     errors.SpecificRequest = "Please enter your question or request.";
+    //   }
 
     setValidationErrors(errors);
     return Object.keys(errors).length === 0;
@@ -174,7 +220,24 @@ function RequestCustomisation(props: Props) {
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const key = e.target.dataset?.field || e.target.name;
-      setFormData((prev) => ({ ...prev, [key]: e.target.value }));
+      const value = e.target.value;
+      // 2026-05-29 — When the user types in the merged "Full Name" field,
+      // also derive firstName + lastName and write them back in the same
+      // setState so the hidden FW mirrors below stay in sync (the form is
+      // Freshworks-scraped at submit time — `data-fw-form="true"` is on
+      // the <form> element below, plus the cf_* hidden inputs near the
+      // bottom of the JSX).
+      if (key === "fullName") {
+        const { first, last } = splitFullName(value);
+        setFormData((prev) => ({
+          ...prev,
+          fullName: value,
+          firstName: first,
+          lastName: last,
+        }));
+        return;
+      }
+      setFormData((prev) => ({ ...prev, [key]: value }));
     },
     [],
   );
@@ -293,6 +356,59 @@ function RequestCustomisation(props: Props) {
           className="w-full grid md:grid-cols-2 gap-7"
           onSubmit={handleSubmit}
         >
+          {/* 2026-05-29 — Sitewide port of the SubscribeForm "merge first+last
+              into a single Full Name" change (originally landed 2026-05-28).
+              Visible input is the Full Name; the two hidden mirrors just
+              below feed Freshworks at submit time with discrete first_name /
+              last_name halves, auto-derived from Full Name keystrokes in
+              handleChange via splitFullName(). Original firstName + lastName
+              divs preserved (commented out further down) per the
+              never-delete-old-code rule, in case we need to revert. */}
+          <div className="relative fullName">
+            <label
+              htmlFor="fullName"
+              className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            >
+              <UserRound className="text-purple-1" size={16} />
+              {InputFields.fullName.label}
+            </label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              required
+              placeholder={InputFields.fullName.placeholder}
+              className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+              value={formData.fullName}
+              onChange={handleChange}
+            />
+            {validationErrors.fullName && (
+              <span className="absolute left-0 top-full text-red-500 text-xs">
+                {validationErrors.fullName}
+              </span>
+            )}
+          </div>
+          {/* Hidden Freshworks-only mirrors of the Full Name field. Rendered
+              as native type="hidden" inputs so FW's DOM scrape at submit
+              time still picks them up under their original `firstName` /
+              `lastName` names. Values stay in sync via handleChange's
+              splitFullName derivation. readOnly silences React's
+              uncontrolled-input warning since there's no onChange. */}
+          <input
+            type="hidden"
+            name="firstName"
+            value={formData.firstName}
+            readOnly
+          />
+          <input
+            type="hidden"
+            name="lastName"
+            value={formData.lastName}
+            readOnly
+          />
+          {/* Original visible firstName + lastName divs (pre-2026-05-29).
+              Preserved per the never-delete-old-code rule so a revert is a
+              copy-paste away.
           <div className="relative firstName">
             <label
               htmlFor="firstName"
@@ -341,42 +457,15 @@ function RequestCustomisation(props: Props) {
               </span>
             )}
           </div>
-          <CommonCountryInput
-            name="Country"
-            value={formData.Country}
-            onChange={handleChange}
-            validationError={validationErrors.Country}
-            required={true}
-            allCountryData={allCountryData}
-            selectedCountryCode={selectedCountryCode}
-            setSelectedCountryCode={setSelectedCountryCode}
-            selectedCountryData={selectedCountryData}
-            setSelectedCountryData={setSelectedCountryData}
-            countryInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus-within:border-gray-2 focus-within:ring-1 focus-within:ring-gray-1 outline-none transition placeholder:text-sm"
-            countryInputClassName="focus:outline-none ml-2"
-            labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
-          />
-          <CommonPhoneInput
-            type="text"
-            id="mobile"
-            name="MobileNumber"
-            required={true}
-            placeholder={InputFields.phnNumber.placeholder}
-            searchInputClassName="w-full pl-2 p-1 border border-gray-300 rounded-md"
-            phoneInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
-            phoneInputClassName="focus:outline-none ml-2"
-            value={formData.MobileNumber}
-            onChange={handleChange}
-            validationError={validationErrors.MobileNumber}
-            containerClassName=""
-            labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
-            allCountryData={allCountryData}
-            selectedCountryCode={selectedCountryCode}
-            setSelectedCountryCode={setSelectedCountryCode}
-            selectedCountryData={selectedCountryData}
-            setSelectedCountryData={setSelectedCountryData}
-            showSelectedCountryFlag={false}
-          />
+          */}
+          {/* 2026-05-29 — Sitewide visible-field-order standardization:
+              sequence is fullName → businessEmail → phnNumber → companyName
+              → message → captcha. Email moved UP (was after the phone input
+              pre-2026-05-29) so it pairs with Full Name in row 1; phone +
+              company pair in row 2. CommonCountryInput was at the top of
+              this block pre-2026-05-29 — now hidden (display:none) and
+              moved further down. JobTitle commented out per the sitewide
+              Designation drop. */}
           <div className="relative email">
             <label
               htmlFor="email"
@@ -403,6 +492,27 @@ function RequestCustomisation(props: Props) {
               </span>
             )}
           </div>
+          <CommonPhoneInput
+            type="text"
+            id="mobile"
+            name="MobileNumber"
+            required={true}
+            placeholder={InputFields.phnNumber.placeholder}
+            searchInputClassName="w-full pl-2 p-1 border border-gray-300 rounded-md"
+            phoneInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+            phoneInputClassName="focus:outline-none ml-2"
+            value={formData.MobileNumber}
+            onChange={handleChange}
+            validationError={validationErrors.MobileNumber}
+            containerClassName=""
+            labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            allCountryData={allCountryData}
+            selectedCountryCode={selectedCountryCode}
+            setSelectedCountryCode={setSelectedCountryCode}
+            selectedCountryData={selectedCountryData}
+            setSelectedCountryData={setSelectedCountryData}
+            showSelectedCountryFlag={false}
+          />
           <div className="relative company">
             <label
               htmlFor="company"
@@ -428,6 +538,36 @@ function RequestCustomisation(props: Props) {
               </span>
             )}
           </div>
+          {/* Country: hidden 2026-05-29 (matches sitewide change).
+              CommonCountryInput stays MOUNTED inside this display:none
+              wrapper so its props/effects still wire up — but the user can
+              no longer see it. formData.Country is populated separately
+              from selectedCountryData via the Country-mirror useEffect
+              near the top of this component (driven by the phone-input
+              flag dropdown). Wrapper is `display: none` (not Tailwind's
+              `hidden`) so it takes ZERO grid space — the visible items
+              before/after it pair up cleanly. */}
+          <div style={{ display: "none" }}>
+            <CommonCountryInput
+              name="Country"
+              value={formData.Country}
+              onChange={handleChange}
+              validationError={validationErrors.Country}
+              required={false}
+              allCountryData={allCountryData}
+              selectedCountryCode={selectedCountryCode}
+              setSelectedCountryCode={setSelectedCountryCode}
+              selectedCountryData={selectedCountryData}
+              setSelectedCountryData={setSelectedCountryData}
+              countryInputContainerClassName="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus-within:border-gray-2 focus-within:ring-1 focus-within:ring-gray-1 outline-none transition placeholder:text-sm"
+              countryInputClassName="focus:outline-none ml-2"
+              labelClassName="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
+            />
+          </div>
+          {/* 2026-05-29 — Dropped Designation/JobTitle field sitewide
+              (mirrors the SubscribeForm reference). Original visible div
+              preserved (commented) below per the never-delete-old-code
+              rule.
           <div className="relative job-title">
             <label
               htmlFor="JobTitle"
@@ -452,6 +592,7 @@ function RequestCustomisation(props: Props) {
               </span>
             )}
           </div>
+          */}
           <div className="relative col-span-full">
             <label
               htmlFor="request"
@@ -460,12 +601,15 @@ function RequestCustomisation(props: Props) {
               <MessageSquare className="text-purple-1" size={16} />
               {InputFields.message.label}
             </label>
+            {/* 2026-05-29 — Message textarea is optional sitewide. The
+                `required` attribute (used to be on the line just below the
+                rows={3}) was removed; the validate() call for
+                formData.SpecificRequest above was also commented out. */}
             <textarea
               id="request"
               name={InputFields.message.name}
               data-field="SpecificRequest"
               rows={3}
-              required
               placeholder={InputFields.message.placeholder}
               className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
               value={formData.SpecificRequest}
