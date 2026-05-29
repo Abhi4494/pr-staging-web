@@ -49,13 +49,25 @@ function RequestCustomisation(props: Props) {
     onFormDataChange,
   } = props;
 
-  // 2026-05-29 (follow-up to the same-day Full Name merge ship): the
-  // pre-existing `splitFullName` helper here is GONE — Freshworks now reads
-  // a single hidden `cf_name` input (see the JSX further down) instead of
-  // two hidden firstName + lastName halves, so no per-half split is needed
-  // here OR in handleChange. The helper is preserved as a canonical
-  // reference at dummy/snippets/splitFullName.ts (gitignored, local-only)
-  // in case a future change needs it back.
+  // Split a "Full Name" string into a first / last pair for the hidden
+  // first_name + last_name fields below.
+  //   - 0 words  → { first: "", last: "" }
+  //   - 1 word   → { first: <word>, last: "" }       (e.g. "Madonna")
+  //   - 2 words  → { first: <w0>, last: <w1> }       (e.g. "John Doe")
+  //   - 3+ words → last word goes to `last`, all preceding words join into
+  //                `first` (per user requirement: "Deep prakash pandey" →
+  //                first: "Deep prakash", last: "pandey")
+  // Whitespace is normalised (multiple/leading/trailing spaces collapsed).
+  // Mirrored from price-trend-products/subscribe/SubscribeForm.tsx (the
+  // 2026-05-28 reference for the Full Name merge across all forms).
+  const splitFullName = (full: string): { first: string; last: string } => {
+    const parts = (full || "").trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return { first: "", last: "" };
+    if (parts.length === 1) return { first: parts[0], last: "" };
+    const last = parts[parts.length - 1];
+    const first = parts.slice(0, -1).join(" ");
+    return { first, last };
+  };
 
   // ========================================
   // OPTIMIZATION: Memoized initialFormData
@@ -208,25 +220,24 @@ function RequestCustomisation(props: Props) {
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const key = e.target.dataset?.field || e.target.name;
-      setFormData((prev) => ({ ...prev, [key]: e.target.value }));
-      // 2026-05-29 (cf_name follow-up) — Pre-existing branch that fanned a
-      // typed Full Name into firstName + lastName via splitFullName() is
-      // REMOVED — Freshworks now reads a single hidden `cf_name` field
-      // (its value mirrors formData.fullName directly via the JSX
-      // `value={formData.fullName}`), so no fan-out / derive is needed at
-      // keystroke time anymore. Original branch preserved below per the
-      // never-delete-old-code rule.
-      //
-      // if (key === "fullName") {
-      //   const { first, last } = splitFullName(e.target.value);
-      //   setFormData((prev) => ({
-      //     ...prev,
-      //     fullName: e.target.value,
-      //     firstName: first,
-      //     lastName: last,
-      //   }));
-      //   return;
-      // }
+      const value = e.target.value;
+      // 2026-05-29 — When the user types in the merged "Full Name" field,
+      // also derive firstName + lastName and write them back in the same
+      // setState so the hidden FW mirrors below stay in sync (the form is
+      // Freshworks-scraped at submit time — `data-fw-form="true"` is on
+      // the <form> element below, plus the cf_* hidden inputs near the
+      // bottom of the JSX).
+      if (key === "fullName") {
+        const { first, last } = splitFullName(value);
+        setFormData((prev) => ({
+          ...prev,
+          fullName: value,
+          firstName: first,
+          lastName: last,
+        }));
+        return;
+      }
+      setFormData((prev) => ({ ...prev, [key]: value }));
     },
     [],
   );
@@ -377,27 +388,12 @@ function RequestCustomisation(props: Props) {
               </span>
             )}
           </div>
-          {/* 2026-05-29 (cf_name follow-up) — Single hidden `cf_name` mirror
-              of the Full Name field. Freshworks DOM-scrapes by `name`
-              attribute at submit time, and the form is FW-integrated via
-              the `data-fw-form="true"` attribute on the <form> element
-              above (plus the cf_lead_source / cf_query_type hidden inputs
-              near the bottom of the JSX). The value mirrors formData.fullName
-              directly — no split, no per-half fan-out. `readOnly` silences
-              React's uncontrolled-input warning since there's no onChange.
-
-              The pre-2026-05-29 two-mirror pattern (one each for firstName +
-              lastName, values derived in handleChange via splitFullName())
-              is preserved as the commented block below per the
-              never-delete-old-code rule; the splitFullName helper itself
-              lives at dummy/snippets/splitFullName.ts. */}
-          <input
-            type="hidden"
-            name="cf_name"
-            value={formData.fullName}
-            readOnly
-          />
-          {/*
+          {/* Hidden Freshworks-only mirrors of the Full Name field. Rendered
+              as native type="hidden" inputs so FW's DOM scrape at submit
+              time still picks them up under their original `firstName` /
+              `lastName` names. Values stay in sync via handleChange's
+              splitFullName derivation. readOnly silences React's
+              uncontrolled-input warning since there's no onChange. */}
           <input
             type="hidden"
             name="firstName"
@@ -410,7 +406,6 @@ function RequestCustomisation(props: Props) {
             value={formData.lastName}
             readOnly
           />
-          */}
           {/* Original visible firstName + lastName divs (pre-2026-05-29).
               Preserved per the never-delete-old-code rule so a revert is a
               copy-paste away.
