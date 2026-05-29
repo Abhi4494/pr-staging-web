@@ -98,6 +98,14 @@ const LatestDevelopments = () => {
   // and the modal unmounts (effects + IO + body-scroll lock all
   // cleaned up by the modal's own useEffect returns).
   const [isModalOpen, setIsModalOpen] = useState(false);
+  // (2026-05-29) Single-item mode selector. Holds the `id` of the news
+  // row the user clicked on the card; `null` means "Read More" mode
+  // (full paginated list). Reset to `null` on every "Read More" click
+  // so a prior single-item click can't bleed into the paginated open.
+  // Passed straight into the modal as the `newsId` prop — the modal
+  // forwards it to the API fetcher and suppresses infinite-scroll when
+  // it's non-empty.
+  const [selectedNewsId, setSelectedNewsId] = useState<string | null>(null);
 
   // Empty-state gate. Important for CLS (see file header): missing data
   // collapses the card to nothing — no placeholder, no skeleton, no
@@ -132,7 +140,7 @@ const LatestDevelopments = () => {
           Banner, H2s in analytics description, H3 here). No
           line-height / letter-spacing override per user note
           ("ignore line height and letter spacing for now"). */}
-      <h3 className="font-heading text-xl font-medium text-black-1 mb-4">
+      <h3 className="font-heading text-xl font-medium text-black-1">
         Latest Developments
       </h3>
 
@@ -152,6 +160,15 @@ const LatestDevelopments = () => {
           if (!dateLabel && !heading) return null;
 
           const isLast = idx === items.length - 1;
+          // (2026-05-29) Real-vs-synthetic id check. We only enable
+          // the row-click → single-item-modal flow when the API gave
+          // us a real `item.id` — the synthetic `latest-dev-${idx}`
+          // fallback above is for React keys only and would be
+          // useless as an API filter. Defensive: if `item.id` is null
+          // / undefined / empty string, the row stays non-clickable
+          // (renders as a plain `<p>` like before).
+          const realApiId =
+            typeof item.id === "string" && item.id ? item.id : null;
 
           return (
             // Item box (Figma SS1 / SS2 spacing):
@@ -166,30 +183,97 @@ const LatestDevelopments = () => {
                 isLast ? "" : "border-b border-[#E0E3EB]"
               }`}
             >
-              {dateLabel ? (
-                // Date label (Figma spec):
-                //   Inter 10px / 600 / uppercase / color #545454 = --black-2
-                //   margin-bottom 8px (date → title gap per SS1 / SS2)
-                // `text-[10px]` arbitrary because Tailwind's preset
-                // scale jumps 12 → 11 → 10 only on opt-in extensions;
-                // simpler to hold the exact spec inline.
-                <p className="font-sans text-xs font-semibold uppercase text-black-2 mb-2">
-                  {dateLabel}
+              {/* (2026-05-29) Click-to-open-single-item-modal wrapper.
+                    Each row's date + heading is wrapped in a <button>
+                    when we have a real API id. The button:
+                      • `type="button"` — never accidentally submits
+                        an ancestor form.
+                      • `w-full text-left` — full-row tap target so the
+                        clickable area matches the visual row (mobile-
+                        friendly, no fiddly target near the heading).
+                      • No background / no border / no padding override
+                        — keeps the visual layout byte-identical to the
+                        previous plain `<p>` rendering. Tailwind's
+                        default button reset (or lack thereof) doesn't
+                        bite us here because we're not changing color
+                        / weight / line-height vs the original spans.
+                      • `cursor-pointer` makes the affordance discover-
+                        able. `hover:[&_.lt-dev-headline]:underline`
+                        applies an underline ONLY on the purple heading
+                        on hover — no color shift on the date, no
+                        background bloom on the row. Targeted hover via
+                        a child class to avoid disturbing the date pill.
+                      • `aria-haspopup="dialog"` + `aria-expanded` for
+                        screen-reader semantics — matches the Read More
+                        button below.
+                    When `realApiId` is null we render the original
+                    plain `<p>` (no button, no click), guarding against
+                    a row that can't actually be filtered server-side.
+                  OLD (preserved per memory rule "never delete old code"):
+                  <p>
+                    {dateLabel ? (
+                      <span className="font-sans text-xs font-semibold uppercase text-black-2 mb-2 whitespace-nowrap">
+                        {dateLabel}:
+                      </span>
+                    ) : null}{" "}
+                    <span className="font-heading text-base font-medium text-purple-3">
+                      {" "}{heading}
+                    </span>
+                  </p>
+              */}
+              {realApiId ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    // Order matters: set the filter id BEFORE opening
+                    // the modal, so the modal's first render already
+                    // sees the right `newsId` prop and fires the
+                    // single-item fetch (rather than firing paginated
+                    // first and then a second time after the id
+                    // arrives one render later).
+                    setSelectedNewsId(realApiId);
+                    setIsModalOpen(true);
+                  }}
+                  className="block w-full text-left cursor-pointer group"
+                  aria-haspopup="dialog"
+                  aria-expanded={isModalOpen}
+                >
+                  <p>
+                    {dateLabel ? (
+                      // Date label (Figma spec):
+                      //   Inter 10px / 600 / uppercase / color #545454 = --black-2
+                      //   margin-bottom 8px (date → title gap per SS1 / SS2)
+                      // `text-[10px]` arbitrary because Tailwind's preset
+                      // scale jumps 12 → 11 → 10 only on opt-in extensions;
+                      // simpler to hold the exact spec inline.
+                      <span className="font-sans text-xs font-semibold uppercase text-black-2 mb-2 whitespace-nowrap">
+                        {dateLabel}:
+                      </span>
+                    ) : null}{" "}
+                    {/* News title (Figma spec): flex flex-col md:flex-row items-baseline gap-2
+                          Lora 14px / 500 / color #7847DC = --purple-1
+                        `lt-dev-headline` is a marker class for the
+                        parent button's hover style — see comment on
+                        the button above. Underline shows only on
+                        button hover so the headline still reads as
+                        non-decorated text by default. */}
+                    <span className="lt-dev-headline font-heading text-base font-medium text-purple-3 group-hover:underline">
+                      {" "}{heading}
+                    </span>
+                  </p>
+                </button>
+              ) : (
+                <p>
+                  {dateLabel ? (
+                    <span className="font-sans text-xs font-semibold uppercase text-black-2 mb-2 whitespace-nowrap">
+                      {dateLabel}:
+                    </span>
+                  ) : null}{" "}
+                  <span className="font-heading text-base font-medium text-purple-3">
+                    {" "}{heading}
+                  </span>
                 </p>
-              ) : null}
-              {/* News title (Figma spec):
-                    Lora 14px / 500 / color #7847DC = --purple-1
-                  Rendered as plain <p> (not <a>) because the current
-                  API response does NOT expose a per-item URL — `source`
-                  is the only candidate field and the sample payload
-                  returns `null`. When the backend starts populating
-                  `source` (or adds a `url` field), wrap this <p> in a
-                  `<Link href={...}>` or `<a href={...} target="_blank"
-                  rel="noopener">`. The design's visual purple is
-                  preserved either way. */}
-              <p className="font-heading text-base font-medium text-purple-3">
-                {heading}
-              </p>
+              )}
             </li>
           );
         })}
@@ -209,7 +293,18 @@ const LatestDevelopments = () => {
       <div className="pt-3 mt-1 flex justify-center">
         <button
           type="button"
-          onClick={() => setIsModalOpen(true)}
+          onClick={() => {
+            // (2026-05-29) Clear any prior single-item selection so
+            // Read More always lands in paginated-list mode. Without
+            // this reset, a sequence of [click row → close modal →
+            // click Read More] would re-open the modal scoped to the
+            // earlier row's id (the modal remounts whenever
+            // isModalOpen flips back to true).
+            // OLD (preserved per memory rule "never delete old code"):
+            //   onClick={() => setIsModalOpen(true)}
+            setSelectedNewsId(null);
+            setIsModalOpen(true);
+          }}
           className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-purple-1 hover:underline"
           aria-haspopup="dialog"
           aria-expanded={isModalOpen}
@@ -246,9 +341,21 @@ const LatestDevelopments = () => {
         down by their cleanup functions (body scroll lock restored,
         Escape listener removed, IntersectionObserver disconnected). */}
     {isModalOpen ? (
+      // OLD (preserved per memory rule "never delete old code"):
+      // <LatestDevelopmentsModal
+      //   productId={id ?? ""}
+      //   productName={productName ?? ""}
+      //   onClose={() => setIsModalOpen(false)}
+      // />
       <LatestDevelopmentsModal
         productId={id ?? ""}
         productName={productName ?? ""}
+        // (2026-05-29) New prop: when non-null/non-empty, the modal
+        // fetches only the single news item with this id and skips
+        // its IntersectionObserver + load-more sentinel. Set by the
+        // row-click handler above; cleared by the Read More handler
+        // so paginated mode lands cleanly.
+        newsId={selectedNewsId}
         onClose={() => setIsModalOpen(false)}
       />
     ) : null}

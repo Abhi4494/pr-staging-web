@@ -78,6 +78,13 @@ type LatestDevelopmentItem = {
 type Props = {
   productId: number | string;
   productName: string;
+  // (2026-05-29) Optional single-item filter. When non-null and non-
+  // empty, the modal fetches ONLY the news item whose `id` matches
+  // (via the new `news_id` body param on the list endpoint) and
+  // suppresses the infinite-scroll sentinel + IO entirely. When null
+  // / empty / omitted, the existing paginated flow runs unchanged.
+  // Source: clicked from a news row on the LatestDevelopments card.
+  newsId?: string | null;
   onClose: () => void;
 };
 
@@ -101,8 +108,22 @@ const PAGE_LIMIT = 10;
 const LatestDevelopmentsModal = ({
   productId,
   productName,
+  // (2026-05-29) Single-item-mode filter — see Props comment.
+  newsId,
   onClose,
 }: Props) => {
+  // (2026-05-29) Derived single-item flag. Normalizes the prop into a
+  // boolean once at the top so every downstream branch reads the same
+  // value: an empty string and a null both count as "paginated mode".
+  // Used to:
+  //   • short-circuit the IntersectionObserver effect (no sentinel
+  //     mounted, no observer attached)
+  //   • cap totalPages at 1 after the first fetch (defense in depth —
+  //     the backend already returns totalPages = 1 in this mode, but
+  //     enforcing it client-side prevents any UI regression if that
+  //     contract ever drifts)
+  //   • pass `newsId` straight into the fetcher
+  const isSingleItemMode = typeof newsId === "string" && newsId.length > 0;
   // ───────────────────────────────────────────────────────────────────
   // State
   // ───────────────────────────────────────────────────────────────────
@@ -132,6 +153,25 @@ const LatestDevelopmentsModal = ({
   // an array `data` payload. Otherwise toggles `errored` so the UI can
   // surface a retry hint. Always clears `isLoading` in `finally`.
   // ───────────────────────────────────────────────────────────────────
+  // OLD (preserved per memory rule "never delete old code"):
+  //   const loadPage = useCallback(
+  //     async (nextPage: number) => {
+  //       if (isLoading) return;
+  //       setIsLoading(true);
+  //       setErrored(false);
+  //       try {
+  //         const resp = await fetchPostPriceTrendsLatestNews(
+  //           productId,
+  //           nextPage,
+  //           PAGE_LIMIT
+  //         );
+  //         ... (same body; only the fetcher call gained a `newsId` arg
+  //         and the totalPages clamp gained the single-item-mode guard) ...
+  //       } catch { setErrored(true); }
+  //       finally { setIsLoading(false); }
+  //     },
+  //     [productId, isLoading]
+  //   );
   const loadPage = useCallback(
     async (nextPage: number) => {
       if (isLoading) return;
@@ -141,7 +181,12 @@ const LatestDevelopmentsModal = ({
         const resp = await fetchPostPriceTrendsLatestNews(
           productId,
           nextPage,
-          PAGE_LIMIT
+          PAGE_LIMIT,
+          // (2026-05-29) Forward the single-item filter. The fetcher
+          // sends `news_id` as an empty string when this is null /
+          // undefined / "", so paginated mode is byte-identical to
+          // the previous request shape from the backend's POV.
+          newsId
         );
         if (
           resp &&
@@ -167,7 +212,17 @@ const LatestDevelopmentsModal = ({
                 ]
           );
           setPage(nextPage);
-          setTotalPages(Number.isFinite(tp) && tp > 0 ? tp : 1);
+          // (2026-05-29) Single-item mode forces totalPages = 1 so the
+          // IO effect below short-circuits even if the backend ever
+          // ships a wrong totalPages in this response shape (defense
+          // in depth — see `isSingleItemMode` comment at top).
+          setTotalPages(
+            isSingleItemMode
+              ? 1
+              : Number.isFinite(tp) && tp > 0
+                ? tp
+                : 1
+          );
         } else {
           setErrored(true);
         }
@@ -177,7 +232,7 @@ const LatestDevelopmentsModal = ({
         setIsLoading(false);
       }
     },
-    [productId, isLoading]
+    [productId, isLoading, newsId, isSingleItemMode]
   );
 
   // ───────────────────────────────────────────────────────────────────
@@ -229,6 +284,11 @@ const LatestDevelopmentsModal = ({
   // re-attaches the observer whenever the sentinel comes/goes.
   // ───────────────────────────────────────────────────────────────────
   useEffect(() => {
+    // (2026-05-29) Single-item mode short-circuit. No sentinel is
+    // rendered below in this mode, but cheap to bail here too — keeps
+    // the effect logic obvious and prevents an IO from spinning up
+    // for nothing if anything in the JSX gating ever changes.
+    if (isSingleItemMode) return;
     const root = scrollRef.current;
     const sentinel = sentinelRef.current;
     if (!root || !sentinel) return;
@@ -254,7 +314,7 @@ const LatestDevelopmentsModal = ({
     );
     io.observe(sentinel);
     return () => io.disconnect();
-  }, [page, totalPages, isLoading, loadPage]);
+  }, [page, totalPages, isLoading, loadPage, isSingleItemMode]);
 
   // ───────────────────────────────────────────────────────────────────
   // Backdrop click handler — closes only when the user clicks the
