@@ -3,7 +3,18 @@ import { OBJECT, Option } from "@/types";
 export type Field = {
   name: string;
   label: string;
-  apiField: string;
+  /**
+   * Backend API body key for this field's value at submit time.
+   *
+   * Made optional 2026-05-29 to support DOM-only fields that exist purely
+   * for an external scrape (e.g. Freshworks reading the `cf_name` hidden
+   * input from the form DOM) but should NOT reach the backend API. Fields
+   * without an `apiField` are excluded from the body in FormProviderV2's
+   * apiBody reduce — see the matching `if (!field.apiField) return acc;`
+   * guard there. For every "normal" field this stays a required-in-practice
+   * string; the optional marker only opens the door for FW-mirror entries.
+   */
+  apiField?: string;
   type: string;
   captcha?: string;
   dropdown?: Option[];

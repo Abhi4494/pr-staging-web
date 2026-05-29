@@ -23,5 +23,5 @@
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "tailwind.config.ts", "src/components/ui/header/hamburger_menu/index.tsx"],
-  "exclude": ["node_modules", "dummy"]
+  "exclude": ["node_modules", "dummy", "src/components/ui/common/forms/v1.depreciated"]
 }
