@@ -272,6 +272,16 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
       // Skip captcha field
       if (field.type === "captcha") return acc;
 
+      // 2026-05-29 — Skip fields without an `apiField`. These are
+      // DOM-only fields that exist purely so an external scrape (e.g.
+      // Freshworks reading the `cf_name` hidden input) can pick them up,
+      // but they should NOT reach the backend API body. Without this guard
+      // an apiField-less entry would write to `body["undefined"]` (the
+      // string), polluting the request. See the cf_name field on the
+      // SubscribeForm / PriceTrendForm / RequestSample forms for the
+      // first consumer of this pattern.
+      if (!field.apiField) return acc;
+
       if (field.countryCodeRequired && field.type === "phone") {
         return {
           ...acc,

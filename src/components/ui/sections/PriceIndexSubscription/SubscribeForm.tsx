@@ -21,25 +21,12 @@ const defaultInputStyle = {
 };
 
 function SubscribeForm({ className }: Props) {
-  // Split a "Full Name" string into a first / last pair for the hidden
-  // first_name + last_name fields below.
-  //   - 0 words  → { first: "", last: "" }
-  //   - 1 word   → { first: <word>, last: "" }       (e.g. "Madonna")
-  //   - 2 words  → { first: <w0>, last: <w1> }       (e.g. "John Doe")
-  //   - 3+ words → last word goes to `last`, all preceding words join into
-  //                `first` (per user requirement: "Deep prakash pandey" →
-  //                first: "Deep prakash", last: "pandey")
-  // Whitespace is normalised (multiple/leading/trailing spaces collapsed).
-  // Mirrored from price-trend-products/subscribe/SubscribeForm.tsx (the
-  // 2026-05-28 reference for the Full Name merge across all forms).
-  const splitFullName = (full: string): { first: string; last: string } => {
-    const parts = (full || "").trim().split(/\s+/).filter(Boolean);
-    if (parts.length === 0) return { first: "", last: "" };
-    if (parts.length === 1) return { first: parts[0], last: "" };
-    const last = parts[parts.length - 1];
-    const first = parts.slice(0, -1).join(" ");
-    return { first, last };
-  };
+  // 2026-05-29 (follow-up to the same-day Full Name merge ship): the
+  // pre-existing `splitFullName` helper here is GONE — Freshworks now reads
+  // a single hidden `cf_name` input (see below) instead of two hidden
+  // firstName + lastName halves, so no per-half split is needed. The helper
+  // is preserved as a canonical reference at dummy/snippets/splitFullName.ts
+  // (gitignored, local-only) in case a future change needs it back.
 
   // Define the fields array dynamically for the Form component
   const fields = [
@@ -64,37 +51,60 @@ function SubscribeForm({ className }: Props) {
         value.trim() === "" ? "Full Name is required" : null,
       style: defaultInputStyle,
     },
-    // Hidden Freshworks-only mirrors of the visible Full Name field above.
+    // 2026-05-29 (follow-up) — Single hidden `cf_name` mirror of the visible
+    // Full Name field above. Freshworks DOM-scrapes this field by `name`
+    // attribute at submit time (the form is FW-integrated via
+    // `additionalData.fw:true`); the value just mirrors the user's typed
+    // Full Name verbatim — no firstName/lastName split anymore.
+    //
     // `showField: false` does three things:
     //   1. FormV2 hides the wrapping container via `display: none`
-    //   2. FormProviderV2.validate() skips them (no required / customValidator)
+    //   2. FormProviderV2.validate() skips it (no required / customValidator)
     //   3. fieldInputV2's inner <input> becomes type="hidden" (kills browser
     //      autofill + tab focus — defense in depth)
-    // The `derive` callback runs on every keystroke in `full_name` and writes
-    // back the computed split, so by submit time formData already has both
-    // halves filled in for the API + Freshworks DOM scrape.
+    //
+    // `apiField` is intentionally omitted so this field is excluded from the
+    // /requestpt API body (the FormProviderV2 apiBody reduce has a matching
+    // `if (!field.apiField) return acc;` guard added 2026-05-29). The visible
+    // Full Name field above carries the name to the backend under `Name`.
+    //
+    // The pre-2026-05-29 firstName + lastName hidden mirrors that used to
+    // sit here (with `derive` callbacks calling splitFullName()) are
+    // preserved as the commented block below per the never-delete-old-code
+    // rule; the splitFullName helper itself lives at dummy/snippets/
+    // splitFullName.ts.
     {
-      name: InputFields.firstName.name,
-      label: InputFields.firstName.label,
-      placeholder: InputFields.firstName.placeholder,
-      apiField: "firstName",
+      name: "cf_name",
+      label: "cf_name",
+      placeholder: "",
       type: "text",
       value: "",
       showField: false,
       derive: (d: Record<string, string>) =>
-        splitFullName(d[InputFields.fullName.name] || "").first,
+        d[InputFields.fullName.name] || "",
     },
-    {
-      name: InputFields.lastName.name,
-      label: InputFields.lastName.label,
-      placeholder: InputFields.lastName.placeholder,
-      apiField: "lastName",
-      type: "text",
-      value: "",
-      showField: false,
-      derive: (d: Record<string, string>) =>
-        splitFullName(d[InputFields.fullName.name] || "").last,
-    },
+    // {
+    //   name: InputFields.firstName.name,
+    //   label: InputFields.firstName.label,
+    //   placeholder: InputFields.firstName.placeholder,
+    //   apiField: "firstName",
+    //   type: "text",
+    //   value: "",
+    //   showField: false,
+    //   derive: (d: Record<string, string>) =>
+    //     splitFullName(d[InputFields.fullName.name] || "").first,
+    // },
+    // {
+    //   name: InputFields.lastName.name,
+    //   label: InputFields.lastName.label,
+    //   placeholder: InputFields.lastName.placeholder,
+    //   apiField: "lastName",
+    //   type: "text",
+    //   value: "",
+    //   showField: false,
+    //   derive: (d: Record<string, string>) =>
+    //     splitFullName(d[InputFields.fullName.name] || "").last,
+    // },
     // Original visible firstName + lastName entries (pre-2026-05-29).
     // Preserved per the never-delete-old-code rule so a revert is a
     // copy-paste away.

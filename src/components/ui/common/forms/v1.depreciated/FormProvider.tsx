@@ -135,6 +135,13 @@ export const FormProvider: React.FC<FormProviderProps> = ({
     }
 
     const apiBody = fields.reduce((acc, field) => {
+      // 2026-05-29 — Skip fields without an `apiField`. Matches the same
+      // guard added to FormProviderV2 on the same date — required after
+      // making `Field.apiField` optional in src/components/ui/common/forms/
+      // type.ts to support DOM-only fields (cf_name FW mirrors etc.).
+      // This file is in v1.depreciated/ and not in active use, but tsc
+      // still type-checks it.
+      if (!field.apiField) return acc;
       if (field.countryCodeRequired && field.type === "phone") {
         return {
           ...acc,

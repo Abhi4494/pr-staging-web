@@ -35,6 +35,23 @@ function RequestSample({ className }: Props) {
         value.trim() === "" ? "Full Name is required" : null,
       style: defaultInputStyle,
     },
+    // 2026-05-29 — Hidden `cf_name` mirror of the visible Full Name field
+    // above. Added for sitewide consistency with the other 8 forms in the
+    // cf_name follow-up ship — this particular form has NO Freshworks
+    // integration (`additionalData.fw:true` is absent below, the <form>
+    // has no `data-fw-form="true"` attribute), so the mirror is dormant
+    // here; if FW ever gets wired up on this route it'll already be
+    // populated. `apiField` omitted so it stays out of the /requestmrr
+    // API body (matched by the `if (!field.apiField) return acc;` guard
+    // in FormProviderV2 added 2026-05-29).
+    {
+      name: "cf_name",
+      label: "cf_name",
+      type: "text",
+      value: "",
+      showField: false,
+      derive: (d: Record<string, string>) => d["fullName"] || "",
+    },
     {
       name: "email",
       label: "Business E-mail",
