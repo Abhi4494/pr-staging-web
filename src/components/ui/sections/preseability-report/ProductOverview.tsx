@@ -119,7 +119,7 @@ function ProductOverview({
                     {productName} Production Cost Reports
                   </p>
                 </div> */}
-                <div className="stn-pad-x pr-[0px] text-black-2">
+                <div className="stn-pad-x text-black-2" style={{paddingRight: "0px"}}>
                   {/* <p className="leading-8">
                     The report provides a detailed analysis essential for
                     establishing a 1,1-Difluoroethane manufacturing plant. It
