@@ -67,34 +67,61 @@ function RequestSample({ className }: Props) {
       required: true,
       style: defaultInputStyle,
     },
+    // Country: submitted to the API but NEVER shown. Migrated 2026-05-29
+    // from a previously-VISIBLE col-span-1 entry to the cleaner
+    // `showField: false` flag (cf. the Field type addition on 2026-05-28).
+    // CountryInputV2 still mounts so its useEffect can mirror the form
+    // context's `selectedCountryData` (driven by the phone input's flag
+    // dropdown) into formData["Country"]. Note: this form does not have
+    // Freshworks integration (`fw: true` is absent on additionalData), so
+    // no hidden first_name / last_name `derive` mirrors are needed here —
+    // the /requestmrr backend already accepts the merged `Name` field
+    // directly. Old visible entry preserved (commented) below.
     {
       name: "country",
       label: "Country",
       apiField: "Country",
       type: "country",
       value: "",
-      required: true,
-      style: {
-        ...defaultInputStyle,
-        showClearButton: false,
-      },
+      showField: false,
     },
-    {
-      name: "JobTitle",
-      label: "Job Title",
-      apiField: "JobTitle",
-      type: "text",
-      value: "",
-      required: true,
-      style: defaultInputStyle,
-    },
+    // {
+    //   name: "country",
+    //   label: "Country",
+    //   apiField: "Country",
+    //   type: "country",
+    //   value: "",
+    //   required: true,
+    //   style: {
+    //     ...defaultInputStyle,
+    //     showClearButton: false,
+    //   },
+    // },
+    // 2026-05-29 — Dropped Designation/JobTitle field sitewide (mirrors the
+    // SubscribeForm reference). Original visible entry preserved (commented)
+    // below per the never-delete-old-code rule.
+    // {
+    //   name: "JobTitle",
+    //   label: "Job Title",
+    //   apiField: "JobTitle",
+    //   type: "text",
+    //   value: "",
+    //   required: true,
+    //   style: defaultInputStyle,
+    // },
     {
       name: "request",
       label: "Any Specific Request",
+      // Note: apiField on this form is "SpecificRequest" (not the standard
+      // "Message") — backend contract for /requestmrr. The field IS the
+      // same logical message/comments textarea though, so the 2026-05-29
+      // sitewide "message is optional" toggle still applies.
       apiField: "SpecificRequest",
       type: "textarea",
       value: "",
-      required: true,
+      // 2026-05-29 — Message/comments textarea is optional sitewide
+      // (was: required: true).
+      required: false,
       style: {
         ...defaultInputStyle,
         containerClass: "col-span-full",
