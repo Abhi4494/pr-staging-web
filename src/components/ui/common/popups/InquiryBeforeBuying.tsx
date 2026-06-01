@@ -288,11 +288,39 @@ function InquiryBeforeBuying(props: Props) {
 
       setSubmitting(true);
 
+      // 2026-06-01 — Submit-time guarantee that Country is populated. The
+      // Country-mirror useEffect above derives formData.Country from
+      // selectedCountryData (the phone-input flag dropdown), but when the
+      // geo-IP default is auto-selected intl-tel-input never fires
+      // `countrychange`, so selectedCountryData can still be null and
+      // formData.Country empty at submit. Fall back to the country whose dial
+      // code matches the selected phone code so Freshworks + the backend
+      // always receive a Country.
+      const resolvedCountry =
+        formData.Country ||
+        selectedCountryData?.name ||
+        allCountryData.find((c) => c.dialCodePlus === effectiveCountryCode)
+          ?.name ||
+        "";
+
+      // 2026-06-01 — Map the visible Full Name onto the `Name` API field the
+      // /requestmrr (and the other quick-form) endpoints expect — the same
+      // key the 8 FormProviderv2 forms send via `apiField: "Name"`. The
+      // 2026-05-29 full-name merge (f935f481) stripped firstName + lastName
+      // from this body (they're now Freshworks-only mirrors) but never added
+      // a replacement name key, so the backend received neither `Name` nor
+      // first/last and rejected every popup submit ("Some error occurred...").
+      // `fullName` is the local state key only — drop it from the body too.
       const body = {
         ...removeKey(
-          removeKey(removeKey(formData, "captcha"), "firstName"),
-          "lastName",
+          removeKey(
+            removeKey(removeKey(formData, "captcha"), "firstName"),
+            "lastName",
+          ),
+          "fullName",
         ),
+        Name: formData.fullName,
+        Country: resolvedCountry,
         MobileNumber: `${effectiveCountryCode} ${formData.MobileNumber}`,
       };
       const apiBody =
@@ -339,6 +367,8 @@ function InquiryBeforeBuying(props: Props) {
       validate,
       initialFormData,
       selectedCountryData?.dialCodePlus,
+      selectedCountryData?.name,
+      allCountryData,
       router,
     ],
   );
