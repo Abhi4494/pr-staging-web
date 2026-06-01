@@ -26,6 +26,10 @@ import { notFound } from "next/navigation";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+// FAQPage JSON-LD (2026-06-01) — built from the same `report_faqs` array the
+// visible <ProductFaqs/> accordion uses (see resource-center for the pattern).
+import { generateFaqSchema } from "@/lib/seo-data/faqSchema";
+import type { API_ProductFaqs } from "@/interfaces";
 import { generateReportSchema } from "@/lib/seo-data/reportSchema";
 import { generateProductSchema } from "@/lib/seo-data/productSchema";
 // Author Module JSON-LD (2026-04-25):
@@ -352,6 +356,12 @@ export default async function MCRReportDetailLayout({
     ...(firstPrice && firstPrice !== "Infinity" ? { price: firstPrice } : {}),
   });
 
+  // FAQPage — same `report_faqs` data the visible <ProductFaqs/> renders; null
+  // when the report has no FAQs, so it's spread into the @graph conditionally.
+  const faqSchema = generateFaqSchema(
+    reportFaqs as API_ProductFaqs[] | null | undefined
+  );
+
   return (
     <>
       <JsonLdHead
@@ -369,6 +379,8 @@ export default async function MCRReportDetailLayout({
             reportSchema,
             productSchema,
             ...authorPersonSchemas,
+            // FAQPage — omitted entirely when the report has no FAQs.
+            ...(faqSchema ? [faqSchema] : []),
           ],
         }}
       />

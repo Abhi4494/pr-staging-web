@@ -8,6 +8,10 @@ import { notFound } from "next/navigation";
 import React, { cache } from "react";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+// FAQPage JSON-LD (2026-06-01) — built from the same `product_faqs` array the
+// visible <ProductFaqs/> accordion uses (see resource-center for the pattern).
+import { generateFaqSchema } from "@/lib/seo-data/faqSchema";
+import type { API_ProductFaqs } from "@/interfaces";
 import { generatePCRReportSchema } from "@/lib/seo-data/pcrReportSchema";
 import { generatePCRProductSchema } from "@/lib/seo-data/pcrProductSchema";
 
@@ -149,12 +153,24 @@ export default async function Layout({
     ...(firstPrice && firstPrice !== "Infinity" ? { price: firstPrice } : {}),
   });
 
+  // FAQPage — same `product_faqs` data the visible <ProductFaqs/> renders; null
+  // when the product has no FAQs, so it's spread into the @graph conditionally.
+  const faqSchema = generateFaqSchema(
+    typedResp.productFaqs as API_ProductFaqs[] | null | undefined
+  );
+
   return (
     <>
       <JsonLdHead
         data={{
           "@context": "https://schema.org",
-          "@graph": [breadcrumbSchema, reportSchema, productSchema],
+          "@graph": [
+            breadcrumbSchema,
+            reportSchema,
+            productSchema,
+            // FAQPage — omitted entirely when the product has no FAQs.
+            ...(faqSchema ? [faqSchema] : []),
+          ],
         }}
       />
       <LayoutPropsProvider

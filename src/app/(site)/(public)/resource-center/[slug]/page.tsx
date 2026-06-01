@@ -24,6 +24,12 @@ import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 // import { generatePriceTrendProductSchema } from "@/lib/seo-data/priceTrendProductSchema";
 import { generatePriceTrendArticleSchema } from "@/lib/seo-data/priceTrendArticleSchema";
 import { generatePriceTrendDatasetSchema } from "@/lib/seo-data/priceTrendDatasetSchema";
+// FAQPage JSON-LD (2026-06-01) — built from the same `product_faqs` array the
+// visible <ProductFaqs/> accordion renders, so the schema matches on-page
+// content (Google requirement). See generateFaqSchema for the HTML-strip +
+// empty-guard rationale.
+import { generateFaqSchema } from "@/lib/seo-data/faqSchema";
+import { API_ProductFaqs } from "@/interfaces";
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
@@ -315,6 +321,14 @@ const PriceTrendProducts = async ({
     variableMeasured: `${productName} Price (USD/MT)`,
   });
 
+  // FAQPage node — built from the same `product_faqs` data the visible
+  // <ProductFaqs/> accordion renders. Returns null when the product has no
+  // valid FAQs, so it's spread into the @graph conditionally (never an empty
+  // FAQPage, which Google flags).
+  const faqSchema = generateFaqSchema(
+    productFaqs as API_ProductFaqs[] | null | undefined
+  );
+
   return (
     <>
       <JsonLdHead
@@ -325,6 +339,8 @@ const PriceTrendProducts = async ({
             // productSchema,
             articleSchema,
             datasetSchema,
+            // FAQPage — omitted entirely when the product has no FAQs.
+            ...(faqSchema ? [faqSchema] : []),
           ],
         }}
       />

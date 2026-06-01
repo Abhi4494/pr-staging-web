@@ -49,6 +49,9 @@ import AuthorsSection from "@/components/ui/common/AuthorsSection";
 // (empty until backend fills it → component renders null, no shell/CLS).
 import ProductFaqs from "@/components/ui/sections/price-trend-products/ProductFaqs";
 import { API_ProductFaqs } from "@/interfaces";
+// FAQPage JSON-LD (2026-06-01) — built from the same `report_faqs` array the
+// visible <ProductFaqs/> accordion uses (see resource-center for the pattern).
+import { generateFaqSchema } from "@/lib/seo-data/faqSchema";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -242,6 +245,12 @@ export default async function Layout({
       .CategoryName as string,
   });
 
+  // FAQPage — same `report_faqs` data the visible <ProductFaqs/> renders; null
+  // when the report has no FAQs, so it's spread into the @graph conditionally.
+  const faqSchema = generateFaqSchema(
+    reportDetail.reportFaqs as API_ProductFaqs[] | null | undefined
+  );
+
   return (
     <>
       <JsonLdHead
@@ -259,6 +268,8 @@ export default async function Layout({
             reportSchema,
             productSchema,
             ...authorPersonSchemas,
+            // FAQPage — omitted entirely when the report has no FAQs.
+            ...(faqSchema ? [faqSchema] : []),
           ],
         }}
       />
@@ -323,7 +334,7 @@ export default async function Layout({
         <PricingDetails
           reportId={reportDetail.id as string}
           pricingDetails={pricingDetails}
-          className={"bg-white mb-0 py-[50px] md:mx-[-20px] lg:mx-none "}
+          className={"bg-white mb-0 py-[50px]"} //md:mx-[-20px]
         />
         <ReportUseCases className="mb-0 xl:pb-[80px]" />
         <OrderReport />

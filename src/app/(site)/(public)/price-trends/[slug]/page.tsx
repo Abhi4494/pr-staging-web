@@ -36,6 +36,10 @@ import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generatePriceTrendArticleSchema } from "@/lib/seo-data/priceTrendArticleSchema";
 import { generatePriceTrendDatasetSchema } from "@/lib/seo-data/priceTrendDatasetSchema";
+// FAQPage JSON-LD (2026-06-01) — built from the same `product_faqs` array the
+// visible <ProductFaqs/> accordion uses (see resource-center for the pattern).
+import { generateFaqSchema } from "@/lib/seo-data/faqSchema";
+import type { API_ProductFaqs } from "@/interfaces";
 
 // ISR — same family cadence as the homepage/RD pages. A cached HTML document
 // is what keeps TTFB (and therefore LCP) fast for this indexed page.
@@ -223,12 +227,24 @@ const PriceTrendsCleanRoute = async ({
     variableMeasured: `${productName} Price (USD/MT)`,
   });
 
+  // FAQPage — same `product_faqs` data the visible <ProductFaqs/> renders; null
+  // when the product has no FAQs, so it's spread into the @graph conditionally.
+  const faqSchema = generateFaqSchema(
+    detail.product_faqs as API_ProductFaqs[] | null | undefined
+  );
+
   return (
     <>
       <JsonLdHead
         data={{
           "@context": "https://schema.org",
-          "@graph": [breadcrumbSchema, articleSchema, datasetSchema],
+          "@graph": [
+            breadcrumbSchema,
+            articleSchema,
+            datasetSchema,
+            // FAQPage — omitted entirely when the product has no FAQs.
+            ...(faqSchema ? [faqSchema] : []),
+          ],
         }}
       />
       <PriceTrendCleanPage data={data} />
