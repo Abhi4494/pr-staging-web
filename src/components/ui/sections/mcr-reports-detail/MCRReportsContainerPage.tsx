@@ -50,6 +50,13 @@ import type { Author } from "@/lib/author/api";
 // so the user gets one consistent CTA regardless of viewport.
 import BannerCta from "../../common/BannerCta";
 import { Factory } from "lucide-react";
+// "Latest Developments" card (2026-06-01): the same right-column news card
+// shipped on /resource-center/[slug], ported here per user ask. Backend news
+// endpoint for MCR reports doesn't exist yet, so this dummy-sourced wrapper
+// renders static first-page items at first paint (no fetch-on-mount → no CLS)
+// directly ABOVE the pricing card. See LatestDevelopmentsRD.tsx for the
+// dummy/CWV contract.
+import LatestDevelopmentsRD from "../../common/LatestDevelopmentsRD";
 
 type SimilarReports = Record<string, string>[];
 
@@ -302,6 +309,15 @@ Props) {
                 {children}
               </div>
               <div className="w-full col-span-12 lg:col-span-4 xl:col-span-3">
+                {/* "Latest Developments" card (2026-06-01) — sits ABOVE the
+                    pricing card in the sidebar (user spec). Renders dummy
+                    static items synchronously at first paint, so it never
+                    shifts the (sticky) pricing card below it. `mb-6` matches
+                    the sidebar's vertical rhythm. The card self-hides when it
+                    has no items, so it's safe to mount unconditionally. */}
+                <div className="mb-6">
+                  <LatestDevelopmentsRD productId={id} productName={reportName} />
+                </div>
                 {isValidPricingData && (
                   <MCRPricingCard
                     reportid={id}

@@ -4,6 +4,11 @@ import { usePathname, useRouter } from "next/navigation";
 import React, { ReactNode } from "react";
 import PCRPricingCard from "../preseability-report/PCRPricingCard";
 import { PCRPricingPlan } from "@/interfaces";
+// "Latest Developments" card (2026-06-01): ported from /resource-center/[slug]
+// per user ask. PCR-report backend news endpoint doesn't exist yet, so this
+// dummy-sourced wrapper renders static first-page items at first paint (no
+// fetch-on-mount → no CLS) directly ABOVE the pricing card.
+import LatestDevelopmentsRD from "../../common/LatestDevelopmentsRD";
 // Author Module (2026-04-27 — PCR pass):
 //   AuthorsSection USED to live inside this component below the children
 //   (gated on the summary-tab pathname). Moved out 2026-04-27 per user
@@ -87,8 +92,8 @@ function ReportOverview({
   return (
     <>
       <ActiveTabContext.Provider value={{ report, slug }}>
-        <div className="grid grid-cols-12 gap-6 stn-pad-x">
-          <div className="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col">
+        <div className="grid grid-cols-12 gap-6 lg:px-[36px]">
+          <div className="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col tab-lg:px-[36px] tab-sm:px-4">
             <nav
               className="text-white flex rounded-t-xl overflow-hidden"
               // style={navGradient}
@@ -126,6 +131,15 @@ function ReportOverview({
             */}
           </div>
           <div className="col-span-12 lg:col-span-4 xl:col-span-3 tab-lg:px-[36px] tab-sm:px-4 mt-0">
+            {/* "Latest Developments" card (2026-06-01) — ABOVE the pricing
+                card (user spec). Static dummy items → no CLS on the sticky
+                pricing card below. Self-hides when empty. */}
+            <div className="mb-6">
+              <LatestDevelopmentsRD
+                productId={report?.id as string}
+                productName={(report?.name as string) ?? ""}
+              />
+            </div>
             <PCRPricingCard
               reportId={report?.id as string}
               className="top-0!"

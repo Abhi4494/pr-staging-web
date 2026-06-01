@@ -105,3 +105,53 @@ export async function fetchPostPriceTrendsLatestNews(
     return err;
   }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Dummy "Latest Developments" fetcher (2026-06-01)
+// ─────────────────────────────────────────────────────────────────────────────
+// Drop-in stand-in for `fetchPostPriceTrendsLatestNews` above, used by the
+// "Latest Developments" card on the three RD pages whose backend news
+// endpoint does not exist yet (MCR report / PCR report / PCR product). Same
+// argument signature `(productId, page, limit, newsId?)` and same return
+// contract (resolved envelope on success, error object on failure) so it can
+// be passed straight into <LatestDevelopmentsView fetcher={...} /> and the
+// modal, byte-compatible with the real fetcher.
+//
+// Unlike the real fetcher, this hits the Next app's OWN same-origin route
+// handler at `/api/dummy-latest-developments` (NOT the ASP.NET backend), so
+// it uses plain `fetch` with a relative URL rather than `prLocalClientApi`
+// (whose baseURL points at NEXT_PUBLIC_LOCAL_BASE_URL). The route returns the
+// same `{ statusCode, data, page, limit, totalItems, totalPages, product }`
+// envelope, so the modal's existing shape-checks work unchanged.
+//
+// When the real backend endpoint ships for these pages, callers swap this
+// fetcher for `fetchPostPriceTrendsLatestNews` — no other changes needed.
+export async function fetchDummyLatestDevelopments(
+  productId: number | string,
+  page: number = 1,
+  limit: number = 10,
+  newsId?: string | null
+) {
+  try {
+    const res = await fetch("/api/dummy-latest-developments", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        product_id: String(productId ?? ""),
+        page: String(page),
+        limit: String(limit),
+        news_id: String(newsId ?? ""),
+      }),
+    });
+    // Mirror the axios fetcher's contract: return the parsed envelope on a
+    // 200. On a non-2xx, return a lightweight error-shaped object (not the
+    // envelope) so the modal's `statusCode === 200` check routes it to the
+    // soft-error path rather than rendering a bad payload.
+    if (!res.ok) {
+      return { message: "Failed to fetch dummy latest developments" };
+    }
+    return await res.json();
+  } catch (err) {
+    return err;
+  }
+}

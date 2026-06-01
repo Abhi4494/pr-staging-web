@@ -2,6 +2,13 @@ import { cn } from "@/utils/helpers";
 import Image from "next/image";
 import PCRPricingCard from "./PCRPricingCard";
 import { PCRPricingPlan } from "@/interfaces";
+// "Latest Developments" card (2026-06-01): ported from /resource-center/[slug]
+// per user ask. PCR-product backend news endpoint doesn't exist yet, so this
+// dummy-sourced wrapper (a client component) renders static first-page items
+// at first paint (no fetch-on-mount → no CLS) directly ABOVE the pricing
+// card. Safe to render from this server component — Next SSRs the client
+// child with its static props.
+import LatestDevelopmentsRD from "../../common/LatestDevelopmentsRD";
 // import { CreditCard, DollarSign } from "lucide-react";
 
 type props = {
@@ -160,6 +167,15 @@ function ProductOverview({
               </div>
             </div>
             <div className="col-span-12 lg:col-span-4 xl:col-span-3 lg:mx-4 tab-lg:px-[36px] tab-sm:px-4 mt-0 ">
+              {/* "Latest Developments" card (2026-06-01) — ABOVE the pricing
+                  card (user spec). Static dummy items → no CLS on the sticky
+                  pricing card below. Self-hides when empty. */}
+              <div className="mb-6">
+                <LatestDevelopmentsRD
+                  productId={productId}
+                  productName={productName}
+                />
+              </div>
               <PCRPricingCard
                 productId={productId}
                 pricingDetails={pricingDetails}
