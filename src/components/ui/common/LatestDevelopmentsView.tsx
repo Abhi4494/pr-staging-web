@@ -15,8 +15,9 @@
 // context coupling), so:
 //   • LatestDevelopments.tsx (resource-center) reads `usePriceTrendProduct()`
 //     and renders this with the live `fetchPostPriceTrendsLatestNews`.
-//   • LatestDevelopmentsRD.tsx (the 3 RD pages) renders this with static
-//     dummy first-page items + `fetchDummyLatestDevelopments`.
+//   • LatestDevelopmentsRD.tsx (the 3 RD pages) renders this with SSR-fetched
+//     first-page items + the matching owner-typed fetcher. (All four surfaces
+//     now hit the same live `news/latest-news/list` endpoint.)
 // Markup / classes are byte-identical to the original card, so the UI is the
 // same everywhere (per user ask "ui will be same for everything").
 //
@@ -82,7 +83,7 @@ type Props = {
   productId: number | string | null | undefined;
   productName: string | null | undefined;
   // Data fetcher for the modal's pagination / single-item load. Defaults to
-  // the live PT endpoint; RD pages pass `fetchDummyLatestDevelopments`.
+  // the price-trend-product endpoint; RD pages pass their owner-typed fetcher.
   fetcher?: (
     productId: number | string,
     page: number,

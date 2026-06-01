@@ -16,7 +16,8 @@ import ProductOverview from "@/components/ui/sections/preseability-report/Produc
 import Report from "@/components/ui/sections/preseability-report/Report";
 import { transformSlug } from "@/utils/helpers";
 import { PCRPricingPlan, API_ProductFaqs } from "@/interfaces";
-import { useLayoutProps } from "@/providers/LayoutPropsProvider";
+import { useLayoutProps, useLayoutProp } from "@/providers/LayoutPropsProvider";
+import type { LatestDevelopmentItem } from "@/components/ui/common/LatestDevelopmentsView";
 // Shared dynamic FAQ accordion (2026-05-19 — PCR product pass). Built for
 // /resource-center/[slug], made route-portable via heading props; already
 // reused on /reports/[slug] (MCR) and /cost-analysis/[slug] (PCR report).
@@ -101,6 +102,13 @@ function PreseabilityProductDetail({
   const { productDetails } =
     useLayoutProps<Record<string, Record<string, unknown>>>();
 
+  // "Latest Developments" SSR first-page items, set on the provider by the
+  // server layout (owner_type="pcr-product"). Read via useLayoutProp so the
+  // array type doesn't fight the `productDetails` generic above. Defaults to []
+  // → the card's empty-state gate hides it on no-data/error.
+  const latestNews =
+    useLayoutProp<LatestDevelopmentItem[]>("latestNews") ?? [];
+
   const productName = (productDetails.name as string) || transformSlug(slug);
 
   // ------------------------------------------------------------------
@@ -171,6 +179,9 @@ function PreseabilityProductDetail({
         altText={
           `${productName} ${productDetails.titleSuffix || "Production Cost Reports"}` as string
         }
+        // SSR "Latest Developments" first page (owner_type="pcr-product").
+        // Already []-gated → the sidebar card self-hides on no-data/error.
+        latestNews={latestNews}
       />
       <ProductDetails
         productName={productName}

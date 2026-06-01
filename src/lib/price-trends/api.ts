@@ -76,82 +76,126 @@ export async function fetchPostPriceTrendsProductDetail(
 //       return err;
 //     }
 //   }
-export async function fetchPostPriceTrendsLatestNews(
-  productId: number | string,
+// ─────────────────────────────────────────────────────────────────────────────
+// UNIFIED Latest-News endpoint (2026-06-01) — `news/latest-news/list`
+// ─────────────────────────────────────────────────────────────────────────────
+// The backend went live with ONE endpoint for EVERY RD page type, keyed by
+// `owner_type` (previously this was a PT-only endpoint, and the three other RD
+// pages used a same-origin dummy route — both now removed). New body shape:
+//   POST {NEXT_PUBLIC_LOCAL_BASE_URL}/news/latest-news/list
+//   {
+//     owner_type,   // which RD surface — see LatestNewsOwnerType
+//     owner_id,     // ProductID (products) or ReportId (reports)
+//     news_id,      // optional single-item filter; "" = no filter. When set,
+//                   //   bypasses pagination + time-window (single item back).
+//     page,         // default 1
+//     limit,        // card uses 4, modal uses 10 (backend max 100)
+//   }
+//   200 → { statusCode, data: [...], page, limit, totalItems, totalPages }
+// Envelope is identical to the old PT endpoint, so the modal's existing
+// shape-checks (`statusCode === 200` + `Array.isArray(data)`) are unchanged.
+export type LatestNewsOwnerType =
+  | "price-trend-product"
+  | "pcr-product"
+  | "mrr-report"
+  | "pcr-report";
+
+// Private transport core — every public owner-typed fetcher below delegates
+// here, so the path + body shape live in exactly ONE place. Same defensive
+// contract as the rest of this file: resolved `.data` envelope on success, or
+// the axios `err` object on failure (callers shape-check before using).
+async function postLatestNewsList(
+  ownerType: LatestNewsOwnerType,
+  ownerId: number | string,
   page: number = 1,
   limit: number = 10,
-  // (2026-05-29) Optional single-item filter. Pass the news row's `id`
-  // to fetch ONLY that one item. Omit / pass null / pass empty string
-  // for the existing paginated behavior. String-coerced and sent as
-  // empty string when absent — backend treats empty as "no filter".
   newsId?: string | null
 ) {
+  // REQUIRED-FIELD GUARD. The backend treats `owner_type` + `owner_id` as
+  // mandatory, non-empty fields — sending "" (or null/undefined coerced to "")
+  // is a guaranteed 400. So if either is missing/blank (bad or partial upstream
+  // data), DON'T fire the request: return a non-200-shaped object instead, so
+  // the modal's `statusCode === 200` shape-check routes it to the soft-error
+  // path (no crash, no bad render). `news_id` stays optional — "" = no filter.
+  const ownerIdStr = String(ownerId ?? "").trim();
+  if (!ownerType || !ownerIdStr) {
+    return {
+      message:
+        "latest-news: missing required owner_type/owner_id — request skipped",
+    };
+  }
   try {
-    const response = await prLocalClientApi.post(
-      "product/price-trend/latest-news/list",
-      {
-        product_id: String(productId ?? ""),
-        page: String(page),
-        limit: String(limit),
-        // `news_id` is always present in the body for shape stability —
-        // empty string when not filtering. Avoids two different body
-        // shapes hitting the same endpoint (easier server-side parsing,
-        // easier debugging in network panel).
-        news_id: String(newsId ?? ""),
-      }
-    );
+    const response = await prLocalClientApi.post("news/latest-news/list", {
+      owner_type: ownerType,
+      owner_id: ownerIdStr,
+      // `news_id` always present (empty string = no filter) for body-shape
+      // stability — one body shape hits the endpoint regardless of mode.
+      news_id: String(newsId ?? ""),
+      page: String(page),
+      limit: String(limit),
+    });
     return response.data;
   } catch (err) {
     return err;
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Dummy "Latest Developments" fetcher (2026-06-01)
-// ─────────────────────────────────────────────────────────────────────────────
-// Drop-in stand-in for `fetchPostPriceTrendsLatestNews` above, used by the
-// "Latest Developments" card on the three RD pages whose backend news
-// endpoint does not exist yet (MCR report / PCR report / PCR product). Same
-// argument signature `(productId, page, limit, newsId?)` and same return
-// contract (resolved envelope on success, error object on failure) so it can
-// be passed straight into <LatestDevelopmentsView fetcher={...} /> and the
-// modal, byte-compatible with the real fetcher.
-//
-// Unlike the real fetcher, this hits the Next app's OWN same-origin route
-// handler at `/api/dummy-latest-developments` (NOT the ASP.NET backend), so
-// it uses plain `fetch` with a relative URL rather than `prLocalClientApi`
-// (whose baseURL points at NEXT_PUBLIC_LOCAL_BASE_URL). The route returns the
-// same `{ statusCode, data, page, limit, totalItems, totalPages, product }`
-// envelope, so the modal's existing shape-checks work unchanged.
-//
-// When the real backend endpoint ships for these pages, callers swap this
-// fetcher for `fetchPostPriceTrendsLatestNews` — no other changes needed.
-export async function fetchDummyLatestDevelopments(
+// Price-trend-product fetcher. Name kept unchanged because resource-center's
+// LatestDevelopments card AND the modal's default fetcher both import it — now
+// a thin delegate to the unified endpoint with owner_type="price-trend-product".
+// Signature is byte-identical (productId → owner_id), so it's a drop-in.
+// (The OLD body — which hit the now-removed `product/price-trend/latest-news/list`
+// with a `product_id` key — is preserved in the commented block directly above.)
+export async function fetchPostPriceTrendsLatestNews(
   productId: number | string,
   page: number = 1,
   limit: number = 10,
+  // (2026-05-29) Optional single-item filter — forwarded as `news_id`.
   newsId?: string | null
 ) {
-  try {
-    const res = await fetch("/api/dummy-latest-developments", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        product_id: String(productId ?? ""),
-        page: String(page),
-        limit: String(limit),
-        news_id: String(newsId ?? ""),
-      }),
-    });
-    // Mirror the axios fetcher's contract: return the parsed envelope on a
-    // 200. On a non-2xx, return a lightweight error-shaped object (not the
-    // envelope) so the modal's `statusCode === 200` check routes it to the
-    // soft-error path rather than rendering a bad payload.
-    if (!res.ok) {
-      return { message: "Failed to fetch dummy latest developments" };
-    }
-    return await res.json();
-  } catch (err) {
-    return err;
-  }
+  return postLatestNewsList(
+    "price-trend-product",
+    productId,
+    page,
+    limit,
+    newsId
+  );
 }
+
+// ── RD-page owner-typed fetchers (2026-06-01) ──────────────────────────────
+// One stable, module-level fetcher per RD owner_type, each matching the
+// (ownerId, page, limit, newsId?) signature the shared View/Modal call. They
+// are module-level (stable references) so passing one as the modal's `fetcher`
+// prop never causes refetch churn (see Modal `loadPage` deps note). `ownerId`
+// is the ReportId (mrr/pcr report) or ProductID (pcr product) for the page.
+//   • /reports/[slug]                     → mrr-report
+//   • /cost-analysis/[slug]               → pcr-report
+//   • /production-cost-report-store/[slug] → pcr-product
+export const fetchMrrReportLatestNews = (
+  ownerId: number | string,
+  page: number = 1,
+  limit: number = 10,
+  newsId?: string | null
+) => postLatestNewsList("mrr-report", ownerId, page, limit, newsId);
+
+export const fetchPcrReportLatestNews = (
+  ownerId: number | string,
+  page: number = 1,
+  limit: number = 10,
+  newsId?: string | null
+) => postLatestNewsList("pcr-report", ownerId, page, limit, newsId);
+
+export const fetchPcrProductLatestNews = (
+  ownerId: number | string,
+  page: number = 1,
+  limit: number = 10,
+  newsId?: string | null
+) => postLatestNewsList("pcr-product", ownerId, page, limit, newsId);
+
+// NOTE (2026-06-01): `fetchDummyLatestDevelopments` (which POSTed to the
+// same-origin `/api/dummy-latest-developments` route) was REMOVED here once
+// the real unified `news/latest-news/list` endpoint went live for all four RD
+// owner types. The three RD pages now use the owner-typed fetchers above
+// instead of the dummy route. The dummy route handler + dummy data module were
+// deleted in the same change. (Recoverable from git — commit f80b19a6 introduced
+// them; this commit removes them.)

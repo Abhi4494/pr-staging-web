@@ -85,14 +85,14 @@ type Props = {
   // / empty / omitted, the existing paginated flow runs unchanged.
   // Source: clicked from a news row on the LatestDevelopments card.
   newsId?: string | null;
-  // (2026-06-01) Pluggable data fetcher. Defaults to the live PT endpoint
-  // fetcher (`fetchPostPriceTrendsLatestNews`) so the existing
-  // resource-center usage is unchanged. The three RD pages (MCR / PCR
-  // report / PCR product) pass `fetchDummyLatestDevelopments` instead,
-  // pointing the same modal UI at the dummy route until their backend
-  // endpoint exists. Signature + return contract are identical between the
-  // two, so everything downstream (shape-check, pagination, single-item)
-  // works without branching.
+  // (2026-06-01) Pluggable data fetcher. Defaults to the price-trend-product
+  // fetcher (`fetchPostPriceTrendsLatestNews`) so the existing resource-center
+  // usage is unchanged. The three RD pages pass their owner-typed fetcher
+  // instead (`fetchMrrReportLatestNews` / `fetchPcrReportLatestNews` /
+  // `fetchPcrProductLatestNews`) — all four hit the same unified
+  // `news/latest-news/list` endpoint, differing only by `owner_type`. Signature
+  // + return contract are identical across all of them, so everything
+  // downstream (shape-check, pagination, single-item) works without branching.
   fetcher?: (
     productId: number | string,
     page: number,
@@ -255,8 +255,8 @@ const LatestDevelopmentsModal = ({
       }
     },
     // `fetcher` added to deps (2026-06-01). Callers pass a stable
-    // module-level function reference (fetchPostPriceTrendsLatestNews /
-    // fetchDummyLatestDevelopments), so this does not cause refetch churn.
+    // module-level function reference (the owner-typed fetchers in
+    // price-trends/api.ts), so this does not cause refetch churn.
     [productId, isLoading, newsId, isSingleItemMode, fetcher]
   );
 

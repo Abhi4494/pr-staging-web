@@ -8,11 +8,12 @@ import {
 } from "@/lib/common/api";
 import {
   fetchPostServerPriceTrendsProductDetail,
-  // "Latest Developments" card (2026-05-28): server-side fetch for the
-  // right-column news list. Lives in the same server-API module as the
-  // detail call so they share the `cache()` boundary. See api.sever.ts
-  // for the endpoint contract.
-  fetchPostServerPriceTrendsLatestNews,
+  // "Latest Developments" card (2026-05-28; repointed to the unified
+  // owner-typed endpoint 2026-06-01): server-side first-page fetch for the
+  // right-column news list. Lives in the same server-API module as the detail
+  // call so they share the `cache()` boundary. Returns the items array already
+  // gated to [] on error/no-data. See api.sever.ts for the endpoint contract.
+  fetchServerLatestNewsFirstPage,
 } from "@/lib/price-trends/api.sever";
 import { API_COUNTER_TYPE, UrlParams } from "@/types";
 import { containsString, seoImage, seoImageObj } from "@/utils/helpers";
@@ -148,11 +149,14 @@ const PriceTrendProducts = async ({
   // any error from the endpoint resolves to `null` so the page never
   // crashes — the card simply doesn't render (see LatestDevelopments
   // component's empty-state gate).
-  const newsPromise = fetchPostServerPriceTrendsLatestNews(
+  // owner_type="price-trend-product" (this is the PT product detail page).
+  // The helper already fails soft to [] on error / non-200 / no-data, so the
+  // extra `.catch` is belt-and-suspenders only — the card hides either way.
+  const newsPromise = fetchServerLatestNewsFirstPage(
+    "price-trend-product",
     data.ProductID,
-    1,
     4
-  ).catch(() => null);
+  ).catch(() => []);
 
   const [sideResults, newsRespRaw] = await Promise.all([
     sidePromises,
@@ -263,15 +267,17 @@ const PriceTrendProducts = async ({
   // LatestDevelopments component's `.length > 0` gate cleanly hides the
   // card without rendering an empty shell (no CLS risk from a
   // collapsing card).
-  const latestNews: Array<Record<string, string | null>> =
-    newsRespRaw &&
-    typeof newsRespRaw !== "string" &&
-    (newsRespRaw as Record<string, unknown>)?.statusCode === 200 &&
-    Array.isArray((newsRespRaw as Record<string, unknown>)?.data)
-      ? ((newsRespRaw as Record<string, unknown>).data as Array<
-          Record<string, string | null>
-        >)
-      : [];
+  // (2026-06-01) `newsRespRaw` is now the first-page items array directly —
+  // `fetchServerLatestNewsFirstPage` already unwrapped the envelope and gated
+  // error/non-200/no-data down to []. So we just guard it's an array and cast
+  // to the card's loose item shape; the `.length > 0` gate inside the
+  // LatestDevelopments component hides the card when it's empty (no shell, no
+  // CLS).
+  const latestNews: Array<Record<string, string | null>> = Array.isArray(
+    newsRespRaw
+  )
+    ? (newsRespRaw as unknown as Array<Record<string, string | null>>)
+    : [];
 
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
