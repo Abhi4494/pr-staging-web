@@ -373,7 +373,7 @@ const LatestDevelopmentsModal = ({
                 (heavier weight, slightly larger size, sans-serif). */}
             <h2
               id="latest-developments-modal-title"
-              className="font-sans text-2xl font-bold text-black-1"
+              className="font-body text-2xl font-bold text-black-1"
             >
               Latest Developments
             </h2>
@@ -382,7 +382,7 @@ const LatestDevelopmentsModal = ({
                 `#667382` isn't a project token yet — held inline. If
                 more surfaces need it, promote to `--text-muted-2` in
                 globals.css. */}
-            <p className="font-sans text-sm font-normal text-[#667382]">
+            <p className="font-body text-sm font-normal text-[#667382]">
               {productName
                 ? `${productName} market — news, regulation and operational updates`
                 : "News, regulation and operational updates"}
@@ -434,7 +434,7 @@ const LatestDevelopmentsModal = ({
               this disappears. No spinner library — a simple muted
               line keeps the bundle clean. */}
           {items.length === 0 && isLoading ? (
-            <p className="font-sans text-sm text-black-2 py-8 text-center">
+            <p className="font-body text-sm text-black-2 py-8 text-center">
               Loading latest developments…
             </p>
           ) : null}
@@ -442,7 +442,7 @@ const LatestDevelopmentsModal = ({
           {/* Empty + non-loading state (endpoint returned no items).
               Distinct from the loading state above. */}
           {items.length === 0 && !isLoading && !errored ? (
-            <p className="font-sans text-sm text-black-2 py-8 text-center">
+            <p className="font-body text-sm text-black-2 py-8 text-center">
               No recent developments to show.
             </p>
           ) : null}
@@ -483,7 +483,7 @@ const LatestDevelopmentsModal = ({
                       //   Letter-spacing intentionally not set
                       //   (consistent with the user note "ignore line
                       //   height and letter spacing for now").
-                      <span className="inline-flex items-center font-sans text-[11px] font-semibold uppercase text-[#4A5466] bg-[#F0F2F7] rounded-full px-3 py-1">
+                      <span className="inline-flex items-center font-body text-[11px] font-semibold uppercase text-[#4A5466] bg-[#F0F2F7] rounded-full px-3 py-1">
                         {dateLabel}
                       </span>
                     ) : null}
@@ -507,7 +507,7 @@ const LatestDevelopmentsModal = ({
                       pill text — held inline since it's not a project
                       token yet. */}
                   {description ? (
-                    <p className="font-sans text-sm font-normal text-[#4A5466] leading-relaxed">
+                    <p className="font-body text-sm font-normal text-[#4A5466] leading-relaxed">
                       {description}
                     </p>
                   ) : null}
@@ -524,7 +524,7 @@ const LatestDevelopmentsModal = ({
           {hasMore ? (
             <div
               ref={sentinelRef}
-              className="py-6 text-center font-sans text-xs text-black-2"
+              className="py-6 text-center font-body text-xs text-black-2"
               aria-hidden="true"
             >
               {isLoading ? "Loading…" : ""}
@@ -539,7 +539,7 @@ const LatestDevelopmentsModal = ({
               <button
                 type="button"
                 onClick={() => loadPage(page + 1 || 1)}
-                className="font-sans text-sm text-purple-1 underline"
+                className="font-body text-sm text-purple-1 underline"
               >
                 Couldn&apos;t load more — tap to retry
               </button>

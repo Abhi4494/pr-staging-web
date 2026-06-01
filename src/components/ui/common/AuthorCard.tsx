@@ -160,7 +160,7 @@ const AuthorCard = ({
               </p>
 
               {/* Description: Inter 12px/~19px, 400 weight, #000 */}
-              <p className="font-sans text-[12px] font-normal leading-[19px] text-black mb-5">
+              <p className="font-body text-[12px] font-normal leading-[19px] text-black mb-5">
                 {bio}
               </p>
 

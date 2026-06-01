@@ -301,18 +301,22 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   };
   // Top pill badge — "REGULAR PRICE · ON DEMAND". Spec values are
   // tight: 10px / 700 / 1.6px tracking / uppercase / amber-on-dark.
-  const enquireBadgeStyle: React.CSSProperties = {
-    borderRadius: "999px",
-    border: "1px solid rgba(61, 39, 0, 0.40)",
-    background: "rgba(173, 110, 0, 0.18)",
-    color: "#FCD692",
-    fontFamily: "Inter",
-    fontSize: "10px",
-    fontWeight: 700,
-    lineHeight: "17.05px",
-    letterSpacing: "1.6px",
-    textTransform: "uppercase",
-  };
+  // 2026-06-01 — badge span commented out in the JSX below; its style
+  // object is commented out in lockstep to avoid an unused-var lint error.
+  // Preserved (not deleted) per the never-delete-old-code rule so the badge
+  // is a one-step uncomment-both away if it's reinstated.
+  // const enquireBadgeStyle: React.CSSProperties = {
+  //   borderRadius: "999px",
+  //   border: "1px solid rgba(61, 39, 0, 0.40)",
+  //   background: "rgba(173, 110, 0, 0.18)",
+  //   color: "#FCD692",
+  //   fontFamily: "Inter",
+  //   fontSize: "10px",
+  //   fontWeight: 700,
+  //   lineHeight: "17.05px",
+  //   letterSpacing: "1.6px",
+  //   textTransform: "uppercase",
+  // };
   // Bold white heading with a soft amber glow text-shadow.
   const enquireHeadingStyle: React.CSSProperties = {
     color: "#FFF",
@@ -378,12 +382,12 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
       <div style={enquireCardStyle} className="p-5 md:p-6 flex flex-col gap-3">
         {/* Top pill badge — self-start so the badge hugs its own
             content width (doesn't stretch to fill the card). */}
-        <span
+        {/* <span
           style={enquireBadgeStyle}
           className="self-start inline-flex items-center px-3 py-1"
         >
           LATEST PRICE TRENDS &middot; EXPERT MARKET ANALYSIS
-        </span>
+        </span> */}
 
         {/* Heading. Rendered as <h4> to keep below the page's H1 (in
             Banner) and the H2s in the analytics description — avoids
