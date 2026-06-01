@@ -323,7 +323,7 @@ export default async function Layout({
         <PricingDetails
           reportId={reportDetail.id as string}
           pricingDetails={pricingDetails}
-          className={"bg-white mb-0 py-[50px] md:mx-[-20px] lg:mx-none "}
+          className={"bg-white mb-0 py-[50px]"} //md:mx-[-20px]
         />
         <ReportUseCases className="mb-0 xl:pb-[80px]" />
         <OrderReport />
