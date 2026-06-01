@@ -65,11 +65,14 @@ const LatestDevelopmentsModal = dynamic(
   { ssr: false, loading: () => null }
 );
 
-// API publish_date format: "27 May 2026". Design format: "MAY 27" (two-line
-// pill style — month uppercase three-letter, day numeric). Defensive parser:
-// returns the raw string upper-cased on any unexpected shape so the card
-// never crashes on malformed dates. Pure function, no Intl / no Date
-// allocation per item (text split is cheap).
+// API publish_date format: "27 May 2026". Display format (2026-06-01):
+// "MAY 27, 2026" — month uppercase three-letter, day numeric, comma, full year.
+// 2026-06-01 — the year is now included per user ask ("show full date, year
+// included"), with a comma before the year; previously the year was dropped
+// and only "MAY 27" was shown.
+// Defensive parser: returns the raw string upper-cased on any unexpected
+// shape so the card never crashes on malformed dates. Pure function, no
+// Intl / no Date allocation per item (text split is cheap).
 const formatDevDate = (raw: string | null | undefined): string => {
   if (!raw || typeof raw !== "string") return "";
   const parts = raw.trim().split(/\s+/);
@@ -77,7 +80,11 @@ const formatDevDate = (raw: string | null | undefined): string => {
   const day = parts[0];
   const month = (parts[1] || "").slice(0, 3).toUpperCase();
   if (!day || !month) return raw.toUpperCase();
-  return `${month} ${day}`;
+  // Append the year when the API supplies it (parts[2], e.g. "2026"); fall
+  // back to month + day if the date shape is shorter than expected.
+  // OLD: return `${month} ${day}`;
+  const year = parts[2] || "";
+  return year ? `${month} ${day}, ${year}` : `${month} ${day}`;
 };
 
 // Item shape mirrors the API envelope's `data[]` entry:
@@ -241,12 +248,20 @@ const LatestDevelopments = () => {
                   <p>
                     {dateLabel ? (
                       // Date label (Figma spec):
-                      //   Inter 10px / 600 / uppercase / color #545454 = --black-2
-                      //   margin-bottom 8px (date → title gap per SS1 / SS2)
-                      // `text-[10px]` arbitrary because Tailwind's preset
-                      // scale jumps 12 → 11 → 10 only on opt-in extensions;
-                      // simpler to hold the exact spec inline.
-                      <span className="font-sans text-xs font-semibold uppercase text-black-2 mb-2 whitespace-nowrap">
+                      //   Inter 10px / 600 / uppercase / margin-bottom 8px
+                      //   (date → title gap per SS1 / SS2).
+                      // 2026-06-01 — color overridden from text-black-2
+                      // (#545454, the Figma spec) to text-black-1 (#141414):
+                      // the date is already font-semibold but the lighter
+                      // grey made the bold weight non-obvious, so the user
+                      // asked to darken it for emphasis.
+                      // 2026-06-01 — font-sans → font-body: the Tailwind
+                      // `font-sans` utility resolves to `var(--font-inter)`
+                      // (next/font), whose generic fallback is "Inter
+                      // Fallback", not `sans-serif`. `.font-body` mirrors the
+                      // sitewide `body { font-family: "Inter", sans-serif }`
+                      // so the date's fallback matches the rest of the site.
+                      <span className="font-body text-xs font-semibold uppercase text-black-1 mb-2 whitespace-nowrap">
                         {dateLabel}:
                       </span>
                     ) : null}{" "}
@@ -265,7 +280,13 @@ const LatestDevelopments = () => {
               ) : (
                 <p>
                   {dateLabel ? (
-                    <span className="font-sans text-xs font-semibold uppercase text-black-2 mb-2 whitespace-nowrap">
+                    // 2026-06-01 — text-black-2 → text-black-1 (see the
+                    // clickable-row branch above for rationale: darken the
+                    // already-bold date so the weight reads clearly).
+                    // 2026-06-01 — font-sans → font-body (see clickable-row
+                    // branch above: match the sitewide Inter/sans-serif
+                    // fallback instead of next/font's "Inter Fallback").
+                    <span className="font-body text-xs font-semibold uppercase text-black-1 mb-2 whitespace-nowrap">
                       {dateLabel}:
                     </span>
                   ) : null}{" "}
@@ -305,7 +326,7 @@ const LatestDevelopments = () => {
             setSelectedNewsId(null);
             setIsModalOpen(true);
           }}
-          className="inline-flex items-center gap-1 font-sans text-sm font-semibold text-purple-1 hover:underline"
+          className="inline-flex items-center gap-1 font-body text-sm font-semibold text-purple-1 hover:underline"
           aria-haspopup="dialog"
           aria-expanded={isModalOpen}
         >
