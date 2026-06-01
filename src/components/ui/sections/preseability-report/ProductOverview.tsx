@@ -2,6 +2,14 @@ import { cn } from "@/utils/helpers";
 import Image from "next/image";
 import PCRPricingCard from "./PCRPricingCard";
 import { PCRPricingPlan } from "@/interfaces";
+// "Latest Developments" card (2026-06-01): ported from /resource-center/[slug]
+// per user ask. Now LIVE — the route SSR-fetches the first page
+// (owner_type="pcr-product", limit 4) and threads it in as `latestNews` (via
+// LayoutPropsProvider → page.tsx → here), so the card renders its rows at first
+// paint (no fetch-on-mount → no CLS) directly ABOVE the pricing card.
+// Empty/error → the card self-hides.
+import LatestDevelopmentsRD from "../../common/LatestDevelopmentsRD";
+import type { LatestDevelopmentItem } from "../../common/LatestDevelopmentsView";
 // import { CreditCard, DollarSign } from "lucide-react";
 
 type props = {
@@ -10,6 +18,10 @@ type props = {
   overview?: string | TrustedHTML;
   pricingDetails?: PCRPricingPlan[];
   altText?: string;
+  // "Latest Developments" SSR first-page items (owner_type="pcr-product",
+  // limit 4), threaded from page.tsx. [] / undefined → the card's empty-state
+  // gate hides it (no shell, no CLS).
+  latestNews?: LatestDevelopmentItem[];
 };
 
 // type Plan = {
@@ -63,6 +75,7 @@ function ProductOverview({
   overview,
   pricingDetails,
   altText = "Graphs and statistics sheets on table",
+  latestNews,
 }: props) {
   function OverView() {
     return (
@@ -160,6 +173,22 @@ function ProductOverview({
               </div>
             </div>
             <div className="col-span-12 lg:col-span-4 xl:col-span-3 lg:mx-4 tab-lg:px-[36px] tab-sm:px-4 mt-0 ">
+              {/* "Latest Developments" card (2026-06-01) — ABOVE the pricing
+                  card (user spec). SSR first-page items → no CLS on the sticky
+                  pricing card below. Gate the WHOLE wrapper on data so the
+                  `mb-6` div + its 24px margin disappear when there's no news —
+                  otherwise the empty wrapper leaves an orphan-margin gap above
+                  the pricing card ("no component" must mean "no space"). */}
+              {latestNews && latestNews.length > 0 && (
+                <div className="mb-6">
+                  <LatestDevelopmentsRD
+                    ownerType="pcr-product"
+                    items={latestNews}
+                    productId={productId}
+                    productName={productName}
+                  />
+                </div>
+              )}
               <PCRPricingCard
                 productId={productId}
                 pricingDetails={pricingDetails}

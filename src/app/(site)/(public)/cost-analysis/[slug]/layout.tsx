@@ -6,6 +6,12 @@ import PricingDetails from "@/components/ui/sections/preseability-report/Pricing
 import Banner from "@/components/ui/sections/report-sample/banner";
 import ReportUseCases from "@/components/ui/sections/report-sample/ReportUseCases";
 import { fetchPostPricingDetails } from "@/lib/common/api";
+// "Latest Developments" card (2026-06-01): SSR first-page (limit 4) fetch for
+// the right-column news card on this PCR report (cost-analysis) page.
+// owner_type="pcr-report", owner_id=reportDetail.id. Returns the items array
+// already gated to [] on error/non-200/no-data → card hides cleanly when the
+// endpoint has nothing (or isn't live yet). See api.sever.ts.
+import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
 import React from "react";
 import ReportOverview from "@/components/ui/sections/report-sample/ReportOverview";
 import { notFound } from "next/navigation";
@@ -162,7 +168,14 @@ export default async function Layout({
     ClusterId: reportDetail.cid as string,
   };
 
-  const pricingDetails = await fetchPostPricingDetails(pricingBody);
+  // Pricing + Latest-Developments first page, in parallel — both depend only
+  // on the resolved `reportDetail` (cid / id). The news fetch is fully
+  // fail-soft (resolves to [] on any error/non-200), so it can never reject
+  // this Promise.all or break the page.
+  const [pricingDetails, latestNews] = await Promise.all([
+    fetchPostPricingDetails(pricingBody),
+    fetchServerLatestNewsFirstPage("pcr-report", reportDetail.id as string, 4),
+  ]);
 
   if (false) console.log(seoData, "seoData");
   const navTabsList = [
@@ -292,6 +305,9 @@ export default async function Layout({
           report={reportDetail}
           pricingDetails={pricingDetails}
           slug={slug}
+          // SSR "Latest Developments" first page (owner_type="pcr-report").
+          // Already []-gated → the sidebar card self-hides on no-data/error.
+          latestNews={latestNews}
         >
           {children}
         </ReportOverview>

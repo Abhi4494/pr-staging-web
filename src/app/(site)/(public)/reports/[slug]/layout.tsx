@@ -1,5 +1,11 @@
 import MCRReportsContainer from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
 import { fetchPostPricingDetails } from "@/lib/common/api";
+// "Latest Developments" card (2026-06-01): SSR first-page (limit 4) fetch for
+// the right-column news card on this MCR report page. owner_type="mrr-report",
+// owner_id=ReportId. Returns the items array already gated to [] on
+// error/non-200/no-data, so the card hides cleanly when the endpoint has
+// nothing (or isn't live yet). See api.sever.ts.
+import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
 import {
   fetchMCRReportCommonDetails,
   // fetchMCRReportSummary,
@@ -171,10 +177,17 @@ export default async function MCRReportDetailLayout({
     report_faqs: reportFaqs,
   } = data;
 
-  const pricingResponse = await fetchPostPricingDetails({
-    price_type: "MRR",
-    ClusterId: cId || "",
-  });
+  // Pricing + Latest-Developments first page, in parallel — both depend only
+  // on post-summary data (cId / ReportId) and neither blocks the other. The
+  // news fetch is fully fail-soft (resolves to [] on any error/non-200), so it
+  // can never reject this Promise.all or break the page.
+  const [pricingResponse, latestNews] = await Promise.all([
+    fetchPostPricingDetails({
+      price_type: "MRR",
+      ClusterId: cId || "",
+    }),
+    fetchServerLatestNewsFirstPage("mrr-report", id, 4),
+  ]);
   const pricingData = Array.isArray(pricingResponse) ? pricingResponse : [];
 
   // const tocResponse = await fetchMCRReportTOC(body);
@@ -300,6 +313,10 @@ export default async function MCRReportDetailLayout({
     // 2025"), so it's forwarded verbatim (no re-parsing). Falsy/missing
     // → "" so WrittenBySection drops the line entirely (no shell, no CLS).
     lastUpdated: data.ModifiedDate || "",
+    // "Latest Developments" first-page items (SSR, limit 4). Threaded to the
+    // client container, which hands it + ownerType="mrr-report" to the shared
+    // card. Already []-gated → card self-hides on no-data/error.
+    latestNews,
     // tocContent:
     //   tocResponse.statusCode === 200 ? tocResponse.data.TableOfContent : "",
     // reportSummaryfaqs,

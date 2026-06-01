@@ -1,5 +1,11 @@
 import PCRPageContainer from "@/components/ui/sections/preseability-report/PCRPageContainer";
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
+// "Latest Developments" card (2026-06-01): SSR first-page (limit 4) fetch for
+// the right-column news card on this PCR product page. owner_type="pcr-product",
+// owner_id=product id. Returns the items array already gated to [] on
+// error/non-200/no-data, threaded to the client tree via LayoutPropsProvider
+// → read by page.tsx → passed to ProductOverview. See api.sever.ts.
+import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
 import { LayoutPropsProvider } from "@/providers/LayoutPropsProvider";
 import { SeoMetaDeta, UrlParams } from "@/types";
 import { pageNotFound, seoImage, seoImageObj } from "@/utils/helpers";
@@ -108,6 +114,15 @@ export default async function Layout({
   const seoData = typedResp.seoData as SeoMetaDeta | undefined;
   const productName = (typedResp.name as string) || slug;
 
+  // SSR "Latest Developments" first page (owner_type="pcr-product"). Fail-soft
+  // to [] (the helper guards a missing/blank owner_id and any error). Threaded
+  // into LayoutPropsProvider below so the client page can hand it to the card.
+  const latestNews = await fetchServerLatestNewsFirstPage(
+    "pcr-product",
+    typedResp.id as string,
+    4
+  );
+
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
   const pageUrl = `${baseUrl}/production-cost-report-store/${slug}`;
@@ -174,7 +189,7 @@ export default async function Layout({
         }}
       />
       <LayoutPropsProvider
-        value={{ productDetails: resp as Record<string, unknown> }}
+        value={{ productDetails: resp as Record<string, unknown>, latestNews }}
       >
         <PCRPageContainer slug={slug}>{children}</PCRPageContainer>
       </LayoutPropsProvider>

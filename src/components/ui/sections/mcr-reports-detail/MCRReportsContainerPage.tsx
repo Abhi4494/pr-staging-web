@@ -50,6 +50,14 @@ import type { Author } from "@/lib/author/api";
 // so the user gets one consistent CTA regardless of viewport.
 import BannerCta from "../../common/BannerCta";
 import { Factory } from "lucide-react";
+// "Latest Developments" card (2026-06-01): the same right-column news card
+// shipped on /resource-center/[slug], ported here per user ask. Now LIVE —
+// the layout SSR-fetches the first page (owner_type="mrr-report", limit 4) and
+// threads it in as `latestNews`, so the card renders its rows at first paint
+// (no fetch-on-mount → no CLS) directly ABOVE the pricing card. Empty/error →
+// the card self-hides. See LatestDevelopmentsRD.tsx for the CWV contract.
+import LatestDevelopmentsRD from "../../common/LatestDevelopmentsRD";
+import type { LatestDevelopmentItem } from "../../common/LatestDevelopmentsView";
 
 type SimilarReports = Record<string, string>[];
 
@@ -76,6 +84,10 @@ type Props = {
   // forwarded verbatim to <WrittenBySection />. Optional + nullable so
   // older callers / failure paths compile and the line just self-hides.
   lastUpdated?: string | null;
+  // "Latest Developments" first-page items (SSR, limit 4), threaded from the
+  // layout. Passed straight into <LatestDevelopmentsRD items={...}/> below;
+  // [] / undefined → the card's empty-state gate hides it (no shell, no CLS).
+  latestNews?: LatestDevelopmentItem[];
   // reportSummary: TrustedHTML;
   // similarReports?: Record<string, string>[];
   // tocContent: TrustedHTML;
@@ -124,6 +136,8 @@ function MCRReportsContainer({
   reportFaqs,
   // "Last Updated <date>" — forwarded to <WrittenBySection /> in banner.
   lastUpdated,
+  // "Latest Developments" SSR first-page items — handed to the sidebar card.
+  latestNews,
 }: // reportSummary,
 // similarReports,
 // tocContent,
@@ -302,6 +316,27 @@ Props) {
                 {children}
               </div>
               <div className="w-full col-span-12 lg:col-span-4 xl:col-span-3">
+                {/* "Latest Developments" card (2026-06-01) — sits ABOVE the
+                    pricing card in the sidebar (user spec). SSR first-page
+                    items render synchronously at first paint, so it never
+                    shifts the (sticky) pricing card below it. `mb-6` matches
+                    the sidebar's vertical rhythm.
+                    Gate the WHOLE wrapper (not just the card) on data: when
+                    there's no news (empty/error/endpoint-not-live), the card
+                    returns null — but the `mb-6` wrapper would otherwise stay
+                    in the DOM and its 24px margin would push the pricing card
+                    down (orphan-margin gap). Gating here removes the div AND
+                    its margin, so "no component" truly means "no space". */}
+                {latestNews && latestNews.length > 0 && (
+                  <div className="mb-6">
+                    <LatestDevelopmentsRD
+                      ownerType="mrr-report"
+                      items={latestNews}
+                      productId={id}
+                      productName={reportName}
+                    />
+                  </div>
+                )}
                 {isValidPricingData && (
                   <MCRPricingCard
                     reportid={id}

@@ -4,6 +4,13 @@ import { usePathname, useRouter } from "next/navigation";
 import React, { ReactNode } from "react";
 import PCRPricingCard from "../preseability-report/PCRPricingCard";
 import { PCRPricingPlan } from "@/interfaces";
+// "Latest Developments" card (2026-06-01): ported from /resource-center/[slug]
+// per user ask. Now LIVE — the layout SSR-fetches the first page
+// (owner_type="pcr-report", limit 4) and threads it in as `latestNews`, so the
+// card renders its rows at first paint (no fetch-on-mount → no CLS) directly
+// ABOVE the pricing card. Empty/error → the card self-hides.
+import LatestDevelopmentsRD from "../../common/LatestDevelopmentsRD";
+import type { LatestDevelopmentItem } from "../../common/LatestDevelopmentsView";
 // Author Module (2026-04-27 — PCR pass):
 //   AuthorsSection USED to live inside this component below the children
 //   (gated on the summary-tab pathname). Moved out 2026-04-27 per user
@@ -30,6 +37,10 @@ type Props = {
   report?: Record<string, unknown>;
   slug?: string;
   pricingDetails?: PCRPricingPlan[];
+  // "Latest Developments" SSR first-page items (owner_type="pcr-report",
+  // limit 4), threaded from the layout. Passed straight to the sidebar card;
+  // [] / undefined → the card's empty-state gate hides it (no shell, no CLS).
+  latestNews?: LatestDevelopmentItem[];
   // OLD (preserved per memory rule "never delete old code"):
   //   `authors` prop fed the in-grid AuthorsSection. The card now lives at
   //   the layout level, so this component no longer needs to know about
@@ -53,6 +64,7 @@ function ReportOverview({
   report,
   slug,
   pricingDetails,
+  latestNews,
 }: Props) {
   // const [activeTab, setActiveTab] = useState(1);
 
@@ -87,8 +99,8 @@ function ReportOverview({
   return (
     <>
       <ActiveTabContext.Provider value={{ report, slug }}>
-        <div className="grid grid-cols-12 gap-6 stn-pad-x">
-          <div className="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col">
+        <div className="grid grid-cols-12 gap-6 lg:px-[36px]">
+          <div className="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col tab-lg:px-[36px] tab-sm:px-4">
             <nav
               className="text-white flex rounded-t-xl overflow-hidden"
               // style={navGradient}
@@ -126,6 +138,22 @@ function ReportOverview({
             */}
           </div>
           <div className="col-span-12 lg:col-span-4 xl:col-span-3 tab-lg:px-[36px] tab-sm:px-4 mt-0">
+            {/* "Latest Developments" card (2026-06-01) — ABOVE the pricing
+                card (user spec). SSR first-page items → no CLS on the sticky
+                pricing card below. Gate the WHOLE wrapper on data so the
+                `mb-6` div + its 24px margin disappear when there's no news —
+                otherwise the empty wrapper leaves an orphan-margin gap above
+                the pricing card ("no component" must mean "no space"). */}
+            {latestNews && latestNews.length > 0 && (
+              <div className="mb-6">
+                <LatestDevelopmentsRD
+                  ownerType="pcr-report"
+                  items={latestNews}
+                  productId={report?.id as string}
+                  productName={(report?.name as string) ?? ""}
+                />
+              </div>
+            )}
             <PCRPricingCard
               reportId={report?.id as string}
               className="top-0!"

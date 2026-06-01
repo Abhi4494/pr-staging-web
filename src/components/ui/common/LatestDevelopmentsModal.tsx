@@ -85,6 +85,20 @@ type Props = {
   // / empty / omitted, the existing paginated flow runs unchanged.
   // Source: clicked from a news row on the LatestDevelopments card.
   newsId?: string | null;
+  // (2026-06-01) Pluggable data fetcher. Defaults to the price-trend-product
+  // fetcher (`fetchPostPriceTrendsLatestNews`) so the existing resource-center
+  // usage is unchanged. The three RD pages pass their owner-typed fetcher
+  // instead (`fetchMrrReportLatestNews` / `fetchPcrReportLatestNews` /
+  // `fetchPcrProductLatestNews`) — all four hit the same unified
+  // `news/latest-news/list` endpoint, differing only by `owner_type`. Signature
+  // + return contract are identical across all of them, so everything
+  // downstream (shape-check, pagination, single-item) works without branching.
+  fetcher?: (
+    productId: number | string,
+    page: number,
+    limit: number,
+    newsId?: string | null
+  ) => Promise<unknown>;
   onClose: () => void;
 };
 
@@ -110,6 +124,10 @@ const LatestDevelopmentsModal = ({
   productName,
   // (2026-05-29) Single-item-mode filter — see Props comment.
   newsId,
+  // (2026-06-01) Pluggable fetcher — defaults to the live PT endpoint so
+  // resource-center behaves exactly as before; RD pages pass the dummy
+  // fetcher. See Props comment.
+  fetcher = fetchPostPriceTrendsLatestNews,
   onClose,
 }: Props) => {
   // (2026-05-29) Derived single-item flag. Normalizes the prop into a
@@ -178,7 +196,11 @@ const LatestDevelopmentsModal = ({
       setIsLoading(true);
       setErrored(false);
       try {
-        const resp = await fetchPostPriceTrendsLatestNews(
+        // (2026-06-01) Use the injected `fetcher` (defaults to the live PT
+        // endpoint) instead of calling `fetchPostPriceTrendsLatestNews`
+        // directly, so the RD pages can route this same modal at the dummy
+        // endpoint. Same args, same return shape — see Props.fetcher.
+        const resp = await fetcher(
           productId,
           nextPage,
           PAGE_LIMIT,
@@ -232,7 +254,10 @@ const LatestDevelopmentsModal = ({
         setIsLoading(false);
       }
     },
-    [productId, isLoading, newsId, isSingleItemMode]
+    // `fetcher` added to deps (2026-06-01). Callers pass a stable
+    // module-level function reference (the owner-typed fetchers in
+    // price-trends/api.ts), so this does not cause refetch churn.
+    [productId, isLoading, newsId, isSingleItemMode, fetcher]
   );
 
   // ───────────────────────────────────────────────────────────────────
