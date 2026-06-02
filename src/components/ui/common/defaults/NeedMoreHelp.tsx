@@ -190,23 +190,32 @@ function NeedMoreHelpSection({
             // full-width columns — the wider translated heading can't starve
             // them (no APAC clip).
             //
-            // BREAKPOINT RAISED 1281px → 1566px (2026-06-02): the contact-email
+            // BREAKPOINT RAISED 1281px → 1427px (2026-06-02): the contact-email
             // typo fix lengthened "Sales@prourementresource.com" →
             // "Sales@procurementresource.com" (+1 char ×3 columns), which pushed
-            // the three regional columns wide enough to clip the APAC column off
-            // the card's right edge in the side-by-side layout between ~1281px
-            // and ~1566px on the EN tree too. So the side-by-side switch now
-            // waits until 1566px; below that, EN stacks the heading above the
-            // columns (the same posture the localized tree always uses), giving
-            // them the full card width. >1566px is unchanged (side-by-side).
+            // the three regional columns past the card's right edge in the
+            // side-by-side layout on the EN tree (the APAC column clipped off
+            // the rounded right edge).
+            // MEASURED clip point (Playwright, this report page): heading +
+            // columns need 1289px of card width; page chrome (stn-pad-x +
+            // scrollbar) is a constant 137px → the columns fit cleanly only at
+            // viewport ≥ 1427px (1289 + 137 = 1426). At 1366px the columns
+            // overflow the card by ~16px (clip); at 1427px they sit 45px inside
+            // (clean). So the side-by-side switch now waits until 1427px; below
+            // that, EN stacks the heading above the columns (the posture the
+            // localized tree always uses), giving them the full card width.
+            // ≥1427px is the unchanged side-by-side design. (Note: browser zoom
+            // shifts the EFFECTIVE css width — 90% zoom on a 1366px screen ≈
+            // 1518 css px, which is why it looked fine zoomed out.)
             // Localized (stackFooter2Heading=true) stays always-stacked — its
-            // heading is wider still, so it never goes side-by-side.
+            // translated heading is wider still, so it never goes side-by-side.
             // OLD: min-[1281px]:flex-row min-[1281px]:items-center
+            // OLD (intermediate guess): min-[1566px]:...
             <div
               className={`flex flex-col gap-2 justify-between rounded-lg bg-blue-4 text-white py-4 ${
                 stackFooter2Heading
                   ? ""
-                  : "min-[1566px]:flex-row min-[1566px]:items-center"
+                  : "min-[1427px]:flex-row min-[1427px]:items-center"
               }`}
             >
               <div className="var-fsize flex items-center desk-sm:h-20 desk-sm:mb-2">
