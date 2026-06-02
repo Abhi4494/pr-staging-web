@@ -123,7 +123,7 @@ function NeedMoreHelpSection({
                   </span>
                   <span className="flex gap-2 truncate">
                     <Icon name="mail" />
-                    Sales@prourementresource.com
+                    Sales@procurementresource.com
                   </span>
                 </div>
                 <div className="flex flex-col xl:flex-col md:flex-row md:justify-between gap-2 bg-indigo-9 p-3 rounded-lg">
@@ -134,7 +134,7 @@ function NeedMoreHelpSection({
                   </span>
                   <span className="flex gap-2 truncate">
                     <Icon name="mail" />
-                    Sales@prourementresource.com
+                    Sales@procurementresource.com
                   </span>
                 </div>
                 <div className="flex flex-col xl:flex-col md:flex-row md:justify-between gap-2 bg-indigo-9 p-3 rounded-lg">
@@ -147,7 +147,7 @@ function NeedMoreHelpSection({
                   </span>
                   <span className="flex gap-2 truncate">
                     <Icon name="mail" />
-                    Sales@prourementresource.com
+                    Sales@procurementresource.com
                   </span>
                 </div>
               </div>
