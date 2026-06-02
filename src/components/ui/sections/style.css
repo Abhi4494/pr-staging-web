@@ -639,9 +639,14 @@
 }
 
 @media only screen and (min-width: 1200px) {
-  .mcr-key-insights-table .stn-pad-x {
+  /* Height cap removed 2026-05-26 — mirrors the PCR fix at
+     `.pcr-key-insights-table .stn-pad-x` further down this file
+     (production-cost-report-store/[slug] reference, see "pcr pages" band).
+     The 1260px clamp was forcing tall MCR key-insights tables to overflow
+     into the section below; let it grow with content instead. */
+  /* .mcr-key-insights-table .stn-pad-x {
     height: 1260px;
-  }
+  } */
 }
 /* .mcr-key-insights-table h3 {
   font-size: 38px;
@@ -685,7 +690,18 @@
   position: relative;
 }
 @media only screen and (min-width: 1200px) {
-  .mcr-key-insights-table .key-in-image-area {
+  /* Container height removed 2026-05-26 — same rationale as the PCR mirror at
+     `.pcr-key-insights-table .key-in-image-area` further down this file.
+     A fixed 372px on the WRAPPER was capping the section and forcing tall
+     tables to overflow into the next section; pin the decorative bg <Image>
+     to Figma's 372px on the `> img` instead. The image is position:absolute
+     (Tailwind), so it stays anchored to the top of .key-in-image-area while
+     the wrapper grows with the table, and content past 372px lands on
+     .table-area's own gradient (see below) with no visual seam. */
+  /* .mcr-key-insights-table .key-in-image-area {
+    height: 372px;
+  } */
+  .mcr-key-insights-table .key-in-image-area > img {
     height: 372px;
   }
 }
@@ -707,9 +723,13 @@
 .mcr-key-insights-table .table-area table a {
   @apply text-blue-1;
 }
-.mcr-key-insights-table .table-area table tr:first-child {
+/* First-row hide commented out 2026-05-26 — mirrors the PCR fix at
+   `.pcr-key-insights-table .table-area table tr:first-child`. The backend
+   now ships meaningful first-row content (no separate banner row), so
+   hiding it lost real data. Keep the rule as a comment for revert traceability. */
+/* .mcr-key-insights-table .table-area table tr:first-child {
   @apply hidden;
-}
+} */
 .mcr-key-insights-table .table-area strong {
   font-family: "Lora", serif;
   /* display: block; */

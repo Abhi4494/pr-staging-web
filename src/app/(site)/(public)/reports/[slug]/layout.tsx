@@ -55,6 +55,15 @@ import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 // guidance for a physical plant).
 import BannerCta from "@/components/ui/common/BannerCta";
 import { Factory } from "lucide-react";
+// Localized routes (2026-05-26): the report-details response now ships a
+// `language_versions[]` array listing every language this report has been
+// translated into. We fold it into Next.js's `alternates.languages` so the
+// EN page advertises reciprocal hreflang links to its translations.
+// Canonical for EN is left as-is (API returns the correct URL for EN).
+import {
+  buildHreflangAlternates,
+  type LanguageVersion,
+} from "@/lib/mcr/lang";
 
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
@@ -70,11 +79,23 @@ export async function generateMetadata({ params }: UrlParams) {
 
   if (!seoData) return;
 
+  // Hreflang alternates from `language_versions[]` (2026-05-26). Empty/missing
+  // → undefined → spread is a no-op → field omitted entirely (per "skip when
+  // empty" decision — legacy EN-only reports stay alternates-free).
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const hreflangLanguages = buildHreflangAlternates(
+    seoData.language_versions as LanguageVersion[] | undefined,
+    baseUrl,
+  );
+
   return {
     title: seoData.MetaTitle,
     description: seoData.MetaDescription,
     alternates: {
       canonical: seoData.CanonicalUrl,
+      // OLD (preserved per memory rule): alternates had only `canonical`.
+      ...(hreflangLanguages ? { languages: hreflangLanguages } : {}),
     },
     keywords: seoData.MetaKeywords,
     robots: {

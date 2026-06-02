@@ -7,6 +7,12 @@ import React, { useState } from "react";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { CommonPricingPlan, PlanRule, SubFeature } from "@/interfaces";
 import Link from "next/link";
+// Static-words wiring (2026-05-26): translate the two visible English
+// strings on this section (Compare-&-Choose heading and the per-card
+// BUY NOW CTA) via the API's `static_words` object surfaced on
+// ReportDetails context. EN tree has no provider → context undefined →
+// falls back to the hardcoded English literals via `||`.
+import { ReportDetails } from "./MCRReportsContainerPage";
 
 type Props = {
   className?: string;
@@ -156,6 +162,30 @@ export default function MCRReportPricingDetails({
   reportid,
 }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  // Static-words wiring (2026-05-26) — see import-block comment for context.
+  // `||` (not `??`) so an empty-string API value also falls through to
+  // the EN literal: missing translation = render English, not blank.
+  const context = React.useContext(ReportDetails);
+  const staticWords = context?.staticWords;
+  // OLD (preserved per memory rule "never delete old code"):
+  //   const compareHeadingLabel =
+  //     staticWords?.compare_choose_report ??
+  //     "Compare & Choose the Right Report Version for You";
+  //   const buyNowLabel = staticWords?.buy_now ?? "BUY NOW";
+  const compareHeadingLabel =
+    staticWords?.compare_choose_report ||
+    "Compare & Choose the Right Report Version for You";
+  // Same `buy_now` key as the side-card on MCRPricingCard.tsx. Fallback
+  // keeps the existing ALL-CAPS treatment for EN; translated values come
+  // through as title-case (matches the side-card render) — visual
+  // mismatch between caps and title-case is acceptable trade-off vs
+  // shipping an untranslated string.
+  const buyNowLabel = staticWords?.buy_now || "BUY NOW";
+  // Discount suffix word (2026-06-02): appended after the DYNAMIC percentage in
+  // each plan card's discount badge (`${card.discount}% ${offLabel}`). EN tree
+  // → "OFF"; localized tree → API `off` (e.g. ES "DE DESCUENTO"). Same key the
+  // side-card (MCRPricingCard) uses.
+  const offLabel = staticWords?.off || "OFF";
 
   const isPricingDataValid = isArrayValidAndNotEmpty(pricingDetails);
 
@@ -191,11 +221,17 @@ export default function MCRReportPricingDetails({
       >
         <div className="pricing-container">
           <div className="bg-white stn-pad-x">
-            {/* <h2 className="stn-h2 font-normal! text-purple-1 text-center mb-10">
-              Compare & Choose the Right Report Version for You
-            </h2> */}
+            {/* OLD (preserved per memory rule "never delete old code"):
+                  <h2 className="stn-h2 font-normal! text-purple-1 text-center mb-10">
+                    Compare & Choose the Right Report Version for You
+                  </h2>
+                Heading demoted from <h2> to <p.font-heading> on 2026-05-27
+                as part of the cross-page non-H1 retune. Text now driven
+                by staticWords?.compare_choose_report (MCR localized tree);
+                EN falls back to the original literal via the `||` chain
+                in the variable definition. */}
             <p className="stn-h2 font-normal! text-purple-1 text-center mb-10 font-heading">
-              Compare & Choose the Right Report Version for You
+              {compareHeadingLabel}
             </p>
 
             {/* Payment Methods */}
@@ -267,7 +303,10 @@ export default function MCRReportPricingDetails({
                             Number(card.discount) === 0 ? "hidden" : ""
                           }`}
                         >
-                          {card.discount}% OFF
+                          {/* OLD (preserved per memory rule): {card.discount}% OFF
+                              "OFF" now driven by offLabel (API `off` localized,
+                              else "OFF"). */}
+                          {card.discount}% {offLabel}
                         </div>
                       )}
                       {/* <h3 className="text-left text-2xl font-semibold mb-4">
@@ -307,7 +346,11 @@ export default function MCRReportPricingDetails({
                             : ""
                         }`}
                       >
-                        BUY NOW
+                        {/* OLD (preserved per memory rule "never delete old code"):
+                              BUY NOW
+                            Now driven by staticWords?.buy_now (same key as the
+                            side-card on MCRPricingCard.tsx). */}
+                        {buyNowLabel}
                       </Link>
                     </div>
 

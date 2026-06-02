@@ -7,11 +7,24 @@ function SimilarReportSList() {
   const context = React.useContext(ReportDetails);
 
   const reportList = context?.similarReports;
+  // Static-words wiring (2026-05-26): EN tree falls through to "Similar
+  // Reports" via `||`; localized tree gets the API-shipped translation
+  // (e.g. ES: "Informes similares"). `||` (not `??`) so an empty-string
+  // API value also falls back to the EN literal. Single string — no
+  // per-item label.
+  // OLD (preserved per memory rule "never delete old code"):
+  //   const similarReportsLabel = context?.staticWords?.similar_reports ?? "Similar Reports";
+  const similarReportsLabel = context?.staticWords?.similar_reports || "Similar Reports";
 
   return (
     <>
       <div className="bg-gray-4 p-2">
-        <p className="text-purple-1 text-center mb-2">Similar Reports</p>
+        <p className="text-purple-1 text-center mb-2">
+          {/* OLD (preserved per memory rule "never delete old code"):
+                Similar Reports
+              Now driven by staticWords?.similar_reports. */}
+          {similarReportsLabel}
+        </p>
         <div className="flex flex-wrap gap-2">
           {reportList?.map((report, index) => {
             return (
