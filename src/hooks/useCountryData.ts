@@ -32,11 +32,25 @@ const useCountryData = (isNeeded = true) => {
           })
             .then((resp) => resp.json())
             .then((resp) => {
-              const countryCode = resp?.country || "us";
+              const countryCode = (resp?.country || "us").toLowerCase();
               callback(countryCode);
+              // Force intl-tel-input to actually SELECT the detected country.
+              // This fires the `countrychange` event, which runs the listener
+              // below → our React state (countryData + countryCode) gets set
+              // to the visitor's country. Needed because with separateDialCode
+              // + initialCountry:"auto", ITI parks on the globe placeholder and
+              // never selects on its own (handleAutoCountry's globe guard skips
+              // setCountry), so countrychange would otherwise never fire and the
+              // dial code would stay stuck on the "+1" default for everyone.
+              // `iti` is safe to use here — the async fetch().then() resolves
+              // long after `const iti = ...` has been assigned.
+              iti.setCountry(countryCode);
             })
             .catch(() => {
+              // Network/parse failure → fall back to US (+1), same as before,
+              // but still force-select so the listener fires and the code shows.
               callback("us");
+              iti.setCountry("us");
             });
         },
         separateDialCode: true,
