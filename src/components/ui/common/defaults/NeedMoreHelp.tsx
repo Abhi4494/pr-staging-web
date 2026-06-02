@@ -185,15 +185,28 @@ function NeedMoreHelpSection({
             // unconditional — `min-[1281px]:flex-row min-[1281px]:items-center`
             // always applied:
             //   className="flex flex-col gap-2 min-[1281px]:flex-row justify-between min-[1281px]:items-center rounded-lg bg-blue-4 text-white py-4"
-            // Now gated: when `stackFooter2Heading` is set (localized tree) we
+            // Then gated: when `stackFooter2Heading` is set (localized tree) we
             // DROP those two classes so the heading stays stacked above the
             // full-width columns — the wider translated heading can't starve
-            // them (no APAC clip). EN omits the prop → identical side-by-side.
+            // them (no APAC clip).
+            //
+            // BREAKPOINT RAISED 1281px → 1566px (2026-06-02): the contact-email
+            // typo fix lengthened "Sales@prourementresource.com" →
+            // "Sales@procurementresource.com" (+1 char ×3 columns), which pushed
+            // the three regional columns wide enough to clip the APAC column off
+            // the card's right edge in the side-by-side layout between ~1281px
+            // and ~1566px on the EN tree too. So the side-by-side switch now
+            // waits until 1566px; below that, EN stacks the heading above the
+            // columns (the same posture the localized tree always uses), giving
+            // them the full card width. >1566px is unchanged (side-by-side).
+            // Localized (stackFooter2Heading=true) stays always-stacked — its
+            // heading is wider still, so it never goes side-by-side.
+            // OLD: min-[1281px]:flex-row min-[1281px]:items-center
             <div
               className={`flex flex-col gap-2 justify-between rounded-lg bg-blue-4 text-white py-4 ${
                 stackFooter2Heading
                   ? ""
-                  : "min-[1281px]:flex-row min-[1281px]:items-center"
+                  : "min-[1566px]:flex-row min-[1566px]:items-center"
               }`}
             >
               <div className="var-fsize flex items-center desk-sm:h-20 desk-sm:mb-2">

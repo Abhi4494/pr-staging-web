@@ -167,6 +167,12 @@ type MCRReportContext = {
   // true when the container renders outside a localized layout (EN passes
   // nothing → container default → context true).
   isEN?: boolean;
+  // Lang-aware Request-Sample href (2026-06-02): surfaced on the context so
+  // descendants that build their OWN forward-nav to /request-sample (e.g.
+  // AdditionalLinks) can use the lang-prefixed URL instead of a hardcoded
+  // `/reports/{slug}/request-sample` base. Undefined on the EN tree → those
+  // descendants fall back to the un-prefixed path (EN unchanged).
+  requestSampleHref?: string;
 };
 
 export const ReportDetails = React.createContext<MCRReportContext | null>(null);
@@ -323,6 +329,10 @@ Props) {
           // re-inferring from staticWords/pathname. Defaults true (EN) when no
           // localized layout passed a value.
           isEN,
+          // Lang-aware Request-Sample href (2026-06-02) — so AdditionalLinks'
+          // forward-nav stays in the localized tree. Undefined on EN → EN
+          // descendants use their hardcoded `/reports/{slug}/request-sample`.
+          requestSampleHref,
         }}
       >
         {popUpName && (
