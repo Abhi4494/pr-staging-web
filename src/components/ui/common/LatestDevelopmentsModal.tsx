@@ -100,6 +100,10 @@ type Props = {
     newsId?: string | null
   ) => Promise<unknown>;
   onClose: () => void;
+  // Localized header labels (2026-06-02) — passed down from the card so the
+  // modal's title + subtitle match. Optional; falsy → the English literals.
+  latestDevelopmentsLabel?: string;
+  newsUpdatesLabel?: string;
 };
 
 // Modal-variant date formatter. Card formatter produces "MAY 27"; the
@@ -128,6 +132,9 @@ const LatestDevelopmentsModal = ({
   // resource-center behaves exactly as before; RD pages pass the dummy
   // fetcher. See Props comment.
   fetcher = fetchPostPriceTrendsLatestNews,
+  // Falsy → English literals in the header below (non-MCR callers unchanged).
+  latestDevelopmentsLabel,
+  newsUpdatesLabel,
   onClose,
 }: Props) => {
   // (2026-05-29) Derived single-item flag. Normalizes the prop into a
@@ -400,7 +407,8 @@ const LatestDevelopmentsModal = ({
               id="latest-developments-modal-title"
               className="font-body text-2xl font-bold text-black-1"
             >
-              Latest Developments
+              {/* OLD (preserved per memory rule): Latest Developments */}
+              {latestDevelopmentsLabel || "Latest Developments"}
             </h2>
             {/* Subtitle (Figma):
                   Inter 14px / 400 / #667382
@@ -408,9 +416,19 @@ const LatestDevelopmentsModal = ({
                 more surfaces need it, promote to `--text-muted-2` in
                 globals.css. */}
             <p className="font-body text-sm font-normal text-[#667382]">
+              {/* OLD (preserved per memory rule):
+                    {productName ? `${productName} market — news, regulation and operational updates` : "News, regulation and operational updates"}
+                  The trailing phrase is now localized via the `news_regulation_
+                  operational_updates` static word; EN keeps the original casing
+                  per branch (lowercase after "market —", capitalized standalone)
+                  through the two `||` fallback literals. */}
               {productName
-                ? `${productName} market — news, regulation and operational updates`
-                : "News, regulation and operational updates"}
+                ? `${productName} market — ${
+                    newsUpdatesLabel ||
+                    "news, regulation and operational updates"
+                  }`
+                : newsUpdatesLabel ||
+                  "News, regulation and operational updates"}
             </p>
           </div>
           {/* Close button (Figma spec).

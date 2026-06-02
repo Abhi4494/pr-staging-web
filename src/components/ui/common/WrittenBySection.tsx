@@ -112,6 +112,15 @@ interface WrittenBySectionProps {
    * as e.g. "Última actualización: May, 2026" in Spanish.
    */
   lastUpdatedLabel?: string;
+
+  /**
+   * Translated "Written By" label (2026-06-02, MCR localized routes). Optional
+   * — falsy → hardcoded English "Written By" in BOTH the single-author
+   * (forwarded to <WrittenByStrip />) and multi-author paths, so every existing
+   * caller is byte-identical without passing it. The localized MCR banner
+   * passes `writtenByLabel={staticWords?.written_by}` (e.g. "Escrito por").
+   */
+  writtenByLabel?: string;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -154,6 +163,9 @@ const WrittenBySection = ({
   // Localized "Last Updated" label (2026-05-26). Falsy → fall back to
   // the hardcoded English literal below so EN callers stay byte-identical.
   lastUpdatedLabel,
+  // Localized "Written By" label (2026-06-02). Falsy → "Written By" in both
+  // author paths (EN callers byte-identical).
+  writtenByLabel,
 }: WrittenBySectionProps) => {
 
   // Normalise the "Last Updated" value once. CMS/API-fed, so coerce
@@ -210,6 +222,9 @@ const WrittenBySection = ({
         image={a.profile_image || undefined}
         name={a.author_name}
         reverse={reverse}
+        // Forward the localized label; WrittenByStrip falls back to "Written
+        // By" when it's falsy (EN unchanged).
+        writtenByLabel={writtenByLabel}
       />
     );
   } else if (hasAuthors) {
@@ -244,7 +259,10 @@ const WrittenBySection = ({
             className="text-white font-semibold text-xs capitalize"
             style={{ lineHeight: "9.34px" }}
           >
-            Written By
+            {/* OLD (preserved per memory rule): Written By
+                Resolved label — API `written_by` on the localized tree, else
+                "Written By". Same fallback as the single-author strip. */}
+            {writtenByLabel || "Written By"}
           </span>
           <span className="text-white font-semibold text-base leading-normal mt-1">
             {joined}

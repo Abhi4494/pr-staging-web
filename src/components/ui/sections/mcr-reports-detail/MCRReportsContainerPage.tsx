@@ -373,6 +373,12 @@ Props) {
           className="pt-6 max-[1481px]:pt-10"
           authors={authors}
           lastUpdated={lastUpdated}
+          // Localized "Last Updated" prefix (2026-06-02 — was missing; the
+          // WrittenBySection prop existed but the container never passed it).
+          // EN → undefined → "Last Updated".
+          lastUpdatedLabel={staticWords?.last_updated}
+          // Localized "Written By" (2026-06-02); EN → undefined → "Written By".
+          writtenByLabel={staticWords?.written_by}
         />
         {/* Mobile-only CTA twin — desktop instance is in
             bannerData.rightSection (with the book image), which is
@@ -384,7 +390,12 @@ Props) {
           // EN omits requestSampleHref → falls back to the original un-prefixed
           // URL (EN unchanged). Localized layout passes the lang-prefixed href.
           href={requestSampleHref ?? `/reports/${slug}/request-sample`}
-          label="Explore Plant Setup Costs"
+          // Localized (2026-06-02): label + trust caption from static_words; EN
+          // passes nothing → BannerCta's English literals via the `||` fallback.
+          label={
+            staticWords?.explore_plant_setup_costs || "Explore Plant Setup Costs"
+          }
+          caption={staticWords?.trusted_by_clients || "Trusted by 200+ Clients"}
           icon={<Factory size={18} strokeWidth={2.25} />}
         />
         </Banner>
@@ -421,6 +432,13 @@ Props) {
                       items={latestNews}
                       productId={id}
                       productName={reportName}
+                      // Localized card + modal labels (2026-06-02); EN →
+                      // undefined → English literals downstream.
+                      latestDevelopmentsLabel={staticWords?.latest_developments}
+                      readMoreLabel={staticWords?.read_more}
+                      newsUpdatesLabel={
+                        staticWords?.news_regulation_operational_updates
+                      }
                     />
                   </div>
                 )}
@@ -516,6 +534,12 @@ Props) {
                 */}
                 <ProductFaqs
                   faqs={reportFaqs}
+                  // Localized heading (2026-06-02); EN → default "Frequently
+                  // Asked Questions" via the `||` fallback.
+                  heading={
+                    staticWords?.frequently_asked_questions ||
+                    "Frequently Asked Questions"
+                  }
                   headingAs="h3"
                   sectionBandClassName="mb-[42px] -mt-2"
                   headingBgClassName=""

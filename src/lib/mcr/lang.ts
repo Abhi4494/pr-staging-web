@@ -173,8 +173,13 @@ export type LanguageVersion = {
  * URL construction:
  *   - we IGNORE `version.canonical_url` (see header note re: backend scheme
  *     mismatch) and build the URL ourselves via pathForReport()
- *   - tab segment intentionally omitted — hreflang alternates point to the
- *     summary page; tab pages are not separately indexed
+ *   - `tab` segment: omitted by default (summary-page alternates). Pass a tab
+ *     (e.g. "toc") and every per-language URL gets that segment appended, so a
+ *     tab route's hreflang set points at the SAME tab in each language. The
+ *     [slug] layout passes no tab (summary alternates); the [slug]/[tab] layout
+ *     passes its tab so each tab page's alternates are tab-specific (added
+ *     2026-06-02 per user request — keep tab hreflang in lockstep with the
+ *     tab canonical).
  *   - unknown language codes (not in MCRLangCode union + not 'EN') are
  *     silently skipped — defensive in case backend ships a code we haven't
  *     wired up yet
@@ -182,10 +187,14 @@ export type LanguageVersion = {
  * @param versions  the `language_versions[]` array straight off the response
  * @param baseUrl   absolute host prefix, e.g. https://www.procurementresource.com
  *                  — usually `process.env.NEXT_PUBLIC_APP_URL`
+ * @param tab       optional tab segment (e.g. "toc", "pricing-details",
+ *                  "request-sample") appended to every alternate URL. Omit for
+ *                  summary-page alternates.
  */
 export function buildHreflangAlternates(
   versions: LanguageVersion[] | undefined | null,
   baseUrl: string,
+  tab?: string,
 ): Record<string, string> | undefined {
   if (!Array.isArray(versions) || versions.length === 0) return undefined;
 
@@ -199,7 +208,10 @@ export function buildHreflangAlternates(
     // non-EN set by design).
     if (!isEn && !MCR_LANG_CODES_LOWER.has(upper.toLowerCase())) continue;
 
-    const path = pathForReport(v.url, upper as MCRLangCode);
+    // `tab` (undefined for summary alternates) flows through to pathForReport,
+    // which appends `/${tab}` only when present — so summary calls stay
+    // byte-identical to before this param existed.
+    const path = pathForReport(v.url, upper as MCRLangCode, tab);
     // `v.hreflang` is the source-of-truth key — backend already emits
     // "x-default" for EN and lowercase ISO for everything else. Falling
     // back to `upper.toLowerCase()` only if the field is missing, which

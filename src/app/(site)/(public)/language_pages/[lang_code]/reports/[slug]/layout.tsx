@@ -299,9 +299,16 @@ export default async function LocalizedMCRReportDetailLayout({
           />
           <BannerCta
             href={`/${langLower}/reports/${slug}/request-sample`}
-            // No static_words key exists for this marketing CTA label, so it
-            // mirrors EN verbatim. Revisit if the backend adds a key.
-            label="Explore Plant Setup Costs"
+            // Localized (2026-06-02): backend now ships these — label +
+            // trust caption from static_words, English `||` fallback otherwise.
+            // OLD: label="Explore Plant Setup Costs" (no key existed at the time)
+            label={
+              staticWords?.explore_plant_setup_costs ||
+              "Explore Plant Setup Costs"
+            }
+            caption={
+              staticWords?.trusted_by_clients || "Trusted by 200+ Clients"
+            }
             icon={<Factory size={18} strokeWidth={2.25} />}
             className="w-11/12 self-end"
           />

@@ -102,11 +102,33 @@ export type MCRStaticKey =
   | 'newsletter_section'
   | 'newsletter_subscribe_text'
   | 'enter_email_address'
-  | 'subscribe_button';
+  | 'subscribe_button'
+  // Feature-expansion keys (2026-06-02): added to MCR's static_words AFTER the
+  // initial dummy/MCR Static.txt generation, as new RD-page features shipped
+  // (in-banner CTA, Latest Developments card, FAQ accordion, byline). They live
+  // in the union (so `staticWords?.<key>` type-checks at every render site) but
+  // have NO MCR_STATIC reference rows — the live API is their sole source, and
+  // MCR_STATIC is now Partial (see below). EN fallback is the inline literal at
+  // each call site, same as every other key.
+  | 'explore_plant_setup_costs' // BannerCta label ("Explore Plant Setup Costs")
+  | 'trusted_by_clients' // BannerCta caption ("Trusted by 200+ Clients")
+  | 'latest_developments' // LatestDevelopments card/modal title
+  | 'read_more' // LatestDevelopments card "Read More" CTA
+  | 'news_regulation_operational_updates' // LatestDevelopments modal subtitle
+  | 'frequently_asked_questions' // ProductFaqs accordion heading
+  | 'written_by'; // WrittenBy byline label
 
 type Entry = Record<MCRLangCode, string>;
 
-export const MCR_STATIC: Record<MCRStaticKey, Entry> = {
+// Partial (2026-06-02): the union is the FULL API static_words contract, but
+// this reference table only holds the keys that were present in the source
+// dump (dummy/MCR Static.txt). Newer API-only keys (the feature-expansion
+// block at the end of MCRStaticKey) intentionally have no rows here — the live
+// API supplies them and EN fallback is inline at each call site. `t()` already
+// guards `if (!entry) return ''`, so a missing key is safe. This table is dead
+// reference data anyway (never bundled at runtime — only the TYPES are
+// imported; see lang.ts header), so Partial costs nothing.
+export const MCR_STATIC: Partial<Record<MCRStaticKey, Entry>> = {
   last_updated: {
     'EN': 'Last Updated: April, 2026',
     'AR': 'آخر تحديث: أبريل 2026',
