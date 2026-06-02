@@ -42,6 +42,12 @@ const PhoneNumberInputV2: React.FC<Props> = ({
     allCountryData: countryData,
     selectedCountryData,
     setSelectedCountryData,
+    // `selectedCountryCode` is the SAME value `handleSubmit` prepends to the
+    // phone number (`effectiveCountryCode = selectedCountryCode || ...`). It
+    // defaults to "+1" in useCountryData and updates on country selection.
+    // We display IT (not `selectedCountryData?.dialCodePlus`) so the dial code
+    // shown to the user is always exactly what gets submitted — see fix below.
+    selectedCountryCode,
     setSelectedCountryCode,
   } = useFormContextV2();
   //   const [phoneNumber, setPhoneNumber] = useState<string>("");
@@ -117,7 +123,18 @@ const PhoneNumberInputV2: React.FC<Props> = ({
               )}
             </span>
           </div>
-          <span>{selectedCountryData?.dialCodePlus}</span>
+          {/* BUGFIX 2026-06-02: was `selectedCountryData?.dialCodePlus`, which
+              stays null until a `countrychange` event fires — and geo-IP
+              `initialCountry:"auto"` never fires it, so the span rendered EMPTY
+              while submit still prepended the "+1" default from
+              `selectedCountryCode`. Users couldn't see the code, so they never
+              corrected it and their number went out wrongly prefixed with +1.
+              Now we render `selectedCountryCode` (the exact value submit uses),
+              so the dial code is always visible + changeable via the dropdown.
+              Mirrors how common-inputs/PhoneInput + get-in-touch/PhoneInput
+              already display it. Old line:
+              <span>{selectedCountryData?.dialCodePlus}</span> */}
+          <span>{selectedCountryCode || selectedCountryData?.dialCodePlus}</span>
 
           {/* Phone Number Input */}
           <input
@@ -129,7 +146,11 @@ const PhoneNumberInputV2: React.FC<Props> = ({
             className={`focus:outline-none ml-2 ${inputClass || ""}`}
             value={value}
             onChange={(e) =>
-              handlePhoneNumberChange(e, selectedCountryData?.dialCodePlus)
+              // Pass the same code shown in the span / used at submit time.
+              handlePhoneNumberChange(
+                e,
+                selectedCountryCode || selectedCountryData?.dialCodePlus
+              )
             }
             required={required}
             pattern={pattern}
