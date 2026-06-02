@@ -44,6 +44,14 @@ interface WrittenByStripProps {
    * left edge on desktop, and left-align beside the avatar on mobile.
    */
   reverse?: boolean;
+  /**
+   * Translated "Written By" label (2026-06-02, MCR localized routes). Optional
+   * — omitted / undefined / empty → falls back to the hardcoded English
+   * "Written By", so every existing caller is byte-identical without passing
+   * the prop. The localized MCR banner passes
+   * `writtenByLabel={staticWords?.written_by}` (e.g. "Escrito por").
+   */
+  writtenByLabel?: string;
 }
 
 /* Generic user icon used when no author image is supplied */
@@ -84,6 +92,8 @@ const WrittenByStrip = ({
   badge="",
   className = "",
   reverse = false,
+  // Falsy → hardcoded English "Written By" below (EN callers byte-identical).
+  writtenByLabel,
 }: WrittenByStripProps) => {
   return (
     // OLD (preserved per repo rule "never delete old code"):
@@ -150,7 +160,10 @@ const WrittenByStrip = ({
           className="text-white font-semibold text-xs capitalize"
           style={{ lineHeight: "9.34px" }}
         >
-          Written By
+          {/* OLD (preserved per memory rule): Written By
+              Now driven by the resolved label (API `written_by` on the
+              localized tree, else "Written By"). */}
+          {writtenByLabel || "Written By"}
         </span>
         <span className="text-white font-semibold text-base leading-normal mt-1">
           {name}

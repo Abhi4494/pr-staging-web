@@ -4,6 +4,14 @@ import { Children } from "@/types";
 import PaymentCards from "../../common/PaymentCards";
 import { CommonPricingPlan } from "@/interfaces";
 import Link from "next/link";
+// Static-words wiring (2026-05-26): pull the API-shipped translations off
+// ReportDetails context for the 4 hardcoded English strings on this card
+// (heading, Buy Now CTA on each PlanCard, View Full Comparison link, Pay Via
+// label). EN tree (/reports/[slug]) doesn't set staticWords on the context
+// → every `||` falls back to the existing English literal; the EN page
+// renders identically to before.
+import React from "react";
+import { ReportDetails } from "./MCRReportsContainerPage";
 
 type Props = {
   className?: string;
@@ -79,6 +87,10 @@ function PlanCard({
   lId,
   reportid,
   id,
+  // Resolved Buy-Now label passed in from the parent so PlanCard stays a
+  // pure presentational fn (no context coupling here). EN tree passes
+  // "Buy Now" via the parent's `||` fallback.
+  buyNowLabel,
 }: {
   id?: number;
   plan: string;
@@ -87,6 +99,7 @@ function PlanCard({
   price: number;
   reportid: string;
   lId: string;
+  buyNowLabel: string;
 }) {
   return (
     <div
@@ -122,7 +135,11 @@ function PlanCard({
             reportid === "" ? "pointer-events-none opacity-55 cursor-not-allowed" : ""
           }`}
         >
-          Buy Now
+          {/* OLD (preserved per memory rule "never delete old code"):
+                Buy Now
+              Now driven by `buyNowLabel` prop — parent resolves the API
+              translation (staticWords?.buy_now) and falls back to "Buy Now". */}
+          {buyNowLabel}
         </Link>
       </div>
     </div>
@@ -136,6 +153,32 @@ function MCRPricingCard({
   pricingDetails,
   children,
 }: Props) {
+  // Static-words wiring (2026-05-26) — see import-block comment for full
+  // context. Optional chain: EN tree has no ReportDetails provider above
+  // this component in every consumer path, so we defensively treat the
+  // entire context as nullable.
+  const context = React.useContext(ReportDetails);
+  const staticWords = context?.staticWords;
+  // Resolve each label once at render — single fallback chain, used at the
+  // four call-sites below. Hardcoded English on the right of `||` is the
+  // pre-2026-05-26 behavior, kept for the EN tree. `||` (not `??`) so an
+  // empty-string API value also falls through to the EN literal: missing
+  // translation = render English, not blank.
+  // OLD (preserved per memory rule "never delete old code"):
+  //   const chooseLabel = staticWords?.choose_whats_right_for_you ?? "Choose What's Right for You";
+  //   const buyNowLabel = staticWords?.buy_now ?? "Buy Now";
+  //   const viewFullComparisonLabel = staticWords?.view_full_comparison ?? "View Full Comparison";
+  //   const payViaLabel = staticWords?.pay_via ?? "Pay Via";
+  const chooseLabel = staticWords?.choose_whats_right_for_you || "Choose What's Right for You";
+  const buyNowLabel = staticWords?.buy_now || "Buy Now";
+  const viewFullComparisonLabel = staticWords?.view_full_comparison || "View Full Comparison";
+  const payViaLabel = staticWords?.pay_via || "Pay Via";
+  // Discount suffix word (2026-06-02): appended after the DYNAMIC percentage in
+  // the discount badge (`${pct}% ${offLabel}`). EN tree → "OFF"; localized tree
+  // → API value (e.g. ES "DE DESCUENTO"). `||` so an empty API value also falls
+  // back to "OFF".
+  const offLabel = staticWords?.off || "OFF";
+
   const pricingToPlansType = pricingDetails?.map((item) => ({
     id: item.LicenseId,
     lId: item.LicenseId,
@@ -159,11 +202,23 @@ function MCRPricingCard({
           originalPrice: Number(pricingInfo.oldPrice)
             ? Number(pricingInfo.oldPrice)
             : undefined,
+          // OLD (preserved per memory rule "never delete old code"):
+          //   discount: Number(pricingInfo.discount) ? `${pricingInfo.discount}% OFF` : undefined,
+          // "OFF" now driven by the resolved offLabel (API `off` on the
+          // localized tree, else "OFF") so the dynamic badge translates.
           discount: Number(pricingInfo.discount)
-            ? `${pricingInfo.discount}% OFF`
+            ? `${pricingInfo.discount}% ${offLabel}`
             : undefined,
         }
-      : plan;
+      : // Static-plan fallback (no API pricing match): its hardcoded discount
+        // ends in " OFF" (e.g. "15% OFF"). Swap that trailing word for offLabel
+        // so the fallback localizes too. EN → offLabel === "OFF" → no-op.
+        {
+          ...plan,
+          discount: plan.discount
+            ? plan.discount.replace(/OFF$/, offLabel)
+            : plan.discount,
+        };
   });
 
   return (
@@ -174,7 +229,11 @@ function MCRPricingCard({
         <div className=" bg-gray-4 rounded-lg">
           <div className="pricing-side-card-header rounded-t-lg p-4 mb-1">
             <p className="text-center text-lg text-white">
-              Choose What&apos;s Right for You
+              {/* OLD (preserved per memory rule "never delete old code"):
+                    Choose What&apos;s Right for You
+                  Now driven by staticWords?.choose_whats_right_for_you with the
+                  same English string as fallback for EN tree. */}
+              {chooseLabel}
             </p>
           </div>
 
@@ -190,6 +249,9 @@ function MCRPricingCard({
                   price={Number(price)}
                   originalPrice={originalPrice}
                   discount={discount}
+                  // Thread the resolved Buy-Now label down. Same string for
+                  // all three cards in this card stack — no per-tier variant.
+                  buyNowLabel={buyNowLabel}
                 />
               )
             )}
@@ -198,7 +260,10 @@ function MCRPricingCard({
             href="#pricing-details-section"
             className="block text-center text-blue-1 mt-1 cursor-pointer pb-2"
           >
-            View Full Comparison
+            {/* OLD (preserved per memory rule "never delete old code"):
+                  View Full Comparison
+                Now driven by staticWords?.view_full_comparison. */}
+            {viewFullComparisonLabel}
           </a>
         </div>
 
@@ -206,7 +271,10 @@ function MCRPricingCard({
           <div className="bg-gray-4 rounded-lg p-2">
             <div className="">
               <p className="text-center font-medium text-black-1 mb-2">
-                Pay Via
+                {/* OLD (preserved per memory rule "never delete old code"):
+                      Pay Via
+                    Now driven by staticWords?.pay_via. */}
+                {payViaLabel}
               </p>
               <div className="grid grid-cols-2 tab-lg:grid-cols-4 tab-sm:grid-cols-2 gap-2">
                 <PaymentCards />

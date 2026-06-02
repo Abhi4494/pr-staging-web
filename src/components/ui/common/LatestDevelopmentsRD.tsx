@@ -73,6 +73,12 @@ type Props = {
   // Modal subtitle only ("<name> market — news ..."). Optional; falls back to
   // a generic subtitle inside the modal when absent.
   productName?: string | null;
+  // Localized labels (2026-06-02): pass-through to LatestDevelopmentsView for
+  // the MCR localized tree (from static_words). Omitted by EN / PCR callers →
+  // the View/modal render their English literals via the `||` fallbacks.
+  latestDevelopmentsLabel?: string;
+  readMoreLabel?: string;
+  newsUpdatesLabel?: string;
 };
 
 const LatestDevelopmentsRD = ({
@@ -80,6 +86,9 @@ const LatestDevelopmentsRD = ({
   items,
   productId,
   productName,
+  latestDevelopmentsLabel,
+  readMoreLabel,
+  newsUpdatesLabel,
 }: Props) => {
   return (
     <LatestDevelopmentsView
@@ -87,6 +96,9 @@ const LatestDevelopmentsRD = ({
       productId={productId}
       productName={productName}
       fetcher={RD_FETCHERS[ownerType]}
+      latestDevelopmentsLabel={latestDevelopmentsLabel}
+      readMoreLabel={readMoreLabel}
+      newsUpdatesLabel={newsUpdatesLabel}
     />
   );
 };

@@ -3,7 +3,13 @@
 import React from "react";
 // import { ReportSummary } from "./MCRReportsContainerPage";
 import { usePathname, useRouter } from "next/navigation";
-import { ReportDetails } from "./MCRReportsContainerPage";
+// OLD (commented per memory rule "never delete old code"): ReportDetails was
+// imported only to read `context.slug` for the hardcoded `/reports/${slug}`
+// URL reconstruction in handleButtonClick. That reconstruction dropped the
+// language prefix and bounced localized tab clicks back to the EN tree (bug
+// 2026-06-02). Now that we navigate via link.href directly, the context — and
+// this import — are no longer needed here.
+// import { ReportDetails } from "./MCRReportsContainerPage";
 // import { useRouter } from "next/router";
 
 export type SectionLink = {
@@ -15,7 +21,10 @@ export type SectionLink = {
 };
 
 function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
-  const context = React.useContext(ReportDetails);
+  // OLD (commented per memory rule "never delete old code"): context was used
+  // ONLY to read `slug` for the hardcoded URL reconstruction in
+  // handleButtonClick (now removed — we navigate via link.href).
+  //   const context = React.useContext(ReportDetails);
   const pathName = usePathname();
 
   const router = useRouter(); // Get the router object
@@ -32,17 +41,22 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
     });
   }
 
-  const handleButtonClick = (buttonText: string, idx: number) => {
+  // Navigate to the tab's OWN pre-built href (2026-06-02 fix). `link.href` is
+  // already the full, language-correct path in BOTH trees — EN
+  // `/reports/{slug}[/tab]`, localized `/{lang}/reports/{slug}[/tab]` — and is
+  // the exact value the active-tab highlight compares against `pathName`. Using
+  // it verbatim means no string surgery and no hardcoded `/reports/` base, so
+  // localized tabs stay inside the localized tree instead of bouncing to EN.
+  const handleButtonClick = (href: string, idx: number) => {
     handleScrollIntoView(idx);
-    // Get the current URL path
-    // const currentPath = pathName.split("/").slice(0,3).join("/"); // E.g., "/abc"
-    const currentSlugPathName = `/reports/${context?.slug}`;
-
-    // Construct the new URL by appending the button text
-    const newPath = `${currentSlugPathName}/${buttonText}`;
-
-    // Use router.push or router.replace with shallow routing to update the URL
-    router.replace(newPath, undefined);
+    // OLD (preserved per memory rule "never delete old code") — rebuilt the URL
+    // from a HARDCODED `/reports/${slug}` base, which stripped the language
+    // prefix on /{lang}/reports/{slug} and routed every localized tab click
+    // back to the English page:
+    //   const currentSlugPathName = `/reports/${context?.slug}`;
+    //   const newPath = `${currentSlugPathName}/${buttonText}`;
+    //   router.replace(newPath, undefined);
+    router.replace(href, undefined);
   };
 
   return (
@@ -66,7 +80,14 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
               // (`if (!tabsData.some(t => t.href === pathName))`) still allows
               // /reports/{slug}/request-sample to render — but we suppress its
               // rendering in this strip via `!isReportSample` below.
-              const isReportSample = link.label === "Request Sample";
+              // OLD (preserved per memory rule "never delete old code") —
+              // matched the English LABEL, so on the localized tree the
+              // translated label (e.g. "Solicitar muestra") slipped past the
+              // check and the Request Sample tab reappeared in the strip
+              // (bug 2026-06-02). Match the language-independent `tab` field
+              // instead so suppression holds in every language:
+              //   const isReportSample = link.label === "Request Sample";
+              const isReportSample = link.tab === "request-sample";
               return (
                 link.isActive &&
                 !isReportSample && (
@@ -79,7 +100,7 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
                         ? "gradient-border-active text-purple-2"
                         : "text-black-1"
                     }`}
-                    onClick={() => handleButtonClick(link.tab, idx)}
+                    onClick={() => handleButtonClick(link.href, idx)}
                   >
                     {/*
                       OLD (preserved per memory rule "never delete old code"):

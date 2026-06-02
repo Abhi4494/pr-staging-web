@@ -60,10 +60,7 @@ function MCRReportPage({ params }: { params: Promise<{ slug: string }> }) {
             <div
             className="text-justify"
               dangerouslySetInnerHTML={{
-                // __html: context?.reportSummary ?? "",
                 __html: context.reportSummary || "",
-                // ((description as Record<string, unknown>)
-                //   ?.reportSummary as TrustedHTML) ?? "",
               }}
             ></div>
           ) : (

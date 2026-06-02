@@ -90,6 +90,14 @@ type Props = {
     limit: number,
     newsId?: string | null
   ) => Promise<unknown>;
+  // Localized labels (2026-06-02): optional — only the MCR localized tree
+  // passes them (from static_words). Every other consumer (resource-center,
+  // PCR report/product) omits them → the English literals render via the `||`
+  // fallbacks. `latestDevelopmentsLabel` + `newsUpdatesLabel` also flow into
+  // the modal so its header matches the card.
+  latestDevelopmentsLabel?: string;
+  readMoreLabel?: string;
+  newsUpdatesLabel?: string;
 };
 
 const LatestDevelopmentsView = ({
@@ -97,6 +105,9 @@ const LatestDevelopmentsView = ({
   productId,
   productName,
   fetcher,
+  latestDevelopmentsLabel,
+  readMoreLabel,
+  newsUpdatesLabel,
 }: Props) => {
   // Modal open/close state. Stays `false` on mount so the dynamic import for
   // the modal is NOT requested until the user clicks "Read More" below.
@@ -122,7 +133,9 @@ const LatestDevelopmentsView = ({
         {/* Card heading — Lora 20px / 500 / #141414 (--black-1). <h3> to keep
             the document outline order. */}
         <h3 className="font-heading text-xl font-medium text-black-1">
-          Latest Developments
+          {/* OLD (preserved per memory rule): Latest Developments
+              Localized via static_words on the MCR tree; else English. */}
+          {latestDevelopmentsLabel || "Latest Developments"}
         </h3>
 
         <ul className="flex flex-col">
@@ -216,7 +229,8 @@ const LatestDevelopmentsView = ({
             aria-haspopup="dialog"
             aria-expanded={isModalOpen}
           >
-            Read More
+            {/* OLD (preserved per memory rule): Read More */}
+            {readMoreLabel || "Read More"}
             <svg
               width="14"
               height="14"
@@ -249,6 +263,10 @@ const LatestDevelopmentsView = ({
           // Pluggable fetcher — live endpoint for resource-center, dummy
           // endpoint for the RD pages. Omitted → modal's own default (live).
           fetcher={fetcher}
+          // Localized header labels (2026-06-02) — keep the modal's title +
+          // subtitle in sync with the card. Undefined → modal's English.
+          latestDevelopmentsLabel={latestDevelopmentsLabel}
+          newsUpdatesLabel={newsUpdatesLabel}
           onClose={() => setIsModalOpen(false)}
         />
       ) : null}

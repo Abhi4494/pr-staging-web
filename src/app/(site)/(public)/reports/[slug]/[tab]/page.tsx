@@ -57,7 +57,6 @@ function ReportTab({ params }: { params: Promise<{ tab: string }> }) {
               <div
                 dangerouslySetInnerHTML={{
                   __html: context?.reportToc || "",
-                  // __html: context?.tocContent as TrustedHTML,
                 }}
               ></div>
             ) : (

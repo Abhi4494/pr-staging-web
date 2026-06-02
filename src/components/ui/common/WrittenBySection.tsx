@@ -100,6 +100,27 @@ interface WrittenBySectionProps {
    * (no-authors + no-date → null) still fires correctly.
    */
   showLastUpdated?: boolean;
+
+  /**
+   * Translated label for the "Last Updated" prefix (added 2026-05-26 for
+   * MCR localized routes). Optional — when omitted, undefined, or empty
+   * the component falls back to the hardcoded English "Last Updated"
+   * so every existing caller (EN MCR banner, PCR banner, resource-center
+   * banner, price-trend banner) is byte-identical without passing the
+   * prop. The localized MCR layout passes
+   * `lastUpdatedLabel={staticWords?.last_updated}` so the line renders
+   * as e.g. "Última actualización: May, 2026" in Spanish.
+   */
+  lastUpdatedLabel?: string;
+
+  /**
+   * Translated "Written By" label (2026-06-02, MCR localized routes). Optional
+   * — falsy → hardcoded English "Written By" in BOTH the single-author
+   * (forwarded to <WrittenByStrip />) and multi-author paths, so every existing
+   * caller is byte-identical without passing it. The localized MCR banner
+   * passes `writtenByLabel={staticWords?.written_by}` (e.g. "Escrito por").
+   */
+  writtenByLabel?: string;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -139,6 +160,12 @@ const WrittenBySection = ({
   // date has been hoisted into the purple "Details : ..." slot beside
   // the report description and showing it again here would duplicate.
   showLastUpdated = true,
+  // Localized "Last Updated" label (2026-05-26). Falsy → fall back to
+  // the hardcoded English literal below so EN callers stay byte-identical.
+  lastUpdatedLabel,
+  // Localized "Written By" label (2026-06-02). Falsy → "Written By" in both
+  // author paths (EN callers byte-identical).
+  writtenByLabel,
 }: WrittenBySectionProps) => {
 
   // Normalise the "Last Updated" value once. CMS/API-fed, so coerce
@@ -195,6 +222,9 @@ const WrittenBySection = ({
         image={a.profile_image || undefined}
         name={a.author_name}
         reverse={reverse}
+        // Forward the localized label; WrittenByStrip falls back to "Written
+        // By" when it's falsy (EN unchanged).
+        writtenByLabel={writtenByLabel}
       />
     );
   } else if (hasAuthors) {
@@ -229,7 +259,10 @@ const WrittenBySection = ({
             className="text-white font-semibold text-xs capitalize"
             style={{ lineHeight: "9.34px" }}
           >
-            Written By
+            {/* OLD (preserved per memory rule): Written By
+                Resolved label — API `written_by` on the localized tree, else
+                "Written By". Same fallback as the single-author strip. */}
+            {writtenByLabel || "Written By"}
           </span>
           <span className="text-white font-semibold text-base leading-normal mt-1">
             {joined}
@@ -268,7 +301,14 @@ const WrittenBySection = ({
             opacity: 0.63,
           }}
         >
-          Last Updated: {lastUpdatedClean}
+          {/* Localized prefix (2026-05-26): use the API-translated label
+              when one was passed in, falling back to the hardcoded English
+              literal so every existing caller (EN MCR, PCR, resource-center,
+              price-trend) keeps rendering "Last Updated" exactly as before.
+              OLD (preserved per memory rule):
+                Last Updated: {lastUpdatedClean}
+          */}
+          {lastUpdatedLabel || "Last Updated"}: {lastUpdatedClean}
         </p>
       )}
       {byline}

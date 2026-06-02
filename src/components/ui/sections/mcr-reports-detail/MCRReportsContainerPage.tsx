@@ -58,6 +58,19 @@ import { Factory } from "lucide-react";
 // the card self-hides. See LatestDevelopmentsRD.tsx for the CWV contract.
 import LatestDevelopmentsRD from "../../common/LatestDevelopmentsRD";
 import type { LatestDevelopmentItem } from "../../common/LatestDevelopmentsView";
+// Static-words plumbing (2026-05-26): the resolved (api + EN-fallback merged)
+// translation map gets passed into this container as an OPTIONAL prop and
+// re-exposed via the existing ReportDetails context for any descendant that
+// wants to swap a hardcoded English string for `staticWords?.<key>`.
+//
+// Optional by design: the EN tree (/reports/[slug]) passes no staticWords →
+// context value is undefined → descendants keep using their hardcoded
+// strings unchanged. Only the localized tree (/reports/[lang]/[slug]) passes
+// a value, so we get translation in the new tree without touching the old.
+//
+// `StaticWords` is `Readonly<Record<MCRStaticKey, string>>` so consumers get
+// autocomplete on every key and TS catches typos at the call site.
+import type { StaticWords } from "@/lib/mcr/lang";
 
 type SimilarReports = Record<string, string>[];
 
@@ -88,6 +101,31 @@ type Props = {
   // layout. Passed straight into <LatestDevelopmentsRD items={...}/> below;
   // [] / undefined → the card's empty-state gate hides it (no shell, no CLS).
   latestNews?: LatestDevelopmentItem[];
+  // Static-words map (2026-05-26): resolved (api + EN-fallback merged) on the
+  // server, threaded down by the LOCALIZED layout only. EN layout omits it
+  // entirely, so the prop defaults to undefined and the context value is
+  // undefined too — descendants gate on `staticWords?.<key>` and fall back to
+  // their existing hardcoded English string when absent.
+  staticWords?: StaticWords;
+  // Lang-aware href for the MOBILE Request-Sample CTA twin (rendered below).
+  // The localized layout passes `/{lang}/reports/{slug}/request-sample`; the EN
+  // layout omits it, so it defaults to the un-prefixed
+  // `/reports/{slug}/request-sample` (EN behavior unchanged). Keeps the mobile
+  // CTA inside the localized tree instead of bouncing users back to EN.
+  requestSampleHref?: string;
+  // Tree discriminator (2026-06-02): ONE explicit flag telling this shared
+  // container — and, via the ReportDetails context below, EVERY descendant —
+  // which tree it renders under:
+  //   true  → the un-prefixed English report  (/reports/[slug])           [DEFAULT]
+  //   false → a localized report              (/{lang}/reports/[slug])
+  // Replaces the previous implicit "infer localized-ness from !!staticWords"
+  // heuristic with one readable knob. Per user 2026-06-02: NOT a separate
+  // component tree (that doubles maintenance) — a single boolean both trees
+  // share. EN layout omits it → defaults true → behavior byte-identical to
+  // before; the localized layout passes isEN={false}. Any descendant that needs
+  // to branch on locale reads `useContext(ReportDetails)?.isEN` instead of
+  // re-deriving it from staticWords / pathname.
+  isEN?: boolean;
   // reportSummary: TrustedHTML;
   // similarReports?: Record<string, string>[];
   // tocContent: TrustedHTML;
@@ -117,6 +155,24 @@ type MCRReportContext = {
   handlePopUp: (popUpName: string) => void;
   similarReportsloading?: boolean;
   setSimilarReportsLoading?: SetState<boolean>;
+  // Static-words map exposed via context so any descendant client component
+  // can read translated UI strings without prop-drilling. Undefined when the
+  // container is rendered under the un-prefixed EN tree (no localized layout
+  // → no value passed in).
+  staticWords?: StaticWords;
+  // Tree discriminator exposed to EVERY descendant (2026-06-02): true under the
+  // EN tree (/reports/[slug]), false under the localized tree
+  // (/{lang}/reports/[slug]). Lets any client descendant branch on locale
+  // without prop-drilling or re-inferring from staticWords/pathname. Defaults
+  // true when the container renders outside a localized layout (EN passes
+  // nothing → container default → context true).
+  isEN?: boolean;
+  // Lang-aware Request-Sample href (2026-06-02): surfaced on the context so
+  // descendants that build their OWN forward-nav to /request-sample (e.g.
+  // AdditionalLinks) can use the lang-prefixed URL instead of a hardcoded
+  // `/reports/{slug}/request-sample` base. Undefined on the EN tree → those
+  // descendants fall back to the un-prefixed path (EN unchanged).
+  requestSampleHref?: string;
 };
 
 export const ReportDetails = React.createContext<MCRReportContext | null>(null);
@@ -138,6 +194,14 @@ function MCRReportsContainer({
   lastUpdated,
   // "Latest Developments" SSR first-page items — handed to the sidebar card.
   latestNews,
+  // Resolved static-words map — present only when rendered under the
+  // localized tree (see prop docstring above).
+  staticWords,
+  // Lang-aware mobile Request-Sample CTA href; defaults to the EN shape below.
+  requestSampleHref,
+  // Tree discriminator — defaults to true (EN tree). The localized layout
+  // passes isEN={false}; everyone else (EN, press-release, etc.) omits it.
+  isEN = true,
 }: // reportSummary,
 // similarReports,
 // tocContent,
@@ -253,6 +317,22 @@ Props) {
           reportSummarytableData,
           setReportSummarytableData,
           handlePopUp: handlePopUpOpen,
+          // Static-words map (2026-05-26): undefined under the EN tree.
+          // Descendants that have been migrated to translation read
+          // `useContext(ReportDetails)?.staticWords?.<key>` and fall back
+          // to their hardcoded English string with `||` (catches empty
+          // strings too — empty translation = render English, not blank).
+          staticWords,
+          // Tree discriminator (2026-06-02) — surfaced on the context so EVERY
+          // descendant client component can read `useContext(ReportDetails)?.isEN`
+          // and branch on locale (EN vs localized) without prop-drilling or
+          // re-inferring from staticWords/pathname. Defaults true (EN) when no
+          // localized layout passed a value.
+          isEN,
+          // Lang-aware Request-Sample href (2026-06-02) — so AdditionalLinks'
+          // forward-nav stays in the localized tree. Undefined on EN → EN
+          // descendants use their hardcoded `/reports/{slug}/request-sample`.
+          requestSampleHref,
         }}
       >
         {popUpName && (
@@ -283,11 +363,32 @@ Props) {
         {/* `lastUpdated` (2026-05-18): API ModifiedDate, rendered as the
             "Last Updated <date>" line stacked above the byline. The
             `max-[1481px]:pt-10` positioning class now wraps the whole
-            date+byline block (see WrittenBySection column wrapper). */}
+            date+byline block (see WrittenBySection column wrapper).
+
+            SPACING FIX (2026-05-26, user-reported):
+              The old class `max-[1481px]:pt-10` ONLY added top-padding
+              below 1481px — above that breakpoint, the date+byline block
+              sat flush against the breadcrumb (visible bug on the
+              Spanish-localized banner, but the issue exists on the EN
+              tree too). Added a baseline `pt-6` (24 px) that applies on
+              every viewport. The sub-1481px override (`pt-10` = 40 px)
+              still wins where it kicked in before — Tailwind's
+              max-width-conditional class is more specific so the order
+              of classes here doesn't matter. CWV: pure spacing, no
+              dimension change after first paint → CLS-neutral.
+            OLD (preserved per memory rule):
+              className="max-[1481px]:pt-10"
+        */}
         <WrittenBySection
-          className="max-[1481px]:pt-10"
+          className="pt-6 max-[1481px]:pt-10"
           authors={authors}
           lastUpdated={lastUpdated}
+          // Localized "Last Updated" prefix (2026-06-02 — was missing; the
+          // WrittenBySection prop existed but the container never passed it).
+          // EN → undefined → "Last Updated".
+          lastUpdatedLabel={staticWords?.last_updated}
+          // Localized "Written By" (2026-06-02); EN → undefined → "Written By".
+          writtenByLabel={staticWords?.written_by}
         />
         {/* Mobile-only CTA twin — desktop instance is in
             bannerData.rightSection (with the book image), which is
@@ -296,8 +397,15 @@ Props) {
             spanning the full banner width on tablet. */}
         <BannerCta
           className="lg:hidden w-full max-w-sm mt-4"
-          href={`/reports/${slug}/request-sample`}
-          label="Explore Plant Setup Costs"
+          // EN omits requestSampleHref → falls back to the original un-prefixed
+          // URL (EN unchanged). Localized layout passes the lang-prefixed href.
+          href={requestSampleHref ?? `/reports/${slug}/request-sample`}
+          // Localized (2026-06-02): label + trust caption from static_words; EN
+          // passes nothing → BannerCta's English literals via the `||` fallback.
+          label={
+            staticWords?.explore_plant_setup_costs || "Explore Plant Setup Costs"
+          }
+          caption={staticWords?.trusted_by_clients || "Trusted by 200+ Clients"}
           icon={<Factory size={18} strokeWidth={2.25} />}
         />
         </Banner>
@@ -334,6 +442,13 @@ Props) {
                       items={latestNews}
                       productId={id}
                       productName={reportName}
+                      // Localized card + modal labels (2026-06-02); EN →
+                      // undefined → English literals downstream.
+                      latestDevelopmentsLabel={staticWords?.latest_developments}
+                      readMoreLabel={staticWords?.read_more}
+                      newsUpdatesLabel={
+                        staticWords?.news_regulation_operational_updates
+                      }
                     />
                   </div>
                 )}
@@ -429,6 +544,12 @@ Props) {
                 */}
                 <ProductFaqs
                   faqs={reportFaqs}
+                  // Localized heading (2026-06-02); EN → default "Frequently
+                  // Asked Questions" via the `||` fallback.
+                  heading={
+                    staticWords?.frequently_asked_questions ||
+                    "Frequently Asked Questions"
+                  }
                   headingAs="h3"
                   sectionBandClassName="mb-[42px] -mt-2"
                   headingBgClassName=""
@@ -442,6 +563,38 @@ Props) {
                     displayImage={false}
                     footer1={false}
                     footer2={true}
+                    // Static-words: thread localized labels into the shared
+                    // NeedMoreHelpSection. EN tree passes undefined →
+                    // the component falls back to "Need more help?" /
+                    // "Still Need Help ?" (its built-in defaults). Other
+                    // consumers of NeedMoreHelpSection (press-release etc.)
+                    // are unchanged — they pass nothing for these props.
+                    needMoreHelpLabel={staticWords?.need_more_help}
+                    stillNeedHelpLabel={staticWords?.still_need_help}
+                    // Five list-item translations (2026-06-02): localized tree
+                    // threads the API `static_words` values; EN passes undefined
+                    // → NeedMoreHelpSection renders its English literals via `||`.
+                    plantLevelEconomicsLabel={staticWords?.plant_level_economics}
+                    excelCostModelsLabel={staticWords?.excel_cost_models}
+                    expertAnalystsLabel={
+                      staticWords?.expert_procurement_resource_analysts
+                    }
+                    strengthenPositionLabel={
+                      staticWords?.strengthen_competitive_position
+                    }
+                    furtherAssistanceLabel={
+                      staticWords?.further_assistance_requirements
+                    }
+                    // Localized tree (isEN === false) → stack the footer-2
+                    // heading above the columns so the wider translated heading
+                    // doesn't clip the APAC column. EN (isEN === true) → false →
+                    // side-by-side layout unchanged.
+                    // OLD (preserved per memory rule — inferred localized-ness
+                    // from the presence of staticWords; superseded 2026-06-02 by
+                    // the explicit isEN discriminator so the intent reads plainly
+                    // and doesn't break if a future EN variant ever gets words):
+                    //   stackFooter2Heading={!!staticWords}
+                    stackFooter2Heading={!isEN}
                   />
                 </section>
               </>
@@ -458,7 +611,14 @@ Props) {
             pricingDetails={pricingData}
           />
         )}
-        <OrderReport ref={howToOrderReportRef as React.Ref<HTMLDivElement>} />
+        {/* Localized "How to Order Your Report?" — pass the resolved static-
+            words map so OrderReport's heading + 6 step titles + step
+            descriptions translate. EN tree: staticWords undefined → OrderReport
+            renders its English literals (unchanged). */}
+        <OrderReport
+          ref={howToOrderReportRef as React.Ref<HTMLDivElement>}
+          staticWords={staticWords}
+        />
       </ReportDetails.Provider>
     </>
   );

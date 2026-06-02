@@ -1,4 +1,10 @@
 import type { NextConfig } from "next";
+// Localized MCR routes (2026-05-26): the source-of-truth regex for accepted
+// language codes lives in src/lib/mcr/lang.ts so the URL-segment validator
+// (normalizeLangCode) and the rewrite pattern can never drift out of sync.
+// Imported here because next.config.ts is a TypeScript module in Next 15
+// and module resolution works fine for source files under src/.
+import { MCR_LANG_REGEX_SOURCE } from "./src/lib/mcr/lang";
 
 const nextConfig: NextConfig = {
   // Extend prerendering timeout from 60s to 120s for slow API responses during build
@@ -76,6 +82,41 @@ const nextConfig: NextConfig = {
             value: "public, max-age=31536000, immutable",
           },
         ],
+      },
+    ];
+  },
+
+  // Localized MCR routes (restructure 2026-05-29) — public-facing URLs hit
+  // `/{lang}/reports/{slug}` (lang code at ROOT) but are served by the
+  // parallel tree at `/language_pages/{lang}/reports/{slug}`. The internal
+  // folder mirrors the public path (literal `reports` kept) so the rewrite is
+  // a near 1:1 segment map. The regex is generated from the MCRLangCode union
+  // (see src/lib/mcr/lang.ts) so adding a new language updates rewrites + URL
+  // builder in one place.
+  //
+  // The `:lang` regex constraint is load-bearing — it:
+  //   - excludes EN (not in MCR_NON_EN_LANG_CODES), so `/en/reports/{slug}`
+  //     never shadows the un-prefixed EN tree at `/reports/[slug]`;
+  //   - prevents any arbitrary `/{first-seg}/reports/{slug}` URL from matching
+  //     the rewrite and hitting the localized API path.
+  //
+  // CWV impact: rewrites are resolved inside Next.js (not a network hop) so
+  // no TTFB/LCP penalty. EN traffic never matches the regex → existing routes
+  // are completely unaffected.
+  async rewrites() {
+    return [
+      // OLD (commented per memory rule — lang AFTER 'reports', served by /lreports):
+      //   { source: `/reports/:lang(${MCR_LANG_REGEX_SOURCE})/:slug`,      destination: "/lreports/:lang/:slug" },
+      //   { source: `/reports/:lang(${MCR_LANG_REGEX_SOURCE})/:slug/:tab`, destination: "/lreports/:lang/:slug/:tab" },
+      {
+        // /ar/reports/coal-report  →  /language_pages/ar/reports/coal-report (summary)
+        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/reports/:slug`,
+        destination: "/language_pages/:lang/reports/:slug",
+      },
+      {
+        // /ar/reports/coal-report/toc  →  /language_pages/ar/reports/coal-report/toc
+        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/reports/:slug/:tab`,
+        destination: "/language_pages/:lang/reports/:slug/:tab",
       },
     ];
   },
