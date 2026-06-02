@@ -25,6 +25,9 @@ import { StaticPageData } from "@/interfaces";
 // Mirrors the auth-aware URL the ProductList below uses (logged-in users go
 // to the dashboard, anonymous visitors go to the public price-trends page).
 import useAuth from "@/hooks/useAuth";
+// Pilot-slug guard — keeps the autocomplete dropdown's public link in lockstep
+// with the product grid (clean /price-trends route for pilot products).
+import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -260,16 +263,23 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
             }
             // Inline autocomplete dropdown — feeds the same `productList` the
             // grid below renders. Link template mirrors `ProductList.tsx`
-            // exactly: logged-in users get routed into the dashboard, anon
-            // visitors get the public `/resource-center/...-price-trends`
-            // page. Keeping the two URL constructions in lockstep avoids the
-            // dropdown deep-linking somewhere different from a card click.
+            // exactly: logged-in users get routed into the dashboard; anon
+            // visitors get the clean public `/price-trends/...-price-trends`
+            // page for pilot products and the legacy
+            // `/resource-center/...-price-trends` page for everything else.
+            // Keeping the two URL constructions in lockstep avoids the
+            // dropdown deep-linking somewhere different from a card click —
+            // the pilot branch was added to the cards on 2026-05-22 but the
+            // dropdown was missed, so pilot search results pointed at
+            // /resource-center (fixed 2026-06-02).
             searchResults={productList.map((p) => ({
               id: p.id,
               name: p.name,
               link: isUserLoggedIn
                 ? `price-trend-dashboard${p.link}`
-                : `/resource-center${p.link}-price-trends`,
+                : isPriceTrendPilotSlug(p.link)
+                  ? `/price-trends${p.link}-price-trends`
+                  : `/resource-center${p.link}-price-trends`,
             }))}
             isSearchResultsLoading={loading}
             searchMinChars={SEARCH_MIN_CHARS}

@@ -48,7 +48,7 @@ const FormV2: React.FC = (props: Props) => {
         <form
           id={
             (additionalData?.formId as string)
-              ? `${additionalData?.formId as string}-v1`
+              ? `${additionalData?.formId as string}-v2`
               : ""
           }
           data-fw-form={additionalData?.fw as boolean}
