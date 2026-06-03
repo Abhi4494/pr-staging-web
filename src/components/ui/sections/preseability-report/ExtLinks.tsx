@@ -48,7 +48,13 @@ const links = [
     label: "Methodology",
     popUpName: "",
     href: "/methodology/production-cost-report",
-    type: "button",
+    // SEO team request (2026-06-02): the Methodology button had its link
+    // removed and rendered as a dead <button> (it only scrolled to itself).
+    // Switching `type` from "button" → "link" makes the render below pass its
+    // href through to <ButtonItem>, which then renders a real <Link> to the
+    // methodology page. OLD (preserved per "never delete old code"):
+    //   type: "button",
+    type: "link",
     icon: <Icon name="document" className="w-5 h-5" />,
     onclick: {},
   },
@@ -154,7 +160,11 @@ function ExtLinks({
                   <ButtonItem
                     type={link.type}
                     label={link.label}
-                    href={undefined}
+                    // SEO team request (2026-06-02): pass the declared href
+                    // through for link-type items (e.g. Methodology) so
+                    // <ButtonItem> renders a real <Link>; popup/scroll buttons
+                    // stay hrefless. OLD: href={undefined}
+                    href={link.type === "link" ? link.href : undefined}
                     icon={link.icon}
                     className="w-full h-full bg-blue-5 text-white rounded-sm items-center lg:flex-1 justify-center whitespace-nowrap"
                     onClick={() => {

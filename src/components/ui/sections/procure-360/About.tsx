@@ -1,5 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
-import ImageComp from "../../common/defaults/ImageComp";
+// ImageComp no longer used here — the right-side static image was replaced by
+// the interactive AboutVideo thumbnail. Kept commented in case we revert.
+// import ImageComp from "../../common/defaults/ImageComp";
+import AboutVideo from "./AboutVideo";
 
 function About() {
   const style = {
@@ -11,7 +14,7 @@ function About() {
   return (
     <>
       <section>
-        <div className="stn-pad-x pb-[25px] md:pb-[50px]">
+        <div className="stn-pad-x lg:pb-[25px]">
           <div className="flex flex-col lg:flex-row gap-4 mb-4">
             <div className="lg:w-1/2 h-auto flex flex-col gap-4">
               <div className="flex-grow-1 flex flex-col justify-center p-5 space-y-6 rounded-xl bg-[#FCF5FF] border border-gray-4">
@@ -40,21 +43,18 @@ function About() {
                 </span>
               </div>
             </div>
+            {/* Right-hand slot now holds the showcase video thumbnail (replaces
+                the old static about.webp). AboutVideo renders the same 90%
+                bottom-right-aligned image, plus a play button that opens the
+                clip in a fixed modal — section UI is otherwise unchanged. */}
             <div
-              className="flex items-end justify-end xl:w-1/2"
+              className="flex items-end justify-end lg:w-1/2"
               style={style}
             >
-              <ImageComp
-                src={"/procure-360/about.webp"}
-                alt="about procure 360"
-                width={500}
-                height={500}
-                defaultImageClassName="w-full h-full object-cover object-top-left"
-                customClassName="w-[90%] h-[90%] max-lg:pt-[10%]"
-              />
+              <AboutVideo />
             </div>
           </div>
-          <div className="xl:hidden max-lg:hidden font-heading font-medium rounded-xl py-3 md:py-6 lg:py-10 text-purple-2 text-lg md:text-2xl lg:text-3xl flex items-center justify-center gap-2 md:gap-3 lg:gap-6 bg-gray-4 border border-gray-4">
+          <div className="xl:hidden max-lg:hidden font-heading font-medium rounded-xl py-3 text-purple-2 text-lg md:text-2xl lg:text-3xl flex items-center justify-center gap-2 md:gap-3 lg:gap-6 bg-gray-4 border border-gray-4">
             <span>Take me to the Tool</span>
             <span>
               <ArrowUpRight size={50} strokeWidth={1} />
