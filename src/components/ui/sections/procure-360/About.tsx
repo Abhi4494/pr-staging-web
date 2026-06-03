@@ -5,11 +5,11 @@ import { ArrowUpRight } from "lucide-react";
 import AboutVideo from "./AboutVideo";
 
 function About() {
-  const style = {
-    borderRadius: "12px",
-    border: "1px solid var(--Grey-4, #EAEEFE)",
-    background: "linear-gradient(0deg, #FFF 0%, #C9D7FF 55%, #F5E3FD 100%)",
-  };
+  // const style = {
+  //   borderRadius: "12px",
+  //   border: "1px solid var(--Grey-4, #EAEEFE)",
+  //   background: "linear-gradient(0deg, #FFF 0%, #C9D7FF 55%, #F5E3FD 100%)",
+  // };
 
   return (
     <>
@@ -33,7 +33,7 @@ function About() {
                   every step.
                 </p>
               </div>
-              <div className="max-xl:lg:hidden font-heading font-medium rounded-xl py-3 md:py-6 lg:py-10 text-purple-2 text-lg md:text-2xl lg:text-3xl flex items-center justify-center gap-2 md:gap-3 lg:gap-6 bg-gray-4 border border-gray-4">
+              <div className="max-xl:lg:hidden font-heading font-medium rounded-xl py-3 text-purple-2 text-lg md:text-2xl lg:text-3xl flex items-center justify-center gap-2 md:gap-3 lg:gap-6 bg-gray-4 border border-gray-4">
                 <span>Take me to the Tool</span>
                 <span>
                   <ArrowUpRight
@@ -49,7 +49,7 @@ function About() {
                 clip in a fixed modal — section UI is otherwise unchanged. */}
             <div
               className="flex items-end justify-end lg:w-1/2"
-              style={style}
+              // style={style}
             >
               <AboutVideo />
             </div>
