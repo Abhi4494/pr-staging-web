@@ -15,7 +15,6 @@ import { API_ProductFaqs } from "@/interfaces";
 import React from "react";
 import { TestimonialApiData } from "../homepage/TestimonialCarousel";
 import { Author } from "@/lib/author/api";
-import AuthorsSection from "../../common/AuthorsSection";
 
 type Props = Nullable<{
   id: number;
