@@ -1,12 +1,12 @@
 import Image from "next/image";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 import Link from "next/link";
-// Author Module NOT yet wired on this route (pending API). Reused here
-// purely for its standalone "Last Updated <date>" line: when `authors`
-// is null/empty WrittenBySection renders ONLY that line (no byline pill),
-// and self-hides entirely if the date is also blank. When the PCR
-// product author API lands, pass `authors` here too — no other change.
+// Author Module (2026-06-04 — PCR product authors API wired). Renders the
+// dark "Written By <Name>" byline pill stacked under the "Last Updated <date>"
+// line. When `authors` is null/empty WrittenBySection renders ONLY the date
+// line (no pill), and self-hides entirely if the date is also blank.
 import WrittenBySection from "../../common/WrittenBySection";
+import type { Author } from "@/lib/author/api";
 // Rich CTA slotted under the banner image in the right column
 // (2026-05-27 — user request to add an in-banner CTA on the MCR +
 // PCR-product RD pages). Same component reused on the MCR banner via
@@ -40,9 +40,14 @@ type props = {
   // the visible crumb used before this prop existed (zero-change for
   // older callers).
   breadcrumb?: string;
+  // Author Module (2026-06-04). Filtered authors (post-`hasPublicProfile`)
+  // threaded from PCRPageContainer → WrittenBySection so the byline pill
+  // renders beside the "Last Updated" line. Optional/nullable so failure
+  // paths compile and the pill just self-hides (date line still shows).
+  authors?: Author[] | null;
 };
 
-function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, slug = "", breadcrumb = "" }: props) {
+function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, slug = "", breadcrumb = "", authors = null }: props) {
   return (
     <>
       <section className="preseability-report-banner-section mb-0 relative overflow-hidden">
@@ -93,14 +98,15 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                 />
               </BreadCrumbs>
 
-              {/* "Last Updated <date>" line (2026-05-18). Author byline is
-                  not wired on this route yet, so WrittenBySection renders
-                  this line standalone (authors null → no pill). Sits at
-                  the bottom of the left banner content, mirroring the
-                  MCR / cost-analysis banner placement. `pt-4` gives it
-                  rhythm below the breadcrumbs. */}
+              {/* "Last Updated <date>" line (2026-05-18) + author byline pill
+                  (2026-06-04, PCR product authors API wired). WrittenBySection
+                  stacks the date line above the dark "Written By <Name>" pill;
+                  with `authors` null/empty it renders just the date line (or
+                  nothing if the date is blank too). Sits at the bottom of the
+                  left banner content, mirroring the MCR / cost-analysis banner
+                  placement. `pt-4` gives it rhythm below the breadcrumbs. */}
               <WrittenBySection
-                authors={null}
+                authors={authors}
                 lastUpdated={lastUpdated}
                 className="pt-4 mt-auto"
               />

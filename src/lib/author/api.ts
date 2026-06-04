@@ -241,6 +241,57 @@ export const fetchPCReportAuthors = createCachedHandler(
 );
 
 // =========================================================================
+// 2b) fetchPCRProductAuthors — POST product/production-cost-report/authors
+// =========================================================================
+// PCR PRODUCT-page counterpart (2026-06-04). Distinct from the PCR REPORT
+// authors endpoint (`report/pcr/report-authors`, used by
+// /cost-analysis/[slug]): this one is keyed off the PRODUCT page
+// (/production-cost-report-store/[slug]) and hits the product authors route.
+//
+// Identical envelope contract to the report-authors endpoints:
+//   - request body:  { url: "<product-slug>" }   (e.g. { url: "1-3-butadiene" })
+//   - 200 envelope:  { statusCode: 200, data: Author[] }
+//   - 404 envelope:  { statusCode: 404, message: "..." }
+//   - failure:       axios throw / non-200 HTTP / parse error → null
+// So it reuses the same `postReportAuthors` helper — only the endpoint and
+// cache namespace/tag differ, keeping the PCR-product path in lock-step with
+// the MCR + PCR-report variants.
+async function fetchPCRProductAuthorsRaw(
+  url: string
+): Promise<ApiEnvelope | null> {
+  // Guard: `url` required by the backend contract; short-circuit to avoid a
+  // wasted network round-trip on a missing/blank slug.
+  if (!url || !url.trim()) {
+    console.log("[fetchPCRProductAuthors] missing or invalid `url`");
+    return null;
+  }
+
+  return postReportAuthors(
+    "product/production-cost-report/authors",
+    url.trim(),
+    "fetchPCRProductAuthors"
+  );
+}
+
+/**
+ * PCR product → list of authors. Usage:
+ *   const envelope = await fetchPCRProductAuthors("1-3-butadiene");
+ *   const authors  = envelope?.data ?? [];
+ *
+ * Returns `null` on any failure (missing url, 404, 502, network, etc.).
+ * Cached for REPORT_AUTHORS_TTL seconds; invalidate with
+ *   `revalidateTag("pcr-product-authors")`.
+ */
+export const fetchPCRProductAuthors = createCachedHandler(
+  fetchPCRProductAuthorsRaw,
+  {
+    keyPrefix: "pcr-product-authors",
+    revalidate: REPORT_AUTHORS_TTL,
+    tags: ["pcr-product-authors"],
+  }
+);
+
+// =========================================================================
 // 3) fetchAuthorDetails — POST author/details
 // =========================================================================
 // Raw fetcher. `data` here is an OBJECT (not an array), so validation

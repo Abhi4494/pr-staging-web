@@ -4,10 +4,16 @@ import React from "react";
 import dynamic from "next/dynamic";
 import { Children } from "@/types";
 import { transformSlug } from "@/utils/helpers";
-import { useLayoutProps } from "@/providers/LayoutPropsProvider";
+import { useLayoutProps, useLayoutProp } from "@/providers/LayoutPropsProvider";
 import PreseabilityReportBanner from "./Banner";
 import ExtLinks from "./ExtLinks";
 import { PCRPricingPlan } from "@/interfaces";
+// Author Module (2026-06-04 — PCR PRODUCT pass). `authors` is read here only
+// to feed the banner byline pill (WrittenBySection). The below-content author
+// CARD is rendered inside <Report/> (just above the "Need more help" block,
+// per user spec 2026-06-04) — not here — so it sits above that contact block
+// instead of after the whole content tree.
+import type { Author } from "@/lib/author/api";
 
 // Lazy load below-the-fold components
 const PricingDetails = dynamic(() => import("./PricingDetails"), {
@@ -61,6 +67,13 @@ function PCRPageContainer(props: Props) {
   const { productDetails } =
     useLayoutProps<Record<string, Record<string, unknown>>>();
 
+  // Author Module: filtered authors set on the provider by the server layout
+  // (already gated through `hasPublicProfile`). Read via useLayoutProp so the
+  // array type doesn't fight the `productDetails` generic above. Defaults to
+  // null → banner byline pill + below-content card both self-hide on
+  // no-data/error.
+  const authors = useLayoutProp<Author[]>("authors") ?? null;
+
   const productName = (productDetails.name as string) || transformSlug(slug);
 
   // Visible-breadcrumb label for the PCR detail banner.
@@ -97,9 +110,14 @@ function PCRPageContainer(props: Props) {
             `${productName} ${productDetails.titleSuffix || ""}` as string
           }
           productName={productName}
+          // Author Module (2026-06-04): byline authors threaded to the banner
+          // so WrittenBySection renders the dark "Written By <Name>" pill
+          // beside the "Last Updated" line — mirrors the MCR / cost-analysis
+          // banner. null/empty → WrittenBySection shows only the date line
+          // (or nothing if the date is blank too).
+          authors={authors}
           // "Last Updated <date>" — API ModifiedDate surfaced by
-          // fetchPostProductsDetail as `lastUpdated`. Shown standalone
-          // until the PCR product author API is wired on this route.
+          // fetchPostProductsDetail as `lastUpdated`.
           lastUpdated={productDetails.lastUpdated as string | null | undefined}
           // 2026-05-27 — threaded so the in-banner BannerCta can build
           // the `/production-cost-report-store/${slug}/request-sample`

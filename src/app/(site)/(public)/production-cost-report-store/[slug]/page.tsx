@@ -30,6 +30,10 @@ import type { LatestDevelopmentItem } from "@/components/ui/common/LatestDevelop
 // is empty (older deployments / products with no FAQs configured), the
 // component returns null — no shell, CLS-safe.
 import ProductFaqs from "@/components/ui/sections/price-trend-products/ProductFaqs";
+// Author Module (2026-06-04 — PCR PRODUCT pass). Filtered authors set on the
+// provider by the server layout; read here and handed to <Report/>, which
+// renders the author card just above its "Need more help" block (user spec).
+import type { Author } from "@/lib/author/api";
 
 const seclinks = [
   {
@@ -108,6 +112,11 @@ function PreseabilityProductDetail({
   // → the card's empty-state gate hides it on no-data/error.
   const latestNews =
     useLayoutProp<LatestDevelopmentItem[]>("latestNews") ?? [];
+
+  // Author Module: filtered authors (post-`hasPublicProfile`) from the layout.
+  // Passed to <Report/> so the author card renders above its "Need more help"
+  // block. null/empty → Report's AuthorsSection self-hides (no shell, CLS-safe).
+  const authors = useLayoutProp<Author[]>("authors") ?? null;
 
   const productName = (productDetails.name as string) || transformSlug(slug);
 
@@ -216,6 +225,9 @@ function PreseabilityProductDetail({
         productName={productName}
         reportList={productDetails.reportList as Record<string, unknown>[]}
         faqs={productDetails.keyQuestions as string | TrustedHTML}
+        // Author Module — author card renders inside Report, just above its
+        // "Need more help" block (user spec 2026-06-04).
+        authors={authors}
       />
       {/* <PricingDetails
         productId={productDetails.id as string}
