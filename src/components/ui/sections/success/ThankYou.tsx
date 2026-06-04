@@ -21,7 +21,7 @@ const ThankYou = () => {
 
   return (
     <section className="stn-x">
-      <div className="flex  stn-pad-x items-center justify-center min-h-screen bg-gray-4">
+      <div className="flex  stn-pad-x items-center justify-center min-h-screen bg-gray-4 max-[375px]:py-4">
         <div className="text-center border border-gray-4 p-8 max-w-xl mx-auto bg-white shadow-xl rounded-lg">
           <h1 className="md:text-4xl text-2xl font-semibold text-purple-1 mb-4">
             Thank You for Reaching Out!

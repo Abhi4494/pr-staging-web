@@ -11,8 +11,9 @@ import HistoricalPriceTrend from "./HistoricalPriceTrend";
 import RelatedReports from "./RelatedReports";
 // import PriceTrenForm from "./PriceTrendForm";
 import Link from "next/link";
-import ScheduleaDemo from "../../common/schedule-demo/ScheduleADemo";
+// import ScheduleaDemo from "../../common/schedule-demo/ScheduleADemo";
 import AuthorsSection from "../../common/AuthorsSection";
+import PriceTrendScheduleDemo from "./PriceTrendScheduleDemo";
 
 const HistoricalNav = () => {
   const {
@@ -272,7 +273,18 @@ const HistoricalNav = () => {
           <div
             className={`bg-gray-1 w-full py-[25px] md:py-[50px] xl:pb-[50px]`}
           >
-            <ScheduleaDemo
+            {/* <ScheduleaDemo
+              className="max-w-7xl"
+              ptext="Experience how Procurement Resource transforms raw material
+                    price data into clear, decision ready intelligence. Optimise
+                    your performance with reliable, expert market data and
+                    analysis. Schedule your demo today to experience a live
+                    walk-through where our experts will showcase interactive
+                    price charts, forecasted prices, and insights driving the
+                    prices for your key commodities, tailored to your workflows.
+                    Contact us now!"
+            /> */}
+            <PriceTrendScheduleDemo
               className="max-w-7xl"
               ptext="Experience how Procurement Resource transforms raw material
                     price data into clear, decision ready intelligence. Optimise

@@ -48,11 +48,17 @@ function PriceTrenForm() {
       required: true,
       customValidator: (value: string) =>
         value.trim() === "" ? "Full Name is required" : null,
+      // style: {
+      //   containerClass: "col-span-1",
+      //   labelClass: "block mb-1 text-black-1 text-base font-light",
+      //   inputClass:
+      //     "w-full text-black-1 font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      // },
       style: {
         containerClass: "col-span-1",
-        labelClass: "block mb-1 text-white text-base font-light",
         inputClass:
-          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+          "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
+        labelClass: "block text-black-1 text-base mb-1",
       },
     },
     // Hidden Freshworks-only mirrors of the visible Full Name field above.
@@ -167,19 +173,26 @@ function PriceTrenForm() {
       required: true,
       customValidator: (value: string) =>
         !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
+      // style: {
+      //   // Was: "col-span-full" (pre-2026-05-29) — now col-span-1 to pair
+      //   // with fullName in row 1 of the new visible-field sequence.
+      //   containerClass: "col-span-1",
+      //   labelClass: "block mb-1 text-black-1 text-base font-light",
+      //   inputClass:
+      //     "w-full text-black-1 font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      // },
       style: {
-        // Was: "col-span-full" (pre-2026-05-29) — now col-span-1 to pair
-        // with fullName in row 1 of the new visible-field sequence.
         containerClass: "col-span-1",
-        labelClass: "block mb-1 text-white text-base font-light",
         inputClass:
-          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+          "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
+        labelClass: "block text-black-1 text-base mb-1",
       },
     },
     {
       name: InputFields.phnNumber.name,
       label: InputFields.phnNumber.label,
-      apiField: "PhoneNumber",
+      // apiField: "PhoneNumber",
+      apiField: "MobileNumber",
       type: "phone",
       placeholder: InputFields.phnNumber.placeholder,
       value: "",
@@ -187,14 +200,20 @@ function PriceTrenForm() {
       countryCodeRequired: true,
       customValidator: (value: string) =>
         value.trim() === "" ? "Contact Number is required" : null,
+      // style: {
+      //   // Was: "col-span-1" (pre-2026-05-29) — now col-span-full because
+      //   // companyName stays hidden on this form, so phnNumber has no pair
+      //   // partner in row 2 of the new visible sequence.
+      //   containerClass: "col-span-full",
+      //   labelClass: "block mb-1 text-black-1 text-base font-light",
+      //   inputClass:
+      //     "w-full text-black-1 font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      // },
       style: {
-        // Was: "col-span-1" (pre-2026-05-29) — now col-span-full because
-        // companyName stays hidden on this form, so phnNumber has no pair
-        // partner in row 2 of the new visible sequence.
-        containerClass: "col-span-full",
-        labelClass: "block mb-1 text-white text-base font-light",
+        containerClass: "col-span-full lg:col-span-1",
         inputClass:
-          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+          "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
+        labelClass: "block text-black-1 text-base mb-1",
       },
     },
     {
@@ -205,11 +224,17 @@ function PriceTrenForm() {
       placeholder: InputFields.companyName.placeholder,
       value: "",
       required: false,
+      // style: {
+      //   containerClass: "hidden col-span-1",
+      //   labelClass: "block mb-1 text-black-1 text-base font-light",
+      //   inputClass:
+      //     "w-full text-black-1 font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      // },
       style: {
-        containerClass: "hidden col-span-1",
-        labelClass: "block mb-1 text-white text-base font-light",
+        containerClass: "col-span-1",
         inputClass:
-          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+          "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
+        labelClass: "block text-black-1 text-base mb-1",
       },
     },
     // 2026-05-29 — Dropped Designation/JobTitle field sitewide (mirrors the
@@ -245,12 +270,18 @@ function PriceTrenForm() {
       row: 2,
       // customValidator: (value: string) =>
       //   value.trim() === "" ? "Message is required" : null,
+      // style: {
+      //   containerClass: "col-span-full",
+      //   labelClass: "block mb-1 text-black-1 text-base font-light",
+      //   inputClass:
+      //     "w-full text-black-1 font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      //   rows: 4,
+      // },
       style: {
         containerClass: "col-span-full",
-        labelClass: "block mb-1 text-white text-base font-light",
         inputClass:
-          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
-        rows: 4,
+          "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
+        labelClass: "block text-black-1 text-base mb-1",
       },
     },
     {
@@ -264,12 +295,18 @@ function PriceTrenForm() {
       required: true,
       customValidator: (v: string) =>
         v.trim() === "" ? "Captcha is required" : null,
-      parentClass: `captcha-price-trend-form`,
+      // parentClass: `captcha-price-trend-form`,
+      // style: {
+      //   containerClass: "col-span-full",
+      //   labelClass: "block mb-1 text-black-1 text-base font-light",
+      //   inputClass:
+      //     "w-full text-black-1 font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+      // },
+      parentClass: `captcha-default`,
       style: {
-        containerClass: "col-span-full",
-        labelClass: "block mb-1 text-white text-base font-light",
-        inputClass:
-          "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
+        inputClass: `border-0`,
+        containerClass: `col-span-full`,
+        labelClass: "block text-black-1 text-base mb-1",
       },
     },
   ];
