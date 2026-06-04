@@ -291,6 +291,31 @@ export const fetchPCRProductAuthors = createCachedHandler(
   }
 );
 
+async function fetchPriceTrendProductAuthorsRaw(
+  url: string
+): Promise<ApiEnvelope | null> {
+
+  if (!url || !url.trim()) {
+    console.log("[fetchPriceTrendProductAuthors] missing or invalid `url`");
+    return null;
+  }
+
+  return postReportAuthors(
+    "product/price-trend/authors",
+    url.trim(),
+    "fetchPriceTrendProductAuthors"
+  );
+}
+
+export const fetchPriceTrendProductAuthors = createCachedHandler(
+  fetchPriceTrendProductAuthorsRaw,
+  {
+    keyPrefix: "price-trend-product-authors",
+    revalidate: REPORT_AUTHORS_TTL,
+    tags: ["price-trend-product-authors"],
+  }
+);
+
 // =========================================================================
 // 3) fetchAuthorDetails — POST author/details
 // =========================================================================

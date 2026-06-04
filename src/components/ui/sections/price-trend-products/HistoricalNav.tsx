@@ -12,6 +12,7 @@ import RelatedReports from "./RelatedReports";
 // import PriceTrenForm from "./PriceTrendForm";
 import Link from "next/link";
 import ScheduleaDemo from "../../common/schedule-demo/ScheduleADemo";
+import AuthorsSection from "../../common/AuthorsSection";
 
 const HistoricalNav = () => {
   const {
@@ -21,6 +22,7 @@ const HistoricalNav = () => {
     mcrreportList,
     productName,
     productFaqs,
+    authors,
   } = usePriceTrendProduct();
 
   const IsReportsDataEmpty =
@@ -219,7 +221,11 @@ const HistoricalNav = () => {
         {/* FAQ accordion — sits inside the product-overview area, directly
             above the "Our Price Analysis Methodology" block. Data-driven
             from `product_faqs` (via context); self-hides when empty. */}
-        <ProductFaqs productName={productName} faqs={productFaqs} headingAs="h2" />
+        <ProductFaqs
+          productName={productName}
+          faqs={productFaqs}
+          headingAs="h2"
+        />
 
         <div ref={sectionRefs[3]}>
           <div className="relative w-full">
@@ -323,6 +329,14 @@ const HistoricalNav = () => {
           </div>
         </div>
       </div>
+
+      {authors && authors.length > 0 && (
+        <AuthorsSection
+          className="stn-pad-x bg-white mt-[25px]"
+          authors={authors}
+          showVerifiedBadge
+        />
+      )}
 
       {IsReportsDataEmpty && <RelatedReports ref={sectionRefs[5]} />}
     </section>

@@ -284,7 +284,7 @@ const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
               left column's height via the parent's `lg:items-stretch`).
               `shrink-0` prevents the column from squeezing the pill on
               narrow desktop widths. */}
-          <div className="flex flex-col items-start lg:items-end justify-center gap-3 shrink-0">
+          <div className="flex flex-col items-start lg:items-end justify-end gap-3 shrink-0">
             {/* Author byline — <WrittenBySection /> handles the null/empty
                 /1/N author cases internally. Currently `authors` is never
                 threaded in by the container (resource-center authors API
