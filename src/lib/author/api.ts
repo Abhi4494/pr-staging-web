@@ -111,6 +111,20 @@ export type Author = {
 //   missing. The `!!str?.trim()` guard handles null, undefined, empty
 //   string, and whitespace-only strings uniformly.
 export function hasPublicProfile(author: Author): boolean {
+  // 2026-06-05 rollback note: the more defensive `unknown` predicate was
+  // intentionally commented out for now so this guard matches the previous
+  // code path exactly.
+  // export function hasPublicProfile(author: unknown): author is Author {
+  //   if (!author || typeof author !== "object") return false;
+  //
+  //   const maybeAuthor = author as Partial<Author>;
+  //   return (
+  //     typeof maybeAuthor.author_slug === "string" &&
+  //     maybeAuthor.author_slug.trim().length > 0 &&
+  //     typeof maybeAuthor.linkedin_url === "string" &&
+  //     maybeAuthor.linkedin_url.trim().length > 0
+  //   );
+  // }
   return !!author.author_slug?.trim() && !!author.linkedin_url?.trim();
 }
 
@@ -291,10 +305,18 @@ export const fetchPCRProductAuthors = createCachedHandler(
   }
 );
 
+// =========================================================================
+// 2c) fetchPriceTrendProductAuthors — POST product/price-trend/authors
+// =========================================================================
+// Price-trend PRODUCT-page counterpart (2026-06-04). Used by
+// /resource-center/[slug] and intentionally mirrors the PCR-product handler
+// above: same request body, same fail-soft envelope contract, separate cache
+// namespace/tag so editorial revalidation can target price-trend authors alone.
 async function fetchPriceTrendProductAuthorsRaw(
   url: string
 ): Promise<ApiEnvelope | null> {
-
+  // Guard: `url` is required by the backend contract; short-circuit to avoid a
+  // wasted request and keep the route renderable when the slug is blank.
   if (!url || !url.trim()) {
     console.log("[fetchPriceTrendProductAuthors] missing or invalid `url`");
     return null;
@@ -307,6 +329,15 @@ async function fetchPriceTrendProductAuthorsRaw(
   );
 }
 
+/**
+ * Price-trend product → list of authors. Usage:
+ *   const envelope = await fetchPriceTrendProductAuthors("acetone-price-trends");
+ *   const authors  = envelope?.data ?? [];
+ *
+ * Returns `null` on any failure (missing url, 404, 502, network, malformed
+ * envelope, empty data, etc.). Cached for REPORT_AUTHORS_TTL seconds;
+ * invalidate with `revalidateTag("price-trend-product-authors")`.
+ */
 export const fetchPriceTrendProductAuthors = createCachedHandler(
   fetchPriceTrendProductAuthorsRaw,
   {
