@@ -1,4 +1,6 @@
 import { ApiBody, ApiParams } from "@/types";
+import { withLanguageCode } from "@/lib/localization/api";
+import type { PCRLangCode } from "./static-translations";
 import prLocalClientApi from "../axios/prLocalClientApi";
 
 export async function fetchProducts(params: Record<string, string | number>) {
@@ -109,11 +111,12 @@ export async function fetchPostProductsDetail(
 export async function fetchPostProductReportSummary(
   body?: Record<string, string | number | boolean>,
   params?: Record<string, string | number>,
+  langCode?: PCRLangCode,
 ) {
   try {
     const response = await prLocalClientApi.post(
       `report/pcr/report-summary`,
-      { ...body },
+      withLanguageCode(body as ApiBody | undefined, langCode),
       {
         params: {
           ...params,
@@ -160,6 +163,8 @@ export async function fetchPostProductReportSummary(
       // shape; currently empty for every report (backend not yet
       // populated). Default to [] here so downstream is never undefined.
       report_faqs: reportFaqs,
+      language_versions: languageVersions,
+      static_words: staticWords,
     } = data;
 
     return {
@@ -187,6 +192,13 @@ export async function fetchPostProductReportSummary(
         // <WrittenBySection lastUpdated />. Falsy/missing → "" so the
         // line self-hides (no shell, CLS-safe).
         lastUpdated: ModifiedDate || "",
+        languageVersions: Array.isArray(languageVersions)
+          ? languageVersions
+          : null,
+        staticWords:
+          typeof staticWords === "object" && staticWords !== null
+            ? staticWords
+            : null,
       },
       seoData: {
         MetaTitle,

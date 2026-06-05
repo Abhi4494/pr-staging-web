@@ -43,6 +43,8 @@ interface AuthorCardProps {
   linkedinUrl?: string;
   /** URL for "Read Full Bio" CTA */
   profileUrl: string;
+  /** Override for the button label on the Read Full Bio CTA */
+  readFullBioLabel?: string;
   /** Whether to show the verified/star badge on the avatar (default: true) */
   isVerified?: boolean;
   /** Article classname */
@@ -63,6 +65,7 @@ const AuthorCard = ({
   fallbackImage = "/generic_user_icon.webp",
   linkedinUrl,
   profileUrl,
+  readFullBioLabel,
   isVerified = false,
   articleClassName = "",
   showTiltedDecor = true,
@@ -183,7 +186,7 @@ const AuthorCard = ({
                     href={profileUrl}
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-[12px] font-semibold leading-[16px] text-[#7847DC] text-center rounded-[10px] bg-[#EAEEFE] shadow-[0_1px_3px_0_rgba(0,0,0,0.10),0_1px_2px_-1px_rgba(0,0,0,0.10)] no-underline whitespace-nowrap transition-all duration-200 hover:shadow-[0_2px_6px_0_rgba(0,0,0,0.15)] hover:brightness-[0.97]"
                   >
-                    Read Full Bio <ArrowRight size={14} aria-hidden="true" />
+                    {readFullBioLabel || "Read Full Bio"} <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 )}
 

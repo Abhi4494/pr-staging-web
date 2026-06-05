@@ -46,6 +46,7 @@
 
 import React from "react";
 import AuthorCard from "./AuthorCard";
+import type { StaticWords } from "@/lib/localization/types";
 import type { Author } from "@/lib/author/api";
 
 /* -------------------------------------------------------------------------- */
@@ -62,6 +63,8 @@ interface AuthorsSectionProps {
    *   - `undefined` → render nothing (caller forgot to thread the prop)
    */
   authors?: Author[] | null;
+  /** Optional localized label overrides for author-related UI */
+  staticWords?: StaticWords<"read_full_bio">;
 
   /** Optional className appended to the outer wrapper for layout overrides. */
   className?: string;
@@ -107,6 +110,7 @@ const AuthorsSection = ({
   authors,
   className = "",
   showVerifiedBadge = false,
+  staticWords,
 }: AuthorsSectionProps) => {
   // Hard short-circuit. No skeleton, no shell, no min-height reservation —
   // SSR'd output has the section physically absent, so there's nothing to
@@ -126,6 +130,7 @@ const AuthorsSection = ({
       >
         <AuthorCard
           {...mapAuthorToCardProps(authors[0])}
+          readFullBioLabel={staticWords?.read_full_bio}
           isVerified={showVerifiedBadge}
         />
       </section>
@@ -151,6 +156,7 @@ const AuthorsSection = ({
         <AuthorCard
           key={author.id}
           {...mapAuthorToCardProps(author)}
+          readFullBioLabel={staticWords?.read_full_bio}
           isVerified={showVerifiedBadge}
           showTiltedDecor={false} // Multi-author layout uses a shared background, so hide the per-card decor.
         />

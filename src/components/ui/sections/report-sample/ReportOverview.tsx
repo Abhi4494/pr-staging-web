@@ -11,6 +11,7 @@ import { PCRPricingPlan } from "@/interfaces";
 // ABOVE the pricing card. Empty/error → the card self-hides.
 import LatestDevelopmentsRD from "../../common/LatestDevelopmentsRD";
 import type { LatestDevelopmentItem } from "../../common/LatestDevelopmentsView";
+import { PCRStaticKey } from "@/lib/pcr/static-translations";
 // Author Module (2026-04-27 — PCR pass):
 //   AuthorsSection USED to live inside this component below the children
 //   (gated on the summary-tab pathname). Moved out 2026-04-27 per user
@@ -47,12 +48,14 @@ type Props = {
   //   authors. Kept commented in case a future spec asks for the in-grid
   //   layout again.
   // authors?: Author[] | null;
+  staticWords?: Readonly<Partial<Record<PCRStaticKey, string>>>;
 };
 
 export const ActiveTabContext = React.createContext<{
   // activeTab: number;
   report?: Record<string, unknown>;
   slug?: string;
+  staticWords?: Readonly<Partial<Record<PCRStaticKey, string>>>;
 }>({
   // activeTab: 0,
 });
@@ -65,31 +68,30 @@ function ReportOverview({
   slug,
   pricingDetails,
   latestNews,
+  staticWords,
 }: Props) {
-  // const [activeTab, setActiveTab] = useState(1);
 
   const navGradient = {
     background: "linear-gradient(90deg, #1E0047 0%, #5837D1 100%)",
   };
 
   const pathName = usePathname();
-  // const activeTabPath = pathName.split("/").splice(-1)[0];
+  const activeTabPath = pathName.split("/").splice(-1)[0];
   const router = useRouter(); // Get the router object
 
   const handleTabClick = (buttonText: string) => {
     // Get the current URL path
     // const currentPath = pathName.split("/").slice(0,3).join("/"); // E.g., "/abc"
-    const currentSlugPathName = `/cost-analysis/${slug}`;
+    // const currentSlugPathName = `/cost-analysis/${slug}`;
 
     // Construct the new URL by appending the button text
-    const newPath = `${currentSlugPathName}/${buttonText}`;
+    const newPath = `${buttonText}`;
 
     // Use router.push or router.replace with shallow routing to update the URL
     router.replace(newPath, undefined);
   };
 
   function handleClick(id: number) {
-    // setActiveTab(id);
     handleTabClick(tabs.find((tab) => tab.id === id)?.href ?? "");
     if (onTabChange) {
       onTabChange(id === 1 ? true : false);
@@ -98,7 +100,7 @@ function ReportOverview({
 
   return (
     <>
-      <ActiveTabContext.Provider value={{ report, slug }}>
+      <ActiveTabContext.Provider value={{ report, slug, staticWords }}>
         <div className="grid grid-cols-12 gap-6 lg:px-[36px]">
           <div className="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col tab-lg:px-[36px] tab-sm:px-4">
             <nav
@@ -107,8 +109,8 @@ function ReportOverview({
             >
               {tabs.map(({ id, label, classNames, href }) => {
                 const activeTab =
-                  pathName ===
-                  `/cost-analysis/${slug}${href ? `/${href}` : ""}`;
+                  pathName === href;
+                  // `/cost-analysis/${slug}${href ? `/${href}` : ""}`;
                 return (
                   <button
                     key={label}
@@ -151,6 +153,9 @@ function ReportOverview({
                   items={latestNews}
                   productId={report?.id as string}
                   productName={(report?.name as string) ?? ""}
+                  latestDevelopmentsLabel={staticWords?.latest_developments || "Latest Developments"}
+                  readMoreLabel={staticWords?.read_more || "Read more"}
+                  newsUpdatesLabel={staticWords?.news_regulation_operational_updates || "News, regulation, operational updates"}
                 />
               </div>
             )}
@@ -158,7 +163,8 @@ function ReportOverview({
               reportId={report?.id as string}
               className="top-0!"
               pricingDetails={pricingDetails}
-              displayPayementMethods={true}
+              displayPayementMethods={activeTabPath === slug}
+              staticWords={staticWords}
             />
           </div>
         </div>

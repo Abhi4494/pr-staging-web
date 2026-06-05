@@ -118,6 +118,16 @@ const nextConfig: NextConfig = {
         source: `/:lang(${MCR_LANG_REGEX_SOURCE})/reports/:slug/:tab`,
         destination: "/language_pages/:lang/reports/:slug/:tab",
       },
+      {
+        // /ar/cost-analysis/coal-report  →  /language_pages/ar/cost-analysis/coal-report (summary)
+        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/cost-analysis/:slug`,
+        destination: "/language_pages/:lang/cost-analysis/:slug",
+      },
+      {
+        // /ar/cost-analysis/coal-report/toc  →  /language_pages/ar/cost-analysis/coal-report/toc
+        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/cost-analysis/:slug/:tab`,
+        destination: "/language_pages/:lang/cost-analysis/:slug/:tab",
+      },
     ];
   },
 

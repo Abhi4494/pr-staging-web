@@ -9,6 +9,7 @@ import Image from "next/image";
 import WrittenBySection from "../../common/WrittenBySection";
 import type { Author } from "@/lib/author/api";
 import Link from "next/link";
+import { PCRStaticKey } from "@/lib/pcr/static-translations";
 
 type Props = {
   reportDetail: Record<string, unknown>;
@@ -23,13 +24,19 @@ type Props = {
   // `navTabsList` uses (href: "requestsample") and what PCR card lists
   // build (PCRReportListItem / PCRCardsList → `/cost-analysis/<slug>/requestsample`).
   slug?: string;
+  requestSampleHref?: string;
+  staticWords?: Readonly<Partial<Record<PCRStaticKey, string>>>;
 };
 
-function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
+function Banner({ reportDetail, pricingDetails, authors, slug, requestSampleHref, staticWords }: Props) {
   const plan = pricingDetails?.[0];
   if (false) console.log(plan);
 
   if (!reportDetail) return null;
+
+  const requestSampleText = staticWords?.request_sample || "Request Sample";
+  const lastUpdatedText = staticWords?.last_updated || "Last Updated";
+  const writtenByText = staticWords?.written_by || "Written By";
 
   return (
     <>
@@ -116,7 +123,7 @@ function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
                     </p>
                     */}
                     <p>
-                      Last Updated: {reportDetail.lastUpdated as string}
+                      {lastUpdatedText}: {reportDetail.lastUpdated as string}
                     </p>
                   </div>
                   {/* {plan && (
@@ -146,10 +153,13 @@ function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
                       layout always passes it, so the fallback is purely
                       defensive against future callers. */}
                   <Link
-                    href={slug ? `/cost-analysis/${slug}/requestsample` : "#"}
+                    href={
+                      requestSampleHref ||
+                      (slug ? `/cost-analysis/${slug}/requestsample` : "#")
+                    }
                     className="inline-flex items-center justify-center gap-2 bg-[#FFB83C] hover:bg-[#FFC72C] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted"
                   >
-                    Request Sample
+                    {requestSampleText || "Request Sample"}
                   </Link>
                 </div>
               </div>
@@ -185,6 +195,7 @@ function Banner({ reportDetail, pricingDetails, authors, slug }: Props) {
             authors={authors}
             lastUpdated={reportDetail.lastUpdated as string | null | undefined}
             showLastUpdated={false}
+            writtenByLabel={writtenByText}
           />
         </div>
       </section>
