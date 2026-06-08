@@ -5,6 +5,13 @@ import type { NextConfig } from "next";
 // Imported here because next.config.ts is a TypeScript module in Next 15
 // and module resolution works fine for source files under src/.
 import { MCR_LANG_REGEX_SOURCE } from "./src/lib/mcr/lang";
+// PCR (cost-analysis) localized routes use their OWN regex source so the
+// rewrite stays keyed to the PCR-supported language list. Today PCR's and
+// MCR's lists are identical, but keying the cost-analysis rewrites to
+// PCR_LANG_REGEX_SOURCE prevents a silent routing drift if either list ever
+// changes independently (mirrors how normalizeLangCode validates PCR URLs
+// against PCR_LANG_CODES_LOWER, not the MCR set).
+import { PCR_LANG_REGEX_SOURCE } from "./src/lib/pcr/lang";
 
 const nextConfig: NextConfig = {
   // Extend prerendering timeout from 60s to 120s for slow API responses during build
@@ -120,12 +127,12 @@ const nextConfig: NextConfig = {
       },
       {
         // /ar/cost-analysis/coal-report  →  /language_pages/ar/cost-analysis/coal-report (summary)
-        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/cost-analysis/:slug`,
+        source: `/:lang(${PCR_LANG_REGEX_SOURCE})/cost-analysis/:slug`,
         destination: "/language_pages/:lang/cost-analysis/:slug",
       },
       {
         // /ar/cost-analysis/coal-report/toc  →  /language_pages/ar/cost-analysis/coal-report/toc
-        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/cost-analysis/:slug/:tab`,
+        source: `/:lang(${PCR_LANG_REGEX_SOURCE})/cost-analysis/:slug/:tab`,
         destination: "/language_pages/:lang/cost-analysis/:slug/:tab",
       },
     ];
