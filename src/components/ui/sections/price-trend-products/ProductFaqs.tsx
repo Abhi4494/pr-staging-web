@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { API_ProductFaqs } from "@/interfaces";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import { REF } from "@/types";
 
 /**
  * Reusable dynamic FAQ accordion. Originally built for
@@ -78,6 +79,14 @@ type Props = {
    * values simply mean "nothing open" (no item matches).
    */
   defaultOpenIndex?: number;
+  /*
+   * Optional ref forwarding for parent routes that want to scroll to the FAQ
+   * section directly (e.g. from a "FAQs" link in the sticky nav). Not currently used on any route but added pre-emptively for flexibility. The ref is typed as a generic REF (e.g. `RefObject<HTMLElement>`) so the parent can choose what element to attach it to (e.g. the section wrapper, or the heading for a more specific scroll target).
+   * Ref forwarding for potential future use cases where a parent route needs to scroll to the FAQ section directly.
+   * Not currently used on any route but added pre-emptively for flexibility.
+   * The ref is typed as a generic REF (e.g. `RefObject<HTMLElement>`) so the parent can choose what element to attach it to (e.g. the section wrapper, or the heading for a more specific scroll target).
+   */
+  faqRef?: REF<HTMLElement | null> | null;
 };
 
 // Map the semantic align prop onto the flex + text-align utilities so a
@@ -104,6 +113,7 @@ function ProductFaqs({
   sectionBandClassName = "py-6 md:py-12",
   headingAs = "h2",
   defaultOpenIndex = 0,
+  faqRef,
 }: Props) {
   // Capitalised so JSX treats it as a component; the union is all valid
   // intrinsic elements so `<HeadingTag>` type-checks against JSX.
@@ -146,6 +156,7 @@ function ProductFaqs({
 
   return (
     <section
+      ref={faqRef}
       className={`product-faqs-section scroll-m-[140px] bg-white ${sectionBandClassName} ${
         productName ?? ""
       }`}
