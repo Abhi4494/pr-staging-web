@@ -225,6 +225,7 @@ function PurchaseForm(props: Props) {
       <div className="relative">
         <label htmlFor="name" className="block text-black-2 text-base mb-1">
           Full Name
+          <span className="text-red-500">*</span>
         </label>
         <input
           id="name"
@@ -246,6 +247,7 @@ function PurchaseForm(props: Props) {
       <div className="relative">
         <label htmlFor="email" className="block text-black-2 text-base mb-1">
           Email
+          <span className="text-red-500">*</span>
         </label>
         <input
           id="email"
@@ -267,6 +269,7 @@ function PurchaseForm(props: Props) {
       <div ref={mobileContainerRef} className="relative">
         <label htmlFor="mobile" className="block text-black-2 text-base mb-1">
           Phone number
+          <span className="text-red-500">*</span>
         </label>
         <div className="flex gap-3 relative flex-wrap @md:flex-nowrap">
           {/* Custom Country Code Dropdown */}
@@ -357,6 +360,7 @@ function PurchaseForm(props: Props) {
       <div className="relative">
         <label htmlFor="company" className="block text-black-2 text-base mb-1">
           Company Name
+          <span className="text-red-500">*</span>
         </label>
         <input
           type="text"
@@ -378,6 +382,7 @@ function PurchaseForm(props: Props) {
       <div ref={captchaContainerRef} className="relative">
         <label htmlFor="captcha" className="block text-black-2 text-base mb-1">
           Enter Captcha
+          <span className="text-red-500">*</span>
         </label>
         {/* <div className="flex justify-between gap-2 flex-wrap @md:flex-nowrap items-center"> */}
         <div className="flex justify-between gap-2 flex-wrap items-center">
@@ -389,7 +394,10 @@ function PurchaseForm(props: Props) {
                 // Loader placeholder sized to match canvas (+2px for border) so there's no layout shift when refresh toggles.
                 // OLD: w-[232px] h-[44px] (hardcoded for 230×42 canvas).
                 <div
-                  style={{ width: CAPTCHA_CANVAS_WIDTH + 2, height: CAPTCHA_CANVAS_HEIGHT + 2 }}
+                  style={{
+                    width: CAPTCHA_CANVAS_WIDTH + 2,
+                    height: CAPTCHA_CANVAS_HEIGHT + 2,
+                  }}
                   className="flex items-center justify-center"
                 >
                   <LoaderV6 dotBG="bg-gray-6" />

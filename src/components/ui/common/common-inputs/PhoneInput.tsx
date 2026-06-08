@@ -99,7 +99,10 @@ function CommonPhoneInput(props: Props) {
       >
         <label htmlFor={id} className={labelClassName}>
           <Phone className="text-purple-1" size={16} />
-          {label}
+          <span>
+            {label}
+            <span className="text-red-500">*</span>
+          </span>
         </label>
         <div className="flex gap-3 relative">
           {/* Custom Country Code Dropdown */}

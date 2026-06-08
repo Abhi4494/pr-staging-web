@@ -403,7 +403,10 @@ function RequestCustomisation(props: Props) {
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
             >
               <UserRound className="text-purple-1" size={16} />
-              {InputFields.fullName.label}
+              <span>
+                {InputFields.fullName.label}
+                <span className="text-red-500">*</span>
+              </span>
             </label>
             <input
               type="text"
@@ -505,7 +508,10 @@ function RequestCustomisation(props: Props) {
               className="flex items-center gap-2 text-sm font-medium text-black-1 mb-1"
             >
               <Mail className="text-purple-1" size={16} />
-              {InputFields.businessEmail.label}
+              <span>
+                {InputFields.businessEmail.label}
+                <span className="text-red-500">*</span>
+              </span>
             </label>
             <input
               type="email"
@@ -553,7 +559,10 @@ function RequestCustomisation(props: Props) {
             >
               {/* <Mail className="text-purple-1" size={16} /> */}
               <Icon name="buildings" />
-              {InputFields.companyName.label}
+              <span>
+                {InputFields.companyName.label}
+                <span className="text-red-500">*</span>
+              </span>
             </label>
             <input
               type="text"
@@ -655,7 +664,10 @@ function RequestCustomisation(props: Props) {
               className="flex items-center gap-2 font-medium text-black-1 text-sm mb-1"
             >
               <ShieldAlert className="text-purple-1" size={16} />
-              {InputFields.captcha.label}
+              <span>
+                {InputFields.captcha.label}
+                <span className="text-red-500">*</span>
+              </span>
             </label>
             <div className="flex justify-between gap-2 flex-wrap @md:flex-nowrap items-center">
               <div className="flex flex-wrap items-center gap-2">
@@ -665,7 +677,10 @@ function RequestCustomisation(props: Props) {
                     // Loader placeholder sized to match canvas (+2px for border) so there's no layout shift when refresh toggles.
                     // OLD: w-[232px] h-[44px] (hardcoded for 230×42 canvas).
                     <div
-                      style={{ width: CAPTCHA_CANVAS_WIDTH + 2, height: CAPTCHA_CANVAS_HEIGHT + 2 }}
+                      style={{
+                        width: CAPTCHA_CANVAS_WIDTH + 2,
+                        height: CAPTCHA_CANVAS_HEIGHT + 2,
+                      }}
                       className="flex items-center justify-center"
                     >
                       <LoaderV6 dotBG="bg-gray-6" />
