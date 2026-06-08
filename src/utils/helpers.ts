@@ -439,7 +439,11 @@ export function isArrayValidAndNotEmpty<T>(
 //       so switching mode requires no verification-side changes.
 export type CaptchaMode = "alphanumeric" | "numeric";
 export const CAPTCHA_LENGTH: number = 4;
-export const CAPTCHA_MODE: CaptchaMode = "alphanumeric";
+// 2026-06-08 — flipped to numbers-only per requirement (captcha = 4 digits).
+// This is the documented back-door switch; CAPTCHA_LENGTH stays 4 and every
+// canvas instance + generateCaptchaToken picks this up with no other change.
+// OLD: "alphanumeric" (A–Z, a–z, 0–9) — restore that value to revert.
+export const CAPTCHA_MODE: CaptchaMode = "numeric";
 
 // Canvas dimensions for the rendered captcha image — used by EVERY canvas instance
 // site-wide (CaptchaInputV2 + the 5 inline canvases in popups/purchase forms).

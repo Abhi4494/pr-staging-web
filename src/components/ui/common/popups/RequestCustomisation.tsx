@@ -370,7 +370,7 @@ function RequestCustomisation(props: Props) {
   return (
     <>
       {/* =====poupup ==1  */}
-      <div className="mx-auto max-w-md bg-gray-1 rounded-2xl shadow-lg px-6 py-8 flex flex-col items-center">
+      <div className="mx-auto max-w-md bg-gray-1 rounded-2xl shadow-lg p-6 flex flex-col items-center">
         {/* Top circle icon */}
         <div className="bg-[linear-gradient(135deg,_#2B7FFF_0%,_#9810FA_100%)] rounded-full w-12 h-12 flex items-center justify-center mb-4">
           <Sparkles className="text-white" size={26} />
@@ -379,14 +379,14 @@ function RequestCustomisation(props: Props) {
         <h2 className="text-lg md:text-2xl font-medium main-inter text-black-1 text-center mb-1">
           Request Customisation
         </h2>
-        <p className="text-black-2 text-sm text-center md:mb-8 mb-6">
+        <p className="text-black-2 text-sm text-center mb-6">
           Tell us about your specific needs and we&apos;ll get back to you
         </p>
 
         <form
           id={`request-customization-${~resourceCategory ? resourceCategory.split(" ").join("-").toLowerCase() : ""}-form-v1`}
           data-fw-form="true"
-          className="w-full grid md:grid-cols-2 gap-7"
+          className="w-full grid md:grid-cols-2 gap-4"
           onSubmit={handleSubmit}
         >
           {/* 2026-05-29 — Sitewide port of the SubscribeForm "merge first+last
@@ -651,7 +651,7 @@ function RequestCustomisation(props: Props) {
               id="request"
               name={InputFields.message.name}
               data-field="SpecificRequest"
-              rows={3}
+              rows={2}
               placeholder={InputFields.message.placeholder}
               className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
               value={formData.SpecificRequest}
@@ -669,8 +669,14 @@ function RequestCustomisation(props: Props) {
                 <span className="text-red-500">*</span>
               </span>
             </label>
-            <div className="flex justify-between gap-2 flex-wrap @md:flex-nowrap items-center">
-              <div className="flex flex-wrap items-center gap-2">
+            {/* 2026-06-08 — `items-stretch` so the input box matches the
+                captcha-canvas height on the inline (md+) row; `flex-wrap
+                md:flex-nowrap` restores the original below-md behaviour where
+                the input drops to its own full-width row (the old `@md:`
+                container-query variants were inert — no `@container` ancestor
+                here — so they're switched to real viewport `md:` breakpoints). */}
+            <div className="flex justify-between gap-2 flex-wrap md:flex-nowrap items-stretch">
+              <div className="flex items-center gap-2">
                 <span className=" rounded-lg border border-dotted border-gray-4 bg-gray-4 text-center select-none">
                   {spin ? (
                     // <LoaderV6 className="justify-center" dotBG="bg-gray-6" />
@@ -709,7 +715,7 @@ function RequestCustomisation(props: Props) {
                 </button>
               </div>
 
-              <div className="relative flex w-full bg-gray-1 flex-row items-center gap-2 rounded-md border border-gray-4 mt-3 @md:mt-0">
+              <div className="relative flex w-full bg-gray-1 flex-row items-stretch gap-2 rounded-md border border-gray-4 md:mt-0">
                 <input
                   ref={captchaInputRef}
                   id="captcha"
@@ -718,9 +724,9 @@ function RequestCustomisation(props: Props) {
                   value={formData.captcha}
                   placeholder={InputFields.captcha.placeholder}
                   onChange={handleChange}
-                  className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
+                  className="w-full h-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
                 />
-                <div className="text-gray-2">|</div>
+                {/* <div className="text-gray-2 self-center">|</div> */}
               </div>
             </div>
             {validationErrors.captcha && (
