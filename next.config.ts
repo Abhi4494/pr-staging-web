@@ -5,13 +5,17 @@ import type { NextConfig } from "next";
 // Imported here because next.config.ts is a TypeScript module in Next 15
 // and module resolution works fine for source files under src/.
 import { MCR_LANG_REGEX_SOURCE } from "./src/lib/mcr/lang";
-// PCR (cost-analysis) localized routes use their OWN regex source so the
-// rewrite stays keyed to the PCR-supported language list. Today PCR's and
-// MCR's lists are identical, but keying the cost-analysis rewrites to
-// PCR_LANG_REGEX_SOURCE prevents a silent routing drift if either list ever
-// changes independently (mirrors how normalizeLangCode validates PCR URLs
-// against PCR_LANG_CODES_LOWER, not the MCR set).
-import { PCR_LANG_REGEX_SOURCE } from "./src/lib/pcr/lang";
+// IMPORTANT — next.config.ts may ONLY import language-regex sources from
+// fully self-contained modules. The Next config transpiler resolves relative
+// imports but NOT the `@/*` tsconfig path alias, so any module pulled in here
+// must not (transitively) import via `@/...`. `src/lib/mcr/lang.ts` qualifies
+// (zero `@/` imports). `src/lib/pcr/lang.ts` does NOT — it imports
+// `@/lib/localization/utils|types`, which the config transpiler can't resolve
+// (build error: "Cannot find module './src/lib/localization/utils'", 2026-06-08).
+// PCR's and MCR's accepted-language lists are identical, so the cost-analysis
+// rewrites below intentionally reuse MCR_LANG_REGEX_SOURCE. If the lists ever
+// diverge, expose a self-contained PCR regex (no `@/` chain) rather than
+// importing pcr/lang.ts here. See the localized cost-analysis rewrites below.
 
 const nextConfig: NextConfig = {
   // Extend prerendering timeout from 60s to 120s for slow API responses during build
@@ -127,12 +131,15 @@ const nextConfig: NextConfig = {
       },
       {
         // /ar/cost-analysis/coal-report  →  /language_pages/ar/cost-analysis/coal-report (summary)
-        source: `/:lang(${PCR_LANG_REGEX_SOURCE})/cost-analysis/:slug`,
+        // Reuses MCR_LANG_REGEX_SOURCE — PCR's accepted-language list is
+        // identical, and pcr/lang.ts can't be imported here (see top-of-file
+        // note on the `@/` alias / config-transpiler constraint).
+        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/cost-analysis/:slug`,
         destination: "/language_pages/:lang/cost-analysis/:slug",
       },
       {
         // /ar/cost-analysis/coal-report/toc  →  /language_pages/ar/cost-analysis/coal-report/toc
-        source: `/:lang(${PCR_LANG_REGEX_SOURCE})/cost-analysis/:slug/:tab`,
+        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/cost-analysis/:slug/:tab`,
         destination: "/language_pages/:lang/cost-analysis/:slug/:tab",
       },
     ];
