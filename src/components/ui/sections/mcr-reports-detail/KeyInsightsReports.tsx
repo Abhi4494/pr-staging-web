@@ -5,11 +5,18 @@ import { ReportDetails } from "./MCRReportsContainerPage";
 const KeyInsightsReports = () => {
   const context = useContext(ReportDetails);
 
+  const staticWords = context?.staticWords;
+
+  const key_insights_table_data =
+    staticWords?.key_insights_and_report_highlights ||
+    "Key Insights and Report Highlights";
+  const report_title = staticWords?.report_title || "Report Title";
+
   return (
     <section className="bg-gray-1 border-t border-gray-5 relative mcr-key-insights-table">
       <div className="bg-gray-1 stn-pad-x py-6">
         <h2 className="text-center stn-h2 text-purple-3 mb-6">
-          Key Insights and Report Highlights
+          {key_insights_table_data || "Key Insights and Report Highlights"}
         </h2>
         <div className="key-in-image-area relative">
           <Image
@@ -22,8 +29,13 @@ const KeyInsightsReports = () => {
           />
 
           <div className="relative table-area-main top-2 p-2.5 md:p-8 w-full">
-            <p>Report Title</p>
-            {context?.reportName && <p className="font-heading report-title-head"> {context?.reportName}</p>}
+            <p>{report_title || "Report Title"}</p>
+            {context?.reportName && (
+              <p className="font-heading report-title-head">
+                {" "}
+                {context?.reportName}
+              </p>
+            )}
             <div
               className="table-area"
               dangerouslySetInnerHTML={{

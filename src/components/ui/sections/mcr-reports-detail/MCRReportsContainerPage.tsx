@@ -524,7 +524,7 @@ Props) {
                 </div>
                 */}
                 {authors && authors.length > 0 && (
-                    <AuthorsSection className="stn-pad-x" authors={authors} />
+                    <AuthorsSection className="stn-pad-x" authors={authors} staticWords={staticWords}/>
                 )}
 
                 {/*

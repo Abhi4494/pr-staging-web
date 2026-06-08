@@ -116,7 +116,10 @@ export type MCRStaticKey =
   | 'read_more' // LatestDevelopments card "Read More" CTA
   | 'news_regulation_operational_updates' // LatestDevelopments modal subtitle
   | 'frequently_asked_questions' // ProductFaqs accordion heading
-  | 'written_by'; // WrittenBy byline label
+  | 'written_by' // WrittenBy byline label
+  | 'key_insights_and_report_highlights' // ReportOverview "Key Insights and Report Highlights" section heading
+  | 'read_full_bio' // AuthorCard "Read Full Bio" CTA
+  | 'report_title'; // The "Report Title" static word is a special case: it's the default title for MCR reports when the API doesn't supply one. Keyed to match the API's `report_title` field so the same fallback logic applies (`report?.report_title || t('report_title')`), but semantically distinct from the actual report titles that come from the API (e.g. "Global Market Report for Lithium-Ion Battery Materials").
 
 type Entry = Record<MCRLangCode, string>;
 
