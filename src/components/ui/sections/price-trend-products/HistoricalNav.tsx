@@ -225,7 +225,6 @@ const HistoricalNav = () => {
         <ProductFaqs
           productName={productName}
           faqs={productFaqs}
-          headingAs="h2"
         />
 
         <div ref={sectionRefs[3]}>

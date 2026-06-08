@@ -550,7 +550,6 @@ Props) {
                     staticWords?.frequently_asked_questions ||
                     "Frequently Asked Questions"
                   }
-                  headingAs="h3"
                   sectionBandClassName="mb-[42px] -mt-2"
                   headingBgClassName=""
                   headingAlign="left"

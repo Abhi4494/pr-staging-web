@@ -102,7 +102,7 @@ function ProductFaqs({
   headingTextClassName = "main-lora stn-h2 text-white font-normal!",
   headingBandClassName = "py-6",
   sectionBandClassName = "py-6 md:py-12",
-  headingAs = "p",
+  headingAs = "h2",
   defaultOpenIndex = 0,
 }: Props) {
   // Capitalised so JSX treats it as a component; the union is all valid
