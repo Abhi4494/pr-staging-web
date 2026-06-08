@@ -8,10 +8,10 @@ import Link from "next/link";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 // Author byline pill — wrapper that handles the null/empty/1/N author
 // cases. Renders nothing when `authors` is null/undefined/[], so the
-// right-column collapses to just the yellow CTA in the no-author state
-// (the resource-center authors API isn't wired yet — when it lands,
-// the container threads `authors` through and this surface lights up
-// automatically without any code change here).
+// right-column simply collapses in the no-author or failed-author-API state.
+// Resource-center authors were wired on 2026-06-04; failures stay fail-soft
+// because the server data boundary filters bad/missing rows before this
+// client banner sees them.
 import WrittenBySection from "../../common/WrittenBySection";
 import type { Author } from "@/lib/author/api";
 // `usePriceTrendProduct` — reads the server-fetched `modifiedDate`
@@ -36,10 +36,9 @@ type Props = {
   // having to call useParams() / re-derive the slug here.
   url?: string;
   // Optional author array, same nullable contract as <WrittenBySection />:
-  // null/undefined/[] → no byline rendered. Currently never passed (the
-  // resource-center authors endpoint is not yet available); kept on the
-  // prop surface so the future API wiring is a single thread-through
-  // change in PriceTrendDetailContainer.
+  // null/undefined/[] → no byline rendered. Threaded from the
+  // resource-center server page after `hasPublicProfile` filtering, so a
+  // failed/malformed authors response cannot crash this banner.
   authors?: Author[] | null;
 };
 const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
@@ -255,7 +254,7 @@ const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
             height of the left column on lg+, and the right column itself
             uses `justify-center` to vertically center the byline+CTA
             group within that height. */}
-        <div className="flex flex-col lg:flex-row lg:items-stretch lg:justify-between gap-4">
+        <div className="flex flex-col lg:items-stretch lg:justify-between gap-4">
           {/* ---- LEFT: title + breadcrumb (unchanged) ---- */}
           <div>
             <h1 className="stn-h1 text-white">{`${productName} ${heading}`}</h1>
@@ -284,15 +283,12 @@ const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
               left column's height via the parent's `lg:items-stretch`).
               `shrink-0` prevents the column from squeezing the pill on
               narrow desktop widths. */}
-          <div className="flex flex-col items-start lg:items-end justify-center gap-3 shrink-0">
+          <div className="flex flex-col items-start justify-end gap-3 shrink-0">
             {/* Author byline — <WrittenBySection /> handles the null/empty
-                /1/N author cases internally. Currently `authors` is never
-                threaded in by the container (resource-center authors API
-                pending), so this renders nothing and the right column
-                collapses to just the yellow CTA — exactly the desired
-                fallback. When the API lands, the container passes
-                `authors` through and the byline lights up with zero
-                code change here.
+                /1/N author cases internally. The server page only threads
+                authors after the API succeeds and rows pass
+                `hasPublicProfile`. Failed API, empty list, or malformed
+                rows -> nothing renders here (no empty shell, no crash).
                 `reverse` flips the avatar/text order at lg+ ONLY (per
                 Figma for this route); MCR/PCR banners leave it unset. */}
             {/* `lastUpdated` (2026-05-18): the "Last Updated <date>"
@@ -304,7 +300,6 @@ const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
             <WrittenBySection
               authors={authors}
               lastUpdated={modifiedDate}
-              reverse
               showLastUpdated={false} // Explicitly hide the "Last Updated" line for now since its not required yet
             />
 
@@ -331,11 +326,10 @@ const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
             */}
             {/* "Enquire for Regular Price" yellow CTA — COMMENTED OUT
                 2026-05-12 per stakeholder ask. The right column now
-                collapses to just <WrittenBySection /> above (which
-                itself renders nothing while `authors` is empty — the
-                resource-center authors API isn't wired yet). Restore
-                this block AND the `pricerequestHref` const above
-                together when re-enabling. */}
+                collapses to just <WrittenBySection /> above, which
+                self-hides when authors are absent or filtered out. Restore
+                this block AND the `pricerequestHref` const above together
+                when re-enabling. */}
             {/* <Link
               href={pricerequestHref}
               className="inline-flex items-center justify-center gap-2 bg-[#FFB83C] hover:bg-[#FFC72C] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors"

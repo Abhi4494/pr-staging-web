@@ -111,6 +111,20 @@ export type Author = {
 //   missing. The `!!str?.trim()` guard handles null, undefined, empty
 //   string, and whitespace-only strings uniformly.
 export function hasPublicProfile(author: Author): boolean {
+  // 2026-06-05 rollback note: the more defensive `unknown` predicate was
+  // intentionally commented out for now so this guard matches the previous
+  // code path exactly.
+  // export function hasPublicProfile(author: unknown): author is Author {
+  //   if (!author || typeof author !== "object") return false;
+  //
+  //   const maybeAuthor = author as Partial<Author>;
+  //   return (
+  //     typeof maybeAuthor.author_slug === "string" &&
+  //     maybeAuthor.author_slug.trim().length > 0 &&
+  //     typeof maybeAuthor.linkedin_url === "string" &&
+  //     maybeAuthor.linkedin_url.trim().length > 0
+  //   );
+  // }
   return !!author.author_slug?.trim() && !!author.linkedin_url?.trim();
 }
 
@@ -237,6 +251,99 @@ export const fetchPCReportAuthors = createCachedHandler(
     keyPrefix: "pcr-report-authors",
     revalidate: REPORT_AUTHORS_TTL,
     tags: ["pcr-report-authors"],
+  }
+);
+
+// =========================================================================
+// 2b) fetchPCRProductAuthors — POST product/production-cost-report/authors
+// =========================================================================
+// PCR PRODUCT-page counterpart (2026-06-04). Distinct from the PCR REPORT
+// authors endpoint (`report/pcr/report-authors`, used by
+// /cost-analysis/[slug]): this one is keyed off the PRODUCT page
+// (/production-cost-report-store/[slug]) and hits the product authors route.
+//
+// Identical envelope contract to the report-authors endpoints:
+//   - request body:  { url: "<product-slug>" }   (e.g. { url: "1-3-butadiene" })
+//   - 200 envelope:  { statusCode: 200, data: Author[] }
+//   - 404 envelope:  { statusCode: 404, message: "..." }
+//   - failure:       axios throw / non-200 HTTP / parse error → null
+// So it reuses the same `postReportAuthors` helper — only the endpoint and
+// cache namespace/tag differ, keeping the PCR-product path in lock-step with
+// the MCR + PCR-report variants.
+async function fetchPCRProductAuthorsRaw(
+  url: string
+): Promise<ApiEnvelope | null> {
+  // Guard: `url` required by the backend contract; short-circuit to avoid a
+  // wasted network round-trip on a missing/blank slug.
+  if (!url || !url.trim()) {
+    console.log("[fetchPCRProductAuthors] missing or invalid `url`");
+    return null;
+  }
+
+  return postReportAuthors(
+    "product/production-cost-report/authors",
+    url.trim(),
+    "fetchPCRProductAuthors"
+  );
+}
+
+/**
+ * PCR product → list of authors. Usage:
+ *   const envelope = await fetchPCRProductAuthors("1-3-butadiene");
+ *   const authors  = envelope?.data ?? [];
+ *
+ * Returns `null` on any failure (missing url, 404, 502, network, etc.).
+ * Cached for REPORT_AUTHORS_TTL seconds; invalidate with
+ *   `revalidateTag("pcr-product-authors")`.
+ */
+export const fetchPCRProductAuthors = createCachedHandler(
+  fetchPCRProductAuthorsRaw,
+  {
+    keyPrefix: "pcr-product-authors",
+    revalidate: REPORT_AUTHORS_TTL,
+    tags: ["pcr-product-authors"],
+  }
+);
+
+// =========================================================================
+// 2c) fetchPriceTrendProductAuthors — POST product/price-trend/authors
+// =========================================================================
+// Price-trend PRODUCT-page counterpart (2026-06-04). Used by
+// /resource-center/[slug] and intentionally mirrors the PCR-product handler
+// above: same request body, same fail-soft envelope contract, separate cache
+// namespace/tag so editorial revalidation can target price-trend authors alone.
+async function fetchPriceTrendProductAuthorsRaw(
+  url: string
+): Promise<ApiEnvelope | null> {
+  // Guard: `url` is required by the backend contract; short-circuit to avoid a
+  // wasted request and keep the route renderable when the slug is blank.
+  if (!url || !url.trim()) {
+    console.log("[fetchPriceTrendProductAuthors] missing or invalid `url`");
+    return null;
+  }
+
+  return postReportAuthors(
+    "product/price-trend/authors",
+    url.trim(),
+    "fetchPriceTrendProductAuthors"
+  );
+}
+
+/**
+ * Price-trend product → list of authors. Usage:
+ *   const envelope = await fetchPriceTrendProductAuthors("acetone-price-trends");
+ *   const authors  = envelope?.data ?? [];
+ *
+ * Returns `null` on any failure (missing url, 404, 502, network, malformed
+ * envelope, empty data, etc.). Cached for REPORT_AUTHORS_TTL seconds;
+ * invalidate with `revalidateTag("price-trend-product-authors")`.
+ */
+export const fetchPriceTrendProductAuthors = createCachedHandler(
+  fetchPriceTrendProductAuthorsRaw,
+  {
+    keyPrefix: "price-trend-product-authors",
+    revalidate: REPORT_AUTHORS_TTL,
+    tags: ["price-trend-product-authors"],
   }
 );
 

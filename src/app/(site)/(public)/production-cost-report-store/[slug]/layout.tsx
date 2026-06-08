@@ -20,6 +20,25 @@ import { generateFaqSchema } from "@/lib/seo-data/faqSchema";
 import type { API_ProductFaqs } from "@/interfaces";
 import { generatePCRReportSchema } from "@/lib/seo-data/pcrReportSchema";
 import { generatePCRProductSchema } from "@/lib/seo-data/pcrProductSchema";
+// Author Module wiring (2026-06-04 — PCR PRODUCT pass):
+//   `fetchPCRProductAuthors` → POST product/production-cost-report/authors.
+//     Cached 5 min via createCachedHandler; returns null on ANY failure
+//     (missing slug / 404 / 502 / network / parse) so the page can't crash
+//     on a bad authors response.
+//   `hasPublicProfile` → editorial gate (2026-04-25): only authors with BOTH
+//     author_slug AND linkedin_url are surfaced anywhere on the page.
+//   `Author` → shared SUMMARY shape consumed by AuthorsSection /
+//     WrittenBySection (single source of truth).
+import {
+  fetchPCRProductAuthors,
+  hasPublicProfile,
+  type Author,
+} from "@/lib/author/api";
+// Author Module JSON-LD (2026-06-04 — PCR PRODUCT pass):
+//   Build standalone Person nodes for each FILTERED author and spread them
+//   into the @graph; their stable `@id`s are referenced from the Report
+//   schema's `author` field via `authorRefs` for E-E-A-T attribution.
+import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
@@ -106,9 +125,31 @@ export default async function Layout({
 
   const bodyData = { url: slug };
 
-  const resp = await getPostProductsDetailCached(bodyData);
+  // ----------------------------------------------------------------------
+  // Parallel fetch: product detail + authors. Both depend on `slug` only, so
+  // there's no reason to await them serially (mirrors the cost-analysis PCR
+  // report layout).
+  //   - product-detail failure → notFound() below (page must die)
+  //   - authors failure → handler returns null → wrappers render nothing
+  //     (no byline pill, no card, no Person JSON-LD)
+  // The authors fetch is fully fail-soft (createCachedHandler swallows every
+  // error to null), so it can never reject this Promise.all or break the page.
+  // OLD (preserved per repo rule "never delete old code"):
+  //   const resp = await getPostProductsDetailCached(bodyData);
+  const [resp, authorsEnvelope] = await Promise.all([
+    getPostProductsDetailCached(bodyData),
+    fetchPCRProductAuthors(slug),
+  ]);
 
   if (!resp) notFound();
+
+  // Editorial gate (2026-04-25): drop any author missing author_slug OR
+  // linkedin_url. Applied ONCE here at the data boundary so the banner byline
+  // (WrittenBySection) and the below-content card (AuthorsSection) both consume
+  // the SAME already-filtered array. `null` (handler swallowed an error) and an
+  // empty post-filter array both flow downstream as "render nothing".
+  const rawAuthors = (authorsEnvelope?.data as Author[] | undefined) ?? null;
+  const authors: Author[] | null = rawAuthors?.filter(hasPublicProfile) ?? null;
 
   const typedResp = resp as Record<string, unknown>;
   const seoData = typedResp.seoData as SeoMetaDeta | undefined;
@@ -143,6 +184,15 @@ export default async function Layout({
       ? String(pricingDetails[0].ClusterPrice)
       : undefined;
 
+  // Author Module JSON-LD: standalone Person nodes for each FILTERED author
+  // (those that passed `hasPublicProfile` → author_slug + linkedin_url
+  // guaranteed). Each has a stable `@id` of `<base>/author/<slug>#person`.
+  // Empty array when `authors` is null/empty → safe to spread either way.
+  const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
+  // `@id` refs the Report schema's `author` field points at. Empty array →
+  // generatePCRReportSchema falls back to its prior Organization author.
+  const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
+
   const reportSchema = generatePCRReportSchema({
     name:
       seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
@@ -152,6 +202,8 @@ export default async function Layout({
     image: `${baseUrl}/banner-right-img.webp`,
     datePublished: (typedResp.CreatedDate as string) || "",
     dateModified: (typedResp.CreatedDate as string) || "",
+    // Real-author refs; falls back to Organization author when empty.
+    authorRefs,
   });
 
   const productSchema = generatePCRProductSchema({
@@ -183,13 +235,25 @@ export default async function Layout({
             breadcrumbSchema,
             reportSchema,
             productSchema,
+            // Author Module: Person nodes resolve the `@id` refs that
+            // reportSchema.author points at. Empty (no qualifying authors) →
+            // the spread is a no-op and @graph reduces to its prior shape.
+            ...authorPersonSchemas,
             // FAQPage — omitted entirely when the product has no FAQs.
             ...(faqSchema ? [faqSchema] : []),
           ],
         }}
       />
       <LayoutPropsProvider
-        value={{ productDetails: resp as Record<string, unknown>, latestNews }}
+        value={{
+          productDetails: resp as Record<string, unknown>,
+          latestNews,
+          // Author Module: filtered authors threaded to the client tree so
+          // PCRPageContainer can hand them to the banner byline
+          // (WrittenBySection) and the below-content AuthorsSection card.
+          // null/empty → both wrappers render nothing.
+          authors,
+        }}
       >
         <PCRPageContainer slug={slug}>{children}</PCRPageContainer>
       </LayoutPropsProvider>

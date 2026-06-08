@@ -8,6 +8,15 @@ interface PCRReportSchemaInput {
   image?: string;
   datePublished?: string;
   dateModified?: string;
+  // Author Module wiring (2026-06-04 — PCR product pass):
+  //   Optional Person `@id` refs. When the layout has resolved a non-empty
+  //   list of public-profile authors (those that passed `hasPublicProfile`),
+  //   it passes their JSON-LD `@id`s here so the Report's `author` becomes an
+  //   array of Person references — resolved by Google against the standalone
+  //   Person nodes spread into the same @graph (see `generateAuthorsPersonSchemas`).
+  //   Absent / empty → falls back to the prior Organization author, so every
+  //   existing caller keeps working unchanged. Mirrors `costAnalysisReportSchema`.
+  authorRefs?: Array<{ id: string }>;
 }
 
 export function generatePCRReportSchema(report: PCRReportSchemaInput) {
@@ -29,10 +38,24 @@ export function generatePCRReportSchema(report: PCRReportSchemaInput) {
       "@type": "ChemicalSubstance",
       name: report.productName,
     },
-    author: {
-      "@type": "Organization",
-      name: SEO.ORG_NAME,
-    },
+    // OLD (preserved per repo rule "never delete old code"):
+    //   Always emitted Organization author. Now overridden when authorRefs
+    //   are passed in so Google attributes the report to actual humans.
+    // author: {
+    //   "@type": "Organization",
+    //   name: SEO.ORG_NAME,
+    // },
+    author:
+      report.authorRefs && report.authorRefs.length > 0
+        ? // Real authors → array of @id refs resolved against Person nodes
+          // elsewhere in the @graph (see `generateAuthorsPersonSchemas`).
+          report.authorRefs.map((a) => ({ "@id": a.id }))
+        : // Fallback: no authors → keep prior Organization author so crawlers
+          // always see SOME attribution.
+          {
+            "@type": "Organization",
+            name: SEO.ORG_NAME,
+          },
     publisher: {
       "@type": "Organization",
       name: SEO.ORG_NAME,

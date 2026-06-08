@@ -1,4 +1,6 @@
 import { fetchPostProductReportSummary } from "@/lib/pcr/api";
+import { buildHreflangAlternates } from "@/lib/pcr/lang";
+import type { LanguageVersion } from "@/lib/localization/types";
 import { SeoMetaDeta, UrlParams } from "@/types";
 import ReportFAQ from "@/components/ui/common/ReportFAQ";
 import OrderReport from "@/components/ui/sections/preseability-report/OrderReport";
@@ -65,24 +67,27 @@ export async function generateMetadata({ params }: UrlParams) {
   const body = { url: slug };
 
   const response = (await fetchPostProductReportSummary(body)) as {
-    seoData: SeoMetaDeta;
+    seoData: SeoMetaDeta & { language_versions?: LanguageVersion[] };
     reportDetail: Record<string, unknown>;
   };
 
   const { seoData } = response;
 
-  if (!seoData) {
-    notFound();
-  }
+  if (!seoData) return;
 
-  if (seoData === undefined) return;
-  // const
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const hreflangLanguages = buildHreflangAlternates(
+    seoData.language_versions as LanguageVersion[] | undefined,
+    baseUrl,
+  );
 
   return {
     title: seoData.MetaTitle,
     description: seoData.MetaDescription,
     alternates: {
       canonical: seoData.CanonicalUrl,
+      ...(hreflangLanguages ? { languages: hreflangLanguages } : {}),
     },
     keywords: seoData.MetaKeywords,
     robots: {
@@ -183,13 +188,13 @@ export default async function Layout({
       id: 1,
       label: "report summary",
       classNames: "rounded-ss-xl",
-      href: "",
+      href: `/cost-analysis/${slug}`,
     },
     {
       id: 2,
       label: "Request sample",
       classNames: "",
-      href: "requestsample",
+      href: `/cost-analysis/${slug}/requestsample`,
     },
   ];
 

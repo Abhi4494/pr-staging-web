@@ -4,6 +4,13 @@ import { Phone } from "lucide-react";
 import Image from "next/image";
 import ReportFAQ from "../../common/ReportFAQ";
 import Link from "next/link";
+// Author Module (2026-06-04 — PCR PRODUCT pass). The author card sits just
+// ABOVE the "Need more help" contact block (user spec). `showVerifiedBadge`
+// turns on the gold star badge — scoped to this PCR-product route (other
+// AuthorsSection surfaces leave it off). AuthorsSection self-hides on
+// null/empty authors, so products without qualifying authors render nothing.
+import AuthorsSection from "../../common/AuthorsSection";
+import type { Author } from "@/lib/author/api";
 
 // interface ReportProps {
 //     report: Report;
@@ -13,6 +20,10 @@ type props = {
   productName: string;
   faqs?: string | TrustedHTML;
   reportList?: Record<string, unknown>[];
+  // Author Module (2026-06-04). Filtered authors (post-`hasPublicProfile`)
+  // threaded from page.tsx. Nullable so callers/failure paths compile; the
+  // card self-hides when null/empty.
+  authors?: Author[] | null;
 };
 
 // const report: Report[] = [
@@ -57,7 +68,7 @@ type props = {
 //   },
 // ];
 
-function Report({ productName, faqs, reportList }: props) {
+function Report({ productName, faqs, reportList, authors }: props) {
   const modifiedReportList =
     reportList?.map((report) => ({
       id: report.PCReportID,
@@ -189,6 +200,19 @@ function Report({ productName, faqs, reportList }: props) {
             {/* FAQs */}
             <ReportFAQ productName={productName} faqs={faqs} />
             {/* <FAQS /> */}
+            {/* Author Module (2026-06-04) — author card directly ABOVE the
+                "Need more help" block (user spec). Verified star badge enabled
+                here (showVerifiedBadge) per the PCR-product design. Renders
+                nothing when `authors` is null/empty, so the contact block
+                follows the report content seamlessly on products with no
+                qualifying authors. */}
+            {authors && authors.length > 0 && (
+              <AuthorsSection
+                className="stn-pad-x bg-white pb-6"
+                authors={authors}
+                showVerifiedBadge
+              />
+            )}
             {/* Additional Help and Contact Info */}
             <div className="bg-gray-1">
               <div className="stn-pad-x space-y-6 py-6 xl:py-10">

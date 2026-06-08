@@ -3,6 +3,7 @@
 import { Children } from "@/types";
 import PaymentCards from "../../common/PaymentCards";
 import { PCRPricingPlan } from "@/interfaces";
+import type { PCRStaticWords } from "@/lib/pcr/lang";
 import Link from "next/link";
 
 type Props = {
@@ -12,6 +13,7 @@ type Props = {
   children?: Children;
   reportId?: string;
   productId?: string;
+  staticWords?: PCRStaticWords;
 };
 
 type Plan = {
@@ -81,6 +83,7 @@ function PlanCard({
   reportId = "",
   productId = "",
   id,
+  buyNowLabel,
 }: {
   id?: number;
   plan: string;
@@ -90,6 +93,7 @@ function PlanCard({
   reportId?: string;
   productId?: string;
   lId: string;
+  buyNowLabel?: string;
 }) {
   return (
     <div
@@ -121,8 +125,8 @@ function PlanCard({
             pathname: !!productId
               ? "/purchase/BuyProduct"
               : !!reportId
-              ? "/purchase/buypcrreport"
-              : "#",
+                ? "/purchase/buypcrreport"
+                : "#",
             query: {
               [`${!!productId ? "ProductId" : !!reportId ? "reportid" : ""}`]:
                 productId || reportId,
@@ -135,7 +139,7 @@ function PlanCard({
               : "pointer-events-none opacity-55 cursor-not-allowed"
           }`}
         >
-          Buy Now
+          {buyNowLabel || "Buy Now"}
         </Link>
       </div>
     </div>
@@ -149,7 +153,16 @@ function PCRPricingCard({
   productId = "",
   pricingDetails,
   children,
+  staticWords,
 }: Props) {
+  const chooseLabel =
+    staticWords?.choose_whats_right_for_you || "Choose What's Right for You";
+  const offLabel = staticWords?.off || "OFF";
+  const buyNowLabel = staticWords?.buy_now || "Buy Now";
+  const viewFullComparisonLabel =
+    staticWords?.view_full_comparison || "View Full Comparison";
+  const payViaLabel = staticWords?.pay_via || "Pay Via";
+
   const pricingToPlansType = pricingDetails?.map((item) => ({
     id: item.LicenseId,
     lId: item.LicenseId,
@@ -162,7 +175,7 @@ function PCRPricingCard({
 
   const modifiedPlans: ModifiedPlan[] = plans.map((plan) => {
     const pricingInfo = pricingToPlansType?.find(
-      (p) => String(p.name).toLowerCase() === plan.name.toLowerCase()
+      (p) => String(p.name).toLowerCase() === plan.name.toLowerCase(),
     );
     return pricingInfo
       ? {
@@ -174,10 +187,15 @@ function PCRPricingCard({
             ? Number(pricingInfo.oldPrice)
             : undefined,
           discount: Number(pricingInfo.discount)
-            ? `${pricingInfo.discount}% OFF`
+            ? `${pricingInfo.discount}% ${offLabel}`
             : undefined,
         }
-      : plan;
+      : {
+          ...plan,
+          discount: plan.discount
+            ? plan.discount.replace(/OFF$/, offLabel)
+            : plan.discount,
+        };
   });
 
   return (
@@ -187,9 +205,7 @@ function PCRPricingCard({
       >
         <div className=" bg-gray-4 rounded-lg">
           <div className="pricing-side-card-header rounded-t-lg p-4 mb-1">
-            <p className="text-center text-lg text-white">
-              Choose What&apos;s Right for You
-            </p>
+            <p className="text-center text-lg text-white">{chooseLabel}</p>
           </div>
 
           <div className="lg:space-y-2 p-2 tab-lg:flex tab-sm:flex-col gap-2">
@@ -205,15 +221,16 @@ function PCRPricingCard({
                   price={Number(price)}
                   originalPrice={originalPrice}
                   discount={discount}
+                  buyNowLabel={buyNowLabel}
                 />
-              )
+              ),
             )}
           </div>
           <a
             href="#pricing-details-section"
             className="block text-center text-blue-1 mt-1 cursor-pointer pb-2"
           >
-            View Full Comparison
+            {viewFullComparisonLabel}
           </a>
         </div>
 
@@ -221,7 +238,7 @@ function PCRPricingCard({
           <div className="bg-gray-4 rounded-lg p-2">
             <div className="">
               <p className="text-center font-medium text-black-1 mb-2">
-                Pay Via
+                {payViaLabel}
               </p>
               <div className="grid grid-cols-2 tab-lg:grid-cols-4 tab-sm:grid-cols-2 gap-2">
                 <PaymentCards />

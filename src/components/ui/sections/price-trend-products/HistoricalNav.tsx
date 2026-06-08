@@ -11,7 +11,9 @@ import HistoricalPriceTrend from "./HistoricalPriceTrend";
 import RelatedReports from "./RelatedReports";
 // import PriceTrenForm from "./PriceTrendForm";
 import Link from "next/link";
-import ScheduleaDemo from "../../common/schedule-demo/ScheduleADemo";
+// import ScheduleaDemo from "../../common/schedule-demo/ScheduleADemo";
+import AuthorsSection from "../../common/AuthorsSection";
+import PriceTrendScheduleDemo from "./PriceTrendScheduleDemo";
 
 const HistoricalNav = () => {
   const {
@@ -21,6 +23,7 @@ const HistoricalNav = () => {
     mcrreportList,
     productName,
     productFaqs,
+    authors,
   } = usePriceTrendProduct();
 
   const IsReportsDataEmpty =
@@ -219,7 +222,11 @@ const HistoricalNav = () => {
         {/* FAQ accordion — sits inside the product-overview area, directly
             above the "Our Price Analysis Methodology" block. Data-driven
             from `product_faqs` (via context); self-hides when empty. */}
-        <ProductFaqs productName={productName} faqs={productFaqs} headingAs="h2" />
+        <ProductFaqs
+          productName={productName}
+          faqs={productFaqs}
+          headingAs="h2"
+        />
 
         <div ref={sectionRefs[3]}>
           <div className="relative w-full">
@@ -266,7 +273,18 @@ const HistoricalNav = () => {
           <div
             className={`bg-gray-1 w-full py-[25px] md:py-[50px] xl:pb-[50px]`}
           >
-            <ScheduleaDemo
+            {/* <ScheduleaDemo
+              className="max-w-7xl"
+              ptext="Experience how Procurement Resource transforms raw material
+                    price data into clear, decision ready intelligence. Optimise
+                    your performance with reliable, expert market data and
+                    analysis. Schedule your demo today to experience a live
+                    walk-through where our experts will showcase interactive
+                    price charts, forecasted prices, and insights driving the
+                    prices for your key commodities, tailored to your workflows.
+                    Contact us now!"
+            /> */}
+            <PriceTrendScheduleDemo
               className="max-w-7xl"
               ptext="Experience how Procurement Resource transforms raw material
                     price data into clear, decision ready intelligence. Optimise
@@ -323,6 +341,14 @@ const HistoricalNav = () => {
           </div>
         </div>
       </div>
+
+      {authors && authors.length > 0 && (
+        <AuthorsSection
+          className="stn-pad-x bg-white mt-[25px]"
+          authors={authors}
+          showVerifiedBadge
+        />
+      )}
 
       {IsReportsDataEmpty && <RelatedReports ref={sectionRefs[5]} />}
     </section>

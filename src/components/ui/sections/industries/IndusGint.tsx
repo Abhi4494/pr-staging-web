@@ -18,7 +18,7 @@ const IndusGint = ({
       </h2>
       <div className="flex flex-col md:flex-row gap-6 items-stretch">
         {/* LEFT SIDE */}
-        <div className="relative w-full md:w-1/2  border-1 border-gray-4 rounded-xl overflow-hidden min-h-[300px] sm:min-h-[auto] md:min-h-[auto]">
+        <div className="relative w-full md:w-1/2  border-1 border-gray-4 rounded-xl overflow-hidden min-h-[300px] md:min-h-[auto]">
           <Image
             src="/complexity-reduction/demo.webp"
             alt="Schedule Demo"

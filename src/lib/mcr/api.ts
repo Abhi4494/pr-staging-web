@@ -1,5 +1,6 @@
 import { ApiBody, ApiParams } from "@/types";
 import prLocalClientApi from "../axios/prLocalClientApi";
+import { withLanguageCode as withLangCode } from "@/lib/localization/api";
 // Localized-route support (2026-05-26): the four MCR detail/list endpoints now
 // accept an optional `lang_code` field in the POST body that the backend uses
 // to swap API-driven strings (titles, descriptions, summary HTML, TOC HTML,
@@ -16,28 +17,6 @@ import prLocalClientApi from "../axios/prLocalClientApi";
 // Pattern: every function takes an optional `langCode` AT THE END so the
 // existing positional call sites in EN code continue to compile unchanged.
 import type { MCRLangCode } from "./static-translations";
-
-/**
- * Merge `language_code` into the request body when it represents a non-EN
- * language. Returns the body unchanged for EN / undefined so the legacy
- * payload shape is preserved bit-for-bit on the default tree.
- *
- * Value is sent in the same uppercase form as `MCRLangCode` (e.g. "AR",
- * "ZH-HANS"). Backend accepts either case (confirmed 2026-05-26) so we
- * keep the simpler passthrough and avoid a needless string allocation.
- *
- * Field name is `language_code` (NOT `lang_code`) — backend contract
- * corrected 2026-05-26.
- */
-function withLangCode(
-  body: ApiBody | undefined,
-  langCode?: MCRLangCode,
-): ApiBody | undefined {
-  if (!langCode || langCode === "EN") return body;
-  // OLD (preserved per memory rule): incorrect field name `lang_code`
-  // return { ...(body ?? {}), lang_code: langCode };
-  return { ...(body ?? {}), language_code: langCode };
-}
 
 // OLD (preserved per memory rule "never delete old code"):
 // export async function fetchMCRReportsList(

@@ -14,6 +14,7 @@ import { API_COUNTER_TYPE, Nullable } from "@/types";
 import { API_ProductFaqs } from "@/interfaces";
 import React from "react";
 import { TestimonialApiData } from "../homepage/TestimonialCarousel";
+import { Author } from "@/lib/author/api";
 
 type Props = Nullable<{
   id: number;
@@ -45,6 +46,7 @@ type Props = Nullable<{
   // it without explicit prop drilling. Empty array → card does not
   // render (gated inside the component).
   latestNews?: Array<Record<string, string | null>>;
+  authors?: Author[] | null;
 }>;
 
 type PriceTrendProductDetailContext = Nullable<{
@@ -76,6 +78,7 @@ type PriceTrendProductDetailContext = Nullable<{
   // without further prop-drilling, same pattern as `clientLogos` and
   // `testimonials`. Defaults to `[]` in the provider value below.
   latestNews?: Array<Record<string, string | null>>;
+  authors?: Author[] | null;
 }>;
 
 const PriceTrendProduct =
@@ -120,6 +123,7 @@ function PriceTrendDetailContainer({
   // so consumers can `latestNews.length > 0` gate without optional-
   // chaining everywhere.
   latestNews = [],
+  authors = null,
 }: Props) {
   return (
     <>
@@ -149,6 +153,7 @@ function PriceTrendDetailContainer({
           // by the new LatestDevelopments.tsx card in the sticky right
           // column. Same pattern as clientLogos / testimonials above.
           latestNews,
+          authors,
         }}
       >
         {/*
@@ -164,7 +169,13 @@ function PriceTrendDetailContainer({
           companion revert. Banner now renders as a normal in-flow
           section with no pin behavior on any breakpoint.)
         */}
-        <Banner productName={productName ?? ""} heading={heading || ""} seoData={seoData || {}} url={url ?? ""} />
+        <Banner
+          productName={productName ?? ""}
+          heading={heading || ""}
+          seoData={seoData || {}}
+          url={url ?? ""}
+          authors={authors}
+        />
         <PriceCarousel description={analyticsDescription ?? ""} />
         <ProcurementBasement />
         {/* <SubscriptionBanner /> */}

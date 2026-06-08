@@ -43,6 +43,8 @@ interface AuthorCardProps {
   linkedinUrl?: string;
   /** URL for "Read Full Bio" CTA */
   profileUrl: string;
+  /** Override for the button label on the Read Full Bio CTA */
+  readFullBioLabel?: string;
   /** Whether to show the verified/star badge on the avatar (default: true) */
   isVerified?: boolean;
   /** Article classname */
@@ -63,6 +65,7 @@ const AuthorCard = ({
   fallbackImage = "/generic_user_icon.webp",
   linkedinUrl,
   profileUrl,
+  readFullBioLabel,
   isVerified = false,
   articleClassName = "",
   showTiltedDecor = true,
@@ -124,18 +127,29 @@ const AuthorCard = ({
               </div>
               {isVerified && (
                 <span
-                  className="absolute bottom-3 right-3 flex items-center justify-center w-7 h-7 rounded-full border-[1.3px] border-white bg-[#FFD700] shadow-[0_6.506px_8.132px_-1.626px_rgba(0,0,0,0.10),0_2.602px_3.253px_-1.952px_rgba(0,0,0,0.10)]"
+                  className="absolute bottom-3 right-3 flex items-center justify-center w-7 h-7 rounded-full border-[1.301px] border-white bg-[#FFD700] shadow-[0_6.506px_8.132px_-1.626px_rgba(0,0,0,0.10),0_2.602px_3.253px_-1.952px_rgba(0,0,0,0.10)]"
                   aria-label="Verified author"
                 >
+                  {/* Verified star (2026-06-04 — design-spec SVG supplied by
+                      user). Rounded 5-point star, 16×16 viewBox, white fill on
+                      the #FFD700 disc above.
+                      OLD (preserved per repo rule "never delete old code"):
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M12 2L14.09 8.26L20.18 8.26L15.045 12.24L17.135 18.5L12 14.52L6.865 18.5L8.955 12.24L3.82 8.26L9.91 8.26L12 2Z"
+                          fill="white"
+                        />
+                      </svg> */}
                   <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
                     xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
                   >
                     <path
-                      d="M12 2L14.09 8.26L20.18 8.26L15.045 12.24L17.135 18.5L12 14.52L6.865 18.5L8.955 12.24L3.82 8.26L9.91 8.26L12 2Z"
+                      d="M7.06441 2.28925C7.29861 1.57025 8.31583 1.57025 8.54925 2.28925L9.38456 4.85922C9.4356 5.01573 9.5348 5.15211 9.668 5.24885C9.8012 5.3456 9.96158 5.39776 10.1262 5.39788H12.8289C13.5854 5.39788 13.8992 6.36591 13.2879 6.81089L11.102 8.39878C10.9686 8.4956 10.8692 8.6322 10.8181 8.789C10.7671 8.94579 10.767 9.11472 10.8179 9.27156L11.6532 11.8415C11.8874 12.5605 11.0638 13.1593 10.451 12.7143L8.26508 11.1264C8.13175 11.0296 7.97121 10.9775 7.80644 10.9775C7.64167 10.9775 7.48113 11.0296 7.3478 11.1264L5.16192 12.7143C4.54987 13.1593 3.72705 12.5605 3.96047 11.8415L4.79578 9.27156C4.84666 9.11472 4.84657 8.94579 4.79552 8.789C4.74447 8.6322 4.64509 8.4956 4.51162 8.39878L2.32652 6.81167C1.71526 6.36669 2.02987 5.39866 2.78556 5.39866H5.48746C5.65222 5.3987 5.81276 5.34662 5.94612 5.24986C6.07948 5.15311 6.1788 5.01664 6.22988 4.86L7.06519 2.29003L7.06441 2.28925Z"
                       fill="white"
                     />
                   </svg>
@@ -172,7 +186,7 @@ const AuthorCard = ({
                     href={profileUrl}
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-[12px] font-semibold leading-[16px] text-[#7847DC] text-center rounded-[10px] bg-[#EAEEFE] shadow-[0_1px_3px_0_rgba(0,0,0,0.10),0_1px_2px_-1px_rgba(0,0,0,0.10)] no-underline whitespace-nowrap transition-all duration-200 hover:shadow-[0_2px_6px_0_rgba(0,0,0,0.15)] hover:brightness-[0.97]"
                   >
-                    Read Full Bio <ArrowRight size={14} aria-hidden="true" />
+                    {readFullBioLabel || "Read Full Bio"} <ArrowRight size={14} aria-hidden="true" />
                   </Link>
                 )}
 

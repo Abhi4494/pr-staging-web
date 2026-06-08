@@ -1,6 +1,7 @@
 "use client";
 
 import Icon from "@/components/svgs";
+import type { PCRStaticWords } from "@/lib/pcr/lang";
 import { PCRPlanRule, PCRPricingPlan, PCRSubFeature } from "@/interfaces";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import Image from "next/image";
@@ -14,6 +15,7 @@ type Props = {
   ref?: React.Ref<HTMLDivElement | null>;
   reportId?: string;
   productId?: string;
+  staticWords?: PCRStaticWords;
 };
 
 // type PlanFeatures = {
@@ -159,6 +161,7 @@ export default function PricingDetails({
   dynamicFeatures = true,
   reportId = "",
   productId = "",
+  staticWords,
 }: Props) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -215,11 +218,15 @@ export default function PricingDetails({
               Compare & Choose the Right Report Version for You
             </h2> */}
             <p className="stn-h2 font-normal! text-purple-1 text-center mb-10 font-heading">
-              Compare & Choose the Right Report Version for You
+              {staticWords?.compare_choose_report ||
+                "Compare & Choose the Right Report Version for You"}
             </p>
 
             {/* Payment Methods */}
-            <div className="flex justify-center gap-2 mt-10 md:mb-15">
+            <div
+              className="flex justify-center gap-2 mt-10 md:mb-15"
+              aria-label={staticWords?.pay_via || "Pay via"}
+            >
               <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">
                 <Image
                   src="/mastercard.svg"
@@ -290,7 +297,7 @@ export default function PricingDetails({
                           Number(card.discount) === 0 ? "hidden" : ""
                         }`}
                       >
-                        {card.discount}% OFF
+                        {card.discount}% {staticWords?.off || "OFF"}
                       </div>
                     )}
                     {/* <h3 className="text-left text-2xl font-semibold mb-4">
@@ -343,7 +350,7 @@ export default function PricingDetails({
                           : "pointer-events-none opacity-55 cursor-not-allowed"
                       }`}
                     >
-                      BUY NOW
+                      {staticWords?.buy_now || staticWords?.click_buy_now || "BUY NOW"}
                     </Link>
                   </div>
 

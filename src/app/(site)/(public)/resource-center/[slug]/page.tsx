@@ -31,6 +31,11 @@ import { generatePriceTrendDatasetSchema } from "@/lib/seo-data/priceTrendDatase
 // empty-guard rationale.
 import { generateFaqSchema } from "@/lib/seo-data/faqSchema";
 import { API_ProductFaqs } from "@/interfaces";
+import {
+  Author,
+  fetchPriceTrendProductAuthors,
+  hasPublicProfile,
+} from "@/lib/author/api";
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
@@ -137,6 +142,7 @@ const PriceTrendProducts = async ({
     fetchTestimonials(),
     fetchClientLogos(),
     fetchCounterValues(),
+    fetchPriceTrendProductAuthors(slug),
   ]);
 
   const data = await detailPromise;
@@ -155,7 +161,7 @@ const PriceTrendProducts = async ({
   const newsPromise = fetchServerLatestNewsFirstPage(
     "price-trend-product",
     data.ProductID,
-    4
+    4,
   ).catch(() => []);
 
   const [sideResults, newsRespRaw] = await Promise.all([
@@ -169,6 +175,11 @@ const PriceTrendProducts = async ({
     sideResults[1].status === "fulfilled" ? sideResults[1].value : null;
   const counterValuesResp =
     sideResults[2].status === "fulfilled" ? sideResults[2].value : null;
+  const authorResp =
+    sideResults[3].status === "fulfilled" ? sideResults[3].value : null;
+
+  const rawAuthors = (authorResp?.data as Author[] | undefined) ?? null;
+  const authors: Author[] | null = rawAuthors?.filter(hasPublicProfile) ?? null;
 
   // ORIGINAL pre-2026-05-28 fetch block (preserved per repo rule
   // "never delete old code"). Restored by swapping back to a single
@@ -274,7 +285,7 @@ const PriceTrendProducts = async ({
   // LatestDevelopments component hides the card when it's empty (no shell, no
   // CLS).
   const latestNews: Array<Record<string, string | null>> = Array.isArray(
-    newsRespRaw
+    newsRespRaw,
   )
     ? (newsRespRaw as unknown as Array<Record<string, string | null>>)
     : [];
@@ -292,7 +303,7 @@ const PriceTrendProducts = async ({
   // const categoryName = (category as Record<string, string>)?.CategoryName || "";
 
   const regions: string[] = Array.isArray(
-    (priceTrendProductDetail as Record<string, unknown>)?.country_region
+    (priceTrendProductDetail as Record<string, unknown>)?.country_region,
   )
     ? (
         (priceTrendProductDetail as Record<string, unknown>)
@@ -309,7 +320,9 @@ const PriceTrendProducts = async ({
   // });
 
   const articleSchema = generatePriceTrendArticleSchema({
-    headline: seoData?.MetaTitle || `${productName} ${heading || "Price Trend and Forecast"}`,
+    headline:
+      seoData?.MetaTitle ||
+      `${productName} ${heading || "Price Trend and Forecast"}`,
     description: seoData?.MetaDescription || "",
     url: pageUrl,
     datePublished: data.CreatedDate || "",
@@ -332,7 +345,7 @@ const PriceTrendProducts = async ({
   // valid FAQs, so it's spread into the @graph conditionally (never an empty
   // FAQPage, which Google flags).
   const faqSchema = generateFaqSchema(
-    productFaqs as API_ProductFaqs[] | null | undefined
+    productFaqs as API_ProductFaqs[] | null | undefined,
   );
 
   return (
@@ -362,6 +375,7 @@ const PriceTrendProducts = async ({
           // endpoint results — the card gates on length > 0 so the
           // empty case renders nothing (no empty shell, no CLS).
           latestNews={latestNews}
+          authors={authors}
         />
       </div>
     </>

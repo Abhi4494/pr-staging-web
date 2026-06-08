@@ -46,6 +46,7 @@
 
 import React from "react";
 import AuthorCard from "./AuthorCard";
+import type { StaticWords } from "@/lib/localization/types";
 import type { Author } from "@/lib/author/api";
 
 /* -------------------------------------------------------------------------- */
@@ -62,9 +63,22 @@ interface AuthorsSectionProps {
    *   - `undefined` → render nothing (caller forgot to thread the prop)
    */
   authors?: Author[] | null;
+  /** Optional localized label overrides for author-related UI */
+  staticWords?: StaticWords<"read_full_bio">;
 
   /** Optional className appended to the outer wrapper for layout overrides. */
   className?: string;
+
+  /**
+   * Show the gold "verified" star badge on each author avatar (2026-06-04).
+   * Opt-IN, default `false`, so existing surfaces (MCR /reports/[slug], PCR
+   * report /cost-analysis/[slug]) stay byte-identical unless they pass it.
+   * Currently enabled only on the PCR product page (via Report.tsx) per the
+   * design spec. `isVerified` is a designer choice, not a data field — every
+   * author shown here has already passed `hasPublicProfile` (slug + LinkedIn),
+   * so the badge reads as a genuine "verified profile" signal.
+   */
+  showVerifiedBadge?: boolean;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -92,7 +106,12 @@ function mapAuthorToCardProps(author: Author) {
 /*                                 Component                                  */
 /* -------------------------------------------------------------------------- */
 
-const AuthorsSection = ({ authors, className = "" }: AuthorsSectionProps) => {
+const AuthorsSection = ({
+  authors,
+  className = "",
+  showVerifiedBadge = false,
+  staticWords,
+}: AuthorsSectionProps) => {
   // Hard short-circuit. No skeleton, no shell, no min-height reservation —
   // SSR'd output has the section physically absent, so there's nothing to
   // shift in or out client-side. This is the safest CLS posture.
@@ -109,7 +128,11 @@ const AuthorsSection = ({ authors, className = "" }: AuthorsSectionProps) => {
         className={`${className} bg-gray-1 py-10`}
         aria-label="Author of this report"
       >
-        <AuthorCard {...mapAuthorToCardProps(authors[0])} />
+        <AuthorCard
+          {...mapAuthorToCardProps(authors[0])}
+          readFullBioLabel={staticWords?.read_full_bio}
+          isVerified={showVerifiedBadge}
+        />
       </section>
     );
   }
@@ -133,6 +156,8 @@ const AuthorsSection = ({ authors, className = "" }: AuthorsSectionProps) => {
         <AuthorCard
           key={author.id}
           {...mapAuthorToCardProps(author)}
+          readFullBioLabel={staticWords?.read_full_bio}
+          isVerified={showVerifiedBadge}
           showTiltedDecor={false} // Multi-author layout uses a shared background, so hide the per-card decor.
         />
       ))}
