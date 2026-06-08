@@ -161,7 +161,14 @@ function RenderPopUp({
         <div className="fixed z-99 top-0 left-0 w-full h-full bg-black/70 flex items-center justify-center">
           <div
             ref={popupContainerRef}
-            className="m-4 absolute h-[500px] overflow-y-auto scrollbar-hide rounded-2xl shadow-lg"
+            // 2026-06-08 — was a FIXED `h-[500px]`, which clipped the taller
+            // popup forms (RequestCustomisation et al. run ~560-620px) and
+            // forced an in-card scroll so not all fields were visible at once.
+            // Switched to content-driven height capped at the viewport
+            // (`max-h-[calc(100dvh-2rem)]` accounts for the `m-4` margin) so
+            // the card grows to fit ALL fields and only scrolls as a last
+            // resort on very short screens. Same look, just sized to content.
+            className="m-4 absolute max-h-[calc(100dvh-2rem)] overflow-y-auto scrollbar-hide rounded-2xl shadow-lg"
           >
             <button
               className="absolute bg-white right-1 top-1 border border-purple-1 rounded-full hover:scale-105 z-10"
