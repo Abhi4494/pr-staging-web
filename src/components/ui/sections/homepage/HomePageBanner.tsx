@@ -108,13 +108,25 @@ function HomePageBanner() {
 
   return (
     <section className="pr-homepage-banner-section relative stn-pad-x mb-5">
+      {/* 2026-06-09 — LCP optimization. The banner is a near-flat purple
+          gradient with one faint dotted sphere (see public/homepage-banner.webp)
+          — i.e. almost no high-frequency detail, so q=75 was wildly overkill.
+          PSI mobile (2026-06-08) flagged `image-delivery-insight: est savings
+          111 KiB` and the LCP "resource load duration" phase was 3230ms — pure
+          byte-weight on slow 4G. Dropping to q=50 is visually identical on a
+          smooth gradient and roughly halves the served bytes, attacking that
+          phase directly. NOTE: the manual <link rel=preload> in the homepage
+          page.tsx MUST keep q=50 in its href + imageSrcSet so the preloaded
+          resource matches what this <Image> requests (else double-download).
+          Old quality kept inline for the one-token rollback:
+            quality={75} */}
       <Image
         src="/homepage-banner.webp"
         alt="Banner background"
         fill
         fetchPriority="high"
         priority
-        quality={75}
+        quality={50}
         className="object-cover -z-10"
         sizes="100vw"
       />
