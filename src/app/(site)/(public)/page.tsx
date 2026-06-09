@@ -203,52 +203,47 @@ export default async function Home() {
   return (
     <>
       <JsonLdHead data={{ "@context": "https://schema.org", ...organizationSchema }} />
-      {/* Manual preload for the homepage banner (LCP candidate). Lives here
-          rather than in (site)/layout.tsx so it ONLY fires on the homepage.
-          HomePageBanner is a client component so Next.js can't auto-inject
-          a preload from its <Image priority> at SSR — must be done by hand.
-          Moved here 2026-05-04 to stop leaking onto every other public route
-          (resource-center/[slug], reports, etc.). */}
-      {/* 2026-06-09 — LCP fix (two changes, both required to keep the preload
-          a HIT instead of a wasted double-download):
+      {/* 2026-06-09 — Manual banner preload REMOVED (redundant).
+          The original premise (lines below, kept per "never delete old code")
+          was that HomePageBanner being a client component meant Next.js could
+          NOT auto-inject a preload from its <Image priority> at SSR, so we hand-
+          rolled a <link rel=preload>. That premise is FALSE in Next 15.3 /
+          React 19: <Image priority> calls ReactDOM.preload() during the SERVER
+          render of the client component, so Next already emits its own
+          banner preload in <head> — verified in the Vercel HTML on 2026-06-09:
+          TWO identical banner preloads were present (next/image's auto one,
+          href-less + imageSrcSet, AND our manual one). The manual link was
+          therefore pure duplication + a hand-synced srcset/quality maintenance
+          hazard (it had already drifted: the pre-2026-06-09 version was missing
+          1080w). next/image's auto-preload always mirrors the <img> srcset
+          exactly (same deviceSizes, same q=50 from <Image quality={50}>) and
+          carries fetchPriority="high" — so removing ours loses nothing.
+          Network trace confirmed the banner request still resolves to
+          priority=High after removal (the LCP image was already a 1.6 KiB AVIF
+          post-q50). Per-CWV impact: LCP/CLS/FCP/TTFB/INP all neutral — one
+          duplicate <head> link removed, zero change to what the browser fetches.
 
-          (1) q=75 → q=50 everywhere below, to match the banner <Image quality={50}>
-              in HomePageBanner.tsx (the resource the browser actually fetches
-              must be byte-for-byte the same URL the preload names).
-
-          (2) imageSrcSet now mirrors next/image's FULL generated srcset
-              (every entry in next.config deviceSizes: 384/430/640/750/768/828/
-              1080/1200/1920/2048/3840) instead of the old 4-candidate subset
-              (640/828/1200/1920). The old subset was MISSING 1080w — but
-              next/image emits 1080w in the <img> srcset, so a DPR≈2.6 phone
-              (412×2.6≈1071 → picks 1080w) selected a candidate the preload
-              didn't offer → preload MISS → the LCP image was re-discovered
-              only after CSS/layout (PSI mobile 2026-06-08: "resource load
-              delay" phase = 1424ms). Mirroring the full list guarantees the
-              browser's srcset pick is always one the preload already started.
-
-          imageSizes stays "100vw" to match the <Image sizes="100vw">.
-
-          Old preload kept commented (per "never delete old code" rule) for a
-          one-block rollback:
+          Old code (the original manual preload, last carrying the 2026-06-09
+          q50 + full-deviceSizes-srcset fix) kept commented for one-block
+          rollback if next/image ever stops auto-preloading a priority client-
+          component image:
 
           <link
             rel="preload"
             as="image"
-            href="/_next/image?url=%2Fhomepage-banner.webp&w=828&q=75"
-            imageSrcSet="/_next/image?url=%2Fhomepage-banner.webp&w=640&q=75 640w, /_next/image?url=%2Fhomepage-banner.webp&w=828&q=75 828w, /_next/image?url=%2Fhomepage-banner.webp&w=1200&q=75 1200w, /_next/image?url=%2Fhomepage-banner.webp&w=1920&q=75 1920w"
+            href="/_next/image?url=%2Fhomepage-banner.webp&w=828&q=50"
+            imageSrcSet="/_next/image?url=%2Fhomepage-banner.webp&w=384&q=50 384w, /_next/image?url=%2Fhomepage-banner.webp&w=430&q=50 430w, /_next/image?url=%2Fhomepage-banner.webp&w=640&q=50 640w, /_next/image?url=%2Fhomepage-banner.webp&w=750&q=50 750w, /_next/image?url=%2Fhomepage-banner.webp&w=768&q=50 768w, /_next/image?url=%2Fhomepage-banner.webp&w=828&q=50 828w, /_next/image?url=%2Fhomepage-banner.webp&w=1080&q=50 1080w, /_next/image?url=%2Fhomepage-banner.webp&w=1200&q=50 1200w, /_next/image?url=%2Fhomepage-banner.webp&w=1920&q=50 1920w, /_next/image?url=%2Fhomepage-banner.webp&w=2048&q=50 2048w, /_next/image?url=%2Fhomepage-banner.webp&w=3840&q=50 3840w"
             imageSizes="100vw"
             fetchPriority="high"
           />
-      */}
-      <link
-        rel="preload"
-        as="image"
-        href="/_next/image?url=%2Fhomepage-banner.webp&w=828&q=50"
-        imageSrcSet="/_next/image?url=%2Fhomepage-banner.webp&w=384&q=50 384w, /_next/image?url=%2Fhomepage-banner.webp&w=430&q=50 430w, /_next/image?url=%2Fhomepage-banner.webp&w=640&q=50 640w, /_next/image?url=%2Fhomepage-banner.webp&w=750&q=50 750w, /_next/image?url=%2Fhomepage-banner.webp&w=768&q=50 768w, /_next/image?url=%2Fhomepage-banner.webp&w=828&q=50 828w, /_next/image?url=%2Fhomepage-banner.webp&w=1080&q=50 1080w, /_next/image?url=%2Fhomepage-banner.webp&w=1200&q=50 1200w, /_next/image?url=%2Fhomepage-banner.webp&w=1920&q=50 1920w, /_next/image?url=%2Fhomepage-banner.webp&w=2048&q=50 2048w, /_next/image?url=%2Fhomepage-banner.webp&w=3840&q=50 3840w"
-        imageSizes="100vw"
-        fetchPriority="high"
-      />
+
+          ORIGINAL premise comment (pre-2026-06-09), preserved verbatim:
+          // Manual preload for the homepage banner (LCP candidate). Lives here
+          // rather than in (site)/layout.tsx so it ONLY fires on the homepage.
+          // HomePageBanner is a client component so Next.js can't auto-inject
+          // a preload from its <Image priority> at SSR — must be done by hand.
+          // Moved here 2026-05-04 to stop leaking onto every other public route
+          // (resource-center/[slug], reports, etc.). */}
       {/* Above-the-fold — rendered immediately with the initial server response */}
       <HomePageBanner />
       {/* 2026-05-08 — REMOVED <Suspense> wrapper around CommodityDashboardServer.
