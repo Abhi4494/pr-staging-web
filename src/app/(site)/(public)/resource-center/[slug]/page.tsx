@@ -337,7 +337,8 @@ const PriceTrendProducts = async ({
       ? seoData.MetaKeywords.split(",").map((k: string) => k.trim())
       : [],
     spatialCoverage: regions.length > 0 ? regions : undefined,
-    variableMeasured: `${productName} Price (USD/MT)`,
+    // variableMeasured: `${productName} Price (USD/MT)`,
+    variableMeasured: `${productName} Price`,
   });
 
   // FAQPage node — built from the same `product_faqs` data the visible
