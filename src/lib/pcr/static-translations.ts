@@ -79,4 +79,13 @@ export type PCRStaticKey =
   | "frequently_asked_questions"
   | "written_by"
   | "read_full_bio"
-  | "report_title";
+  | "report_title"
+  | "multi_regional_cost_analyses"
+  | "compare_plant_and_operation_costs"
+  | "feasibility_studies"
+  | "validate_project_viability"
+  | "investment_analyses"
+  | "prioritize_projects_with_metrics"
+  | "techno_economic_evaluations"
+  | "link_process_engineering_data"
+  | "our_customized_rigorous_reports_help_you_decide_on";

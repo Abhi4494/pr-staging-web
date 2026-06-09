@@ -383,7 +383,7 @@ export default async function Layout({
           className={"bg-white mb-0 py-[50px]"} //md:mx-[-20px]
           staticWords={staticWords}
         />
-        <ReportUseCases className="mb-0 xl:pb-[80px]" />
+        <ReportUseCases className="mb-0 xl:pb-[80px]" staticWords={staticWords} />
         <OrderReport staticWords={staticWords}/>
       </div>
     </>
