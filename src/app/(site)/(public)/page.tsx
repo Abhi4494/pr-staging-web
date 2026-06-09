@@ -209,11 +209,43 @@ export default async function Home() {
           a preload from its <Image priority> at SSR — must be done by hand.
           Moved here 2026-05-04 to stop leaking onto every other public route
           (resource-center/[slug], reports, etc.). */}
+      {/* 2026-06-09 — LCP fix (two changes, both required to keep the preload
+          a HIT instead of a wasted double-download):
+
+          (1) q=75 → q=50 everywhere below, to match the banner <Image quality={50}>
+              in HomePageBanner.tsx (the resource the browser actually fetches
+              must be byte-for-byte the same URL the preload names).
+
+          (2) imageSrcSet now mirrors next/image's FULL generated srcset
+              (every entry in next.config deviceSizes: 384/430/640/750/768/828/
+              1080/1200/1920/2048/3840) instead of the old 4-candidate subset
+              (640/828/1200/1920). The old subset was MISSING 1080w — but
+              next/image emits 1080w in the <img> srcset, so a DPR≈2.6 phone
+              (412×2.6≈1071 → picks 1080w) selected a candidate the preload
+              didn't offer → preload MISS → the LCP image was re-discovered
+              only after CSS/layout (PSI mobile 2026-06-08: "resource load
+              delay" phase = 1424ms). Mirroring the full list guarantees the
+              browser's srcset pick is always one the preload already started.
+
+          imageSizes stays "100vw" to match the <Image sizes="100vw">.
+
+          Old preload kept commented (per "never delete old code" rule) for a
+          one-block rollback:
+
+          <link
+            rel="preload"
+            as="image"
+            href="/_next/image?url=%2Fhomepage-banner.webp&w=828&q=75"
+            imageSrcSet="/_next/image?url=%2Fhomepage-banner.webp&w=640&q=75 640w, /_next/image?url=%2Fhomepage-banner.webp&w=828&q=75 828w, /_next/image?url=%2Fhomepage-banner.webp&w=1200&q=75 1200w, /_next/image?url=%2Fhomepage-banner.webp&w=1920&q=75 1920w"
+            imageSizes="100vw"
+            fetchPriority="high"
+          />
+      */}
       <link
         rel="preload"
         as="image"
-        href="/_next/image?url=%2Fhomepage-banner.webp&w=828&q=75"
-        imageSrcSet="/_next/image?url=%2Fhomepage-banner.webp&w=640&q=75 640w, /_next/image?url=%2Fhomepage-banner.webp&w=828&q=75 828w, /_next/image?url=%2Fhomepage-banner.webp&w=1200&q=75 1200w, /_next/image?url=%2Fhomepage-banner.webp&w=1920&q=75 1920w"
+        href="/_next/image?url=%2Fhomepage-banner.webp&w=828&q=50"
+        imageSrcSet="/_next/image?url=%2Fhomepage-banner.webp&w=384&q=50 384w, /_next/image?url=%2Fhomepage-banner.webp&w=430&q=50 430w, /_next/image?url=%2Fhomepage-banner.webp&w=640&q=50 640w, /_next/image?url=%2Fhomepage-banner.webp&w=750&q=50 750w, /_next/image?url=%2Fhomepage-banner.webp&w=768&q=50 768w, /_next/image?url=%2Fhomepage-banner.webp&w=828&q=50 828w, /_next/image?url=%2Fhomepage-banner.webp&w=1080&q=50 1080w, /_next/image?url=%2Fhomepage-banner.webp&w=1200&q=50 1200w, /_next/image?url=%2Fhomepage-banner.webp&w=1920&q=50 1920w, /_next/image?url=%2Fhomepage-banner.webp&w=2048&q=50 2048w, /_next/image?url=%2Fhomepage-banner.webp&w=3840&q=50 3840w"
         imageSizes="100vw"
         fetchPriority="high"
       />
