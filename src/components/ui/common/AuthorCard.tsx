@@ -160,9 +160,9 @@ const AuthorCard = ({
             {/* ---- Content Section ---- */}
             <div className="flex-1 min-w-0">
               {/* Author name: Inter 24px/32px, 800 weight, #7847DC */}
-              <h3 className="font-body text-2xl font-extrabold text-purple-1 leading-[32px] mb-1 tab-sm:text-[20px]">
+              <p className="font-body text-2xl font-extrabold text-purple-1 leading-[32px] mb-1 tab-sm:text-[20px]">
                 {name}
-              </h3>
+              </p>
 
               {/* Designation: Inter 12px/16px, 500 weight, #B49BFF */}
               <p className="flex items-center gap-1.5 text-[12px] font-medium leading-[16px] text-[#B49BFF] mb-3 tab-sm:justify-center">
