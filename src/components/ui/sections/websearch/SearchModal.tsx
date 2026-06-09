@@ -94,7 +94,10 @@ function AnchorGroup() {
 }
 
 // Number of results to display per category
-const RESULTS_PER_CATEGORY = 10;
+// Commented out: the per-category display cap was removed (see the disabled
+// `.slice(0, RESULTS_PER_CATEGORY)` below) so the modal now renders every
+// result the websearch API returns. Kept here for an easy revert.
+// const RESULTS_PER_CATEGORY = 10;
 // Minimum characters required before triggering search
 const MIN_SEARCH_CHARS = 3;
 
@@ -465,7 +468,7 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
                     ) : (
                       <>
                         {result.data
-                          .slice(0, RESULTS_PER_CATEGORY)
+                          // .slice(0, RESULTS_PER_CATEGORY)
                           .map((item) => (
                             <li
                               key={item.id}
