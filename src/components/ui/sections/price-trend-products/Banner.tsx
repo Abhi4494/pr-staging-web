@@ -48,7 +48,7 @@ const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
   // drops the line entirely and, with authors also empty, still renders
   // nothing (no shell, CLS-safe — unchanged fallback). This replaces the
   // retired in-column PriceCarousel "Last Updated" badge.
-  const { modifiedDate } = usePriceTrendProduct();
+  const { modifiedDate, staticWords } = usePriceTrendProduct();
   // Build the pricerequest deep-link the same way <ProcurementBasement />
   // does it (`${url}-price-trends/pricerequest`) so the strip CTA lands
   // on the existing /resource-center/[slug]/pricerequest route. Falls
@@ -301,6 +301,7 @@ const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
               authors={authors}
               lastUpdated={modifiedDate}
               showLastUpdated={false} // Explicitly hide the "Last Updated" line for now since its not required yet
+              writtenByLabel={staticWords?.written_by}
             />
 
             {/* Yellow CTA. Pill-shaped, golden bg with dark text + trailing

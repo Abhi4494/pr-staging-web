@@ -31,7 +31,7 @@ const PriceTrendScheduleDemo = ({
 
           <div className="absolute bottom-0 w-full p-3 md:p-4">
             <div className="p-3 complexity-demo  rounded-md">
-              <h2 className="stn-h2 text-purple-1 mb-4">
+              <h2 className="stn-h2 text-purple-1 mb-4 text-left">
                 {h2Text || "Schedule A Demo"}
               </h2>
               <p className="text-[15px] md:text-[17px] 2xl:text-lg leading-relaxed">
@@ -45,10 +45,10 @@ const PriceTrendScheduleDemo = ({
         {/* RIGHT SIDE */}
         <div className="@container w-full md:w-1/2 bg-gray-1 border-1 border-gray-4 rounded-xl p-4 md:p-5 flex flex-col justify-between">
           <div>
-            <p className="text-md md:text-xl font-semibold text-black-1 mb-1">
+            <p className="text-md text-left md:text-xl font-semibold text-black-1 mb-1">
               {formp1 || "Our Team will be happy to assist you"}
             </p>
-            <p className="text-sm text-black-1 opacity-[0.6] mb-6">
+            <p className="text-sm text-left text-black-1 opacity-[0.6] mb-6">
               {formp2 || "We are just a text away"}
             </p>
 

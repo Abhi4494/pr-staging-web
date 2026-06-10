@@ -265,8 +265,17 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   // deep-link that Banner.tsx already uses. The slug already comes
   // through context (mirror of Props.url in PriceTrendDetailContainer),
   // so no extra prop-drilling is needed.
-  const { clientLogos, testimonials, productName, url } =
+  const { clientLogos, testimonials, productName, url, staticWords } =
     usePriceTrendProduct();
+
+  const needLatestText = staticWords?.need_latest || "Need latest";
+  const priceText = staticWords?.prices || "price";
+  const priceInsights =
+    staticWords?.priceInsights ||
+    "Get real-time price assessments, periodic trends, forecasts and price driver insights across key global markets.";
+  const unlockPriceInsightsNowText = staticWords?.unlock_price_insights_now || "Unlock Price Insights Now";
+
+  const ourClientsText = staticWords?.our_clients || "Our Clients";
 
   // Build the pricerequest deep-link the same way Banner.tsx and
   // ProcurementBasement do: `${url}-price-trends/pricerequest`. Falls
@@ -399,15 +408,16 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           Need latest {productName ?? ""} prices?
         </h4> */}
         <h3 style={enquireHeadingStyle}>
-          Need latest {productName ?? ""} prices?
+          {needLatestText || "Need latest"} {productName ?? ""}{" "}
+          {priceText || "prices"}?
         </h3>
 
         {/* Static description copy — matches the design handoff
             verbatim. No i18n in this codebase, so the string lives
             inline (same approach as Banner.tsx's CTA label). */}
         <p style={enquireDescriptionStyle}>
-          Get real-time price assessments, periodic trends, forecasts and price
-          driver insights across key global markets.
+          {priceInsights ||
+            `Get real-time price assessments, periodic trends, forecasts and price driver insights across key global markets.`}
         </p>
 
         {/* CTA — uses the same pricerequest deep-link as Banner.tsx
@@ -420,7 +430,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           style={enquireCtaStyle}
           className="inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
         >
-          Unlock Price Insights Now
+          {unlockPriceInsightsNowText || "Unlock Price Insights Now"}
           {/* Inline arrow glyph — kept inline (raw SVG, currentColor)
               to match Banner.tsx's CTA and avoid pulling in another
               icon dep for a single glyph. */}
@@ -461,7 +471,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
               Our Clients
             </h3> */}
             <p className="text-2xl md:text-3xl  font-light text-white font-heading">
-              Our Clients
+              {ourClientsText || "Our Clients"}
             </p>
             {/* Custom Pagination */}
             <div className="w-[40%] sm:w-[50%] md:w-[45%] lg:w-[50%] 2xl:w-[60%]">

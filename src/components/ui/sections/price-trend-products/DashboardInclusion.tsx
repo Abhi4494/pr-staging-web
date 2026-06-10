@@ -12,7 +12,9 @@ function DashboardInclusion() {
     boxShadow: "0 32px 64px -12px rgba(0, 81, 255, 0.15)",
   };
 
-  const { productName } = usePriceTrendProduct();
+  const { productName, staticWords } = usePriceTrendProduct();
+
+  const extraHeadingText = staticWords?.dashboard_inclusions || "Dashboard Inclusions";
 
   return (
     <>
@@ -20,7 +22,7 @@ function DashboardInclusion() {
         {/* <div className="absolute inset-0 z-0" style={style}></div> */}
         <div className="relative z-1 w-full stn-pad-x text-center rounded-md">
           <h2 className="text-purple-1 font-light stn-h2 mb-6">
-            {productName} Dashboard Inclusions
+            {productName} {extraHeadingText || "Dashboard Inclusions"}
           </h2>
 
           <div

@@ -15,6 +15,7 @@ import { API_ProductFaqs } from "@/interfaces";
 import React from "react";
 import { TestimonialApiData } from "../homepage/TestimonialCarousel";
 import { Author } from "@/lib/author/api";
+import type { PriceTrendsStaticWords } from "@/lib/price-trends/lang";
 
 type Props = Nullable<{
   id: number;
@@ -47,6 +48,7 @@ type Props = Nullable<{
   // render (gated inside the component).
   latestNews?: Array<Record<string, string | null>>;
   authors?: Author[] | null;
+  staticWords?: PriceTrendsStaticWords;
 }>;
 
 type PriceTrendProductDetailContext = Nullable<{
@@ -79,6 +81,7 @@ type PriceTrendProductDetailContext = Nullable<{
   // `testimonials`. Defaults to `[]` in the provider value below.
   latestNews?: Array<Record<string, string | null>>;
   authors?: Author[] | null;
+  staticWords?: PriceTrendsStaticWords;
 }>;
 
 const PriceTrendProduct =
@@ -124,6 +127,7 @@ function PriceTrendDetailContainer({
   // chaining everywhere.
   latestNews = [],
   authors = null,
+  staticWords,
 }: Props) {
   return (
     <>
@@ -154,6 +158,7 @@ function PriceTrendDetailContainer({
           // column. Same pattern as clientLogos / testimonials above.
           latestNews,
           authors,
+          staticWords,
         }}
       >
         {/*
@@ -180,9 +185,9 @@ function PriceTrendDetailContainer({
         <ProcurementBasement />
         {/* <SubscriptionBanner /> */}
         <HistoricalNav />
-        <SubscriptionPlans url={url ? url : undefined} />
+        <SubscriptionPlans url={url ? url : undefined} staticWords={staticWords} />
         <RelatedNews />
-        <OurClientsPcr />
+        <OurClientsPcr ourClientText={staticWords?.our_clients} />
         <ProcurementDatabase />
       </PriceTrendProduct.Provider>
     </>

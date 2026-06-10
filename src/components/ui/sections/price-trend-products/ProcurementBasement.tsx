@@ -10,15 +10,27 @@ import DashboardInclusion from "./DashboardInclusion";
 
 // main===comp====
 const ProcurementBasement = () => {
-  const { url } = usePriceTrendProduct();
+  const { url, staticWords } = usePriceTrendProduct();
 
+  const { procurementDatabaseDescription, procurementResourceDatabase, login, subscribe_button } = staticWords || {};
+
+  const heading = procurementResourceDatabase || "Procurement Resource Database";
+  const description = procurementDatabaseDescription || `Turn price intelligence into action with the Procurement
+                Resource Database. Log in or subscribe to unlock live price
+                trends, historical charts, supplier databases, cost curves, and
+                analyst-backed insights across chemicals, agriculture, energy,
+                packaging, and more. Use these tools to benchmark your
+                contracts, plan budgets with confidence, and stay ahead of
+                market moves on every product you buy.`;
+  const loginText = login || "Login";
+  const subscribeText = subscribe_button || "Subscribe";
   // new-bg-for-proc-base
   return (
     <>
       <section className="w-full py-[25px] md:py-[50px] text-justify">
         <div className="text-center rounded-md">
           <h2 className="text-purple-1 font-light stn-h2 mb-5 md:mb-12">
-            Procurement Resource Database
+            {heading || "Procurement Resource Database"}
           </h2>
 
           <div className="flex flex-col lg:flex-row backdrop-blur-sm items-center justify-center bg-gray-1 rounded-lg">
@@ -34,13 +46,13 @@ const ProcurementBasement = () => {
 
             <div className="w-full lg:w-1/2 mt-6 lg:mt-0 p-5 lg:p-8 text-justify">
               <p className="text-black-1 leading-[1.8] mb-6">
-                Turn price intelligence into action with the Procurement
+                {description || `Turn price intelligence into action with the Procurement
                 Resource Database. Log in or subscribe to unlock live price
                 trends, historical charts, supplier databases, cost curves, and
                 analyst-backed insights across chemicals, agriculture, energy,
                 packaging, and more. Use these tools to benchmark your
                 contracts, plan budgets with confidence, and stay ahead of
-                market moves on every product you buy.
+                market moves on every product you buy.`}
               </p>
 
               <div className="flex items-center flex-wrap md:flex-none gap-4">
@@ -48,13 +60,13 @@ const ProcurementBasement = () => {
                   href={"https://www.procurementresource.com/account/login"}
                   className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium hover:bg-purple-1 hover:text-white transition ease-in-out"
                 >
-                  Login
+                  {loginText || "Login"}
                 </Link>
                 <Link
                   href={`${url}-price-trends/pricerequest`}
                   className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium hover:bg-purple-1 hover:text-white transition ease-in-out"
                 >
-                  Subscribe
+                  {subscribeText || "Subscribe"}
                 </Link>
               </div>
 
@@ -268,23 +280,25 @@ export const ProcurementTabs = ({
 };
 
 export const ReportsCounterPrice = () => {
-  const { counterValues } = usePriceTrendProduct();
+  const { counterValues, staticWords } = usePriceTrendProduct();
+
+  const { products, regions, subscriptions } = staticWords || {};
   const counterArray = [
     {
       id: 1,
-      label: "Products",
+      label: products || "Products",
       count: counterValues?.total_products,
       show: !!counterValues?.total_products,
     },
     {
       id: 2,
-      label: "Regions",
+      label: regions || "Regions",
       count: 100,
       show: true,
     },
     {
       id: 3,
-      label: "Subscriptions",
+      label: subscriptions || "Subscriptions",
       count: counterValues?.Subscriptions,
       show: !!counterValues?.Subscriptions,
     },

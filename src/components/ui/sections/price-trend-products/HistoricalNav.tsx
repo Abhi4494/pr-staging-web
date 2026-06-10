@@ -24,6 +24,7 @@ const HistoricalNav = () => {
     productName,
     productFaqs,
     authors,
+    staticWords,
   } = usePriceTrendProduct();
 
   const IsReportsDataEmpty =
@@ -100,13 +101,25 @@ const HistoricalNav = () => {
   const tabs = [
     {
       id: 1,
-      label: "Historical Price Trends",
+      label: staticWords?.historicalPriceTrends || "Historical Price Trends",
       show: historicalPriceTrend && historicalPriceTrend.length > 0,
     },
-    { id: 2, label: "Product Overview", show: !!otherDescription },
-    { id: 3, label: "Methodology", show: true },
-    { id: 4, label: "Schedule a demo", show: true },
-    { id: 5, label: "Other Reports", show: IsReportsDataEmpty },
+    {
+      id: 2,
+      label: staticWords?.productOverview || "Product Overview",
+      show: !!otherDescription,
+    },
+    { id: 3, label: staticWords?.methodology || "Methodology", show: true },
+    {
+      id: 4,
+      label: staticWords?.scheduleADemo || "Schedule a demo",
+      show: true,
+    },
+    {
+      id: 5,
+      label: staticWords?.otherReports || "Other Reports",
+      show: IsReportsDataEmpty,
+    },
   ];
 
   // IntersectionObserver to detect active section
@@ -144,6 +157,28 @@ const HistoricalNav = () => {
     };
   }, [tabs]);
 
+  const ourPriceAnalysisMethodologyText =
+    staticWords?.our_price_analysis_methodology ||
+    "Our Price Analysis Methodology";
+  const viewDetailMethodologyText =
+    staticWords?.view_detail_methodology || "View Detail Methodology";
+  const scheduleADemoText = staticWords?.schedule_a_demo || "Schedule a demo";
+  const scheduleADemoDescription =
+    staticWords?.schedule_a_demo_message ||
+    `Experience how Procurement Resource transforms raw material
+      price data into clear, decision ready intelligence. Optimise
+      your performance with reliable, expert market data and
+      analysis. Schedule your demo today to experience a live
+      walk-through where our experts will showcase interactive
+      price charts, forecasted prices, and insights driving the
+      prices for your key commodities, tailored to your workflows.
+      Contact us now!`;
+
+      const formText1 = staticWords?.form_message || "Our Team will be happy to assist you";
+      const formText2 = staticWords?.form_message_subtitle || "We are just a text away";
+
+      const needHelpText = staticWords?.still_need_help || "Still Need Help ?";
+
   return (
     <section className="w-full text-justify">
       {/* ─────────────────────────────────────────────────────────────────
@@ -175,7 +210,7 @@ const HistoricalNav = () => {
         <ul className="flex  flex-nowrap text-center justify-between items-center gap-4 overflow-x-auto pt-8 pb-0">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
-            const isSchedule = tab.label === "Schedule a demo";
+            const isSchedule = tab.id === 4;
 
             return (
               <li
@@ -225,6 +260,10 @@ const HistoricalNav = () => {
         <ProductFaqs
           productName={productName}
           faqs={productFaqs}
+          heading={
+            staticWords?.frequently_asked_questions ||
+            "Frequently Asked Questions"
+          }
         />
 
         <div ref={sectionRefs[3]}>
@@ -233,7 +272,8 @@ const HistoricalNav = () => {
 
             <div className="pt-6 pb-4 flex bg-dark-purple-1 rounded-b-full justify-center items-center w-full relative z-10">
               <p className="main-lora stn-h2 text-center text-white font-medium">
-                Our Price Analysis Methodology
+                {ourPriceAnalysisMethodologyText ||
+                  "Our Price Analysis Methodology"}
               </p>
             </div>
           </div>
@@ -262,7 +302,7 @@ const HistoricalNav = () => {
               href="/methodology/price-trends"
               className=" mt-8 md:mt-10 bg-purple-1 text-white relative px-6 py-4  rounded-3xl flex items-center gap-2 hover:bg-purple-2 xl:text-[20px] text-base transition-colors"
             >
-              View Detail Methodology
+              {viewDetailMethodologyText || "View Detail Methodology"}
               <ArrowUpRight size={25} />
             </Link>
           </div>
@@ -285,24 +325,31 @@ const HistoricalNav = () => {
             /> */}
             <PriceTrendScheduleDemo
               className="max-w-7xl"
-              ptext="Experience how Procurement Resource transforms raw material
+              h2Text={scheduleADemoText || "Schedule a demo"}
+              ptext={
+                scheduleADemoDescription ||
+                `Experience how Procurement Resource transforms raw material
                     price data into clear, decision ready intelligence. Optimise
                     your performance with reliable, expert market data and
                     analysis. Schedule your demo today to experience a live
                     walk-through where our experts will showcase interactive
                     price charts, forecasted prices, and insights driving the
                     prices for your key commodities, tailored to your workflows.
-                    Contact us now!"
+                    Contact us now!`
+              }
+              formp1={formText1 || "Our Team will be happy to assist you"}
+              formp2={formText2 || "We are just a text away"}
             />
           </div>
 
           {/* {Still need help section} new-ger*/}
 
           <div className="w-full bg-blue-4 rounded-b-lg border-b border-gray-4 py-8 md:py-12 stn-pad-x">
-            <div className="max-w-6xl 2xl:max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            {/* <div className="max-w-6xl 2xl:max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"> */}
+            <div className="mx-auto flex flex-col xl:flex-row items-start lg:items-center justify-center gap-6">
               {/* Left Heading */}
               <p className="md:text-[32px] text-xl font-medium text-white main-inter whitespace-nowrap">
-                Still Need Help ?
+                {needHelpText || "Still Need Help ?"}
               </p>
 
               {/* Contact Cards */}
@@ -311,17 +358,17 @@ const HistoricalNav = () => {
                   {
                     region: "Europe & Africa",
                     phone: "+44 7573 171117",
-                    email: "Sales@prourementresource.com",
+                    email: "Sales@procurementresource.com",
                   },
                   {
                     region: "USA & Canada",
                     phone: "+1 307 363 1045",
-                    email: "Sales@prourementresource.com",
+                    email: "Sales@procurementresource.com",
                   },
                   {
                     region: "APAC",
                     phone: "+91 8850629517",
-                    email: "Sales@prourementresource.com",
+                    email: "Sales@procurementresource.com",
                   },
                 ].map(({ region, phone, email }) => (
                   <div
@@ -346,6 +393,7 @@ const HistoricalNav = () => {
           className="stn-pad-x bg-white mt-[25px]"
           authors={authors}
           showVerifiedBadge
+          staticWords={staticWords ?? undefined}
         />
       )}
 

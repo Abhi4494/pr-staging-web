@@ -8,7 +8,7 @@ type Props = {
 };
 
 function RelatedReports({ ref }: Props) {
-  const { pcrReportList, mcrreportList } = usePriceTrendProduct();
+  const { pcrReportList, mcrreportList, staticWords } = usePriceTrendProduct();
 
   const IsReportsDataEmpty =
     (pcrReportList && pcrReportList.length > 0) ||
@@ -40,12 +40,19 @@ function RelatedReports({ ref }: Props) {
         })) ?? []),
       ]
     : [];
+
+  const otherRelatedReportsText =
+    staticWords?.other_related_reports || "Other Related Reports";
+
+    const requestSampleText = staticWords?.request_free_sample || "Request Free Sample";
+    const viewMoreText = staticWords?.view_more || "View More";
+
   return (
     <>
       <div ref={ref}>
         <div className="main-order-report-sec stn-pad-x  py-10 bg-white">
           <h2 className="text-purple-1 font-light stn-h2  mb-8">
-            Other Related Reports
+            {otherRelatedReportsText || "Other Related Reports"}
           </h2>
 
           {IsReportsDataEmpty ? (
@@ -73,13 +80,13 @@ function RelatedReports({ ref }: Props) {
                           className="flex gap-2 items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition"
                         >
                           <FileDown className="h-5 w-5" />
-                          Request Free Sample
+                          {requestSampleText || "Request Free Sample"}
                         </Link>
                         <Link
                           href={report.Url}
-                          className="flex gap-2 bg-purple-1 hover:bg-purple-2 text-white text-center text-base font-medium rounded-lg px-8 py-2 transition"
+                          className="flex gap-2 items-center justify-center bg-purple-1 hover:bg-purple-2 text-white text-center text-base font-medium rounded-lg px-8 py-2 transition"
                         >
-                          View More
+                          {viewMoreText || "View More"}
                           <ArrowUpRight />
                         </Link>
                       </div>

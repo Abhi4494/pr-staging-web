@@ -16,36 +16,13 @@ import {
   TruncatableText,
   ReadMorePill,
 } from "@/components/ui/common/TruncatableText";
+import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 
-const data = [
-  {
-    id: 1,
-    image: "/price-trend-products/assistance-from-experts.webp",
-    title: "Extensive Commodity Price Database",
-    content:
-      "Track prices, market movements, supply-demand dynamics, and industry developments across hundreds of commodities through a centralized intelligence platform built for informed procurement decisions.",
-  },
-  {
-    id: 2,
-    image: "/price-trend-products/client-satisfaction.webp",
-    title: "Reliable Price Forecasting & Market Outlooks",
-    content:
-      "Understand market fluctuations using analyst-backed forecasts, historical pricing patterns, and evolving industry trends to strengthen sourcing strategies and budget planning.",
-  },
-  {
-    id: 3,
-    image: "/price-trend-products/assured-quality.webp",
-    title: "Data Driven Cost & Procurement Optimization",
-    content:
-      "Leverage cost models, pricing benchmarks, and procurement insights to evaluate purchasing opportunities, improve negotiations, and enhance operational efficiency.",
-  },
-  {
-    id: 4,
-    image: "/price-trend-products/client-satisfaction.webp",
-    title: "Global Coverage with region-specific Market Insights",
-    content:
-      "Access region-specific price trends, trade activities, capacity changes, and supply chain developments influencing commodity markets worldwide.",
-  },
+const SLIDE_IMAGES = [
+  "/price-trend-products/assistance-from-experts.webp",
+  "/price-trend-products/client-satisfaction.webp",
+  "/price-trend-products/assured-quality.webp",
+  "/price-trend-products/client-satisfaction.webp",
 ];
 
 // ---------------------------------------------------------------------------
@@ -56,8 +33,9 @@ const data = [
 // Tracks whether title/content are currently clipped and renders the
 // ReadMorePill when either is.
 // ---------------------------------------------------------------------------
+type SlideItem = { id: number; image: string; title: string; content: string };
 type SlideCardProps = {
-  item: (typeof data)[number];
+  item: SlideItem;
   onTooltipOpenChange: (open: boolean) => void;
 };
 
@@ -127,9 +105,37 @@ const SlideCard: React.FC<SlideCardProps> = ({ item, onTooltipOpenChange }) => {
 };
 
 const ProcurementDatabase = () => {
+  const { staticWords } = usePriceTrendProduct();
   const prevRef = useRef<HTMLButtonElement | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(1);
+
+  const data: SlideItem[] = [
+    {
+      id: 1,
+      image: SLIDE_IMAGES[0],
+      title: staticWords?.extensive_commodity_price_database || "Extensive Commodity Price Database",
+      content: staticWords?.track_prices_market_movements || "Track prices, market movements, supply-demand dynamics, and industry developments across hundreds of commodities through a centralized intelligence platform built for informed procurement decisions.",
+    },
+    {
+      id: 2,
+      image: SLIDE_IMAGES[1],
+      title: staticWords?.reliable_price_forecasting || "Reliable Price Forecasting & Market Outlooks",
+      content: staticWords?.market_fluctuations_and_forecasts || "Understand market fluctuations using analyst-backed forecasts, historical pricing patterns, and evolving industry trends to strengthen sourcing strategies and budget planning.",
+    },
+    {
+      id: 3,
+      image: SLIDE_IMAGES[2],
+      title: staticWords?.data_driven_cost_procurement_optimization || "Data Driven Cost & Procurement Optimization",
+      content: staticWords?.procurement_cost_optimization_insights || "Leverage cost models, pricing benchmarks, and procurement insights to evaluate purchasing opportunities, improve negotiations, and enhance operational efficiency.",
+    },
+    {
+      id: 4,
+      image: SLIDE_IMAGES[3],
+      title: staticWords?.global_coverage_regional_insights || "Global Coverage with region-specific Market Insights",
+      content: staticWords?.regional_market_intelligence_access || "Access region-specific price trends, trade activities, capacity changes, and supply chain developments influencing commodity markets worldwide.",
+    },
+  ];
 
   // Swiper instance + open-tooltip counter so autoplay pauses while ANY
   // card's tooltip is showing (especially relevant on mobile, where
@@ -152,7 +158,7 @@ const ProcurementDatabase = () => {
   return (
     <section className="stn-pad-x md:py-14 xl:pr-0! py-8">
       <h2 className="stn-h2 text-purple-1 mb-6 md:mb-8">
-        Why Procurement Database
+        {staticWords?.why_procurement_database || "Why Procurement Database"}
       </h2>
 
       <Swiper
