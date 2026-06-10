@@ -1,13 +1,21 @@
 import prLocalClientApi from "../axios/prLocalClientApi";
+import { withLanguageCode } from "@/lib/localization/api";
+import type { ApiBody } from "@/types";
+import type { PriceTrendsLangCode } from "./static-translations";
 
 export async function fetchPostPriceTrendsProductDetail(
   body?: Record<string, string | number | boolean>,
-  params?: Record<string, string | number>
+  params?: Record<string, string | number>,
+  // Localized PT-product setup (2026-06-09). Optional 3rd arg —
+  // non-EN code → `withLanguageCode` merges `language_code` into the body; EN /
+  // undefined → body returned BYTE-IDENTICAL so every existing EN caller is a
+  // no-op.
+  langCode?: PriceTrendsLangCode
 ) {
   try {
     const response = await prLocalClientApi.post(
       "product/price-trend",
-      { ...body },
+      withLanguageCode(body as ApiBody | undefined, langCode),
       {
         params: {
           ...params,

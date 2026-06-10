@@ -29,7 +29,7 @@ import ImageComp from "../../common/defaults/ImageComp";
 // ];
 
 const RelatedNews = () => {
-  const { articleList } = usePriceTrendProduct();
+  const { articleList, staticWords } = usePriceTrendProduct();
 
   if (!(articleList && articleList?.length > 0)) return null;
 
@@ -48,12 +48,12 @@ const RelatedNews = () => {
   return (
     <section className="stn-pad-x md:py-14 py-8 text-justify">
       <div className="flex justify-between items-center mb-4 md:mb-8">
-        <h2 className="stn-h2 text-purple-1">Related News</h2>
+        <h2 className="stn-h2 text-purple-1">{staticWords?.related_news || "Related News"}</h2>
         <Link
           href="/news-and-articles"
           className="border border-purple-1 text-purple-1 text-base font-medium px-4 py-2 rounded-md hover:bg-purple-2  hover:text-white transition flex items-center gap-1"
         >
-          View All
+          {staticWords?.view_all || "View All"}
           <ArrowUpRight className="w-5 h-5" />
         </Link>
       </div>

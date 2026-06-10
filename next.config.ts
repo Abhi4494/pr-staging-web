@@ -142,6 +142,24 @@ const nextConfig: NextConfig = {
         source: `/:lang(${MCR_LANG_REGEX_SOURCE})/cost-analysis/:slug/:tab`,
         destination: "/language_pages/:lang/cost-analysis/:slug/:tab",
       },
+      // Localized PRICE-TREND-PRODUCT routes (2026-06-09).
+      // Public URL: /{lang}/resource-center/{slug} (slug carries "-price-trends" suffix).
+      // Reuses MCR_LANG_REGEX_SOURCE — accepted-language lists are identical, and
+      // price-trends/lang.ts can't be imported here (config transpiler can't resolve @/ alias).
+      // Destination folders don't exist yet (infra-only); rewrites are inert until the
+      // localized page.tsx/layout.tsx land.
+      {
+        // /ar/resource-center/aluminum-price-trends
+        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/resource-center/:slug`,
+        destination: "/language_pages/:lang/resource-center/:slug",
+      },
+      {
+        // /ar/resource-center/aluminum-price-trends/pricerequest
+        // Static sub-route only (mirrors EN /resource-center/[slug]/pricerequest —
+        // no dynamic [tab] here, unlike cost-analysis).
+        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/resource-center/:slug/pricerequest`,
+        destination: "/language_pages/:lang/resource-center/:slug/pricerequest",
+      },
     ];
   },
 

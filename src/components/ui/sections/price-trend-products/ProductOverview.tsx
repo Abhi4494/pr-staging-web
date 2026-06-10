@@ -7,7 +7,7 @@ type Props = {
 };
 
 function ProductOverview({ ref }: Props) {
-  const { productName, otherDescription, priceTrendProductDetail } =
+  const { productName, otherDescription, priceTrendProductDetail, staticWords } =
     usePriceTrendProduct();
 
   if (!otherDescription) {
@@ -62,6 +62,13 @@ function ProductOverview({ ref }: Props) {
       showMolecularWeight ||
       showFirstTable;
 
+      const productDetailText = staticWords?.product_detail || "Product Detail";
+      const regionalCoverageText = staticWords?.regional_coverage || "Regional Coverage";
+      const hsCodeText = staticWords?.hs_code || "Hs Code";
+      const chemicalFormulaText = staticWords?.chemical_formula || "Chemical Formula";
+      const casNumberText = staticWords?.cas_number || "Cas Number";
+      const molecularWeightText = staticWords?.molecular_weight || "Molecular Weight";
+
     return (
       <>
         <div ref={ref} className="price-trend-product-overview">
@@ -79,14 +86,14 @@ function ProductOverview({ ref }: Props) {
                   className="text-center md:text-3xl text-2xl  font-normal text-purple-2 mb-6"
                   //   dangerouslySetInnerHTML={{ __html: h3[1] }}
                 >
-                  {productName} Product Detail
+                  {productName} {productDetailText || "Product Detail"}
                 </h3>
                 <div className="rounded-2xl  md:p-10 p-6  bg-[rgba(255,255,255,0.5)]">
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
                     {showHsCode && (
                       <div>
                         <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
-                          Hs Code
+                          {hsCodeText || "Hs Code"}
                         </div>
                         <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
                           {/* 29012400 */}
@@ -97,7 +104,7 @@ function ProductOverview({ ref }: Props) {
                     {showChemicalFormula && (
                       <div>
                         <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
-                          Chemical Formula
+                          {chemicalFormulaText || "Chemical Formula"}
                         </div>
                         <div
                           className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center"
@@ -110,7 +117,7 @@ function ProductOverview({ ref }: Props) {
                     {showCasNumber && (
                       <div>
                         <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg main-lora  font-normal">
-                          Cas Number
+                          { casNumberText || "Cas Number"}
                         </div>
                         <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
                           {/* 513-86-0 */}
@@ -121,7 +128,7 @@ function ProductOverview({ ref }: Props) {
                     {showMolecularWeight && (
                       <div>
                         <div className="gradient-header text-white rounded-t-lg py-2 text-center md:text-2xl text-lg  main-lora font-normal">
-                          Molecular Weight
+                          {molecularWeightText || "Molecular Weight"}
                         </div>
                         <div className="bg-white text-black-1 text-base rounded-b-lg py-5 text-center">
                           {/* 88.104g/mol */}
@@ -146,7 +153,7 @@ function ProductOverview({ ref }: Props) {
                               !isLastIndex ? "mb-2" : ""
                             } bg-white border border-gray-4 rounded-md py-4 px-6 flex items-center flex-wrap md:gap-10`}
                           >
-                            <span className="font-medium text-lg  block  md:w-[20%]">
+                            <span className="font-medium text-lg text-left block  md:w-[20%]">
                               {key}
                             </span>
                             <p className="text-black-1 leading-[1.8] md:w-[70%] mt-1">
@@ -165,7 +172,7 @@ function ProductOverview({ ref }: Props) {
                 {showRegions && (
                   <>
                     <h3 className="md:text-3xl text-2xl font-medium text-purple-1  mb-8">
-                      Regional Coverage
+                      {regionalCoverageText || "Regional Coverage"}
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                       {(regions as Record<string, string>[]).map(
@@ -201,7 +208,7 @@ function ProductOverview({ ref }: Props) {
                               key={index}
                               className="flex flex-col sm:flex-row justify-between items-start sm:items-center  pb-4"
                             >
-                              <span className="text-black-1 main-lora font-medium text-lg mb-2 sm:mb-0 w-full sm:w-3/10">
+                              <span className="sm:pr-4 text-left text-black-1 main-lora font-medium text-lg mb-2 sm:mb-0 w-full sm:w-3/10">
                                 {key}
                               </span>
                               <span className="text-black-2 w-full sm:w-7/10">

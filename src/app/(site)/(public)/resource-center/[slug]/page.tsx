@@ -36,6 +36,13 @@ import {
   fetchPriceTrendProductAuthors,
   hasPublicProfile,
 } from "@/lib/author/api";
+// Hreflang alternates (2026-06-10): EN page advertises reciprocal links to
+// all translated versions shipped in `language_versions[]` from the API.
+// Canonical stays as seoData.CanonicalUrl (API-authoritative for EN).
+import {
+  buildHreflangAlternates,
+} from "@/lib/price-trends/lang";
+import type { LanguageVersion } from "@/lib/localization/types";
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
@@ -74,18 +81,26 @@ export async function generateMetadata({ params }: UrlParams) {
     };
   }
 
-  const { price_trend_seo_data: seoData } = data;
+  const { price_trend_seo_data: seoData, language_versions } = data;
   if (!seoData)
     return {
       title: "Procurement Resource",
       description: "Procurement Resource",
     };
 
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const hreflangLanguages = buildHreflangAlternates(
+    language_versions as LanguageVersion[] | undefined,
+    baseUrl,
+  );
+
   return {
     title: seoData.MetaTitle,
     description: seoData.MetaDescription,
     alternates: {
       canonical: seoData.CanonicalUrl,
+      ...(hreflangLanguages ? { languages: hreflangLanguages } : {}),
     },
     keywords: seoData.MetaKeywords,
     robots: {

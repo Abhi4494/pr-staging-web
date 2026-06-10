@@ -1,0 +1,130 @@
+// Localized price-trend product "pricerequest" sub-page.
+// Mirrors src/app/(site)/(public)/resource-center/[slug]/pricerequest/page.tsx
+// but reads `lang_code` from params and passes it to the product-detail fetch
+// so the API returns the correct localized payload.
+//
+// Always noindex + nofollow — same as the EN variant.
+// Canonical: /{lang}/resource-center/{slug}/pricerequest (not the EN canonical).
+import SubscribeContainer from "@/components/ui/sections/price-trend-products/subscribe/SubscribeContainer";
+import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
+import {
+  normalizeLangCode,
+  pathForPriceTrendProduct,
+} from "@/lib/price-trends/lang";
+import type { PriceTrendsLangCode } from "@/lib/price-trends/static-translations";
+import { seoImage, seoImageObj } from "@/utils/helpers";
+import { AxiosError } from "axios";
+import { notFound } from "next/navigation";
+import React from "react";
+import { cache } from "react";
+
+type LocalizedParams = Promise<{ lang_code: string; slug: string }>;
+
+// Deduplicates the fetch between generateMetadata and the page component
+// within the same SSR pass (same pattern as EN pricerequest/page.tsx).
+// Cache key = (slug, langCode).
+const getLocalizedPriceTrendDetail = cache(
+  async (slug: string, langCode: PriceTrendsLangCode) => {
+    const apiBody = { url: slug };
+    const response = await fetchPostServerPriceTrendsProductDetail(
+      apiBody,
+      undefined,
+      langCode,
+    );
+    if (typeof response !== "object" || response?.statusCode !== 200) {
+      return null;
+    }
+    return response.data;
+  },
+);
+
+export async function generateMetadata({
+  params,
+}: {
+  params: LocalizedParams;
+}) {
+  const { lang_code, slug } = await params;
+  const langCode = normalizeLangCode(lang_code);
+  if (!langCode) return { robots: { index: false, follow: false } };
+
+  const data = await getLocalizedPriceTrendDetail(slug, langCode);
+
+  if (!data) return { robots: { index: false, follow: false } };
+
+  const { price_trend_seo_data: seoData } = data;
+  if (!seoData)
+    return {
+      title: "Procurement Resource",
+      description: "Procurement Resource",
+      robots: { index: false, follow: false },
+    };
+
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const parentCanonical = `${baseUrl}${pathForPriceTrendProduct(slug, langCode)}`;
+  const pricerequestCanonical = `${parentCanonical}/pricerequest`;
+
+  return {
+    title: seoData.MetaTitle,
+    description: seoData.MetaDescription,
+    alternates: { canonical: pricerequestCanonical },
+    keywords: seoData.MetaKeywords,
+    robots: { index: false, follow: false },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: pricerequestCanonical,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
+  };
+}
+
+async function LocalizedPriceTrendPriceRequest({
+  params,
+}: {
+  params: LocalizedParams;
+}) {
+  const { lang_code, slug } = await params;
+
+  const langCode = normalizeLangCode(lang_code);
+  if (!langCode) notFound();
+
+  const response = await getLocalizedPriceTrendDetail(slug, langCode);
+
+  if (
+    response === null ||
+    typeof response === "string" ||
+    response instanceof Error ||
+    response instanceof AxiosError
+  ) {
+    notFound();
+  }
+
+  const { price_trend_seo_data: seoData } = response;
+
+  return (
+    <>
+      <SubscribeContainer
+        id={response?.ProductID || NaN}
+        productName={response?.Name || slug.split("-").join(" ")}
+        slug={slug}
+        seoData={seoData}
+      />
+    </>
+  );
+}
+
+export default LocalizedPriceTrendPriceRequest;
