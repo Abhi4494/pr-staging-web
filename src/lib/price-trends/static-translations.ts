@@ -110,7 +110,8 @@ export type PriceTrendsStaticKey =
   | "related_news"
   | "view_all"
   // ── Price Trend Dashboard inclusions ────────────────────────────────────
-  | "price_trend_dashboard_whats_included"
+  | "price_trend_dashboard"
+  | "whats_included"
   | "price_trends_diverse_portfolio"
   | "coverage_extendable"
   | "regular_price_tracking"

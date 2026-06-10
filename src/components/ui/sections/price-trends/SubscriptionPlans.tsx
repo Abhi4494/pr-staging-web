@@ -40,11 +40,9 @@ const SubscriptionPlans = ({
     staticWords?.still_have_any_questions || "Still have any Questions";
   const contactUsText = staticWords?.contact_us || "Contact Us";
 
-  const [priceTrendDashboardText, whatsIncludedText] =
-    staticWords?.price_trend_dashboard_whats_included?.split("-") || [
-      "Price Trend Dashboard",
-      "What's Included",
-    ];
+  const priceTrendDashboardText =
+    staticWords?.price_trend_dashboard || "Price Trend Dashboard";
+  const whatsIncludedText = staticWords?.whats_included || "What's Included";
   const priceTrendsDiversePortfolioText =
     staticWords?.price_trends_diverse_portfolio ||
     "Price trends across a diverse portfolio of categories and products, spanning board to niche chemicals";
@@ -79,6 +77,7 @@ const SubscriptionPlans = ({
     priceTrendsSupplyDemandText ||
       "Supply-demand dynamics and capacity-driven market analysis",
   ];
+
   return (
     <section className="text-justify w-full bg-gray-1 stn-pad-x px-4 py-[25px] md:py-[50px]">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between md:gap-12 gap-8 items-start">
