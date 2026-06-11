@@ -279,7 +279,7 @@ function Report({ productName, faqs, reportList, authors, staticWords }: props) 
                       <Icon name="disc" className="" />
                       {/* <span className="h-15 w-15 rounded-full bg-blue-4"></span> */}
                     </div>
-                    <p>Still Need Help ?</p>
+                    <p>Still Need Help?</p>
                   </div>
                   <div className="flex flex-col md:flex-row gap-3 md:gap-6 md:items-center self-center tab-lg:pb-5 md:mr-8 mob-sm:text-sm">
                     <span className="flex gap-2 bg-indigo-9 p-3 rounded-lg items-center">

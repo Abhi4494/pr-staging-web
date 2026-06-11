@@ -177,7 +177,7 @@ const HistoricalNav = () => {
       const formText1 = staticWords?.form_message || "Our Team will be happy to assist you";
       const formText2 = staticWords?.form_message_subtitle || "We are just a text away";
 
-      const needHelpText = staticWords?.still_need_help || "Still Need Help ?";
+      const needHelpText = staticWords?.still_need_help || "Still Need Help?";
 
   return (
     <section className="w-full text-justify">
@@ -349,7 +349,7 @@ const HistoricalNav = () => {
             <div className="mx-auto flex flex-col xl:flex-row items-start lg:items-center justify-center gap-6">
               {/* Left Heading */}
               <p className="md:text-[32px] text-xl font-medium text-white main-inter whitespace-nowrap">
-                {needHelpText || "Still Need Help ?"}
+                {needHelpText || "Still Need Help?"}
               </p>
 
               {/* Contact Cards */}
