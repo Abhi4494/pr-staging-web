@@ -208,6 +208,7 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                   staticWords?.get_production_cost_insights ||
                   "Get Production Cost Insights"
                 }
+                caption={staticWords?.trusted_by_clients || "Trusted by 200+ Clients"}
                 icon={<BarChart3 size={18} strokeWidth={2.25} />}
               />
             </div>
