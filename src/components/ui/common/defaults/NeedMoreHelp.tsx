@@ -69,7 +69,7 @@ function NeedMoreHelpSection({
   //   const resolvedNeedMoreHelp = needMoreHelpLabel ?? "Need more help?";
   //   const resolvedStillNeedHelp = stillNeedHelpLabel ?? "Still Need Help ?";
   const resolvedNeedMoreHelp = needMoreHelpLabel || "Need more help?";
-  const resolvedStillNeedHelp = stillNeedHelpLabel || "Still Need Help ?";
+  const resolvedStillNeedHelp = stillNeedHelpLabel || "Still Need Help?";
   // Bullet resolutions (2026-06-02): same `||`-fallback chain as the headings.
   // Localized tree threads in `static_words` values; everyone else → undefined
   // → the original English sentence renders. The English literals are kept
@@ -161,7 +161,7 @@ function NeedMoreHelpSection({
                   {/* <span className="h-15 w-15 rounded-full bg-blue-4"></span> */}
                 </div>
                 {/* OLD (preserved per memory rule "never delete old code"):
-                      <p>Still Need Help ?</p>
+                      <p>Still Need Help?</p>
                     Driven by the resolved label — same `||` fallback chain
                     as the heading above. */}
                 <p>{resolvedStillNeedHelp}</p>
@@ -226,7 +226,7 @@ function NeedMoreHelpSection({
                 </div>
                 <p className="-translate-x-10 bg-blue-4 py-1/2 truncate">
                   {/* OLD (preserved per memory rule "never delete old code"):
-                        Still Need Help ?
+                        Still Need Help?
                       footer2 variant — same resolved label as footer1 above. */}
                   {resolvedStillNeedHelp}
                 </p>

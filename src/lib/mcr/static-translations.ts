@@ -1005,7 +1005,7 @@ export const MCR_STATIC: Partial<Record<MCRStaticKey, Entry>> = {
     'ZH-HANS': '如需进一步帮助，请通过以下选项与我们的分析师分享您的需求，我们将尽快提供定制化解决方案和推荐的后续步骤。',
   },
   still_need_help: {
-    'EN': 'Still Need Help ?',
+    'EN': 'Still Need Help?',
     'AR': 'هل ما زلت بحاجة إلى المساعدة؟',
     'BG': 'Все още се нуждаете от помощ?',
     'CS': 'Stále potřebujete pomoc?',
