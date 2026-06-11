@@ -1,0 +1,271 @@
+// Localized PCR-PRODUCT detail layout.
+// Internal route: language_pages/[lang_code]/production-cost-report-store/[slug]
+// Public URL (via next.config rewrite): /{lang}/production-cost-report-store/{slug}
+//
+// Mirrors the EN layout at
+//   src/app/(site)/(public)/production-cost-report-store/[slug]/layout.tsx
+// but:
+//   1. Reads `lang_code` from params and validates via normalizeLangCode.
+//   2. Passes `langCode` as the 3rd arg to fetchPostProductsDetail so the API
+//      returns translated content + `language_versions` + `static_words`.
+//   3. Builds the canonical URL + hreflang alternates from the response (not
+//      seoData.CanonicalUrl verbatim).
+//   4. Threads `staticWords` + the lang-prefixed `requestSampleHref` through
+//      LayoutPropsProvider so the SHARED <PCRPageContainer/> tree localizes its
+//      chrome (banner byline, request-sample CTAs, pricing card, order-report,
+//      FAQ heading, latest-developments labels). EN layout sets neither → that
+//      tree stays byte-identical on the English route.
+//
+// The lang-conversion API is live for products that have a translated payload
+// (probe 2026-06-10: slug "ammonia" returns ES content). Products without a
+// translation simply return null language_versions/static_words → hreflang +
+// staticWords resolve to undefined and the page renders the (English) base
+// content under the /{lang}/ URL — no crash, no blank screen.
+import PCRPageContainer from "@/components/ui/sections/preseability-report/PCRPageContainer";
+import { fetchPostProductsDetail } from "@/lib/pcr/api";
+import {
+  normalizeLangCode,
+  pathForProductionCostReport,
+  buildProductHreflangAlternates,
+  asStaticWords,
+} from "@/lib/pcr/lang";
+import type { LanguageVersion } from "@/lib/localization/types";
+// "Latest Developments" card (owner_type="pcr-product", limit 4) SSR first page
+// — same fetch + threading as the EN layout.
+import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
+import { LayoutPropsProvider } from "@/providers/LayoutPropsProvider";
+import { SeoMetaDeta } from "@/types";
+import { seoImage, seoImageObj } from "@/utils/helpers";
+import { notFound } from "next/navigation";
+import React, { cache } from "react";
+import JsonLdHead from "@/components/seo/JsonLdHead";
+import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+import { generateFaqSchema } from "@/lib/seo-data/faqSchema";
+import type { API_ProductFaqs } from "@/interfaces";
+import { generatePCRReportSchema } from "@/lib/seo-data/pcrReportSchema";
+import { generatePCRProductSchema } from "@/lib/seo-data/pcrProductSchema";
+// Author Module wiring (PCR PRODUCT pass) — identical to the EN layout.
+import {
+  fetchPCRProductAuthors,
+  hasPublicProfile,
+  type Author,
+} from "@/lib/author/api";
+import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
+
+type LocalizedParams = Promise<{ lang_code: string; slug: string }>;
+
+// cache() deduplicates the fetch between generateMetadata and the layout within
+// the same SSR pass. Key = (slug, langCode). Normalizes a null/non-object
+// response to null so callers can do a single truthy check.
+const getLocalizedProductsDetailCached = cache(
+  async (slug: string, langCode: ReturnType<typeof normalizeLangCode>) => {
+    try {
+      if (!langCode) return null;
+      const resp = await fetchPostProductsDetail({ url: slug }, undefined, langCode);
+      if (!resp || typeof resp !== "object") return null;
+      return resp;
+    } catch (err) {
+      console.error("localized fetchPostProductsDetail failed:", err);
+      return null;
+    }
+  },
+);
+
+export async function generateMetadata({ params }: { params: LocalizedParams }) {
+  const { lang_code, slug } = await params;
+  const langCode = normalizeLangCode(lang_code);
+  if (!langCode) return;
+
+  const resp = (await getLocalizedProductsDetailCached(slug, langCode)) as {
+    seoData: SeoMetaDeta;
+    languageVersions?: LanguageVersion[] | null;
+  } | null;
+
+  if (!resp) return;
+
+  const { seoData } = resp;
+
+  if (!seoData)
+    return {
+      title: "Procurement Resource",
+      description: "Procurement Resource",
+    };
+
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const localizedCanonical = `${baseUrl}${pathForProductionCostReport(slug, langCode)}`;
+  const hreflangLanguages = buildProductHreflangAlternates(
+    resp.languageVersions as LanguageVersion[] | undefined,
+    baseUrl,
+  );
+
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: localizedCanonical,
+      ...(hreflangLanguages ? { languages: hreflangLanguages } : {}),
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: localizedCanonical,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
+  };
+}
+
+export default async function Layout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: LocalizedParams;
+}) {
+  const { lang_code, slug } = await params;
+
+  const langCode = normalizeLangCode(lang_code);
+  if (!langCode) notFound();
+
+  // Parallel fetch: product detail (localized) + authors. Both depend on
+  // `slug`/`langCode` only — mirrors the EN layout's Promise.all.
+  //   - product-detail failure → notFound() below (page must die)
+  //   - authors failure → handler returns null → wrappers render nothing
+  const [resp, authorsEnvelope] = await Promise.all([
+    getLocalizedProductsDetailCached(slug, langCode),
+    fetchPCRProductAuthors(slug),
+  ]);
+
+  if (!resp) notFound();
+
+  // Editorial gate (drop authors missing author_slug OR linkedin_url) — applied
+  // once at the data boundary so banner byline + below-content card share the
+  // same filtered array.
+  const rawAuthors = (authorsEnvelope?.data as Author[] | undefined) ?? null;
+  const authors: Author[] | null = rawAuthors?.filter(hasPublicProfile) ?? null;
+
+  const typedResp = resp as Record<string, unknown>;
+  const seoData = typedResp.seoData as SeoMetaDeta | undefined;
+  const productName = (typedResp.name as string) || slug;
+
+  // Localized UI strings (API `static_words`). null on untranslated products →
+  // asStaticWords returns undefined → the shared tree falls back to English.
+  const staticWords = asStaticWords(typedResp.staticWords);
+
+  // Lang-prefixed request-sample deep-link, threaded to the shared tree so the
+  // banner CTA + ExtLinks point at /{lang}/production-cost-report-store/{slug}
+  // /request-sample.
+  const requestSampleHref = pathForProductionCostReport(
+    slug,
+    langCode,
+    "request-sample",
+  );
+
+  // SSR "Latest Developments" first page (owner_type="pcr-product"). Fail-soft
+  // to [] inside the helper.
+  const latestNews = await fetchServerLatestNewsFirstPage(
+    "pcr-product",
+    typedResp.id as string,
+    4,
+  );
+
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const pageUrl = `${baseUrl}${pathForProductionCostReport(slug, langCode)}`;
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    {
+      name: "Production Cost Report Store",
+      url: "production-cost-report-store",
+    },
+    { name: seoData?.BreadCrumb || productName, url: `${slug}` },
+  ]);
+
+  const pricingDetails = typedResp.pricingDetails as
+    | Record<string, unknown>[]
+    | undefined;
+  const firstPrice =
+    Array.isArray(pricingDetails) && pricingDetails.length > 0
+      ? String(pricingDetails[0].ClusterPrice)
+      : undefined;
+
+  const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
+  const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
+
+  const reportSchema = generatePCRReportSchema({
+    name: seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
+    description: seoData?.MetaDescription || "",
+    url: pageUrl,
+    productName,
+    image: `${baseUrl}/banner-right-img.webp`,
+    datePublished: (typedResp.CreatedDate as string) || "",
+    dateModified: (typedResp.CreatedDate as string) || "",
+    authorRefs,
+  });
+
+  const productSchema = generatePCRProductSchema({
+    name: seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
+    description: seoData?.MetaDescription || "",
+    url: pageUrl,
+    image: `${baseUrl}/banner-right-img.webp`,
+    slug,
+    category: (typedResp.category as Record<string, string>)?.CategoryName as
+      | string
+      | string[]
+      | undefined,
+    ...(firstPrice && firstPrice !== "Infinity" ? { price: firstPrice } : {}),
+  });
+
+  const faqSchema = generateFaqSchema(
+    typedResp.productFaqs as API_ProductFaqs[] | null | undefined,
+  );
+
+  return (
+    <>
+      <JsonLdHead
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            breadcrumbSchema,
+            reportSchema,
+            productSchema,
+            ...authorPersonSchemas,
+            ...(faqSchema ? [faqSchema] : []),
+          ],
+        }}
+      />
+      <LayoutPropsProvider
+        value={{
+          productDetails: resp as Record<string, unknown>,
+          latestNews,
+          authors,
+          // Localized chrome — read by PCRPageContainer (+ the localized
+          // page.tsx) via useLayoutProp. EN layout omits both → undefined →
+          // English literals / EN hrefs.
+          staticWords,
+          requestSampleHref,
+        }}
+      >
+        <PCRPageContainer slug={slug}>{children}</PCRPageContainer>
+      </LayoutPropsProvider>
+    </>
+  );
+}

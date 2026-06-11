@@ -1,5 +1,13 @@
 import PCRPageContainer from "@/components/ui/sections/preseability-report/PCRPageContainer";
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
+// Lang-conversion (2026-06-11): the EN route emits hreflang alternates too, so
+// that once the backend publishes a translation the English page advertises its
+// localized siblings (es/.../x-default) — mirroring the EN cost-analysis layout.
+// `fetchPostProductsDetail` defends `language_versions` → `languageVersions`
+// (null when absent), so on an untranslated product this resolves to undefined
+// and NO `languages` block is emitted (EN metadata stays byte-identical).
+import { buildProductHreflangAlternates } from "@/lib/pcr/lang";
+import type { LanguageVersion } from "@/lib/localization/types";
 // "Latest Developments" card (2026-06-01): SSR first-page (limit 4) fetch for
 // the right-column news card on this PCR product page. owner_type="pcr-product",
 // owner_id=product id. Returns the items array already gated to [] on
@@ -68,6 +76,7 @@ export async function generateMetadata({ params }: UrlParams) {
   // };
   const resp = (await getPostProductsDetailCached(bodyData)) as {
     seoData: SeoMetaDeta;
+    languageVersions?: LanguageVersion[] | null;
   };
 
   if (!resp) return pageNotFound;
@@ -80,11 +89,22 @@ export async function generateMetadata({ params }: UrlParams) {
       description: "Procurement Resource",
     };
 
+  // hreflang alternates — only when the API returned `language_versions`
+  // (defended to `languageVersions` by fetchPostProductsDetail). undefined on an
+  // untranslated product → the `languages` block is omitted (EN unchanged).
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+  const hreflangLanguages = buildProductHreflangAlternates(
+    resp.languageVersions as LanguageVersion[] | undefined,
+    baseUrl,
+  );
+
   return {
     title: seoData.MetaTitle || "Procurement Resource",
     description: seoData.MetaDescription,
     alternates: {
       canonical: seoData.CanonicalUrl,
+      ...(hreflangLanguages ? { languages: hreflangLanguages } : {}),
     },
     keywords: seoData.MetaKeywords,
     robots: {

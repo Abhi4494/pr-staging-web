@@ -160,6 +160,26 @@ const nextConfig: NextConfig = {
         source: `/:lang(${MCR_LANG_REGEX_SOURCE})/resource-center/:slug/pricerequest`,
         destination: "/language_pages/:lang/resource-center/:slug/pricerequest",
       },
+      // Localized PCR-PRODUCT routes (2026-06-10 — lang-conversion wired live).
+      // Public URL: /{lang}/production-cost-report-store/{slug}. Reuses
+      // MCR_LANG_REGEX_SOURCE — accepted-language lists are identical, and
+      // pcr/lang.ts can't be imported here (config transpiler can't resolve the
+      // @/ alias). Mirrors the resource-center treatment: a static
+      // `request-sample` sub-route only (matches the EN
+      // production-cost-report-store/[slug]/request-sample folder), NOT a
+      // dynamic [tab] — so the rewrite can never resolve to a non-existent
+      // localized tab folder.
+      {
+        // /ar/production-cost-report-store/plasterboard-liner
+        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/production-cost-report-store/:slug`,
+        destination: "/language_pages/:lang/production-cost-report-store/:slug",
+      },
+      {
+        // /ar/production-cost-report-store/plasterboard-liner/request-sample
+        source: `/:lang(${MCR_LANG_REGEX_SOURCE})/production-cost-report-store/:slug/request-sample`,
+        destination:
+          "/language_pages/:lang/production-cost-report-store/:slug/request-sample",
+      },
     ];
   },
 

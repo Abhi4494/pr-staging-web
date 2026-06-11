@@ -85,6 +85,39 @@ export function buildHreflangAlternates(
   );
 }
 
+// PCR PRODUCT path builder (2026-06-10 — lang-conversion wired live). The PCR
+// *product* detail lives at /production-cost-report-store/{slug} — a DIFFERENT
+// route from the cost-analysis *report* above, but it shares the PCR language
+// list, so it reuses this module rather than spawning a parallel one. `tab`
+// covers the existing /production-cost-report-store/{slug}/request-sample
+// sub-route. EN stays un-prefixed; non-EN gets the /{lang}/ prefix.
+export function pathForProductionCostReport(
+  slug: string,
+  lang: PCRLangCode = "EN",
+  tab?: string,
+): string {
+  const tabPart = tab ? `/${tab}` : "";
+  if (lang === "EN") return `/production-cost-report-store/${slug}${tabPart}`;
+  return `/${lang.toLowerCase()}/production-cost-report-store/${slug}${tabPart}`;
+}
+
+// Hreflang builder for the PCR PRODUCT route — same base helper as the
+// cost-analysis variant above, but threads `pathForProductionCostReport` so the
+// alternates point at /{lang}/production-cost-report-store/{slug}.
+export function buildProductHreflangAlternates(
+  versions: LanguageVersion[] | undefined | null,
+  baseUrl: string,
+  tab?: string,
+): Record<string, string> | undefined {
+  return buildHreflangAlternatesBase<PCRLangCode>(
+    versions,
+    baseUrl,
+    pathForProductionCostReport,
+    PCR_LANG_CODES_LOWER,
+    tab,
+  );
+}
+
 export function asStaticWords(raw: unknown): GenericStaticWords<PCRStaticKey> | undefined {
   return asStaticWordsBase<PCRStaticKey>(raw);
 }

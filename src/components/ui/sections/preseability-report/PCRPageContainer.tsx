@@ -14,6 +14,14 @@ import { PCRPricingPlan } from "@/interfaces";
 // per user spec 2026-06-04) — not here — so it sits above that contact block
 // instead of after the whole content tree.
 import type { Author } from "@/lib/author/api";
+// Localized PCR-product chrome (2026-06-10 — lang-conversion wired live). The
+// API-translated `static_words` map + the lang-prefixed request-sample href are
+// set on LayoutPropsProvider by the LOCALIZED layout
+// (language_pages/[lang_code]/production-cost-report-store/[slug]). The EN
+// layout sets neither, so both reads below are undefined on the EN tree → every
+// child falls back to its English literal / EN href and the EN render is
+// byte-identical.
+import type { PCRStaticWords } from "@/lib/pcr/lang";
 
 // Lazy load below-the-fold components
 const PricingDetails = dynamic(() => import("./PricingDetails"), {
@@ -74,6 +82,15 @@ function PCRPageContainer(props: Props) {
   // no-data/error.
   const authors = useLayoutProp<Author[]>("authors") ?? null;
 
+  // Localized chrome (2026-06-10). Set ONLY by the localized layout; undefined
+  // on the EN tree → all children fall back to English literals / EN hrefs.
+  const staticWords = useLayoutProp<PCRStaticWords>("staticWords");
+  // Absolute lang-prefixed request-sample href (e.g.
+  // /es/production-cost-report-store/ammonia/request-sample). EN layout sets
+  // nothing → falls back to the original relative `${slug}/request-sample`,
+  // keeping the EN ExtLinks/Banner deep-links byte-identical.
+  const requestSampleHref = useLayoutProp<string>("requestSampleHref");
+
   const productName = (productDetails.name as string) || transformSlug(slug);
 
   // Visible-breadcrumb label for the PCR detail banner.
@@ -128,19 +145,30 @@ function PCRPageContainer(props: Props) {
           // the BreadcrumbList JSON-LD already emitted in layout.tsx — see
           // the derivation note above on `breadcrumbLabel`.
           breadcrumb={breadcrumbLabel}
+          // Localized chrome (2026-06-10). undefined on EN → WrittenBySection
+          // labels + the in-banner CTA href stay English / EN-pathed.
+          staticWords={staticWords}
+          requestSampleHref={requestSampleHref}
         />
         <ExtLinks
           handleHowToOrderReport={handleHowToOrderReport}
           handlePopUpOpen={handlePopUpOpen}
-          requestSampleLink={`${slug}/request-sample`}
+          // Localized: absolute lang-prefixed href from the provider; EN: the
+          // original relative `${slug}/request-sample` (byte-identical).
+          requestSampleLink={requestSampleHref || `${slug}/request-sample`}
+          staticWords={staticWords}
         />
         {children}
         <PricingDetails
           productId={productDetails.id as string}
           pricingDetails={productDetails.pricingDetails as PCRPricingPlan[]}
           dynamicFeatures={!!productDetails.pricingDetails}
+          staticWords={staticWords}
         />
-        <OrderReport ref={howToOrderReportRef as React.Ref<HTMLDivElement>} />
+        <OrderReport
+          ref={howToOrderReportRef as React.Ref<HTMLDivElement>}
+          staticWords={staticWords}
+        />
       </>
       {/* <div className="Pcr-container-made">{children}</div> */}
     </>
