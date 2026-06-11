@@ -53,35 +53,37 @@ const SlideCard: React.FC<SlideCardProps> = ({ item, onTooltipOpenChange }) => {
           layout="fill"
           className="rounded-md object-cover"
         />
+      </div>
 
-        <div className="absolute left-0 bottom-0 w-[70%] md:w-[75%] bg-white rounded-tr-2xl pr-6 py-2">
-          {/* Original (kept for reference — replaced by TruncatableText below): */}
-          {/* <h3 className="text-purple-1 md:text-3xl text-lg  font-medium line-clamp-1">
-            {item.title}
-          </h3> */}
-          <TruncatableText
+      {/* <div className="absolute left-0 bottom-0 w-[70%] md:w-[75%] bg-white rounded-tr-2xl pr-6 py-2"> */}
+      <div className="bg-white py-2">
+        {/* Original (kept for reference — replaced by TruncatableText below): */}
+        {/* <h3 className="text-purple-1 md:text-3xl text-lg  font-medium line-clamp-1"> */}
+        <h3 className="text-purple-1 md:text-3xl text-lg  font-medium">
+          {item.title}
+        </h3>
+        {/* <TruncatableText
             as="h3"
             text={item.title}
             lineClamp={1}
             className="text-purple-1 md:text-3xl text-lg  font-medium"
             onOpenChange={onTooltipOpenChange}
             onTruncatedChange={setTitleTruncated}
-          />
-        </div>
+          /> */}
       </div>
-
       {/* Original (kept for reference — replaced by TruncatableText below): */}
-      {/* <p className="text-base text-black-1 text-justify leading-relaxed line-clamp-4">
+      {/* <p className="text-base text-black-1 text-justify leading-relaxed line-clamp-4"> */}
+      <p className="text-base text-black-1 text-justify leading-relaxed">
         {item.content}
-      </p> */}
-      <TruncatableText
+      </p>
+      {/* <TruncatableText
         as="p"
         text={item.content}
         lineClamp={4}
         className="text-base text-black-1 text-justify leading-relaxed"
         onOpenChange={onTooltipOpenChange}
         onTruncatedChange={setContentTruncated}
-      />
+      /> */}
 
       {/* Pill slot — ALWAYS rendered (with min-h reserving the pill's height)
           so the slide's outer dimensions never change between SSR and
@@ -91,7 +93,7 @@ const SlideCard: React.FC<SlideCardProps> = ({ item, onTooltipOpenChange }) => {
           (and the pagination beneath it) down — the layout shift the user
           reported. The pill itself is still conditional inside the slot, so
           cards with short copy don't render an unused button. */}
-      <div className="mt-3 flex justify-end min-h-[30px]">
+      {/* <div className="mt-3 flex justify-end min-h-[30px]">
         {showPill && (
           <ReadMorePill
             title={item.title}
@@ -99,7 +101,7 @@ const SlideCard: React.FC<SlideCardProps> = ({ item, onTooltipOpenChange }) => {
             onOpenChange={onTooltipOpenChange}
           />
         )}
-      </div>
+      </div> */}
     </div>
   );
 };
@@ -114,26 +116,46 @@ const ProcurementDatabase = () => {
     {
       id: 1,
       image: SLIDE_IMAGES[0],
-      title: staticWords?.extensive_commodity_price_database || "Extensive Commodity Price Database",
-      content: staticWords?.track_prices_market_movements || "Track prices, market movements, supply-demand dynamics, and industry developments across hundreds of commodities through a centralized intelligence platform built for informed procurement decisions.",
+      // title: staticWords?.extensive_commodity_price_database || "Extensive Commodity Price Database",
+      title:
+        staticWords?.commodity_market_intelligence ||
+        "Commodity Market Intelligence",
+      content:
+        staticWords?.track_prices_market_movements ||
+        "Track prices, market movements, supply-demand dynamics, and industry developments across hundreds of commodities through a centralized intelligence platform built for informed procurement decisions.",
     },
     {
       id: 2,
       image: SLIDE_IMAGES[1],
-      title: staticWords?.reliable_price_forecasting || "Reliable Price Forecasting & Market Outlooks",
-      content: staticWords?.market_fluctuations_and_forecasts || "Understand market fluctuations using analyst-backed forecasts, historical pricing patterns, and evolving industry trends to strengthen sourcing strategies and budget planning.",
+      // title: staticWords?.reliable_price_forecasting || "Reliable Price Forecasting & Market Outlooks",
+      title:
+        staticWords?.price_forecasts_market_outlooks ||
+        "Price Forecasts & Market Outlooks",
+      content:
+        staticWords?.market_fluctuations_and_forecasts ||
+        "Understand market fluctuations using analyst-backed forecasts, historical pricing patterns, and evolving industry trends to strengthen sourcing strategies and budget planning.",
     },
     {
       id: 3,
       image: SLIDE_IMAGES[2],
-      title: staticWords?.data_driven_cost_procurement_optimization || "Data Driven Cost & Procurement Optimization",
-      content: staticWords?.procurement_cost_optimization_insights || "Leverage cost models, pricing benchmarks, and procurement insights to evaluate purchasing opportunities, improve negotiations, and enhance operational efficiency.",
+      // title: staticWords?.data_driven_cost_procurement_optimization || "Data Driven Cost & Procurement Optimization",
+      title:
+        staticWords?.cost_procurement_optimization ||
+        "Cost & Procurement Optimization",
+      content:
+        staticWords?.procurement_cost_optimization_insights ||
+        "Leverage cost models, pricing benchmarks, and procurement insights to evaluate purchasing opportunities, improve negotiations, and enhance operational efficiency.",
     },
     {
       id: 4,
       image: SLIDE_IMAGES[3],
-      title: staticWords?.global_coverage_regional_insights || "Global Coverage with region-specific Market Insights",
-      content: staticWords?.regional_market_intelligence_access || "Access region-specific price trends, trade activities, capacity changes, and supply chain developments influencing commodity markets worldwide.",
+      // title: staticWords?.global_coverage_regional_insights || "Global Coverage with region-specific Market Insights",
+      title:
+        staticWords?.global_regional_market_insights ||
+        "Global & Regional Market Insights",
+      content:
+        staticWords?.regional_market_intelligence_access ||
+        "Access region-specific price trends, trade activities, capacity changes, and supply chain developments influencing commodity markets worldwide.",
     },
   ];
 
@@ -226,7 +248,7 @@ const ProcurementDatabase = () => {
             breakpoint, and the reserved height matches the actual pagination
             height — no shift on hydration, no breakpoint-driven resize.
             Originals preserved in the inline comments next to each line. */}
-        <div className="flex justify-center items-center gap-4 mt-6 min-h-[40px]">
+        <div className="flex justify-start items-center gap-4 mt-6 min-h-[40px]">
           <button
             ref={prevRef}
             // prev: "flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 p-2 transition"
