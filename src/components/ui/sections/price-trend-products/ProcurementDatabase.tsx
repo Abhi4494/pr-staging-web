@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useCallback } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -8,14 +8,21 @@ import type { Swiper as SwiperType } from "swiper";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-// TruncatableText + ReadMorePill — extracted to common/TruncatableText.tsx so
-// the same truncation-tooltip + Read-more discoverability affordances can be
-// reused by Sections.tsx → WhyDatabaseSection. See that module for the full
-// behavior contract (portaled tooltip, pointer-type-aware hover/tap, etc.).
-import {
-  TruncatableText,
-  ReadMorePill,
-} from "@/components/ui/common/TruncatableText";
+// ─────────────────────────────────────────────────────────────────────────
+// DISABLED FEATURE — Read-more pill / truncation-tooltip (rolled back).
+// The whole TruncatableText + ReadMorePill subsystem on this section is
+// intentionally parked: the JSX usages, per-slide truncation state, the
+// autoplay-pause-on-tooltip handler, and these imports are all commented out
+// together (kept, not deleted, so the affordance can be restored as one unit).
+// Pre-pill tooltip-only snapshot lives at dummy/old-code/2026-05-25/. The same
+// component still lives in common/TruncatableText.tsx and is used elsewhere
+// (Sections.tsx → WhyDatabaseSection) — see that module for the behavior
+// contract (portaled tooltip, pointer-type-aware hover/tap, etc.).
+// ─────────────────────────────────────────────────────────────────────────
+// import {
+//   TruncatableText,
+//   ReadMorePill,
+// } from "@/components/ui/common/TruncatableText";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 
 const SLIDE_IMAGES = [
@@ -36,13 +43,16 @@ const SLIDE_IMAGES = [
 type SlideItem = { id: number; image: string; title: string; content: string };
 type SlideCardProps = {
   item: SlideItem;
-  onTooltipOpenChange: (open: boolean) => void;
+  onTooltipOpenChange?: (open: boolean) => void;
 };
 
-const SlideCard: React.FC<SlideCardProps> = ({ item, onTooltipOpenChange }) => {
-  const [titleTruncated, setTitleTruncated] = useState(false);
-  const [contentTruncated, setContentTruncated] = useState(false);
-  const showPill = titleTruncated || contentTruncated;
+const SlideCard: React.FC<SlideCardProps> = ({ item }) => {
+  // Parked with the Read-more pill rollback (see file header). When the pill
+  // returns, restore this per-slide truncation state, re-destructure
+  // `onTooltipOpenChange` above, and uncomment the TruncatableText/pill JSX.
+  // const [titleTruncated, setTitleTruncated] = useState(false);
+  // const [contentTruncated, setContentTruncated] = useState(false);
+  // const showPill = titleTruncated || contentTruncated;
 
   return (
     <div className="overflow-hidden relative  p-2 h-full">
@@ -163,19 +173,22 @@ const ProcurementDatabase = () => {
   // card's tooltip is showing (especially relevant on mobile, where
   // pauseOnMouseEnter doesn't fire).
   const swiperRef = useRef<SwiperType | null>(null);
-  const openCountRef = useRef(0);
+  // Parked with the Read-more pill rollback (see file header): this counter +
+  // handler paused autoplay while any card's tooltip was open. Restore together
+  // with the pill JSX; `useCallback` was also dropped from the React import.
+  // const openCountRef = useRef(0);
 
-  const handleTooltipOpenChange = useCallback((open: boolean) => {
-    openCountRef.current += open ? 1 : -1;
-    if (openCountRef.current < 0) openCountRef.current = 0;
-    const autoplay = swiperRef.current?.autoplay;
-    if (!autoplay) return;
-    if (openCountRef.current > 0) {
-      autoplay.stop();
-    } else {
-      autoplay.start();
-    }
-  }, []);
+  // const handleTooltipOpenChange = useCallback((open: boolean) => {
+  //   openCountRef.current += open ? 1 : -1;
+  //   if (openCountRef.current < 0) openCountRef.current = 0;
+  //   const autoplay = swiperRef.current?.autoplay;
+  //   if (!autoplay) return;
+  //   if (openCountRef.current > 0) {
+  //     autoplay.stop();
+  //   } else {
+  //     autoplay.start();
+  //   }
+  // }, []);
 
   return (
     <section className="stn-pad-x md:py-14 xl:pr-0! py-8">
@@ -230,7 +243,7 @@ const ProcurementDatabase = () => {
           <SwiperSlide key={item.id}>
             <SlideCard
               item={item}
-              onTooltipOpenChange={handleTooltipOpenChange}
+              // onTooltipOpenChange={handleTooltipOpenChange}
             />
           </SwiperSlide>
         ))}
