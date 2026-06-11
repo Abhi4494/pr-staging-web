@@ -88,4 +88,29 @@ export type PCRStaticKey =
   | "prioritize_projects_with_metrics"
   | "techno_economic_evaluations"
   | "link_process_engineering_data"
-  | "our_customized_rigorous_reports_help_you_decide_on";
+  | "our_customized_rigorous_reports_help_you_decide_on"
+  // 2026-06-11 — second batch of PCR-product static words (backend added these
+  // keys to `static_words` on `product/production-cost-report`). English
+  // defaults below in each component (`staticWords?.<key> || "<EN literal>"`),
+  // so EN / untranslated products render byte-identical and only a localized
+  // payload swaps them. Probe: EN content supplied by backend on the no-code
+  // call to slug "ammonia".
+  | "how_to_order_report"
+  | "need_more_help"
+  | "plant_level_economics"
+  | "interactive_excel_models"
+  | "analyst_insights"
+  | "strengthen_competitive_position"
+  | "further_assistance"
+  | "methodology"
+  | "inquiry_before_buying"
+  | "request_customization"
+  | "product_overview"
+  | "reports"
+  | "pricing_details"
+  | "product_details"
+  | "request_free_sample"
+  | "view_more"
+  | "basic_report_from"
+  | "still_need_help"
+  | "get_production_cost_insights";

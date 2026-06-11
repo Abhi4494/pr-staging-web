@@ -28,28 +28,16 @@ import ProductFaqs from "@/components/ui/sections/price-trend-products/ProductFa
 import type { Author } from "@/lib/author/api";
 import type { PCRStaticWords } from "@/lib/pcr/lang";
 
-// Section-navbar entries. Identical to the EN page — labels have no
-// `static_words` keys, so they stay English on the localized tree too.
-const seclinks = [
-  {
-    index: 1,
-    secId: "product-overview-section",
-    label: "Product Overview",
-    isActive: false,
-  },
-  {
-    index: 4,
-    secId: "reports-section",
-    label: "Reports",
-    isActive: false,
-  },
-  {
-    index: 5,
-    secId: "pricing-details-section",
-    label: "Pricing Details",
-    isActive: false,
-  },
-];
+// Section-navbar entries. Second static-words batch (2026-06-11) added keys for
+// all three labels, so they now localize on the localized tree. The array is
+// built INSIDE the component below (it needs `staticWords`); this module-level
+// copy is kept commented for reference per the repo "never delete old code"
+// rule. OLD:
+//   const seclinks = [
+//     { index: 1, secId: "product-overview-section", label: "Product Overview", isActive: false },
+//     { index: 4, secId: "reports-section", label: "Reports", isActive: false },
+//     { index: 5, secId: "pricing-details-section", label: "Pricing Details", isActive: false },
+//   ];
 
 function LocalizedPreseabilityProductDetail({
   params,
@@ -69,6 +57,30 @@ function LocalizedPreseabilityProductDetail({
   // Localized UI strings, set on the provider by the localized layout. undefined
   // for an untranslated product → every section falls back to English.
   const staticWords = useLayoutProp<PCRStaticWords>("staticWords");
+
+  // Localized section-navbar entries (2026-06-11). undefined staticWords (EN /
+  // untranslated) → each label falls back to its English literal so the navbar
+  // reads identically to the EN page.
+  const seclinks = [
+    {
+      index: 1,
+      secId: "product-overview-section",
+      label: staticWords?.product_overview || "Product Overview",
+      isActive: false,
+    },
+    {
+      index: 4,
+      secId: "reports-section",
+      label: staticWords?.reports || "Reports",
+      isActive: false,
+    },
+    {
+      index: 5,
+      secId: "pricing-details-section",
+      label: staticWords?.pricing_details || "Pricing Details",
+      isActive: false,
+    },
+  ];
 
   const productName = (productDetails.name as string) || transformSlug(slug);
 
@@ -101,6 +113,8 @@ function LocalizedPreseabilityProductDetail({
       <ProductDetails
         productName={productName}
         reportDetails={productDetails.reportDetails as string | TrustedHTML}
+        // Localized "Product Details" heading (2026-06-11); undefined → English.
+        staticWords={staticWords}
       />
       <ProductFaqs
         sectionBandClassName="py-0"

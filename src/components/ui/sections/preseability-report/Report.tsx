@@ -11,11 +11,13 @@ import Link from "next/link";
 // null/empty authors, so products without qualifying authors render nothing.
 import AuthorsSection from "../../common/AuthorsSection";
 import type { Author } from "@/lib/author/api";
-// Localized PCR-product chrome (2026-06-10). Only the AuthorsSection labels
-// ("Written By" / "Read Full Bio" / "Trusted by clients") have matching
-// `static_words` keys here; the report-list copy, "Need more help?", and the
-// contact block have no keys so stay English. Threaded from the localized
-// page.tsx ONLY — EN callers pass nothing → English (byte-identical).
+// Localized PCR-product chrome (2026-06-10; second static-words batch
+// 2026-06-11). The AuthorsSection labels ("Written By" / "Read Full Bio" /
+// "Trusted by clients") plus the report-list copy ("Reports" heading, "Basic
+// Report From", "Request Free Sample", "View More") and the "Need more help?"
+// contact block (heading, 5 bullets, "Still Need Help?") now all have matching
+// `static_words` keys. Threaded from the localized page.tsx ONLY — EN callers
+// pass nothing → English literals (byte-identical).
 import type { PCRStaticWords } from "@/lib/pcr/lang";
 
 // interface ReportProps {
@@ -93,7 +95,8 @@ function Report({ productName, faqs, reportList, authors, staticWords }: props) 
         discount: Number(report.discount_percent),
         current: Number(report.price),
       },
-      tag: "Basic Report From",
+      // Localized tag (2026-06-11); undefined on EN → English literal.
+      tag: staticWords?.basic_report_from || "Basic Report From",
     })) || [];
 
   // ----------------------------------------------------------------------
@@ -131,7 +134,9 @@ function Report({ productName, faqs, reportList, authors, staticWords }: props) 
               <>
                 <div className="bg-gray-4 stn-pad-x py-4 leading-14">
                   <h2 className="stn-h2 font-normal! text-purple-2">
-                    {productName} Reports
+                    {/* Localized "Reports" (2026-06-11); undefined on EN →
+                        English literal so the band reads "{name} Reports". */}
+                    {productName} {staticWords?.reports || "Reports"}
                   </h2>
                 </div>
                 {/* Report List */}
@@ -189,13 +194,18 @@ function Report({ productName, faqs, reportList, authors, staticWords }: props) 
                           >
                             {" "}
                             <Icon name="downloadDocument" className="hidden" />{" "}
-                            <span>Request Free Sample</span>
+                            {/* Localized (2026-06-11); EN → English literal. */}
+                            <span>
+                              {staticWords?.request_free_sample ||
+                                "Request Free Sample"}
+                            </span>
                           </Link>
                           <Link
                             href={`/cost-analysis/${report.url}`}
                             className="text-center mob-sm:text-xs py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent"
                           >
-                            View More
+                            {/* Localized (2026-06-11); EN → English literal. */}
+                            {staticWords?.view_more || "View More"}
                           </Link>
                         </div>
                       </div>
@@ -229,36 +239,34 @@ function Report({ productName, faqs, reportList, authors, staticWords }: props) 
             <div className="bg-gray-1">
               <div className="stn-pad-x space-y-6 py-6 xl:py-10">
                 {/* <h3 className="stn-h3 text-purple-1">Need more help?</h3> */}
-                <p className="stn-h3 text-purple-1 font-heading">Need more help?</p>
+                {/* Localized "Need more help?" heading + the 5 bullets below
+                    (2026-06-11). undefined on EN → English literals
+                    (byte-identical). */}
+                <p className="stn-h3 text-purple-1 font-heading">
+                  {staticWords?.need_more_help || "Need more help?"}
+                </p>
                 <div className="flex flex-col lg:flex-row gap-4">
                   <div className="left-area lg:w-1/2 w-full order-2 lg:order-1">
                     <ul className="list-disc pl-6 py-4 text-black-2 flex flex-col justify-between gap-4 h-full">
                       <li>
-                        Get plant-level economics customised to your capacity,
-                        technology route, location shortlist, financing
-                        assumptions, and expansion plans.
+                        {staticWords?.plant_level_economics ||
+                          "Get plant-level economics customised to your capacity, technology route, location shortlist, financing assumptions, and expansion plans."}
                       </li>
                       <li>
-                        We offer interactive Excel cost models and dashboards so
-                        you can test scenarios on feedstock, utilities, prices,
-                        and margins in seconds.
+                        {staticWords?.interactive_excel_models ||
+                          "We offer interactive Excel cost models and dashboards so you can test scenarios on feedstock, utilities, prices, and margins in seconds."}
                       </li>
                       <li>
-                        Work directly with expert Procurement Resource analysts
-                        for insights on recent market trends, technology shifts,
-                        best practices, key risks, pricing, margins, ROI, and
-                        relevant standards and regulations.
+                        {staticWords?.analyst_insights ||
+                          "Work directly with expert Procurement Resource analysts for insights on recent market trends, technology shifts, best practices, key risks, pricing, margins, ROI, and relevant standards and regulations."}
                       </li>
                       <li>
-                        Strengthen your competitive position by using these
-                        insights to optimise operations, sharpen sourcing
-                        strategies, and maximise profitability.
+                        {staticWords?.strengthen_competitive_position ||
+                          "Strengthen your competitive position by using these insights to optimise operations, sharpen sourcing strategies, and maximise profitability."}
                       </li>
                       <li>
-                        For further assistance, share your requirements with our
-                        analysts using the options below, and we will quickly
-                        come back with tailored solutions and recommended next
-                        steps.
+                        {staticWords?.further_assistance ||
+                          "For further assistance, share your requirements with our analysts using the options below, and we will quickly come back with tailored solutions and recommended next steps."}
                       </li>
                     </ul>
                   </div>
@@ -279,7 +287,8 @@ function Report({ productName, faqs, reportList, authors, staticWords }: props) 
                       <Icon name="disc" className="" />
                       {/* <span className="h-15 w-15 rounded-full bg-blue-4"></span> */}
                     </div>
-                    <p>Still Need Help?</p>
+                    {/* Localized (2026-06-11); EN → English literal. */}
+                    <p>{staticWords?.still_need_help || "Still Need Help?"}</p>
                   </div>
                   <div className="flex flex-col md:flex-row gap-3 md:gap-6 md:items-center self-center tab-lg:pb-5 md:mr-8 mob-sm:text-sm">
                     <span className="flex gap-2 bg-indigo-9 p-3 rounded-lg items-center">

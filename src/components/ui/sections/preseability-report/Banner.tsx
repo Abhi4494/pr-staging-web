@@ -150,7 +150,12 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                 // Localized-aware (2026-06-10): lang-prefixed href on the
                 // localized tree, EN pattern otherwise. See `ctaHref` above.
                 href={ctaHref}
-                label="Get Production Cost Insights"
+                // Localized CTA label (2026-06-11); undefined on EN → English.
+                label={
+                  staticWords?.get_production_cost_insights ||
+                  "Get Production Cost Insights"
+                }
+                caption={staticWords?.trusted_by_clients || "Trusted by 200+ Clients"}
                 icon={<BarChart3 size={18} strokeWidth={2.25} />}
               />
             </div>
@@ -198,7 +203,11 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
               <BannerCta
                 // Localized-aware (2026-06-10): see `ctaHref` above.
                 href={ctaHref}
-                label="Get Production Cost Insights"
+                // Localized CTA label (2026-06-11); undefined on EN → English.
+                label={
+                  staticWords?.get_production_cost_insights ||
+                  "Get Production Cost Insights"
+                }
                 icon={<BarChart3 size={18} strokeWidth={2.25} />}
               />
             </div>
