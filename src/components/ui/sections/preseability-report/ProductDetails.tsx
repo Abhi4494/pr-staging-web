@@ -48,7 +48,7 @@ function ProductDetails({ productName, reportDetails, staticWords }: props) {
   return (
     <>
       {!!reportDetails && (
-        <section className="product-detail-section pt-5 scroll-m-[140px] bg-gray-1 pb-8 pcr-key-insights-table">
+        <section className="product-detail-section pt-5 scroll-m-[140px] bg-gray-1 pcr-key-insights-table">
           <div className="bg-gray-1 stn-pad-x py-6">
             <h2 className="text-center stn-h2 text-purple-3 mb-6">
               {/* Localized (2026-06-11); EN → English literal. */}
