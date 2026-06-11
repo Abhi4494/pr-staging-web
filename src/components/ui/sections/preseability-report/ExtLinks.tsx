@@ -6,11 +6,12 @@ import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import React from "react";
 import { usePathname } from "next/navigation";
 import EnhancedTextLink from "../../common/EnhancedTextLink";
-// Localized PCR-product chrome (2026-06-10). Only the "Request Sample" label
-// has a matching `static_words` key on this nav strip; the other buttons
-// (Methodology, Inquiry Before Buying, etc.) have no translation key so stay
-// English. Threaded from PCRPageContainer ONLY on the localized tree — EN
-// callers pass nothing → English literal (byte-identical).
+// Localized PCR-product chrome (2026-06-10; second static-words batch
+// 2026-06-11). Every button on this nav strip now has a matching `static_words`
+// key — Request Sample, Methodology, Inquiry Before Buying, Request
+// Customization, How to Order Report — carried as `swKey` on each entry and
+// resolved in the render below. Threaded from PCRPageContainer ONLY on the
+// localized tree — EN callers pass nothing → English literal (byte-identical).
 import type { PCRStaticWords } from "@/lib/pcr/lang";
 
 type Props = {
@@ -34,6 +35,10 @@ const links = [
   {
     idx: 1,
     label: "Request Sample",
+    // `static_words` key for the localized label (2026-06-11). idx 0 is
+    // special-cased in the render (uses staticWords?.request_sample directly),
+    // so this field is carried for parity but read only by the other buttons.
+    swKey: "request_sample",
     popUpName: "",
     href: "/",
     type: "link",
@@ -53,6 +58,7 @@ const links = [
   {
     idx: 2,
     label: "Methodology",
+    swKey: "methodology",
     popUpName: "",
     href: "/methodology/production-cost-report",
     // SEO team request (2026-06-02): the Methodology button had its link
@@ -68,6 +74,7 @@ const links = [
   {
     idx: 3,
     label: "Inquiry Before Buying",
+    swKey: "inquiry_before_buying",
     popUpName: "inquiry-before-buying",
     // href: "/",
     type: "button",
@@ -77,6 +84,7 @@ const links = [
   {
     idx: 4,
     label: "Request Customization",
+    swKey: "request_customization",
     popUpName: "request-customisation",
     // href: "/",
     type: "button",
@@ -86,6 +94,7 @@ const links = [
   {
     idx: 5,
     label: "How to Order Report",
+    swKey: "how_to_order_report",
     popUpName: "",
     // href: "/",
     type: "button",
@@ -169,7 +178,15 @@ function ExtLinks({
                 <div key={idx} ref={linkRefs.current[idx]}  className="flex-[1_1_max-content]">
                   <ButtonItem
                     type={link.type}
-                    label={link.label}
+                    // Localized label (2026-06-11): swap to the API
+                    // `static_words` value for this button's key when present
+                    // (Methodology / Inquiry Before Buying / Request
+                    // Customization / How to Order Report). undefined on EN →
+                    // English literal (byte-identical).
+                    label={
+                      staticWords?.[link.swKey as keyof PCRStaticWords] ||
+                      link.label
+                    }
                     // SEO team request (2026-06-02): pass the declared href
                     // through for link-type items (e.g. Methodology) so
                     // <ButtonItem> renders a real <Link>; popup/scroll buttons

@@ -2,6 +2,11 @@
 import { ProductDetailsData } from "@/types";
 import Image from "next/image";
 import React from "react";
+// Localized PCR-product chrome (2026-06-11). Only the "Product Details" heading
+// has a matching `static_words` key here; the dangerouslySetInnerHTML body is
+// already translated server-side. Threaded from the localized page.tsx ONLY —
+// the EN page passes nothing → undefined → English literal (byte-identical).
+import type { PCRStaticWords } from "@/lib/pcr/lang";
 
 // interface ProductDetailsProps {
 //   data: ProductDetailsData;
@@ -10,9 +15,11 @@ import React from "react";
 type props = {
   productName: string;
   reportDetails?: string | TrustedHTML;
+  // undefined on EN → "Product Details" English literal below.
+  staticWords?: PCRStaticWords;
 };
 
-function ProductDetails({ productName, reportDetails }: props) {
+function ProductDetails({ productName, reportDetails, staticWords }: props) {
   const data: ProductDetailsData = {
     productName: productName,
     scope: {
@@ -44,7 +51,8 @@ function ProductDetails({ productName, reportDetails }: props) {
         <section className="product-detail-section pt-5 scroll-m-[140px] bg-gray-1 pb-8 pcr-key-insights-table">
           <div className="bg-gray-1 stn-pad-x py-6">
             <h2 className="text-center stn-h2 text-purple-3 mb-6">
-              Product Details
+              {/* Localized (2026-06-11); EN → English literal. */}
+              {staticWords?.product_details || "Product Details"}
             </h2>
             <div className="key-in-image-area relative">
               <Image

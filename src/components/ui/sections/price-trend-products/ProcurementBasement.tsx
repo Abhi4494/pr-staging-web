@@ -12,16 +12,24 @@ import DashboardInclusion from "./DashboardInclusion";
 const ProcurementBasement = () => {
   const { url, staticWords } = usePriceTrendProduct();
 
-  const { procurementDatabaseDescription, procurementResourceDatabase, login, subscribe_button } = staticWords || {};
+  const {
+    procurementDatabaseDescription,
+    procurementResourceDatabase,
+    login,
+    subscribe_button,
+  } = staticWords || {};
 
-  const heading = procurementResourceDatabase || "Procurement Resource Database";
-  const description = procurementDatabaseDescription || `Turn price intelligence into action with the Procurement
-                Resource Database. Log in or subscribe to unlock live price
-                trends, historical charts, supplier databases, cost curves, and
-                analyst-backed insights across chemicals, agriculture, energy,
-                packaging, and more. Use these tools to benchmark your
-                contracts, plan budgets with confidence, and stay ahead of
-                market moves on every product you buy.`;
+  const heading =
+    procurementResourceDatabase || "Procurement Resource Database";
+  const description =
+    procurementDatabaseDescription ||
+    `Turn price intelligence into action with the Procurement
+      Resource Database. Log in or subscribe to unlock live price
+      trends, historical charts, supplier databases, cost curves, and
+      analyst-backed insights across chemicals, agriculture, energy,
+      packaging, and more. Use these tools to benchmark your
+      contracts, plan budgets with confidence, and stay ahead of
+      market moves on every product you buy.`;
   const loginText = login || "Login";
   const subscribeText = subscribe_button || "Subscribe";
   // new-bg-for-proc-base
@@ -46,7 +54,8 @@ const ProcurementBasement = () => {
 
             <div className="w-full lg:w-1/2 mt-6 lg:mt-0 p-5 lg:p-8 text-justify">
               <p className="text-black-1 leading-[1.8] mb-6">
-                {description || `Turn price intelligence into action with the Procurement
+                {description ||
+                  `Turn price intelligence into action with the Procurement
                 Resource Database. Log in or subscribe to unlock live price
                 trends, historical charts, supplier databases, cost curves, and
                 analyst-backed insights across chemicals, agriculture, energy,
@@ -322,9 +331,7 @@ export const ReportsCounterPrice = () => {
                     <span>+</span>
                   </span>
                 </div>
-                <p className="text-black-2 text-lg md:text-2xl">
-                  {label}
-                </p>
+                <p className="text-black-2 text-lg md:text-2xl">{label}</p>
               </div>
             ))}
           </div>

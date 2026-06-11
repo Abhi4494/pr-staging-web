@@ -70,6 +70,10 @@ export type PriceTrendsStaticKey =
   | "procurement_cost_optimization_insights"
   | "global_coverage_regional_insights"
   | "regional_market_intelligence_access"
+  | "commodity_market_intelligence"
+  | "price_forecasts_market_outlooks"
+  | "cost_procurement_optimization"
+  | "global_regional_market_insights"
   // ── ProcurementBasement / DashboardInclusion section ────────────────────
   | "procurementResourceDatabase"
   | "procurementDatabaseDescription"

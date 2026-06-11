@@ -13,8 +13,9 @@ import type { LatestDevelopmentItem } from "../../common/LatestDevelopmentsView"
 // Localized PCR-product chrome (2026-06-10). API `static_words` map, threaded
 // from the localized page.tsx ONLY. Drives the PCRPricingCard labels + the
 // "Latest Developments" card labels below. undefined on EN → English literals
-// (byte-identical). The "Product Overview" heading + "Production Cost Report"
-// caption have no matching key, so they stay English.
+// (byte-identical). The "Product Overview" heading now localizes too (2026-06-11
+// — `product_overview` key added); the "Production Cost Report" caption still has
+// no matching key, so it stays English.
 import type { PCRStaticWords } from "@/lib/pcr/lang";
 // import { CreditCard, DollarSign } from "lucide-react";
 
@@ -134,7 +135,9 @@ function ProductOverview({
               <div className="space-y-4">
                 <div className="bg-gray-4 stn-pad-x py-4 leading-12">
                   <h2 className="stn-h2 font-normal! text-purple-2">
-                    Product Overview
+                    {/* Localized heading (2026-06-11); undefined on EN →
+                        "Product Overview" English literal (byte-identical). */}
+                    {staticWords?.product_overview || "Product Overview"}
                   </h2>
                 </div>
                 {/* <div className="stn-pad-x text-md text-black-1">

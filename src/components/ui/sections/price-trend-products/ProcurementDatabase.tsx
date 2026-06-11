@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useCallback } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -8,14 +8,21 @@ import type { Swiper as SwiperType } from "swiper";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
-// TruncatableText + ReadMorePill — extracted to common/TruncatableText.tsx so
-// the same truncation-tooltip + Read-more discoverability affordances can be
-// reused by Sections.tsx → WhyDatabaseSection. See that module for the full
-// behavior contract (portaled tooltip, pointer-type-aware hover/tap, etc.).
-import {
-  TruncatableText,
-  ReadMorePill,
-} from "@/components/ui/common/TruncatableText";
+// ─────────────────────────────────────────────────────────────────────────
+// DISABLED FEATURE — Read-more pill / truncation-tooltip (rolled back).
+// The whole TruncatableText + ReadMorePill subsystem on this section is
+// intentionally parked: the JSX usages, per-slide truncation state, the
+// autoplay-pause-on-tooltip handler, and these imports are all commented out
+// together (kept, not deleted, so the affordance can be restored as one unit).
+// Pre-pill tooltip-only snapshot lives at dummy/old-code/2026-05-25/. The same
+// component still lives in common/TruncatableText.tsx and is used elsewhere
+// (Sections.tsx → WhyDatabaseSection) — see that module for the behavior
+// contract (portaled tooltip, pointer-type-aware hover/tap, etc.).
+// ─────────────────────────────────────────────────────────────────────────
+// import {
+//   TruncatableText,
+//   ReadMorePill,
+// } from "@/components/ui/common/TruncatableText";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 
 const SLIDE_IMAGES = [
@@ -36,13 +43,16 @@ const SLIDE_IMAGES = [
 type SlideItem = { id: number; image: string; title: string; content: string };
 type SlideCardProps = {
   item: SlideItem;
-  onTooltipOpenChange: (open: boolean) => void;
+  onTooltipOpenChange?: (open: boolean) => void;
 };
 
-const SlideCard: React.FC<SlideCardProps> = ({ item, onTooltipOpenChange }) => {
-  const [titleTruncated, setTitleTruncated] = useState(false);
-  const [contentTruncated, setContentTruncated] = useState(false);
-  const showPill = titleTruncated || contentTruncated;
+const SlideCard: React.FC<SlideCardProps> = ({ item }) => {
+  // Parked with the Read-more pill rollback (see file header). When the pill
+  // returns, restore this per-slide truncation state, re-destructure
+  // `onTooltipOpenChange` above, and uncomment the TruncatableText/pill JSX.
+  // const [titleTruncated, setTitleTruncated] = useState(false);
+  // const [contentTruncated, setContentTruncated] = useState(false);
+  // const showPill = titleTruncated || contentTruncated;
 
   return (
     <div className="overflow-hidden relative  p-2 h-full">
@@ -53,35 +63,37 @@ const SlideCard: React.FC<SlideCardProps> = ({ item, onTooltipOpenChange }) => {
           layout="fill"
           className="rounded-md object-cover"
         />
+      </div>
 
-        <div className="absolute left-0 bottom-0 w-[70%] md:w-[75%] bg-white rounded-tr-2xl pr-6 py-2">
-          {/* Original (kept for reference — replaced by TruncatableText below): */}
-          {/* <h3 className="text-purple-1 md:text-3xl text-lg  font-medium line-clamp-1">
-            {item.title}
-          </h3> */}
-          <TruncatableText
+      {/* <div className="absolute left-0 bottom-0 w-[70%] md:w-[75%] bg-white rounded-tr-2xl pr-6 py-2"> */}
+      <div className="bg-white py-2">
+        {/* Original (kept for reference — replaced by TruncatableText below): */}
+        {/* <h3 className="text-purple-1 md:text-3xl text-lg  font-medium line-clamp-1"> */}
+        <h3 className="text-purple-1 md:text-3xl text-lg  font-medium">
+          {item.title}
+        </h3>
+        {/* <TruncatableText
             as="h3"
             text={item.title}
             lineClamp={1}
             className="text-purple-1 md:text-3xl text-lg  font-medium"
             onOpenChange={onTooltipOpenChange}
             onTruncatedChange={setTitleTruncated}
-          />
-        </div>
+          /> */}
       </div>
-
       {/* Original (kept for reference — replaced by TruncatableText below): */}
-      {/* <p className="text-base text-black-1 text-justify leading-relaxed line-clamp-4">
+      {/* <p className="text-base text-black-1 text-justify leading-relaxed line-clamp-4"> */}
+      <p className="text-base text-black-1 text-justify leading-relaxed">
         {item.content}
-      </p> */}
-      <TruncatableText
+      </p>
+      {/* <TruncatableText
         as="p"
         text={item.content}
         lineClamp={4}
         className="text-base text-black-1 text-justify leading-relaxed"
         onOpenChange={onTooltipOpenChange}
         onTruncatedChange={setContentTruncated}
-      />
+      /> */}
 
       {/* Pill slot — ALWAYS rendered (with min-h reserving the pill's height)
           so the slide's outer dimensions never change between SSR and
@@ -91,7 +103,7 @@ const SlideCard: React.FC<SlideCardProps> = ({ item, onTooltipOpenChange }) => {
           (and the pagination beneath it) down — the layout shift the user
           reported. The pill itself is still conditional inside the slot, so
           cards with short copy don't render an unused button. */}
-      <div className="mt-3 flex justify-end min-h-[30px]">
+      {/* <div className="mt-3 flex justify-end min-h-[30px]">
         {showPill && (
           <ReadMorePill
             title={item.title}
@@ -99,7 +111,7 @@ const SlideCard: React.FC<SlideCardProps> = ({ item, onTooltipOpenChange }) => {
             onOpenChange={onTooltipOpenChange}
           />
         )}
-      </div>
+      </div> */}
     </div>
   );
 };
@@ -114,26 +126,46 @@ const ProcurementDatabase = () => {
     {
       id: 1,
       image: SLIDE_IMAGES[0],
-      title: staticWords?.extensive_commodity_price_database || "Extensive Commodity Price Database",
-      content: staticWords?.track_prices_market_movements || "Track prices, market movements, supply-demand dynamics, and industry developments across hundreds of commodities through a centralized intelligence platform built for informed procurement decisions.",
+      // title: staticWords?.extensive_commodity_price_database || "Extensive Commodity Price Database",
+      title:
+        staticWords?.commodity_market_intelligence ||
+        "Commodity Market Intelligence",
+      content:
+        staticWords?.track_prices_market_movements ||
+        "Track prices, market movements, supply-demand dynamics, and industry developments across hundreds of commodities through a centralized intelligence platform built for informed procurement decisions.",
     },
     {
       id: 2,
       image: SLIDE_IMAGES[1],
-      title: staticWords?.reliable_price_forecasting || "Reliable Price Forecasting & Market Outlooks",
-      content: staticWords?.market_fluctuations_and_forecasts || "Understand market fluctuations using analyst-backed forecasts, historical pricing patterns, and evolving industry trends to strengthen sourcing strategies and budget planning.",
+      // title: staticWords?.reliable_price_forecasting || "Reliable Price Forecasting & Market Outlooks",
+      title:
+        staticWords?.price_forecasts_market_outlooks ||
+        "Price Forecasts & Market Outlooks",
+      content:
+        staticWords?.market_fluctuations_and_forecasts ||
+        "Understand market fluctuations using analyst-backed forecasts, historical pricing patterns, and evolving industry trends to strengthen sourcing strategies and budget planning.",
     },
     {
       id: 3,
       image: SLIDE_IMAGES[2],
-      title: staticWords?.data_driven_cost_procurement_optimization || "Data Driven Cost & Procurement Optimization",
-      content: staticWords?.procurement_cost_optimization_insights || "Leverage cost models, pricing benchmarks, and procurement insights to evaluate purchasing opportunities, improve negotiations, and enhance operational efficiency.",
+      // title: staticWords?.data_driven_cost_procurement_optimization || "Data Driven Cost & Procurement Optimization",
+      title:
+        staticWords?.cost_procurement_optimization ||
+        "Cost & Procurement Optimization",
+      content:
+        staticWords?.procurement_cost_optimization_insights ||
+        "Leverage cost models, pricing benchmarks, and procurement insights to evaluate purchasing opportunities, improve negotiations, and enhance operational efficiency.",
     },
     {
       id: 4,
       image: SLIDE_IMAGES[3],
-      title: staticWords?.global_coverage_regional_insights || "Global Coverage with region-specific Market Insights",
-      content: staticWords?.regional_market_intelligence_access || "Access region-specific price trends, trade activities, capacity changes, and supply chain developments influencing commodity markets worldwide.",
+      // title: staticWords?.global_coverage_regional_insights || "Global Coverage with region-specific Market Insights",
+      title:
+        staticWords?.global_regional_market_insights ||
+        "Global & Regional Market Insights",
+      content:
+        staticWords?.regional_market_intelligence_access ||
+        "Access region-specific price trends, trade activities, capacity changes, and supply chain developments influencing commodity markets worldwide.",
     },
   ];
 
@@ -141,19 +173,22 @@ const ProcurementDatabase = () => {
   // card's tooltip is showing (especially relevant on mobile, where
   // pauseOnMouseEnter doesn't fire).
   const swiperRef = useRef<SwiperType | null>(null);
-  const openCountRef = useRef(0);
+  // Parked with the Read-more pill rollback (see file header): this counter +
+  // handler paused autoplay while any card's tooltip was open. Restore together
+  // with the pill JSX; `useCallback` was also dropped from the React import.
+  // const openCountRef = useRef(0);
 
-  const handleTooltipOpenChange = useCallback((open: boolean) => {
-    openCountRef.current += open ? 1 : -1;
-    if (openCountRef.current < 0) openCountRef.current = 0;
-    const autoplay = swiperRef.current?.autoplay;
-    if (!autoplay) return;
-    if (openCountRef.current > 0) {
-      autoplay.stop();
-    } else {
-      autoplay.start();
-    }
-  }, []);
+  // const handleTooltipOpenChange = useCallback((open: boolean) => {
+  //   openCountRef.current += open ? 1 : -1;
+  //   if (openCountRef.current < 0) openCountRef.current = 0;
+  //   const autoplay = swiperRef.current?.autoplay;
+  //   if (!autoplay) return;
+  //   if (openCountRef.current > 0) {
+  //     autoplay.stop();
+  //   } else {
+  //     autoplay.start();
+  //   }
+  // }, []);
 
   return (
     <section className="stn-pad-x md:py-14 xl:pr-0! py-8">
@@ -208,7 +243,7 @@ const ProcurementDatabase = () => {
           <SwiperSlide key={item.id}>
             <SlideCard
               item={item}
-              onTooltipOpenChange={handleTooltipOpenChange}
+              // onTooltipOpenChange={handleTooltipOpenChange}
             />
           </SwiperSlide>
         ))}
@@ -226,7 +261,7 @@ const ProcurementDatabase = () => {
             breakpoint, and the reserved height matches the actual pagination
             height — no shift on hydration, no breakpoint-driven resize.
             Originals preserved in the inline comments next to each line. */}
-        <div className="flex justify-center items-center gap-4 mt-6 min-h-[40px]">
+        <div className="flex justify-start items-center gap-4 mt-6 min-h-[40px]">
           <button
             ref={prevRef}
             // prev: "flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 p-2 transition"
