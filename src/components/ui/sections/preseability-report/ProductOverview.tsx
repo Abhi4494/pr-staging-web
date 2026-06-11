@@ -10,6 +10,12 @@ import { PCRPricingPlan } from "@/interfaces";
 // Empty/error → the card self-hides.
 import LatestDevelopmentsRD from "../../common/LatestDevelopmentsRD";
 import type { LatestDevelopmentItem } from "../../common/LatestDevelopmentsView";
+// Localized PCR-product chrome (2026-06-10). API `static_words` map, threaded
+// from the localized page.tsx ONLY. Drives the PCRPricingCard labels + the
+// "Latest Developments" card labels below. undefined on EN → English literals
+// (byte-identical). The "Product Overview" heading + "Production Cost Report"
+// caption have no matching key, so they stay English.
+import type { PCRStaticWords } from "@/lib/pcr/lang";
 // import { CreditCard, DollarSign } from "lucide-react";
 
 type props = {
@@ -22,6 +28,9 @@ type props = {
   // limit 4), threaded from page.tsx. [] / undefined → the card's empty-state
   // gate hides it (no shell, no CLS).
   latestNews?: LatestDevelopmentItem[];
+  // Localized chrome (2026-06-10). undefined on EN → all children fall back to
+  // English literals.
+  staticWords?: PCRStaticWords;
 };
 
 // type Plan = {
@@ -76,6 +85,7 @@ function ProductOverview({
   pricingDetails,
   altText = "Graphs and statistics sheets on table",
   latestNews,
+  staticWords,
 }: props) {
   function OverView() {
     return (
@@ -186,6 +196,12 @@ function ProductOverview({
                     items={latestNews}
                     productId={productId}
                     productName={productName}
+                    // Localized labels (2026-06-10); undefined → English.
+                    latestDevelopmentsLabel={staticWords?.latest_developments}
+                    readMoreLabel={staticWords?.read_more}
+                    newsUpdatesLabel={
+                      staticWords?.news_regulation_operational_updates
+                    }
                   />
                 </div>
               )}
@@ -193,6 +209,7 @@ function ProductOverview({
                 productId={productId}
                 pricingDetails={pricingDetails}
                 displayPayementMethods={true}
+                staticWords={staticWords}
               />
             </div>
           </div>

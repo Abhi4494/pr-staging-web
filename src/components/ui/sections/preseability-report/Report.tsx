@@ -11,6 +11,12 @@ import Link from "next/link";
 // null/empty authors, so products without qualifying authors render nothing.
 import AuthorsSection from "../../common/AuthorsSection";
 import type { Author } from "@/lib/author/api";
+// Localized PCR-product chrome (2026-06-10). Only the AuthorsSection labels
+// ("Written By" / "Read Full Bio" / "Trusted by clients") have matching
+// `static_words` keys here; the report-list copy, "Need more help?", and the
+// contact block have no keys so stay English. Threaded from the localized
+// page.tsx ONLY — EN callers pass nothing → English (byte-identical).
+import type { PCRStaticWords } from "@/lib/pcr/lang";
 
 // interface ReportProps {
 //     report: Report;
@@ -24,6 +30,9 @@ type props = {
   // threaded from page.tsx. Nullable so callers/failure paths compile; the
   // card self-hides when null/empty.
   authors?: Author[] | null;
+  // Localized chrome (2026-06-10). undefined on EN → AuthorsSection labels
+  // fall back to English literals.
+  staticWords?: PCRStaticWords;
 };
 
 // const report: Report[] = [
@@ -68,7 +77,7 @@ type props = {
 //   },
 // ];
 
-function Report({ productName, faqs, reportList, authors }: props) {
+function Report({ productName, faqs, reportList, authors, staticWords }: props) {
   const modifiedReportList =
     reportList?.map((report) => ({
       id: report.PCReportID,
@@ -211,6 +220,9 @@ function Report({ productName, faqs, reportList, authors }: props) {
                 className="stn-pad-x bg-white pb-6"
                 authors={authors}
                 showVerifiedBadge
+                // Localized "Read Full Bio" / "Trusted by clients" labels
+                // (2026-06-10); undefined on EN → English literals.
+                staticWords={staticWords}
               />
             )}
             {/* Additional Help and Contact Info */}

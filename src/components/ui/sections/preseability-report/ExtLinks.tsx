@@ -6,11 +6,18 @@ import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import React from "react";
 import { usePathname } from "next/navigation";
 import EnhancedTextLink from "../../common/EnhancedTextLink";
+// Localized PCR-product chrome (2026-06-10). Only the "Request Sample" label
+// has a matching `static_words` key on this nav strip; the other buttons
+// (Methodology, Inquiry Before Buying, etc.) have no translation key so stay
+// English. Threaded from PCRPageContainer ONLY on the localized tree — EN
+// callers pass nothing → English literal (byte-identical).
+import type { PCRStaticWords } from "@/lib/pcr/lang";
 
 type Props = {
   handleHowToOrderReport?: () => void;
   handlePopUpOpen?: (popUpName: string) => void;
   requestSampleLink?: string;
+  staticWords?: PCRStaticWords;
 };
 
 const links = [
@@ -93,6 +100,7 @@ function ExtLinks({
   handleHowToOrderReport,
   handlePopUpOpen,
   requestSampleLink = "#",
+  staticWords,
 }: Props) {
   const pathname = usePathname();
   const isOnRequestSample = pathname.endsWith("/request-sample");
@@ -129,9 +137,11 @@ function ExtLinks({
                 const linkHref = isOnRequestSample
                   ? backToProductLink
                   : requestSampleLink;
+                // "Request Sample" gets the localized label when present;
+                // "Back to Product Details" has no static_words key → English.
                 const linkLabel = isOnRequestSample
                   ? "Back to Product Details"
-                  : link.label;
+                  : staticWords?.request_sample || link.label;
                 const linkIcon = isOnRequestSample ? (
                   <ArrowLeft size={20} />
                 ) : (

@@ -17,6 +17,11 @@ import type { Author } from "@/lib/author/api";
 // guidance — chart icon is the canonical visual for that).
 import BannerCta from "../../common/BannerCta";
 import { BarChart3 } from "lucide-react";
+// Localized PCR-product chrome (2026-06-10). API `static_words` map, threaded
+// from PCRPageContainer ONLY on the localized tree. EN callers pass nothing →
+// the WrittenBySection labels below fall back to their English literals so the
+// EN banner is byte-identical.
+import type { PCRStaticWords } from "@/lib/pcr/lang";
 
 type props = {
   productName: string;
@@ -45,9 +50,26 @@ type props = {
   // renders beside the "Last Updated" line. Optional/nullable so failure
   // paths compile and the pill just self-hides (date line still shows).
   authors?: Author[] | null;
+  // Localized chrome (2026-06-10). API `static_words` map — only the
+  // WrittenBySection labels ("Last Updated" / "Written By") have matching keys
+  // on this banner; everything else (CTA label, "View All Reports", crumbs)
+  // has no translation key so stays English. undefined → English (EN unchanged).
+  staticWords?: PCRStaticWords;
+  // Absolute lang-prefixed request-sample href for the in-banner CTA (e.g.
+  // /es/production-cost-report-store/ammonia/request-sample). Optional — when
+  // omitted the CTA falls back to the EN `/production-cost-report-store/${slug}
+  // /request-sample` pattern below (EN callers byte-identical).
+  requestSampleHref?: string;
 };
 
-function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, slug = "", breadcrumb = "", authors = null }: props) {
+function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, slug = "", breadcrumb = "", authors = null, staticWords, requestSampleHref }: props) {
+  // Resolve the request-sample deep-link once: localized absolute href wins,
+  // else the original EN pattern, else "#" when there's no slug.
+  const ctaHref = requestSampleHref
+    ? requestSampleHref
+    : slug
+      ? `/production-cost-report-store/${slug}/request-sample`
+      : "#";
   return (
     <>
       <section className="preseability-report-banner-section mb-0 relative overflow-hidden">
@@ -109,6 +131,10 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                 authors={authors}
                 lastUpdated={lastUpdated}
                 className="pt-4 mt-auto"
+                // Localized labels (2026-06-10). Falsy → "Last Updated" /
+                // "Written By" English literals (EN banner byte-identical).
+                lastUpdatedLabel={staticWords?.last_updated}
+                writtenByLabel={staticWords?.written_by}
               />
 
               {/* Mobile-only CTA twin (2026-05-27). The desktop CTA
@@ -121,11 +147,9 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                   full banner width on wider tablet viewports. */}
               <BannerCta
                 className="lg:hidden w-full max-w-sm mt-4"
-                href={
-                  slug
-                    ? `/production-cost-report-store/${slug}/request-sample`
-                    : "#"
-                }
+                // Localized-aware (2026-06-10): lang-prefixed href on the
+                // localized tree, EN pattern otherwise. See `ctaHref` above.
+                href={ctaHref}
                 label="Get Production Cost Insights"
                 icon={<BarChart3 size={18} strokeWidth={2.25} />}
               />
@@ -172,11 +196,8 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                   falls back to "#" defensively when missing.
                   Label/icon picked for PCR (production-cost analysis). */}
               <BannerCta
-                href={
-                  slug
-                    ? `/production-cost-report-store/${slug}/request-sample`
-                    : "#"
-                }
+                // Localized-aware (2026-06-10): see `ctaHref` above.
+                href={ctaHref}
                 label="Get Production Cost Insights"
                 icon={<BarChart3 size={18} strokeWidth={2.25} />}
               />

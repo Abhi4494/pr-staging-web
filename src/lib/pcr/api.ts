@@ -28,11 +28,20 @@ export async function fetchIndustries() {
 export async function fetchPostProductsDetail(
   body?: Record<string, string | number | boolean>,
   params?: Record<string, string | number>,
+  // Localized PCR-product setup (2026-06-10 — lang-conversion wired live).
+  // Optional 3rd arg — when a non-EN code is passed, `withLanguageCode` merges
+  // `language_code` into the body; for EN / undefined the body is returned
+  // BYTE-IDENTICAL, so every existing EN caller
+  // (production-cost-report-store/[slug]) is a no-op. The localized API is live
+  // for products that have a translated payload (probe: slug "ammonia" returns
+  // ES content); products without one still return the EN shape with no
+  // language_versions / static_words, so both fields are defended below.
+  langCode?: PCRLangCode,
 ) {
   try {
     const response = await prLocalClientApi.post(
       `product/production-cost-report`,
-      { ...body },
+      withLanguageCode(body as ApiBody | undefined, langCode),
       {
         params: {
           ...params,
@@ -76,6 +85,16 @@ export async function fetchPostProductsDetail(
       // collapsed via the Array.isArray guard here + the component's
       // internal filtering, so downstream is never undefined.
       product_faqs: productFaqs,
+      // Localized PCR-product setup (2026-06-10). These two fields ship on
+      // `product/production-cost-report` ONLY for localized requests (non-EN
+      // `language_code` in the body) AND only for products with a translated
+      // payload — same contract as the MCR report-details + cost-analysis
+      // report-summary payloads. Absent on EN requests and on untranslated
+      // products, so both are defended below (→ null) and downstream is never
+      // undefined. `language_versions` feeds buildProductHreflangAlternates();
+      // `static_words` feeds asStaticWords() in the localized layout.
+      language_versions: languageVersions,
+      static_words: staticWords,
     } = data;
 
     return {
@@ -92,6 +111,17 @@ export async function fetchPostProductsDetail(
       reportList,
       pricingDetails,
       CreatedDate,
+      // Carried verbatim (defended) for the localized PCR-product route. EN /
+      // non-localized callers ignore these; they exist so the localized layout
+      // can build hreflang alternates + resolve static words without a second
+      // fetch. Defaults keep the shape stable for existing EN consumers.
+      languageVersions: Array.isArray(languageVersions)
+        ? languageVersions
+        : null,
+      staticWords:
+        typeof staticWords === "object" && staticWords !== null
+          ? staticWords
+          : null,
       // Forwarded verbatim (no re-parsing). Falsy/missing → "" so
       // <WrittenBySection> drops the line entirely (no shell, CLS-safe).
       lastUpdated: ModifiedDate || "",
