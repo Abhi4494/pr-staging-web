@@ -106,7 +106,15 @@ const PT_SLUG_SUFFIX = "-price-trends";
 function ensurePriceTrendsSlug(slug: string): string {
   // Mirror the route gate's matcher (`containsString` === String.includes) so
   // the suffix-presence test stays in lockstep with what the page validates.
-  return slug.includes(PT_SLUG_SUFFIX) ? slug : `${slug}${PT_SLUG_SUFFIX}`;
+  //
+  // Null-safety (2026-06-12): once the backend starts publishing translations,
+  // `language_versions[].url` could arrive null/undefined for a malformed entry.
+  // A bare `slug.includes(...)` would then throw inside generateMetadata and
+  // 500 the page, so we coalesce to "" first. Unreachable on prod today (the
+  // live API returns no language_versions for this route yet) — defensive only.
+  // ORIGINAL (pre-null-guard): `return slug.includes(PT_SLUG_SUFFIX) ? slug : \`${slug}${PT_SLUG_SUFFIX}\`;`
+  const safe = slug ?? "";
+  return safe.includes(PT_SLUG_SUFFIX) ? safe : `${safe}${PT_SLUG_SUFFIX}`;
 }
 
 // Single source of truth for PT-product URLs (canonical, hreflang, nav). EN
