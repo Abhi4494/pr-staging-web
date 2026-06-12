@@ -113,7 +113,10 @@ function ensurePriceTrendsSlug(slug: string): string {
   // 500 the page, so we coalesce to "" first. Unreachable on prod today (the
   // live API returns no language_versions for this route yet) — defensive only.
   // ORIGINAL (pre-null-guard): `return slug.includes(PT_SLUG_SUFFIX) ? slug : \`${slug}${PT_SLUG_SUFFIX}\`;`
-  const safe = slug ?? "";
+  // `||` (not `??`) to match the codebase-wide `value || "fallback"` idiom;
+  // identical behavior here since the only extra falsy a string can be is ""
+  // and "" || "" === "".
+  const safe = slug || "";
   return safe.includes(PT_SLUG_SUFFIX) ? safe : `${safe}${PT_SLUG_SUFFIX}`;
 }
 
