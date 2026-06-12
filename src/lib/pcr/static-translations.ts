@@ -113,4 +113,14 @@ export type PCRStaticKey =
   | "view_more"
   | "basic_report_from"
   | "still_need_help"
-  | "get_production_cost_insights";
+  | "get_production_cost_insights"
+  // 2026-06-12 — two more PCR-product static words wired live. Backend added
+  // these to `static_words` on `product/production-cost-report`:
+  //   • production_cost_report                       → "Production Cost Report"
+  //     (ProductOverview report-cover caption "{name} Production Cost Report")
+  //   • production_cost_processes_with_cost_analysis → "Production Cost Processes
+  //     with Cost Analysis" (Report-section descriptor line under the heading)
+  // EN / untranslated products render byte-identical via the inline
+  // `staticWords?.<key> || "<EN literal>"` fallback at each call site.
+  | "production_cost_report"
+  | "production_cost_processes_with_cost_analysis";

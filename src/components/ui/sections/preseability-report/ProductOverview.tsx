@@ -14,8 +14,8 @@ import type { LatestDevelopmentItem } from "../../common/LatestDevelopmentsView"
 // from the localized page.tsx ONLY. Drives the PCRPricingCard labels + the
 // "Latest Developments" card labels below. undefined on EN → English literals
 // (byte-identical). The "Product Overview" heading now localizes too (2026-06-11
-// — `product_overview` key added); the "Production Cost Report" caption still has
-// no matching key, so it stays English.
+// — `product_overview` key added); the "Production Cost Report" caption now
+// localizes too (2026-06-12 — `production_cost_report` key added).
 import type { PCRStaticWords } from "@/lib/pcr/lang";
 // import { CreditCard, DollarSign } from "lucide-react";
 
@@ -169,7 +169,9 @@ function ProductOverview({
                 <div className="space-y-4 pt-4 border border-gray-4 h-full flex flex-col">
                   <div className="text-md text-black-1">
                     <p className="pl-4 font-medium">
-                      {productName} Production Cost Report
+                      {/* Localized caption (2026-06-12); undefined on EN →
+                          "Production Cost Report" English literal. */}
+                      {productName} {staticWords?.production_cost_report || "Production Cost Report"}
                     </p>
                   </div>
                   <div className="text-black-2 flex-1">

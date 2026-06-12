@@ -142,7 +142,12 @@ function Report({ productName, faqs, reportList, authors, staticWords }: props) 
                 {/* Report List */}
                 <div className="stn-pad-x text-black-2 space-y-4">
                   <p className="text-black-1">
-                    {productName} Production Cost Processes with Cost Analysis
+                    {/* Localized descriptor (2026-06-12); undefined on EN →
+                        English literal so the line reads "{name} Production Cost
+                        Processes with Cost Analysis". */}
+                    {productName}{" "}
+                    {staticWords?.production_cost_processes_with_cost_analysis ||
+                      "Production Cost Processes with Cost Analysis"}
                   </p>
                   {modifiedReportList.map((report, id) => {
                 return (
