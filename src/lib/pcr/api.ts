@@ -239,6 +239,9 @@ export async function fetchPostProductReportSummary(
         BreadCrumb: breadcrumb,
         IsFollow,
         IsIndex,
+        language_versions: Array.isArray(languageVersions)
+          ? languageVersions
+          : null,
       },
     };
   } catch (err) {
