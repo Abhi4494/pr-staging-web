@@ -88,6 +88,27 @@ export function normalizeLangCode(urlSeg: string): PriceTrendsLangCode | null {
   return upper ? (upper as PriceTrendsLangCode) : null;
 }
 
+// The PT-product page route REQUIRES the "-price-trends" suffix on its slug —
+// every detail page gates on `containsString(slug, "-price-trends")` (see
+// resource-center/[slug]/page.tsx + the localized variant). The route param
+// therefore always carries the suffix. BUT the API's `language_versions[].url`
+// hands us the BARE product url (e.g. "coal", not "coal-price-trends"), so
+// hreflang alternates built from `version.url` were emitting truncated URLs
+// like /resource-center/coal — a 404 / wrong-page hreflang (bug found
+// 2026-06-12 on /resource-center/coal-price-trends).
+//
+// We normalize here, in the single PT URL builder, so the fix is contained to
+// price-trends and never touches the MCR / PCR / cost-analysis pathFor*
+// builders (separate functions). The append is IDEMPOTENT: callers that already
+// pass a route slug WITH the suffix (localized canonical + pageUrl) are
+// unaffected; only the suffix-less `version.url` path gets the suffix added.
+const PT_SLUG_SUFFIX = "-price-trends";
+function ensurePriceTrendsSlug(slug: string): string {
+  // Mirror the route gate's matcher (`containsString` === String.includes) so
+  // the suffix-presence test stays in lockstep with what the page validates.
+  return slug.includes(PT_SLUG_SUFFIX) ? slug : `${slug}${PT_SLUG_SUFFIX}`;
+}
+
 // Single source of truth for PT-product URLs (canonical, hreflang, nav). EN
 // stays un-prefixed at /resource-center/{slug}; every other language gets the
 // /{lang}/ prefix. `tab` is accepted for symmetry with the PCR/MCR builders
@@ -97,9 +118,17 @@ export function pathForPriceTrendProduct(
   lang: PriceTrendsLangCode = "EN",
   tab?: string,
 ): string {
+  // Guarantee the route's required "-price-trends" suffix regardless of whether
+  // the slug came from the route param (already suffixed) or `version.url`
+  // (bare). See ensurePriceTrendsSlug note above.
+  const safeSlug = ensurePriceTrendsSlug(slug);
   const tabPart = tab ? `/${tab}` : "";
-  if (lang === "EN") return `/resource-center/${slug}${tabPart}`;
-  return `/${lang.toLowerCase()}/resource-center/${slug}${tabPart}`;
+  // ORIGINAL (pre-2026-06-12 — used the raw, un-normalized slug; preserved per
+  // repo rule "never delete old code"):
+  //   if (lang === "EN") return `/resource-center/${slug}${tabPart}`;
+  //   return `/${lang.toLowerCase()}/resource-center/${slug}${tabPart}`;
+  if (lang === "EN") return `/resource-center/${safeSlug}${tabPart}`;
+  return `/${lang.toLowerCase()}/resource-center/${safeSlug}${tabPart}`;
 }
 
 export function buildHreflangAlternates(
