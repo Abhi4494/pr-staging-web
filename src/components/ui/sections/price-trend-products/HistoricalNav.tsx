@@ -174,10 +174,12 @@ const HistoricalNav = () => {
       prices for your key commodities, tailored to your workflows.
       Contact us now!`;
 
-      const formText1 = staticWords?.form_message || "Our Team will be happy to assist you";
-      const formText2 = staticWords?.form_message_subtitle || "We are just a text away";
+  const formText1 =
+    staticWords?.form_message || "Our Team will be happy to assist you";
+  const formText2 =
+    staticWords?.form_message_subtitle || "We are just a text away";
 
-      const needHelpText = staticWords?.still_need_help || "Still Need Help?";
+  const needHelpText = staticWords?.still_need_help || "Still Need Help?";
 
   return (
     <section className="w-full text-justify">
@@ -265,6 +267,15 @@ const HistoricalNav = () => {
             "Frequently Asked Questions"
           }
         />
+
+        {authors && authors.length > 0 && (
+          <AuthorsSection
+            className="stn-pad-x bg-white my-[25px]"
+            authors={authors}
+            showVerifiedBadge
+            staticWords={staticWords ?? undefined}
+          />
+        )}
 
         <div ref={sectionRefs[3]}>
           <div className="relative w-full">
@@ -387,15 +398,6 @@ const HistoricalNav = () => {
           </div>
         </div>
       </div>
-
-      {authors && authors.length > 0 && (
-        <AuthorsSection
-          className="stn-pad-x bg-white mt-[25px]"
-          authors={authors}
-          showVerifiedBadge
-          staticWords={staticWords ?? undefined}
-        />
-      )}
 
       {IsReportsDataEmpty && <RelatedReports ref={sectionRefs[5]} />}
     </section>
