@@ -45,6 +45,13 @@ import {
   fetchPriceTrendProductAuthors,
   hasPublicProfile,
 } from "@/lib/author/api";
+// Author Module JSON-LD (2026-06-17): same wiring as the EN resource-center
+// page — build standalone Person nodes for each filtered author so the Article
+// schema's `author` can reference them by `@id`. The author profile URL stays
+// the EN `/author/<slug>` (no lang prefix), so the Person resolves to one
+// consistent entity across EN + every localized page — matching the other
+// three localized RD layouts (reports / cost-analysis / production-cost-report-store).
+import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 
 type LocalizedParams = Promise<{ lang_code: string; slug: string }>;
 
@@ -272,6 +279,11 @@ const LocalizedPriceTrendProduct = async ({
       ).map((r) => r.key)
     : [];
 
+  // Author Module JSON-LD (2026-06-17): Person nodes + @id refs from the
+  // already-filtered authors. Empty array when null/empty → safe to map/spread.
+  const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
+  const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
+
   const articleSchema = generatePriceTrendArticleSchema({
     headline:
       seoData?.MetaTitle ||
@@ -280,6 +292,9 @@ const LocalizedPriceTrendProduct = async ({
     url: pageUrl,
     datePublished: data.CreatedDate || "",
     dateModified: data.ModifiedDate || "",
+    // Person `@id` refs → Article `author` becomes a reference array instead of
+    // the default Organization. Empty → Organization fallback in the generator.
+    authorRefs,
   });
 
   const datasetSchema = generatePriceTrendDatasetSchema({
@@ -306,6 +321,9 @@ const LocalizedPriceTrendProduct = async ({
             breadcrumbSchema,
             articleSchema,
             datasetSchema,
+            // Author Module (2026-06-17): Person nodes the Article's author
+            // @id refs resolve against. Empty → spread is a no-op.
+            ...authorPersonSchemas,
             ...(faqSchema ? [faqSchema] : []),
           ],
         }}
