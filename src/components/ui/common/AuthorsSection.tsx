@@ -71,12 +71,13 @@ interface AuthorsSectionProps {
 
   /**
    * Show the gold "verified" star badge on each author avatar (2026-06-04).
-   * Opt-IN, default `false`, so existing surfaces (MCR /reports/[slug], PCR
-   * report /cost-analysis/[slug]) stay byte-identical unless they pass it.
-   * Currently enabled only on the PCR product page (via Report.tsx) per the
-   * design spec. `isVerified` is a designer choice, not a data field — every
-   * author shown here has already passed `hasPublicProfile` (slug + LinkedIn),
-   * so the badge reads as a genuine "verified profile" signal.
+   * 2026-06-17 (user request): default flipped to `true` — the badge now shows
+   * on EVERY RD page (MCR report, PCR report, PCR product, PT) unless a caller
+   * explicitly opts out with `showVerifiedBadge={false}`. Previously opt-IN
+   * (default `false`), enabled only on PT + PCR product. `isVerified` is a
+   * designer choice, not a data field — every author shown here has already
+   * passed `hasPublicProfile` (slug + LinkedIn), so the badge reads as a
+   * genuine "verified profile" signal.
    */
   showVerifiedBadge?: boolean;
 
@@ -129,7 +130,15 @@ function mapAuthorToCardProps(author: Author) {
 const AuthorsSection = ({
   authors,
   className = "",
-  showVerifiedBadge = false,
+  // 2026-06-17 (user request): default flipped false → true so the gold
+  // verified star shows on EVERY RD page's author card by default, not just
+  // the two surfaces (PT, PCR product) that opted in explicitly. MCR report +
+  // PCR report now get it too without a call-site change. Every author shown
+  // here has already passed `hasPublicProfile` (slug + LinkedIn), so the badge
+  // is a genuine "verified profile" signal. Pass `showVerifiedBadge={false}`
+  // to opt a surface back out.
+  // OLD: showVerifiedBadge = false,
+  showVerifiedBadge = true,
   staticWords,
   aboutAuthorLabel,
 }: AuthorsSectionProps) => {

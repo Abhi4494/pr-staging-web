@@ -364,6 +364,11 @@ export default async function AuthorDetailPage({
           authorName={data.author_name}
           description={data.short_description}
           breadcrumb={data.BreadCrumb || data.author_name}
+          // Author headshot (2026-06-17, user request): shown in the banner
+          // only when the envelope carries a non-empty `profile_image`. Coerce
+          // null/empty → undefined so AuthorBanner's `!!image` gate skips the
+          // avatar entirely (no placeholder) for photo-less authors.
+          image={data.profile_image || undefined}
         />
 
         {/* Introduction — only renders when there's bio text. If both the
