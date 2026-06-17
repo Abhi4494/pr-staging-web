@@ -349,7 +349,7 @@ export default async function Layout({
             tabs at the layout level — staying consistent with that). */}
         {authors && authors.length > 0 && (
           <>
-            <AuthorsSection className="stn-pad-x bg-white mb-0" authors={authors} />
+            <AuthorsSection className="stn-pad-x bg-white mb-0 pb-0!" authors={authors} />
           </>
         )}
         <PricingDetails
