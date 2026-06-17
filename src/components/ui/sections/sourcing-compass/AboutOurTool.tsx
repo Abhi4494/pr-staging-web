@@ -61,8 +61,8 @@ function AboutOurTool() {
   });
 
   const sectionBGStyle = {
-    background: "linear-gradient(90deg, #F7F5FF 0%, #FFF 100%);"
-  }
+    background: "linear-gradient(90deg, #F7F5FF 0%, #FFF 100%)",
+  };
 
   const style = {
     borderRadius: "12.262px",
