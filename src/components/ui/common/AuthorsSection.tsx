@@ -79,6 +79,26 @@ interface AuthorsSectionProps {
    * so the badge reads as a genuine "verified profile" signal.
    */
   showVerifiedBadge?: boolean;
+
+  /**
+   * Override for the "About the Author" section H2 (2026-06-17, client
+   * request). The heading is rendered ABOVE the author card(s) on every RD
+   * page that mounts this component (MCR report, PCR report, PCR product, PT).
+   *
+   * No Figma was supplied for this, so the design follows the section's own
+   * conventions: the repo's `stn-h2` heading scale + the brand purple already
+   * used for the author NAME inside AuthorCard, left-aligned to the card/grid
+   * edge so it reads as that section's title on each page's bg (bg-gray-1 on
+   * MCR, bg-white on PCR/PT).
+   *
+   * Optional / falsy → falls back to a count-aware English default:
+   *   1 author  → "About the Author"
+   *   2+ authors → "About the Authors"
+   * Exposed as a prop (mirroring `readFullBioLabel` / `writtenByLabel`) so the
+   * localized RD routes can pass a translated string at the localization stage
+   * WITHOUT another component change. EN callers stay default until then.
+   */
+  aboutAuthorLabel?: string;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -111,11 +131,32 @@ const AuthorsSection = ({
   className = "",
   showVerifiedBadge = false,
   staticWords,
+  aboutAuthorLabel,
 }: AuthorsSectionProps) => {
   // Hard short-circuit. No skeleton, no shell, no min-height reservation —
   // SSR'd output has the section physically absent, so there's nothing to
   // shift in or out client-side. This is the safest CLS posture.
   if (!authors || authors.length === 0) return null;
+
+  // "About the Author(s)" section title (2026-06-17). Resolved AFTER the
+  // null/empty early-return above, so `authors` is guaranteed non-empty and
+  // the count check is safe. Prop override wins (localization); otherwise a
+  // count-aware English default. Shared by both the single- and multi-author
+  // render paths below so the wording stays in lock-step with the layout.
+  const aboutHeading =
+    aboutAuthorLabel ||
+    (authors.length === 1 ? "About the Author" : "About the Authors");
+
+  // Shared H2 element. `stn-h2` is the repo-wide section-heading scale (same
+  // one the FAQ / pricing / manufacturing section titles use); `text-purple-1`
+  // matches the author NAME colour inside AuthorCard so the heading reads as
+  // part of the same visual family. `font-normal!` mirrors the other section
+  // headings on these RD pages (they all override the scale's default weight).
+  // Kept as a plain <h2> (not wrapped) so each path can position it against
+  // its own card/grid container.
+  const headingEl = (
+    <h2 className="stn-h2 font-normal! text-purple-1 mb-6">{aboutHeading}</h2>
+  );
 
   // Single-author path keeps the EXACT layout the page had with the
   // hardcoded card — full width, no grid wrapper. Avoids visual regressions
@@ -128,6 +169,10 @@ const AuthorsSection = ({
         className={`${className} bg-gray-1 py-10`}
         aria-label="Author of this report"
       >
+        {/* "About the Author" title (2026-06-17). Constrained to the same
+            `max-w-6xl mx-auto` container AuthorCard uses internally so the
+            heading's left edge lines up with the card edge on every page. */}
+        <div className="max-w-6xl mx-auto">{headingEl}</div>
         <AuthorCard
           {...mapAuthorToCardProps(authors[0])}
           readFullBioLabel={staticWords?.read_full_bio}
@@ -144,23 +189,43 @@ const AuthorsSection = ({
   // tailwind.config.ts in HANDOVER §5. The `lg:` and beyond stay 2-col;
   // upgrade to 3-col only if backend starts returning 5+ authors regularly.
   return (
-    // Single <section> landmark wrapping N <article> cards — the correct
-    // outline: one "Authors" region containing self-contained author units.
+    // Single <section> landmark wrapping the heading + N <article> cards —
+    // the correct outline: one "Authors" region containing self-contained
+    // author units.
+    //
+    // 2026-06-17: the grid classes moved OFF this <section> and onto an inner
+    // <div> so the new "About the Authors" H2 can sit ABOVE the grid (a
+    // heading as a direct grid child would otherwise occupy a grid cell). The
+    // caller's `className` (page padding / bg / margin, e.g. "stn-pad-x
+    // bg-white my-[25px]") now lives on the section so it still wraps the
+    // whole region; the grid layout itself is byte-identical, just nested.
+    // OLD (preserved per repo rule "never delete old code"):
+    //   <section
+    //     className={`grid grid-cols-1 lg:grid-cols-2 gap-6 ${className || ""}`}
+    //     aria-label={`Authors of this report (${authors.length})`}
+    //   >
+    //     {authors.map(...)}
+    //   </section>
     <section
-      className={`grid grid-cols-1 lg:grid-cols-2 gap-6 ${className || ""}`}
+      className={className || ""}
       // aria-label gives screen readers a single labelled landmark instead
       // of N independent "section" landmarks — important when the count > 1.
       aria-label={`Authors of this report (${authors.length})`}
     >
-      {authors.map((author) => (
-        <AuthorCard
-          key={author.id}
-          {...mapAuthorToCardProps(author)}
-          readFullBioLabel={staticWords?.read_full_bio}
-          isVerified={showVerifiedBadge}
-          showTiltedDecor={false} // Multi-author layout uses a shared background, so hide the per-card decor.
-        />
-      ))}
+      {/* "About the Authors" title — full-width within the section padding so
+          it left-aligns with the grid below. */}
+      {headingEl}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {authors.map((author) => (
+          <AuthorCard
+            key={author.id}
+            {...mapAuthorToCardProps(author)}
+            readFullBioLabel={staticWords?.read_full_bio}
+            isVerified={showVerifiedBadge}
+            showTiltedDecor={false} // Multi-author layout uses a shared background, so hide the per-card decor.
+          />
+        ))}
+      </div>
     </section>
   );
 };
