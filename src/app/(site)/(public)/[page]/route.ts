@@ -1,6 +1,25 @@
 // import { fetchRedirectUrl } from "@/lib/common/api";
 import { NextResponse } from "next/server";
 
+// =========================================================================
+// Cache-Control headers (2026-06-17) — "always fresh" posture for sitemaps.
+// =========================================================================
+// Same rationale as /robots.txt (see that route's header note): this
+// handler previously sent NO cache directive, leaving the *.xml sitemap
+// responses to whatever default Cloudflare / IIS-ARR / the browser chose —
+// an unknown staleness window. When SEO updates the sitemap in the admin
+// panel, that surprise caching could delay the new sitemap reaching
+// crawlers (and `revalidatePath` never touched those upstream layers).
+//
+// `no-store` makes every layer re-fetch from the admin backend on each
+// crawl, so sitemap edits go live immediately. Sitemaps are crawler-only
+// XML — not on any user's render path → zero CrUX / Core Web Vitals impact.
+const SITEMAP_FRESH_HEADERS = {
+  "Content-Type": "application/xml",
+  "Cache-Control": "no-store, max-age=0, must-revalidate",
+  "CDN-Cache-Control": "no-store",
+};
+
 // This function will handle requests to dynamic `.xml` routes
 export async function GET(req: Request) {
   const temp = new URL(req.url);
@@ -22,9 +41,8 @@ export async function GET(req: Request) {
     const xmlText = await response.text();
 
     return new NextResponse(xmlText, {
-      headers: {
-        "Content-Type": "application/xml",
-      },
+      // "always fresh" — see SITEMAP_FRESH_HEADERS note at top of file.
+      headers: SITEMAP_FRESH_HEADERS,
     });
   } catch (err) {
     console.error("Error fetching sitemap:", err);
