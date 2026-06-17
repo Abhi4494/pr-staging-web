@@ -14,6 +14,7 @@
  */
 
 import React from "react";
+import Link from "next/link";
 import ImageComp from "./defaults/ImageComp";
 
 interface WrittenByStripProps {
@@ -52,6 +53,20 @@ interface WrittenByStripProps {
    * `writtenByLabel={staticWords?.written_by}` (e.g. "Escrito por").
    */
   writtenByLabel?: string;
+  /**
+   * Author-detail page URL (2026-06-17, client request). When supplied, the
+   * author NAME becomes a link to their `/author/<slug>` page — same target
+   * the AuthorsSection card's "Read Full Bio" CTA points at, so the banner
+   * byline and the bottom-of-page author card now agree.
+   *
+   * Optional / falsy → the name renders as plain text exactly as before, so
+   * every existing caller that doesn't pass it is byte-identical (and legacy
+   * authors with no slug stay un-linked rather than pointing at a broken
+   * `/author/` URL). The link is `prefetch={false}` because a banner byline
+   * is an incidental nav target, not a primary CTA — no need to warm the
+   * route on every report view.
+   */
+  profileUrl?: string;
 }
 
 /* Generic user icon used when no author image is supplied */
@@ -94,6 +109,9 @@ const WrittenByStrip = ({
   reverse = false,
   // Falsy → hardcoded English "Written By" below (EN callers byte-identical).
   writtenByLabel,
+  // Falsy → name renders as plain text (no link), byte-identical to the
+  // pre-2026-06-17 byline. Truthy → name links to the author detail page.
+  profileUrl,
 }: WrittenByStripProps) => {
   return (
     // OLD (preserved per repo rule "never delete old code"):
@@ -165,8 +183,32 @@ const WrittenByStrip = ({
               localized tree, else "Written By"). */}
           {writtenByLabel || "Written By"}
         </span>
+        {/* Author name. 2026-06-17 (client request): when a `profileUrl` is
+            supplied the name links to the author's `/author/<slug>` detail
+            page (same target as the AuthorsSection card CTA). The <span>
+            wrapper + its classes are kept untouched so the layout/typography
+            is byte-identical to the pre-link byline; only the inner text is
+            optionally wrapped in a <Link>. `hover:underline` /
+            `focus-visible:underline` give the affordance without changing
+            resting-state appearance (no CLS, no colour shift). When
+            `profileUrl` is falsy the bare name renders exactly as before.
+            OLD (preserved per repo rule "never delete old code"):
+              <span className="text-white font-semibold text-base leading-normal mt-1">
+                {name}
+              </span>
+        */}
         <span className="text-white font-semibold text-base leading-normal mt-1">
-          {name}
+          {profileUrl ? (
+            <Link
+              href={profileUrl}
+              prefetch={false}
+              className="hover:underline focus-visible:underline"
+            >
+              {name}
+            </Link>
+          ) : (
+            name
+          )}
         </span>
       </div>
     </div>

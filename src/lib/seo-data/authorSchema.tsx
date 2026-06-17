@@ -119,6 +119,56 @@ export function generateAuthorPersonSchema(author: Author, baseUrl: string) {
 }
 
 /**
+ * Build a `ProfilePage` JSON-LD node for one author's detail page
+ * (`/author/<slug>`). Added 2026-06-17 (client request).
+ *
+ * Why ProfilePage + a Person `mainEntity`:
+ *   schema.org models an author/profile page as a `ProfilePage` whose
+ *   `mainEntity` IS the person the page is about. This is the canonical
+ *   shape Google documents for author/creator pages and is a stronger
+ *   E-E-A-T signal than a bare Person node, because it tells crawlers the
+ *   page's PRIMARY subject (not just "a Person is mentioned here").
+ *
+ * Why `mainEntity` is the INLINE Person (not an `@id` reference):
+ *   Per the client-provided spec (2026-06-17) the full Person object nests
+ *   directly inside `mainEntity`, so the ProfilePage is self-contained — the
+ *   page no longer emits a separate sibling Person node in the @graph. The
+ *   Person still carries its own stable `<url>#person` `@id`, so other
+ *   payloads (e.g. the RD-page Report/Article `author` refs) that point at
+ *   that id keep resolving against the same logical entity.
+ *
+ *   (An earlier revision referenced the Person by `@id` and kept it as a
+ *   sibling node; switched to inline to match the spec exactly.)
+ *
+ * `@id` choice:
+ *   The ProfilePage `@id` is the bare author URL (no fragment) — it IS the
+ *   page. The Person it describes uses the `#person` fragment to stay a
+ *   distinct entity from the page. This mirrors the user-provided spec.
+ *
+ * @param author   Single author — MUST have passed `hasPublicProfile`
+ *                 (so `author_slug` is guaranteed for the URL/@id).
+ * @param baseUrl  Site root, e.g. `https://www.procurementresource.com`.
+ */
+export function generateAuthorProfilePageSchema(author: Author, baseUrl: string) {
+  // Same URL construction as generateAuthorPersonSchema so the page `@id`
+  // and the nested Person's URL/@id agree.
+  const authorUrl = `${baseUrl}/author/${author.author_slug}`;
+
+  return {
+    "@type": "ProfilePage",
+    // Bare URL `@id` — the page itself (distinct from the Person's `#person`).
+    "@id": authorUrl,
+    url: authorUrl,
+    name: author.author_name,
+    // Inline the FULL Person (name, jobTitle, image, sameAs, worksFor,
+    // description) as the page's primary subject. Reuses the single-author
+    // Person generator so the field set + null-guards stay identical to the
+    // standalone Person node we emit everywhere else — no divergent copy.
+    mainEntity: generateAuthorPersonSchema(author, baseUrl),
+  };
+}
+
+/**
  * Convenience wrapper: build Person nodes for an entire authors array.
  * Returns an empty array on null/empty input so callers can spread the
  * result into a JSON-LD `@graph` unconditionally.
