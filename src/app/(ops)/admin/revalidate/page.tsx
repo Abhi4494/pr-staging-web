@@ -38,6 +38,7 @@ import RevalidateAuthorsButton from "@/components/admin/RevalidateAuthorsButton"
 import RevalidateRobotsButton from "@/components/admin/RevalidateRobotsButton";
 import RevalidateHeadScriptButton from "@/components/admin/RevalidateHeadScriptButton";
 import RevalidatePathTool from "@/components/admin/RevalidatePathTool";
+import RevalidateRDGroupButton from "@/components/admin/RevalidateRDGroupButton";
 
 export const metadata: Metadata = {
   title: "Revalidate Caches — Admin",
@@ -159,6 +160,72 @@ export default async function RevalidateAdminPage() {
           </p>
 
           <RevalidatePathTool />
+        </section>
+
+        {/* ----------------------------------------------------------------
+            Section: RD Pages (whole template)  (revalidatePath + type:"page")
+            ----------------------------------------------------------------
+            Sits directly under the per-path tool because it uses the SAME
+            primitive (revalidatePath via /api/revalidate/path) — but in its
+            template-wide form: each button POSTs the dynamic-route literal
+            (e.g. "/reports/[slug]") with `type: "page"`, which busts EVERY
+            slug of that route in one call instead of one concrete URL.
+            Why a dedicated section (not just chips on the path tool):
+              The path tool's free-text box deliberately omits the `type`
+              field (typing "/reports/[slug]" there is a silent no-op). The
+              template-wide bust is a broader-blast action (re-gens up to
+              hundreds of pages on next visit), so it gets fixed, clearly
+              labeled buttons — no way to fat-finger the wrong template.
+            Routes covered: the 4 RD detail templates (reports,
+              cost-analysis, production-cost-report-store, resource-center),
+              all on `export const revalidate = 300`.
+            API: POST /api/revalidate/path  { path: "/<route>/[slug]", type: "page" }
+         ---------------------------------------------------------------- */}
+        <section className="bg-white rounded-lg shadow-sm p-8 border border-gray-200 mb-6">
+          <h2 className="font-heading text-2xl font-medium text-[#101828] mb-2">
+            RD Pages (whole template)
+          </h2>
+          <p className="text-base text-[#4A5565] leading-7 mb-4">
+            Bust <strong>every</strong> slug of an RD detail route in one
+            click — use after a SEO/editorial push that touched many pages of
+            the same type and you cannot wait the 5-minute (300s) TTL per
+            page. Each page re-renders from the backend on its next visit.
+            For a single stuck page, use the per-path tool above instead.
+          </p>
+
+          <div className="border-t border-gray-200 pt-4 mb-6">
+            <h3 className="font-heading text-base font-medium text-[#101828] mb-2">
+              Templates
+            </h3>
+            <ul className="list-disc pl-5 space-y-1 text-sm text-[#4A5565]">
+              <li>
+                <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+                  /reports/[slug]
+                </code>{" "}
+                — all MCR report detail pages
+              </li>
+              <li>
+                <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+                  /cost-analysis/[slug]
+                </code>{" "}
+                — all cost-analysis detail pages
+              </li>
+              <li>
+                <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+                  /production-cost-report-store/[slug]
+                </code>{" "}
+                — all PCR store detail pages
+              </li>
+              <li>
+                <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+                  /resource-center/[slug]
+                </code>{" "}
+                — all resource-center detail pages
+              </li>
+            </ul>
+          </div>
+
+          <RevalidateRDGroupButton />
         </section>
 
         {/* ----------------------------------------------------------------
