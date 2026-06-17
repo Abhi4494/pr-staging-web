@@ -13,7 +13,7 @@ function SourcingCompassBanner({
   return (
     <>
       <Banner
-        sectionClassName={`sourcing-compass-banner md:bg-[url('/sourcing-compass/banner.webp')] bg-cover bg-no-repeat text-white`}
+        sectionClassName={`mb-0 sourcing-compass-banner md:bg-[url('/sourcing-compass/banner.webp')] bg-cover bg-no-repeat text-white`}
         containerClassName={`lg:pb-[150px]`}
         h1text={h1Text || "Sourcing Compass"}
         paraText="Global trade is becoming increasingly complex, driven by constantly evolving tariff regimes, volatile freight markets and diverse tax structures. What may appear to be a cost-effective sourcing option at first glance often conceals hidden cost drivers that significantly impact true landed cost. As supply chains span multiple geographies and regulatory environments, gaining clear, end-to-end cost visibility has become essential for informed sourcing decisions."
