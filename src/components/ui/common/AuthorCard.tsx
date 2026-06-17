@@ -14,6 +14,8 @@
  *   - linkedinUrl: Optional LinkedIn profile URL
  *   - profileUrl: URL for the "Read Full Bio" link
  *   - isVerified: Shows a yellow verified/star badge on the avatar (default: true)
+ *   - nameTag: HTML element the author name renders as (default: "h3");
+ *       polymorphic so a caller can switch it back to "p" or any other tag.
  */
 
 import React from "react";
@@ -51,6 +53,16 @@ interface AuthorCardProps {
   articleClassName?: string;
   /** Show the Tilted decorative rectangle */
   showTiltedDecor?: boolean;
+  /**
+   * Element the author NAME renders as (2026-06-17, user request). Defaults to
+   * `"h3"` — the name now reads as a heading for the card rather than a bare
+   * paragraph. Kept POLYMORPHIC (typed `React.ElementType`, not a fixed tag) so
+   * it can be reversed to `"p"` — or set to any other tag — from the call site
+   * WITHOUT touching this component. Styling is class-driven (see the name
+   * element below), so the visual is identical across tags; only the semantics
+   * / document outline change.
+   */
+  nameTag?: React.ElementType;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -69,6 +81,9 @@ const AuthorCard = ({
   isVerified = false,
   articleClassName = "",
   showTiltedDecor = true,
+  // Default the name to an <h3>. Renamed to a Capitalized local (`NameTag`) so
+  // JSX treats it as a component/host-element tag rather than a literal string.
+  nameTag: NameTag = "h3",
 }: AuthorCardProps) => {
   return (
     // <section className="relative">
@@ -159,10 +174,19 @@ const AuthorCard = ({
 
             {/* ---- Content Section ---- */}
             <div className="flex-1 min-w-0">
-              {/* Author name: Inter 24px/32px, 800 weight, #7847DC */}
-              <p className="font-body text-2xl font-extrabold text-purple-1 leading-[32px] mb-1 tab-sm:text-[20px]">
+              {/* Author name: Inter 24px/32px, 800 weight, #7847DC.
+                  2026-06-17: now a polymorphic element (`NameTag`, default
+                  "h3") instead of a hardcoded <p>. The className carries all
+                  the visual styling, so an <h3> renders pixel-identical to the
+                  prior <p> (Tailwind preflight resets heading margin/size to
+                  inherit). Pass `nameTag="p"` to revert.
+                  OLD (preserved per repo rule "never delete old code"):
+                  <p className="font-body text-2xl font-extrabold text-purple-1 leading-[32px] mb-1 tab-sm:text-[20px]">
+                    {name}
+                  </p> */}
+              <NameTag className="font-body text-2xl font-extrabold text-purple-1 leading-[32px] mb-1 tab-sm:text-[20px]">
                 {name}
-              </p>
+              </NameTag>
 
               {/* Designation: Inter 12px/16px, 500 weight, #B49BFF */}
               <p className="flex items-center gap-1.5 text-[12px] font-medium leading-[16px] text-[#B49BFF] mb-3 tab-sm:justify-center">
