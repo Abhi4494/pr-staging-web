@@ -36,6 +36,11 @@ import {
   fetchPriceTrendProductAuthors,
   hasPublicProfile,
 } from "@/lib/author/api";
+// Author Module JSON-LD (2026-06-17): build standalone Person nodes for each
+// filtered author so the Article schema's `author` field can reference them by
+// `@id` — same pattern already live on the MCR (/reports), PCR report
+// (/cost-analysis) and PCR product (/production-cost-report-store) RD pages.
+import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 // Hreflang alternates (2026-06-10): EN page advertises reciprocal links to
 // all translated versions shipped in `language_versions[]` from the API.
 // Canonical stays as seoData.CanonicalUrl (API-authoritative for EN).
@@ -334,6 +339,17 @@ const PriceTrendProducts = async ({
   //     image: "/price-trend-products/dashboard2.webp",
   // });
 
+  // Author Module JSON-LD (2026-06-17):
+  //   Build standalone Person nodes for each FILTERED author (those that
+  //   passed `hasPublicProfile` above — guaranteed author_slug + linkedin_url).
+  //   Each Person has a stable `@id` of `<base>/author/<slug>#person`. Empty
+  //   array when `authors` is null/empty → safe to spread / map either way.
+  const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
+  //   `@id` refs the Article's `author` field points at; Google resolves them
+  //   against the Person nodes also sitting in the @graph below. Empty →
+  //   generatePriceTrendArticleSchema falls back to the Organization author.
+  const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
+
   const articleSchema = generatePriceTrendArticleSchema({
     headline:
       seoData?.MetaTitle ||
@@ -342,6 +358,10 @@ const PriceTrendProducts = async ({
     url: pageUrl,
     datePublished: data.CreatedDate || "",
     dateModified: data.ModifiedDate || "",
+    // Person `@id` refs → Article `author` becomes an array of references
+    // instead of the default Organization. Empty/missing → Organization
+    // fallback inside the generator (legacy products with no public authors).
+    authorRefs,
   });
 
   const datasetSchema = generatePriceTrendDatasetSchema({
@@ -374,6 +394,10 @@ const PriceTrendProducts = async ({
             // productSchema,
             articleSchema,
             datasetSchema,
+            // Author Module (2026-06-17): standalone Person nodes the
+            // Article's `author` @id refs resolve against. Empty when no
+            // qualifying authors → spread is a no-op (prior @graph shape).
+            ...authorPersonSchemas,
             // FAQPage — omitted entirely when the product has no FAQs.
             ...(faqSchema ? [faqSchema] : []),
           ],

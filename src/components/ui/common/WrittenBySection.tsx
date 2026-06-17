@@ -35,6 +35,7 @@
  */
 
 import React from "react";
+import Link from "next/link";
 import WrittenByStrip from "./WrittenByStrip";
 import type { Author } from "@/lib/author/api";
 
@@ -127,20 +128,69 @@ interface WrittenBySectionProps {
 /*                          Helper: name list joiner                          */
 /* -------------------------------------------------------------------------- */
 
-// Pure helper. Joins:
-//   ["A"]            → "A"          (caller handles the 1-author path elsewhere,
-//                                    but defensive return for safety)
-//   ["A", "B"]       → "A and B"
-//   ["A", "B", "C"]  → "A, B and C"
-// No Oxford comma per user's spec.
-function joinNames(names: string[]): string {
-  if (names.length === 0) return "";
-  if (names.length === 1) return names[0];
-  if (names.length === 2) return `${names[0]} and ${names[1]}`;
-  // 3+ authors: comma-join all but last, then " and <last>".
-  const allButLast = names.slice(0, -1).join(", ");
-  const last = names[names.length - 1];
-  return `${allButLast} and ${last}`;
+// OLD (preserved per repo rule "never delete old code") — string-only
+// joiner used before 2026-06-17, when the multi-author byline was a single
+// flat string with no per-author links. Superseded by `joinAuthorNodes`
+// below, which preserves the IDENTICAL "A", "A and B", "A, B and C" grammar
+// (no Oxford comma) but emits React nodes so each name can link to its own
+// `/author/<slug>` page. Kept commented in case a plain-string byline is
+// ever needed again.
+//
+// // Pure helper. Joins:
+// //   ["A"]            → "A"          (caller handles the 1-author path elsewhere,
+// //                                    but defensive return for safety)
+// //   ["A", "B"]       → "A and B"
+// //   ["A", "B", "C"]  → "A, B and C"
+// // No Oxford comma per user's spec.
+// function joinNames(names: string[]): string {
+//   if (names.length === 0) return "";
+//   if (names.length === 1) return names[0];
+//   if (names.length === 2) return `${names[0]} and ${names[1]}`;
+//   // 3+ authors: comma-join all but last, then " and <last>".
+//   const allButLast = names.slice(0, -1).join(", ");
+//   const last = names[names.length - 1];
+//   return `${allButLast} and ${last}`;
+// }
+
+// Node-based joiner (2026-06-17, client request). Same grammar as the old
+// string `joinNames` — "A", "A and B", "A, B and C", no Oxford comma — but
+// returns React nodes so each author NAME links to their `/author/<slug>`
+// detail page (matching the AuthorsSection card CTA + the single-author
+// WrittenByStrip link). Separator strings between names are plain text and
+// stay UN-linked, so the rendered byline reads e.g.
+//   <a>Alice</a>, <a>Bob</a> and <a>Charlie</a>
+//
+// Per-author link rule mirrors AuthorsSection's `mapAuthorToCardProps`:
+//   - `author_slug` present → link to `/author/<slug>`
+//   - `author_slug` null/empty → render the bare name (no broken `/author/`)
+// In practice every author reaching this component has already passed
+// `hasPublicProfile` (slug + linkedin) upstream, so the no-slug branch is
+// purely defensive against legacy/future callers that skip the filter.
+function joinAuthorNodes(authors: Author[]): React.ReactNode {
+  const out: React.ReactNode[] = [];
+  authors.forEach((a, i) => {
+    if (i > 0) {
+      // Last separator is " and ", every earlier one is ", " — same
+      // grammar the old `joinNames` produced.
+      out.push(i === authors.length - 1 ? " and " : ", ");
+    }
+    const url = a.author_slug ? `/author/${a.author_slug}` : "";
+    out.push(
+      url ? (
+        <Link
+          key={a.id}
+          href={url}
+          prefetch={false}
+          className="hover:underline focus-visible:underline"
+        >
+          {a.author_name}
+        </Link>
+      ) : (
+        <React.Fragment key={a.id}>{a.author_name}</React.Fragment>
+      )
+    );
+  });
+  return out;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -222,6 +272,14 @@ const WrittenBySection = ({
         image={a.profile_image || undefined}
         name={a.author_name}
         reverse={reverse}
+        // 2026-06-17 (client request): link the byline name to the author's
+        // `/author/<slug>` detail page (same target as the AuthorsSection
+        // card CTA). Built exactly like AuthorsSection's `mapAuthorToCardProps`
+        // — slug present → `/author/<slug>`, slug null/empty → undefined so
+        // WrittenByStrip renders the bare name (no broken link). The upstream
+        // `hasPublicProfile` filter guarantees a slug in practice; the
+        // fallback is defensive only.
+        profileUrl={a.author_slug ? `/author/${a.author_slug}` : undefined}
         // Forward the localized label; WrittenByStrip falls back to "Written
         // By" when it's falsy (EN unchanged).
         writtenByLabel={writtenByLabel}
@@ -235,7 +293,12 @@ const WrittenBySection = ({
     // the same vertical rhythm regardless of author count. `reverse`
     // adds `lg:items-end` so the joined names right-align at lg+,
     // visually consistent with the single-author flipped layout.
-    const joined = joinNames(authors!.map((a) => a.author_name));
+    // OLD (preserved per repo rule "never delete old code") — pre-2026-06-17
+    // plain-string join, rendered as un-linked text:
+    //   const joined = joinNames(authors!.map((a) => a.author_name));
+    // Replaced with linked nodes so each name points at its `/author/<slug>`
+    // page (see joinAuthorNodes above). Same "A, B and C" grammar.
+    const joined = joinAuthorNodes(authors!);
 
     byline = (
       // OLD (preserved per repo rule "never delete old code"):

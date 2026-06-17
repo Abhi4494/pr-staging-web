@@ -52,7 +52,17 @@ import ContactCta from "@/components/ui/sections/author/ContactCta";
 
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
-import { generateAuthorPersonSchema } from "@/lib/seo-data/authorSchema";
+// ProfilePage node (2026-06-17, client request) — wraps the full Person as its
+// `mainEntity` so crawlers see this route as the author's canonical profile
+// page. The Person is now nested inside ProfilePage, so the standalone
+// `generateAuthorPersonSchema` import is no longer needed here (the ProfilePage
+// generator calls it internally).
+// OLD (preserved per repo rule "never delete old code"):
+//   import {
+//     generateAuthorPersonSchema,
+//     generateAuthorProfilePageSchema,
+//   } from "@/lib/seo-data/authorSchema";
+import { generateAuthorProfilePageSchema } from "@/lib/seo-data/authorSchema";
 
 // HTML-shaping helpers — extracted to a sibling `_helpers.ts` (the
 // leading underscore tells Next.js to skip it as a route). Inlining
@@ -319,7 +329,16 @@ export default async function AuthorDetailPage({
     profile_image: data.profile_image,
     linkedin_url: data.linkedin_url,
   };
-  const personSchema = generateAuthorPersonSchema(summaryAuthor, baseUrl);
+  // ProfilePage node (2026-06-17): the full Person is now nested INSIDE this
+  // node's `mainEntity` (built from the same `summaryAuthor`), so we no longer
+  // emit a separate sibling Person node in the @graph.
+  // OLD (preserved per repo rule "never delete old code") — standalone Person
+  // node, emitted as a third @graph entry before the inline-Person switch:
+  //   const personSchema = generateAuthorPersonSchema(summaryAuthor, baseUrl);
+  const profilePageSchema = generateAuthorProfilePageSchema(
+    summaryAuthor,
+    baseUrl,
+  );
 
   // -----------------------------------------------------------------------
   // Render — same DOM order as the static demo at app/author/page.tsx,
@@ -331,7 +350,13 @@ export default async function AuthorDetailPage({
       <JsonLdHead
         data={{
           "@context": "https://schema.org",
-          "@graph": [breadcrumbSchema, personSchema],
+          // OLD (preserved per repo rule "never delete old code"):
+          //   "@graph": [breadcrumbSchema, personSchema],
+          //   "@graph": [breadcrumbSchema, profilePageSchema, personSchema],
+          // ProfilePage (2026-06-17) now carries the full Person inline as its
+          // `mainEntity`, so the standalone Person node is gone — the graph is
+          // just breadcrumb + ProfilePage.
+          "@graph": [breadcrumbSchema, profilePageSchema],
         }}
       />
       <div>
