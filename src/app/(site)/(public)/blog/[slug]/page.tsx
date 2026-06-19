@@ -76,6 +76,21 @@ import SharePrintActions from "@/components/ui/common/ShareAndPrint";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generateBlogArticleSchema } from "@/lib/seo-data/blogArticleSchema";
+// Author Module wiring (2026-06-19 — Blog pass). Same pattern as the news +
+// RD pages, only the fetcher differs (GET master/blog/authors/<slug>):
+//   `fetchBlogAuthors` → cached, returns null on any failure (so a bad authors
+//     response can never break the blog render).
+//   `hasPublicProfile` → editorial gate (author_slug + linkedin_url), applied
+//     once here at the data boundary.
+//   `generateAuthorsPersonSchemas` → Person @graph nodes; their `@id`s feed the
+//     blog Article schema's `author` field via authorRefs.
+import {
+  fetchBlogAuthors,
+  hasPublicProfile,
+  type Author,
+} from "@/lib/author/api";
+import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
+import AuthorsSection from "@/components/ui/common/AuthorsSection";
 
 // ========================================
 // OPTIMIZATION 1: ISR Caching
@@ -391,6 +406,10 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
   const results = await Promise.allSettled([
     getBlogData(slug), // Uses cached function - no duplicate call!
     getTagsData(),
+    // Author Module (2026-06-19): authors fetched in PARALLEL — depends only on
+    // `slug`. Fully fail-soft (handler returns null on any error), so it can't
+    // reject this allSettled or break the page; the card just won't render.
+    fetchBlogAuthors(slug),
   ]);
 
   // Process blog data
@@ -432,6 +451,16 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
 
   if (!blogDetail) notFound();
 
+  // Author Module (2026-06-19): pull the authors envelope out of allSettled,
+  // then apply the editorial gate ONCE here so the UI card + JSON-LD both
+  // consume the same already-filtered array (AuthorsSection never re-filters).
+  // null (handler swallowed an error) and an empty post-filter array both flow
+  // on as "render nothing": no card, no Person nodes, no shift.
+  const authorsEnvelope =
+    results[2].status === "fulfilled" ? results[2].value : null;
+  const rawAuthors = (authorsEnvelope?.data as Author[] | undefined) ?? null;
+  const authors: Author[] | null = rawAuthors?.filter(hasPublicProfile) ?? null;
+
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
   const pageUrl = `${baseUrl}/blog/${slug}`;
@@ -441,6 +470,12 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
     { name: blogDetail.BreadCrumb || blogDetail.BlogTitle || slug, url: `${slug}` },
   ]);
 
+  // Author Module (2026-06-19): standalone Person nodes for each FILTERED
+  // author. Empty array when authors is null/empty → spreads as a no-op and
+  // authorRefs falls back to the Organization author inside the generator.
+  const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
+  const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
+
   const blogArticleSchema = generateBlogArticleSchema({
     headline: blogDetail.MetaTitle || blogDetail.BlogTitle,
     description: blogDetail.MetaDescription || blogDetail.ShortDescription,
@@ -448,11 +483,25 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
     image: blogDetail.BannerImage || blogDetail.CardImage || "",
     datePublished: blogDetail.PublishedDate || "",
     dateModified: blogDetail.PublishedDate || "",
+    // Real-author refs → Article.author becomes an array of Person @id refs;
+    // empty → generator keeps the prior Organization author.
+    authorRefs,
   });
 
   return (
     <>
-      <JsonLdHead data={{ "@context": "https://schema.org", "@graph": [breadcrumbSchema, blogArticleSchema] }} />
+      {/* OLD (preserved per repo rule "never delete old code") — @graph before
+          the Author Module: just breadcrumb + Article.
+          <JsonLdHead data={{ "@context": "https://schema.org", "@graph": [breadcrumbSchema, blogArticleSchema] }} />
+          Person nodes spread in so crawlers resolve the `@id` refs that
+          blogArticleSchema.author points at; empty → @graph reduces to the
+          prior 2-element shape. */}
+      <JsonLdHead
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [breadcrumbSchema, blogArticleSchema, ...authorPersonSchemas],
+        }}
+      />
       <div className="relative">
         <BlogDetailBanner
           image={DUMMYBLOGDETAIL.bannerImage}
@@ -528,6 +577,21 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
               <div>
                 <BLOGCONTENT content={blogDetail?.Description} />
               </div>
+              {/* Author Module (2026-06-19): "About the Author" card, placed
+                  directly under the blog body inside the left content column —
+                  same placement + narrow-column grid breakpoint as the news
+                  detail page. `bg-transparent! py-0!` neutralises
+                  AuthorsSection's single-author default `bg-gray-1 py-10` so the
+                  card sits flush in the content flow (the column's `space-y-4`
+                  provides the gap). `gridClassName` keeps the 2 cards stacked
+                  until 1500px (this is the narrow `col-span-8` column, not full
+                  width). Returns null when `authors` is null/empty → no orphan
+                  card, no CLS. */}
+              <AuthorsSection
+                authors={authors}
+                className="bg-transparent! py-0!"
+                gridClassName="grid grid-cols-1 min-[1500px]:grid-cols-2 gap-6"
+              />
             </div>
             <div className="col-span-full xl:col-span-4 lg:col-span-4">
               <div className="sticky top-0 space-y-4">

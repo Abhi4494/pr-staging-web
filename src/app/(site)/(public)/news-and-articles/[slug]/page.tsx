@@ -15,6 +15,22 @@ import { cache } from "react";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generateNewsArticleSchema } from "@/lib/seo-data/newsArticleSchema";
+// Author Module wiring (2026-06-19 — News & Articles pass). Mirrors the RD-page
+// pattern (see `src/app/(site)/(public)/cost-analysis/[slug]/layout.tsx`):
+//   `fetchNewsArticleAuthors` → POST master/news-and-articles/authors. Cached
+//     via createCachedHandler; returns null on any failure (handler swallows
+//     errors so the page can't crash on a bad authors response).
+//   `hasPublicProfile` → editorial gate: only authors with BOTH author_slug
+//     AND linkedin_url are surfaced (applied once here at the data boundary).
+//   `Author` → shared SUMMARY shape consumed by AuthorsSection.
+//   `generateAuthorsPersonSchemas` → Person @graph nodes; their stable `@id`s
+//     are referenced from the NewsArticle schema's `author` field via authorRefs.
+import {
+  fetchNewsArticleAuthors,
+  hasPublicProfile,
+  type Author,
+} from "@/lib/author/api";
+import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 
 export const revalidate = 300;
 
@@ -70,9 +86,15 @@ export async function generateMetadata({ params }: UrlParams) {
 const NewsArticleDetail = async ({ params }: UrlParams) => {
   const { slug } = await params;
 
+  // Author Module (2026-06-19): authors fetched in PARALLEL alongside the
+  // article + tags — it depends only on `slug`, so there's no reason to await
+  // it serially. Fully fail-soft: the handler returns null on any error, so a
+  // bad authors response can never reject this allSettled or break the page;
+  // the "About the Author" card simply doesn't render.
   const results = await Promise.allSettled([
     getArticleData(slug),
     fetchTagsList({ tag_for: "News" }),
+    fetchNewsArticleAuthors(slug),
   ]);
 
   const article = results[0].status === "fulfilled" ? results[0].value : null;
@@ -109,6 +131,17 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
 
   if (!article) notFound();
 
+  // Author Module (2026-06-19): pull the authors envelope out of the
+  // allSettled results, then apply the editorial gate ONCE here at the data
+  // boundary so the UI card + JSON-LD both consume the same already-filtered
+  // array (single source of truth — AuthorsSection never re-filters).
+  // `null` (handler swallowed an error) and an empty post-filter array both
+  // flow on as "render nothing": no card, no Person nodes, no shift.
+  const authorsEnvelope =
+    results[2].status === "fulfilled" ? results[2].value : null;
+  const rawAuthors = (authorsEnvelope?.data as Author[] | undefined) ?? null;
+  const authors: Author[] | null = rawAuthors?.filter(hasPublicProfile) ?? null;
+
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
   const pageUrl = `${baseUrl}/news-and-articles/${slug}`;
@@ -118,6 +151,13 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
     { name: article.BreadCrumb || article.Title || slug, url: `${slug}` },
   ]);
 
+  // Author Module (2026-06-19): standalone Person nodes for each FILTERED
+  // author (guaranteed author_slug + linkedin_url). Each has a stable `@id`
+  // of `<base>/author/<slug>#person`. Empty array when `authors` is null/empty
+  // → spreads into @graph as a no-op and authorRefs falls back to Organization.
+  const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
+  const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
+
   const newsArticleSchema = generateNewsArticleSchema({
     headline: article.MetaTitle || article.Title,
     description: article.MetaDescription || article.ShortDescription,
@@ -125,12 +165,27 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
     image: article.BannerImage || article.CardImage || "",
     datePublished: article.PublishedDate || "",
     dateModified: article.PublishedDate || "",
+    // Real-author refs → NewsArticle.author becomes an array of Person @id
+    // references; empty → generator keeps the prior Organization author.
+    authorRefs,
   });
 
   return (
     <>
-      <JsonLdHead data={{ "@context": "https://schema.org", "@graph": [breadcrumbSchema, newsArticleSchema] }} />
-      <NewsArticleDetailContainer {...article} tags={tagsList} />
+      {/* OLD (preserved per repo rule "never delete old code") — @graph before
+          the Author Module: just breadcrumb + NewsArticle.
+          <JsonLdHead data={{ "@context": "https://schema.org", "@graph": [breadcrumbSchema, newsArticleSchema] }} />
+          Author Module: spread the Person nodes in so crawlers resolve the
+          `@id` refs that newsArticleSchema.author points at. Empty
+          `authorPersonSchemas` (no qualifying authors) → spread is a no-op and
+          @graph reduces to the prior 2-element shape. */}
+      <JsonLdHead
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [breadcrumbSchema, newsArticleSchema, ...authorPersonSchemas],
+        }}
+      />
+      <NewsArticleDetailContainer {...article} tags={tagsList} authors={authors} />
       {/* {validTag && <NewsArticleHashTagContainer slug={slug} tag={validTag} />} */}
     </>
   );

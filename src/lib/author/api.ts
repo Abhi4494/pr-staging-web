@@ -348,6 +348,114 @@ export const fetchPriceTrendProductAuthors = createCachedHandler(
 );
 
 // =========================================================================
+// 2d) fetchNewsArticleAuthors — POST master/news-and-articles/authors
+// =========================================================================
+// News & Articles DETAIL-page counterpart (2026-06-19, user request). Used by
+// /news-and-articles/[slug] and mirrors the report/product authors handlers
+// above 1:1: same `{ url: "<article-slug>" }` request body, same envelope
+// contract, same fail-soft `null` posture — only the endpoint and cache
+// namespace/tag differ so editorial revalidation can target news authors alone.
+async function fetchNewsArticleAuthorsRaw(
+  url: string
+): Promise<ApiEnvelope | null> {
+  // Guard: `url` is required by the backend contract; short-circuit to avoid a
+  // wasted request and keep the route renderable when the slug is blank.
+  if (!url || !url.trim()) {
+    console.log("[fetchNewsArticleAuthors] missing or invalid `url`");
+    return null;
+  }
+
+  return postReportAuthors(
+    "master/news-and-articles/authors",
+    url.trim(),
+    "fetchNewsArticleAuthors"
+  );
+}
+
+/**
+ * News article → list of authors. Usage:
+ *   const envelope = await fetchNewsArticleAuthors("agriculture-raised");
+ *   const authors  = envelope?.data ?? [];
+ *
+ * Returns `null` on any failure (missing url, 404, 502, network, malformed
+ * envelope, empty data, etc.). Cached for REPORT_AUTHORS_TTL seconds;
+ * invalidate with `revalidateTag("news-article-authors")`.
+ */
+export const fetchNewsArticleAuthors = createCachedHandler(
+  fetchNewsArticleAuthorsRaw,
+  {
+    keyPrefix: "news-article-authors",
+    revalidate: REPORT_AUTHORS_TTL,
+    tags: ["news-article-authors"],
+  }
+);
+
+// =========================================================================
+// 2e) fetchBlogAuthors — GET master/blog/authors/<slug>
+// =========================================================================
+// Blog DETAIL-page counterpart (2026-06-19, user request). Unlike every
+// handler above (POST with a `{ url: slug }` BODY), the blog authors endpoint
+// is a GET with the slug in the URL PATH — matching the existing blog detail
+// fetcher `fetchBlogDetails` (`GET master/blog/view/<slug>`). So it can't reuse
+// the shared `postReportAuthors` helper; it has its own GET fetcher below.
+//
+// Envelope contract is otherwise identical to the report/product handlers:
+//   - 200 envelope:  { statusCode: 200, data: Author[] }   → return envelope
+//   - 404 / other / empty array / network / parse error    → null
+async function fetchBlogAuthorsRaw(
+  slug: string
+): Promise<ApiEnvelope | null> {
+  // Guard: `slug` is required by the backend contract; short-circuit to avoid a
+  // wasted request and keep the route renderable when the slug is blank.
+  if (!slug || !slug.trim()) {
+    console.log("[fetchBlogAuthors] missing or invalid `slug`");
+    return null;
+  }
+
+  try {
+    // GET with the slug as a path segment (encodeURIComponent guards against
+    // any stray characters in the slug). Mirrors `fetchBlogDetails`.
+    const res = await prLocalClientApi.get(
+      `master/blog/authors/${encodeURIComponent(slug.trim())}`
+    );
+
+    const envelope = res?.data as ApiEnvelope | undefined;
+
+    // Only 200 HTTP + 200 envelope + non-empty `data` ARRAY counts as success.
+    if (
+      res?.status === 200 &&
+      envelope?.statusCode === 200 &&
+      Array.isArray(envelope?.data) &&
+      envelope.data.length > 0
+    ) {
+      return envelope;
+    }
+
+    return null;
+  } catch (err) {
+    // Axios throws on non-2xx HTTP, network errors, aborts, etc. Swallow + log;
+    // never let an authors-API failure crash the blog render tree.
+    console.log("[fetchBlogAuthors]", err);
+    return null;
+  }
+}
+
+/**
+ * Blog → list of authors. Usage:
+ *   const envelope = await fetchBlogAuthors("salicylic-acids-...");
+ *   const authors  = envelope?.data ?? [];
+ *
+ * Returns `null` on any failure (missing slug, 404, 502, network, malformed
+ * envelope, empty data, etc.). Cached for REPORT_AUTHORS_TTL seconds;
+ * invalidate with `revalidateTag("blog-authors")`.
+ */
+export const fetchBlogAuthors = createCachedHandler(fetchBlogAuthorsRaw, {
+  keyPrefix: "blog-authors",
+  revalidate: REPORT_AUTHORS_TTL,
+  tags: ["blog-authors"],
+});
+
+// =========================================================================
 // 3) fetchAuthorDetails — POST author/details
 // =========================================================================
 // Raw fetcher. `data` here is an OBJECT (not an array), so validation
