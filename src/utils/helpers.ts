@@ -28,6 +28,29 @@ export function isOdd(n: number) {
   return n % 2 !== 0;
 }
 
+/**
+ * Split a "Full Name" string into a first / last pair for the hidden
+ * first_name + last_name fields that back the single visible Full Name input
+ * (the 2026-05-28 SubscribeForm reference, since ported sitewide).
+ *   - 0 words  → { first: "", last: "" }
+ *   - 1 word   → { first: <word>, last: "" }       (e.g. "Madonna")
+ *   - 2 words  → { first: <w0>, last: <w1> }       (e.g. "John Doe")
+ *   - 3+ words → last word goes to `last`, all preceding words join into
+ *                `first` ("Deep prakash pandey" → first: "Deep prakash",
+ *                last: "pandey")
+ * Whitespace is normalised (multiple/leading/trailing spaces collapsed).
+ * Shared helper extracted from the inline copies in the request-sample /
+ * subscribe forms so the contact-us forms can reuse it without duplicating.
+ */
+export function splitFullName(full: string): { first: string; last: string } {
+  const parts = (full || "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return { first: "", last: "" };
+  if (parts.length === 1) return { first: parts[0], last: "" };
+  const last = parts[parts.length - 1];
+  const first = parts.slice(0, -1).join(" ");
+  return { first, last };
+}
+
 export const IS_ENV_LOCAL = process.env.NEXT_PUBLIC_ENV === "development";
 
 export function convertDataToProductTypeData(data: PCR_API_PRODUCT_TYPE[]) {
