@@ -2,45 +2,94 @@ import { fetchFormDataAPI } from "@/lib/forms/api";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { OBJECT } from "@/types";
-import { objectToFormData } from "@/utils/helpers";
+import { objectToFormData, splitFullName } from "@/utils/helpers";
 import { InputFields } from "@/data/Inputs";
 
 function ContactForm() {
+  // 2026-06-19 — Aligned this contact-us form with the lean request-sample
+  // field set: one visible Full Name (+ hidden first_name/last_name mirrors
+  // derived via splitFullName), hidden Country (auto-synced from the phone
+  // flag dropdown), Designation dropped, Message optional. Like the
+  // request-sample forms, the visible Full Name posts as "Name"; the hidden
+  // first_name/last_name mirrors are Freshworks-DOM (fw cms) only and are
+  // excluded from the API body (Country is hidden too but still posts). Old
+  // visible firstName/lastName/Country/Designation/required-Message entries are
+  // kept as comments per the never-delete-old-code rule. Reference:
+  // src/components/ui/sections/preseability-report/request-sample/RequestSample.tsx
   const fields = [
     {
-      name: InputFields.firstName.name,
-      label: InputFields.firstName.label,
-      apiField: "firstName",
+      name: InputFields.fullName.name,
+      label: InputFields.fullName.label,
+      // Full Name IS the API name field (posts as "Name", like request-sample).
+      apiField: "Name",
       type: "text",
-      placeholder: InputFields.firstName.placeholder,
+      placeholder: InputFields.fullName.placeholder,
       value: "",
       required: true,
       customValidator: (value: string) =>
-        value.trim() === "" ? "First Name is required" : null,
+        value.trim() === "" ? "Full Name is required" : null,
       style: {
         containerClass: "col-span-1",
         inputClass:
           "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
         labelClass: "block text-black-1 text-lg mb-1",
       },
+    },
+    // Hidden mirrors of the visible Full Name. showField:false hides the
+    // container + skips validation; `derive` keeps them in lockstep as the
+    // user types so they reach the API body + Freshworks DOM at submit time.
+    {
+      name: InputFields.firstName.name,
+      label: InputFields.firstName.label,
+      // fw cms (Freshworks DOM) only — no apiField, so it is excluded from the API body.
+      type: "text",
+      value: "",
+      showField: false,
+      derive: (d: Record<string, string>) =>
+        splitFullName(d[InputFields.fullName.name] || "").first,
     },
     {
       name: InputFields.lastName.name,
       label: InputFields.lastName.label,
-      apiField: "lastName",
+      // fw cms (Freshworks DOM) only — no apiField, so it is excluded from the API body.
       type: "text",
-      placeholder: InputFields.lastName.placeholder,
       value: "",
-      required: true,
-      customValidator: (value: string) =>
-        value.trim() === "" ? "Last Name is required" : null,
-      style: {
-        containerClass: "col-span-1",
-        inputClass:
-          "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
-        labelClass: "block text-black-1 text-lg mb-1",
-      },
+      showField: false,
+      derive: (d: Record<string, string>) =>
+        splitFullName(d[InputFields.fullName.name] || "").last,
     },
+    // Original visible firstName + lastName entries (pre-2026-06-19), preserved
+    // per the never-delete-old-code rule so a revert is a copy-paste away.
+    // {
+    //   name: InputFields.firstName.name,
+    //   label: InputFields.firstName.label,
+    //   apiField: "firstName",
+    //   type: "text",
+    //   placeholder: InputFields.firstName.placeholder,
+    //   value: "",
+    //   required: true,
+    //   customValidator: (value: string) =>
+    //     value.trim() === "" ? "First Name is required" : null,
+    //   style: {
+    //     containerClass: "col-span-1",
+    //     inputClass:
+    //       "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
+    //     labelClass: "block text-black-1 text-lg mb-1",
+    //   },
+    // },
+    // {
+    //   name: InputFields.lastName.name,
+    //   label: InputFields.lastName.label,
+    //   apiField: "lastName",
+    //   type: "text",
+    //   placeholder: InputFields.lastName.placeholder,
+    //   value: "",
+    //   required: true,
+    //   ...
+    // },
+    // Country: submitted but never shown (migrated from a visible col-span-1
+    // entry to showField:false). CountryInputV2 still mounts so its effect can
+    // mirror the phone flag dropdown's selection into formData["Country"].
     {
       name: InputFields.country.name,
       label: InputFields.country.label,
@@ -48,13 +97,23 @@ function ContactForm() {
       type: "country",
       placeholder: InputFields.country.placeholder,
       value: "",
+      showField: false,
+    },
+    {
+      name: InputFields.businessEmail.name,
+      label: InputFields.businessEmail.label,
+      apiField: "Email",
+      type: "email",
+      placeholder: InputFields.businessEmail.placeholder,
+      value: "",
       required: true,
+      customValidator: (value: string) =>
+        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
       style: {
         containerClass: "col-span-1",
         inputClass:
           "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
         labelClass: "block text-black-1 text-lg mb-1",
-        showClearButton: false,
       },
     },
     {
@@ -68,23 +127,6 @@ function ContactForm() {
       countryCodeRequired: true,
       customValidator: (value: string) =>
         value.trim() === "" ? "Phone Number is required" : null,
-      style: {
-        containerClass: "col-span-1",
-        inputClass:
-          "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
-        labelClass: "block text-black-1 text-lg mb-1",
-      },
-    },
-    {
-      name: InputFields.businessEmail.name,
-      label: InputFields.businessEmail.label,
-      apiField: "Email",
-      type: "email",
-      placeholder: InputFields.businessEmail.placeholder,
-      value: "",
-      required: true,
-      customValidator: (value: string) =>
-        !/\S+@\S+\.\S+/.test(value) ? "Invalid email address" : null,
       style: {
         containerClass: "col-span-1",
         inputClass:
@@ -107,21 +149,18 @@ function ContactForm() {
         labelClass: "block text-black-1 text-lg mb-1",
       },
     },
-    {
-      name: InputFields.designation.name,
-      label: InputFields.designation.label,
-      apiField: "JobTitle",
-      type: "text",
-      placeholder: InputFields.designation.placeholder,
-      value: "",
-      required: true,
-      style: {
-        containerClass: "col-span-1",
-        inputClass:
-          "border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2",
-        labelClass: "block text-black-1 text-lg mb-1",
-      },
-    },
+    // 2026-06-19 — Designation/JobTitle dropped sitewide on contact-us forms
+    // (kept only on the /contact-us page). Original visible entry preserved:
+    // {
+    //   name: InputFields.designation.name,
+    //   label: InputFields.designation.label,
+    //   apiField: "JobTitle",
+    //   type: "text",
+    //   placeholder: InputFields.designation.placeholder,
+    //   value: "",
+    //   required: true,
+    //   style: { ... },
+    // },
     {
       name: InputFields.message.name,
       label: InputFields.message.label,
@@ -129,7 +168,8 @@ function ContactForm() {
       type: "textarea",
       placeholder: InputFields.message.placeholder,
       value: "",
-      required: true,
+      // 2026-06-19 — Message optional sitewide (was: required: true).
+      required: false,
       row: 2,
       style: {
         containerClass: "col-span-full",
