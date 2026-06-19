@@ -13,8 +13,18 @@ import { createPropsContext } from "../../common/new_context_providers/PropsCont
 import { Article, HashTagList } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
 import { handlePrint, handleShare, wrapTagWithContainer } from "@/utils/helpers";
+// Author Module (2026-06-19 — News & Articles pass). `AuthorsSection` renders
+// the "About the Author" card from the already-filtered authors array (the
+// page applied `hasPublicProfile` once at the data boundary). It's a shared
+// component (no "use client"), so it renders fine inside this client tree.
+// Null/empty `authors` → it returns null, so no orphan card.
+import AuthorsSection from "../../common/AuthorsSection";
+import type { Author } from "@/lib/author/api";
 
-type Props = Article  & { tags: HashTagList[] };
+// `authors` is threaded in from the server page (see
+// `src/app/(site)/(public)/news-and-articles/[slug]/page.tsx`). Optional +
+// nullable so any other caller of this container stays valid without passing it.
+type Props = Article & { tags: HashTagList[]; authors?: Author[] | null };
 
 const FeaturesList = () => (
   <div className="p-4 border border-gray-4 rounded bg-white flex ">
@@ -100,6 +110,24 @@ function NewsArticleDetailContainer(props: Props) {
                       }}
                       />
                   </div>
+                  {/* Author Module (2026-06-19): "About the Author" card,
+                      placed directly under the article body inside the left
+                      content column (user spec: card only, below content,
+                      left column). `bg-transparent! py-0!` neutralises
+                      AuthorsSection's single-author default `bg-gray-1 py-10`
+                      so the card sits flush inside this white content card
+                      (the column's own `space-y-4` provides the gap). Returns
+                      null when `authors` is null/empty → no orphan card, no
+                      CLS, byline `~ AddedBy` above stays untouched. */}
+                  <AuthorsSection
+                    authors={props.authors}
+                    className="bg-transparent! py-0!"
+                    // This block lives in the narrow left `col-span-8` column,
+                    // so keep the 2 cards stacked (single column) until 1500px
+                    // — below that they were cramped (news UI feedback
+                    // 2026-06-19). RD pages keep the default `lg` breakpoint.
+                    gridClassName="grid grid-cols-1 min-[1500px]:grid-cols-2 gap-6"
+                  />
                 </div>
                 <div className="col-span-full xl:col-span-4 lg:col-span-4">
                   <div className="sticky top-0 space-y-4">

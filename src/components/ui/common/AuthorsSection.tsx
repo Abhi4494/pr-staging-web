@@ -100,6 +100,24 @@ interface AuthorsSectionProps {
    * WITHOUT another component change. EN callers stay default until then.
    */
   aboutAuthorLabel?: string;
+
+  /**
+   * Grid layout classes for the MULTI-author (2+) path (2026-06-19, news UI
+   * feedback). Defaults to the original `grid grid-cols-1 lg:grid-cols-2 gap-6`
+   * so EVERY existing RD-page consumer (MCR report, PCR report, PCR product,
+   * PT) is byte-identical without passing it — they render full-width and flip
+   * to 2-col at `lg` (1024px) exactly as before.
+   *
+   * Why expose it: on the news detail page the author block sits INSIDE the
+   * narrow left `col-span-8` content column, not full page width, so the `lg`
+   * 2-col breakpoint makes the two cards cramped between ~1024–1500px. That
+   * route passes `grid grid-cols-1 min-[1500px]:grid-cols-2 gap-6` to keep the
+   * cards stacked (single column) until 1500px and only go side-by-side once
+   * there's genuinely room. No other surface is affected.
+   *
+   * Single-author path ignores this entirely (it's a full-width card, no grid).
+   */
+  gridClassName?: string;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -141,6 +159,10 @@ const AuthorsSection = ({
   showVerifiedBadge = true,
   staticWords,
   aboutAuthorLabel,
+  // Multi-author grid classes (2026-06-19). Default preserves the prior
+  // hardcoded layout so RD-page callers are byte-identical; news overrides it
+  // with a `min-[1500px]` breakpoint (see prop JSDoc above).
+  gridClassName = "grid grid-cols-1 lg:grid-cols-2 gap-6",
 }: AuthorsSectionProps) => {
   // Hard short-circuit. No skeleton, no shell, no min-height reservation —
   // SSR'd output has the section physically absent, so there's nothing to
@@ -224,7 +246,12 @@ const AuthorsSection = ({
       {/* "About the Authors" title — full-width within the section padding so
           it left-aligns with the grid below. */}
       {headingEl}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* OLD (preserved per repo rule "never delete old code") — hardcoded
+          grid; the column classes are now driven by the `gridClassName` prop
+          (default is this exact string) so a narrow-column consumer like the
+          news detail page can push the 2-col breakpoint out to 1500px.
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6"> */}
+      <div className={gridClassName}>
         {authors.map((author) => (
           <AuthorCard
             key={author.id}
