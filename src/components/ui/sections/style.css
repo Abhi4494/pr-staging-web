@@ -1327,7 +1327,19 @@
 
 /* /homepage/contact-form */
 .captcha-blog-and-news > div {
-  @apply flex-wrap md:flex-nowrap lg:flex-wrap;
+  /* 2026-06-19 — Keep the captcha canvas + "Enter Captcha Code" input on the
+     SAME row at the same breakpoint the form fields go 2-col. This rule used to
+     be viewport-based (`flex-wrap md:flex-nowrap lg:flex-wrap`): no-wrap only in
+     the md viewport range, then wrapping AGAIN at `lg:` — which pushed the input
+     below the canvas in the blog/news sidebar on screens ≥1024px. The
+     `.captcha-blog-and-news` root sits inside the form's `@container`
+     (ContactUs.tsx), so we now key off the FORM's own width via `@sm` — the same
+     breakpoint the grid uses for 2-col (ContactUs.tsx `defaultGridClass`). So the
+     canvas + input share a row exactly when the form is wide enough, and wrap
+     only on a genuinely narrow form. Used ONLY by the blog/news ContactUs form.
+     OLD (preserved per repo rule "never delete old code"):
+       @apply flex-wrap md:flex-nowrap lg:flex-wrap; */
+  @apply flex-wrap @sm:flex-nowrap;
 }
 .captcha-blog-and-news .child-wrapper {
   @apply bg-transparent text-white border border-contact-form-border;

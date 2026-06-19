@@ -29,7 +29,11 @@ const defaultInputStyle = {
 
 function ContactUs(props: Props) {
   const { emailClassName, xs, title = "", type = "blog" } = props;
-  if (false) console.log(emailClassName);
+  // 2026-06-19 — `xs` is no longer consumed (the grid is now container-query
+  // driven, see `defaultGridClass` below). Kept on the prop surface for
+  // backwards-compat with any caller; this no-op reference silences the
+  // unused-var lint, same pattern as `emailClassName`.
+  if (false) console.log(emailClassName, xs);
 
   // 2026-06-19 — Aligned this contact-us form with the lean request-sample
   // field set: one visible Full Name (+ hidden first_name/last_name mirrors
@@ -116,7 +120,10 @@ function ContactUs(props: Props) {
         value.trim() === "" ? "Phone Number is required" : null,
       style: {
         ...defaultInputStyle,
-        containerClass: "col-span-full @lg:col-span-1 gap-1",
+        // 2026-06-19 — was `@lg:col-span-1`; moved to `@sm` to break in step
+        // with the grid (see defaultGridClass note). Full-width while the form
+        // is 1-col, one cell once the grid is 2-col (≥@sm).
+        containerClass: "col-span-full @sm:col-span-1 gap-1",
       },
     },
     {
@@ -163,7 +170,15 @@ function ContactUs(props: Props) {
       style: {
         ...defaultInputStyle,
         inputClass: `border-0`,
-        containerClass: "tab-md:col-span-full",
+        // 2026-06-19 — keep the captcha (canvas + input) spanning the FULL form
+        // width whenever the grid is 2-col. Was keyed to the viewport
+        // (`tab-md` = ≤991px); now keyed to the form's own width via `@sm`, to
+        // break in step with the container-query grid above. When the grid is
+        // 1-col (narrow form) a single cell is already full width, so this is a
+        // no-op there.
+        // OLD (preserved per repo rule "never delete old code"):
+        //   containerClass: "tab-md:col-span-full",
+        containerClass: "@sm:col-span-full",
       },
     },
   ];
@@ -194,9 +209,39 @@ function ContactUs(props: Props) {
           onSubmit={handleFormSubmit}
           isCountryDataNeeded={true} // Indicate that this field is a phone input
           style={{
-            defaultGridClass: `grid grid-cols-1 lg:grid-cols-1 md:grid-cols-${
-              xs || 2
-            } @xs:gap-4 @xs:space-y-0 space-y-6`,
+            // 2026-06-19 — Fields now switch to 2-col based on the FORM's own
+            // width (container query) instead of the viewport. The old grid
+            // used viewport breakpoints (`md:grid-cols-2 lg:grid-cols-1`), so on
+            // screens >1280px it forced 1-col at `lg:` no matter how wide the
+            // form's column actually was — leaving the blog/news sidebar form
+            // stacked vertically (flex-col) even when the column had room for 2.
+            // The wrapper is `@container` (the CONTACT_US_STYLE div above), so
+            // `@sm:grid-cols-2` keys off the FORM's width, not the viewport.
+            // Threshold note: in the blog/news sidebar the form is far narrower
+            // than the viewport — at a 1440px viewport it measures only ~411px
+            // (DevTools-verified), so `@lg` (512px) never matched. `@sm` (24rem
+            // / 384px) is below that ~411px sidebar width so the fields go 2-col
+            // there, while still staying 1-col on phones (full-width form is
+            // ~330px) where 2 columns would be cramped — i.e. 2-col exactly when
+            // the form "has enough space". Phone + captcha fields below key off
+            // the same `@sm` so all break together. Used ONLY on blog/news
+            // detail pages; being container-query based it adapts safely to
+            // whatever width each layout gives it.
+            //
+            // Spacing: was `@xs:gap-4 @xs:space-y-0 space-y-6` — `space-y-6`
+            // (24px) was a fallback that only kicked in BELOW `@xs` (20rem /
+            // 320px). In the blog/news sidebar the form drops under 320px on
+            // narrower desktops (e.g. ~273px at a 1024px viewport), so it hit
+            // that 24px fallback and put oversized gaps above/below every field
+            // — most visible around the (2-line) captcha. A CSS grid's own `gap`
+            // already spaces rows at any width, so `space-y` here was redundant.
+            // Replaced with a flat `gap-4` (16px) → consistent rhythm at every
+            // width and no more 24px fallback. (≥320px was already 16px via
+            // `@xs:gap-4`, so the wide/2-col layout is unchanged.)
+            // OLD (preserved per repo rule "never delete old code"):
+            //   defaultGridClass: `grid grid-cols-1 lg:grid-cols-1 md:grid-cols-${xs || 2} @xs:gap-4 @xs:space-y-0 space-y-6`,
+            //   (intermediate) `grid grid-cols-1 @sm:grid-cols-2 @xs:gap-4 @xs:space-y-0 space-y-6`
+            defaultGridClass: `grid grid-cols-1 @sm:grid-cols-2 gap-4`,
             gridCols: 1, // Single column for mobile, can be changed dynamically
             gap: 4, // Gap between fields
             SubmitbuttonClass:
