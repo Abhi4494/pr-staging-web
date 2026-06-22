@@ -27,7 +27,14 @@ const useCountryData = (isNeeded = true) => {
       const iti = intlTelInput(inputElement, {
         initialCountry: "auto",
         geoIpLookup: function (callback) {
-          fetch("https://ipapi.co/json/", {
+          // Was a direct browser call to ipapi.co — blocked by CORS (ipapi's
+          // free tier omits Access-Control-Allow-Origin for our origin). Now
+          // routed through our same-origin /api/geo proxy (Vercel geo header →
+          // ipapi server-to-server fallback). See src/app/api/geo/route.ts.
+          // fetch("https://ipapi.co/json/", {
+          //   headers: { Accept: "application/json" },
+          // })
+          fetch("/api/geo", {
             headers: { Accept: "application/json" },
           })
             .then((resp) => resp.json())
