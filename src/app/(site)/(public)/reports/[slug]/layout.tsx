@@ -65,6 +65,19 @@ import {
   type LanguageVersion,
 } from "@/lib/mcr/lang";
 
+// ISR (2026-06-22 — LCP roadmap, RD-detail batch). See the full rationale on
+// /resource-center/[slug]/page.tsx. Short version: this route was rendering
+// fully dynamically (no `generateStaticParams` + no `revalidate` → Next has no
+// cached copy to serve, so every request re-renders), which made field TTFB the
+// dominant share of the failing mobile LCP. NOTE the directive lives HERE on the
+// LAYOUT, not page.tsx: the MCR page.tsx is a "use client" component (segment
+// config is server-only and ignored there), and this server layout is what does
+// the SSR detail fetch + renders the banner/H1 LCP element. `revalidate = 300`
+// makes Next render each slug once, cache the output for 5 min, and serve hits
+// from cache with near-zero TTFB. Matches the homepage (revalidate = 300).
+// Reversible — delete this line to return to dynamic SSR.
+export const revalidate = 300;
+
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 

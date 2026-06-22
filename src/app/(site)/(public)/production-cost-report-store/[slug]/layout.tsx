@@ -51,6 +51,19 @@ import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
 
+// ISR (2026-06-22 — LCP roadmap, RD-detail batch). See the full rationale on
+// /resource-center/[slug]/page.tsx. Short version: this route was rendering
+// fully dynamically (no `generateStaticParams` + no `revalidate` → Next has no
+// cached copy to serve, so every request re-renders), which made field TTFB the
+// dominant share of the failing mobile LCP. NOTE the directive lives HERE on the
+// LAYOUT, not page.tsx: the PCR-product page.tsx is a "use client" component
+// (segment config is server-only and ignored there), and this server layout is
+// what does the SSR product-detail fetch + renders the banner/H1 LCP element.
+// `revalidate = 300` makes Next render each slug once, cache the output for
+// 5 min, and serve hits from cache with near-zero TTFB. Matches the homepage
+// (revalidate = 300). Reversible — delete this line to return to dynamic SSR.
+export const revalidate = 300;
+
 const getPostProductsDetailCached = cache(async (bodyData: { url: string }) => {
   try {
     const resp = await fetchPostProductsDetail(bodyData);

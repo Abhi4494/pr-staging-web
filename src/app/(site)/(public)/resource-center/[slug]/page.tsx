@@ -52,6 +52,33 @@ import type { LanguageVersion } from "@/lib/localization/types";
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
 
+// ISR (2026-06-22 — LCP roadmap, foundation fix for the #1-traffic CrUX page).
+//
+// WHY: this route previously had NO `revalidate` export and NO
+// `generateStaticParams`. Every data fetch below uses axios
+// (`fetchPostServerPriceTrendsProductDetail`, testimonials, client logos,
+// counters, authors, latest-news), and axios is invisible to Next's Data
+// Cache — so on a dynamic `[slug]` segment with no `revalidate`, Next renders
+// this page on EVERY request (uncached SSR). Prod confirmed this: the response
+// carried `Cache-Control: private, no-cache, no-store` with no `x-vercel-cache`
+// header at all.
+//
+// IMPACT: PSI field (CrUX, mobile) on /resource-center/crude-oil-price-trends
+// measured TTFB = 1,687 ms — 58% of the failing LCP (2,922 ms; bar 2,500 ms).
+// The mobile LCP element is the H1 TEXT (not an image), and field LCP ≈ FCP,
+// so LCP is gated almost entirely by how fast the first byte arrives. Making
+// the route ISR lets Next render each slug once, cache the HTML/RSC payload at
+// the edge for `revalidate` seconds, and serve subsequent hits from CDN cache
+// with near-zero TTFB. axios fetches then run only on background regeneration,
+// not per request. Expected field LCP ~2,922 ms → comfortably < 2,500 ms.
+//
+// TRADEOFF: content can be up to `revalidate` seconds stale. 300 s matches the
+// homepage (which already uses revalidate = 300). On-demand cache-bust on
+// admin-save is the deferred follow-up that later makes edits instant again
+// (see project_rd_ondemand_revalidation_deferred). Fully reversible — delete
+// this line to return to dynamic SSR.
+export const revalidate = 300;
+
 const getPriceTrendDetail = cache(async (slug: string) => {
   const apiBody = { url: slug };
   const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
