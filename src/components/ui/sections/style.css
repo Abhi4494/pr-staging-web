@@ -1337,9 +1337,35 @@
      breakpoint the grid uses for 2-col (ContactUs.tsx `defaultGridClass`). So the
      canvas + input share a row exactly when the form is wide enough, and wrap
      only on a genuinely narrow form. Used ONLY by the blog/news ContactUs form.
+
+     2026-06-22 — Keyed to the SAME non-monotonic md/lg/1280 VIEWPORT chain as
+     the grid (ContactUs.tsx defaultGridClass), so the captcha row breaks in step
+     with the 1↔2 col switch. The canvas + input share one row (`flex-nowrap`)
+     exactly when the form is WIDE — the md full-width band (768–1023) and the
+     ≥1280 sidebar 2-col band — and stack (`flex-wrap`: canvas + refresh on row 1,
+     the `w-full` "Enter Captcha Code" input dropping to row 2) when the form is
+     narrow — mobile (<768) and the lg sidebar (1024–1279):
+       • base  (<768)      → flex-wrap     (narrow, stacked)
+       • md    (768–1023)  → flex-nowrap   (full-width form, one row)
+       • lg    (1024–1279) → flex-wrap     (narrow sidebar, stacked)
+       • ≥1280 (xl)        → flex-nowrap   (sidebar 2-col, one row)
+     `gap-y-2` tightens the wrapped row-gap (was the flex `gap-3` / 12px in both
+     axes) so the 2-line captcha isn't over-spaced vertically while keeping the
+     12px horizontal gap between canvas and button.
+     Why viewport not container: see the ContactUs.tsx defaultGridClass note —
+     the lg/xl sidebar widths overlap, so only the viewport can tell the bands
+     apart. History: `flex-wrap md:flex-nowrap lg:flex-wrap` (no 1280 re-enable →
+     ≥1280 stayed wrapped) → container detour (`@sm`/`@min-[388px]`/`@min-[354px]`/
+     `min-[1280px]`, which dropped the md/lg chain → md full-width form wrapped
+     wrong). This restores md/lg AND adds the missing `min-[1280px]:flex-nowrap`.
      OLD (preserved per repo rule "never delete old code"):
-       @apply flex-wrap md:flex-nowrap lg:flex-wrap; */
-  @apply flex-wrap @sm:flex-nowrap;
+       @apply flex-wrap md:flex-nowrap lg:flex-wrap;
+       @apply flex-wrap @sm:flex-nowrap;
+       @apply flex-wrap gap-y-2 @min-[388px]:flex-nowrap;
+       @apply flex-wrap gap-y-2 @min-[354px]:flex-nowrap;
+       @apply flex-wrap gap-y-2 min-[1280px]:flex-nowrap;
+       (min-[1280px] lost cascade to lg) @apply ... min-[1280px]:flex-nowrap; */
+  @apply flex-wrap gap-y-2 md:flex-nowrap lg:flex-wrap xl:flex-nowrap;
 }
 .captcha-blog-and-news .child-wrapper {
   @apply bg-transparent text-white border border-contact-form-border;
