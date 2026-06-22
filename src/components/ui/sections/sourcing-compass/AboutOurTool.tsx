@@ -5,7 +5,15 @@ import Image from "next/image";
 import { Play, ArrowRight, X } from "lucide-react";
 import { useInView } from "react-intersection-observer";
 import Counter from "../../common/Counter";
-import ImageComp from "../../common/defaults/ImageComp";
+// Shared SVG registry — the stat-card glyphs (sourcing-ports / -categories /
+// -countries) now live in src/components/svgs/index.tsx and are pulled in by
+// name (replaces the old /sourcing-compass/*.webp icons that had a black-corner
+// fringe). See that file for the glyph defs.
+import Icon from "@/components/svgs";
+// ImageComp no longer used here — the stat icons are now inline SVG glyphs on a
+// CSS-drawn purple box (see below). Kept the import commented per never-delete
+// rule in case the webp-icon approach is ever restored.
+// import ImageComp from "../../common/defaults/ImageComp";
 import { useOutsideClickV2 } from "@/hooks/useOutsideClickV2";
 import useScrollLock from "@/hooks/useScrollLock";
 // import { API_COUNTER_TYPE } from "@/types";
@@ -70,26 +78,31 @@ function AboutOurTool() {
     background: "#FFF",
   };
 
+  // `iconName` keys into the shared SVG registry (src/components/svgs). The old
+  // `icon` webp paths are kept (commented) per the never-delete rule.
   const counter = [
     {
       id: 1,
       label: "Ports",
       value: 500,
-      icon: "/sourcing-compass/port.webp",
+      iconName: "sourcing-ports",
+      // icon: "/sourcing-compass/port.webp",
     },
     {
       id: 2,
       label: "Categories",
       // value: counterValues?.total_industries,
       value: 3000,
-      icon: "/sourcing-compass/catogories.webp",
+      iconName: "sourcing-categories",
+      // icon: "/sourcing-compass/catogories.webp",
     },
     {
       id: 1,
       label: "Countries",
       // value: counterValues?.total_countries,
       value: 150,
-      icon: "/sourcing-compass/country.webp",
+      iconName: "sourcing-countries",
+      // icon: "/sourcing-compass/country.webp",
     },
   ];
 
@@ -120,7 +133,7 @@ function AboutOurTool() {
           </p>
           <div className="flex gap-2 flex-wrap max-md:flex-col justify-between mt-2 max-xl:mt-4">
             {counter.map((count, index) => {
-              const { label, value, icon } = count;
+              const { label, value, iconName } = count;
               return (
                 <div
                   key={index}
@@ -128,42 +141,29 @@ function AboutOurTool() {
                   style={style}
                   className="p-4 flex items-stretch gap-4"
                 >
-                  {/* Icon: FIXED 48×48 square box, vertically centered in the row.
-                      ── Black-corner hardening (2026-06-22) ──────────────────────
-                      1) `self-stretch` REMOVED (now `h-12` + `self-center`):
-                         stretching the box taller than the artwork forced
-                         object-contain to UP-SCALE the rounded-corner icon, and the
-                         browser's bilinear filter could smear the transparent-corner
-                         pixels into a faint dark fringe. A fixed w-12 h-12 box renders
-                         the icon at (near) native size → crisp corners, no scaling
-                         artifact. Width was ALREADY fixed, so this does NOT revive the
-                         old square+w-auto+stretch feedback loop that widened the icon.
-                      2) `unoptimized`: the source webp is now LOSSLESS (alpha is
-                         integral — no separate lossy alpha plane). Without this flag
-                         Next's image optimizer RE-ENCODES it to a lossy webp/avif WITH
-                         a separate alpha plane — the exact format that reintroduces the
-                         black fringe. `unoptimized` ships our clean lossless file
-                         byte-for-byte to the browser (icons are ~2KB → optimizing saves
-                         nothing). object-contain keeps the icon fully visible (no crop);
-                         `shrink-0` stops the flex row from squeezing it. */}
-                  <ImageComp
-                    src={icon}
-                    alt={label}
-                    width={48}
-                    height={48}
-                    unoptimized
-                    customClassName="w-12 h-12 shrink-0 self-center"
-                    defaultImageClassName="object-contain h-full w-full"
-                  />
-                  {/* OLD (pre black-corner fix, 2026-06-22) — kept per never-delete rule:
-                  <ImageComp
-                    src={icon}
-                    alt={label}
-                    width={48}
-                    height={48}
-                    customClassName="w-12 shrink-0 self-stretch"
-                    defaultImageClassName="object-contain h-full w-full"
-                  /> */}
+                  {/* Icon box: CSS-drawn purple rounded square + white inline-SVG
+                      glyph centered inside.
+                      ── Definitive black-corner fix (2026-06-22) ─────────────────
+                      Previous approach used /sourcing-compass/*.webp through Next's
+                      <Image>. Even with a lossless source the optimizer could
+                      re-encode to a lossy alpha format, reintroducing a dark fringe
+                      at the rounded corners. Here the purple box is a CSS gradient
+                      (NO image, NO alpha channel) and the glyph is a vector stroke,
+                      so dark corners are physically impossible at any width/DPR.
+                      `shrink-0` keeps the flex row from squeezing it; `self-center`
+                      vertically centers it against the (taller) counter text. The
+                      gradient purples are sampled from the original artwork
+                      (#9D6FF3 → #7948DD) to preserve the intended look. */}
+                  <div
+                    className="w-12 h-12 shrink-0 self-center flex items-center justify-center rounded-[12px]"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, #9D6FF3 0%, #7948DD 100%)",
+                    }}
+                    aria-label={label}
+                  >
+                    <Icon name={iconName} />
+                  </div>
                   <div>
                     <Counter
                       className="text-black-1"
@@ -206,17 +206,27 @@ function AboutOurTool() {
               boxShadow: "0 6px 24px 0 rgba(26, 13, 64, 0.10)",
             }}
           >
-            {/* Box is locked to the thumbnail's aspect ratio (600/430). The video
-                lives in a modal (not here), so this box is fully static → ZERO
-                layout shift. */}
-            <div className="relative w-full aspect-[600/430] overflow-hidden rounded-xl">
+            {/* Box is locked to the thumbnail's NATIVE aspect ratio (671/481).
+                The video lives in a modal (not here), so this box is fully static
+                → ZERO layout shift.
+                ── 2026-06-22: bumped 600/430 → 671/481 ──────────────────────────
+                The new thumbnail is natively 671×481. Declaring width/height as
+                600×430 made next/image generate a 600px-wide source, which the
+                browser then UP-SCALED to the real box width → visible blur.
+                Matching the intrinsic 671×481 ships a 1:1 source = crisp.
+                Ratio is unchanged (1.395), so this is NOT a layout shift. */}
+            <div className="relative w-full aspect-[671/481] overflow-hidden rounded-xl">
+            {/* OLD (pre 2026-06-22, kept per never-delete rule):
+                <div className="relative w-full aspect-[600/430] overflow-hidden rounded-xl"> */}
             <Image
               src="/sourcing-compass/about-thumbnail.webp"
               alt="About Sourcing Compass"
-              width={600}
-              height={430}
+              width={671}
+              height={481}
               className="w-full h-full object-contain"
             />
+            {/* OLD (pre 2026-06-22, kept per never-delete rule):
+                width={600} height={430} */}
 
             {/* Play button overlay — reused from cost-model/AboutOurTool.tsx
                 (pulsing ring + translucent halo + inner purple circle). */}

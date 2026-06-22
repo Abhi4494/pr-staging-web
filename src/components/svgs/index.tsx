@@ -1026,6 +1026,116 @@ const icons: Record<IconProps["name"], JSX.Element> = {
       />
     </svg>
   ),
+  // ── Sourcing-Compass "About Our Tool" stat glyphs (added 2026-06-22) ─────────
+  // White-stroke line icons designed to sit on the CSS-drawn purple gradient box
+  // in AboutOurTool.tsx (replaces the old /sourcing-compass/*.webp icons that had
+  // a black-corner fringe). viewBox 0 0 22 22, stroke="white".
+  "sourcing-ports": (
+    // Bar chart → "Ports"
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="22"
+      height="22"
+      viewBox="0 0 22 22"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M2.62891 2.62891V16.6425C2.62891 17.1071 2.81346 17.5526 3.14197 17.8812C3.47048 18.2097 3.91603 18.3942 4.38061 18.3942H18.3942"
+        stroke="white"
+        strokeWidth="1.7517"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M15.7656 14.8896V7.88281"
+        stroke="white"
+        strokeWidth="1.7517"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M11.3867 14.8891V4.37891"
+        stroke="white"
+        strokeWidth="1.7517"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7.00781 14.8893V12.2617"
+        stroke="white"
+        strokeWidth="1.7517"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
+  "sourcing-categories": (
+    // Stacked layers → "Categories"
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="22"
+      height="22"
+      viewBox="0 0 22 22"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M11.2363 1.90992C11.0081 1.80582 10.7602 1.75195 10.5094 1.75195C10.2586 1.75195 10.0106 1.80582 9.78243 1.90992L2.27639 5.32574C2.12097 5.39427 1.98883 5.50651 1.89606 5.6488C1.8033 5.79109 1.75391 5.95728 1.75391 6.12714C1.75391 6.297 1.8033 6.46319 1.89606 6.60548C1.98883 6.74777 2.12097 6.86001 2.27639 6.92854L9.79119 10.3531C10.0194 10.4572 10.2673 10.5111 10.5181 10.5111C10.769 10.5111 11.0169 10.4572 11.2451 10.3531L18.7599 6.9373C18.9153 6.86877 19.0475 6.75653 19.1402 6.61424C19.233 6.47195 19.2824 6.30576 19.2824 6.1359C19.2824 5.96604 19.233 5.79985 19.1402 5.65756C19.0475 5.51527 18.9153 5.40302 18.7599 5.33449L11.2363 1.90992Z"
+        stroke="white"
+        strokeWidth="1.7517"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M1.75 10.5117C1.74959 10.6792 1.79722 10.8434 1.88726 10.9846C1.9773 11.1259 2.10597 11.2384 2.258 11.3087L9.79031 14.7333C10.0173 14.8361 10.2637 14.8893 10.5129 14.8893C10.7621 14.8893 11.0084 14.8361 11.2355 14.7333L18.7503 11.3175C18.9053 11.2478 19.0367 11.1345 19.1285 10.9915C19.2202 10.8484 19.2684 10.6817 19.267 10.5117"
+        stroke="white"
+        strokeWidth="1.7517"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M1.75 14.8906C1.74959 15.0581 1.79722 15.2223 1.88726 15.3635C1.9773 15.5048 2.10597 15.6173 2.258 15.6876L9.79031 19.1122C10.0173 19.215 10.2637 19.2682 10.5129 19.2682C10.7621 19.2682 11.0084 19.215 11.2355 19.1122L18.7503 15.6964C18.9053 15.6267 19.0367 15.5134 19.1285 15.3704C19.2202 15.2273 19.2684 15.0606 19.267 14.8906"
+        stroke="white"
+        strokeWidth="1.7517"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
+  "sourcing-countries": (
+    // Globe → "Countries"
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="22"
+      height="22"
+      viewBox="0 0 22 22"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M10.5085 19.269C15.3457 19.269 19.267 15.3476 19.267 10.5105C19.267 5.67327 15.3457 1.75195 10.5085 1.75195C5.67132 1.75195 1.75 5.67327 1.75 10.5105C1.75 15.3476 5.67132 19.269 10.5085 19.269Z"
+        stroke="white"
+        strokeWidth="1.7517"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10.5112 1.75195C8.26224 4.11338 7.00781 7.24944 7.00781 10.5105C7.00781 13.7715 8.26224 16.9075 10.5112 19.269C12.7602 16.9075 14.0146 13.7715 14.0146 10.5105C14.0146 7.24944 12.7602 4.11338 10.5112 1.75195Z"
+        stroke="white"
+        strokeWidth="1.7517"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M1.75 10.5117H19.267"
+        stroke="white"
+        strokeWidth="1.7517"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
 };
 
 const Icon: FC<IconProps> = ({ name, className }) => {
