@@ -97,10 +97,10 @@ function PR_Footer(props: Props) {
       header: "Useful Links",
       viewAllLink: "",
       links: [
-        {
-          linkText: "Testimonial",
-          link: "#",
-        },
+        // {
+        //   linkText: "Testimonial",
+        //   link: "#",
+        // },
         {
           linkText: "Press Releases",
           link: "pressreleases",
@@ -113,10 +113,10 @@ function PR_Footer(props: Props) {
           linkText: "Careers",
           link: "careers",
         },
-        {
-          linkText: "Who We Are",
-          link: "#",
-        },
+        // {
+        //   linkText: "Who We Are",
+        //   link: "#",
+        // },
         {
           linkText: "Term Of Use",
           link: "term-and-condition",
@@ -132,22 +132,22 @@ function PR_Footer(props: Props) {
       header: "Solutions",
       viewAllLink: "",
       links: [
-        {
-          linkText: "How We Work",
-          link: "#",
-        },
-        {
-          linkText: "Tail Spend Management",
-          link: "#",
-        },
-        {
-          linkText: "Full Time Engagement",
-          link: "#",
-        },
-        {
-          linkText: "Custom Research",
-          link: "#",
-        },
+        // {
+        //   linkText: "How We Work",
+        //   link: "#",
+        // },
+        // {
+        //   linkText: "Tail Spend Management",
+        //   link: "#",
+        // },
+        // {
+        //   linkText: "Full Time Engagement",
+        //   link: "#",
+        // },
+        // {
+        //   linkText: "Custom Research",
+        //   link: "#",
+        // },
         {
           linkText: "Subscriptions",
           link: "priceindex/subscription",

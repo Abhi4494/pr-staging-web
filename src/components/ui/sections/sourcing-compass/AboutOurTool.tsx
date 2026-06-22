@@ -21,8 +21,8 @@ import useScrollLock from "@/hooks/useScrollLock";
 
 function AboutOurTool() {
   // ── Video popup state (ported from cost-model/AboutOurTool.tsx) ──────────────
-  // The in-page thumbnail (about-thumbnail.png — was .webp until 2026-06-22) is
-  // PERMANENT as an APPROACH: we never swap a <video> into the page flow. Instead
+  // The in-page thumbnail (about-thumbnail.webp) is PERMANENT as an APPROACH:
+  // we never swap a <video> into the page flow. Instead
   // the video plays at full 16:9 inside a fixed-position modal, so the page box
   // never shifts (zero CLS) and the video is never scaled down to fit the
   // thumbnail's box. (The image asset itself can be re-arted; the modal pattern
@@ -220,22 +220,25 @@ function AboutOurTool() {
             <div className="relative w-full aspect-[671/481] overflow-hidden rounded-xl">
             {/* OLD (pre 2026-06-22, kept per never-delete rule):
                 <div className="relative w-full aspect-[600/430] overflow-hidden rounded-xl"> */}
-            {/* ── 2026-06-22: swapped about-thumbnail.webp → .png ──────────────
-                User supplied a new PNG thumbnail (native 1190×853). Ratio is
-                1.395 — IDENTICAL to the old 671×481 (1.395) — so the box ratio
-                (aspect-[671/481]) is unchanged → ZERO layout shift. Declaring
-                width/height at the PNG's intrinsic 1190×853 lets next/image emit
-                a 1:1 source for the box width = crisp (no up-scale blur). */}
+            {/* ── 2026-06-22: re-art thumbnail at native 1190×853 ──────────────
+                User supplied a new thumbnail. It briefly shipped as a .png while
+                we eye-tested for blur; the final asset is a same-dimension WEBP
+                (1190×853, 84KB) — lighter than the 378KB png with no visible blur.
+                Ratio is 1.395 — IDENTICAL to the old 671×481 (1.395) — so the box
+                ratio (aspect-[671/481]) is unchanged → ZERO layout shift. Declaring
+                width/height at the intrinsic 1190×853 lets next/image emit a 1:1
+                source for the box width = crisp (no up-scale blur). */}
             <Image
-              src="/sourcing-compass/about-thumbnail.png"
+              src="/sourcing-compass/about-thumbnail.webp"
               alt="About Sourcing Compass"
               width={1190}
               height={853}
               className="w-full h-full object-contain"
             />
-            {/* OLD (pre 2026-06-22, kept per never-delete rule):
-                src="/sourcing-compass/about-thumbnail.webp" width={671} height={481}
-                (and earlier: width={600} height={430}) */}
+            {/* OLD (kept per never-delete rule):
+                src=".../about-thumbnail.png" (blur-test asset, 2026-06-22);
+                earlier src=".../about-thumbnail.webp" width={671} height={481};
+                and earliest width={600} height={430} */}
 
             {/* Play button overlay — reused from cost-model/AboutOurTool.tsx
                 (pulsing ring + translucent halo + inner purple circle). */}
@@ -305,9 +308,10 @@ function AboutOurTool() {
                 // the bundle/git history stays light and playback streams via
                 // CDN range-requests.
                 src="https://d3jmviwbyolu2u.cloudfront.net/procurement/sourcing_compass_showcase_video_procurement_resource.mp4"
-                // 2026-06-22: poster swapped .webp → new .png to match the
-                // in-page thumbnail (OLD: /sourcing-compass/about-thumbnail.webp)
-                poster="/sourcing-compass/about-thumbnail.png"
+                // 2026-06-22: poster matches the in-page thumbnail — final
+                // asset is the new same-dimension webp (briefly a .png for a
+                // blur eye-test). OLD: about-thumbnail.png
+                poster="/sourcing-compass/about-thumbnail.webp"
                 controls
                 playsInline
                 className="absolute inset-0 h-full w-full object-contain"
