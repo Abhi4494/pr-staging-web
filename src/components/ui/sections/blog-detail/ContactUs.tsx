@@ -122,8 +122,17 @@ function ContactUs(props: Props) {
         ...defaultInputStyle,
         // 2026-06-19 — was `@lg:col-span-1`; moved to `@sm` to break in step
         // with the grid (see defaultGridClass note). Full-width while the form
-        // is 1-col, one cell once the grid is 2-col (≥@sm).
-        containerClass: "col-span-full @sm:col-span-1 gap-1",
+        // is 1-col, one cell once the grid is 2-col.
+        // 2026-06-22 — Phone is now just a NORMAL cell (no col-span dance). It
+        // auto-spans 1 column in the 2-col bands (md, ≥1280) where it pairs with
+        // Company Name, and in the 1-col bands (base, lg) `grid-cols-1` already
+        // makes every cell full width — so an explicit `col-span-full` was
+        // redundant. The grid (defaultGridClass) alone drives the 1↔2 col switch.
+        // OLD: containerClass: "col-span-full @sm:col-span-1 gap-1",
+        // OLD: containerClass: "col-span-full @min-[388px]:col-span-1 gap-1",
+        // OLD: containerClass: "col-span-full @min-[354px]:col-span-1 gap-1",
+        // OLD: containerClass: "col-span-full min-[1280px]:col-span-1 gap-1",
+        containerClass: "gap-1",
       },
     },
     {
@@ -178,7 +187,19 @@ function ContactUs(props: Props) {
         // no-op there.
         // OLD (preserved per repo rule "never delete old code"):
         //   containerClass: "tab-md:col-span-full",
-        containerClass: "@sm:col-span-full",
+        // 2026-06-22 — Captcha ALWAYS spans the full form width: `col-span-full`
+        // unconditionally. It must span both columns in EITHER 2-col band (md
+        // full-width form, and ≥1280 sidebar) so the canvas + input share one
+        // row; in the 1-col bands `col-span-full` is just the natural full width.
+        // (Earlier `min-[1280px]:col-span-full` left the captcha as a half-width
+        // single cell in the md 2-col band — wrong.) The wrap/no-wrap of the
+        // canvas-vs-input row is handled separately by `.captcha-blog-and-news`
+        // in style.css, keyed to the same md/lg/1280 chain.
+        // OLD: containerClass: "@sm:col-span-full",
+        // OLD: containerClass: "@min-[388px]:col-span-full",
+        // OLD: containerClass: "@min-[354px]:col-span-full",
+        // OLD: containerClass: "min-[1280px]:col-span-full",
+        containerClass: "col-span-full",
       },
     },
   ];
@@ -238,10 +259,47 @@ function ContactUs(props: Props) {
             // Replaced with a flat `gap-4` (16px) → consistent rhythm at every
             // width and no more 24px fallback. (≥320px was already 16px via
             // `@xs:gap-4`, so the wide/2-col layout is unchanged.)
+            // 2026-06-22 — VIEWPORT-breakpoint chain (NOT a container query), and
+            // NON-MONOTONIC by design (1→2→1→2 as the screen grows), because the
+            // blog/news sidebar column collapses to `col-span-full` (full width)
+            // in the md range:
+            //   • base   (<768)       → grid-cols-1  : mobile, form ~330px, 1-col
+            //   • md     (768–1023)   → grid-cols-2  : sidebar is FULL WIDTH here
+            //                                          (~850px), tons of room → 2-col
+            //   • lg     (1024–1279)  → grid-cols-1  : sidebar is narrow (~300px),
+            //                                          2-col looked cramped → 1-col
+            //                                          (stakeholder: "1-col for
+            //                                          ONLY 1279–1024")
+            //   • ≥1280  (xl)         → grid-cols-2  : sidebar has room again →
+            //                                          2-col (original ask)
+            // Why viewport and not container: the lg sidebar (~300px) and the xl
+            // sidebar (~360px) widths OVERLAP the md/desktop cases the wrong way,
+            // so no single container-width threshold can separate "1024–1279 →
+            // 1-col" from "md full-width → 2-col" and "≥1280 → 2-col". Only the
+            // viewport knows which layout context we're in. Uses the NAMED `xl`
+            // (= 1280px; the project keeps Tailwind's default breakpoints since
+            // its custom `screens` are under `theme.extend`). NB: an arbitrary
+            // `min-[1280px]` does NOT work here — Tailwind v4 sorts arbitrary
+            // min-[] variants in a separate group that lands BEFORE the named
+            // breakpoints, so `lg:grid-cols-1` won the cascade at ≥1280 and the
+            // grid stayed 1-col; the named `xl` sorts after `lg` and wins.
+            // Phone + captcha + the captcha wrap CSS all key off the SAME
+            // md/lg/xl chain so they break in step. Used ONLY on blog/news
+            // detail pages.
+            // History: started `md:grid-cols-2 lg:grid-cols-1` (no xl → >1280 was
+            // stuck 1-col); my container-query detour (`@sm` → `@min-[388px]` →
+            // `@min-[354px]`) pinned 1280 but DROPPED the md/lg chain, so the md
+            // full-width form went 1-col + stretched. This restores md/lg AND
+            // adds the missing `min-[1280px]:grid-cols-2`.
             // OLD (preserved per repo rule "never delete old code"):
             //   defaultGridClass: `grid grid-cols-1 lg:grid-cols-1 md:grid-cols-${xs || 2} @xs:gap-4 @xs:space-y-0 space-y-6`,
             //   (intermediate) `grid grid-cols-1 @sm:grid-cols-2 @xs:gap-4 @xs:space-y-0 space-y-6`
-            defaultGridClass: `grid grid-cols-1 @sm:grid-cols-2 gap-4`,
+            //   (then)         `grid grid-cols-1 @sm:grid-cols-2 gap-4`
+            //   (then)         `grid grid-cols-1 @min-[388px]:grid-cols-2 gap-4`
+            //   (then)         `grid grid-cols-1 @min-[354px]:grid-cols-2 gap-4`
+            //   (then)         `grid grid-cols-1 min-[1280px]:grid-cols-2 gap-4`
+            //   (then, min-[1280px] lost cascade to lg) same with `min-[1280px]:grid-cols-2`
+            defaultGridClass: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4`,
             gridCols: 1, // Single column for mobile, can be changed dynamically
             gap: 4, // Gap between fields
             SubmitbuttonClass:
