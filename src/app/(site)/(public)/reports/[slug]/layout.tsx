@@ -103,6 +103,21 @@ export async function generateMetadata({ params }: UrlParams) {
   // const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
   const response = await fetchMCRReportCommonDetails(body);
 
+  // Null-guard (2026-06-22). `fetchMCRReportCommonDetails` returns `null` on a
+  // non-200 / network error — including the backend's HTTP 404
+  // `{"statusCode":404,"message":"Report details not found!"}` for any unknown
+  // report slug. Reading `response.data` on that null threw an UNCAUGHT
+  // TypeError ("Cannot read properties of null (reading 'data')") inside
+  // generateMetadata, surfacing as a hard 500 on every non-existent
+  // /reports/<slug> (bots, typos, stale links). The layout BODY below already
+  // fail-softs via `if (!response) notFound()`, but generateMetadata runs FIRST
+  // and crashed before the body's guard could turn it into a 404. Returning
+  // here yields empty metadata (no crash) and lets the body's notFound()
+  // produce a clean 404. This is the ONLY RD detail route with the gap — the
+  // others' fetchers return an object/guarded value (never raw null), so they
+  // 200 on bad slugs rather than crash.
+  if (!response) return;
+
   // const { price_trend_seo_data: seoData } = response.data;
   const seoData = response.data;
 
