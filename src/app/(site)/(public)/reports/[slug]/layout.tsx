@@ -78,6 +78,22 @@ import {
 // Reversible — delete this line to return to dynamic SSR.
 export const revalidate = 300;
 
+// ISR ELIGIBILITY (2026-06-22 — the half of the fix the first pass missed).
+// `revalidate` ALONE is inert on a dynamic `[slug]` segment: verified on a clean
+// local prod build + `next start` that this route still served
+// `Cache-Control: private, no-cache, no-store` (no `x-nextjs-cache`) with the
+// build table marking it `ƒ (Dynamic)` + a BLANK Revalidate column. In Next 15 a
+// parametric route only becomes ISR-eligible when it ALSO exports
+// `generateStaticParams`; without it there is no static-generation pass for the
+// cache to attach to. Returning `[]` prerenders ZERO slugs at build (build stays
+// fast — no enumerating every report) while flipping the segment into ISR mode:
+// `dynamicParams` defaults to true, so the first hit for any slug renders
+// on-demand AND caches for `revalidate` seconds. Confirmed locally: route flips
+// to `● (SSG)` and serves `s-maxage=300` + `x-nextjs-cache: MISS→HIT`.
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 

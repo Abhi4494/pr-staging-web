@@ -79,6 +79,29 @@ import type { LanguageVersion } from "@/lib/localization/types";
 // this line to return to dynamic SSR.
 export const revalidate = 300;
 
+// ISR ELIGIBILITY (2026-06-22 — diagnostic fix for the dead `revalidate` above).
+//
+// `revalidate = 300` on its own does NOTHING on a DYNAMIC `[slug]` segment:
+// verified via a clean local prod build + `next start` that this route still
+// served `Cache-Control: private, no-cache, no-store` with no `x-nextjs-cache`
+// header (fully dynamic), while the static listing `/resource-center` and the
+// homepage correctly served `s-maxage` + `x-nextjs-cache: HIT` on the SAME
+// build. The build route table also showed this route as `ƒ (Dynamic)` with a
+// BLANK Revalidate column — proof `revalidate` was being ignored.
+//
+// In Next 15 a parametric route only becomes ISR-eligible when it ALSO exports
+// `generateStaticParams`. With it absent, Next has no static-generation pass to
+// attach the cache to, so the route renders per-request and `revalidate` is
+// inert. Returning `[]` prerenders ZERO slugs at build time (build stays fast,
+// no need to enumerate every product) while still flipping the segment into
+// ISR mode: `dynamicParams` defaults to true, so the first request for any slug
+// renders on-demand AND CACHES the result for `revalidate` seconds. Subsequent
+// hits serve from cache with near-zero TTFB — which is the whole point of the
+// LCP fix (field TTFB was 1,687 ms = 58% of the failing 2,922 ms LCP).
+export async function generateStaticParams() {
+  return [];
+}
+
 const getPriceTrendDetail = cache(async (slug: string) => {
   const apiBody = { url: slug };
   const response = await fetchPostServerPriceTrendsProductDetail(apiBody);

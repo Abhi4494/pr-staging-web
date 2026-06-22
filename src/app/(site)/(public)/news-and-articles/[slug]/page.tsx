@@ -34,6 +34,23 @@ import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 
 export const revalidate = 300;
 
+// ISR ELIGIBILITY (2026-06-22). `revalidate` ALONE is INERT on a dynamic
+// `[slug]` segment — verified on a clean local prod build + `next start` that
+// the sibling RD routes served `Cache-Control: private, no-cache, no-store` (no
+// `x-nextjs-cache`) and the build table marked them `ƒ (Dynamic)` with a BLANK
+// Revalidate column, despite their `revalidate = 300`. In Next 15 a parametric
+// route only becomes ISR-eligible when it ALSO exports `generateStaticParams`;
+// without it there is no static-generation pass for the cache to attach to, so
+// every request re-renders. Returning `[]` prerenders ZERO slugs at build
+// (build stays fast — no enumerating every article) while flipping the segment
+// into ISR mode: `dynamicParams` defaults to true, so the first hit for any
+// slug renders on-demand AND caches for `revalidate` seconds. Confirmed on the
+// RD routes: route flips to `● (SSG)` and serves `s-maxage=300` +
+// `x-nextjs-cache: MISS→HIT`.
+export async function generateStaticParams() {
+  return [];
+}
+
 const getArticleData = cache(async (slug: string) => {
   const body = { url: slug };
   const response = await fetchNewsArticleDetail(body);
