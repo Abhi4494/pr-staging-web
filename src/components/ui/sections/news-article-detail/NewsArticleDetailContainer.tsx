@@ -83,9 +83,9 @@ function NewsArticleDetailContainer(props: Props) {
                   <div className="flex mob-sm:flex-col sm:flex-row justify-between items-center">
                     <div className="flex flex-col md:flex-row gap-3">
                       {/* <span className="block text-black-2"> ~ Mansi Jain</span> */}
-                      <span className="text-black-2 flex items-center truncate">
+                      {props.AddedBy && <span className="text-black-2 flex items-center truncate">
                         &tilde; {props.AddedBy}
-                      </span>
+                      </span>}
                     </div>
                     <div className="flex md:flex-row justify-between gap-4 md:divide-x divide-gray-5 text-black-1">
                       <button onClick={handleShare} className="flex items-center gap-1 pr-4 text-black-2">
