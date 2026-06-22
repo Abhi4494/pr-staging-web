@@ -128,14 +128,34 @@ function AboutOurTool() {
                   style={style}
                   className="p-4 flex items-stretch gap-4"
                 >
-                  {/* Icon: FIXED width (w-12) so it can't grow horizontally,
-                      but `self-stretch` lets its HEIGHT match the row (driven by
-                      the counter+label on the right). Decoupling width from
-                      height kills the earlier feedback loop (square + w-auto +
-                      stretch) that was widening the icon, squeezing the text into
-                      more lines and overflowing the card. object-contain keeps
-                      the icon fully visible (no crop) and `shrink-0` stops it
-                      from being squeezed. */}
+                  {/* Icon: FIXED 48×48 square box, vertically centered in the row.
+                      ── Black-corner hardening (2026-06-22) ──────────────────────
+                      1) `self-stretch` REMOVED (now `h-12` + `self-center`):
+                         stretching the box taller than the artwork forced
+                         object-contain to UP-SCALE the rounded-corner icon, and the
+                         browser's bilinear filter could smear the transparent-corner
+                         pixels into a faint dark fringe. A fixed w-12 h-12 box renders
+                         the icon at (near) native size → crisp corners, no scaling
+                         artifact. Width was ALREADY fixed, so this does NOT revive the
+                         old square+w-auto+stretch feedback loop that widened the icon.
+                      2) `unoptimized`: the source webp is now LOSSLESS (alpha is
+                         integral — no separate lossy alpha plane). Without this flag
+                         Next's image optimizer RE-ENCODES it to a lossy webp/avif WITH
+                         a separate alpha plane — the exact format that reintroduces the
+                         black fringe. `unoptimized` ships our clean lossless file
+                         byte-for-byte to the browser (icons are ~2KB → optimizing saves
+                         nothing). object-contain keeps the icon fully visible (no crop);
+                         `shrink-0` stops the flex row from squeezing it. */}
+                  <ImageComp
+                    src={icon}
+                    alt={label}
+                    width={48}
+                    height={48}
+                    unoptimized
+                    customClassName="w-12 h-12 shrink-0 self-center"
+                    defaultImageClassName="object-contain h-full w-full"
+                  />
+                  {/* OLD (pre black-corner fix, 2026-06-22) — kept per never-delete rule:
                   <ImageComp
                     src={icon}
                     alt={label}
@@ -143,7 +163,7 @@ function AboutOurTool() {
                     height={48}
                     customClassName="w-12 shrink-0 self-stretch"
                     defaultImageClassName="object-contain h-full w-full"
-                  />
+                  /> */}
                   <div>
                     <Counter
                       className="text-black-1"
