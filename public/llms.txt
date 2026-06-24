@@ -86,13 +86,18 @@
 
 ## Authors
 
-Author profiles contain analyst bios, sector expertise, credentials, and published reports.
+Author profile pages contain analyst biographies, industry expertise, credentials, and published research.
 
-Example author profiles:
-
-- https://www.procurementresource.com/author/neha-gawande
-- https://www.procurementresource.com/author/shriya-singh
-- https://www.procurementresource.com/author/vishal-ranjan
+- [Shriya Singh](https://www.procurementresource.com/author/shriya-singh)
+- [Aditi Bisht](https://www.procurementresource.com/author/aditi-bisht)
+- [Mansi Singh](https://www.procurementresource.com/author/mansi-singh)
+- [Ayushi Raj Prabhakar](https://www.procurementresource.com/author/ayushi-raj-prabhakar)
+- [Akshita Malhotra](https://www.procurementresource.com/author/akshita-malhotra)
+- [Kuldeep Kumar](https://www.procurementresource.com/author/kuldeep-kumar)
+- [Shalu Singh](https://www.procurementresource.com/author/shalu-singh)
+- [Khyati Raghav](https://www.procurementresource.com/author/khyati-raghav)
+- [Pragati Agarwal](https://www.procurementresource.com/author/pragati-agarwal)
+- [Prakhar Panchbhaiya](https://www.procurementresource.com/author/prakhar-panchbhaiya)
 
 ## Contact
 
