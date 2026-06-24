@@ -417,6 +417,9 @@ function PurchaseForm(props: Props) {
             </span>
             <button
               type="button"
+              // a11y: icon-only (↻) button — discernible name for SR / AI agents (PSI agent-accessibility audit)
+              aria-label="Refresh CAPTCHA"
+              title="Refresh CAPTCHA"
               className="rounded bg-purple-1 text-white px-4 py-2 flex items-center"
               onClick={() => handleCaptchaRefresh(500, setCaptcha, setSpin)}
             >

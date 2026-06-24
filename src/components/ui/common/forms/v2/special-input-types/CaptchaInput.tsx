@@ -75,6 +75,9 @@ function CaptchaInput(props: Props) {
         </div>
         <button
         type="button"
+          // a11y: icon-only button — discernible name for SR / AI agents (PSI agent-accessibility audit)
+          aria-label="Refresh CAPTCHA"
+          title="Refresh CAPTCHA"
           className={`${spin ? "animate-spin reverse-spin" : ""}`}
           // onClick={() => fetchCaptcha()}
           onClick={() => handleRefresh(500, setSpin)}
