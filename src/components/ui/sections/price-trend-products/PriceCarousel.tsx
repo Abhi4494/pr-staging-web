@@ -7,6 +7,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
+import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 import ImageComp from "../../common/defaults/ImageComp";
 // "Latest Developments" card (2026-05-28): new right-column block
 // rendered between the dark Enquire CTA card and the Our Clients
@@ -265,7 +266,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   // deep-link that Banner.tsx already uses. The slug already comes
   // through context (mirror of Props.url in PriceTrendDetailContainer),
   // so no extra prop-drilling is needed.
-  const { clientLogos, testimonials, productName, url, staticWords } =
+  const { clientLogos, testimonials, productName, url, staticWords, langCode } =
     usePriceTrendProduct();
 
   const needLatestText = staticWords?.need_latest || "Need latest";
@@ -278,11 +279,19 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   const ourClientsText = staticWords?.our_clients || "Our Clients";
 
   // Build the pricerequest deep-link the same way Banner.tsx and
-  // ProcurementBasement do: `${url}-price-trends/pricerequest`. Falls
-  // back to "#" when `url` is missing so the markup stays valid in
-  // degraded states (same contract as Banner.tsx:36).
+  // ProcurementBasement do. Falls back to "#" when `url` is missing so the
+  // markup stays valid in degraded states (same contract as Banner.tsx).
+  //
+  // ORIGINAL (EN-only — pointed at the English pricerequest page even on a
+  // localized route):
+  //   const enquireHref = url
+  //     ? `/resource-center/${url}-price-trends/pricerequest`
+  //     : "#";
+  // Now: localize via the shared PT URL builder when a langCode is present; EN
+  // is the default (un-prefixed). The "-price-trends" suffix is added by the
+  // builder, so we pass the bare `url`.
   const enquireHref = url
-    ? `/resource-center/${url}-price-trends/pricerequest`
+    ? pathForPriceTrendProduct(url, langCode || "EN", "pricerequest")
     : "#";
 
   const style = {

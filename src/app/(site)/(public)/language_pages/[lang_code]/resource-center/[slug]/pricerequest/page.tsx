@@ -122,6 +122,10 @@ async function LocalizedPriceTrendPriceRequest({
         productName={response?.Name || slug.split("-").join(" ")}
         slug={slug}
         seoData={seoData}
+        // Localized route: pass the normalized lang code so the breadcrumb +
+        // "Read More" links resolve to /{lang}/resource-center/{slug} instead
+        // of the English path. (EN page omits this → links stay un-prefixed.)
+        langCode={langCode}
       />
     </>
   );

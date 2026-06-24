@@ -24,6 +24,7 @@ import type { Author } from "@/lib/author/api";
 // PriceCarousel already relies on safely (context read at call time, not
 // module-eval time).
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
+import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 
 type Props = {
   productName?: string;
@@ -48,16 +49,25 @@ const Banner = ({ productName, heading, seoData, url, authors=[] }: Props) => {
   // drops the line entirely and, with authors also empty, still renders
   // nothing (no shell, CLS-safe — unchanged fallback). This replaces the
   // retired in-column PriceCarousel "Last Updated" badge.
-  const { modifiedDate, staticWords } = usePriceTrendProduct();
+  const { modifiedDate, staticWords, langCode } = usePriceTrendProduct();
   // Build the pricerequest deep-link the same way <ProcurementBasement />
-  // does it (`${url}-price-trends/pricerequest`) so the strip CTA lands
-  // on the existing /resource-center/[slug]/pricerequest route. Falls
-  // back to "#" when `url` is missing so the markup stays valid in
-  // degraded states. (Currently consumed ONLY by the mobile sticky
-  // Enquire-strip below; the lg+ banner-row CTA that previously also
-  // used this is still commented out.)
+  // does it so the strip CTA lands on the existing
+  // /resource-center/[slug]/pricerequest route. Falls back to "#" when `url`
+  // is missing so the markup stays valid in degraded states. (Currently
+  // consumed ONLY by the mobile sticky Enquire-strip below; the lg+ banner-row
+  // CTA that previously also used this is still commented out.)
+  //
+  // ORIGINAL (EN-only — always /resource-center/{url}-price-trends/pricerequest,
+  // so on a localized page the CTA pointed at the English pricerequest page):
+  //   const pricerequestHref = url
+  //     ? `/resource-center/${url}-price-trends/pricerequest`
+  //     : "#";
+  // Now: when a langCode is present (localized route) the shared PT URL builder
+  // emits /{lang}/resource-center/{url}-price-trends/pricerequest; EN keeps the
+  // un-prefixed path (pathForPriceTrendProduct defaults to EN). The "-price-trends"
+  // suffix is added by the builder, so we pass the bare `url`.
   const pricerequestHref = url
-    ? `/resource-center/${url}-price-trends/pricerequest`
+    ? pathForPriceTrendProduct(url, langCode || "EN", "pricerequest")
     : "#";
 
   // ─────────────────────────────────────────────────────────────────────

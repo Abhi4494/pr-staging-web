@@ -16,6 +16,7 @@ import React from "react";
 import { TestimonialApiData } from "../homepage/TestimonialCarousel";
 import { Author } from "@/lib/author/api";
 import type { PriceTrendsStaticWords } from "@/lib/price-trends/lang";
+import type { PriceTrendsLangCode } from "@/lib/price-trends/static-translations";
 
 type Props = Nullable<{
   id: number;
@@ -49,6 +50,12 @@ type Props = Nullable<{
   latestNews?: Array<Record<string, string | null>>;
   authors?: Author[] | null;
   staticWords?: PriceTrendsStaticWords;
+  // Language of the rendering route. EN (default/omitted) keeps the
+  // un-prefixed /resource-center/{slug} deep-links on the page's CTAs
+  // (Banner, PriceCarousel, ProcurementBasement); a non-EN code makes those
+  // CTAs resolve to the localized /{lang}/resource-center/{slug}/pricerequest
+  // path. Passed down from the localized detail page; omitted by the EN page.
+  langCode?: PriceTrendsLangCode;
 }>;
 
 type PriceTrendProductDetailContext = Nullable<{
@@ -82,6 +89,10 @@ type PriceTrendProductDetailContext = Nullable<{
   latestNews?: Array<Record<string, string | null>>;
   authors?: Author[] | null;
   staticWords?: PriceTrendsStaticWords;
+  // Mirror of the `Props.langCode` field — exposed on the context so the
+  // page's CTA components (Banner / PriceCarousel / ProcurementBasement) can
+  // localize their pricerequest deep-links without further prop-drilling.
+  langCode?: PriceTrendsLangCode;
 }>;
 
 const PriceTrendProduct =
@@ -128,6 +139,10 @@ function PriceTrendDetailContainer({
   latestNews = [],
   authors = null,
   staticWords,
+  // Forwarded from the localized detail page so the page CTAs build localized
+  // /{lang}/…/pricerequest deep-links. Omitted by the EN page → defaults to
+  // EN inside each CTA (un-prefixed path). See langCode note on Props above.
+  langCode,
 }: Props) {
   return (
     <>
@@ -159,6 +174,8 @@ function PriceTrendDetailContainer({
           latestNews,
           authors,
           staticWords,
+          // Mirror onto context for the CTA components (see langCode note).
+          langCode,
         }}
       >
         {/*
@@ -185,7 +202,11 @@ function PriceTrendDetailContainer({
         <ProcurementBasement />
         {/* <SubscriptionBanner /> */}
         <HistoricalNav />
-        <SubscriptionPlans url={url ? url : undefined} staticWords={staticWords} />
+        <SubscriptionPlans
+          url={url ? url : undefined}
+          staticWords={staticWords}
+          langCode={langCode ?? undefined}
+        />
         <RelatedNews />
         <OurClientsPcr ourClientText={staticWords?.our_clients} />
         <ProcurementDatabase />

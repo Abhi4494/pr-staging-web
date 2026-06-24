@@ -4,17 +4,26 @@ import BreadCrumb, { BreadCrumbs } from "@/components/ui/common/BreadCrumbs";
 import React from "react";
 import { usePriceTrendSubscribe } from "./SubscribeContainer";
 import { containsString } from "@/utils/helpers";
+import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 
 const SubscribeBanner = ({ isUserLoggedIn }: { isUserLoggedIn: boolean }) => {
-  const { productName, breadcrumb, slug } = usePriceTrendSubscribe();
+  const { productName, breadcrumb, slug, langCode } = usePriceTrendSubscribe();
 
   const url = containsString(slug, "-price-trends")
     ? slug
     : slug + "-price-trends";
 
+  // ORIGINAL (EN-only breadcrumb link — pointed the product crumb at the
+  // un-prefixed /resource-center/{slug} even on localized routes):
+  //   const redirectUrl = isUserLoggedIn
+  //     ? `price-trend-dashboard/${url}`
+  //     : `/resource-center/${url}`;
+  // Now: localize the product breadcrumb via the shared PT URL builder when a
+  // langCode is present; EN is the default and keeps the un-prefixed path. The
+  // logged-in dashboard path is language-agnostic and stays unchanged.
   const redirectUrl = isUserLoggedIn
     ? `price-trend-dashboard/${url}`
-    : `/resource-center/${url}`;
+    : pathForPriceTrendProduct(slug, langCode || "EN");
 
   return (
     <section className="mb-0">
