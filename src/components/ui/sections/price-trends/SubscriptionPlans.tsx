@@ -1,5 +1,9 @@
 import Icon from "@/components/svgs";
-import { PriceTrendsStaticWords } from "@/lib/price-trends/lang";
+import {
+  PriceTrendsStaticWords,
+  pathForPriceTrendProduct,
+} from "@/lib/price-trends/lang";
+import type { PriceTrendsLangCode } from "@/lib/price-trends/static-translations";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -29,10 +33,26 @@ const style = {
 const SubscriptionPlans = ({
   url,
   staticWords,
+  langCode,
 }: {
   url?: string;
   staticWords?: PriceTrendsStaticWords | null;
+  // Language of the rendering route. EN (default/omitted) keeps the
+  // un-prefixed pricerequest deep-link on the "Subscribe Now" CTA; a non-EN
+  // code makes it resolve to /{lang}/resource-center/{url}-price-trends/
+  // pricerequest. Passed from the localized detail page via the container.
+  langCode?: PriceTrendsLangCode;
 }) => {
+  // "Subscribe Now" pricerequest deep-link. Built via the shared PT URL builder
+  // so a localized route is lang-prefixed; EN stays un-prefixed (builder
+  // defaults to EN, adds the "-price-trends" suffix from the bare `url`).
+  // Falls back to the generic subscription path when `url` is absent.
+  //
+  // ORIGINAL (EN-only relative path — never carried the lang prefix):
+  //   href={url ? `${url}-price-trends/pricerequest` : `priceindex/subscription`}
+  const subscribeNowHref = url
+    ? pathForPriceTrendProduct(url, langCode || "EN", "pricerequest")
+    : "priceindex/subscription";
   const unlockFullAccessText =
     staticWords?.unlock_full_access_message ||
     "Unlock full access to Procurement Resource's price databases, interactive charts, and short-term forecasts for thousands of commodities. Elevate your sourcing decisions by comparing prices across regions, downloading historical data, and layering in analyst-backed insights, all with our flexible plans that scale as your portfolio grows.";
@@ -171,11 +191,8 @@ const SubscriptionPlans = ({
             </div>
             <Link
               // href={url ? `${url}/pricerequest` : `#`}
-              href={
-                url
-                  ? `${url}-price-trends/pricerequest`
-                  : `priceindex/subscription`
-              }
+              // ORIGINAL: href={url ? `${url}-price-trends/pricerequest` : `priceindex/subscription`}
+              href={subscribeNowHref}
               className="bg-purple-1 block text-center hover:bg-purple-2 text-white md:w-2/3 w-full py-3 rounded-md font-medium transition"
             >
               {subscribeNowText || "Subscribe Now"}

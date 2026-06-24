@@ -6,6 +6,7 @@ import SubscribeForm from "./SubscribeForm";
 import SubscribeBenefits from "./SubscribeBenefits";
 import useAuth from "@/hooks/useAuth";
 import { SeoMetaDeta } from "@/types";
+import type { PriceTrendsLangCode } from "@/lib/price-trends/static-translations";
 
 type Props = {
   id: number;
@@ -13,6 +14,12 @@ type Props = {
   dummyName?: string;
   slug: string;
   seoData?: SeoMetaDeta;
+  // Language of the rendering route. EN (default) keeps the un-prefixed
+  // /resource-center/{slug} links; a non-EN code makes the "Read More" link +
+  // breadcrumb resolve to the localized /{lang}/resource-center/{slug} path
+  // instead of the English one. Passed down from the localized pricerequest
+  // page; omitted by the EN page so its links stay English.
+  langCode?: PriceTrendsLangCode;
 };
 
 type additionalProps = {

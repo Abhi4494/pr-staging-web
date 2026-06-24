@@ -5,12 +5,26 @@ import { useState } from "react";
 import Button from "../../common/Button";
 import Counter from "../../common/Counter";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
+import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 import Link from "next/link";
 import DashboardInclusion from "./DashboardInclusion";
 
 // main===comp====
 const ProcurementBasement = () => {
-  const { url, staticWords } = usePriceTrendProduct();
+  const { url, staticWords, langCode } = usePriceTrendProduct();
+
+  // Subscribe-CTA pricerequest deep-link. Built via the shared PT URL builder
+  // so a localized route gets /{lang}/resource-center/{url}-price-trends/
+  // pricerequest while EN stays un-prefixed (the builder defaults to EN and
+  // adds the "-price-trends" suffix from the bare `url`).
+  //
+  // ORIGINAL (relative, EN-only — `${url}-price-trends/pricerequest`; resolved
+  // correctly on the EN detail page only by relative-URL coincidence and never
+  // carried the lang prefix):
+  //   href={`${url}-price-trends/pricerequest`}
+  const subscribeHref = url
+    ? pathForPriceTrendProduct(url, langCode || "EN", "pricerequest")
+    : "#";
 
   const {
     procurementDatabaseDescription,
@@ -72,7 +86,7 @@ const ProcurementBasement = () => {
                   {loginText || "Login"}
                 </Link>
                 <Link
-                  href={`${url}-price-trends/pricerequest`}
+                  href={subscribeHref}
                   className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium hover:bg-purple-1 hover:text-white transition ease-in-out"
                 >
                   {subscribeText || "Subscribe"}

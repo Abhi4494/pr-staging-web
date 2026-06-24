@@ -8,6 +8,7 @@ import { usePriceTrendSubscribe } from "./SubscribeContainer";
 import Link from "next/link";
 import Image from "next/image";
 import { containsString } from "@/utils/helpers";
+import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 import { InputFields } from "@/data/Inputs";
 // Icons for the right-side "What you'll unlock" feature bullets. Picked to
 // align with what a price-trend subscription actually delivers (charts,
@@ -30,15 +31,24 @@ const defaultInputStyle = {
 };
 
 function SubscribeForm({ className, isUserLoggedIn }: Props) {
-  const { id, productName, slug, seoData } = usePriceTrendSubscribe();
+  const { id, productName, slug, seoData, langCode } = usePriceTrendSubscribe();
 
   const url = containsString(slug, "-price-trends")
     ? slug
     : slug + "-price-trends";
 
+  // ORIGINAL (EN-only — always linked to the un-prefixed /resource-center/{slug},
+  // so the "Read More" link on a localized page pointed at the English page):
+  //   const redirectUrl = isUserLoggedIn
+  //     ? `price-trend-dashboard/${url}`
+  //     : `/resource-center/${url}`;
+  // Now: when a langCode is present (localized route), build the localized
+  // /{lang}/resource-center/{slug} path via the single PT URL builder; EN keeps
+  // the un-prefixed path (pathForPriceTrendProduct defaults to EN). The
+  // logged-in dashboard path is language-agnostic and stays unchanged.
   const redirectUrl = isUserLoggedIn
     ? `price-trend-dashboard/${url}`
-    : `/resource-center/${url}`;
+    : pathForPriceTrendProduct(slug, langCode || "EN");
 
   // Split a "Full Name" string into a first / last pair for the hidden
   // first_name + last_name fields below.

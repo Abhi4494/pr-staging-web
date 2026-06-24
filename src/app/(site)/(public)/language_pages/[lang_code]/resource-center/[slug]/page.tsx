@@ -337,6 +337,11 @@ const LocalizedPriceTrendProduct = async ({
           latestNews={latestNews}
           authors={authors}
           staticWords={staticWords}
+          // Localized route: pass the normalized lang code so the page's CTAs
+          // (Banner / PriceCarousel / ProcurementBasement) deep-link to the
+          // /{lang}/resource-center/{slug}/pricerequest path instead of the EN
+          // one. (EN page omits this → CTAs stay un-prefixed.)
+          langCode={langCode}
         />
       </div>
     </>
