@@ -8,7 +8,7 @@ function AboutToolSection() {
   return (
     <section className="pt-14">
       <div className="stn-pad-x space-y-8 md:space-y-12">
-        <div className="flex flex-col md:flex-row gap-4 md:gap-0 justify-between">
+        <div className="flex flex-col md:flex-row gap-4 justify-between">
           <div className="basis-[40%]">
             <h2 className="stn-h2 text-purple-1">Spend Analytics Tool - Unlock Smarter Spend Decisions</h2>
           </div>
