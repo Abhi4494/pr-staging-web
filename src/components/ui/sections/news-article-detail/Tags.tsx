@@ -6,23 +6,45 @@
 // This file already lives in a client tree (it reads context), so no new
 // "use client" boundary is introduced by adding useState.
 // Rollback backup: dummy/old-code/2026-06-25/news-article-detail_Tags.tsx.bak
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useNewsArticleProps } from "./NewsArticleDetailContainer";
 import Link from "next/link";
 import ToolTip from "../../common/tooltips/v1/TooltipV1";
+import { HashTagList } from "@/interfaces";
 
 // How many tags to show before the "+N more" toggle (user spec 2026-06-25: 3).
 const COLLAPSED_COUNT = 3;
+
+// 2026-06-25 — pack-tighter sort (mirrors blog-detail/Tags.tsx): order tags by
+// word count ascending so the shortest chips lead. flex-wrap fills a row
+// left→right, so leading with short tags fits more per row and drops the total
+// row count. Tie-break on raw character length (the real driver of chip width).
+// NOTE: this reorders tags, so any editorial "most important first" intent is
+// dropped in favour of the layout win.
+const wordCount = (s: string): number =>
+  s.trim().split(/\s+/).filter(Boolean).length;
+const byPackingOrder = (a: HashTagList, b: HashTagList): number =>
+  wordCount(a.TagName) - wordCount(b.TagName) ||
+  a.TagName.length - b.TagName.length;
 
 function Tags() {
   const { tags: category } = useNewsArticleProps();
   // Expand/collapse state — false = collapsed (default), true = all tags shown.
   const [expanded, setExpanded] = useState(false);
 
+  // Sort a COPY (never mutate context state) by packing order. Memoised on
+  // `category` so toggling expand/collapse doesn't re-sort.
+  const sortedTags = useMemo(
+    () => [...category].sort(byPackingOrder),
+    [category]
+  );
+
   // Only render the toggle when there's actually something hidden.
-  const isToggleable = category.length > COLLAPSED_COUNT;
+  const isToggleable = sortedTags.length > COLLAPSED_COUNT;
   // Collapsed → first COLLAPSED_COUNT tags; expanded → the full list.
-  const visibleTags = expanded ? category : category.slice(0, COLLAPSED_COUNT);
+  const visibleTags = expanded
+    ? sortedTags
+    : sortedTags.slice(0, COLLAPSED_COUNT);
 
   return (
     <>
@@ -62,7 +84,7 @@ function Tags() {
             >
               {expanded
                 ? "Show less"
-                : `+${category.length - COLLAPSED_COUNT} more`}
+                : `+${sortedTags.length - COLLAPSED_COUNT} more`}
             </button>
           )}
         </div>
