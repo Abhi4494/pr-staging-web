@@ -1,5 +1,16 @@
+"use client"; // MUST be the first line — SWC ignores it under a leading comment block, which breaks the RSC boundary (useState leaf was a server comp; now a client leaf)
+
+// 2026-06-25 — Tags sidebar overflow fix (blog + news share this pattern).
+// Problem: the sidebar (`col-span-4`) rendered EVERY tag in a 2-col grid, so a
+// short article with many tags made the right column dwarf the left content
+// column (height race between the two grid columns). Fix = collapse to 3 tags
+// behind a toggle (hard-caps the initial height regardless of tag count) and
+// switch the grid → flex-wrap so short tags share a row instead of each eating
+// a half-column. Tooltip + truncation kept so long tag names stay readable.
+// Rollback backup: dummy/old-code/2026-06-25/blog-detail_Tags.tsx.bak
+
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import ToolTip from "../../common/tooltips/v1/TooltipV1";
 import { HashTagList } from "@/interfaces";
 
@@ -7,10 +18,21 @@ type Props = {
   tags?: HashTagList[];
 };
 
+// How many tags to show before the "+N more" toggle (user spec 2026-06-25: 3).
+const COLLAPSED_COUNT = 3;
+
 function Tags({ tags }: Props) {
+  // Expand/collapse state — false = collapsed (default), true = all tags shown.
+  const [expanded, setExpanded] = useState(false);
+
   if (!tags) {
     return null;
   }
+
+  // Only render the toggle when there's actually something hidden.
+  const isToggleable = tags.length > COLLAPSED_COUNT;
+  // Collapsed → first COLLAPSED_COUNT tags; expanded → the full list.
+  const visibleTags = expanded ? tags : tags.slice(0, COLLAPSED_COUNT);
 
   return (
     <>
@@ -18,17 +40,21 @@ function Tags({ tags }: Props) {
         <h4 className="text-black-1 text-lg md:text-2xl capitalize font-semibold mb-5">
           Tags
         </h4>
-        <div className="grid md:grid-cols-2 gap-3">
-          {tags.map((tag, index) => {
+        {/* grid md:grid-cols-2 → flex flex-wrap: chips size to content and share
+            rows, cutting the card height for the same tag count. */}
+        <div className="flex flex-wrap gap-3">
+          {visibleTags.map((tag, index) => {
             const hashTag = tag.TagName;
             return (
               <Link
                 key={index}
                 href={`/blogs/tag/${tag.TagUrl}`}
-                className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 p-3 mob-md:overflow-hidden"
+                // max-w + truncate keeps very long tag names from blowing out a
+                // row; the ToolTip below recovers the full name on hover.
+                className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 px-3 py-2 max-w-full overflow-hidden"
               >
                 {/* #{tag.name} */}
-                <span className="block break-words md:truncate">#{hashTag}</span>
+                <span className="block truncate">#{hashTag}</span>
                 <ToolTip
                   placement="top"
                   label={`#${hashTag}`}
@@ -36,6 +62,18 @@ function Tags({ tags }: Props) {
               </Link>
             );
           })}
+          {/* Toggle pill — styled like a tag but in the brand purple so it reads
+              as an action. Toggles both ways (user spec 2026-06-25). */}
+          {isToggleable && (
+            <button
+              type="button"
+              onClick={() => setExpanded((prev) => !prev)}
+              className="bg-purple-1 text-white px-3 py-2 rounded-sm hover:opacity-90 transition-opacity"
+              aria-expanded={expanded}
+            >
+              {expanded ? "Show less" : `+${tags.length - COLLAPSED_COUNT} more`}
+            </button>
+          )}
         </div>
       </div>
     </>
