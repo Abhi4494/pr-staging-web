@@ -10,7 +10,7 @@
 // Rollback backup: dummy/old-code/2026-06-25/blog-detail_Tags.tsx.bak
 
 import Link from "next/link";
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import ToolTip from "../../common/tooltips/v1/TooltipV1";
 import { HashTagList } from "@/interfaces";
 
@@ -21,40 +21,26 @@ type Props = {
 // How many tags to show before the "+N more" toggle (user spec 2026-06-25: 3).
 const COLLAPSED_COUNT = 3;
 
-// 2026-06-25 — pack-tighter sort: order tags by word count ascending so the
-// shortest chips lead. flex-wrap fills a row left→right, so leading with short
-// tags fits more per row and drops the total row count. Tie-break on raw
-// character length (the real driver of chip width) so equal-word-count tags
-// still pack by width. NOTE: this reorders tags, so any editorial "most
-// important first" intent is dropped in favour of the layout win.
-const wordCount = (s: string): number =>
-  s.trim().split(/\s+/).filter(Boolean).length;
-const byPackingOrder = (a: HashTagList, b: HashTagList): number =>
-  wordCount(a.TagName) - wordCount(b.TagName) ||
-  a.TagName.length - b.TagName.length;
+// 2026-06-25 — word-count sort layer REMOVED on user request (rolled back to
+// unsorted / API tag order). Collapse-to-3 + flex-wrap (layer 1) intentionally
+// kept. The removed `byPackingOrder`/`wordCount`/`sortedTags` useMemo packed
+// rows tighter but reordered tags away from editorial order; user preferred the
+// original order. See memory `project_tags_sort_rollback.md` (sort shipped in
+// merge 95a9dcd, reverted here).
 
 function Tags({ tags }: Props) {
   // Expand/collapse state — false = collapsed (default), true = all tags shown.
   const [expanded, setExpanded] = useState(false);
-
-  // Sort a COPY (never mutate the prop) by packing order. Memoised on `tags`
-  // so toggling expand/collapse doesn't re-sort. `tags` may be undefined here,
-  // so this hook runs before the early return below (Rules of Hooks).
-  const sortedTags = useMemo(
-    () => (tags ? [...tags].sort(byPackingOrder) : []),
-    [tags]
-  );
 
   if (!tags) {
     return null;
   }
 
   // Only render the toggle when there's actually something hidden.
-  const isToggleable = sortedTags.length > COLLAPSED_COUNT;
-  // Collapsed → first COLLAPSED_COUNT tags; expanded → the full list.
-  const visibleTags = expanded
-    ? sortedTags
-    : sortedTags.slice(0, COLLAPSED_COUNT);
+  const isToggleable = tags.length > COLLAPSED_COUNT;
+  // Collapsed → first COLLAPSED_COUNT tags; expanded → the full list. Rendered
+  // in original API order (no sort).
+  const visibleTags = expanded ? tags : tags.slice(0, COLLAPSED_COUNT);
 
   return (
     <>
@@ -93,9 +79,7 @@ function Tags({ tags }: Props) {
               className="bg-purple-1 text-white px-3 py-2 rounded-sm hover:opacity-90 transition-opacity"
               aria-expanded={expanded}
             >
-              {expanded
-                ? "Show less"
-                : `+${sortedTags.length - COLLAPSED_COUNT} more`}
+              {expanded ? "Show less" : `+${tags.length - COLLAPSED_COUNT} more`}
             </button>
           )}
         </div>
