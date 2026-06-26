@@ -1,6 +1,12 @@
 import { TestimonialApiData } from "@/components/ui/sections/homepage/TestimonialCarousel";
 import { ClientLogos } from "@/components/ui/sections/pcr/OurClientsPcr";
 import PriceTrendDetailContainer from "@/components/ui/sections/price-trend-products/PriceTrendDetailPageContainer";
+// LCP fix (2026-06-26 — Lever B): the banner heading (H1 = LCP element) is now
+// a standalone SERVER component. Rendered here and passed as the container's
+// `banner` prop so the LCP <h1> is zero-JS RSC HTML, decoupled from the client
+// container's hydration. See PriceTrendBanner.tsx + the trace at
+// dummy/psi-reports/rc-localhost-lcp-trace-2026-06-26.json.
+import PriceTrendBanner from "@/components/ui/sections/price-trend-products/PriceTrendBanner";
 import {
   fetchClientLogos,
   fetchCounterValues,
@@ -456,6 +462,21 @@ const PriceTrendProducts = async ({
       <div>
         <PriceTrendDetailContainer
           {...pageData}
+          // Server-rendered banner (LCP fix, Lever B). Heading-only
+          // (H1 + breadcrumb + byline); the mobile sticky strip is rendered as
+          // a client island by the container. `name`/`heading`/`seoData`/
+          // `modifiedDate` all come off the already-in-flight product payload;
+          // `authors` is the `hasPublicProfile`-filtered list. EN route passes
+          // no `writtenByLabel` → byline falls back to "Written By".
+          banner={
+            <PriceTrendBanner
+              productName={name}
+              heading={heading || ""}
+              seoData={seoData}
+              authors={authors}
+              modifiedDate={modifiedDate}
+            />
+          }
           testimonials={testimonials}
           clientLogos={clientLogos}
           counterValues={counterValues as API_COUNTER_TYPE}

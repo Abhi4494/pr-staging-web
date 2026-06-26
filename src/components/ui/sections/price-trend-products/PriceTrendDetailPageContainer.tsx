@@ -3,6 +3,11 @@ import OurClientsPcr, {
   ClientLogos,
 } from "@/components/ui/sections/pcr/OurClientsPcr";
 import Banner from "@/components/ui/sections/price-trend-products/Banner";
+// Mobile sticky Enquire-strip (client island, split out of Banner 2026-06-26).
+// Rendered explicitly here ONLY on the server-banner path (`banner` prop set),
+// since <PriceTrendBanner/> is heading-only. On the fallback path the client
+// <Banner> renders its own <BannerEnquireStrip/> internally.
+import BannerEnquireStrip from "@/components/ui/sections/price-trend-products/BannerEnquireStrip";
 import HistoricalNav from "@/components/ui/sections/price-trend-products/HistoricalNav";
 import PriceCarousel from "@/components/ui/sections/price-trend-products/PriceCarousel";
 import ProcurementBasement from "@/components/ui/sections/price-trend-products/ProcurementBasement";
@@ -56,7 +61,18 @@ type Props = Nullable<{
   // CTAs resolve to the localized /{lang}/resource-center/{slug}/pricerequest
   // path. Passed down from the localized detail page; omitted by the EN page.
   langCode?: PriceTrendsLangCode;
-}>;
+  // Optional SERVER-rendered banner slot (2026-06-26 — LCP fix, Lever B).
+  // When provided (by the EN resource-center server page passing
+  // <PriceTrendBanner/>), the container renders THIS node instead of the
+  // client <Banner> — so the LCP <h1> arrives as zero-JS Server-Component
+  // HTML, decoupled from this client tree's hydration. When omitted (the
+  // localized resource-center page and /price-trend-products), the container
+  // falls back to the client <Banner> exactly as before — byte-identical,
+  // unbroken. The interactive mobile sticky strip (BannerEnquireStrip) is
+  // rendered by the container separately on the server-banner path (the
+  // server banner intentionally omits it). React.ReactNode already includes
+  // null, so it sits outside the `Nullable<>` wrapper below.
+}> & { banner?: React.ReactNode };
 
 type PriceTrendProductDetailContext = Nullable<{
   id: number;
@@ -143,6 +159,9 @@ function PriceTrendDetailContainer({
   // /{lang}/…/pricerequest deep-links. Omitted by the EN page → defaults to
   // EN inside each CTA (un-prefixed path). See langCode note on Props above.
   langCode,
+  // Server-rendered banner slot (LCP fix, Lever B). See Props note above.
+  // Present → render it + the strip; absent → fall back to client <Banner>.
+  banner,
 }: Props) {
   return (
     <>
@@ -191,13 +210,28 @@ function PriceTrendDetailContainer({
           companion revert. Banner now renders as a normal in-flow
           section with no pin behavior on any breakpoint.)
         */}
-        <Banner
-          productName={productName ?? ""}
-          heading={heading || ""}
-          seoData={seoData || {}}
-          url={url ?? ""}
-          authors={authors}
-        />
+        {/* LCP fix (2026-06-26, Lever B): when the server page supplies a
+            `banner` node (<PriceTrendBanner/>, a Server Component), render it
+            here so the LCP <h1> is zero-JS static HTML — NOT part of this
+            client tree's hydration. The mobile sticky Enquire-strip is a
+            client island rendered alongside it (the server banner is
+            heading-only). When `banner` is absent (localized resource-center
+            page / /price-trend-products), fall back to the client <Banner>,
+            which renders its own strip internally — byte-identical to before. */}
+        {banner ? (
+          <>
+            {banner}
+            <BannerEnquireStrip />
+          </>
+        ) : (
+          <Banner
+            productName={productName ?? ""}
+            heading={heading || ""}
+            seoData={seoData || {}}
+            url={url ?? ""}
+            authors={authors}
+          />
+        )}
         <PriceCarousel description={analyticsDescription ?? ""} />
         <ProcurementBasement />
         {/* <SubscriptionBanner /> */}
