@@ -28,15 +28,32 @@ function RelatedBlogs({ relatedBlogs }: { relatedBlogs?: RelatedBlog[] }) {
                     isLastBlog ? "" : "pb-4"
                   }`}
                 >
-                  <div className="w-4/12">
+                  {/* CLS FIX: lock the thumbnail box to a fixed aspect ratio (~16:10, matching
+                      the landscape CardImage) and let the image fill it with object-cover.
+                      Previously the 500x500 (1:1) intrinsic dims reserved a SQUARE box before
+                      load, then collapsed to the real landscape height once the image arrived
+                      -> vertical layout shift. The aspect box keeps the reserved height identical
+                      before/after load. overflow-hidden + object-cover crops cleanly. */}
+                  <div className="w-4/12 aspect-[16/10] overflow-hidden rounded">
+                    {/* OLD (pre-2026-06-26, caused thumbnail load shift):
+                    <div className="w-4/12">
+                      <ImageComp
+                        className="w-full h-full rounded"
+                        src={blog.CardImage}
+                        alt={blog.Title}
+                        width={500}
+                        height={500}
+                        defaultClassName="w-full h-full rounded"
+                        defaultImageClassName="w-full h-full"
+                      />
+                    </div> */}
                     <ImageComp
-                      className="w-full h-full rounded"
                       src={blog.CardImage}
                       alt={blog.Title}
                       width={500}
                       height={500}
                       defaultClassName="w-full h-full rounded"
-                      defaultImageClassName="w-full h-full"
+                      defaultImageClassName="w-full h-full object-cover"
                     />
                   </div>
                   <h5 className="line-clamp-3 group-hover:underline w-8/12 text-purple-3 text-sm md:text-lg lg:text-sm xl:text-lg font-medium">
