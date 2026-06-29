@@ -39,6 +39,7 @@ import RevalidateRobotsButton from "@/components/admin/RevalidateRobotsButton";
 import RevalidateHeadScriptButton from "@/components/admin/RevalidateHeadScriptButton";
 import RevalidatePathTool from "@/components/admin/RevalidatePathTool";
 import RevalidateRDGroupButton from "@/components/admin/RevalidateRDGroupButton";
+import RevalidateRedirectsButton from "@/components/admin/RevalidateRedirectsButton";
 
 export const metadata: Metadata = {
   title: "Revalidate Caches — Admin",
@@ -369,6 +370,54 @@ export default async function RevalidateAdminPage() {
           </div>
 
           <RevalidateHeadScriptButton />
+        </section>
+
+        {/* ----------------------------------------------------------------
+            Section: Redirect Cache (middleware)
+            ----------------------------------------------------------------
+            Clears the in-memory redirect-lookup cache in src/middleware.ts —
+            the cache that removed the site-wide ~1.3–3s TTFB tax (the
+            middleware used to call master/get-redirect-url on EVERY request,
+            including ISR cache hits). Each URL's redirect result (hit OR the
+            common "no redirect" miss) is cached for 30 min. Use this after
+            editing a redirect in the admin panel so the change goes live
+            immediately instead of waiting out the TTL.
+
+            Unlike the sections above, this does NOT hit a route handler —
+            GET /api/revalidate/redirects is intercepted by middleware itself,
+            because the Edge-runtime cache can't be cleared from a Node route.
+
+            Multi-worker prod caveat: an HTTP bust reaches ONE worker; the
+            others self-heal at the 30-min TTL. On a single `next start`
+            process (the assumed prod setup) one click clears everything.
+            API: GET /api/revalidate/redirects  (handled in src/middleware.ts)
+         ---------------------------------------------------------------- */}
+        <section className="bg-white rounded-lg shadow-sm p-8 border border-gray-200 mb-6">
+          <h2 className="font-heading text-2xl font-medium text-[#101828] mb-2">
+            Redirect Cache (middleware)
+          </h2>
+          <p className="text-base text-[#4A5565] leading-7 mb-4">
+            Clears the middleware&apos;s cached legacy-URL redirect lookups.
+            Use after adding or changing a redirect in the admin panel and you
+            cannot wait the 30-minute cache TTL for it to take effect.
+          </p>
+
+          <div className="border-t border-gray-200 pt-4 mb-6">
+            <h3 className="font-heading text-base font-medium text-[#101828] mb-2">
+              What it clears
+            </h3>
+            <ul className="list-disc pl-5 space-y-1 text-sm text-[#4A5565]">
+              <li>
+                <code className="bg-gray-100 px-1.5 py-0.5 rounded text-xs">
+                  master/get-redirect-url
+                </code>{" "}
+                results cached in middleware (both real redirects and the
+                &quot;no redirect&quot; negative cache)
+              </li>
+            </ul>
+          </div>
+
+          <RevalidateRedirectsButton />
         </section>
 
         {/* ----------------------------------------------------------------
