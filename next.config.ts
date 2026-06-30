@@ -29,6 +29,22 @@ const nextConfig: NextConfig = {
   // from shipping their full packages when only a few exports are imported.
   experimental: {
     optimizePackageImports: ["lucide-react", "@nivo/core", "@nivo/line", "d3"],
+    // [LCP LAB EXPERIMENT — Lever A `inlineCss` — REVERTED 2026-06-30 after A/B]
+    // `experimental.inlineCss: true` was re-applied and A/B-tested (mobile
+    // Lighthouse, median of 3, localhost prod build) against the JS-bundle
+    // changes alone. It REGRESSED every paint metric on BOTH the homepage and
+    // the resource-center slug:
+    //   homepage  FCP +436ms · LCP +1581ms · TBT +941ms · perf −6
+    //   RC slug   FCP +562ms · LCP  +512ms · TBT +836ms · perf −6  (CLS neutral)
+    // Root cause (served-HTML inspection): inlineCss inlines ONLY static
+    // (data-precedence="next") CSS — it embedded the ~278 KB Tailwind sheet into
+    // a per-page <style> (HTML ~3x → ~828 KB), pushing FCP/LCP out — while the
+    // CSS of next/dynamic-loaded components (data-precedence="dynamic") stayed
+    // as render-blocking <link>s (4 on homepage, 3 on RC). Worst of both worlds.
+    // Full writeup + raw JSON: dummy/lighthouse/AB-inlinecss-vs-jsonly-2026-06-30.md
+    // This is the revert condition the Lever A commit (2bbbd7a) itself set.
+    // To re-test, re-add `inlineCss: true` below.
+    //   inlineCss: true,
   },
 
   // Remove console.log statements in production builds.

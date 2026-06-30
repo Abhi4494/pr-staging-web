@@ -1,6 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import intlTelInput from "intl-tel-input"; // Import the intl-tel-input library
-import "intl-tel-input/build/css/intlTelInput.css"; // Import the CSS for the library
+// 2026-06-30 (perf/lcp-lab-experiments — JS bundle action #1): intl-tel-input
+// (~42 KB decoded) + its CSS were STATICALLY imported here, so every component
+// that uses this hook dragged the picker into its initial JS bundle even before
+// any phone field was shown (PSI "Reduce unused JavaScript"). The library is
+// only ever touched inside the client-only useEffect below, so we now
+// dynamic-import it there — fetched on demand when the form mounts. Only the
+// TYPE is imported statically (`import type` erases at build → 0 runtime bytes).
+// Mirror change lives in useCountryData.ts.
+// OLD (preserved per repo "never delete old code" rule):
+//   import intlTelInput from "intl-tel-input"; // Import the intl-tel-input library
+//   import "intl-tel-input/build/css/intlTelInput.css"; // Import the CSS for the library
+import type { Iti } from "intl-tel-input";
 
 // interface UsePhoneInputReturn {
 //   inputRef: React.RefObject<HTMLInputElement>;
@@ -15,10 +25,36 @@ const usePhoneInput = (isNeeded = true) => {
   useEffect(() => {
     if (!isNeeded) return; // If phone input is not needed, skip initialization
     const inputEl = inputRef.current;
-    // Check if inputRef is available and the intlTelInput function exists
-    if (inputEl) {
+    // Check if inputRef is available
+    if (!inputEl) return;
+
+    // 2026-06-30 (JS action #1): instance + listeners are created ASYNCHRONOUSLY
+    // now (after the on-demand import resolves), so they live in outer-scope
+    // vars and the cleanup guards against an unmount that lands mid-load
+    // (`cancelled` flag).
+    // OLD (synchronous — `const iti = intlTelInput(...)` ran inline because the
+    // library was statically imported; preserved per repo rule):
+    //   const iti = intlTelInput(inputEl, { ...same options... });
+    //   setCountryCode(iti.getSelectedCountryData().dialCodePlus);
+    //   inputEl.addEventListener("countrychange", () => { ... });
+    //   inputEl.addEventListener("input", handleInput);
+    //   return () => { if (inputEl) iti.destroy(); };
+    let iti: Iti | null = null;
+    let cancelled = false;
+    let onCountryChange: (() => void) | null = null;
+    let handleInput: (() => void) | null = null;
+
+    void (async () => {
+      // Load the picker JS + CSS on demand (code-split out of the initial
+      // bundle; only fetched now that a form using this hook has mounted).
+      const [{ default: intlTelInput }] = await Promise.all([
+        import("intl-tel-input"),
+        import("intl-tel-input/build/css/intlTelInput.css"),
+      ]);
+      if (cancelled) return; // unmounted while the chunk was in flight → bail
+
       // Initialize the intlTelInput plugin
-      const iti = intlTelInput(inputEl, {
+      iti = intlTelInput(inputEl, {
         initialCountry: "auto",
         geoIpLookup: function (callback) {
           // Was a direct browser call to ipapi.co — blocked by CORS (ipapi's
@@ -48,31 +84,41 @@ const usePhoneInput = (isNeeded = true) => {
       // Set the initial country code based on the selected country
       setCountryCode(iti.getSelectedCountryData().dialCodePlus);
 
-      // Event listener to track country code changes
-      inputEl.addEventListener("countrychange", function () {
+      // Event listener to track country code changes. Named so the cleanup can
+      // detach it; guards on `iti` (closure widens it back to `Iti | null`).
+      onCountryChange = function () {
+        if (!iti) return;
         const selectedCountryData = iti.getSelectedCountryData();
         setCountryCode(selectedCountryData.dialCodePlus); // Add '+' sign
-      });
+      };
+      inputEl.addEventListener("countrychange", onCountryChange);
 
-      const allCountryData = intlTelInput.getCountryData();  
+      const allCountryData = intlTelInput.getCountryData();
 
-      const handleInput = () => {
+      handleInput = () => {
         // const value = inputEl.value;
         // iti.setNumber("1232");
-        if(false) console.log(allCountryData, "input value");
+        if (false) console.log(allCountryData, "input value");
         // // Sync the value manually with the component state (this ensures React control)
         // if (inputEl) {
         //   inputEl.value = iti.getNumber(); // Ensure the formatted number is displayed
         // }
       };
       inputEl.addEventListener("input", handleInput);
-      // Cleanup: Destroy the intlTelInput instance when the component unmounts
-      return () => {
-        if (inputEl) {
-          iti.destroy();
-        }
-      };
-    }
+    })();
+
+    // Cleanup — this is the useEffect's return (NOT inside the async IIFE):
+    // cancel an in-flight load, detach both listeners, destroy the instance.
+    return () => {
+      cancelled = true;
+      if (onCountryChange) {
+        inputEl.removeEventListener("countrychange", onCountryChange);
+      }
+      if (handleInput) {
+        inputEl.removeEventListener("input", handleInput);
+      }
+      if (iti) iti.destroy();
+    };
   }, []);
   if (isNeeded) {
     return { inputRef, countryCode, setCountryCode };
