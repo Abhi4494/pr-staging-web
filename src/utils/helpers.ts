@@ -8,7 +8,20 @@ import {
   SetState,
 } from "@/types";
 import React, { SyntheticEvent } from "react";
-import { toast, ToastClassName, ToastIcon } from "react-toastify";
+// 2026-06-30 (perf/lcp-lab-experiments — JS bundle action #2): react-toastify
+// used to be statically imported here. Because helpers.ts is imported by a very
+// large number of components across the app, that single static import dragged
+// the react-toastify runtime (~30 KB decoded) into the shared/main bundle on
+// EVERY page — even pages that never fire a toast. PSI flagged exactly this
+// under "Reduce unused JavaScript". Fix: import only the TYPES statically
+// (`import type` is fully erased at build time → zero runtime bytes), and
+// lazy-load the runtime `toast` object on first use inside handleNotify() via a
+// dynamic import(). ToastContainer is already deferred elsewhere (ClientOnlyWidgets
+// + requestIdleCallback), so this static import was the last eager path keeping
+// react-toastify in the main bundle.
+// OLD (preserved per repo "never delete old code" rule):
+//   import { toast, ToastClassName, ToastIcon } from "react-toastify";
+import type { ToastClassName, ToastIcon } from "react-toastify";
 
 export function groupByChunk<T>(items: T[], chunkSize: number): T[][] {
   const grouped: T[][] = [];
@@ -278,38 +291,56 @@ export const handleNotify = ({
   icon?: ToastIcon;
 }) => {
   const msg = message ?? "This is a toast notification !";
-  switch (type) {
-    case "error":
-      toast.error(msg, {
-        icon: icon,
-        className: className,
-      });
-      break;
-    case "warning":
-      toast.warn(msg, {
-        icon: icon,
-        className: className,
-      });
-      break;
-    case "info":
-      toast.info(msg, {
-        icon: icon,
-        className: className,
-      });
-      break;
-    case "success":
-      toast.success(msg, {
-        icon: icon,
-        className: className,
-      });
-      break;
-    default:
-      toast(msg, {
-        icon: icon,
-        className: className,
-      });
-      break;
-  }
+  // 2026-06-30 (JS action #2): lazy-load react-toastify on the FIRST toast.
+  // The dynamic import() splits the library into its own chunk that the browser
+  // only fetches when a toast is actually requested (form submit, error, etc.),
+  // keeping ~30 KB out of the initial/main bundle. The sub-100ms network delay
+  // before the very first toast paints is imperceptible for a notification, and
+  // every later toast hits the now-cached chunk synchronously. handleNotify's
+  // return value was already `void` (the old switch returned nothing), so making
+  // the dispatch asynchronous breaks no caller.
+  // OLD (synchronous, statically-imported `toast` — preserved per repo rule):
+  //   switch (type) {
+  //     case "error":   toast.error(msg, { icon, className }); break;
+  //     case "warning": toast.warn(msg,  { icon, className }); break;
+  //     case "info":    toast.info(msg,  { icon, className }); break;
+  //     case "success": toast.success(msg, { icon, className }); break;
+  //     default:        toast(msg,       { icon, className }); break;
+  //   }
+  void import("react-toastify").then(({ toast }) => {
+    switch (type) {
+      case "error":
+        toast.error(msg, {
+          icon: icon,
+          className: className,
+        });
+        break;
+      case "warning":
+        toast.warn(msg, {
+          icon: icon,
+          className: className,
+        });
+        break;
+      case "info":
+        toast.info(msg, {
+          icon: icon,
+          className: className,
+        });
+        break;
+      case "success":
+        toast.success(msg, {
+          icon: icon,
+          className: className,
+        });
+        break;
+      default:
+        toast(msg, {
+          icon: icon,
+          className: className,
+        });
+        break;
+    }
+  });
 };
 
 export function removeKey<T extends object, K extends keyof T>(

@@ -1,4 +1,7 @@
 "use client";
+// next/dynamic — used to code-split the two Swiper-bearing sections on this
+// route (PriceCarousel + ProcurementDatabase). See the JS action #3 note below.
+import dynamic from "next/dynamic";
 import OurClientsPcr, {
   ClientLogos,
 } from "@/components/ui/sections/pcr/OurClientsPcr";
@@ -9,9 +12,38 @@ import Banner from "@/components/ui/sections/price-trend-products/Banner";
 // <Banner> renders its own <BannerEnquireStrip/> internally.
 import BannerEnquireStrip from "@/components/ui/sections/price-trend-products/BannerEnquireStrip";
 import HistoricalNav from "@/components/ui/sections/price-trend-products/HistoricalNav";
-import PriceCarousel from "@/components/ui/sections/price-trend-products/PriceCarousel";
 import ProcurementBasement from "@/components/ui/sections/price-trend-products/ProcurementBasement";
-import ProcurementDatabase from "@/components/ui/sections/price-trend-products/ProcurementDatabase";
+// 2026-06-30 (perf/lcp-lab-experiments — JS bundle action #3): PriceCarousel and
+// ProcurementDatabase are the ONLY two sections on this route that pull in
+// Swiper (~106 KB decoded JS + its CSS). Statically imported here, they dragged
+// Swiper into this container's initial client chunk, where PSI counted it under
+// "Reduce unused JavaScript" (the carousels sit below the banner/LCP fold). We
+// now code-split BOTH via next/dynamic so Swiper lives in its own chunk instead
+// of the main container bundle.
+//
+// ssr STAYS ON (next/dynamic defaults to ssr:true — we deliberately do NOT pass
+// ssr:false): the section HTML still streams in the initial server response, so
+// the description text + carousel markup are present at first paint — preserving
+// SEO and, crucially, AVOIDING the documented ssr:false+IntersectionObserver CLS
+// regressor on this site. Only the *client JS chunk* is split out, mirroring the
+// approved homepage pattern in homepage/DynamicImports.tsx (loading: () => null,
+// ssr left default). Per-CWV expectation matches that file: small LCP/FCP/INP
+// win (smaller main chunk → faster above-fold hydration), TTFB + CLS neutral.
+//
+// Named the consts identically to the old default imports so the JSX below is
+// byte-identical — only the import mechanism changed.
+// OLD (static imports — preserved per repo "never delete old code" rule):
+//   import PriceCarousel from "@/components/ui/sections/price-trend-products/PriceCarousel";
+//   import ProcurementDatabase from "@/components/ui/sections/price-trend-products/ProcurementDatabase";
+const PriceCarousel = dynamic(
+  () => import("@/components/ui/sections/price-trend-products/PriceCarousel"),
+  { loading: () => null },
+);
+const ProcurementDatabase = dynamic(
+  () =>
+    import("@/components/ui/sections/price-trend-products/ProcurementDatabase"),
+  { loading: () => null },
+);
 import RelatedNews from "@/components/ui/sections/price-trend-products/RelatedNews";
 // import SubscriptionBanner from "@/components/ui/sections/price-trend-products/SubscriptionBanner";
 import SubscriptionPlans from "@/components/ui/sections/price-trends/SubscriptionPlans";
