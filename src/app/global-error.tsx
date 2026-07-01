@@ -37,8 +37,55 @@ export default function GlobalError({
       error.message?.includes("Loading CSS chunk");
 
     if (isChunkError) {
-      window.location.reload();
-      return;
+      // ONE-SHOT RELOAD GUARD (added 2026-07-01).
+      //
+      // Original behaviour (kept below for reference) reloaded UNCONDITIONALLY:
+      //   window.location.reload();
+      //   return;
+      //
+      // Problem observed on /explore-opportunities: the page HTML is served
+      // from Cloudflare with Next's default ISR header
+      //   `s-maxage=3600, stale-while-revalidate=31532400` (~1 year SWR)
+      // so after a deploy the edge keeps handing back STALE HTML that still
+      // references the previous build's chunk hash (e.g. page-3a70….js). That
+      // chunk 400/404s on the new origin -> ChunkLoadError -> this boundary
+      // -> reload() -> SAME stale HTML -> loop forever (2000+ reloads/sec,
+      // visible as the page "blinking" between global-error and the page).
+      //
+      // A plain reload() cannot fix this because it re-requests the same
+      // edge-cached document. So: reload AT MOST ONCE per short window. If we
+      // just reloaded and still hit a chunk error, the edge HTML is stale ->
+      // stop reloading and fall through to render the error UI (Try Again /
+      // Go Home) instead of trapping the user in an endless blink.
+      //
+      // NOTE: the durable fix is ops-side — purge the Cloudflare HTML cache
+      // (and/or shorten the SWR on HTML documents) so fresh HTML with current
+      // chunk hashes is served. This guard only prevents the infinite loop.
+      const RELOAD_KEY = "chunk-reload-ts";
+      const RELOAD_WINDOW_MS = 20_000; // don't auto-reload more than once / 20s
+      const now = Date.now();
+      let lastReload = 0;
+      try {
+        lastReload = Number(sessionStorage.getItem(RELOAD_KEY)) || 0;
+      } catch {
+        // sessionStorage blocked (private mode / sandboxed) — skip the guard,
+        // but we still only reach here once per boundary mount.
+      }
+
+      if (now - lastReload > RELOAD_WINDOW_MS) {
+        // First chunk error (or first in >20s): try a single recovery reload.
+        // A genuinely-fixed deploy self-heals here on the first attempt.
+        try {
+          sessionStorage.setItem(RELOAD_KEY, String(now));
+        } catch {
+          // ignore — worst case we reload again on the next mount
+        }
+        window.location.reload();
+        return;
+      }
+      // Else: we already reloaded within the window and STILL got a chunk
+      // error -> stale edge HTML that a reload can't fix. Do NOT reload again;
+      // fall through and render the visible error UI below.
     }
 
     // Non-chunk errors: surface to console so Sentry / browser devtools see them.
