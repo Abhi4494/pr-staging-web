@@ -1,6 +1,14 @@
 "use client";
 import React from "react";
 import { ToastContainer } from "react-toastify";
+// react-toastify CSS relocated here from src/app/globals.css (2026-07-01).
+// This component is loaded via `dynamic(() => import(...), { ssr: false })` in
+// ClientOnlyWidgets and only mounts after requestIdleCallback, so importing the
+// stylesheet here makes Next code-split it into the Toast chunk — it loads
+// post-paint with the widget instead of being baked into the global,
+// render-blocking site-wide sheet on every route. Toastify__* classes are
+// namespaced, so nothing else on the page depends on these rules.
+import "react-toastify/dist/ReactToastify.css";
 
 interface Props extends Partial<React.ComponentProps<typeof ToastContainer>> {
   type?: "Default" | "info" | "success" | "warning" | "error";

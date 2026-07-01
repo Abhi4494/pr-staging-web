@@ -5,7 +5,16 @@
 @tailwind components; */
 @tailwind utilities;
 
-@import "react-toastify/dist/ReactToastify.css";
+/* react-toastify CSS moved OUT of the global render-blocking bundle (2026-07-01).
+   It was ~17.3 KB raw of Toastify__* rules baked into the site-wide 254 KB sheet
+   on EVERY page, yet toasts only ever render via the deferred, ssr:false
+   <Toastify/> widget (ClientOnlyWidgets, mounted after requestIdleCallback). The
+   import now lives in `src/components/ui/common/toaster/v1/Toast.tsx`, so its CSS
+   code-splits into the Toast chunk and loads post-paint with that widget instead
+   of blocking first render. Namespaced Toastify__* classes → zero cascade risk.
+   CWV: LCP/FCP ⬇ tiny (smaller render-blocking sheet) · CLS/INP/TTFB unchanged.
+   Kept (commented) for traceability — do NOT re-add here; see Toast.tsx. */
+/* @import "react-toastify/dist/ReactToastify.css"; */
 
 /* Old global header stylesheet — intentionally commented out, not deleted.
    Replaced by the scoped CSS module at `src/components/ui/pr_header/header.module.css`,
