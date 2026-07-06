@@ -2,15 +2,75 @@ import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import { useNewsArticleProps } from "./NewsArticleDetailContainer";
 
+// Same asset prod's `.news-banner-main` used.
+const BANNER_IMAGE = "/news-article/main.webp";
+
 const Banner = () => {
   const { BreadCrumb: breadCrumb } = useNewsArticleProps();
 
   return (
     <div className="h-auto xl:h-54 lg:h-50 md:h-45">
+      {/* MOBILE-BANNER-BG LCP FIX (2026-07-06, ported from the v2 sandbox
+          NewsBanner). The news article page had TWO large mobile LCP candidates —
+          the article hero AND this full-width banner backdrop (prod's
+          `.news-banner-main` = `background-image: url(/news-article/main.webp)`) —
+          so the "winning" LCP element flip-flopped run-to-run and the banner image
+          cost Slow-4G bytes. Fix: drop the banner image on MOBILE (CSS gradient),
+          keep it on md+ (desktop already passes CWV → visually unchanged).
+
+          `.news-banner-main` lives in an UNLAYERED stylesheet (new-style.css) with a
+          plain `background-image`, so a responsive Tailwind utility can't reliably
+          out-cascade it. Instead we DROP the class and paint the backdrop with two
+          sibling layers behind the content.
+
+          `isolate` (isolation:isolate) is REQUIRED here (unlike the blog banner): it
+          makes this <section> its own stacking context so the `-z-10` backdrop layers
+          stay CONTAINED. Without it the `-z-10` layers escape into the PARENT context
+          and paint BELOW the news page wrapper's opaque `bg-gray-1` block background,
+          which then covers the gradient/image entirely → banner renders blank. (The
+          blog banner avoids this only because its page wrapper is transparent.) */}
+      {/* OLD (single `.news-banner-main` CSS bg on the section — same image on
+          mobile+desktop). Kept for one-token rollback:
       <section className="news-banner-main bg-top-center bg-cover bg-no-repeat stn-pad-x py-[25px] md:py-[40px] space-y-4 text-white md:min-h-[412px] md:absolute w-full">
+      */}
+      <section className="relative isolate overflow-hidden stn-pad-x py-[25px] md:py-[40px] space-y-4 text-white md:min-h-[412px] md:absolute w-full">
+        {/* MOBILE backdrop — gradient only (md:hidden). No image byte on mobile.
+            `mb-0` (2026-07-06 bugfix): the section carries `space-y-4`, which in
+            Tailwind emits `margin-bottom:1rem` on every non-last child. That margin
+            applies to THIS absolute `inset-0` layer too and, because the layer is
+            positioned with bottom:0, the 1rem margin-bottom pulls its bottom edge UP
+            16px — so the gradient stopped 16px short of the section's bottom padding
+            (visible as a pale strip under the banner on mobile). `mb-0` zeroes it so
+            the layer fills the full padded box. (Old prod painted the bg via a CSS
+            background-image on the <section> itself, which space-y can't shrink —
+            that's why prod looked full and this regressed.) */}
+        <div
+          aria-hidden
+          className="md:hidden absolute inset-0 -z-10 mb-0"
+          style={{
+            background:
+              "var(--PR-gradient, linear-gradient(90deg, rgba(120, 71, 220, 0.00) -5.62%, #5526B7 126.61%), #000)",
+          }}
+        />
+        {/* md+ backdrop — the original news banner image as a CSS background.
+            display:none on mobile ⇒ never downloaded there; on md+ it renders and
+            loads EAGERLY during paint (above-the-fold banner, not lazy).
+            `mb-0` for the SAME space-y-4 reason as the gradient above — without it
+            the desktop image layer is also shrunk 16px at the bottom. */}
+        <div
+          aria-hidden
+          className="hidden md:block absolute inset-0 -z-10 bg-top-center bg-cover bg-no-repeat mb-0"
+          style={{ backgroundImage: `url(${BANNER_IMAGE})` }}
+        />
         <div>
-          <div className="mx-auto flex flex-col md:flex-row justify-between items-center">
-            <h1 className="stn-h1 text-center md:text-left ">
+          {/* 2026-07-06 — heading left-aligned on ALL breakpoints per user.
+              Was `items-center` + `text-center md:text-left`, which centred the
+              H1 on mobile (flex-col cross-axis = horizontal). Now `items-start`
+              on mobile (md keeps `items-center` for vertical centring in the
+              row) + `text-left`, so "News and Articles" hugs the left edge on
+              every screen, matching the breadcrumb below it. */}
+          <div className="mx-auto flex flex-col md:flex-row justify-between items-start md:items-center">
+            <h1 className="stn-h1 text-left">
               News and Articles
             </h1>
 

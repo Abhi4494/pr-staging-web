@@ -15,6 +15,23 @@ function BlogDetailBanner({ image, breadcrumb = "" }: Props) {
 
   return (
     <div className="h-auto xl:h-42 lg:h-36 md:h-36">
+      {/* MOBILE-BANNER-BG LCP FIX (2026-07-06, ported from the v2 sandbox
+          BlogBanner). The blog detail page had TWO large mobile LCP candidates —
+          this full-width banner backdrop AND the article hero — so the "winning"
+          LCP element flip-flopped run-to-run and the banner image cost Slow-4G
+          bytes. Fix: drop the banner image on MOBILE (CSS gradient instead), keep
+          it on md+ (desktop already passes CWV → visually unchanged). Mobile LCP
+          becomes deterministic (the hero) + zero banner-image bytes on mobile.
+
+          WHY A LAYERED FORK (not the old inline-style bg): an inline
+          `style={{ backgroundImage }}` can't be media-queried away for mobile
+          (inline always wins). And `pr-gradient-1` lives in an UNLAYERED stylesheet
+          (sections/style.css) using a `background:` shorthand, so it out-cascades a
+          layered Tailwind `md:bg-[url()]` utility → the gradient would keep winning
+          even at md+. So the backdrop is painted with two dedicated sibling layers
+          behind the content instead. */}
+      {/* OLD (single inline-style bg on the section — same image on mobile+desktop;
+          pr-gradient-1 only as the no-image fallback). Kept for one-token rollback:
       <Banner
         sectionClassName={`${
           !image && "pr-gradient-1"
@@ -29,7 +46,44 @@ function BlogDetailBanner({ image, breadcrumb = "" }: Props) {
         breadcrumbsList={breadcrumbs}
       >
         {/*<h2 className="text-lg md:text-2xl mt-5 md:mt-13 mb-6 font-semibold capitalize">
-          //  The Impact of Efficient Market Research on Business Growth 
+          //  The Impact of Efficient Market Research on Business Growth
+          {h1Text}
+        </h2>*}
+      </Banner>
+      */}
+      <Banner
+        // Section made transparent + positioned: `relative` (mobile) / `md:absolute`
+        // (md+) give the negative-z backdrop layers a containing block; `overflow-
+        // hidden` clips the md+ fill image. Inline bg + pr-gradient-1 removed from the
+        // section itself — the backdrop is now the two child layers below.
+        sectionClassName="relative overflow-hidden bg-center bg-cover bg-no-repeat md:min-h-[412px] text-white md:absolute w-full"
+        containerClassName="py-[25px] md:pb-0"
+        defaultPadding={false}
+        h1text="Blogs"
+        headClassName="mb-0"
+        breadcrumbsList={breadcrumbs}
+      >
+        {/* MOBILE backdrop — gradient only. `md:hidden` when an image exists so the
+            image layer owns md+; if NO image is supplied, drop `md:hidden` so the
+            gradient backs ALL viewports (preserves the old `!image && pr-gradient-1`
+            fallback). No image byte is fetched on mobile either way. */}
+        <div
+          aria-hidden
+          className={`${image ? "md:hidden " : ""}absolute inset-0 -z-10 pr-gradient-1`}
+        />
+        {/* md+ backdrop — the original banner image as a CSS background (loads
+            EAGERLY during paint, NOT lazy — it's above the fold). display:none on
+            mobile ⇒ the background is never downloaded there. Rendered only when an
+            image is supplied (matches prod, which showed the gradient when none). */}
+        {image && (
+          <div
+            aria-hidden
+            className="hidden md:block absolute inset-0 -z-10 bg-center bg-cover bg-no-repeat"
+            style={{ backgroundImage: `url(${image})` }}
+          />
+        )}
+        {/*<h2 className="text-lg md:text-2xl mt-5 md:mt-13 mb-6 font-semibold capitalize">
+          //  The Impact of Efficient Market Research on Business Growth
           {h1Text}
         </h2>*/}
       </Banner>

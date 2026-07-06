@@ -110,8 +110,15 @@ const PriceTrendBanner = ({
                 name="Resource Center"
                 isCurrent={!seoData?.BreadCrumb}
               />
+              {/* BUGFIX 2026-07-06 — last crumb was hardcoded to `productName`,
+                  so the visible breadcrumb ignored the SEO-admin BreadCrumb value.
+                  Now prefers `seoData.BreadCrumb` (falling back to productName, then
+                  a generic label), matching the JSON-LD breadcrumbSchema in
+                  resource-center/[slug]/page.tsx which already uses
+                  `seoData?.BreadCrumb || productName`. `||` (not `??`) so an empty
+                  string from the API falls through to productName. */}
               <BreadCrumb
-                name={productName ?? "Price trend Product Detail"}
+                name={seoData?.BreadCrumb || productName || "Price trend Product Detail"}
                 isCurrent={true}
               />
             </BreadCrumbs>

@@ -108,18 +108,44 @@ function HomePageBanner() {
 
   return (
     <section className="pr-homepage-banner-section relative stn-pad-x mb-5">
-      {/* 2026-06-09 — LCP optimization. The banner is a near-flat purple
-          gradient with one faint dotted sphere (see public/homepage-banner.webp)
-          — i.e. almost no high-frequency detail, so q=75 was wildly overkill.
-          PSI mobile (2026-06-08) flagged `image-delivery-insight: est savings
-          111 KiB` and the LCP "resource load duration" phase was 3230ms — pure
-          byte-weight on slow 4G. Dropping to q=50 is visually identical on a
-          smooth gradient and roughly halves the served bytes, attacking that
-          phase directly. NOTE: the manual <link rel=preload> in the homepage
-          page.tsx MUST keep q=50 in its href + imageSrcSet so the preloaded
-          resource matches what this <Image> requests (else double-download).
-          Old quality kept inline for the one-token rollback:
-            quality={75} */}
+      {/* MOBILE-BANNER-BG LCP FIX (2026-07-06, ported from the v2 sandbox home
+          Banner). The homepage had TWO near-equal large image LCP candidates on
+          mobile — this full-viewport banner bg AND the carousel first card — so the
+          "winning" LCP element flip-flopped run-to-run and between Lighthouse vs the
+          Performance panel. Remove one candidate on mobile: the banner bg <Image> is
+          now `hidden md:block` (display:none on mobile) with `priority`/`fetchPriority`
+          DROPPED, and a CSS gradient backs the mobile banner instead. Mobile LCP is
+          now deterministically the carousel first card (which carries
+          fetchPriority=high), and mobile downloads ZERO banner-bg bytes off the
+          Slow-4G critical path. Desktop overlays the image on md+ → visually
+          unchanged (desktop already passes CWV).
+
+          WHY `priority`/`fetchPriority` MUST BE DROPPED: in Next 15 / React 19,
+          `<Image priority>` calls ReactDOM.preload() during the SERVER render, which
+          emits a banner preload in <head> for ALL viewports REGARDLESS of CSS
+          `display`. Left on, that preload would re-introduce the mobile fetch and
+          re-open the LCP race even though the <img> itself is display:none. (A
+          next/image with no layout box — display:none wrapper — is otherwise never
+          fetched: no IntersectionObserver hit.) The old manual <link rel=preload> in
+          page.tsx was already removed as redundant 2026-06-09, so nothing to clean
+          there. */}
+      {/* ── MOBILE banner background = CSS gradient ────────────────────────────
+          On mobile the bg <Image> below is display:none and never fetched, so this
+          gradient IS the banner backdrop there. On md+ the <Image> overlays it. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-20"
+        style={{
+          background:
+            "var(--PR-gradient, linear-gradient(90deg, rgba(120, 71, 220, 0.00) -5.62%, #5526B7 126.61%), #000)",
+        }}
+      />
+      {/* ── DESKTOP-ONLY LCP background image ──────────────────────────────────
+          `hidden md:block` → display:none on mobile ⇒ skipped there entirely.
+          q=50 kept: the banner is a near-flat purple gradient with one faint dotted
+          sphere, so q=75 was overkill (PSI mobile 2026-06-08 flagged ~111 KiB
+          savings). Old code (single -z-10 <Image priority fetchPriority=high> shared
+          by both breakpoints; quality was 75 before 2026-06-09) kept for rollback:
       <Image
         src="/homepage-banner.webp"
         alt="Banner background"
@@ -130,6 +156,18 @@ function HomePageBanner() {
         className="object-cover -z-10"
         sizes="100vw"
       />
+      */}
+      <div aria-hidden className="hidden md:block absolute inset-0 -z-10">
+        <Image
+          src="/homepage-banner.webp"
+          alt="Banner background"
+          fill
+          quality={50}
+          className="object-cover"
+          sizes="100vw"
+          loading="lazy"
+        />
+      </div>
       <div className="banner-wrapper">
         <div className="left-section pb-6">
           <h1 className="var-banner-heading leading-tight! font-body">
