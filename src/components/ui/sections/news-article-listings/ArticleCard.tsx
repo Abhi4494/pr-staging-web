@@ -41,10 +41,32 @@ type Props = {
 const DEFAULT_PAGE_SIZE = 9;
 const SHOW_LATEST_NEWS = 5;
 const LATEST_NEWS_CARO = 3;
+// 2026-07-06 — Tags "show more / show less" on the NEWS LISTING page, mirroring
+// the detail-page pattern (blog-detail/Tags.tsx + news-article-detail/Tags.tsx,
+// shipped 2026-06-25). The listing rendered EVERY tag flat, so a large tag pool
+// pushed the news cards far down the page. Collapse to the first N behind a
+// toggle pill to hard-cap the block height regardless of tag count.
+// 2026-07-06 (later) — RESPONSIVE default per user: desktop keeps ~20 tags (the
+// wide sidebar fills nicely), mobile drops to 6 (a narrow phone column showed
+// far too many rows). Rather than branch the JS slice on viewport (which would
+// reflow the block AFTER hydration → CLS regressor), the collapsed render always
+// emits the DESKTOP set and CSS `hidden md:block` drops the mobile overflow — so
+// the server HTML is already correct per breakpoint and nothing shifts on load.
+// Rollback backup: dummy/old-code/2026-07-06/news-article-listings_ArticleCard.tsx.bak
+const MOBILE_COLLAPSED_TAGS = 6; // tags shown by default on < md
+const DESKTOP_COLLAPSED_TAGS = 20; // tags shown by default on md+
 
 const ArticleCard = (props: Props) => {
   const { activeCategory, newsListRef, tagsList = [] } = props;
   const showTagList = isArrayValidAndNotEmpty(tagsList);
+  // Expand/collapse state for the Tags block — false = collapsed (default).
+  const [tagsExpanded, setTagsExpanded] = useState(false);
+  // Whether the toggle pill is needed at each breakpoint (mobile caps at 6,
+  // desktop at 20). If the whole tag pool fits under a breakpoint's cap, that
+  // breakpoint shows every tag and needs no toggle there.
+  const totalTags = tagsList?.length ?? 0;
+  const showToggleMobile = totalTags > MOBILE_COLLAPSED_TAGS;
+  const showToggleDesktop = totalTags > DESKTOP_COLLAPSED_TAGS;
   const { searchTerm } = useSearch();
   // const [activeIndex, setActiveIndex] = useState(1);
   const [newsList, setNewsList] = useState<NewsArticle[]>([]);
@@ -252,17 +274,61 @@ const ArticleCard = (props: Props) => {
         <div className="bg-white border border-gray-1 p-4 rounded mb-6">
           <h2 className="stn-h2 text-black-1 mb-5">Tags</h2>
           <div className="flex flex-wrap gap-4">
-            {tagsList.map((tag, index) => {
+            {/* Collapsed render emits the DESKTOP set (first 20); expanded emits
+                the full list. Original API order preserved (no sort), matching
+                the detail pages. */}
+            {(tagsExpanded
+              ? tagsList
+              : tagsList.slice(0, DESKTOP_COLLAPSED_TAGS)
+            ).map((tag, index) => {
+              // While collapsed, tags past the MOBILE cap (6) are display:none on
+              // phones (`hidden`) but visible md+ (`md:block`), so the mobile
+              // default is ~6 and the desktop default ~20 from the SAME server
+              // HTML — no post-hydration reflow (no CLS). Expanded → all show.
+              const hideOnMobile =
+                !tagsExpanded && index >= MOBILE_COLLAPSED_TAGS;
               return (
                 <Link
                   key={index}
                   href={`news-and-articles/tag/${tag.TagUrl}`}
-                  className="bg-gray-1 p-3 backdrop-blur-[26.4px] text-purple-1"
+                  className={`bg-gray-1 p-3 backdrop-blur-[26.4px] text-purple-1${
+                    hideOnMobile ? " hidden md:block" : ""
+                  }`}
                 >
                   <p className="">#{tag.TagName}</p>
                 </Link>
               );
             })}
+            {/* Toggle pill — brand purple so it reads as an action. Shown when
+                EITHER breakpoint has hidden tags; `md:hidden` when only mobile
+                overflows (desktop already shows everything ≤ 20). The "+N more"
+                count differs per breakpoint, so both labels are rendered and
+                CSS picks the right one. */}
+            {showToggleMobile && (
+              <button
+                type="button"
+                onClick={() => setTagsExpanded((prev) => !prev)}
+                className={`bg-purple-1 text-white p-3 rounded-sm hover:opacity-90 transition-opacity${
+                  showToggleDesktop ? "" : " md:hidden"
+                }`}
+                aria-expanded={tagsExpanded}
+              >
+                {tagsExpanded ? (
+                  "Show less"
+                ) : (
+                  <>
+                    <span className="md:hidden">
+                      +{totalTags - MOBILE_COLLAPSED_TAGS} more
+                    </span>
+                    {showToggleDesktop && (
+                      <span className="hidden md:inline">
+                        +{totalTags - DESKTOP_COLLAPSED_TAGS} more
+                      </span>
+                    )}
+                  </>
+                )}
+              </button>
+            )}
           </div>
         </div>
       )}
