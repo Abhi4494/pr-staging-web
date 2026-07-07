@@ -47,8 +47,9 @@
 //   marks the route's render output stale; on the next hit Next.js
 //   re-runs the handler from scratch.
 
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { checkRevalidateToken } from "@/lib/admin/revalidate-token";
 
 // The single path this route revalidates. Kept as a const so a future
 // "also revalidate /sitemap.xml" expansion is a one-line change.
@@ -57,19 +58,17 @@ const ROBOTS_PATH = "/robots.txt";
 // =========================================================================
 // POST handler — takes no body, revalidates /robots.txt.
 // =========================================================================
-// Note: the function intentionally takes no parameters. The robots
-// revalidate operation has no inputs (single fixed path, no body),
-// and the authors route's `request.json()` body-parsing pattern would
-// just be dead weight here. Skipping the param also keeps the lint
-// rule `@typescript-eslint/no-unused-vars` happy (the `_`-prefix
-// convention is NOT honored by this repo's eslint config).
-export async function POST() {
-  // TODO(security): before production, gate this on either:
-  //   (a) `.AspNetCore.Cookies` cookie + role check (admin only), OR
-  //   (b) `process.env.REVALIDATE_TOKEN` query/header check, OR
-  //   (c) middleware-level IP allowlist.
-  // Today the route is unauthenticated to match the rest of /api/* (see
-  // /api/auth/route.ts) and mirrors the authors revalidate route.
+// Note: the revalidate operation itself has no inputs (single fixed
+// path, no body). The `request` param exists ONLY so the token gate can
+// read the `x-revalidate-token` header / `?token=` query — it IS used
+// (passed to checkRevalidateToken) so the repo's
+// `@typescript-eslint/no-unused-vars` rule stays happy.
+export async function POST(request: NextRequest) {
+  // SECURITY (2026-07-07): token gate (REVALIDATE_TOKEN via
+  // `x-revalidate-token` header / `?token=`; open when unset).
+  // See src/lib/admin/revalidate-token.ts.
+  const denied = checkRevalidateToken(request);
+  if (denied) return denied;
 
   // Wrap in try/catch so an unexpected internal failure surfaces as a
   // 500 with a JSON body the client can render, rather than the
@@ -103,10 +102,8 @@ export async function POST() {
 // =========================================================================
 // GET handler — same behavior as POST, exposed for "click a link" use.
 // =========================================================================
-// Calls POST() directly with no args; POST takes no parameters so
-// there's nothing to forward. Earlier draft synthesized a NextRequest
-// to pass through — unnecessary churn that also pulled in an
-// otherwise-unused NextRequest import (lint error).
-export async function GET() {
-  return POST();
+// Forwards the request to POST so the token gate sees the same
+// headers / query (the `request` is needed only for that gate).
+export async function GET(request: NextRequest) {
+  return POST(request);
 }
