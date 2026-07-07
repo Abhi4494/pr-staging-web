@@ -44,7 +44,9 @@ const API_KEY = process.env.NEXT_PUBLIC_API_KEY;
 //   UNLESS busted. Because Edge-middleware memory CANNOT be cleared from a Node
 //   route handler (separate runtime/memory), the bust is handled HERE: a hit to
 //   REDIRECT_PURGE_PATH clears this Map directly (see the purge block in
-//   middleware()). The /admin/revalidate hub fires that endpoint.
+//   middleware()). The external Project Admin tool's Revalidate panel fires
+//   that endpoint (the in-repo /admin/revalidate hub was removed 2026-07-07 —
+//   the tooling now lives in the standalone project-admin app).
 //
 // REVERSIBILITY:
 //   To return to the old always-call behaviour, replace getRedirectCached(...)
@@ -104,8 +106,8 @@ function cacheSet(key: string, value: string | null): void {
 // Cache-bust endpoint. Hitting this path clears the in-memory redirect cache
 // for the worker that serves the request. Handled inside middleware() because
 // this Edge-runtime Map is NOT reachable from a Node route handler. The
-// /admin/revalidate hub calls this after a redirect is edited in the admin
-// panel so the change goes live without waiting for the 30-min TTL.
+// external Project Admin tool's Revalidate panel calls this after a redirect
+// is edited so the change goes live without waiting for the 30-min TTL.
 //
 // SECURITY: if REVALIDATE_TOKEN is set in the environment, the caller must
 // supply it (?token=… or the x-revalidate-token header) — otherwise the purge

@@ -71,10 +71,11 @@ import type { API_ProductFaqs } from "@/interfaces";
 import BannerCta from "@/components/ui/common/BannerCta";
 import { Factory } from "lucide-react";
 // Debug-only inspector for server-fetched API payloads (2026-05-26 wiring).
-// COMMENTED OUT (2026-05-29) per the stashed WIP + memory rule: the import was
-// unused in this layout's render (no <DebugProps/> mounted), which trips the
-// no-unused-vars lint / build. Kept here, commented, so the debug hook is one
-// uncomment away if needed during review. Grep `<DebugProps` before merging.
+// The <DebugProps/> component was never mounted here (the import stayed
+// commented to avoid a no-unused-vars build fail) and was REMOVED 2026-07-07
+// along with the rest of the in-repo admin tooling (now in the standalone
+// project-admin app). Recover it from that app or from git history / the
+// dummy/old-code/2026-07-07-admin-tooling-removal backup if ever needed.
 // import DebugProps from "@/components/admin/DebugProps";
 
 // Params shape for the localized tree — `lang_code` is the raw URL segment

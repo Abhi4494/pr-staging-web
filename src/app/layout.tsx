@@ -9,15 +9,17 @@
  *
  * Does NOT own (delegated to children — see /docs of each layout):
  *   - <head> / <body>          → (site) provides for site routes; (dashboard)
- *                                and (ops) provide their own bodies (no head).
+ *                                provides its own body (no head).
  *   - PR_Header / PR_Footer    → (site)/(public) only
  *   - Counter / categories     → (site)/(public)
- *   - Analytics / Webmaster    → (site) (admin/ops surfaces skip them)
+ *   - Analytics / Webmaster    → (site) (the (dashboard) surface skips them)
  *   - ClientOnlyWidgets        → (site)
  *
  * Why so thin: each child group can opt in to the chrome and scripts it
- * actually needs. Admin and ops surfaces ship zero analytics, no header, no
- * categories fetch — saves bytes + API hits.
+ * actually needs. The (dashboard) surface ships zero analytics, no header, no
+ * categories fetch — saves bytes + API hits. (The internal admin/ops tooling
+ * that also lived off-chrome was removed 2026-07-07 — it now lives in the
+ * standalone project-admin app.)
  *
  * Historical note: pre-route-groups, this layout fetched all 3 cached APIs
  * (counter / categories / headScript), rendered <head>+<body>+PR_Header+
