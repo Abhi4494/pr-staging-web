@@ -59,6 +59,29 @@ const nextConfig: NextConfig = {
   // Remove X-Powered-By: Next.js header (security — don't reveal tech stack)
   poweredByHeader: false,
 
+  // Self-hosted prod deploy mitigation (2026-07-07): prod runs `next start`
+  // under PM2, serving compiled artifacts straight out of `.next/`. By default
+  // `next build` WIPES `.next/` at the very START of a build — which yanks the
+  // chunks/manifests out from under the still-running server, so the live URL
+  // 500s ("Application error" / ChunkLoadError across routes) for the entire
+  // build and only recovers after a manual `pm2 restart`.
+  //
+  // `cleanDistDir: false` stops that pre-build wipe: the new hashed chunks are
+  // written ALONGSIDE the old ones, so the live server keeps finding the files
+  // it's already serving for most of the build → the outage collapses from
+  // "down for the whole build" to a brief blip when BUILD_ID / *-manifest.json
+  // are overwritten near the end.
+  //
+  // LIMITS (why this is a mitigation, not the cure):
+  //   - BUILD_ID + manifests are still overwritten in place → a few-second
+  //     window can still error; a `pm2 reload` after build is still advisable.
+  //   - `.next/` now accumulates stale chunks across builds → clean it
+  //     periodically (delete `.next` + full rebuild during a maintenance slot).
+  // The real zero-downtime fix is deploy-side: build into a fresh release
+  // folder, atomically swap a symlink, then `pm2 reload`. See handover notes.
+  // Default was `true` (implicit) — Next wipes .next before each build.
+  cleanDistDir: false,
+
   images: {
     // AVIF is ~50% smaller than WebP. Browsers that support AVIF get smaller images.
     // Falls back to WebP for older browsers automatically.
