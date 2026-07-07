@@ -57,6 +57,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { checkRevalidateToken } from "@/lib/admin/revalidate-token";
 
 // Allowed `type` values per the Next.js `revalidatePath` contract.
 // `undefined` (omitted) = treat `path` as a literal pathname.
@@ -96,13 +97,13 @@ function revalidate(path: string, type?: RevalidateType) {
 // POST handler — body shape: { path: string, type?: "page" | "layout" }
 // =========================================================================
 export async function POST(request: NextRequest) {
-  // TODO(security): before production, gate this on either:
-  //   (a) `.AspNetCore.Cookies` cookie + role check (admin only), OR
-  //   (b) `process.env.REVALIDATE_TOKEN` query/header check, OR
-  //   (c) middleware-level IP allowlist.
-  // Today unauthenticated to match the rest of /api/* and the sibling
-  // revalidate routes. Acceptable for staging; NOT for production —
-  // see the file-header note on why this route is the riskiest.
+  // SECURITY (2026-07-07): token gate — this is the riskiest revalidate
+  // route (caller picks the path), so it must be authorised on prod. When
+  // REVALIDATE_TOKEN is set, the caller supplies it via the
+  // `x-revalidate-token` header or `?token=`; otherwise open on
+  // local/staging. See src/lib/admin/revalidate-token.ts.
+  const denied = checkRevalidateToken(request);
+  if (denied) return denied;
 
   // Parse body. `request.json()` throws on empty/non-JSON body — wrap so
   // a malformed request yields a clean 400 instead of a 500.
@@ -175,6 +176,11 @@ export async function POST(request: NextRequest) {
 // likely source and a forgiving GET is friendlier for that use case —
 // the literal-path revalidation still runs.
 export async function GET(request: NextRequest) {
+  // Same token gate as POST — a one-click GET link is still a real
+  // revalidation trigger and must be authorised on prod.
+  const denied = checkRevalidateToken(request);
+  if (denied) return denied;
+
   const { searchParams } = new URL(request.url);
   const path = searchParams.get("path");
   const rawType = searchParams.get("type");

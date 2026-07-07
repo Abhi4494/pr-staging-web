@@ -34,6 +34,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag } from "next/cache";
+import { checkRevalidateToken } from "@/lib/admin/revalidate-token";
 
 // Tag list MUST mirror the strings used in `src/lib/author/api.ts`
 // (`createCachedHandler` `tags` option). If those change, update both
@@ -57,12 +58,13 @@ function isAuthorTag(t: unknown): t is AuthorTag {
 // POST handler — body shape: { tags?: string[] }
 // =========================================================================
 export async function POST(request: NextRequest) {
-  // TODO(security): before production, gate this on either:
-  //   (a) `.AspNetCore.Cookies` cookie + role check (admin only), OR
-  //   (b) `process.env.REVALIDATE_TOKEN` query/header check, OR
-  //   (c) middleware-level IP allowlist.
-  // Today the route is unauthenticated to match the rest of /api/* (see
-  // /api/auth/route.ts). Acceptable for staging; NOT for production.
+  // SECURITY (2026-07-07): token gate (REVALIDATE_TOKEN via
+  // `x-revalidate-token` header / `?token=`; open when unset). The GET
+  // handler below funnels through here with the caller's headers/url
+  // intact, so this single check covers both verbs.
+  // See src/lib/admin/revalidate-token.ts.
+  const denied = checkRevalidateToken(request);
+  if (denied) return denied;
 
   // Parse body. `request.json()` throws on empty body — wrap so an empty
   // POST still works (defaults to revalidating all tags).
