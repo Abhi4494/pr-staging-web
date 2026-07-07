@@ -35,8 +35,8 @@ import { createCachedHandler } from "../common/createCachedHandler";
 // Authors data is near-static (editorial content); cache aggressively.
 //
 // 2026-04-28: dropped from 1 hour → 5 minutes so editorial team can
-// preview backend updates faster. The `/admin/revalidate-authors`
-// admin page (calls POST /api/revalidate/authors) clears the tag on
+// preview backend updates faster. The external Project Admin tool's
+// Revalidate panel (calls POST /api/revalidate/authors) clears the tag on
 // demand for cases where 5 minutes is still too long.
 //
 // Old (1 hour) values preserved per the "never delete old code" rule:

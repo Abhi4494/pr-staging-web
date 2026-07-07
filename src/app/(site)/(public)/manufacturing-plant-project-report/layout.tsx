@@ -15,7 +15,7 @@ interface Props {
 // metadata came back empty, and that dataless render was served to every
 // user with no way to ever auto-recover (only a redeploy or a manual
 // revalidatePath would fix it — which is exactly the incident that prompted
-// the /admin/revalidate path tool).
+// the Revalidate path tool, now in the external Project Admin app).
 //
 // Declaring `revalidate` here (on the LAYOUT, so it governs the whole route
 // segment — generateMetadata + the page body) converts the route to ISR:
