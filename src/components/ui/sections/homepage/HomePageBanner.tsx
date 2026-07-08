@@ -40,7 +40,9 @@ const bannerServices = [
   {
     index: 3,
     name: "Procure 360",
-    img: "/homepage/procure-360-v2.webp",
+    // 2026-07-08 — swapped to the new procure-360-v3 image (Downloads).
+    // Previous: "/homepage/procure-360-v2.webp" (still on disk for rollback).
+    img: "/homepage/procure-360-v3.webp",
     url: "/procure-360",
   },
   {
