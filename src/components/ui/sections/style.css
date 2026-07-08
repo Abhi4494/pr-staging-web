@@ -1029,6 +1029,35 @@
 .historical-price-trend-container a {
   @apply text-blue-1 underline;
 }
+
+/* Bullet / numbered lists from the API description (added 2026-07-08).
+   Some price-trend products (e.g. styrene-butadiene-rubber-price-trends) send
+   <ul>/<ol>/<li> inside the historical description HTML. Tailwind's preflight
+   resets list-style + indentation to none, so without these rules the bullets
+   render as flat, marker-less lines. Every selector below is scoped to
+   .historical-price-trend-container, so no global <ul>/<ol> styling leaks to
+   the rest of the site — this only affects the historical accordion body
+   (HistoricalPriceTrend.tsx + the price-trend-clean PtHistoricalAccordion.tsx,
+   the only two consumers of this container class). Text sizing/colour mirrors
+   the sibling `p` rule above so list items read identically to paragraphs. */
+.historical-price-trend-container ul {
+  @apply list-disc pl-6 md:pl-8 my-4 space-y-2;
+}
+.historical-price-trend-container ol {
+  @apply list-decimal pl-6 md:pl-8 my-4 space-y-2;
+}
+.historical-price-trend-container li {
+  @apply text-base md:text-lg text-black-2 leading-relaxed marker:text-purple-1;
+}
+/* Nested lists: tighten the vertical gap and switch the marker glyph so the
+   hierarchy stays legible when the API nests a <ul>/<ol> inside an <li>. */
+.historical-price-trend-container ul ul {
+  @apply list-[circle] my-2;
+}
+.historical-price-trend-container ol ol {
+  @apply list-[lower-alpha] my-2;
+}
+
 /* .price-trend-product-overview .data-container-1 h3:first-child::before {
   content: "";
   position: absolute;
