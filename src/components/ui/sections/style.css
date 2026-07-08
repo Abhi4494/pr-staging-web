@@ -1047,7 +1047,7 @@
   @apply list-decimal pl-6 md:pl-8 my-4 space-y-2;
 }
 .historical-price-trend-container li {
-  @apply text-base md:text-lg text-black-2 leading-relaxed marker:text-purple-1;
+  @apply text-base text-black-2 leading-relaxed;
 }
 /* Nested lists: tighten the vertical gap and switch the marker glyph so the
    hierarchy stays legible when the API nests a <ul>/<ol> inside an <li>. */
