@@ -73,6 +73,20 @@ function StaticCarouselFallback() {
             fill
             sizes="(min-width: 1024px) 384px, (min-width: 768px) 384px, 384px"
             priority={idx === 0}
+            // EXPLICIT fetchPriority=high on the first card (ported from
+            // perf/lcp-lab-experiments 2026-07-08). In THEORY Next's `priority`
+            // already stamps fetchpriority=high on both the <img> and its <head>
+            // preload — but on Vercel the DevTools "LCP request discovery" insight
+            // kept flagging the carousel preload as missing the hint with
+            // `priority` alone; adding this explicit attribute is what actually
+            // clears the audit (verified: the lab clean-room passes with it, fails
+            // without). This is the SSR fallback card that emits the initial-HTML
+            // preload Lighthouse inspects, so the hint must live here. Since the
+            // 2026-07-06 mobile fix drops the banner bg <Image> on mobile (CSS
+            // gradient), this card is the SOLE large image / deterministic mobile
+            // LCP element, so prioritising it is unambiguous. Non-first cards get
+            // "auto" (the default) — harmless.
+            fetchPriority={idx === 0 ? "high" : "auto"}
             loading={idx === 0 ? "eager" : "lazy"}
             quality={75}
             className="w-full h-full rounded-lg object-cover"
