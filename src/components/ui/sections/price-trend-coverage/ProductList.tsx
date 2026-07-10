@@ -3,7 +3,10 @@ import Link from "next/link";
 import CustomLoader from "../../common/loader/LoaderV5";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import useAuth from "@/hooks/useAuth";
-import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
+// 2026-07-10 — pilot-slug guard retired with the /price-trends/[slug] clean-room
+// EXPERIMENT (backed up to dummy/old-code/2026-07-10/price-trends-slug-experiment).
+// OLD (preserved per never-delete-old-code rule):
+//   import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -46,14 +49,18 @@ function ProductList({ productList, isLoading }: Props) {
               productList && productList.length > 0 ? (
                 productList.map((product) => {
                   const { id, name, link } = product;
-                  // Pilot products override only the PUBLIC link → clean
-                  // /price-trends route (suffix kept). Logged-in dashboard +
-                  // all non-pilot products unchanged. (decided 2026-05-22)
+                  // 2026-07-10 — /price-trends/[slug] experiment removed. Pilot
+                  // branch dropped; all anonymous visitors fall through to the
+                  // canonical /resource-center detail. Dashboard link unchanged.
+                  // OLD (preserved per never-delete-old-code rule):
+                  //   const url = isUserLoggedIn
+                  //     ? `price-trend-dashboard${link}`
+                  //     : isPriceTrendPilotSlug(link)
+                  //       ? `/price-trends${link}-price-trends`
+                  //       : `/resource-center${link}-price-trends`;
                   const url = isUserLoggedIn
                     ? `price-trend-dashboard${link}`
-                    : isPriceTrendPilotSlug(link)
-                      ? `/price-trends${link}-price-trends`
-                      : `/resource-center${link}-price-trends`;
+                    : `/resource-center${link}-price-trends`;
                   return (
                     <div
                       key={id}

@@ -25,9 +25,12 @@ import { StaticPageData } from "@/interfaces";
 // Mirrors the auth-aware URL the ProductList below uses (logged-in users go
 // to the dashboard, anonymous visitors go to the public price-trends page).
 import useAuth from "@/hooks/useAuth";
-// Pilot-slug guard — keeps the autocomplete dropdown's public link in lockstep
-// with the product grid (clean /price-trends route for pilot products).
-import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
+// 2026-07-10 — pilot-slug guard retired with the /price-trends/[slug] clean-room
+// EXPERIMENT (backed up to dummy/old-code/2026-07-10/price-trends-slug-experiment).
+// The autocomplete dropdown below now uses the same guard-free /resource-center
+// fall-through as the product grid, so the two stay in lockstep.
+// OLD (preserved per never-delete-old-code rule):
+//   import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
 
 type Product = Price_Trend_Product_TYPE;
 
@@ -275,11 +278,17 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
             searchResults={productList.map((p) => ({
               id: p.id,
               name: p.name,
+              // 2026-07-10 — pilot branch dropped; anonymous visitors fall
+              // through to /resource-center (matches the product grid).
+              // OLD (preserved per never-delete-old-code rule):
+              //   link: isUserLoggedIn
+              //     ? `price-trend-dashboard${p.link}`
+              //     : isPriceTrendPilotSlug(p.link)
+              //       ? `/price-trends${p.link}-price-trends`
+              //       : `/resource-center${p.link}-price-trends`,
               link: isUserLoggedIn
                 ? `price-trend-dashboard${p.link}`
-                : isPriceTrendPilotSlug(p.link)
-                  ? `/price-trends${p.link}-price-trends`
-                  : `/resource-center${p.link}-price-trends`,
+                : `/resource-center${p.link}-price-trends`,
             }))}
             isSearchResultsLoading={loading}
             searchMinChars={SEARCH_MIN_CHARS}
