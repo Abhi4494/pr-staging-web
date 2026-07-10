@@ -7,6 +7,32 @@ import { notFound } from "next/navigation";
 import React from "react";
 import { cache } from "react";
 
+// ISR (2026-07-10 — Phase 2 request-sample batch). This price-request variant
+// (/resource-center/<slug>/pricerequest) was rendering fully DYNAMICALLY. Unlike
+// the sibling report routes, the parent resource-center/[slug] has NO layout.tsx
+// — its `revalidate` + generateStaticParams live on `[slug]/page.tsx`, which
+// only cover THAT page's route, not this child route. So this segment needs its
+// own two exports to become ISR-eligible; without them it stayed `ƒ (Dynamic)`
+// and re-rendered on every hit. `revalidate = 300` caches each rendered page
+// for 5 min (matches the parent + homepage).
+// CRASH-PREFLIGHT: both generateMetadata and the Subscribe component fetch via
+// axios (fetchPostServerPriceTrendsProductDetail, through the cached
+// getPriceTrendDetail) and read the env base URL — no headers()/cookies()/
+// getRootUrl() — so this render is legally cacheable (no DYNAMIC_SERVER_USAGE
+// risk). notFound() still guards a missing/blank product. Reversible — delete
+// the two exports to return to dynamic SSR.
+export const revalidate = 300;
+
+// ISR ELIGIBILITY: `revalidate` alone is inert on a dynamic `[slug]` segment; a
+// parametric route only becomes ISR-eligible when it ALSO exports
+// generateStaticParams. Returning `[]` prerenders ZERO slugs at build (build
+// stays fast) while flipping the segment into ISR mode — `dynamicParams`
+// defaults to true, so the first hit for any slug renders on-demand AND caches
+// for `revalidate` seconds. Mirrors every other RD detail route's `() => []`.
+export async function generateStaticParams() {
+  return [];
+}
+
 // Cached so generateMetadata (below) and the page component share a single
 // network round-trip for the same slug per request — mirrors the parent
 // resource-center/[slug] route's `getPriceTrendDetail` pattern.
