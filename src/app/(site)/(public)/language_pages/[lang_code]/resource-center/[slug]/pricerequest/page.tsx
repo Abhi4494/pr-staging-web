@@ -20,6 +20,26 @@ import { cache } from "react";
 
 type LocalizedParams = Promise<{ lang_code: string; slug: string }>;
 
+// ISR (2026-07-10 — Phase 4 localized-twin batch). Mirrors the EN
+// resource-center/[slug]/pricerequest/page.tsx ISR config (config lives on the
+// page — the parent [slug] gSP sits on its page.tsx, no layout, so it doesn't
+// reach this child route). This localized route rendered fully DYNAMICALLY.
+// `revalidate = 300` renders each (lang, slug) once, caches 5 min.
+// CRASH-PREFLIGHT: data via axios (getLocalizedPriceTrendDetail, langCode arg)
+// behind normalizeLangCode + notFound() guards, env baseUrl; no headers()/
+// cookies()/getRootUrl() in any render path — so the cacheable render carries no
+// DYNAMIC_SERVER_USAGE risk. Reversible — delete the two exports.
+export const revalidate = 300;
+
+// ISR ELIGIBILITY: `revalidate` alone is INERT without generateStaticParams.
+// Returning `[]` prerenders ZERO (lang, slug) combos at build while flipping the
+// segment into ISR mode: `dynamicParams` defaults to true, so the first hit for
+// any lang/slug renders on-demand AND caches for `revalidate` seconds. The empty
+// tuple covers the [lang_code] param above too. Mirrors the EN route's `() => []`.
+export async function generateStaticParams() {
+  return [];
+}
+
 // Deduplicates the fetch between generateMetadata and the page component
 // within the same SSR pass (same pattern as EN pricerequest/page.tsx).
 // Cache key = (slug, langCode).

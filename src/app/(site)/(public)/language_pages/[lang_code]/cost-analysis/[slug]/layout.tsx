@@ -61,6 +61,29 @@ import { API_ProductFaqs } from "@/interfaces";
 // visible <ProductFaqs/> accordion uses (see resource-center for the pattern).
 import { generateFaqSchema } from "@/lib/seo-data/faqSchema";
 
+// ISR (2026-07-10 — Phase 4 localized-twin batch). Mirrors the EN
+// cost-analysis/[slug]/layout.tsx ISR config. This localized route rendered
+// fully DYNAMICALLY (no revalidate + no generateStaticParams → Next keeps no
+// cached copy, every request re-renders). `revalidate = 300` renders each
+// (lang, slug) once, caches 5 min, serves from cache with near-zero TTFB
+// (matches EN + homepage). CRASH-PREFLIGHT: all data via axios
+// (fetchPostProductReportSummary / fetchPCReportAuthors / fetchPostPricingDetails
+// / fetchServerLatestNewsFirstPage, langCode arg) behind normalizeLangCode +
+// notFound() guards; no headers()/cookies()/getRootUrl() in any render path — so
+// the cacheable render carries no DYNAMIC_SERVER_USAGE risk. Reversible.
+export const revalidate = 300;
+
+// ISR ELIGIBILITY: `revalidate` alone is INERT without generateStaticParams.
+// Returning `[]` prerenders ZERO (lang, slug) combos at build (nothing to
+// enumerate — these twins currently 404 pending backend translations) while
+// flipping the segment into ISR mode: `dynamicParams` defaults to true, so the
+// first hit for any lang/slug renders on-demand AND caches for `revalidate`
+// seconds. The empty tuple covers the [lang_code] param above too. Mirrors the
+// EN route's `() => []`.
+export async function generateStaticParams() {
+  return [];
+}
+
 type LocalizedParams = Promise<{ lang_code: string; slug: string }>;
 
 export async function generateMetadata({ params }: { params: LocalizedParams }) {
