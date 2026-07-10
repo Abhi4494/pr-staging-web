@@ -11,6 +11,19 @@ import React, { cache } from "react";
 
 export const revalidate = 300; // Revalidate every 5 minutes
 
+// ISR ELIGIBILITY (2026-07-10 — Phase 3 slug batch). This route already exported
+// `revalidate = 300` above, but `revalidate` ALONE is INERT on a dynamic
+// `[slug]` segment — with no generateStaticParams pass for the cache to attach
+// to, the route still rendered `ƒ (Dynamic)` and re-rendered every request.
+// Returning `[]` prerenders ZERO slugs at build while flipping the segment into
+// ISR mode: `dynamicParams` defaults to true, so the first hit for any slug
+// renders on-demand AND caches for `revalidate` seconds. CRASH-PREFLIGHT: data
+// is fetched via axios (the cached getNewsLetterDetails) with a notFound()
+// guard — no headers()/cookies()/getRootUrl() — so the cacheable render is safe.
+export async function generateStaticParams() {
+  return [];
+}
+
 const newsletterData = {
   heading: "The Commodity Compass 2025 Week 28 – Week 29",
   paragraphs: [
