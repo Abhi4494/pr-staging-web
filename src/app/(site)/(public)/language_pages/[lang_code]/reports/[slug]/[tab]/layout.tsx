@@ -42,6 +42,26 @@ interface Params {
   params: Promise<{ lang_code: string; slug: string; tab: string }>;
 }
 
+// ISR (2026-07-10 — Phase 4 localized-twin batch). Mirrors the EN
+// reports/[slug]/[tab]/layout.tsx ISR config. The `[tab]` segment adds a new
+// dynamic param the parent [slug] layout's gSP doesn't cover, so this route
+// rendered fully DYNAMICALLY. `revalidate = 300` caches each rendered tab 5 min.
+// CRASH-PREFLIGHT: generateMetadata here fetches via axios
+// (fetchMCRReportCommonDetails, langCode arg) behind normalizeLangCode; the tab
+// page.tsx is a "use client" island; no headers()/cookies()/getRootUrl() in any
+// render path — cacheable render carries no DYNAMIC_SERVER_USAGE risk.
+// Reversible — delete the two exports.
+export const revalidate = 300;
+
+// ISR ELIGIBILITY: `revalidate` alone is INERT on a dynamic `[tab]` segment
+// without generateStaticParams. Returning `[]` prerenders ZERO (lang, slug, tab)
+// combos at build while flipping the segment into ISR mode: `dynamicParams`
+// defaults to true, so the first hit renders on-demand AND caches for
+// `revalidate` seconds. Mirrors the EN route's `() => []`.
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: Params) {
   const { lang_code, slug, tab } = await params;
 

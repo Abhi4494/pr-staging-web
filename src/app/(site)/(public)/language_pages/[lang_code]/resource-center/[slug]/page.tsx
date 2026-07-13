@@ -55,6 +55,29 @@ import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 
 type LocalizedParams = Promise<{ lang_code: string; slug: string }>;
 
+// ISR (2026-07-10 — Phase 4 localized-twin batch). Mirrors the EN
+// resource-center/[slug]/page.tsx ISR config (config lives on the page — this
+// segment has no layout.tsx). This localized route rendered fully DYNAMICALLY
+// (no revalidate + no generateStaticParams → no cached copy, every request
+// re-renders). `revalidate = 300` renders each (lang, slug) once, caches 5 min,
+// serves from cache with near-zero TTFB (matches EN + homepage).
+// CRASH-PREFLIGHT: data via axios (getLocalizedPriceTrendDetail + the
+// Promise.allSettled side fetches, langCode arg) behind normalizeLangCode +
+// notFound() guards; no headers()/cookies()/getRootUrl() in any render path — so
+// the cacheable render carries no DYNAMIC_SERVER_USAGE risk. Reversible.
+export const revalidate = 300;
+
+// ISR ELIGIBILITY: `revalidate` alone is INERT without generateStaticParams.
+// Returning `[]` prerenders ZERO (lang, slug) combos at build (nothing to
+// enumerate — these twins currently 404 pending backend translations) while
+// flipping the segment into ISR mode: `dynamicParams` defaults to true, so the
+// first hit for any lang/slug renders on-demand AND caches for `revalidate`
+// seconds. The empty tuple covers the [lang_code] param above too. Mirrors the
+// EN route's `() => []`.
+export async function generateStaticParams() {
+  return [];
+}
+
 // cache() deduplicates the fetch between generateMetadata and the page
 // component within the same SSR pass. Key = (slug, langCode).
 const getLocalizedPriceTrendDetail = cache(

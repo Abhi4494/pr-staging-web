@@ -6,7 +6,12 @@ import CustomLoader from "../../common/loader/LoaderV5";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import useAuth from "@/hooks/useAuth";
-import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
+// 2026-07-10 — pilot-slug guard retired with the /price-trends/[slug] clean-room
+// EXPERIMENT (route + module backed up to
+// dummy/old-code/2026-07-10/price-trends-slug-experiment). Import removed so the
+// module can leave the build.
+// OLD (preserved per never-delete-old-code rule):
+//   import { isPriceTrendPilotSlug } from "@/lib/price-trends/pilotProducts";
 
 interface Props {
   products: Price_Trend_Product_TYPE[];
@@ -20,14 +25,20 @@ interface ProductProps extends Price_Trend_Product_TYPE {
 
 function Product(props: ProductProps) {
   const { name, link, isUserLoggedIn } = props;
-  // Pilot products (clean /price-trends route) override only the PUBLIC link —
-  // the logged-in dashboard link is left intact. All non-pilot products keep
-  // the existing /resource-center destination. Suffix kept (decided 2026-05-22).
+  // 2026-07-10 — /price-trends/[slug] clean-room experiment removed. The pilot
+  // branch that pointed pilot products at that route is gone; ALL anonymous
+  // visitors now fall through to the canonical /resource-center detail (same
+  // destination every non-pilot product already used). Logged-in dashboard link
+  // unchanged.
+  // OLD (preserved per never-delete-old-code rule):
+  //   const productUrl = isUserLoggedIn
+  //     ? `price-trend-dashboard${link}`
+  //     : isPriceTrendPilotSlug(link)
+  //       ? `/price-trends${link}-price-trends`
+  //       : `/resource-center${link}-price-trends`;
   const productUrl = isUserLoggedIn
     ? `price-trend-dashboard${link}`
-    : isPriceTrendPilotSlug(link)
-      ? `/price-trends${link}-price-trends`
-      : `/resource-center${link}-price-trends`;
+    : `/resource-center${link}-price-trends`;
   return (
     <div
       //   key={id}

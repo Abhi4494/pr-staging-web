@@ -20,6 +20,34 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// ISR (2026-07-10 — Phase 2 request-sample batch). The cost-analysis request
+// sample tab (/cost-analysis/<slug>/requestsample) was rendering fully
+// DYNAMICALLY. The parent /cost-analysis/[slug]/layout.tsx is already ISR
+// (revalidate = 300 + generateStaticParams = () => []), but that config does
+// NOT reach this segment: `[tab]` introduces a SECOND dynamic param, and
+// generateStaticParams does not cascade — each dynamic segment level needs its
+// own to be static-generable. So without the two exports below this `[tab]`
+// route stayed `ƒ (Dynamic)` and re-rendered on every hit. `revalidate = 300`
+// caches each rendered tab for 5 min (matches the parent + homepage).
+// CRASH-PREFLIGHT: this page does ZERO server data fetch — it only reads the
+// `tab` param and renders <RequestSample/> (tab === "requestsample") or
+// notFound(). No headers()/cookies()/getRootUrl() anywhere, so the render is
+// legally cacheable (no DYNAMIC_SERVER_USAGE risk); the parent layout owns the
+// SSR fetch and is already ISR-safe. Reversible — delete the two exports to
+// return to dynamic SSR.
+export const revalidate = 300;
+
+// ISR ELIGIBILITY: `revalidate` alone is inert on a dynamic `[tab]` segment; a
+// parametric route only becomes ISR-eligible when it ALSO exports
+// generateStaticParams. Returning `[]` prerenders ZERO tab combinations at
+// build (build stays fast) while flipping the segment into ISR mode —
+// `dynamicParams` defaults to true, so the first hit for any slug/tab renders
+// on-demand AND caches for `revalidate` seconds. Mirrors the parent layout's
+// own `() => []`.
+export async function generateStaticParams() {
+  return [];
+}
+
 function PCRTabSection({ params }: { params: Promise<{ tab: string }> }) {
   const { tab } = React.use(params);
 

@@ -7,6 +7,28 @@ import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { capitalize } from "@/utils/helpers";
 
+// ISR (2026-07-10 — Phase 3 slug batch). This route rendered fully DYNAMICALLY
+// (no revalidate + no generateStaticParams → Next keeps no cached copy, so every
+// request re-renders). `revalidate = 300` renders each slug once, caches the
+// output 5 min, and serves hits from cache with near-zero TTFB (matches the RD
+// detail routes + homepage). CRASH-PREFLIGHT: data is fetched via axios
+// (pageSeoData) and the page gates on a hardcoded 9-slug allowlist + notFound()
+// — no headers()/cookies()/getRootUrl() in any render path — so the cacheable
+// render carries no DYNAMIC_SERVER_USAGE risk. Reversible — delete the two
+// exports below.
+export const revalidate = 300;
+
+// ISR ELIGIBILITY: `revalidate` alone is INERT on a dynamic `[slug]` segment; a
+// parametric route only becomes ISR-eligible when it ALSO exports
+// generateStaticParams. Returning `[]` prerenders ZERO slugs at build while
+// flipping the segment into ISR mode: `dynamicParams` defaults to true, so the
+// first hit for any valid slug renders on-demand AND caches for `revalidate`
+// seconds (invalid slugs still notFound() as before). Mirrors
+// news-and-articles/[slug]'s `() => []`.
+export async function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
