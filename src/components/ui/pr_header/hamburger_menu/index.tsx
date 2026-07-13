@@ -52,8 +52,12 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
   return (
     <>
       {/* Hamburger button — animated to X when open */}
+      {/* a11y: aria-expanded exposes the drawer's open/closed state to assistive
+          tech; aria-controls links it to the drawer it toggles. — 2026-07-13 */}
       <button
         aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        aria-controls="mobile-menu-drawer"
         onClick={handleToggle}
         className="flex flex-col justify-center items-center w-10 h-10 p-0 bg-none border-none cursor-pointer relative"
         type="button"
@@ -77,10 +81,14 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
               Both animations animate GPU-composited properties only (opacity / transform),
               so they're effectively free runtime-wise. `motion-reduce:animate-none` disables
               the slide for users who opt out of motion in their OS. */}
+          {/* a11y: id pairs with the hamburger button's aria-controls; aria-label
+              gives this role="dialog" an accessible name (axe "aria-dialog-name"). — 2026-07-13 */}
           <div
+            id="mobile-menu-drawer"
             className="fixed top-0 right-0 w-[320px] max-w-[85vw] mob-md:w-full mob-md:max-w-full h-dvh bg-white z-[10000] overflow-y-auto shadow-[-4px_0_16px_rgba(0,0,0,0.1)] animate-slide-in-right motion-reduce:animate-none"
             role="dialog"
             aria-modal="true"
+            aria-label="Menu"
           >
             {/* Drawer header */}
             <div className="flex items-center justify-between p-4 border-b border-gray-2">
@@ -91,7 +99,9 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
             </div>
 
             {/* Nav items with accordion submenus */}
-            <nav>
+            {/* a11y: distinct landmark name vs the header's "Primary" <nav>
+                (axe "landmark-unique"). — 2026-07-13 */}
+            <nav aria-label="Mobile menu">
               {/* Destructure `icon` so each category's submenu items can render their own
                   lucide icon. Falls back to ChevronsRight via `ItemIcon` below. */}
               {navLinks.map(({ label, menuItems, href, icon }) => {
@@ -105,8 +115,10 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
                 return (
                   <div key={label} className="border-b border-gray-2">
                     {/* Entire row is clickable — toggles submenu on mobile (no link navigation) */}
+                    {/* a11y: for rows that own a submenu, expose the expanded state. — 2026-07-13 */}
                     <button
                       onClick={() => hasItems ? toggleSubmenu(label) : (href && (window.location.href = href))}
+                      aria-expanded={hasItems ? isSubmenuOpen : undefined}
                       className="flex items-center w-full py-3 px-4 text-sm text-black-1 cursor-pointer border-none bg-transparent text-left"
                     >
                       <span className="flex-1">{label}</span>

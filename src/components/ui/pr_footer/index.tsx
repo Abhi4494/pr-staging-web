@@ -280,7 +280,18 @@ function PR_Footer(props: Props) {
                     )}
                     {showviewAllLink(header) && (
                       <li className="view-all-btn ">
-                        <Link href={`/${viewAllLink}/`}>View All</Link>
+                        {/* a11y: every footer column renders a link whose visible text is
+                            just "View All" but points to a different destination. That trips
+                            axe/Lighthouse "identical-links-same-purpose". Give each a distinct
+                            accessible name derived from its column header (e.g. "View all
+                            Industries", "View all Services") so no two same-named links diverge
+                            in purpose — visible text stays "View All". — 2026-07-13 */}
+                        <Link
+                          href={`/${viewAllLink}/`}
+                          aria-label={`View all ${header}`}
+                        >
+                          View All
+                        </Link>
                       </li>
                     )}
                   </ul>

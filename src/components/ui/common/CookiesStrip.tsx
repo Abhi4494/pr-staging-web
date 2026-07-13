@@ -43,8 +43,13 @@ function CookiesStrip() {
 
   if (!isVisible) return null; // If the consent is already given, don't show the banner
 
+  // a11y: aria-label promotes this <section> to a named "region" landmark so its
+  // content is contained by a landmark (axe "region" rule, moderate) — 2026-07-13
   return (
-    <section className="sticky bottom-0 z-9999 cookie-consent">
+    <section
+      aria-label="Cookie consent"
+      className="sticky bottom-0 z-9999 cookie-consent"
+    >
       <div
         style={{ boxShadow: "0 -10px 42px 12px rgba(0, 0, 0, 0.41)" }}
         className="@container bg-white stn-pad-x py-4 md:py-6"

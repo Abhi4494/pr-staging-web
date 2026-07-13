@@ -193,7 +193,13 @@ export default function OurSolutions() {
           {/* Lg upto 1024px screen */}
           <div className="tab-lg:hidden relative w-full py-10 pt-5 bg-white text-black flex flex-col items-center">
             {/* Left arrow */}
+            {/* a11y: icon-only carousel control — the lucide <svg> exposes no
+                accessible name, so screen readers/Lighthouse flag "Buttons must
+                have discernible text". aria-label supplies the name; type="button"
+                prevents any accidental form submission. — 2026-07-13 */}
             <button
+              type="button"
+              aria-label="Previous solution"
               onClick={prev}
               className="transition-all absolute left-0 top-1/2 -translate-y-1/2 z-10 text-purple-1 hover:-translate-x-[10px]"
             >
@@ -287,7 +293,11 @@ export default function OurSolutions() {
             </div>
 
             {/* Right arrow */}
+            {/* a11y: icon-only carousel control — see the "Previous solution"
+                button above for rationale (axe "button-name"). — 2026-07-13 */}
             <button
+              type="button"
+              aria-label="Next solution"
               onClick={next}
               className="transition-all absolute right-0 top-1/2 -translate-y-1/2 z-10 text-purple-1 hover:hover:translate-x-[10px]"
             >
