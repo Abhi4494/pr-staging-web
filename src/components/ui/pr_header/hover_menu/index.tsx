@@ -49,13 +49,25 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
       onMouseLeave={() => { if (isDesktop()) setOpen(false); }}
       onClick={() => { if (!isDesktop()) setOpen(!open); }}
     >
+      {/* a11y: when the item owns a dropdown, expose it as a popup control with
+          its open/closed state (aria-haspopup + aria-expanded). Omitted when there
+          are no menuItems so plain links aren't mislabelled as menus. — 2026-07-13 */}
       {href ? (
-        <Link href={href} className={`${styles['nav-item-btn']} xl:mb-0 mb-2 inline-flex items-center gap-1`}>
+        <Link
+          href={href}
+          aria-haspopup={isArrayValidAndNotEmpty(menuItems) ? "true" : undefined}
+          aria-expanded={isArrayValidAndNotEmpty(menuItems) ? open : undefined}
+          className={`${styles['nav-item-btn']} xl:mb-0 mb-2 inline-flex items-center gap-1`}
+        >
           {label}
           {isArrayValidAndNotEmpty(menuItems) && <ChevronDown size={14} className={`text-gray-6 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />}
         </Link>
       ) : (
-        <button className={`${styles['nav-item-btn']} xl:mb-0 mb-2 inline-flex items-center gap-1`}>
+        <button
+          aria-haspopup={isArrayValidAndNotEmpty(menuItems) ? "true" : undefined}
+          aria-expanded={isArrayValidAndNotEmpty(menuItems) ? open : undefined}
+          className={`${styles['nav-item-btn']} xl:mb-0 mb-2 inline-flex items-center gap-1`}
+        >
           {label}
           {isArrayValidAndNotEmpty(menuItems) && <ChevronDown size={14} className={`text-gray-6 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />}
         </button>

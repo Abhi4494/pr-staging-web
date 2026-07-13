@@ -461,11 +461,15 @@ export default function CommodityDashboard(props: Props) {
                   {/* View All Button */}
                   <div className="flex justify-end px-4 pb-4">
                     {/* activeReportTab */}
+                    {/* a11y: distinct accessible name so this "View All" doesn't
+                        collide with the Reports / footer "View All" links under
+                        "identical-links-same-purpose" (visible text unchanged). — 2026-07-13 */}
                     <Link
                       href={{
                         pathname: "/resource-center",
                         query: { cat: activeCommodityTab?.CategoryId },
                       }}
+                      aria-label="View all commodity prices"
                       className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px]"
                     >
                       View All
@@ -594,8 +598,12 @@ export default function CommodityDashboard(props: Props) {
                   {/* View All Button */}
                   <div className="flex justify-end px-4 pb-4">
                     {/* activeReportTab */}
+                    {/* a11y: distinct accessible name (per active report tab) so
+                        this "View All" doesn't collide with the commodity / footer
+                        "View All" links under "identical-links-same-purpose". — 2026-07-13 */}
                     <Link
                       href={`/${activeReportTab?.url}`}
+                      aria-label={`View all ${activeReportTab?.tabName ?? "reports"}`}
                       className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px]"
                     >
                       View All

@@ -164,7 +164,10 @@ function PR_Header(props: Props) {
   return (
     <>
       <header className={`bg-white ${styles['header']}`}>
-        <nav className={styles['navbar']}>
+        {/* a11y: distinct landmark name. The mobile drawer also renders a <nav>;
+            two unnamed navigation landmarks trip axe "landmark-unique". Naming this
+            one "Primary" (and the drawer one "Mobile menu") makes them unique. — 2026-07-13 */}
+        <nav aria-label="Primary" className={styles['navbar']}>
           <div className="left-side-container flex items-center gap-8">
             {/* hamburger menu */}
             <div className="hamburger-menu hidden desk-sm:block ">
