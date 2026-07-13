@@ -236,7 +236,15 @@ export function wrapTagWithContainer(
   return html.replace(regex, (match) => {
     const className = `${tagName}-container ${tagName}-container${count}`;
     count += 1;
-    return `<${container} class="${className}">${match}</${container}>`;
+    // a11y (2026-07-13): every call site passes tagName="table", and the
+    // wrapper carries `overflow-x: auto` (see style.css `.table-container`).
+    // A scrollable container that isn't keyboard-focusable trips axe
+    // "scrollable-region-focusable" (serious) — keyboard/AT users can't
+    // scroll it. `tabindex="0"` puts it in the tab order so arrow keys can
+    // scroll the overflowing table. Applies everywhere this helper is used
+    // (resource-center price/historical tables + blog / blogs / news-article
+    // detail), so all injected-HTML tables get keyboard access from one spot.
+    return `<${container} class="${className}" tabindex="0">${match}</${container}>`;
   });
 }
 

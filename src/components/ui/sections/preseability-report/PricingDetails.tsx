@@ -223,8 +223,14 @@ export default function PricingDetails({
             </p>
 
             {/* Payment Methods */}
+            {/* a11y (2026-07-13): aria-label isn't well supported on a plain
+                <div> (no role) — axe "aria-prohibited-attr". role="group"
+                makes this a labelled grouping of the accepted-payment logos,
+                so "Pay via" is a valid accessible name for the set. Not a
+                landmark, so no landmark-unique impact. */}
             <div
               className="flex justify-center gap-2 mt-10 md:mb-15"
+              role="group"
               aria-label={staticWords?.pay_via || "Pay via"}
             >
               <span className="bg-gray-4 p-3 w-[150px] h-[77px] flex justify-center items-center">

@@ -143,6 +143,12 @@ const AuthorCard = ({
               {isVerified && (
                 <span
                   className="absolute bottom-3 right-3 flex items-center justify-center w-7 h-7 rounded-full border-[1.301px] border-white bg-[#FFD700] shadow-[0_6.506px_8.132px_-1.626px_rgba(0,0,0,0.10),0_2.602px_3.253px_-1.952px_rgba(0,0,0,0.10)]"
+                  // a11y (2026-07-13): aria-label is prohibited on a plain
+                  // <span> (no role) — axe "aria-prohibited-attr" (serious).
+                  // role="img" makes this a labelled graphic (the star SVG is
+                  // its picture), so "Verified author" is announced correctly.
+                  // The inner SVG stays aria-hidden by default (decorative).
+                  role="img"
                   aria-label="Verified author"
                 >
                   {/* Verified star (2026-06-04 — design-spec SVG supplied by
