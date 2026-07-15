@@ -387,7 +387,7 @@ const LatestDevelopmentsModal = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="latest-developments-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(15,23,41,0.55)] px-4 py-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(15,23,41,0.55)] px-4 py-6 mb-0"
       onClick={onBackdropClick}
     >
       {/* Panel (Figma spec).
