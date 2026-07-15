@@ -102,15 +102,11 @@ type Props = {
   // above is always <h3>). Omitted by callers → modal's own default ("h3").
   // A caller may pass "h2" to override. See LatestDevelopmentsModal.
   modalHeadingLevel?: "h2" | "h3";
-  // (2026-07-15) SEO "Part A" — render each SSR item's full `description`
-  // inline in a native, collapsed <details>. WHY: the descriptions used to
-  // live ONLY inside the ssr:false click-gated modal, so crawlers never saw
-  // them; the page only exposed headlines. A CLOSED <details> keeps the
-  // description in the SERVER-RENDERED HTML (Google reads the markup
-  // regardless of open state) while the browser skips painting/laying out
-  // its content until expanded → zero LCP/CLS cost, zero JS. Bounded by the
-  // SSR fetch limit (never grows unbounded). Opt-in: only resource-center
-  // (LatestDevelopments.tsx) passes it; the 3 RD pages omit it → unchanged.
+  // (2026-07-15) SEO — emit each SSR item's full `description` into the
+  // crawlable HTML but keep it out of the visible UI: the View renders it in
+  // an `sr-only` <p> (clipped, no paint) so Google reads it in source while
+  // users see nothing → zero LCP/CLS/JS. Bounded by the SSR fetch limit.
+  // Opt-in: resource-center only (LatestDevelopments.tsx); RD pages omit it.
   showInlineDetails?: boolean;
 };
 
@@ -231,25 +227,14 @@ const LatestDevelopmentsView = ({
                   </p>
                 )}
 
-                {/* (2026-07-15) SEO "Part A" — inline SSR description in a
-                    native, collapsed <details>. Rendered ONLY when the caller
-                    opts in (resource-center) AND the item actually has body
-                    text. CLOSED by default: the description is in the
-                    server-rendered HTML (crawlable) but the browser skips
-                    painting/laying it out until the user expands it → no
-                    LCP/CLS cost, no JS. Sits as a SIBLING of the modal-open
-                    <button> above (never nested inside it — a <summary> is
-                    interactive content and is invalid inside a <button>), so
-                    the existing row-click → single-item modal still works. */}
+                {/* (2026-07-15) SEO — emit the full `description` into the
+                    SSR (crawlable) HTML but keep it out of the visible UI.
+                    `sr-only` clips it from the viewport (no paint/reflow) so
+                    Googlebot reads it in source + it stays in the a11y tree,
+                    users see nothing → zero LCP/CLS/JS. Opt-in, resource-center
+                    only. (Was a visible <details> toggle earlier same day.) */}
                 {showInlineDetails && description ? (
-                  <details className="mt-1.5">
-                    <summary className="cursor-pointer select-none font-body text-xs font-semibold text-purple-1 hover:underline">
-                      Read details
-                    </summary>
-                    <p className="mt-1.5 font-body text-sm font-normal text-black-2 leading-relaxed">
-                      {description}
-                    </p>
-                  </details>
+                  <p className="sr-only">{description}</p>
                 ) : null}
               </li>
             );

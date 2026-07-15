@@ -53,12 +53,12 @@ const LatestDevelopments = () => {
       // also defaults to this fetcher, but we pass it explicitly for clarity
       // and to keep the live-vs-dummy choice visible at the call site.)
       fetcher={fetchPostPriceTrendsLatestNews}
-      // (2026-07-15) SEO "Part A": surface each SSR item's full description
-      // inline in a collapsed <details> so the detail text lands in the
-      // initial (crawlable) HTML without a paint/LCP cost. Resource-center
-      // only — the 3 RD pages omit this. Bounded by the SSR fetch limit
-      // (currently 4 items; bump the page's `fetchServerLatestNewsFirstPage`
-      // limit to expose more). See LatestDevelopmentsView.
+      // (2026-07-15) SEO: emit each SSR item's full description into the
+      // crawlable HTML but keep it out of the visible UI — the View renders it
+      // in an `sr-only` <p> (clipped, no paint) so Google reads it in source
+      // while users see nothing → no LCP/CLS cost. Resource-center only.
+      // Bounded by the SSR fetch limit (currently 4; bump the page's
+      // `fetchServerLatestNewsFirstPage` limit to expose more).
       showInlineDetails
     />
   );
