@@ -98,6 +98,10 @@ type Props = {
   latestDevelopmentsLabel?: string;
   readMoreLabel?: string;
   newsUpdatesLabel?: string;
+  // (2026-07-15) Heading level for the MODAL title only (the card title
+  // above is always <h3>). Omitted by callers → modal's own default ("h3").
+  // A caller may pass "h2" to override. See LatestDevelopmentsModal.
+  modalHeadingLevel?: "h2" | "h3";
   // (2026-07-15) SEO "Part A" — render each SSR item's full `description`
   // inline in a native, collapsed <details>. WHY: the descriptions used to
   // live ONLY inside the ssr:false click-gated modal, so crawlers never saw
@@ -118,6 +122,7 @@ const LatestDevelopmentsView = ({
   latestDevelopmentsLabel,
   readMoreLabel,
   newsUpdatesLabel,
+  modalHeadingLevel,
   // (2026-07-15) SEO Part A — opt-in inline SSR descriptions. See Props.
   showInlineDetails,
 }: Props) => {
@@ -304,6 +309,9 @@ const LatestDevelopmentsView = ({
           // subtitle in sync with the card. Undefined → modal's English.
           latestDevelopmentsLabel={latestDevelopmentsLabel}
           newsUpdatesLabel={newsUpdatesLabel}
+          // (2026-07-15) Modal-title tag override. Omitted by callers →
+          // the modal's own default ("h3"). See LatestDevelopmentsModal.
+          headingLevel={modalHeadingLevel}
           onClose={() => setIsModalOpen(false)}
         />
       ) : null}

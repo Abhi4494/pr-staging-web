@@ -104,6 +104,12 @@ type Props = {
   // modal's title + subtitle match. Optional; falsy → the English literals.
   latestDevelopmentsLabel?: string;
   newsUpdatesLabel?: string;
+  // (2026-07-15) Modal-title heading level. Defaults to "h3" (per user ask
+  // 2026-07-15 — "make default heading h3") across ALL surfaces: the sidebar
+  // card title is already an <h3>, so an <h2> modal title was an out-of-order
+  // jump in the page outline. Callers may still pass "h2" to override.
+  // Threaded from LatestDevelopmentsView (prop `modalHeadingLevel`).
+  headingLevel?: "h2" | "h3";
 };
 
 // Modal-variant date formatter. Card formatter produces "MAY 27"; the
@@ -135,6 +141,9 @@ const LatestDevelopmentsModal = ({
   // Falsy → English literals in the header below (non-MCR callers unchanged).
   latestDevelopmentsLabel,
   newsUpdatesLabel,
+  // (2026-07-15) Defaults to "h3" for all surfaces; a caller may pass "h2"
+  // to override. See Props.headingLevel.
+  headingLevel = "h3",
   onClose,
 }: Props) => {
   // (2026-05-29) Derived single-item flag. Normalizes the prop into a
@@ -360,6 +369,11 @@ const LatestDevelopmentsModal = ({
 
   const hasMore = totalPages !== null && page < totalPages;
 
+  // (2026-07-15) Resolve the modal-title tag from the prop. Capitalized so
+  // JSX treats it as a component. Default "h3" (see Props.headingLevel); a
+  // caller may pass "h2" to override.
+  const TitleTag = headingLevel === "h3" ? "h3" : "h2";
+
   return (
     // Backdrop (fixed, full-viewport).
     //   • z-50: above all page chrome.
@@ -403,13 +417,22 @@ const LatestDevelopmentsModal = ({
                 Was rendered as Lora 20/500 previously; updated to
                 match the modal-specific spec the user provided
                 (heavier weight, slightly larger size, sans-serif). */}
-            <h2
+            {/* (2026-07-15) Tag is now dynamic (TitleTag) — resource-center
+                renders <h3>, the RD pages keep <h2>. See Props.headingLevel.
+                OLD (preserved per memory rule):
+                  <h2
+                    id="latest-developments-modal-title"
+                    className="font-body text-2xl font-bold text-black-1"
+                  >
+                    {latestDevelopmentsLabel || "Latest Developments"}
+                  </h2> */}
+            <TitleTag
               id="latest-developments-modal-title"
               className="font-body text-2xl font-bold text-black-1"
             >
               {/* OLD (preserved per memory rule): Latest Developments */}
               {latestDevelopmentsLabel || "Latest Developments"}
-            </h2>
+            </TitleTag>
             {/* Subtitle (Figma):
                   Inter 14px / 400 / #667382
                 `#667382` isn't a project token yet — held inline. If
