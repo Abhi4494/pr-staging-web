@@ -64,6 +64,45 @@ const formatDevDate = (raw: string | null | undefined): string => {
   return year ? `${month} ${day}, ${year}` : `${month} ${day}`;
 };
 
+// (2026-07-16) Machine-readable date for the semantic <time datetime="…"> attr.
+// The API publish_date arrives as "27 May 2026" (day month-name year); the
+// datetime attribute must be a valid HTML date string ("YYYY-MM-DD") for
+// crawlers/assistive-tech to parse it unambiguously. This is SEPARATE from the
+// human display string (formatDevDate → "MAY 27, 2026"): the <time> tag shows
+// the display text but carries the ISO value in `datetime`.
+//
+// Defensive: returns "" on any shape it can't confidently normalise (missing
+// year, non-numeric day, unknown month) so the caller omits the `datetime`
+// attribute entirely rather than emit an invalid one. Pure function, no Date
+// allocation (avoids TZ drift from `new Date("27 May 2026")` parsing).
+const DEV_MONTHS: Record<string, string> = {
+  jan: "01",
+  feb: "02",
+  mar: "03",
+  apr: "04",
+  may: "05",
+  jun: "06",
+  jul: "07",
+  aug: "08",
+  sep: "09",
+  oct: "10",
+  nov: "11",
+  dec: "12",
+};
+const toISODate = (raw: string | null | undefined): string => {
+  if (!raw || typeof raw !== "string") return "";
+  const parts = raw.trim().split(/\s+/);
+  // Need all three components (day, month, year) to build an ISO date.
+  if (parts.length < 3) return "";
+  const dayRaw = parts[0];
+  const month = DEV_MONTHS[(parts[1] || "").slice(0, 3).toLowerCase()];
+  const year = parts[2];
+  // Reject anything that isn't a plausible D/M/Y — keeps the attribute valid.
+  if (!/^\d{1,2}$/.test(dayRaw) || !month || !/^\d{4}$/.test(year)) return "";
+  const day = dayRaw.padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
 // Item shape — structured-optional so BOTH the resource-center context array
 // (`Array<Record<string, string | null>>`) and the dummy module's typed
 // `DummyLatestNewsItem[]` assign to it without casts at the call sites.
@@ -155,6 +194,9 @@ const LatestDevelopmentsView = ({
           {items.map((item, idx) => {
             const id = (item.id as string | undefined) ?? `latest-dev-${idx}`;
             const dateLabel = formatDevDate(item.publish_date);
+            // (2026-07-16) ISO form of the same date for the <time datetime>
+            // attribute. "" when unparseable → attribute omitted below.
+            const isoDate = toISODate(item.publish_date);
             const heading = (item.heading as string | undefined) ?? "";
             // (2026-07-15) Full body text for the SSR "Part A" inline
             // <details>. Empty string when absent → the block is skipped.
@@ -179,6 +221,13 @@ const LatestDevelopmentsView = ({
                 key={id}
                 className={`py-3 ${isLast ? "" : "border-b border-[#E0E3EB]"}`}
               >
+                {/* (2026-07-16) Each development wrapped in a semantic
+                    <article> so crawlers treat every news/update as a
+                    self-contained item. Kept INSIDE the <li> (rather than
+                    replacing it) so the <ul>/<li> list structure stays valid.
+                    display:contents → the article adds no box/layout of its
+                    own, so the visual card is byte-identical (zero CLS). */}
+                <article className="contents">
                 {realApiId ? (
                   // Click-to-open-single-item wrapper. Full-row tap target,
                   // no visual change vs the plain <p> branch; underline only
@@ -201,9 +250,20 @@ const LatestDevelopmentsView = ({
                         // Date label — Inter 10px / 600 / uppercase, darkened
                         // to text-black-1 for weight emphasis; font-body to
                         // match the sitewide Inter/sans-serif fallback.
-                        <span className="font-body text-xs font-semibold uppercase text-black-1 mb-2 whitespace-nowrap">
+                        // (2026-07-16) OLD (preserved per memory rule):
+                        //   <span className="font-body text-xs font-semibold
+                        //     uppercase text-black-1 mb-2 whitespace-nowrap">
+                        //     {dateLabel}:
+                        //   </span>
+                        // Now a semantic <time>: same visual styling, carries
+                        // the machine-readable ISO date in `datetime` (omitted
+                        // when unparseable). Inline, so no layout change.
+                        <time
+                          dateTime={isoDate || undefined}
+                          className="font-body text-xs font-semibold uppercase text-black-1 mb-2 whitespace-nowrap"
+                        >
                           {dateLabel}:
-                        </span>
+                        </time>
                       ) : null}{" "}
                       {/* News title — Lora 14px / 500 / --purple-3. Underline
                           shows only on button hover (group-hover). */}
@@ -216,9 +276,18 @@ const LatestDevelopmentsView = ({
                 ) : (
                   <p>
                     {dateLabel ? (
-                      <span className="font-body text-xs font-semibold uppercase text-black-1 mb-2 whitespace-nowrap">
+                      // (2026-07-16) OLD (preserved per memory rule):
+                      //   <span className="font-body text-xs font-semibold
+                      //     uppercase text-black-1 mb-2 whitespace-nowrap">
+                      //     {dateLabel}:
+                      //   </span>
+                      // Semantic <time> with the ISO `datetime` (see above).
+                      <time
+                        dateTime={isoDate || undefined}
+                        className="font-body text-xs font-semibold uppercase text-black-1 mb-2 whitespace-nowrap"
+                      >
                         {dateLabel}:
-                      </span>
+                      </time>
                     ) : null}{" "}
                     <span className="font-heading text-base font-medium text-purple-3">
                       {" "}
@@ -236,6 +305,7 @@ const LatestDevelopmentsView = ({
                 {showInlineDetails && description ? (
                   <p className="sr-only">{description}</p>
                 ) : null}
+                </article>
               </li>
             );
           })}
