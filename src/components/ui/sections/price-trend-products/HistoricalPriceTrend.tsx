@@ -4,6 +4,17 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import { cn, wrapTagWithContainer } from "@/utils/helpers";
 
+// "Show only the last year, rest behind Show More" (2026-07-17, Akanksha's ask).
+// The "how many cards show before Show More" decision lives in
+// ./historical-visibility/* — ONE module per strategy (firstN / rollingWindow /
+// calendarYear), selected by a single active export in that folder's index.ts.
+// The module split makes it TREE-SHAKEABLE: only the active strategy (+ any
+// helpers it alone imports) ships; the inactive ones drop to zero bytes. To
+// switch strategy, edit the active export in ./historical-visibility/index.ts.
+// (Was an inline switch block + date helpers here pre-refactor — relocated,
+// identical logic; recover from git history if needed.)
+import { getInitialVisibleCount } from "./historical-visibility";
+
 type Props = {
   ref?: React.Ref<HTMLDivElement>;
 };
@@ -17,7 +28,24 @@ function HistoricalPriceTrend({ ref }: Props) {
   // `{isOpen && ...}` render below); Googlebot never clicks, so the historical
   // years never reach the SSR payload and can't be pulled into the snippet.
   const [openIndex, setOpenIndex] = React.useState(0);
-  const { historicalPriceTrend } = usePriceTrendProduct();
+  const { historicalPriceTrend, nowTs } = usePriceTrendProduct();
+
+  // "Show only the last year, rest behind Show More" (2026-07-17). Collapsed by
+  // default; the toggle reveals the full history. See the strategy block +
+  // getInitialVisibleCount() at the top of this file for how the default count
+  // is derived (rolling-window today, swappable to calendar-year / first-n).
+  const [showAll, setShowAll] = React.useState(false);
+
+  // Newest-first prefix that stays visible before Show More. The concrete
+  // strategy is resolved at the import (./historical-visibility) — this call
+  // site is strategy-agnostic. Memoized on the list + server "now" so it's a
+  // single stable value across SSR + hydration (nowTs is server-frozen → no
+  // cutoff drift → no un-gated layout shift). `nowTs` is ignored by the first-n
+  // strategy but kept in the signature for the date-based ones.
+  const initialVisibleCount = React.useMemo(
+    () => getInitialVisibleCount(historicalPriceTrend ?? [], nowTs),
+    [historicalPriceTrend, nowTs],
+  );
 
   // Create refs for each accordion item
   const accordionRefs = React.useRef<(HTMLDivElement | null)[]>([]);
@@ -57,11 +85,23 @@ function HistoricalPriceTrend({ ref }: Props) {
   };
 
   if (historicalPriceTrend && historicalPriceTrend.length > 0) {
+    // Collapsed view = the newest `initialVisibleCount` cards (a latest-first
+    // prefix, so accordion indices stay identical whether sliced or full).
+    // Expanded view = the entire history. `hasHidden` gates the Show More
+    // toggle so it only appears when there is actually more to reveal.
+    const visibleItems = showAll
+      ? historicalPriceTrend
+      : historicalPriceTrend.slice(0, initialVisibleCount);
+    const hasHidden = historicalPriceTrend.length > initialVisibleCount;
+
     return (
       <div className={`w-full bg-gray-1 py-8 space-y-10`}>
         <div ref={ref}>
           <div className={`space-y-4 stn-pad-x`}>
-            {historicalPriceTrend.map((data, index: number) => {
+            {/* Iterate the sliced list (was `historicalPriceTrend.map(...)`
+                pre-2026-07-17). `visibleItems` is always a latest-first prefix,
+                so `index` still lines up with `openIndex` / `accordionRefs`. */}
+            {visibleItems.map((data, index: number) => {
               const isOpen = openIndex === index;
               const newDescription = wrapTagWithContainer(
                 (!!data.description ? data.description : "") as string,
@@ -159,6 +199,37 @@ function HistoricalPriceTrend({ ref }: Props) {
                 </div>
               );
             })}
+
+            {/* Show More / Show Less toggle (2026-07-17). Rendered only when the
+                collapsed view actually hides cards. The expand is USER-CLICK
+                initiated, so its layout growth is excluded from field CLS (CrUX
+                ignores shifts within 500ms of input) — unlike an auto/IO mount,
+                this is CLS-safe by construction.
+                NOTE: label is English-only for now. If the localized route needs
+                a translated toggle, add a `showMore`/`showLess` key to
+                PriceTrendsStaticWords and read it from context here. */}
+            {hasHidden && (
+              <div className="flex justify-center pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((prev) => !prev)}
+                  aria-expanded={showAll}
+                  // Solid-purple CTA matching the site's "View Detail
+                  // Methodology" button on this same page (bg-purple-1 →
+                  // hover:bg-purple-2). Replaces the earlier white/outline pill
+                  // that had poor contrast on the light gray-1 section bg and a
+                  // near-invisible hover state (2026-07-17 feedback).
+                  className="inline-flex items-center gap-2 rounded-full bg-purple-1 px-6 py-3 text-base font-medium text-white transition-colors hover:bg-purple-2 md:text-lg"
+                >
+                  {showAll ? "Show Less" : "Show More"}
+                  {showAll ? (
+                    <ChevronUp className="h-5 w-5" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5" />
+                  )}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

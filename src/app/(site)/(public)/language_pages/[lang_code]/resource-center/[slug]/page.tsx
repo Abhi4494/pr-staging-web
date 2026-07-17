@@ -365,6 +365,11 @@ const LocalizedPriceTrendProduct = async ({
           // /{lang}/resource-center/{slug}/pricerequest path instead of the EN
           // one. (EN page omits this → CTAs stay un-prefixed.)
           langCode={langCode}
+          // Server "now" (2026-07-17): see EN resource-center page note. Frozen
+          // epoch-ms for HistoricalPriceTrend's rolling-window default slice —
+          // stable across SSR/hydration (no un-gated CLS). Refreshed per ISR
+          // revalidate (300s).
+          nowTs={Date.now()}
         />
       </div>
     </>

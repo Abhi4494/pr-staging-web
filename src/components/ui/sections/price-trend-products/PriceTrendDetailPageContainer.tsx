@@ -78,6 +78,16 @@ type Props = Nullable<{
   // the price-trend product payload, threaded through to PriceCarousel via
   // context. Falsy → badge does not render (see PriceCarousel.tsx).
   modifiedDate?: string;
+  // Server "now" epoch-ms (2026-07-17): the resource-center server pages pass
+  // `Date.now()` so the Historical section's rolling-window slice ("show only
+  // the last 12 months, rest behind Show More") is computed from ONE stable
+  // timestamp. Computing `new Date()` inside the client HistoricalPriceTrend
+  // component would let SSR and hydration disagree at day boundaries → subtree
+  // re-render on hydration → un-gated layout shift (CLS). Threading a
+  // server-frozen value keeps SSR + client byte-identical. Under ISR
+  // (revalidate 300s) it refreshes every 5 min — day-granularity is plenty.
+  // See HistoricalPriceTrend.tsx (getInitialVisibleCount).
+  nowTs?: number;
   // "Latest Developments" card (2026-05-28): server-fetched news list
   // for the right-column card. Shape mirrors the API envelope's `data`
   // array — each item has { id, heading, description, publish_date,
@@ -129,6 +139,10 @@ type PriceTrendProductDetailContext = Nullable<{
   // PriceCarousel (and any future consumer) can pull it without further
   // prop-drilling. See usePriceTrendProduct() consumers.
   modifiedDate?: string;
+  // Mirror of the `Props.nowTs` field (2026-07-17) — exposed on context so
+  // HistoricalPriceTrend can read the server "now" without prop-drilling and
+  // slice its rolling-window default view. See Props note above.
+  nowTs?: number;
   // Mirror of the `Props.latestNews` field (2026-05-28). Exposed on
   // the context so the new LatestDevelopments.tsx component (rendered
   // inside the CustomCarouselProduct subtree) can read the array
@@ -179,6 +193,10 @@ function PriceTrendDetailContainer({
   // payload as `ModifiedDate`. Threaded straight onto context so
   // PriceCarousel can read it without explicit prop wiring.
   modifiedDate,
+  // Server "now" epoch-ms (2026-07-17) forwarded from the resource-center
+  // server page (`nowTs={Date.now()}`). Threaded onto context for the
+  // Historical rolling-window slice. See Props/context notes above.
+  nowTs,
   // "Latest Developments" card (2026-05-28): forwarded from the
   // server page where it was extracted from the
   // `product/price-trend/latest-news/list` envelope. Defaults to `[]`
@@ -219,6 +237,9 @@ function PriceTrendDetailContainer({
           seoData,
           // Mirror onto context (see context-type comment above).
           modifiedDate,
+          // Server "now" mirrored onto context for HistoricalPriceTrend's
+          // rolling-window default slice (2026-07-17).
+          nowTs,
           // Mirror of latestNews onto context (2026-05-28) — picked up
           // by the new LatestDevelopments.tsx card in the sticky right
           // column. Same pattern as clientLogos / testimonials above.

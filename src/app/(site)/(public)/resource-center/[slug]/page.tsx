@@ -487,6 +487,11 @@ const PriceTrendProducts = async ({
           // empty case renders nothing (no empty shell, no CLS).
           latestNews={latestNews}
           authors={authors}
+          // Server "now" (2026-07-17): frozen epoch-ms handed to the client
+          // HistoricalPriceTrend so its rolling-12-month default slice is
+          // computed from a single stable timestamp (no SSR/hydration drift →
+          // no un-gated CLS). Re-evaluated each ISR revalidate (300s).
+          nowTs={Date.now()}
         />
       </div>
     </>
