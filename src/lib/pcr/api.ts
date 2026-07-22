@@ -66,6 +66,17 @@ export async function fetchPostProductsDetail(
       pcr_report_list: reportList,
       price_section: pricingDetails,
       CreatedDate,
+      // jsonDateModified (2026-07-22): dedicated API field (camelCase) that
+      // drives the JSON-LD schema `dateModified` on this PCR-product page —
+      // and nothing else. MUST be pulled out of the raw `data` here: this
+      // function whitelist-rebuilds its return object (below), so any field not
+      // explicitly destructured + re-returned is silently dropped before the
+      // layout ever sees it. That's exactly why dateModified wasn't rendering
+      // here while it worked on /reports + /resource-center (whose fetchers
+      // return the raw response verbatim). Sibling of CreatedDate — same raw
+      // object, same camelCase confirmed backend contract. Absent on prod until
+      // the backend ships it → carried as undefined → schema omits the key.
+      jsonDateModified,
       // "Last Updated" banner line (user spec 2026-05-18, PCR product
       // pass). `product/production-cost-report` returns `ModifiedDate`
       // as a pre-formatted human string (probe: "August, 2024") — same
@@ -111,6 +122,12 @@ export async function fetchPostProductsDetail(
       reportList,
       pricingDetails,
       CreatedDate,
+      // jsonDateModified (2026-07-22): carried verbatim to the TOP LEVEL of the
+      // return object because the PCR-product layout reads
+      // `typedResp.jsonDateModified` (typedResp = this whole object). Sibling of
+      // CreatedDate. undefined when the backend hasn't shipped it → the layout's
+      // `|| ""` + the schema's truthy guard omit dateModified.
+      jsonDateModified,
       // Carried verbatim (defended) for the localized PCR-product route. EN /
       // non-localized callers ignore these; they exist so the localized layout
       // can build hreflang alternates + resolve static words without a second
@@ -181,6 +198,16 @@ export async function fetchPostProductReportSummary(
       country_data: country,
       category_data: category,
       CreatedDate,
+      // jsonDateModified (2026-07-22): dedicated API field (camelCase) driving
+      // the JSON-LD schema `dateModified` on the cost-analysis page — and
+      // nothing else. MUST be destructured here because this function
+      // whitelist-rebuilds its return (below); an un-picked field is dropped
+      // before the layout sees it (root cause of dateModified not rendering on
+      // cost-analysis while it worked on /reports + /resource-center, whose
+      // fetchers pass the raw response through). Carried into `reportDetail`
+      // below (where the layout reads it). Absent on prod until backend ships
+      // → carried as undefined → schema omits the key.
+      jsonDateModified,
       // "Last Updated" banner line (user spec 2026-05-18, PCR pass).
       // `report/pcr/report-summary` returns `ModifiedDate` as a
       // pre-formatted human string (probe: "January, 2025") — same
@@ -213,6 +240,11 @@ export async function fetchPostProductReportSummary(
         country,
         category,
         CreatedDate,
+        // jsonDateModified (2026-07-22): carried INSIDE reportDetail because the
+        // cost-analysis layout reads `reportDetail.jsonDateModified` (sibling of
+        // CreatedDate here). undefined until the backend ships it → schema omits
+        // dateModified.
+        jsonDateModified,
         // Carried inside reportDetail (a Record<string,unknown> bag) so the
         // function's return shape stays stable for existing callers; the
         // cost-analysis layout reads `reportDetail.reportFaqs`.
