@@ -146,6 +146,14 @@ type Props = {
   // an `sr-only` <p> (clipped, no paint) so Google reads it in source while
   // users see nothing → zero LCP/CLS/JS. Bounded by the SSR fetch limit.
   // Opt-in: resource-center only (LatestDevelopments.tsx); RD pages omit it.
+  //
+  // (2026-07-22) LEGACY / NO-OP — superseded. The description is now rendered
+  // VISIBLY (one-line, ellipsis-truncated) below the title on EVERY surface
+  // (see the render block below), and CSS `truncate` leaves the full text in
+  // the DOM, so the SEO win this flag existed for is retained for free without
+  // a hidden copy. The prop is kept in the type only so resource-center's
+  // existing `showInlineDetails` pass-through stays a harmless no-op (no call
+  // site churn); it no longer gates anything and is not destructured below.
   showInlineDetails?: boolean;
 };
 
@@ -158,8 +166,13 @@ const LatestDevelopmentsView = ({
   readMoreLabel,
   newsUpdatesLabel,
   modalHeadingLevel,
-  // (2026-07-15) SEO Part A — opt-in inline SSR descriptions. See Props.
-  showInlineDetails,
+  // (2026-07-22) `showInlineDetails` is intentionally NOT destructured anymore
+  // — it's now a legacy no-op prop (see Props doc). The description renders
+  // visibly on all surfaces regardless, so reading the flag would be dead code
+  // (and an unused-var lint error). Resource-center still passes it harmlessly.
+  // OLD (preserved per repo rule "never delete old code"):
+  //   // (2026-07-15) SEO Part A — opt-in inline SSR descriptions. See Props.
+  //   showInlineDetails,
 }: Props) => {
   // Modal open/close state. Stays `false` on mount so the dynamic import for
   // the modal is NOT requested until the user clicks "Read More" below.
@@ -296,14 +309,27 @@ const LatestDevelopmentsView = ({
                   </p>
                 )}
 
-                {/* (2026-07-15) SEO — emit the full `description` into the
-                    SSR (crawlable) HTML but keep it out of the visible UI.
-                    `sr-only` clips it from the viewport (no paint/reflow) so
-                    Googlebot reads it in source + it stays in the a11y tree,
-                    users see nothing → zero LCP/CLS/JS. Opt-in, resource-center
-                    only. (Was a visible <details> toggle earlier same day.) */}
-                {showInlineDetails && description ? (
-                  <p className="sr-only">{description}</p>
+                {/* (2026-07-22) Description preview — one-line, ellipsis-
+                    truncated preview of the item body shown BELOW the date/title
+                    on EVERY surface (resource-center + all 3 RD pages). Tailwind
+                    `truncate` = overflow-hidden + text-ellipsis + whitespace-
+                    nowrap → cuts to a single line ending in "…". Because
+                    `truncate` clips VISUALLY only, the full `description` text
+                    stays in the DOM/source, so the crawlable-full-body SEO win
+                    the old `sr-only` block gave is preserved here for free (the
+                    dedicated hidden copy is no longer needed). Styling mirrors
+                    the modal's description body (font-body 14px / #4A5466).
+                    Single line, no reserved height → zero CLS.
+                    OLD (preserved per repo rule "never delete old code") — the
+                    SEO-only, resource-center-opt-in, visually-hidden variant:
+                      {showInlineDetails && description ? (
+                        <p className="sr-only">{description}</p>
+                      ) : null}
+                */}
+                {description ? (
+                  <p className="mt-1 font-body text-sm font-normal text-[#4A5466] truncate">
+                    {description}
+                  </p>
                 ) : null}
                 </article>
               </li>
