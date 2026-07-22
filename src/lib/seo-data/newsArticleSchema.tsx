@@ -36,7 +36,17 @@ export function generateNewsArticleSchema(article: NewsArticleSchemaInput) {
       url: article.image || seoLogo(),
     },
     datePublished: formatSeoDate(article.datePublished || ""),
-    dateModified: formatSeoDate(article.dateModified || article.datePublished || ""),
+    // dateModified (2026-07-22): emitted ONLY when the caller passes a truthy
+    // value — which now comes exclusively from the API's dedicated
+    // `jsonDateModified` field. When absent the key is omitted entirely rather
+    // than faking a modification date.
+    // OLD (preserved per repo rule "never delete old code") — always emitted,
+    // falling back to the PUBLISH date, which misreported the article as
+    // "modified" on its publish date:
+    //   dateModified: formatSeoDate(article.dateModified || article.datePublished || ""),
+    ...(article.dateModified
+      ? { dateModified: formatSeoDate(article.dateModified) }
+      : {}),
     inLanguage: "en",
     // OLD (preserved per repo rule "never delete old code") — always emitted
     // an Organization author. Now overridden when real-author `authorRefs` are

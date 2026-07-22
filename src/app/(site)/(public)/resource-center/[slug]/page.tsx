@@ -406,6 +406,14 @@ const PriceTrendProducts = async ({
   //   generatePriceTrendArticleSchema falls back to the Organization author.
   const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
 
+  // jsonDateModified (2026-07-22): dedicated API field (camelCase, confirmed)
+  // that drives the JSON-LD `dateModified` — and NOTHING else on the page.
+  // Unifies this page with the other RD pages onto one canonical field. NOT yet
+  // returned by prod (backend ships it later); when absent the schema omits
+  // dateModified.
+  const jsonDateModified =
+    ((data as Record<string, unknown>).jsonDateModified as string) || "";
+
   const articleSchema = generatePriceTrendArticleSchema({
     headline:
       seoData?.MetaTitle ||
@@ -413,7 +421,10 @@ const PriceTrendProducts = async ({
     description: seoData?.MetaDescription || "",
     url: pageUrl,
     datePublished: data.CreatedDate || "",
-    dateModified: data.ModifiedDate || "",
+    // OLD (correctly used the real ModifiedDate, but now unified onto the
+    // dedicated jsonDateModified field; preserved per repo rule):
+    //   dateModified: data.ModifiedDate || "",
+    dateModified: jsonDateModified,
     // Person `@id` refs → Article `author` becomes an array of references
     // instead of the default Organization. Empty/missing → Organization
     // fallback inside the generator (legacy products with no public authors).

@@ -1,4 +1,4 @@
-import { SEO, seoLogo } from "@/data/seoConstants";
+import { SEO, seoLogo, formatSeoDate } from "@/data/seoConstants";
 
 // Author Module wiring (2026-04-27):
 //   `authorRefs` is the same optional escape hatch we added to
@@ -22,6 +22,15 @@ interface CostAnalysisReportSchemaInput {
   image?: string;
   productName: string;
   location?: string;
+  // datePublished (2026-07-22): OPTIONAL. Sourced from the API's `CreatedDate`
+  // (the report's create date). Historically this schema emitted no
+  // datePublished at all; now emitted to match the other RD Report schemas.
+  datePublished?: string;
+  // dateModified (2026-07-22): OPTIONAL. Sourced exclusively from the API's
+  // dedicated `jsonDateModified` field. Historically this schema emitted NO
+  // dateModified at all; it is now emitted — but only when this truthy value is
+  // passed (i.e. once the backend ships jsonDateModified). Absent → omitted.
+  dateModified?: string;
   // Optional Person `@id` refs — see Author Module note above.
   authorRefs?: Array<{ id: string }>;
 }
@@ -35,6 +44,10 @@ export function generateCostAnalysisReportSchema(
     description: report.description,
     url: report.url || SEO.BASE_URL,
     image: report.image || seoLogo(),
+    // datePublished (2026-07-22): the report's create date (API `CreatedDate`),
+    // now emitted to match reportSchema / pcrReportSchema. Empty → "" via the
+    // caller's `|| ""`, same as the other RD schemas.
+    datePublished: formatSeoDate(report.datePublished || ""),
     // OLD (preserved per memory rule "never delete old code"):
     //   Always emitted Organization author. Now overridden when authorRefs
     //   are passed in so Google attributes the report to actual humans.
@@ -74,6 +87,13 @@ export function generateCostAnalysisReportSchema(
             name: report.location,
           },
         }
+      : {}),
+    // dateModified (2026-07-22): emitted ONLY when the caller passes a truthy
+    // value from the API's dedicated `jsonDateModified` field. This schema
+    // previously emitted no dateModified at all; when the field is absent the
+    // key stays omitted (byte-identical to the old output).
+    ...(report.dateModified
+      ? { dateModified: formatSeoDate(report.dateModified) }
       : {}),
     inLanguage: "en",
     isAccessibleForFree: false,

@@ -128,6 +128,10 @@ export interface Article {
   category: Category;
   relatedNewsArticles: NewsArticle[];
   recentNewsArticles: NewsArticle[];
+  // jsonDateModified (2026-07-22): OPTIONAL dedicated API field used ONLY to
+  // drive the JSON-LD `dateModified` on the news article page. Not yet returned
+  // by prod (backend ships it later); absent → schema omits dateModified.
+  jsonDateModified?: string;
 }
 
 export interface RelatedBlog {
@@ -171,6 +175,10 @@ export interface Blog {
   CardAltTag: string;
   category: Category;
   relatedBlogs: RelatedBlog[];
+  // jsonDateModified (2026-07-22): OPTIONAL dedicated API field used ONLY to
+  // drive the JSON-LD `dateModified` on the blog page. Not yet returned by prod
+  // (backend ships it later); absent → schema omits dateModified.
+  jsonDateModified?: string;
 }
 
 export interface PressRelease {

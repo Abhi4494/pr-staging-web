@@ -274,6 +274,13 @@ export default async function Layout({
   // its prior Organization author (backwards-compat).
   const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
 
+  // jsonDateModified (2026-07-22): dedicated API field (camelCase, confirmed)
+  // that drives the JSON-LD `dateModified` — and NOTHING else on the page. This
+  // schema previously emitted no dateModified at all; it now does, but ONLY
+  // once the backend ships this field (NOT yet on prod → key stays omitted).
+  const jsonDateModified =
+    ((reportDetail as Record<string, unknown>).jsonDateModified as string) || "";
+
   const reportSchema = generateCostAnalysisReportSchema({
     name: seoData?.MetaTitle || productName,
     description:
@@ -283,6 +290,10 @@ export default async function Layout({
     url: pageUrl,
     productName,
     location: country,
+    // Report create date — the API returns it verbatim on reportDetail.
+    datePublished: (reportDetail.CreatedDate as string) || "",
+    // Only emitted when jsonDateModified is present (see generator).
+    dateModified: jsonDateModified,
     // Pass real-author refs through; falls back to Organization author
     // inside the generator when the array is empty.
     authorRefs,
