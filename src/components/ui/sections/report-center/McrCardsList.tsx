@@ -43,6 +43,16 @@ function Card({ report }: { report: API_MCR_Reports_List_TYPE }) {
           customClassName="relative w-full h-full"
           customImageClassName="absolute object-cover overflow-hidden rounded-md"
           sizes="(max-width: 768px) 100vw, 33vw"
+          // 2026-07-22 — Override the sitewide fallback for null/empty images.
+          // The live/prod MCR data returns `Image: null` for the newest reports
+          // (category-filtered lists on report-center/[slug] surface 40+ nulls),
+          // so ImageComp's default `/no_image_available.jpg` was rendering a grey
+          // "no image available" placeholder on those cards while every populated
+          // row shows the generic book mockup. Point the fallback at the same book
+          // mockup the /reports listing already uses (see mcr-reports/ReportsList
+          // fallbackSrc), so null-image cards look identical to populated ones.
+          // NOTE: permanent fix is backend — populate Image on image-less records.
+          fallbackSrc="/procurement_book_mockup.webp"
         />
       </div>
       {/* Card content */}
