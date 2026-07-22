@@ -235,6 +235,12 @@ export default async function Layout({
   const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
   const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
 
+  // jsonDateModified (2026-07-22): dedicated API field (camelCase, confirmed)
+  // that drives the JSON-LD `dateModified` — and NOTHING else on the page. NOT
+  // yet returned by prod (backend ships it later); when absent the schema omits
+  // dateModified.
+  const jsonDateModified = (typedResp.jsonDateModified as string) || "";
+
   const reportSchema = generatePCRReportSchema({
     name: seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
     description: seoData?.MetaDescription || "",
@@ -242,7 +248,9 @@ export default async function Layout({
     productName,
     image: `${baseUrl}/banner-right-img.webp`,
     datePublished: (typedResp.CreatedDate as string) || "",
-    dateModified: (typedResp.CreatedDate as string) || "",
+    // OLD (bug — used the CREATE date as dateModified; preserved per repo rule):
+    //   dateModified: (typedResp.CreatedDate as string) || "",
+    dateModified: jsonDateModified,
     authorRefs,
   });
 

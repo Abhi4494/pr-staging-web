@@ -29,7 +29,17 @@ export function generateReportSchema(report: ReportSchemaInput) {
     mainEntityOfPage: pageUrl,
     image: report.image || seoLogo(),
     datePublished: formatSeoDate(report.datePublished || ""),
-    dateModified: formatSeoDate(report.dateModified || report.datePublished || ""),
+    // dateModified (2026-07-22): emitted ONLY when the caller passes a truthy
+    // value — which now comes exclusively from the API's dedicated
+    // `jsonDateModified` field. When absent the key is omitted entirely rather
+    // than faking a modification date.
+    // OLD (preserved per repo rule "never delete old code") — always emitted,
+    // falling back to the CREATE/publish date, which misreported the report as
+    // "modified" on its create date:
+    //   dateModified: formatSeoDate(report.dateModified || report.datePublished || ""),
+    ...(report.dateModified
+      ? { dateModified: formatSeoDate(report.dateModified) }
+      : {}),
     inLanguage: "en",
     isAccessibleForFree: false,
     // OLD (preserved per memory rule "never delete old code"):

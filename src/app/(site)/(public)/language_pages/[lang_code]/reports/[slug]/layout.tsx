@@ -445,13 +445,22 @@ export default async function LocalizedMCRReportDetailLayout({
   const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
   const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
 
+  // jsonDateModified (2026-07-22): dedicated API field (camelCase, confirmed)
+  // that drives the JSON-LD `dateModified` — and NOTHING else on the page. NOT
+  // yet returned by prod (backend ships it later); when absent the schema omits
+  // dateModified.
+  const jsonDateModified =
+    ((data as Record<string, unknown>).jsonDateModified as string) || "";
+
   const reportSchema = generateReportSchema({
     name: data.MetaTitle || title,
     description: data.MetaDescription || shortDescription,
     url: pageUrl,
     image: `${baseUrl}/banner-right-img.webp`,
     datePublished: data.CreatedDate || "",
-    dateModified: data.CreatedDate || "",
+    // OLD (bug — used the CREATE date as dateModified; preserved per repo rule):
+    //   dateModified: data.CreatedDate || "",
+    dateModified: jsonDateModified,
     authorRefs,
   });
 

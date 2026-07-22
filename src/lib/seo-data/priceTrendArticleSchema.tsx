@@ -40,7 +40,16 @@ export function generatePriceTrendArticleSchema(
     url: article.url || SEO.BASE_URL,
     image: article.image || seoLogo(),
     datePublished: formatSeoDate(article.datePublished || ""),
-    dateModified: formatSeoDate(article.dateModified || ""),
+    // dateModified (2026-07-22): emitted ONLY when the caller passes a truthy
+    // value — which now comes exclusively from the API's dedicated
+    // `jsonDateModified` field. When absent the key is omitted entirely.
+    // OLD (preserved per repo rule "never delete old code") — always emitted
+    // (this page correctly sourced it from ModifiedDate, but is now unified onto
+    // jsonDateModified with the other RD pages):
+    //   dateModified: formatSeoDate(article.dateModified || ""),
+    ...(article.dateModified
+      ? { dateModified: formatSeoDate(article.dateModified) }
+      : {}),
     // OLD (preserved per memory rule "never delete old code"):
     //   Always emitted Organization author. Now overridden when authorRefs
     //   are passed in so Google attributes the article to actual humans.

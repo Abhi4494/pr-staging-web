@@ -175,13 +175,21 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
   const authorPersonSchemas = generateAuthorsPersonSchemas(authors, baseUrl);
   const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
 
+  // jsonDateModified (2026-07-22): dedicated API field (camelCase, confirmed)
+  // that drives the JSON-LD `dateModified` — and NOTHING else on the page. NOT
+  // yet returned by prod (backend ships it later); when absent the schema omits
+  // dateModified.
+  const jsonDateModified = article.jsonDateModified || "";
+
   const newsArticleSchema = generateNewsArticleSchema({
     headline: article.MetaTitle || article.Title,
     description: article.MetaDescription || article.ShortDescription,
     url: pageUrl,
     image: article.BannerImage || article.CardImage || "",
     datePublished: article.PublishedDate || "",
-    dateModified: article.PublishedDate || "",
+    // OLD (bug — used the PUBLISH date as dateModified; preserved per repo rule):
+    //   dateModified: article.PublishedDate || "",
+    dateModified: jsonDateModified,
     // Real-author refs → NewsArticle.author becomes an array of Person @id
     // references; empty → generator keeps the prior Organization author.
     authorRefs,
