@@ -1,4 +1,7 @@
-import { BlogContent } from "@/app/(site)/(public)/blog-listings/page";
+// 2026-07-23 — dead-route cleanup: /blog-listings moved to dummy/ (unlinked duplicate of live /blogs).
+// BlogContent type repointed to the live /blogs page (byte-identical definition). OLD import kept below.
+// import { BlogContent } from "@/app/(site)/(public)/blog-listings/page";
+import { BlogContent } from "@/app/(site)/(public)/blogs/page";
 import { handleShareV2 } from "@/utils/helpers";
 import { Share2 } from "lucide-react";
 import Image from "next/image";
