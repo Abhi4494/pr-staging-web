@@ -1,4 +1,8 @@
-import { BlogContent } from "@/app/(site)/(public)/blog-listings/page";
+// 2026-07-23 — dead-route cleanup: /blog-listings moved to dummy/ (unlinked duplicate of live /blogs).
+// BlogContent type repointed to the live /blogs page, whose definition is byte-identical
+// (and already the source for BlogListClient + BlogCarousel). OLD import kept below for reference.
+// import { BlogContent } from "@/app/(site)/(public)/blog-listings/page";
+import { BlogContent } from "@/app/(site)/(public)/blogs/page";
 // import CustomPagination from "../../common/CustomPagination";
 import Blog from "./Blog";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
