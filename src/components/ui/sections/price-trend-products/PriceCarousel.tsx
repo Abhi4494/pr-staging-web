@@ -9,11 +9,18 @@ import "swiper/css/pagination";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 import ImageComp from "../../common/defaults/ImageComp";
-// "Latest Developments" card (2026-05-28): new right-column block
-// rendered between the dark Enquire CTA card and the Our Clients
-// carousel. SSR-rendered, text-only, gates on `.length > 0` for empty-
-// state — see component file header for the full CWV contract.
-import LatestDevelopments from "./LatestDevelopments";
+// "Latest Developments" card (2026-05-28) — RETIRED on resource-center
+// 2026-07-24. This right-column bordered card (opened a modal) is REPLACED by
+// the new inline <LatestDevelopmentInline/> block rendered in the LEFT
+// analytical-description column (between the `pt_table_data` and
+// `AnalyticsDescription` API params — see the left-section render below). Import
+// kept (commented) per repo rule "never delete old code" — restore it together
+// with the right-column `<LatestDevelopments />` block to bring the card back.
+//   import LatestDevelopments from "./LatestDevelopments";
+// New inline Latest Development block (2026-07-24 redesign) — no card box, new
+// Figma typography, inline View More / View Less (no modal). Self-gates to null
+// on empty news, so rendering it unconditionally (EN route) is safe.
+import LatestDevelopmentInline from "./LatestDevelopmentInline";
 // `Link` (next/link) — required for the new "Enquire for the latest <product>
 // price" CTA card (2026-05-12) inserted above the "Our Clients" block in the
 // sticky right column. Uses the same pricerequest deep-link pattern as
@@ -41,6 +48,15 @@ import { wrapTagWithContainer } from "@/utils/helpers";
 
 type Props = {
   description?: string | TrustedHTML;
+  // `ptTableData` (2026-07-24 redesign): the NEW `pt_table_data` API param.
+  // The product-detail payload now splits the old single description into two:
+  //   • pt_table_data       — the regional-overview / price-table block
+  //   • AnalyticsDescription — the rest (passed as `description` above)
+  // Rendered FIRST in the left column (null/empty → skipped), then the inline
+  // <LatestDevelopmentInline/> block, then `description`. May be undefined on
+  // legacy products / products the backend hasn't populated — the empty check
+  // in the body short-circuits it (no empty div, no CLS).
+  ptTableData?: string | TrustedHTML;
   // NOTE (2026-05-12): the `top` prop that previously let callers
   // override the sticky-right-column offset has been removed alongside
   // the banner-sticky revert. The right column now uses the original
@@ -73,7 +89,7 @@ type Props = {
 // ];
 
 // main===com===
-const PriceCarousel = ({ description }: Props) => {
+const PriceCarousel = ({ description, ptTableData }: Props) => {
   // `modifiedDate` (2026-05-12): pulled from context so we can render the
   // "Last Updated" badge under the first H2 in the left description column.
   // The value originates on the server (see resource-center/[slug]/page.tsx
@@ -132,8 +148,28 @@ const PriceCarousel = ({ description }: Props) => {
 
   const isLeftSectionOnDisplay = !!description;
 
+  // Language of the rendering route (2026-07-24). The EN page omits `langCode`
+  // (→ undefined); the localized /{lang}/resource-center page passes a code.
+  // The inline "Latest Development" block is ENGLISH-ONLY per stakeholder ask,
+  // so we only render it when this is the EN route. `pt_table_data` and the
+  // description itself are NOT language-gated (they're localized content).
+  const { langCode } = usePriceTrendProduct();
+  const isEnglishRoute = !langCode || langCode === "EN";
+
   const newDescription = wrapTagWithContainer(
     (!!description ? description : "") as string,
+    "table",
+  );
+
+  // `pt_table_data` (2026-07-24 redesign) — the new API param rendered ABOVE
+  // the Latest Development block and the main description. Run through the same
+  // `wrapTagWithContainer(..., "table")` pass as the description so any `<table>`
+  // it carries gets the horizontal-scroll wrapper (no-op when it has none —
+  // e.g. products whose block is just a heading + blockquote). Empty string
+  // when the param is null/absent → the render below skips the div entirely
+  // (no empty `.price-trend-analytic-description` node, no CLS).
+  const newPtTableData = wrapTagWithContainer(
+    (ptTableData ? ptTableData : "") as string,
     "table",
   );
 
@@ -192,6 +228,37 @@ const PriceCarousel = ({ description }: Props) => {
               isRightSectionOnDisplay ? "xl:w-7/10 lg:w-6/10" : ""
             }`}
           >
+            {/* ── 2026-07-24 REDESIGN: three-part left column ──────────────
+                The product-detail API now splits the old single description
+                into two params, rendered in this fixed order:
+                  1. `pt_table_data`          — new regional-overview / table
+                     block (this div; skipped when empty).
+                  2. <LatestDevelopmentInline/> — the inline Latest Development
+                     block (EN route only), a SIBLING between the two scoped
+                     description divs so the `.price-trend-analytic-description`
+                     CSS scope (h2/p/ul/table rules) can't bleed onto its Figma
+                     styling.
+                  3. `AnalyticsDescription`   — the rest (the div that was here
+                     before, unchanged).
+                Earlier design injected the block at a `{{…}}` shortcode inside
+                the description HTML; that string-splitting is RETIRED — position
+                is now this fixed slot driven by the API param split. */}
+            {/* 1. pt_table_data — only when the param has content. */}
+            {newPtTableData ? (
+              <div
+                className="price-trend-analytic-description"
+                dangerouslySetInnerHTML={{ __html: newPtTableData }}
+              />
+            ) : null}
+            {/* 2. Latest Development inline block — EN route only. Self-gates to
+                   null on empty news, so this is a no-op on news-less products. */}
+            {isEnglishRoute ? <LatestDevelopmentInline /> : null}
+            {/* 3. AnalyticsDescription — the main description body (unchanged).
+                OLD (pre-redesign) — this was the ONLY div in this wrapper:
+                  <div
+                    className="price-trend-analytic-description"
+                    dangerouslySetInnerHTML={{ __html: newDescription }}
+                  /> */}
             <div
               className="price-trend-analytic-description"
               dangerouslySetInnerHTML={{ __html: newDescription }}
@@ -468,14 +535,15 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
         </Link>
       </div>
 
-      {/* "Latest Developments" card (2026-05-28) — sits BETWEEN the
-          dark Enquire CTA card above and the Our Clients block below
-          (per Figma handoff). The component reads its data straight
-          off context (`latestNews`) and returns `null` if the list is
-          empty, so placing it unconditionally here is safe — no empty
-          shell, no CLS. See LatestDevelopments.tsx header for the
-          full CWV contract. */}
-      <LatestDevelopments />
+      {/* "Latest Developments" card (2026-05-28) — RETIRED 2026-07-24.
+          Moved OUT of the sticky right column and INTO the left analytical-
+          description column as <LatestDevelopmentInline /> (see PriceCarousel's
+          left section above), rendered between the `pt_table_data` and
+          `AnalyticsDescription` API params. New UI (no card box, larger purple
+          heading, inline View More/View Less — no modal). Preserved (commented)
+          per repo rule "never delete old code" — restore this line + the
+          `LatestDevelopments` import to bring the right-column card back.
+            <LatestDevelopments /> */}
 
       {clientLogos && clientLogos.length > 0 && (
         <div

@@ -227,6 +227,12 @@ const LocalizedPriceTrendProduct = async ({
     Heading: heading,
     Url: url,
     AnalyticsDescription: analyticsDescription,
+    // `pt_table_data` (2026-07-24 redesign): new API param (regional-overview /
+    // price-table block split out of the old single description). Localized
+    // content — rendered on this route too (NOT EN-gated; only the inline
+    // Latest Development block is EN-only). Threaded through the container to
+    // PriceCarousel, which renders it above the description. Null → skipped.
+    pt_table_data: ptTableData,
     OtherDescription: otherDescription,
     category,
     price_trend_product_detail: priceTrendProductDetail,
@@ -253,6 +259,8 @@ const LocalizedPriceTrendProduct = async ({
     url,
     heading,
     analyticsDescription,
+    // New `pt_table_data` param (2026-07-24) → container → PriceCarousel.
+    ptTableData,
     otherDescription,
     category,
     priceTrendProductDetail,

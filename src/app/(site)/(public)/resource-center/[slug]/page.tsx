@@ -234,10 +234,16 @@ const PriceTrendProducts = async ({
   // owner_type="price-trend-product" (this is the PT product detail page).
   // The helper already fails soft to [] on error / non-200 / no-data, so the
   // extra `.catch` is belt-and-suspenders only — the card hides either way.
+  // limit 2 (2026-07-24 redesign): the inline <LatestDevelopmentInline/> block
+  // shows only 2 items by default (INITIAL_COUNT), then fetches the rest CLIENT-
+  // side on "View More". SSR-fetching just 2 keeps the server render cheap →
+  // lower TTFB (the whole point of the split). Was 4 (fed the old right-column
+  // modal card, now retired). "View More" fires one client call for the full
+  // list. OLD (preserved per repo rule): the limit was `4`.
   const newsPromise = fetchServerLatestNewsFirstPage(
     "price-trend-product",
     data.ProductID,
-    4,
+    2,
   ).catch(() => []);
 
   const [sideResults, newsRespRaw] = await Promise.all([
@@ -285,6 +291,13 @@ const PriceTrendProducts = async ({
     Heading: heading,
     Url: url,
     AnalyticsDescription: analyticsDescription,
+    // `pt_table_data` (2026-07-24 redesign): the API now splits the old single
+    // description into two params — this regional-overview / price-table block
+    // and `AnalyticsDescription` (the rest). Threaded through the container to
+    // PriceCarousel, where it renders ABOVE the inline Latest Development block
+    // and the main description. May be null on legacy / unpopulated products —
+    // PriceCarousel skips the empty case (no empty div, no CLS).
+    pt_table_data: ptTableData,
     OtherDescription: otherDescription,
     category,
     price_trend_product_detail: priceTrendProductDetail,
@@ -311,6 +324,8 @@ const PriceTrendProducts = async ({
     url,
     heading,
     analyticsDescription,
+    // New `pt_table_data` param (2026-07-24) → PriceCarousel (see destructure).
+    ptTableData,
     otherDescription,
     category,
     priceTrendProductDetail,

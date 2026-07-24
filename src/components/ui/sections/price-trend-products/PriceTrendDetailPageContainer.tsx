@@ -62,6 +62,13 @@ type Props = Nullable<{
   url: string;
   heading: string;
   analyticsDescription: TrustedHTML;
+  // `ptTableData` (2026-07-24 redesign): the new `pt_table_data` API param —
+  // the regional-overview / price-table block the backend split out of the old
+  // single description. Forwarded straight to PriceCarousel as a prop (like
+  // `analyticsDescription` → `description`), where it renders ABOVE the inline
+  // Latest Development block and the main description. Optional — legacy /
+  // unpopulated products omit it (PriceCarousel skips the empty case).
+  ptTableData?: TrustedHTML;
   otherDescription: TrustedHTML;
   category: unknown;
   priceTrendProductDetail: Record<string, unknown>;
@@ -176,6 +183,9 @@ function PriceTrendDetailContainer({
   url,
   heading,
   analyticsDescription,
+  // `pt_table_data` (2026-07-24 redesign) — forwarded to PriceCarousel below
+  // (rendered above the inline Latest Development block + main description).
+  ptTableData,
   otherDescription,
   category,
   priceTrendProductDetail,
@@ -285,7 +295,12 @@ function PriceTrendDetailContainer({
             authors={authors}
           />
         )}
-        <PriceCarousel description={analyticsDescription ?? ""} />
+        <PriceCarousel
+          description={analyticsDescription ?? ""}
+          // `pt_table_data` (2026-07-24) — new API param rendered above the
+          // inline Latest Development block + main description in PriceCarousel.
+          ptTableData={ptTableData ?? ""}
+        />
         <ProcurementBasement />
         {/* <SubscriptionBanner /> */}
         <HistoricalNav />
