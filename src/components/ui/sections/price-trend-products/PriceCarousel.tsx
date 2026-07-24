@@ -522,10 +522,10 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
         {/* <h4 style={enquireHeadingStyle}>
           Need latest {productName ?? ""} prices?
         </h4> */}
-        <h3 style={enquireHeadingStyle}>
+        <p style={enquireHeadingStyle}>
           {needLatestText || "Need latest"} {productName ?? ""}{" "}
           {priceText || "prices"}?
-        </h3>
+        </p>
 
         {/* Static description copy — matches the design handoff
             verbatim. No i18n in this codebase, so the string lives
