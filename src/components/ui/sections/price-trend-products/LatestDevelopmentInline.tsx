@@ -150,7 +150,7 @@ const NewsRow = ({ item }: { item: NewsItem }) => {
       {/* News description — Figma: Inter 18px / 400 / 32lh / #545454 (--black-2).
           Full body, NOT truncated (mock shows multi-line wrap). */}
       {description ? (
-        <p className="font-body text-lg font-normal leading-8 text-black-2">
+        <p className="font-body text-lg font-normal leading-8 text-black-2 text-justify">
           {description}
         </p>
       ) : null}
