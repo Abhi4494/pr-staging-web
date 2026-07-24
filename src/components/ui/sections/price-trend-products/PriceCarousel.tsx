@@ -13,7 +13,16 @@ import ImageComp from "../../common/defaults/ImageComp";
 // rendered between the dark Enquire CTA card and the Our Clients
 // carousel. SSR-rendered, text-only, gates on `.length > 0` for empty-
 // state — see component file header for the full CWV contract.
-import LatestDevelopments from "./LatestDevelopments";
+//
+// 2026-07-24 REDESIGN — this right-column card is RETIRED on resource-center
+// (removed from the right column below). The "Latest Development" block now
+// lives INLINE in the left analytical-description column, injected at a
+// `[latest_development]` shortcode via the new LatestDevelopmentInline
+// component (see the description-split render block below). Import kept
+// (commented) per repo rule "never delete old code" — restore it together with
+// the right-column `<LatestDevelopments />` block to revert.
+//   import LatestDevelopments from "./LatestDevelopments";
+import LatestDevelopmentInline from "./LatestDevelopmentInline";
 // `Link` (next/link) — required for the new "Enquire for the latest <product>
 // price" CTA card (2026-05-12) inserted above the "Our Clients" block in the
 // sticky right column. Uses the same pricerequest deep-link pattern as
@@ -38,6 +47,41 @@ import Link from "next/link";
 // Restore it together with the badge block + context read below.
 //   import { wrapTagWithContainer, formatDate } from "@/utils/helpers";
 import { wrapTagWithContainer } from "@/utils/helpers";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// "Latest Development" shortcode (2026-07-24) — SINGLE SOURCE OF TRUTH.
+// ─────────────────────────────────────────────────────────────────────────────
+// The API `AnalyticsDescription` HTML carries this token, wrapped in DOUBLE
+// CURLY BRACES → `{{LATEST_DEVELOPMENT_PRICE_TREND}}`, to mark where the inline
+// <LatestDevelopmentInline /> block should render. If the backend ever renames
+// it, change ONLY this constant — the matching regex below is derived from it,
+// so nothing else needs editing.
+const LATEST_DEVELOPMENT_SHORTCODE = "LATEST_DEVELOPMENT_PRICE_TREND";
+
+// Escape any regex-special chars in the token so the constant above can be
+// ANYTHING (defensive — the current token is [A-Z_] only, but this keeps a
+// future rename from silently breaking the pattern).
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Derived matcher for the SPECIFIC latest-development token: `{{ TOKEN }}`,
+// case-insensitive, whitespace-tolerant, and also swallows a CMS-added
+// `<p>…</p>` wrapper around it so no orphaned empty paragraph is left behind.
+// Built once at module load from the constant above. Used on the EN route to
+// find the injection point.
+const SHORTCODE_RE = new RegExp(
+  `<p>\\s*\\{\\{\\s*${escapeRegExp(LATEST_DEVELOPMENT_SHORTCODE)}\\s*\\}\\}\\s*<\\/p>` +
+    `|\\{\\{\\s*${escapeRegExp(LATEST_DEVELOPMENT_SHORTCODE)}\\s*\\}\\}`,
+  "i",
+);
+
+// GENERIC shortcode stripper — matches ANY `{{ … }}` token (not just the
+// latest-development one), optionally wrapped in `<p>…</p>`. Used ONLY on
+// non-English routes: the inline block is English-only, so on a localized page
+// we remove EVERY `{{…}}` shortcode from the description (the latest-development
+// one AND any other) so none can leak through as literal text. Global + case-
+// insensitive; `[^}]*` keeps it from greedily spanning across separate tokens.
+const ANY_SHORTCODE_RE_GLOBAL =
+  /<p>\s*\{\{[^}]*\}\}\s*<\/p>|\{\{[^}]*\}\}/gi;
 
 type Props = {
   description?: string | TrustedHTML;
@@ -132,10 +176,52 @@ const PriceCarousel = ({ description }: Props) => {
 
   const isLeftSectionOnDisplay = !!description;
 
+  // Language of the rendering route (2026-07-24). EN page omits `langCode`
+  // (→ undefined); the localized /{lang}/resource-center page passes a code.
+  // The inline "Latest Development" block is ENGLISH-ONLY per stakeholder ask,
+  // so we only inject it when this is the EN route.
+  const { langCode } = usePriceTrendProduct();
+  const isEnglishRoute = !langCode || langCode === "EN";
+
   const newDescription = wrapTagWithContainer(
     (!!description ? description : "") as string,
     "table",
   );
+
+  // "Latest Development" inline injection (2026-07-24 redesign).
+  //
+  // The API `AnalyticsDescription` HTML will (once the backend ships it) carry
+  // the `LATEST_DEVELOPMENT_SHORTCODE` token (see the module-level constant +
+  // derived `SHORTCODE_RE` above) marking where the new Latest Development block
+  // should render INSIDE the description flow (replacing the old right-column
+  // card). We split the HTML on that shortcode and render:
+  //   <div .price-trend-analytic-description = beforeHtml />
+  //   <LatestDevelopmentInline />
+  //   <div .price-trend-analytic-description = afterHtml />
+  // so both HTML halves keep the existing style.css scope (h2/p/ul/table rules).
+  // Only the FIRST occurrence is used as the injection point.
+  //
+  // GRACEFUL NO-OP: when the shortcode is absent (current prod state — backend
+  // hasn't added it yet), `hasShortcode` is false and the description renders as
+  // a single blob exactly as before. The inline component ALSO self-gates to
+  // null on no news data, so a shortcode with an empty news list is harmless.
+  //
+  // ENGLISH-ONLY: on a localized route we never inject — and we STRIP EVERY
+  // `{{…}}` shortcode (the latest-development one AND any other type) via the
+  // generic global stripper, so no shortcode can render as literal text on a
+  // localized page regardless of what the translated description contains.
+  const shortcodeMatch = isEnglishRoute
+    ? newDescription.match(SHORTCODE_RE)
+    : null;
+  const hasShortcode = !!shortcodeMatch;
+  const beforeHtml = hasShortcode
+    ? newDescription.slice(0, shortcodeMatch!.index)
+    : isEnglishRoute
+      ? newDescription
+      : newDescription.replace(ANY_SHORTCODE_RE_GLOBAL, "");
+  const afterHtml = hasShortcode
+    ? newDescription.slice(shortcodeMatch!.index! + shortcodeMatch![0].length)
+    : "";
 
   // "Last Updated" badge — 2026-05-12.
   //
@@ -192,10 +278,30 @@ const PriceCarousel = ({ description }: Props) => {
               isRightSectionOnDisplay ? "xl:w-7/10 lg:w-6/10" : ""
             }`}
           >
+            {/* 2026-07-24 REDESIGN — description split around the
+                `[latest_development]` shortcode so the new Latest Development
+                block renders INLINE here (replacing the old right-column card).
+                When no shortcode is present (`hasShortcode` false), `beforeHtml`
+                === the full `newDescription` and the after-div + inline block
+                are skipped → identical to the pre-redesign single-blob render.
+
+                OLD (preserved per repo rule "never delete old code") — single
+                blob, no inline injection:
+                  <div
+                    className="price-trend-analytic-description"
+                    dangerouslySetInnerHTML={{ __html: newDescription }}
+                  /> */}
             <div
               className="price-trend-analytic-description"
-              dangerouslySetInnerHTML={{ __html: newDescription }}
+              dangerouslySetInnerHTML={{ __html: beforeHtml }}
             />
+            {hasShortcode ? <LatestDevelopmentInline /> : null}
+            {hasShortcode && afterHtml ? (
+              <div
+                className="price-trend-analytic-description"
+                dangerouslySetInnerHTML={{ __html: afterHtml }}
+              />
+            ) : null}
             {/* "Last Updated" badge — COMMENTED OUT 2026-05-18.
                 Retired in favour of the shared <WrittenBySection
                 lastUpdated> line rendered in the banner (Banner.tsx) so
@@ -461,14 +567,15 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
         </Link>
       </div>
 
-      {/* "Latest Developments" card (2026-05-28) — sits BETWEEN the
-          dark Enquire CTA card above and the Our Clients block below
-          (per Figma handoff). The component reads its data straight
-          off context (`latestNews`) and returns `null` if the list is
-          empty, so placing it unconditionally here is safe — no empty
-          shell, no CLS. See LatestDevelopments.tsx header for the
-          full CWV contract. */}
-      <LatestDevelopments />
+      {/* "Latest Developments" card (2026-05-28) — RETIRED 2026-07-24.
+          Moved OUT of the sticky right column and INTO the left analytical-
+          description column, injected inline at the `[latest_development]`
+          shortcode via <LatestDevelopmentInline /> (see PriceCarousel's left
+          section above). New UI (no card box, larger purple heading, inline
+          View More/View Less — no modal). Preserved (commented) per repo rule
+          "never delete old code" — restore this line + the `LatestDevelopments`
+          import to bring the right-column card back.
+            <LatestDevelopments /> */}
 
       {clientLogos && clientLogos.length > 0 && (
         <div

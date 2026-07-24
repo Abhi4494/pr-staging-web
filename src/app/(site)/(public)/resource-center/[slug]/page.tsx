@@ -234,10 +234,15 @@ const PriceTrendProducts = async ({
   // owner_type="price-trend-product" (this is the PT product detail page).
   // The helper already fails soft to [] on error / non-200 / no-data, so the
   // extra `.catch` is belt-and-suspenders only — the card hides either way.
+  // 2026-07-24 REDESIGN: SSR-fetch only the FIRST 2 items (was 4). The new
+  // inline Latest Development block shows 2 by default and fires a client-side
+  // fetch for the full list on "View More" — so fetching more than 2 here would
+  // add TTFB cost for rows that aren't visible on first paint. Keeping this at 2
+  // keeps the server render cheap. (OLD limit preserved per repo rule: was 4.)
   const newsPromise = fetchServerLatestNewsFirstPage(
     "price-trend-product",
     data.ProductID,
-    4,
+    2,
   ).catch(() => []);
 
   const [sideResults, newsRespRaw] = await Promise.all([
