@@ -36,7 +36,7 @@
 // has no news data is a harmless no-op.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import { fetchPostPriceTrendsLatestNews } from "@/lib/price-trends/api";
 
@@ -154,6 +154,9 @@ const LatestDevelopmentInline = () => {
   const [expanded, setExpanded] = useState(false);
   // Loader shown while the single full-list fetch is in flight.
   const [loading, setLoading] = useState(false);
+  // Ref to the section wrapper — used to scroll the block back into view when
+  // the list collapses (see handleViewLess).
+  const sectionRef = useRef<HTMLElement>(null);
 
   const initialItems: NewsItem[] = Array.isArray(latestNews)
     ? (latestNews as unknown as NewsItem[])
@@ -203,7 +206,20 @@ const LatestDevelopmentInline = () => {
     }
   };
 
-  const handleViewLess = () => setExpanded(false);
+  // Collapse back to the first two. Collapsing shrinks the document a lot, so
+  // the browser leaves scrollTop where it was — dumping the reader far below the
+  // now-short list (content below appears to jump upward). Fix: after the
+  // collapse re-render, scroll the section back into view (its top → viewport
+  // top, honouring the `scroll-mt-*` offset for the sticky header) so the
+  // "View More" button and the two items land right where the user is looking.
+  // requestAnimationFrame waits for the collapsed layout to commit before
+  // scrolling, so the target offset is measured against the final height.
+  const handleViewLess = () => {
+    setExpanded(false);
+    requestAnimationFrame(() => {
+      sectionRef.current?.scrollIntoView({ behavior: "instant", block: "start" });
+    });
+  };
 
   return (
     // No card box / no background per the new design — the block is inline in
@@ -211,7 +227,10 @@ const LatestDevelopmentInline = () => {
     // OUTSIDE the `.price-trend-analytic-description` CSS scope (see
     // PriceCarousel split), so the scope's p/h2/ul rules don't fight these.
     <section
-      className="my-6 flex flex-col gap-4"
+      ref={sectionRef}
+      // scroll-mt-24: leaves clearance above the section top so the View-Less
+      // scroll-into-view doesn't tuck the heading under the sticky site header.
+      className="my-6 flex flex-col gap-4 scroll-mt-24"
       aria-label={
         productName ? `${productName} latest developments` : "Latest Development"
       }
