@@ -147,10 +147,14 @@ const NewsRow = ({ item }: { item: NewsItem }) => {
         {heading}
       </h3>
 
-      {/* News description — Figma: Inter 18px / 400 / 32lh / #545454 (--black-2).
-          Full body, NOT truncated (mock shows multi-line wrap). */}
+      {/* News description — Inter / 400 / #545454 (--black-2), full body, NOT
+          truncated (mock shows multi-line wrap). Line-height uses `leading-relaxed`
+          (1.625) to MATCH the surrounding `.price-trend-analytic-description p`
+          rule (style.css: `leading-relaxed text-justify`) so this block's copy
+          reads identically to the pt_table_data block above and the description
+          below it. (Was `leading-8` = 32px from the original Figma spec.) */}
       {description ? (
-        <p className="font-body font-normal leading-8 text-black-2 text-justify">
+        <p className="font-body font-normal leading-relaxed text-black-2 text-justify">
           {description}
         </p>
       ) : null}
