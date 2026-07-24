@@ -1,0 +1,305 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LatestDevelopmentInline.tsx — 2026-07-24
+// ─────────────────────────────────────────────────────────────────────────────
+// NEW "Latest Development" block for /resource-center/[slug] (PT product).
+//
+// This REPLACES the old right-column card (LatestDevelopments.tsx →
+// LatestDevelopmentsView, a bordered white card that opened a MODAL). Per the
+// 2026-07-24 redesign:
+//   • Moves from the sticky right column INTO the left analytical-description
+//     column — it's injected at a `[LATEST_DEVELOPMENT_PRICE_TREND]` shortcode
+//     inside the API `AnalyticsDescription` HTML (see PriceCarousel.tsx split).
+//   • New UI (Figma handoff): NO card box / NO background — bare, inline in the
+//     description flow. Larger purple heading, black serif titles, full-body
+//     (non-truncated) grey descriptions.
+//   • NO popup/modal. "View More" expands the list INLINE below the first two
+//     items; "View Less" collapses back.
+//
+// Data flow / CWV contract:
+//   • The route SSR-fetches only the FIRST 2 items (limit 2 — kept small so the
+//     server render stays cheap → low TTFB) and threads them through context as
+//     `latestNews`. Those 2 render synchronously at first paint (SSR +
+//     hydration agree) → zero CLS, no fetch-on-mount.
+//   • "View More" fires ONE client fetch for the full list (high limit) via the
+//     live PT endpoint, shows a loader for the round-trip, then renders every
+//     item below the first two. The full list is CACHED in state so toggling
+//     View More / View Less never refetches.
+//   • This is NOT a lazy-mounted body section: expansion is USER-initiated (a
+//     click), not scroll/IntersectionObserver-driven — so it does not regress
+//     CLS the way an auto-mounting section would.
+//
+// Empty-state gate: when the SSR fetch returned [] (backend not live yet /
+// error / genuinely no news) the component renders NOTHING — no heading, no
+// shell, no reserved height (CLS-safe). So dropping the shortcode into HTML that
+// has no news data is a harmless no-op.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import React, { useState } from "react";
+import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
+import { fetchPostPriceTrendsLatestNews } from "@/lib/price-trends/api";
+
+// How many items show before the user clicks "View More". Matches the SSR
+// fetch limit in resource-center/[slug]/page.tsx (fetchServerLatestNewsFirstPage
+// limit 2) so the collapsed view === the server-rendered set (no client refetch
+// needed to show the default state).
+const INITIAL_COUNT = 2;
+
+// High page-size for the single "View More" call — pulls the full list in one
+// request (backend max is 100; see api.ts endpoint contract). One call, all
+// remaining (per 2026-07-24 decision).
+const FULL_LIMIT = 100;
+
+// Loose item shape — mirrors LatestDevelopmentItem in LatestDevelopmentsView.
+// Kept local so this component stays self-contained (the old card + View remain
+// untouched for the other RD pages).
+type NewsItem = {
+  id?: string | null;
+  heading?: string | null;
+  description?: string | null;
+  publish_date?: string | null;
+  source?: string | null;
+};
+
+// Date formatter — mirrors formatDevDate() in LatestDevelopmentsView so the
+// title's date prefix renders identically to the old right-side card ("take
+// reference from the right-side card" — 2026-07-24). API publish_date arrives
+// as "27 May 2026"; output "MAY 27, 2026". Defensive: returns the raw string
+// upper-cased on any unexpected shape, "" when absent. Pure, no Date alloc.
+const formatDevDate = (raw: string | null | undefined): string => {
+  if (!raw || typeof raw !== "string") return "";
+  const parts = raw.trim().split(/\s+/);
+  if (parts.length < 2) return raw.toUpperCase();
+  const day = parts[0];
+  const month = (parts[1] || "").slice(0, 3).toUpperCase();
+  if (!day || !month) return raw.toUpperCase();
+  const year = parts[2] || "";
+  return year ? `${month} ${day}, ${year}` : `${month} ${day}`;
+};
+
+// ISO form of the same date for the semantic <time datetime="…"> attribute —
+// mirrors toISODate() in LatestDevelopmentsView. Returns "" (→ attribute
+// omitted) on any shape it can't confidently normalise.
+const DEV_MONTHS: Record<string, string> = {
+  jan: "01",
+  feb: "02",
+  mar: "03",
+  apr: "04",
+  may: "05",
+  jun: "06",
+  jul: "07",
+  aug: "08",
+  sep: "09",
+  oct: "10",
+  nov: "11",
+  dec: "12",
+};
+const toISODate = (raw: string | null | undefined): string => {
+  if (!raw || typeof raw !== "string") return "";
+  const parts = raw.trim().split(/\s+/);
+  if (parts.length < 3) return "";
+  const dayRaw = parts[0];
+  const month = DEV_MONTHS[(parts[1] || "").slice(0, 3).toLowerCase()];
+  const year = parts[2];
+  if (!/^\d{1,2}$/.test(dayRaw) || !month || !/^\d{4}$/.test(year)) return "";
+  const day = dayRaw.padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+// Single news row. Extracted so both the SSR-first-two and the expanded-full
+// list map to the exact same markup. `article` + `time` keep the block
+// crawlable/semantic (same rationale as LatestDevelopmentsView).
+const NewsRow = ({ item }: { item: NewsItem }) => {
+  const dateLabel = formatDevDate(item.publish_date);
+  const isoDate = toISODate(item.publish_date);
+  const heading = (item.heading as string | undefined) ?? "";
+  const description = (item.description as string | undefined) ?? "";
+
+  // Skip an item with neither date nor heading rather than emit an empty row.
+  if (!dateLabel && !heading) return null;
+
+  return (
+    <article className="flex flex-col gap-1">
+      {/* News title — Figma: Lora 18px / 600 / -0.2px / #141414 (--black-1).
+          Date prefix + heading share this one bold style (unlike the old card,
+          where the date was a small badge and the heading was purple). */}
+      <h3 className="font-heading text-lg font-semibold leading-[23.8px] tracking-[-0.2px] text-black-1">
+        {dateLabel ? (
+          <time dateTime={isoDate || undefined}>{dateLabel}: </time>
+        ) : null}
+        {heading}
+      </h3>
+
+      {/* News description — Figma: Inter 18px / 400 / 32lh / #545454 (--black-2).
+          Full body, NOT truncated (mock shows multi-line wrap). */}
+      {description ? (
+        <p className="font-body text-lg font-normal leading-8 text-black-2">
+          {description}
+        </p>
+      ) : null}
+    </article>
+  );
+};
+
+const LatestDevelopmentInline = () => {
+  // Server-fetched first two items + identity, straight off context (set in
+  // PriceTrendDetailPageContainer). `latestNews` is the SSR limit-2 slice.
+  const { latestNews, id, productName } = usePriceTrendProduct();
+
+  // Full list fetched on first "View More" click; null until then (cache flag).
+  const [fullItems, setFullItems] = useState<NewsItem[] | null>(null);
+  // Expanded vs collapsed. Independent of `fullItems` so View Less can collapse
+  // WITHOUT dropping the cached full list (re-expand is instant, no refetch).
+  const [expanded, setExpanded] = useState(false);
+  // Loader shown while the single full-list fetch is in flight.
+  const [loading, setLoading] = useState(false);
+
+  const initialItems: NewsItem[] = Array.isArray(latestNews)
+    ? (latestNews as unknown as NewsItem[])
+    : [];
+
+  // Empty-state gate — no data → render nothing (no shell, no CLS). Also makes
+  // a stray shortcode on a news-less product a harmless no-op.
+  if (initialItems.length === 0) return null;
+
+  // Collapsed view = the SSR first two. Expanded view = the cached full list
+  // (which already includes those two, in order).
+  const visibleItems =
+    expanded && fullItems ? fullItems : initialItems.slice(0, INITIAL_COUNT);
+
+  // Only offer "View More" when there's plausibly more to show. Before the full
+  // fetch we can't know the true total, so we show the CTA whenever the SSR
+  // returned a full page (>= INITIAL_COUNT). After the fetch, hide it if the
+  // full list is no bigger than what's already visible collapsed.
+  const canExpand = fullItems
+    ? fullItems.length > INITIAL_COUNT
+    : initialItems.length >= INITIAL_COUNT;
+
+  const handleViewMore = async () => {
+    // Already cached → just expand (no refetch).
+    if (fullItems) {
+      setExpanded(true);
+      return;
+    }
+    setLoading(true);
+    try {
+      const resp = (await fetchPostPriceTrendsLatestNews(
+        id as number | string,
+        1,
+        FULL_LIMIT,
+      )) as { statusCode?: number; data?: unknown } | undefined;
+      // Only accept a confirmed 200 with an array payload (same defensive
+      // shape-check the rest of the codebase uses). Anything else → soft-fail:
+      // stay collapsed, leave the CTA so the user can retry.
+      if (resp && resp.statusCode === 200 && Array.isArray(resp.data)) {
+        setFullItems(resp.data as NewsItem[]);
+        setExpanded(true);
+      }
+    } catch {
+      // Swallow — the collapsed first two stay on screen, no crash.
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleViewLess = () => setExpanded(false);
+
+  return (
+    // No card box / no background per the new design — the block is inline in
+    // the analytical-description column flow. `not-prose`-style: this sits
+    // OUTSIDE the `.price-trend-analytic-description` CSS scope (see
+    // PriceCarousel split), so the scope's p/h2/ul rules don't fight these.
+    <section
+      className="my-6 flex flex-col gap-4"
+      aria-label={
+        productName ? `${productName} latest developments` : "Latest Development"
+      }
+    >
+      {/* Section heading — Figma: Lora 24px / 500 / 32lh / #5000B8 (--purple-2). */}
+      <h2 className="font-heading text-2xl font-medium leading-8 text-purple-2">
+        Latest Development
+      </h2>
+
+      <div className="flex flex-col gap-5">
+        {visibleItems.map((item, idx) => (
+          <NewsRow key={(item.id as string | undefined) ?? `ld-${idx}`} item={item} />
+        ))}
+      </div>
+
+      {/* View More / View Less — Figma: Inter 14px / 500 / #5000B8. No popup;
+          toggles the inline expansion. A loader shows during the one-shot
+          full-list fetch. */}
+      {canExpand ? (
+        <div>
+          {loading ? (
+            // Inline loader — small spinner + label, holds the CTA's row height
+            // so there's no jump when it resolves.
+            <span className="inline-flex items-center gap-2 font-body text-sm font-medium text-purple-2">
+              <svg
+                className="animate-spin"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeOpacity="0.25"
+                />
+                <path
+                  d="M21 12a9 9 0 0 0-9-9"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+              Loading…
+            </span>
+          ) : expanded ? (
+            <button
+              type="button"
+              onClick={handleViewLess}
+              className="inline-flex items-center gap-1 font-body text-sm font-medium text-purple-2 hover:underline"
+            >
+              View Less
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M18 15l-6-6-6 6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleViewMore}
+              className="inline-flex items-center gap-1 font-body text-sm font-medium text-purple-2 hover:underline"
+            >
+              View More
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M6 9l6 6 6-6"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          )}
+        </div>
+      ) : null}
+    </section>
+  );
+};
+
+export default LatestDevelopmentInline;
