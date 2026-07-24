@@ -30,9 +30,12 @@ import {
   asStaticWords,
 } from "@/lib/pcr/lang";
 import type { LanguageVersion } from "@/lib/localization/types";
-// "Latest Developments" card (owner_type="pcr-product", limit 4) SSR first page
-// — same fetch + threading as the EN layout.
-import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
+// "Latest Developments" card is EN-ONLY (2026-07-24) — removed from every
+// localized RD page so the news endpoint is never called on /{lang}/ routes.
+// OLD (preserved per repo rule "never delete old code"):
+//   // "Latest Developments" card (owner_type="pcr-product", limit 4) SSR first page
+//   // — same fetch + threading as the EN layout.
+//   import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
 import { LayoutPropsProvider } from "@/providers/LayoutPropsProvider";
 import { SeoMetaDeta } from "@/types";
 import { seoImage, seoImageObj } from "@/utils/helpers";
@@ -204,13 +207,18 @@ export default async function Layout({
     "request-sample",
   );
 
-  // SSR "Latest Developments" first page (owner_type="pcr-product"). Fail-soft
-  // to [] inside the helper.
-  const latestNews = await fetchServerLatestNewsFirstPage(
-    "pcr-product",
-    typedResp.id as string,
-    4,
-  );
+  // "Latest Developments" is EN-ONLY (2026-07-24). The localized RD pages no
+  // longer fetch the news endpoint at all — `latestNews` is a static [] so
+  // ProductOverview's `latestNews.length > 0` gate renders nothing (card gone).
+  // OLD (preserved per repo rule):
+  //   // SSR "Latest Developments" first page (owner_type="pcr-product"). Fail-soft
+  //   // to [] inside the helper.
+  //   const latestNews = await fetchServerLatestNewsFirstPage(
+  //     "pcr-product",
+  //     typedResp.id as string,
+  //     4,
+  //   );
+  const latestNews: never[] = [];
 
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";

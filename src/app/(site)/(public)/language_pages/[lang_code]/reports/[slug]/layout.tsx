@@ -28,11 +28,14 @@
 // ============================================================================
 import MCRReportsContainer from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
 import { fetchPostPricingDetails } from "@/lib/common/api";
-// "Latest Developments" card (ported from /reports/[slug] 2026-06-01): SSR
-// first-page (limit 4) news for the right-column card. owner_type="mrr-report",
-// owner_id=ReportId. Returns a []-gated array so the card self-hides on
-// error/non-200/no-data (or when the endpoint isn't live yet).
-import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
+// "Latest Developments" card is EN-ONLY (2026-07-24) — removed from every
+// localized RD page so the news endpoint is never called on /{lang}/ routes.
+// OLD (preserved per repo rule "never delete old code"):
+//   // "Latest Developments" card (ported from /reports/[slug] 2026-06-01): SSR
+//   // first-page (limit 4) news for the right-column card. owner_type="mrr-report",
+//   // owner_id=ReportId. Returns a []-gated array so the card self-hides on
+//   // error/non-200/no-data (or when the endpoint isn't live yet).
+//   import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
 import {
   fetchMCRReportCommonDetails,
   // fetchMCRReportSummary,
@@ -249,19 +252,30 @@ export default async function LocalizedMCRReportDetailLayout({
     report_faqs: reportFaqs,
   } = data;
 
-  // Pricing (lang-agnostic currency/tier matrix → no lang_code) + Latest-
-  // Developments first page, fetched in parallel — neither blocks the other.
-  // The news fetch is fully fail-soft (resolves to [] on any error/non-200) so
-  // it can never reject this Promise.all or break the page. Mirrors the EN
-  // /reports/[slug] layout. News is keyed by ReportId (lang-agnostic) → same
-  // items as EN until/unless the backend ships localized news.
-  const [pricingResponse, latestNews] = await Promise.all([
-    fetchPostPricingDetails({
-      price_type: "MRR",
-      ClusterId: cId || "",
-    }),
-    fetchServerLatestNewsFirstPage("mrr-report", id, 4),
-  ]);
+  // "Latest Developments" is EN-ONLY (2026-07-24). The localized RD pages no
+  // longer fetch the news endpoint — `latestNews` is a static [] so the shared
+  // container's `latestNews.length > 0` gate renders nothing (card gone).
+  // Pricing (lang-agnostic currency/tier matrix → no lang_code) keeps its own
+  // await now that the parallel news fetch is removed.
+  // OLD (preserved per repo rule):
+  //   // Pricing (lang-agnostic currency/tier matrix → no lang_code) + Latest-
+  //   // Developments first page, fetched in parallel — neither blocks the other.
+  //   // The news fetch is fully fail-soft (resolves to [] on any error/non-200) so
+  //   // it can never reject this Promise.all or break the page. Mirrors the EN
+  //   // /reports/[slug] layout. News is keyed by ReportId (lang-agnostic) → same
+  //   // items as EN until/unless the backend ships localized news.
+  //   const [pricingResponse, latestNews] = await Promise.all([
+  //     fetchPostPricingDetails({
+  //       price_type: "MRR",
+  //       ClusterId: cId || "",
+  //     }),
+  //     fetchServerLatestNewsFirstPage("mrr-report", id, 4),
+  //   ]);
+  const pricingResponse = await fetchPostPricingDetails({
+    price_type: "MRR",
+    ClusterId: cId || "",
+  });
+  const latestNews: never[] = [];
   const pricingData = Array.isArray(pricingResponse) ? pricingResponse : [];
 
   // Static-words narrowing (2026-05-26): API ships `static_words` as part of

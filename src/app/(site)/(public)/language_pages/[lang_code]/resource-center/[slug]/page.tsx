@@ -19,7 +19,10 @@ import {
 } from "@/lib/common/api";
 import {
   fetchPostServerPriceTrendsProductDetail,
-  fetchServerLatestNewsFirstPage,
+  // "Latest Developments" is EN-ONLY (2026-07-24) — removed from localized RD
+  // pages so the news endpoint is never called here. OLD import kept per repo
+  // rule "never delete old code":
+  //   fetchServerLatestNewsFirstPage,
 } from "@/lib/price-trends/api.sever";
 import {
   normalizeLangCode,
@@ -190,16 +193,20 @@ const LocalizedPriceTrendProduct = async ({
   const data = await detailPromise;
   if (!data) notFound();
 
-  const newsPromise = fetchServerLatestNewsFirstPage(
-    "price-trend-product",
-    data.ProductID,
-    4,
-  ).catch(() => []);
-
-  const [sideResults, newsRespRaw] = await Promise.all([
-    sidePromises,
-    newsPromise,
-  ]);
+  // "Latest Developments" is EN-ONLY (2026-07-24). The localized RD pages no
+  // longer fetch the news endpoint — see the static [] `latestNews` below.
+  // OLD (preserved per repo rule):
+  //   const newsPromise = fetchServerLatestNewsFirstPage(
+  //     "price-trend-product",
+  //     data.ProductID,
+  //     4,
+  //   ).catch(() => []);
+  //
+  //   const [sideResults, newsRespRaw] = await Promise.all([
+  //     sidePromises,
+  //     newsPromise,
+  //   ]);
+  const sideResults = await sidePromises;
 
   const testimonialResp =
     sideResults[0].status === "fulfilled" ? sideResults[0].value : null;
@@ -277,11 +284,15 @@ const LocalizedPriceTrendProduct = async ({
       ? counterValuesResp.data
       : {};
 
-  const latestNews: Array<Record<string, string | null>> = Array.isArray(
-    newsRespRaw,
-  )
-    ? (newsRespRaw as unknown as Array<Record<string, string | null>>)
-    : [];
+  // EN-ONLY card (2026-07-24): static empty list so PriceTrendDetailContainer's
+  // `latestNews.length > 0` gate renders nothing on localized routes.
+  // OLD (preserved per repo rule):
+  //   const latestNews: Array<Record<string, string | null>> = Array.isArray(
+  //     newsRespRaw,
+  //   )
+  //     ? (newsRespRaw as unknown as Array<Record<string, string | null>>)
+  //     : [];
+  const latestNews: Array<Record<string, string | null>> = [];
 
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
