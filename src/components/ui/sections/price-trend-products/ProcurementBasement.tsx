@@ -7,7 +7,9 @@ import Counter from "../../common/Counter";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 import Link from "next/link";
-import DashboardInclusion from "./DashboardInclusion";
+// CHANGED: DashboardInclusion usage is commented out below, so its import is disabled
+// to satisfy no-unused-vars (kept for future re-enable)
+// import DashboardInclusion from "./DashboardInclusion";
 
 // main===comp====
 const ProcurementBasement = () => {

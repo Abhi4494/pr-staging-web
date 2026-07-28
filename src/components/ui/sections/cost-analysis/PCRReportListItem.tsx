@@ -15,7 +15,9 @@ function PCRReport({ report }: Props) {
     url,
     date,
     tags,
-    country,
+    // CHANGED: country no longer used — the "based plant" details line that consumed
+    // country.name is commented out below (kept for future re-enable)
+    // country,
     price,
     strikePrice,
     discount,
