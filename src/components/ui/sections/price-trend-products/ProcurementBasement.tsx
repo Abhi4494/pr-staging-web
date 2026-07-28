@@ -58,7 +58,9 @@ const ProcurementBasement = () => {
           <div className="flex flex-col lg:flex-row backdrop-blur-sm items-center justify-center bg-gray-1 rounded-lg">
             <div className="w-full lg:w-1/2">
               <Image
-                src="/price-trend-products/mockup.webp"
+                // CHANGED: swapped the database mockup image from mockup.webp → dashboard2.webp
+                // src="/price-trend-products/mockup.webp"
+                src={"/price-trend-products/dashboard2.webp"}
                 alt="Laptop screen"
                 width={600}
                 height={400}
@@ -105,7 +107,8 @@ const ProcurementBasement = () => {
         </div>
       </section>
 
-      <DashboardInclusion />
+      {/* CHANGED: DashboardInclusion section hidden for now (commented out, kept for future re-enable) */}
+      {/* <DashboardInclusion /> */}
       <ReportsCounterPrice />
     </>
   );

@@ -56,7 +56,9 @@ function PCRReport({ report }: Props) {
               <div className="flex text-purple-1 lg:p-2 pl-0">
                 {/* <p>Details : Germany - based plant Q1 2025</p> */}
                 <p>
-                  Details : {country.name} - based plant{" "}
+                  {/* CHANGED: dropped the "Details : {country.name} - based plant" prefix — */}
+                  {/* now render only the quarter value (country/plant text no longer shown here) */}
+                  {/* Details : {country.name} - based plant{" "} */}
                   {report.quater as string}
                 </p>
               </div>
