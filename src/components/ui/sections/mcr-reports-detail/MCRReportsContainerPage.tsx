@@ -346,68 +346,38 @@ Props) {
             resourceCategory="Manufacturing Report"
           />
         )}
-        <Banner {...bannerData}>
-        {/*
-          Author Module (2026-04-25): replaced hardcoded
-          <WrittenByStrip name="Corey Morris" /> with the real authors array
-          via WrittenBySection. The wrapper:
-            - 1 author  → renders <WrittenByStrip image name /> (same UX as before)
-            - 2+ authors → renders the dark pill with no avatar and names
-                           joined "A, B and C" (per user spec 2026-04-25)
-            - 0 / null  → renders nothing (banner stays clean)
-          className positions the pill exactly where the hardcoded version sat.
-        */}
-        {/* OLD (preserved per memory rule "never delete old code"):
-        <WrittenByStrip className="max-[1481px]:pt-10" name="Corey Morris" />
-        */}
-        {/* `lastUpdated` (2026-05-18): API ModifiedDate, rendered as the
-            "Last Updated <date>" line stacked above the byline. The
-            `max-[1481px]:pt-10` positioning class now wraps the whole
-            date+byline block (see WrittenBySection column wrapper).
-
-            SPACING FIX (2026-05-26, user-reported):
-              The old class `max-[1481px]:pt-10` ONLY added top-padding
-              below 1481px — above that breakpoint, the date+byline block
-              sat flush against the breadcrumb (visible bug on the
-              Spanish-localized banner, but the issue exists on the EN
-              tree too). Added a baseline `pt-6` (24 px) that applies on
-              every viewport. The sub-1481px override (`pt-10` = 40 px)
-              still wins where it kicked in before — Tailwind's
-              max-width-conditional class is more specific so the order
-              of classes here doesn't matter. CWV: pure spacing, no
-              dimension change after first paint → CLS-neutral.
-            OLD (preserved per memory rule):
-              className="max-[1481px]:pt-10"
-        */}
-        <WrittenBySection
-          className="pt-6 max-[1481px]:pt-10"
-          authors={authors}
-          lastUpdated={lastUpdated}
-          // Localized "Last Updated" prefix (2026-06-02 — was missing; the
-          // WrittenBySection prop existed but the container never passed it).
-          // EN → undefined → "Last Updated".
-          lastUpdatedLabel={staticWords?.last_updated}
-          // Localized "Written By" (2026-06-02); EN → undefined → "Written By".
-          writtenByLabel={staticWords?.written_by}
-        />
-        {/* Mobile-only CTA twin — desktop instance is in
-            bannerData.rightSection (with the book image), which is
-            `hidden lg:flex`. `lg:hidden` here flips that, so exactly
-            one CTA renders per viewport. `max-w-sm` keeps it from
-            spanning the full banner width on tablet. */}
-        <BannerCta
-          className="lg:hidden w-full max-w-sm mt-4"
-          // EN omits requestSampleHref → falls back to the original un-prefixed
-          // URL (EN unchanged). Localized layout passes the lang-prefixed href.
-          href={requestSampleHref ?? `/reports/${slug}/request-sample`}
-          // Localized (2026-06-02): label + trust caption from static_words; EN
-          // passes nothing → BannerCta's English literals via the `||` fallback.
-          label={
-            staticWords?.explore_plant_setup_costs || "Explore Plant Setup Costs"
+        <Banner
+          {...bannerData}
+          // leftExtra: the author byline ("Last Updated <date>" + "Written By")
+          // rendered in the banner's LEFT column, directly under the breadcrumbs.
+          // Renders null when authors is empty. staticWords labels are undefined
+          // on the EN tree → WrittenBySection falls back to English.
+          leftExtra={
+            <WrittenBySection
+              className=""
+              authors={authors}
+              lastUpdated={lastUpdated}
+              lastUpdatedLabel={staticWords?.last_updated}
+              writtenByLabel={staticWords?.written_by}
+            />
           }
-          caption={staticWords?.trusted_by_clients || "Trusted by 200+ Clients"}
-          icon={<Factory size={18} strokeWidth={2.25} />}
-        />
+        >
+          {/* Mobile-only CTA twin (lg:hidden): the desktop instance lives in
+              bannerData.rightSection with the book image (hidden lg:flex), so
+              this keeps one CTA visible in the banner below 1024px. EN omits
+              requestSampleHref/staticWords → un-prefixed URL + English labels. */}
+          <BannerCta
+            className="lg:hidden w-full max-w-sm mt-4"
+            href={requestSampleHref ?? `/reports/${slug}/request-sample`}
+            label={
+              staticWords?.explore_plant_setup_costs ||
+              "Explore Plant Setup Costs"
+            }
+            caption={
+              staticWords?.trusted_by_clients || "Trusted by 200+ Clients"
+            }
+            icon={<Factory size={18} strokeWidth={2.25} />}
+          />
         </Banner>
         <AdditionalLinks />
         <NavLinks seclinks={tabsData} />
@@ -524,7 +494,11 @@ Props) {
                 </div>
                 */}
                 {authors && authors.length > 0 && (
-                    <AuthorsSection className="stn-pad-x" authors={authors} staticWords={staticWords}/>
+                  <AuthorsSection
+                    className="stn-pad-x"
+                    authors={authors}
+                    staticWords={staticWords}
+                  />
                 )}
 
                 {/*
@@ -573,7 +547,9 @@ Props) {
                     // Five list-item translations (2026-06-02): localized tree
                     // threads the API `static_words` values; EN passes undefined
                     // → NeedMoreHelpSection renders its English literals via `||`.
-                    plantLevelEconomicsLabel={staticWords?.plant_level_economics}
+                    plantLevelEconomicsLabel={
+                      staticWords?.plant_level_economics
+                    }
                     excelCostModelsLabel={staticWords?.excel_cost_models}
                     expertAnalystsLabel={
                       staticWords?.expert_procurement_resource_analysts

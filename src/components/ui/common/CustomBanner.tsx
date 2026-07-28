@@ -24,6 +24,8 @@ type CustomBannerProps = {
   rightColProps?: ColPropsType;
   breadcrumbsClassName?: string; // Class name for breadcrumbs
   children?: React.ReactNode; // Optional extra section content
+  leftExtra?: React.ReactNode;
+  rightExtra?: React.ReactNode;
 };
 
 function Banner({
@@ -44,6 +46,8 @@ function Banner({
   leftColProps,
   rightColProps,
   children,
+  leftExtra,
+  rightExtra
 }: CustomBannerProps) {
   const hasRight = Boolean(rightSection);
 
@@ -86,6 +90,7 @@ function Banner({
                 );
               })}
           </BreadCrumbs>
+          {leftExtra}
         </Col>
 
         {hasRight && (
@@ -96,6 +101,7 @@ function Banner({
             {...rightColProps}
           >
             {rightSection}
+            {rightExtra}
           </Col>
         )}
       </Row>

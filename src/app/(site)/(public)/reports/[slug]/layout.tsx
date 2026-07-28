@@ -272,7 +272,7 @@ export default async function MCRReportDetailLayout({
       sectionClassName: "pr-gradient-1 text-white mb-0",
       containerClassName: ``,
       rowClassName: "flex flex-col md:flex-row",
-      leftColClassName: "lg:w-2/3 my-auto",
+      leftColClassName: "lg:w-2/3",
       rightColClassName: "hidden lg:flex lg:w-1/4",
       rightSection: (
         // 2026-05-27 — wrapped the book image in a flex-col so the new
