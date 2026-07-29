@@ -95,7 +95,15 @@ export default function GlobalError({
   return (
     <html lang="en">
       <body style={{ fontFamily: "Inter, sans-serif", margin: 0 }}>
+        {/*
+          data-testid: stable crash marker for automation testing. Shares the
+          "app-error-boundary" id with the route-level (site)/error.tsx boundary
+          (assert count === 0 to detect ANY crash); data-error-boundary="global"
+          distinguishes a last-resort shell/layout crash from a route crash.
+        */}
         <div
+          data-testid="app-error-boundary"
+          data-error-boundary="global"
           style={{
             minHeight: "100vh",
             display: "flex",

@@ -47,7 +47,13 @@ export async function generateMetadata({ params }: Params) {
   const response = await fetchMCRReportCommonDetails(body);
 
   // const { price_trend_seo_data: seoData } = response.data;
-  const seoData = response.data;
+  // Crash-hardening (2026-07-29): `fetchMCRReportCommonDetails` returns `null`
+  // on any non-200 / network error (incl. the backend's 404 for an unknown
+  // slug), so `response.data` on a bad `/reports/<slug>/<tab>` URL threw an
+  // uncaught TypeError here → hard 500 in generateMetadata. Optional-chain it
+  // (mirrors the parent [slug]/layout metadata guard and the localized [tab]
+  // twin); the `if (!seoData) return;` below then absorbs the null cleanly.
+  const seoData = response?.data;
   if (!seoData) return;
 
   const baseUrl =

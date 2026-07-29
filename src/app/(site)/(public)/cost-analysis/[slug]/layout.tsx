@@ -17,7 +17,7 @@ import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
 import React from "react";
 import ReportOverview from "@/components/ui/sections/report-sample/ReportOverview";
 import { notFound } from "next/navigation";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { pageNotFound, seoImage, seoImageObj } from "@/utils/helpers";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generateCostAnalysisReportSchema } from "@/lib/seo-data/costAnalysisReportSchema";
@@ -100,9 +100,16 @@ export async function generateMetadata({ params }: UrlParams) {
     reportDetail: Record<string, unknown>;
   };
 
+  // Crash-hardening (2026-07-29): guard `!response` BEFORE destructuring.
+  // `fetchPostProductReportSummary` returns a truthy Error object on failure
+  // today (so this survives), but if its contract is ever normalized to null
+  // this destructure would throw a 500 — guard defensively. Returning the
+  // shared noindex pageNotFound object also aligns the bogus-slug title with
+  // the other RD routes instead of the parent "Cost Analysis" listing title.
+  if (!response) return pageNotFound;
   const { seoData } = response;
 
-  if (!seoData) return;
+  if (!seoData) return pageNotFound;
 
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
@@ -181,6 +188,10 @@ export default async function Layout({
     fetchPCReportAuthors(slug),
   ]);
 
+  // Crash-hardening (2026-07-29): guard `!response` before destructuring
+  // (see generateMetadata note above — defensive against a future null
+  // contract from fetchPostProductReportSummary).
+  if (!response) notFound();
   const { seoData, reportDetail } = response;
 
   if (!seoData || !reportDetail) {
@@ -299,8 +310,15 @@ export default async function Layout({
       Array.isArray(pricingDetails) && pricingDetails[0]?.ClusterPrice
         ? String(pricingDetails[0].ClusterPrice)
         : "",
+    // Crash-hardening (2026-07-29): optional-chain `.CategoryName`. This fires
+    // even on a SUCCESSFUL fetch — if the report's `category_data` node is
+    // missing/null, `.CategoryName` on undefined threw a 500 mid-render (the
+    // `!seoData || !reportDetail` gate doesn't help: reportDetail is a truthy
+    // object, only its `category` field is absent). The sibling `country` read
+    // above is already `?.`-guarded; this was the only nested read that wasn't.
+    // The schema builder omits the key when category is undefined.
     category: (reportDetail.category as Record<string, string>)
-      .CategoryName as string,
+      ?.CategoryName as string,
   });
 
   // FAQPage — same `report_faqs` data the visible <ProductFaqs/> renders; null

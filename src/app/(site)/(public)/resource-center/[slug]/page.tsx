@@ -341,15 +341,23 @@ const PriceTrendProducts = async ({
     modifiedDate,
   };
 
+  // Crash-hardening (2026-07-29): assert `Array.isArray(data)` before handing
+  // the value to the client carousel. A `{ statusCode: 200, data: {…} }`
+  // envelope (non-array) would otherwise reach `.map` in TestimonialCarousel →
+  // client error boundary. The truthiness check alone didn't guarantee an array.
   const testimonials: TestimonialApiData[] =
-    testimonialResp?.statusCode === 200 && testimonialResp?.data
+    testimonialResp?.statusCode === 200 && Array.isArray(testimonialResp?.data)
       ? testimonialResp.data
       : [];
 
+  // Crash-hardening (2026-07-29): `data?.length > 0` is satisfied by any value
+  // with a numeric `length` (e.g. a non-empty string), which would then hit
+  // `.map` in OurClientsPcr → client crash. Require an actual array.
   const clientLogos: ClientLogos[] =
     typeof clientResp !== "string" &&
     clientResp?.statusCode === 200 &&
-    clientResp?.data?.length > 0
+    Array.isArray(clientResp?.data) &&
+    clientResp.data.length > 0
       ? clientResp.data
       : [];
 
@@ -396,10 +404,15 @@ const PriceTrendProducts = async ({
   const regions: string[] = Array.isArray(
     (priceTrendProductDetail as Record<string, unknown>)?.country_region,
   )
-    ? (
+    ? // Crash-hardening (2026-07-29): `Array.isArray` guards the container but
+      // not its elements. A `country_region: [null]` payload made `r.key` throw
+      // a 500 mid-render — optional-chain the element and drop empties.
+      (
         (priceTrendProductDetail as Record<string, unknown>)
           .country_region as Record<string, string>[]
-      ).map((r) => r.key)
+      )
+        .map((r) => r?.key)
+        .filter((k): k is string => Boolean(k))
     : [];
 
   // const productSchema = generatePriceTrendProductSchema({
@@ -450,9 +463,13 @@ const PriceTrendProducts = async ({
     name: `${productName} Price Trend Data`,
     description: seoData?.MetaDescription || "",
     url: pageUrl,
-    keywords: seoData?.MetaKeywords
-      ? seoData.MetaKeywords.split(",").map((k: string) => k.trim())
-      : [],
+    // Crash-hardening (2026-07-29): only call `.split` when MetaKeywords is
+    // actually a string. A truthy non-string (number/array from a malformed
+    // payload) would make `.split` "not a function" → 500 building the schema.
+    keywords:
+      typeof seoData?.MetaKeywords === "string"
+        ? seoData.MetaKeywords.split(",").map((k: string) => k.trim())
+        : [],
     spatialCoverage: regions.length > 0 ? regions : undefined,
     // variableMeasured: `${productName} Price (USD/MT)`,
     variableMeasured: `${productName} Price`,

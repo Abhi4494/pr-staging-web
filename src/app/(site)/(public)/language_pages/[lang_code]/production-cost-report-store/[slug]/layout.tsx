@@ -235,8 +235,11 @@ export default async function Layout({
   const pricingDetails = typedResp.pricingDetails as
     | Record<string, unknown>[]
     | undefined;
+  // Crash-hardening (2026-07-29): gate on `pricingDetails[0]?.ClusterPrice`
+  // (not `.length > 0`) so a `price_section: [null]` payload can't 500 the
+  // render. Mirrors the EN production-cost-report-store twin.
   const firstPrice =
-    Array.isArray(pricingDetails) && pricingDetails.length > 0
+    Array.isArray(pricingDetails) && pricingDetails[0]?.ClusterPrice
       ? String(pricingDetails[0].ClusterPrice)
       : undefined;
 

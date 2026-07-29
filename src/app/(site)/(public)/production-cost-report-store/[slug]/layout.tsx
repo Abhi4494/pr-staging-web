@@ -228,8 +228,14 @@ export default async function Layout({
   const pricingDetails = typedResp.pricingDetails as
     | Record<string, unknown>[]
     | undefined;
+  // Crash-hardening (2026-07-29): gate on `pricingDetails[0]?.ClusterPrice`
+  // rather than `.length > 0`. `price_section` is forwarded verbatim by
+  // fetchPostProductsDetail with no per-element defense, so a payload like
+  // `price_section: [null]` passes the length check and `pricingDetails[0]
+  // .ClusterPrice` threw a 500. The optional-chained gate proves the element is
+  // a non-null object before the value read (matches the cost-analysis pattern).
   const firstPrice =
-    Array.isArray(pricingDetails) && pricingDetails.length > 0
+    Array.isArray(pricingDetails) && pricingDetails[0]?.ClusterPrice
       ? String(pricingDetails[0].ClusterPrice)
       : undefined;
 
