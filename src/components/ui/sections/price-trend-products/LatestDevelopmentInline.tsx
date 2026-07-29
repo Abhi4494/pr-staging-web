@@ -61,7 +61,7 @@ const INITIAL_COUNT = 2;
 // High page-size for the single "View More" call — pulls the full list in one
 // request (backend max is 100; see api.ts endpoint contract). One call, all
 // remaining (per 2026-07-24 decision).
-const FULL_LIMIT = 5;
+const FULL_LIMIT = 6;
 
 // Loose item shape — mirrors LatestDevelopmentItem in LatestDevelopmentsView.
 // Kept local so this component stays self-contained (the old card + View remain
