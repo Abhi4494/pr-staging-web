@@ -105,6 +105,9 @@ export async function generateMetadata({ params }: { params: LocalizedParams }) 
     reportDetail: Record<string, unknown>;
   };
 
+  // Crash-hardening (2026-07-29): guard `!response` before destructuring —
+  // defensive against fetchPostProductReportSummary ever returning null.
+  if (!response) notFound();
   const { seoData } = response;
 
   if (!seoData) {
@@ -193,6 +196,9 @@ export default async function Layout({
     fetchPCReportAuthors(slug),
   ]);
 
+  // Crash-hardening (2026-07-29): guard `!response` before destructuring
+  // (defensive against a future null contract from fetchPostProductReportSummary).
+  if (!response) notFound();
   const { seoData, reportDetail } = response;
 
   if (!seoData || !reportDetail) {
@@ -320,8 +326,11 @@ export default async function Layout({
       Array.isArray(pricingDetails) && pricingDetails[0]?.ClusterPrice
         ? String(pricingDetails[0].ClusterPrice)
         : "",
+    // Crash-hardening (2026-07-29): optional-chain `.CategoryName` — a report
+    // whose `category_data` is missing/null 500'd mid-render here. Mirrors the
+    // EN cost-analysis twin; `country` above is already `?.`-guarded.
     category: (reportDetail.category as Record<string, string>)
-      .CategoryName as string,
+      ?.CategoryName as string,
   });
 
   // FAQPage — same `report_faqs` data the visible <ProductFaqs/> renders; null

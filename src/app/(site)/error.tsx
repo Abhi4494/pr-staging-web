@@ -39,7 +39,16 @@ export default function GlobalError({
     // dropped to its natural flow position (mid-screen). Forcing full-viewport
     // height here gives the sticky strip something to clamp to. Mirrors the
     // websearch-route fix (commit 6706cec6).
-    <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-4 text-center">
+    // data-testid: stable crash marker for automation testing. Both this
+    // route-level boundary and global-error.tsx carry the shared
+    // "app-error-boundary" id (assert count === 0 to detect ANY crash), plus a
+    // boundary-specific id so tests can tell a route crash apart from a
+    // full-shell/layout crash.
+    <div
+      data-testid="app-error-boundary"
+      data-error-boundary="route"
+      className="min-h-screen flex flex-col items-center justify-center gap-4 px-4 text-center"
+    >
       <h2 className="text-2xl font-heading font-semibold text-black-1">
         Something went wrong
       </h2>

@@ -230,6 +230,10 @@ export default async function LocalizedMCRReportDetailLayout({
   if (!response) notFound();
   if (response.statusCode !== 200) notFound();
   const data = response.data;
+  // Crash-hardening (2026-07-29): guard the 200-envelope-with-null-inner-data
+  // case before the `const { ReportId, … } = data` destructure below, which
+  // would otherwise throw a 500. Mirrors the EN [slug]/layout twin.
+  if (!data) notFound();
 
 
 

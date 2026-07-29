@@ -829,7 +829,7 @@ export const pageNotFound = {
   title: "Page Not Found - Procurement Resource",
   description: "Page Not Found - Procurement Resource",
   alternates: {
-    canonical: "https://www.procurementresource.com/pagenotfound",
+    canonical: "https://www.procurementresource.com/error-404",
   },
   keywords: "Page Not Found",
   robots: {

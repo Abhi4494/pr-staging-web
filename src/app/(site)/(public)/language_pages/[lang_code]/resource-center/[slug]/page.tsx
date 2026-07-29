@@ -273,15 +273,20 @@ const LocalizedPriceTrendProduct = async ({
     modifiedDate,
   };
 
+  // Crash-hardening (2026-07-29): require an actual array before handing the
+  // value to the client carousel (mirrors the EN resource-center twin).
   const testimonials: TestimonialApiData[] =
-    testimonialResp?.statusCode === 200 && testimonialResp?.data
+    testimonialResp?.statusCode === 200 && Array.isArray(testimonialResp?.data)
       ? testimonialResp.data
       : [];
 
+  // Crash-hardening (2026-07-29): `data?.length > 0` passes for any value with
+  // a numeric length (e.g. a string) → client `.map` crash. Require an array.
   const clientLogos: ClientLogos[] =
     typeof clientResp !== "string" &&
     clientResp?.statusCode === 200 &&
-    clientResp?.data?.length > 0
+    Array.isArray(clientResp?.data) &&
+    clientResp.data.length > 0
       ? clientResp.data
       : [];
 
@@ -315,10 +320,14 @@ const LocalizedPriceTrendProduct = async ({
   const regions: string[] = Array.isArray(
     (priceTrendProductDetail as Record<string, unknown>)?.country_region,
   )
-    ? (
+    ? // Crash-hardening (2026-07-29): optional-chain the element and drop
+      // empties — a `country_region: [null]` element made `r.key` throw a 500.
+      (
         (priceTrendProductDetail as Record<string, unknown>)
           .country_region as Record<string, string>[]
-      ).map((r) => r.key)
+      )
+        .map((r) => r?.key)
+        .filter((k): k is string => Boolean(k))
     : [];
 
   // Author Module JSON-LD (2026-06-17): Person nodes + @id refs from the
@@ -354,9 +363,12 @@ const LocalizedPriceTrendProduct = async ({
     name: `${productName} Price Trend Data`,
     description: seoData?.MetaDescription || "",
     url: pageUrl,
-    keywords: seoData?.MetaKeywords
-      ? seoData.MetaKeywords.split(",").map((k: string) => k.trim())
-      : [],
+    // Crash-hardening (2026-07-29): only `.split` when MetaKeywords is a string
+    // (a non-string would be "not a function" → 500). Mirrors the EN twin.
+    keywords:
+      typeof seoData?.MetaKeywords === "string"
+        ? seoData.MetaKeywords.split(",").map((k: string) => k.trim())
+        : [],
     spatialCoverage: regions.length > 0 ? regions : undefined,
     variableMeasured: `${productName} Price`,
   });

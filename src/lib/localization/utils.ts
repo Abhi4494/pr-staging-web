@@ -35,6 +35,12 @@ export function buildHreflangAlternates<T extends string>(
 
   const alternates: Record<string, string> = {};
   for (const version of versions) {
+    // Crash-hardening (2026-07-29): a null/non-object element in the
+    // `language_versions[]` payload (partial/malformed backend data) would make
+    // `version.language_code` throw inside generateMetadata → hard 500 before
+    // the page can render its own notFound(). Skip any such element so hreflang
+    // generation degrades gracefully (that alternate is simply omitted).
+    if (!version || typeof version !== "object") continue;
     const upper = (version.language_code || "").toUpperCase();
     const isEn = upper === "EN";
     if (!isEn && !validLangCodesLower.has(upper.toLowerCase())) continue;

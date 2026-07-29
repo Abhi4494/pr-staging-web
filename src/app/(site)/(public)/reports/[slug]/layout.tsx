@@ -24,6 +24,12 @@ import {
   type Author,
 } from "@/lib/author/api";
 import { UrlParams } from "@/types";
+// pageNotFound (2026-07-29): shared noindex "Page Not Found" metadata object.
+// Returned from generateMetadata's fail paths so a bogus /reports/<slug> emits
+// a proper noindex title instead of falling through to the parent listing
+// title ("Manufacturing Reports | …") — matches production-cost-report-store
+// and resource-center, which already do this.
+import { pageNotFound } from "@/utils/helpers";
 
 // import { generatePageMetaData } from "@/utils/api.helpers";
 import Image from "next/image";
@@ -116,12 +122,15 @@ export async function generateMetadata({ params }: UrlParams) {
   // produce a clean 404. This is the ONLY RD detail route with the gap — the
   // others' fetchers return an object/guarded value (never raw null), so they
   // 200 on bad slugs rather than crash.
-  if (!response) return;
+  // (2026-07-29) Return the shared noindex pageNotFound object instead of bare
+  // `return;` so the 404-bound page gets a "Page Not Found" title rather than
+  // the parent "Manufacturing Reports" listing title.
+  if (!response) return pageNotFound;
 
   // const { price_trend_seo_data: seoData } = response.data;
   const seoData = response.data;
 
-  if (!seoData) return;
+  if (!seoData) return pageNotFound;
 
   // Hreflang alternates from `language_versions[]` (2026-05-26). Empty/missing
   // → undefined → spread is a no-op → field omitted entirely (per "skip when
@@ -201,6 +210,14 @@ export default async function MCRReportDetailLayout({
   if (!response) notFound();
   if (response.statusCode !== 200) notFound();
   const data = response.data;
+  // Crash-hardening (2026-07-29): the envelope can be `{ statusCode: 200,
+  // data: null }` (200 HTTP but empty inner payload) — the statusCode gate
+  // above does NOT cover that, and the destructure below (`const { ReportId,
+  // … } = data`) would throw "Cannot destructure property of null" → hard 500.
+  // Both generateMetadata functions already guard this same value with
+  // `if (!seoData) return;`; mirror it here so the empty-data case is a clean
+  // 404 instead of a server crash.
+  if (!data) notFound();
 
   // Narrow the authors envelope to a typed array. The handler guarantees
   // `data` is `Author[]` when statusCode === 200 + non-empty, otherwise

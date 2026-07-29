@@ -200,6 +200,12 @@ export function buildHreflangAlternates(
 
   const alternates: Record<string, string> = {};
   for (const v of versions) {
+    // Crash-hardening (2026-07-29): a null/non-object element in `versions`
+    // (partial/malformed backend `language_versions[]`) would make
+    // `v.language_code` throw inside generateMetadata → hard 500. Skip it so the
+    // MCR reports hreflang set degrades gracefully. (Sibling guard lives in
+    // localization/utils.ts for the PCR / price-trends builders.)
+    if (!v || typeof v !== 'object') continue;
     // Backend ships codes uppercase, but be defensive.
     const upper = (v.language_code || '').toUpperCase();
     const isEn = upper === 'EN';

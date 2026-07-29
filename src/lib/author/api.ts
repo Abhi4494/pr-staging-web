@@ -125,6 +125,17 @@ export function hasPublicProfile(author: Author): boolean {
   //     maybeAuthor.linkedin_url.trim().length > 0
   //   );
   // }
+  // Crash-hardening (2026-07-29): a null/undefined (or non-object) element in
+  // the authors array — the backend can send `data: [null]` or a partially
+  // malformed record — would make `author.author_slug` throw ("Cannot read
+  // properties of null") because the `?.` sits on `author_slug`, NOT on
+  // `author`. Every RD page (reports / cost-analysis / production-cost-report-
+  // store / resource-center, EN + localized) filters authors through this
+  // predicate inside the async SERVER render, so an unguarded throw here is a
+  // hard 500 on the whole page. Treat any non-object element as "no public
+  // profile" (filtered out). This does NOT resurrect the rolled-back `unknown`
+  // type-guard above; the happy path (real author objects) is byte-identical.
+  if (!author || typeof author !== "object") return false;
   return !!author.author_slug?.trim() && !!author.linkedin_url?.trim();
 }
 
