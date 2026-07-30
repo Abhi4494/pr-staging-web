@@ -32,7 +32,18 @@ import {
 } from "@/lib/author/api";
 import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 
-export const revalidate = 300;
+// REVALIDATE BUMP 300s → 86400s / full day (2026-07-30). Same rationale as the
+// blog route: news articles are editorial (not time-sensitive), so a 5-min
+// window bought little freshness while leaving long-tail slugs cold (full axios
+// TTFB ~1.5s on the cache miss) on many visits and dragging the CrUX LCP p75. A
+// full-day window keeps article HTML warm at the edge → lower TTFB on far more
+// visits. Manual /admin/revalidate path bust covers admin-save staleness until
+// on-demand purge is wired (project_rd_ondemand_revalidation_deferred). Per-CWV:
+// LCP via the TTFB half only — the hero-image `priority`/`sizes` fix in
+// NewsArticleDetailContainer is the render-delay half. Reversible — restore 300.
+// OLD (preserved per repo rule "never delete old code"):
+//   export const revalidate = 300;
+export const revalidate = 86400;
 
 // ISR ELIGIBILITY (2026-06-22). `revalidate` ALONE is INERT on a dynamic
 // `[slug]` segment — verified on a clean local prod build + `next start` that

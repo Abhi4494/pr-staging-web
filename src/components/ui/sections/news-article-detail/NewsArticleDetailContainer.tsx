@@ -68,6 +68,25 @@ function NewsArticleDetailContainer(props: Props) {
                       width={500}
                       height={500}
                       alt="Blog Detail Image"
+                      // MOBILE LCP FIX (2026-07-30) — news hero. TWO defects vs the
+                      // blog hero: (1) it had NO `priority`, so next/image defaulted
+                      // to loading="lazy" and the LCP image was NEVER preloaded
+                      // (discovered late = slow LCP — the biggest reason news is the
+                      // worst cluster at 3.4s); (2) no `sizes`, so a density-srcset
+                      // over-fetch. `priority` fires the preload — the main LCP win
+                      // here (lazy → eager). `sizes` flips next/image to a WIDTH-based
+                      // srcset; this hero sits in the same `lg:col-span-8` of a 12-col
+                      // grid as blog → 100vw on mobile, ~66vw at lg+. NOTE: still
+                      // wrapped in the client `ImageComp` inside a "use client"
+                      // container, so per the blog LCP-Fix-3 finding the <img> may not
+                      // receive the fetchpriority/loading=eager ATTRIBUTES even though
+                      // the preload link DOES fire; server-rendering the hero
+                      // (Lever-B style, as PriceTrendBanner did for resource-center)
+                      // is the deeper follow-up. Per-CWV: mobile LCP win (preloaded +
+                      // right-sized); CLS neutral (same width/height/aspect).
+                      priority
+                      fetchPriority="high"
+                      sizes="(min-width: 1024px) 66vw, 100vw"
                       className="w-full h-auto object-cover rounded"
                       defaultClassName="w-full h-full max-h-[300px]"
                       defaultImageClassName="w-full h-full object-cover"

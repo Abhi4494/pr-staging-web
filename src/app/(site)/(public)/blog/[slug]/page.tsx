@@ -96,7 +96,21 @@ import AuthorsSection from "@/components/ui/common/AuthorsSection";
 // OPTIMIZATION 1: ISR Caching
 // Cache blog pages for 5 minutes (300 seconds)
 // ========================================
-export const revalidate = 300;
+// REVALIDATE BUMP 300s → 86400s / full day (2026-07-30). Blog content is
+// editorial (not time-sensitive like the resource-center price data), so a
+// 5-min window bought almost no freshness while (a) forcing frequent background
+// regenerations and (b) leaving long-tail slugs — hit less than once per window
+// — to serve a COLD cache render (full axios TTFB ~1.5s) on many visits, which
+// drags the CrUX LCP p75 up. A full-day window keeps long-tail blog HTML warm
+// at the edge → near-zero TTFB on far more visits. Staleness tradeoff is
+// covered by the manual /admin/revalidate path tool (bust a specific slug on
+// admin-save) until on-demand purge is wired
+// (project_rd_ondemand_revalidation_deferred). Per-CWV: helps LCP only via the
+// TTFB half — it does NOT fix the image-bound render-delay half (that's the
+// `sizes` fix on the hero above). Fully reversible — restore `300` below.
+// OLD (preserved per repo rule "never delete old code"):
+//   export const revalidate = 300;
+export const revalidate = 86400;
 
 // ISR ELIGIBILITY (2026-06-22). `revalidate` ALONE is INERT on a dynamic
 // `[slug]` segment — verified on a clean local prod build + `next start` that
@@ -397,6 +411,21 @@ function HeroBannerImage({ src, alt }: HeroBannerImageProps) {
       // Visual classNames preserved verbatim from the previous
       // `<ImageComp>` call so the rendered look is byte-identical.
       className="w-full h-auto object-cover rounded"
+      // MOBILE LCP OVER-FETCH FIX (2026-07-30): WITHOUT `sizes`, next/image
+      // treats this fixed-`width={800}` image as DENSITY-based and emits a
+      // srcset of `w=828 1x, w=1920 2x`. A DPR-2/3 phone then picks the 2x
+      // (~1920px) candidate to fill a ~360px mobile slot — a ~25x pixel
+      // over-fetch that `priority` faithfully *preloads*, which is exactly why
+      // the hero (the mobile LCP element since the 2026-07-06 banner fix) was
+      // not painting instantly on a phone. Adding `sizes` flips next/image to a
+      // WIDTH-based srcset across next.config `deviceSizes`, so the browser AND
+      // the preload pick the smallest candidate that fits the real layout:
+      // below `lg` the hero is `col-span-full` (100vw); at `lg+` it's
+      // `lg:col-span-8` of a 12-col grid (~66vw). DPR-2 phone drops ~1920px →
+      // ~750px (~1/4 the bytes); DPR-3 → ~1080px. Per-CWV: large mobile LCP
+      // win; FCP/CLS neutral (same width/height/aspect → no DOM/layout change);
+      // TTFB/INP untouched. Fully reversible — delete this one prop line.
+      sizes="(min-width: 1024px) 66vw, 100vw"
       // priority={true} drives both the `<link rel="preload">` (which
       // was already firing on the old wrapper — verified in the SSR HTML
       // on 2026-05-11) AND the `fetchpriority="high"` + `loading="eager"`
