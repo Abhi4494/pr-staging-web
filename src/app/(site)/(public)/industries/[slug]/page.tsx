@@ -14,7 +14,17 @@ import { cache } from "react";
 // cached pageData → fetchCategoryDetails) with a notFound() guard — no headers()/
 // cookies()/getRootUrl() in any render path — so the cacheable render carries
 // no DYNAMIC_SERVER_USAGE risk. Reversible — delete the two exports below.
-export const revalidate = 300;
+// REVALIDATE BUMP 300s → 86400s / full day (2026-07-30). Industries/[slug] is a
+// needs-improvement CrUX cluster (mobile LCP ~2.6s, right at the threshold) with
+// only ~25 URLs → low per-URL traffic means the 5-min window left most slugs
+// cold on many visits (full axios re-render TTFB), dragging the p75. A full-day
+// window keeps them warm at the edge → lower TTFB. Category content isn't
+// time-sensitive; admin-save staleness is covered by the manual
+// /admin/revalidate path bust until on-demand purge lands
+// (project_rd_ondemand_revalidation_deferred). Reversible.
+// OLD (preserved per repo rule "never delete old code"):
+//   export const revalidate = 300;
+export const revalidate = 86400;
 
 // ISR ELIGIBILITY: `revalidate` alone is INERT on a dynamic `[slug]` segment; a
 // parametric route only becomes ISR-eligible when it ALSO exports

@@ -62,7 +62,18 @@ import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 // `revalidate = 300` makes Next render each slug once, cache the output for
 // 5 min, and serve hits from cache with near-zero TTFB. Matches the homepage
 // (revalidate = 300). Reversible — delete this line to return to dynamic SSR.
-export const revalidate = 300;
+// REVALIDATE BUMP 300s → 86400s / full day (2026-07-30). PCR-product is a
+// needs-improvement CrUX cluster (mobile LCP ~3.2s) whose field LCP is
+// dominated by TTFB + render-blocking CSS (memory: no LCP win from the
+// server/client split — it's infra/CSS-bound). TTFB is precisely what cache
+// warmth moves: a 5-min window left these lower-traffic slugs cold on many
+// visits (full axios re-render ~1.5s TTFB), dragging the p75. A full-day window
+// keeps them warm at the edge. Report content isn't time-sensitive; admin-save
+// staleness is covered by the manual /admin/revalidate path bust until
+// on-demand purge lands (project_rd_ondemand_revalidation_deferred). Reversible.
+// OLD (preserved per repo rule "never delete old code"):
+//   export const revalidate = 300;
+export const revalidate = 86400;
 
 // ISR ELIGIBILITY (2026-06-22 — the half of the fix the first pass missed).
 // `revalidate` ALONE is inert on a dynamic `[slug]` segment: verified on a clean

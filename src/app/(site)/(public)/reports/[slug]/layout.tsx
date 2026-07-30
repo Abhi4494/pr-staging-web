@@ -82,7 +82,17 @@ import {
 // makes Next render each slug once, cache the output for 5 min, and serve hits
 // from cache with near-zero TTFB. Matches the homepage (revalidate = 300).
 // Reversible — delete this line to return to dynamic SSR.
-export const revalidate = 300;
+// REVALIDATE BUMP 300s → 86400s / full day (2026-07-30). MCR is a
+// needs-improvement CrUX cluster (mobile LCP ~2.8s) that is TTFB + render-
+// blocking-CSS bound — exactly what cache warmth improves. A 5-min window left
+// lower-traffic report slugs cold on many visits (full axios re-render ~1.5s
+// TTFB), dragging the p75; a full-day window keeps them warm at the edge.
+// Report content isn't time-sensitive; admin-save staleness is covered by the
+// manual /admin/revalidate path bust until on-demand purge lands
+// (project_rd_ondemand_revalidation_deferred). Reversible.
+// OLD (preserved per repo rule "never delete old code"):
+//   export const revalidate = 300;
+export const revalidate = 86400;
 
 // ISR ELIGIBILITY (2026-06-22 — the half of the fix the first pass missed).
 // `revalidate` ALONE is inert on a dynamic `[slug]` segment: verified on a clean
