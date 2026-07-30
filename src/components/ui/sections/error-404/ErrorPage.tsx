@@ -5,7 +5,20 @@ import Link from "next/link";
 
 const Error404 = () => {
   return (
-    <section className="stn-pad-x bg-gray-1 min-h-screen flex items-center justify-center py-10">
+    // data-testid: shares the "app-error-boundary" crash marker with the two
+    // error boundaries ((site)/error.tsx + global-error.tsx) so a single
+    // selector can catch ANY non-happy state. IMPORTANT: a 404 is an EXPECTED
+    // state, not a crash — data-error-boundary="not-found" lets automation
+    // exclude legitimate 404s from true crash assertions, e.g.
+    //   [data-testid="app-error-boundary"]:not([data-error-boundary="not-found"])
+    // This component is rendered by BOTH not-found routes
+    // (src/app/not-found.tsx + src/app/(site)/not-found.tsx), so this one
+    // attribute covers both.
+    <section
+      data-testid="app-error-boundary"
+      data-error-boundary="not-found"
+      className="stn-pad-x bg-gray-1 min-h-screen flex items-center justify-center py-10"
+    >
       <div className="max-w-2xl mx-auto text-center">
         {/* Content Card */}
         <div className="bg-white border border-gray-4 p-8 shadow-xl rounded-2xl">
