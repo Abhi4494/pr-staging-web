@@ -656,12 +656,12 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
             </div>
           </section>
           <div className="border-t border-b border-gray-iv flex flex-row justify-between items-center gap-4 py-6">
-            <div className="bg-purple-1 text-white rounded-[40px] p-[10px_24px] opacity-50 cursor-not-allowed">
+            {/* <div className="bg-purple-1 text-white rounded-[40px] p-[10px_24px] opacity-50 cursor-not-allowed">
               other
             </div>
             <div className="flex flex-row gap-3">
               <SocialIcons size={32} />
-            </div>
+            </div> */}
           </div>
           {/* <LeaveAComment /> */}
           {/* <Comments comment={COMMENTS} /> */}
