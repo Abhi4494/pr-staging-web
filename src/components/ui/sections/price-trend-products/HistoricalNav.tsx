@@ -268,14 +268,14 @@ const HistoricalNav = () => {
           }
         />
 
-        {authors && authors.length > 0 && (
+        {/* {authors && authors.length > 0 && (
           <AuthorsSection
             className="stn-pad-x bg-white my-[25px]"
             authors={authors}
             showVerifiedBadge
             staticWords={staticWords ?? undefined}
           />
-        )}
+        )} */}
 
         <div ref={sectionRefs[3]}>
           <div className="relative w-full">
@@ -318,6 +318,15 @@ const HistoricalNav = () => {
             </Link>
           </div>
         </div>
+
+        {authors && authors.length > 0 && (
+          <AuthorsSection
+            className="stn-pad-x bg-white md:mb-[25px] pt-4 md:pt-0"
+            authors={authors}
+            showVerifiedBadge
+            staticWords={staticWords ?? undefined}
+          />
+        )}
 
         <div ref={sectionRefs[4]}>
           <div
