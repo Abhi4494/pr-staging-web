@@ -10,7 +10,8 @@ export default function Footer() {
     <footer className="mt-auto w-full bg-black flex items-center justify-between px-[52px] py-[18px] tab-sm:px-[20px] tab-sm:py-[16px] tab-sm:flex-col tab-sm:gap-[10px]">
       <Link href="/">
         <Image
-          src="/pr_claight_logo.webp"
+          // src="/pr_claight_logo.webp"
+          src="/pr_claight_logo_v2.webp"
           width={160}
           height={28}
           alt="Procurement Resource Logo"
