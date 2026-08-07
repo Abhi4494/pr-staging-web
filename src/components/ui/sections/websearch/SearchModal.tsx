@@ -8,8 +8,9 @@ import {
   CostReportItem,
   IndustryReportItem,
   NewsArticleItem,
+  PCRMergedSearchItem,
   PriceTrendItem,
-  ReportItem,
+  // ReportItem, // only used by the commented-out flat-`Reports` mapping kept for revert
   WebSearch,
 } from "@/interfaces";
 import { useDebounce } from "@/hooks/useDebounce";
@@ -236,6 +237,11 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
         const results: ApiData = response.data;
         const {
           cost_report: costReport = [],
+          // `Reports` (flat PCR-report list) is no longer rendered — the
+          // Production Cost Reports section now derives its rows from the
+          // nesting inside `cost_report` (websearch API update 2026-08). The
+          // destructure is kept (API still sends the key) for an easy revert.
+          // eslint-disable-next-line @typescript-eslint/no-unused-vars
           Reports: reports = [],
           PriceTrends: priceTrend = [],
           IndustryReports: indReports = [],
@@ -258,11 +264,65 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             id: 2,
             // title: "PCR Reports",
             title: "Production Cost Reports",
-            data: (reports ?? []).map((data: ReportItem) => ({
-              ...data,
-              id: data.PCReportID,
-              name: data.Name,
-            })),
+            // websearch API update (2026-08): `cost_report` products now embed
+            // their related PCR reports in `pcr_report_list` (same nesting the
+            // /products/industrial-products-covered route consumes). This
+            // section now renders from that nesting instead of the flat
+            // `Reports` key (which the API still returns for back-compat):
+            //   - product WITH nested reports  → render each report, linking
+            //     to /cost-analysis/<report-url> (same as before)
+            //   - product WITHOUT any report   → render the product itself as
+            //     `Name + HeadingForProductionCost`, linking to
+            //     /production-cost-report-store/<product-url>
+            // Because the two row kinds link under different prefixes, every
+            // row is stamped with its own `prefix`, which overrides the
+            // section-level `prefix` in the <Link> below.
+            // Old behaviour (flat `Reports` key) kept for an easy revert:
+            // data: (reports ?? []).map((data: ReportItem) => ({
+            //   ...data,
+            //   id: data.PCReportID,
+            //   name: data.Name,
+            // })),
+            // Runtime guards (types describe the contract, not what the API
+            // can actually send): Array.isArray re-checks `cost_report` isn't
+            // a malformed non-array, and .filter(Boolean) drops null/undefined
+            // entries inside it so `product.pcr_report_list` below can never
+            // throw on a null row.
+            data: (Array.isArray(costReport) ? costReport : [])
+              .filter(Boolean)
+              .flatMap((product: CostReportItem): PCRMergedSearchItem[] => {
+                // `pcr_report_list` can be null OR an empty array when the
+                // product has no published PCR report — treat both (and any
+                // malformed non-array value) the same via Array.isArray.
+                const nestedReports = Array.isArray(product.pcr_report_list)
+                  ? product.pcr_report_list
+                  : [];
+                if (nestedReports.length > 0) {
+                  return nestedReports.filter(Boolean).map((report) => ({
+                    ...report,
+                    id: report.PCReportID,
+                    name: report.Name,
+                    prefix: "cost-analysis",
+                  }));
+                }
+                return [
+                  {
+                    ...product,
+                    id: product.ProductID,
+                    // Product row label = `Name + Heading` (space-joined),
+                    // falling back to `Name` alone when the heading is
+                    // missing/empty so there is no dangling separator —
+                    // mirrors the Price Trends `Name + Heading` pattern.
+                    // Both sides checked so a missing `Name` can never
+                    // stringify into a literal "undefined ..." label.
+                    name:
+                      product.Name && product.HeadingForProductionCost
+                        ? `${product.Name} ${product.HeadingForProductionCost}`
+                        : product.Name,
+                    prefix: "production-cost-report-store",
+                  },
+                ];
+              }),
             prefix: "cost-analysis",
           },
           {
@@ -358,7 +418,18 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
   );
 
   return (
-    <section className="absolute h-full top-0 left-0 w-full z-9999 bg-white flex stn-pad-x">
+    // Old positioning (kept for revert): absolute overlay — dated from when this
+    // modal sat on top of chrome-ful pages and had to cover the header/footer.
+    // /websearch's route group (site)/(websearch) renders NO header/footer, so
+    // the overlay covered nothing while taking the results out of normal flow:
+    // <body>'s in-flow height ended ~1 viewport down, which broke the site-wide
+    // `sticky bottom-0` cookie strip (it clamps inside body's in-flow box and
+    // was left stranded mid-page once results overflowed past it).
+    // <section className="absolute h-full top-0 left-0 w-full z-9999 bg-white flex stn-pad-x">
+    // New: normal-flow full-width section; min-h-screen preserves the
+    // full-viewport white surface, and in-flow results now give <body> its real
+    // height so the sticky cookie strip pins to the viewport bottom correctly.
+    <section className="relative min-h-screen w-full z-9999 bg-white flex stn-pad-x">
       <div className="w-full mt-10">
         <button
           className="absolute top-4 right-5 text-gray-400 hover:text-gray-800 text-6xl font-medium scale-120"
@@ -474,7 +545,14 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
                               key={item.id}
                               className={`text-purple-1 text-sm hover:text-purple-2 cursor-pointer ${result.prefix==="reports"?"line-clamp-2":""}`}
                             >
-                              <Link href={`/${result.prefix}/${item.Url}`}>
+                              {/* Per-item `prefix` (set by the merged
+                                  Production Cost Reports section) wins over
+                                  the section-level prefix; every other
+                                  section leaves it undefined so behaviour is
+                                  unchanged there. */}
+                              <Link
+                                href={`/${item.prefix ?? result.prefix}/${item.Url}`}
+                              >
                                 {highlightMatch(item.name, searchTerm)}
                               </Link>
                             </li>

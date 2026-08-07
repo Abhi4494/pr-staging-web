@@ -25,6 +25,26 @@ export interface CostReportItem {
   // which we concatenate onto `Name` for display. Optional because `cost_report`
   // items (which reuse this shape) do not carry it.
   Heading?: string;
+  // websearch API update (2026-08): each `cost_report` product now also embeds
+  // its related PCR reports in `pcr_report_list` (null/empty when the product
+  // has no published report) plus a `HeadingForProductionCost` display suffix
+  // (e.g. "Production Cost Reports") concatenated onto `Name` for report-less
+  // products. Optional because PriceTrends items (which reuse this shape) do
+  // not carry them.
+  HeadingForProductionCost?: string;
+  pcr_report_list?: CostReportNestedReport[] | null;
+}
+
+// Shape of a single PCR report nested inside a `cost_report` product's
+// `pcr_report_list` (websearch API update 2026-08). Mirrors `ReportItem`
+// minus the flat-list `id`/`name`/`PCReportID`-top-level conveniences.
+export interface CostReportNestedReport {
+  PCReportID: string;
+  Name: string;
+  ShortName: string;
+  Url: string;
+  clusterId?: string | null;
+  Quater?: string | null;
 }
 
 export type PriceTrendItem = CostReportItem;
@@ -62,7 +82,21 @@ export interface NewsArticleItem {
 export type WebSearchResult<T> = {
   id: number;
   title: string;
-  data: T[]; // array of specific item type
+  // Each item may optionally carry its own `prefix` overriding the
+  // section-level `prefix` below — needed by the merged "Production Cost
+  // Reports" section (websearch API update 2026-08) where report rows link to
+  // /cost-analysis but report-less product rows link to
+  // /production-cost-report-store.
+  data: (T & { prefix?: string })[]; // array of specific item type
+  prefix: string;
+};
+
+// Flattened row for the merged "Production Cost Reports" section: either a
+// nested PCR report or a report-less product, normalised to id/name/Url and
+// stamped with its own link `prefix` (websearch API update 2026-08).
+export type PCRMergedSearchItem = (CostReportItem | CostReportNestedReport) & {
+  id: string;
+  name: string;
   prefix: string;
 };
 
@@ -71,6 +105,7 @@ export type WebSearch = {
   result: Array<
     | WebSearchResult<CostReportItem>
     | WebSearchResult<ReportItem>
+    | WebSearchResult<PCRMergedSearchItem>
     | WebSearchResult<PriceTrendItem>
     | WebSearchResult<IndustryReportItem>
     | WebSearchResult<NewsArticleItem>

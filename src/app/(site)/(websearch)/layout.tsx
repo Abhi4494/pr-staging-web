@@ -8,13 +8,13 @@
 export default function WebsearchLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  // min-h-screen: SearchModal renders position:absolute (out of flow), so this
-  //   <main> would otherwise collapse to 0 height, leaving the body shorter than
-  //   the viewport. The site-wide cookie strip is `sticky bottom-0` and needs
-  //   scrollable overflow below it to clamp to the viewport bottom — with no
-  //   overflow it renders at the top. Forcing full viewport height gives the
-  //   body the overflow it needs so the strip pins to the bottom here too.
-  // relative: anchors SearchModal's `absolute` to this <main> rather than the
-  //   viewport, so future in-flow search UI stays predictable.
+  // min-h-screen: guarantees at least a full-viewport surface even before any
+  //   results render. (Historically this was a band-aid for SearchModal being
+  //   position:absolute/out-of-flow, which collapsed this <main> to 0 height
+  //   and broke the site-wide `sticky bottom-0` cookie strip. SearchModal is
+  //   in normal flow since 2026-08-07 — its results now size <body> for real —
+  //   but min-h-screen stays as a harmless floor for short/empty states.)
+  // relative: positioning context for any absolutely-anchored search UI (e.g.
+  //   SearchModal's close button), so future overlays stay predictable.
   return <main className="relative min-h-screen">{children}</main>;
 }
