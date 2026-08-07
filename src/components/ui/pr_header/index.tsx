@@ -258,7 +258,8 @@ function PR_Header(props: Props) {
                     />
                 */}
                 <Image
-                  src="/pr_claight_logo.webp"
+                  // src="/pr_claight_logo.webp"
+                  src="/pr_claight_logo_v2.webp"
                   // width/height match the natural asset — the SSR-reserved
                   // box equals the final rendered box, so the browser does
                   // not have to reflow when the image finishes loading.

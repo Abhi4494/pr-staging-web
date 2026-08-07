@@ -74,7 +74,7 @@ function OurFeatures() {
             src={"/sourcing-compass/our-feature.webp"}
             alt="Sourcing compass dashboard"
             width={1100}
-            customClassName="translate-y-10 px-14"
+            customClassName="pt-5 lg:pt-10 pb-10 px-4 lg:px-14"
           />
         </div>
       </section>

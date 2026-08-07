@@ -20,7 +20,7 @@ export default function Header() {
       {/* Logo */}
       <Link href="/" className="block">
         <Image
-          src="/pr_claight_logo.webp"
+          src="/pr_claight_logo_v2.webp"
           width={214}
           height={38}
           alt="Procurement Resource Logo"
