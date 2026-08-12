@@ -251,14 +251,36 @@ const LatestDevelopmentInline = () => {
       ref={sectionRef}
       // scroll-mt-24: leaves clearance above the section top so the View-Less
       // scroll-into-view doesn't tuck the heading under the sticky site header.
-      className="my-6 flex flex-col gap-4 scroll-mt-24"
+      // 2026-08-12: `my-6` → `mb-6`. Now that the block sits FIRST in the left
+      // column, its top margin pushed the heading below the top edge of the
+      // right-column cards — dropping it horizontally aligns the heading with
+      // the "Need latest price?" card. Bottom margin kept for spacing above
+      // pt_table_data. CWV-neutral (static class, established at SSR).
+      // OLD (preserved per repo rule): className="my-6 flex flex-col gap-4 scroll-mt-24"
+      className="mb-6 flex flex-col gap-4 scroll-mt-24"
       aria-label={
         productName ? `${productName} latest developments` : "Latest Development"
       }
     >
-      {/* Section heading — Figma: Lora 24px / 500 / 32lh / #5000B8 (--purple-2). */}
-      <h2 className="font-heading text-2xl font-medium leading-8 text-purple-2">
-        Latest Development
+      {/* Section heading — 2026-08-12 stakeholder ask: text becomes
+          "[productName] Latest Development" and the styling now FULLY MATCHES
+          the other h2s in the description column, i.e. the
+          `.price-trend-analytic-description h2` rule in style.css:
+            text-purple-1 text-[38px] font-medium desk-sm:text-[30px]
+            tab-sm:text-[25px]
+          (mb-4 from that rule is intentionally omitted — vertical rhythm here
+          comes from the section's `gap-4`.) `font-heading` (Lora) is kept: the
+          description h2s inherit Lora via the global heading font, this h2 needs
+          it explicitly since it sits OUTSIDE that CSS scope. `productName` may
+          be null on degraded payloads — the ternary drops the prefix (and its
+          trailing space) so we never render "null Latest Development".
+          OLD (2026-07-24 Figma spec — Lora 24px / 500 / 32lh / #5000B8
+          (--purple-2); preserved per repo rule "never delete old code"):
+            <h2 className="font-heading text-2xl font-medium leading-8 text-purple-2">
+              Latest Development
+            </h2> */}
+      <h2 className="font-heading text-[38px] desk-sm:text-[30px] tab-sm:text-[25px] font-medium text-purple-1">
+        {productName ? `${productName} ` : ""}Latest Development
       </h2>
 
       <div className="flex flex-col gap-5">

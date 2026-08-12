@@ -228,31 +228,38 @@ const PriceCarousel = ({ description, ptTableData }: Props) => {
               isRightSectionOnDisplay ? "xl:w-7/10 lg:w-6/10" : ""
             }`}
           >
-            {/* ── 2026-07-24 REDESIGN: three-part left column ──────────────
-                The product-detail API now splits the old single description
-                into two params, rendered in this fixed order:
-                  1. `pt_table_data`          — new regional-overview / table
-                     block (this div; skipped when empty).
-                  2. <LatestDevelopmentInline/> — the inline Latest Development
-                     block (EN route only), a SIBLING between the two scoped
-                     description divs so the `.price-trend-analytic-description`
-                     CSS scope (h2/p/ul/table rules) can't bleed onto its Figma
-                     styling.
-                  3. `AnalyticsDescription`   — the rest (the div that was here
-                     before, unchanged).
-                Earlier design injected the block at a `{{…}}` shortcode inside
-                the description HTML; that string-splitting is RETIRED — position
-                is now this fixed slot driven by the API param split. */}
-            {/* 1. pt_table_data — only when the param has content. */}
+            {/* ── 2026-08-12 REORDER: Latest Development moves to the TOP of the
+                left column (per stakeholder ask). New fixed order:
+                  1. <LatestDevelopmentInline/> — the inline Latest Development
+                     block (EN route only), a SIBLING of the scoped description
+                     divs so the `.price-trend-analytic-description` CSS scope
+                     (h2/p/ul/table rules) can't bleed onto its styling. Its
+                     heading is now "[productName] Latest Development" styled to
+                     match the description h2s (see LatestDevelopmentInline.tsx).
+                  2. `pt_table_data`          — regional-overview / table block
+                     (skipped when empty).
+                  3. `AnalyticsDescription`   — the rest (unchanged).
+                CWV: order is established at SSR/first paint — no post-paint
+                reflow, so the reorder is CLS-neutral.
+                OLD (2026-07-24 redesign order, preserved per repo rule "never
+                delete old code" — the block sat BETWEEN the two description
+                params): 1. pt_table_data → 2. LatestDevelopmentInline →
+                3. AnalyticsDescription. Earlier still, the block was injected at
+                a `{{…}}` shortcode inside the description HTML; that
+                string-splitting is RETIRED — position is a fixed slot. */}
+            {/* 1. Latest Development inline block — EN route only. Self-gates to
+                   null on empty news, so this is a no-op on news-less products. */}
+            {isEnglishRoute ? <LatestDevelopmentInline /> : null}
+            {/* 2. pt_table_data — only when the param has content. */}
             {newPtTableData ? (
               <div
                 className="price-trend-analytic-description"
                 dangerouslySetInnerHTML={{ __html: newPtTableData }}
               />
             ) : null}
-            {/* 2. Latest Development inline block — EN route only. Self-gates to
-                   null on empty news, so this is a no-op on news-less products. */}
-            {isEnglishRoute ? <LatestDevelopmentInline /> : null}
+            {/* OLD placement (pre-2026-08-12) — LatestDevelopmentInline rendered
+                HERE, between pt_table_data and AnalyticsDescription:
+                  {isEnglishRoute ? <LatestDevelopmentInline /> : null} */}
             {/* 3. AnalyticsDescription — the main description body (unchanged).
                 OLD (pre-redesign) — this was the ONLY div in this wrapper:
                   <div
