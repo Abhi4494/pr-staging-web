@@ -43,7 +43,10 @@ const NewsAndArticlesContainer = ({ h1Text: propH1Text, breadCrumb: propBreadCru
 
   return (
     <>
-      <SearchProvider>
+      {/* seedSearchFromUrl: prefill the news search box (and pre-filter the
+          article grid) from the ?search= param that the websearch "View All"
+          button appends (2026-08-13). */}
+      <SearchProvider seedSearchFromUrl>
         <div className="relative">
           <Banner
             h1Text={propH1Text || "News and Articles"}

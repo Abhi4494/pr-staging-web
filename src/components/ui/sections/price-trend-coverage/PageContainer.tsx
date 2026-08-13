@@ -18,6 +18,7 @@ import { loadIndustries, loadProducts } from "@/utils/api.helpers";
 import { Price_Trend_Product_TYPE } from "@/types";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useSearchQuerySeed } from "@/hooks/useSearchQuerySeed";
 import CustomLoader from "@/components/ui/common/loader/LoaderV5";
 import { handleScrollIntoView } from "@/utils/helpers";
 import { useSearchParams } from "next/navigation";
@@ -66,6 +67,19 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   const isUserLoggedIn = useAuth();
 
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Mount-only seed from the ?search= param appended by the websearch
+  // "View All" button (2026-08-13; anonymous /resource-center only — the
+  // logged-in /price-trend-dashboard destination intentionally gets no
+  // param). Prefills the search box and folds into the first debounced fetch
+  // (the initial empty-term call is collapsed by the debounce timer). The
+  // hook ignores params under 3 chars, matching SEARCH_MIN_CHARS above.
+  const seededFromUrl = useSearchQuerySeed(setSearchTerm);
+  // One-shot guard for the seeded-landing scroll below — scroll exactly once
+  // (first seeded results render), never on later loading flips from the
+  // user's own typing / pagination / industry clicks.
+  const seededScrollDoneRef = useRef(false);
+
   const [industryList, setIndustryList] = useState<Industry[]>([]);
   const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
   const [productList, setProductList] = useState<Product[]>([]);
@@ -217,6 +231,26 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
     if (isIndustryLoading) return;
     handleScrollIntoView(productListRef, "start", "smooth", "start");
   }, [activeIndustry, page, pageSize, isIndustryLoading]);
+
+  // Seeded-landing auto-scroll (2026-08-13 follow-up): when the page landed
+  // via a websearch "View All" click (?search= applied), scroll the filtered
+  // product list into view ONCE, after both the industry bootstrap AND the
+  // seeded fetch have resolved. Plain landings never trigger this
+  // (`seededFromUrl` stays false). Note the effect above can already scroll
+  // here when `isIndustryLoading` flips false — same target, so this second
+  // call is a visual no-op in that case; kept explicit so seeded landings
+  // don't silently depend on that effect's behaviour.
+  useEffect(() => {
+    if (
+      !seededFromUrl ||
+      loading ||
+      isIndustryLoading ||
+      seededScrollDoneRef.current
+    )
+      return;
+    seededScrollDoneRef.current = true;
+    handleScrollIntoView(productListRef, "start", "smooth", "start");
+  }, [seededFromUrl, loading, isIndustryLoading]);
 
   return (
     <>

@@ -5,7 +5,10 @@ import CostAnalysisContainer from "@/components/ui/sections/cost-analysis/CostAn
 
 export default function PageContainer() {
   return (
-    <SearchProvider>
+    // seedSearchFromUrl: prefill the PCR search box (and pre-filter the
+    // report list) from the ?search= param that the websearch "View All"
+    // button appends (2026-08-13).
+    <SearchProvider seedSearchFromUrl>
       <CostAnalysisContainer />
     </SearchProvider>
   );

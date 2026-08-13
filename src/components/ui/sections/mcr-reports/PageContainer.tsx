@@ -18,6 +18,7 @@ import { CSSProperties, useEffect, useRef, useState } from "react";
 import ProductDBBenefits from "@/components/ui/sections/industrial-products-covered/ProductDBBenefits";
 import MCRReportsList from "@/components/ui/sections/mcr-reports/ReportsList";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useSearchQuerySeed } from "@/hooks/useSearchQuerySeed";
 import CustomPagination from "@/components/ui/common/CustomPagination";
 import { loadIndustries } from "@/utils/api.helpers";
 import { MCR_Report_Type } from "@/types";
@@ -50,6 +51,19 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   const defaultH1Text = "Reports";
 
   const [searchTerm, setSearchTerm] = useState("");
+
+  // Mount-only seed from the ?search= param appended by the websearch
+  // "View All" button (2026-08-13): prefills the search box and makes the
+  // very first debounced fetch below run with the seeded term (the initial
+  // empty-term call is collapsed by the debounce timer, so only one request
+  // fires). The hook ignores params under 3 chars, matching this page's own
+  // SEARCH_MIN_CHARS fetch gate.
+  const seededFromUrl = useSearchQuerySeed(setSearchTerm);
+  // One-shot guard for the seeded-landing scroll below — ensures we scroll
+  // exactly once (on the first seeded results render), never again on later
+  // loading flips from the user's own typing / pagination.
+  const seededScrollDoneRef = useRef(false);
+
   const [industryList, setIndustryList] = useState<Industry[]>([]);
   const [activeIndustry, setActiveIndustry] = useState<number | null>(null);
   const [mcrReports, setMcrReports] = useState([]);
@@ -160,6 +174,19 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
     // industry tiles show the report count rather than the PCR product count.
     loadIndustries("mrr").then((res) => setIndustryList(res));
   }, []);
+
+  // Seeded-landing auto-scroll (2026-08-13 follow-up): when the page landed
+  // via a websearch "View All" click (?search= applied), scroll the filtered
+  // results list into view ONCE, after the seeded fetch has resolved
+  // (`loading` false → the list is actually rendered, not the loader).
+  // Plain landings never scroll (`seededFromUrl` stays false). Same
+  // handleScrollIntoView call the manual search-submit button already uses,
+  // so the motion feels identical to existing behaviour.
+  useEffect(() => {
+    if (!seededFromUrl || loading || seededScrollDoneRef.current) return;
+    seededScrollDoneRef.current = true;
+    handleScrollIntoView(reportsListRef, "start", "smooth", "start");
+  }, [seededFromUrl, loading]);
 
   useEffect(() => {
     // 3-char threshold gate: skip the API call while the user has typed
