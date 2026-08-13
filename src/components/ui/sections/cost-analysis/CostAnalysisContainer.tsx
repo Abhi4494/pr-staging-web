@@ -7,6 +7,7 @@ import { API_PCR_Reports_List_TYPE } from "@/types";
 import CustomPagination from "../../common/CustomPagination";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import CustomLoader from "../../common/loader/LoaderV5";
+import { handleScrollIntoView } from "@/utils/helpers";
 
 type Props = {
   slug?: string;
@@ -15,7 +16,12 @@ type Props = {
 const DEFAULT_PAGE_SIZE = 10;
 
 function CostAnalysisContainer({ slug = "" }: Props) {
-  const { searchTerm, handleStringSearchChange } = useSearch();
+  // seededSearchFromUrl — true only when the wrapping SearchProvider opted
+  // into the ?search= URL seed AND a valid param was applied on landing
+  // (websearch "View All" flow, 2026-08-13). /search/[slug] reuses this
+  // container through a NON-opted-in provider, so it always gets false there.
+  const { searchTerm, handleStringSearchChange, seededSearchFromUrl } =
+    useSearch();
   const [isLoading, setIsLoading] = React.useState(true);
   const [message, setMessage] = React.useState("");
   const [pcrReportList, setPCRReportList] = React.useState<
@@ -29,6 +35,24 @@ function CostAnalysisContainer({ slug = "" }: Props) {
 
   const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const controllerRef = React.useRef<AbortController | null>(null); // Ref to store the controller
+
+  // Scroll target for the seeded-landing auto-scroll: wraps the results
+  // region (loader / list / no-results) below.
+  const reportListRef = React.useRef<HTMLDivElement | null>(null);
+  // One-shot guard — scroll exactly once (first seeded results render),
+  // never again on later isLoading flips from typing / pagination.
+  const seededScrollDoneRef = React.useRef(false);
+
+  // Seeded-landing auto-scroll (2026-08-13 follow-up): when the page landed
+  // via a websearch "View All" click, scroll the filtered report list into
+  // view ONCE after the seeded fetch resolves (isLoading false → real list,
+  // not the loader). Plain landings never scroll.
+  React.useEffect(() => {
+    if (!seededSearchFromUrl || isLoading || seededScrollDoneRef.current)
+      return;
+    seededScrollDoneRef.current = true;
+    handleScrollIntoView(reportListRef, "start", "smooth", "start");
+  }, [seededSearchFromUrl, isLoading]);
 
   // Defining an async function to fetch and process data
   async function loadReportList(
@@ -159,23 +183,27 @@ function CostAnalysisContainer({ slug = "" }: Props) {
   return (
     <>
       <ReportSearch />
-      {isLoading ? (
-        <div className="stn-pad-x py-6 text-center flex items-center justify-center m-[100px_0_100px]">
-          <CustomLoader />
-        </div>
-      ) : pcrReportList && pcrReportList.length > 0 ? (
-        <>
-          <PCRReportList reportsList={pcrReportList} />
-        </>
-      ) : message === "" ? (
-        <div className="m-[100px_0_100px] flex justify-center">
-          <NoSearchResults />
-        </div>
-      ) : (
-        <div className="stn-pad-x m-[100px_0_100px] py-6 text-center text-red-500">
-          {message}
-        </div>
-      )}
+      {/* Wrapper div = scroll anchor for the seeded-landing auto-scroll
+          effect above. Plain div, no styling — layout unchanged. */}
+      <div ref={reportListRef}>
+        {isLoading ? (
+          <div className="stn-pad-x py-6 text-center flex items-center justify-center m-[100px_0_100px]">
+            <CustomLoader />
+          </div>
+        ) : pcrReportList && pcrReportList.length > 0 ? (
+          <>
+            <PCRReportList reportsList={pcrReportList} />
+          </>
+        ) : message === "" ? (
+          <div className="m-[100px_0_100px] flex justify-center">
+            <NoSearchResults />
+          </div>
+        ) : (
+          <div className="stn-pad-x m-[100px_0_100px] py-6 text-center text-red-500">
+            {message}
+          </div>
+        )}
+      </div>
       {totalPages !== 0 && (
         <div className="flex justify-center mt-5 mb-[50px]">
           <CustomPagination

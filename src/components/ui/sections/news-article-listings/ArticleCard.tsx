@@ -28,7 +28,7 @@ import SideNews from "./SideNews";
 import ImageComp from "../../common/defaults/ImageComp";
 import { REF } from "@/types";
 import Link from "next/link";
-import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import { isArrayValidAndNotEmpty, handleScrollIntoView } from "@/utils/helpers";
 // import LoaderV2 from "../../common/loader/LoaderV2";
 
 type Props = {
@@ -67,7 +67,10 @@ const ArticleCard = (props: Props) => {
   const totalTags = tagsList?.length ?? 0;
   const showToggleMobile = totalTags > MOBILE_COLLAPSED_TAGS;
   const showToggleDesktop = totalTags > DESKTOP_COLLAPSED_TAGS;
-  const { searchTerm } = useSearch();
+  // seededSearchFromUrl — true only when the wrapping SearchProvider opted
+  // into the ?search= URL seed AND a valid param was applied on landing
+  // (websearch "View All" flow, 2026-08-13).
+  const { searchTerm, seededSearchFromUrl } = useSearch();
   // const [activeIndex, setActiveIndex] = useState(1);
   const [newsList, setNewsList] = useState<NewsArticle[]>([]);
   const [latestNewsList, setLatestNewsList] = useState<NewsArticle[]>([]);
@@ -77,6 +80,31 @@ const ArticleCard = (props: Props) => {
   const [loading, setLoading] = useState(false);
   const [onMountingLoad, setOnMountingLoad] = useState(true);
   const controllerRef = useRef<AbortController | null>(null);
+  // One-shot guard for the seeded-landing scroll below — scroll exactly once
+  // (first seeded results render), never on later loading flips from the
+  // user's own typing / category clicks / pagination.
+  const seededScrollDoneRef = useRef(false);
+
+  // Seeded-landing auto-scroll (2026-08-13 follow-up): when the page landed
+  // via a websearch "View All" click, scroll the filtered news grid
+  // (`newsListRef` — attached inside NewsCards) into view ONCE after the
+  // seeded fetch resolves. `onMountingLoad` gate matters: while it's true the
+  // component renders only the full-page loader and NewsCards (the ref
+  // target) doesn't exist yet. Plain landings never scroll. If the seeded
+  // search has 0 results NewsCards isn't rendered, the ref stays null and
+  // handleScrollIntoView's optional chaining makes this a safe no-op.
+  useEffect(() => {
+    if (
+      !seededSearchFromUrl ||
+      loading ||
+      onMountingLoad ||
+      seededScrollDoneRef.current ||
+      !newsListRef
+    )
+      return;
+    seededScrollDoneRef.current = true;
+    handleScrollIntoView(newsListRef, "start", "smooth", "start");
+  }, [seededSearchFromUrl, loading, onMountingLoad, newsListRef]);
 
   const latestNews =
     latestNewsList && latestNewsList.length === SHOW_LATEST_NEWS

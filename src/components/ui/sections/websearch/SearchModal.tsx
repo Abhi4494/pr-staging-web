@@ -558,7 +558,26 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
                             </li>
                           ))}
                         <Button
-                          link={`/${result.prefix}`}
+                          // View All now carries the typed query to the
+                          // listing page as ?search= so its search box is
+                          // prefilled and the listings arrive pre-filtered
+                          // (listing side reads it via useSearchQuerySeed).
+                          // Exceptions that keep the plain link:
+                          //   - "price-trend-dashboard" (logged-in Price
+                          //     Trends) — user decision 2026-08-13: only the
+                          //     public /resource-center gets the param;
+                          //   - "#" (hidden News Letters section) — never a
+                          //     real route.
+                          // Old behaviour kept for revert:
+                          // link={`/${result.prefix}`}
+                          link={
+                            result.prefix === "price-trend-dashboard" ||
+                            result.prefix === "#"
+                              ? `/${result.prefix}`
+                              : `/${result.prefix}?search=${encodeURIComponent(
+                                  searchTerm.trim(),
+                                )}`
+                          }
                           className="flex gap-1 w-fit group"
                           label={"View All"}
                           labelclassName={"capitalize text-purple-1"}
