@@ -146,7 +146,16 @@ const PriceCarousel = ({ description, ptTableData }: Props) => {
   //     (testimonials && testimonials.length > 0);
   const isRightSectionOnDisplay = true;
 
-  const isLeftSectionOnDisplay = !!description;
+  // 2026-08-13 FIX (JA table-data missing): the left column must also show
+  // when the product has ONLY `pt_table_data` and an empty
+  // `AnalyticsDescription` — the backend ships some localized products (e.g.
+  // /ja/resource-center/manganese-sulfate-price-trends) with ALL content in
+  // `pt_table_data` and `AnalyticsDescription: ""`. The old description-only
+  // gate predates the 2026-07-24 pt_table_data split and silently dropped the
+  // whole column (table included) for that shape.
+  // OLD (preserved per repo rule "never delete old code"):
+  //   const isLeftSectionOnDisplay = !!description;
+  const isLeftSectionOnDisplay = !!description || !!ptTableData;
 
   // Language of the rendering route (2026-07-24). The EN page omits `langCode`
   // (→ undefined); the localized /{lang}/resource-center page passes a code.
@@ -200,7 +209,15 @@ const PriceCarousel = ({ description, ptTableData }: Props) => {
       } w-full price-clients-carousel xl:gap-8 gap-4 bg-gray-1 border-b border-gray-4 px-4 stn-pad-x py-[25px] lg:flex-row  flex flex-col xl:flex-row`}
     >
       {/* Left Section */}
-      {!!description && (
+      {/* 2026-08-13 FIX (JA table-data missing): gate widened from
+          `!!description` to `isLeftSectionOnDisplay` (= description OR
+          ptTableData) — see the const above. Localized products whose whole
+          body lives in `pt_table_data` (empty AnalyticsDescription) previously
+          lost the ENTIRE left column, table included, because this gate only
+          looked at the description.
+          OLD (preserved per repo rule "never delete old code"):
+            {!!description && ( */}
+      {isLeftSectionOnDisplay && (
         <>
           {/* ATTEMPT 1 — ACTIVE (rolled back to 2026-05-12).
               Wrapper-split + React-rendered badge sibling at the bottom
@@ -266,10 +283,24 @@ const PriceCarousel = ({ description, ptTableData }: Props) => {
                     className="price-trend-analytic-description"
                     dangerouslySetInnerHTML={{ __html: newDescription }}
                   /> */}
-            <div
-              className="price-trend-analytic-description"
-              dangerouslySetInnerHTML={{ __html: newDescription }}
-            />
+            {/* 2026-08-13: now that the column can render on ptTableData
+                alone (empty AnalyticsDescription), skip this div when the
+                description is empty — no empty `.price-trend-analytic-
+                description` node (same pattern as the pt_table_data gate
+                above; no CLS, content decided at SSR).
+                OLD (preserved per repo rule "never delete old code" —
+                rendered unconditionally because the old column gate
+                guaranteed a non-empty description):
+                  <div
+                    className="price-trend-analytic-description"
+                    dangerouslySetInnerHTML={{ __html: newDescription }}
+                  /> */}
+            {newDescription ? (
+              <div
+                className="price-trend-analytic-description"
+                dangerouslySetInnerHTML={{ __html: newDescription }}
+              />
+            ) : null}
             {/* "Last Updated" badge — COMMENTED OUT 2026-05-18.
                 Retired in favour of the shared <WrittenBySection
                 lastUpdated> line rendered in the banner (Banner.tsx) so
