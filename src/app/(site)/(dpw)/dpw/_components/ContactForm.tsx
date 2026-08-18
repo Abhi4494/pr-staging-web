@@ -35,8 +35,8 @@ import DpwThankYouPopup from "./DpwThankYouPopup";
 
 // Field styling shared across inputs/textarea.
 const inputCls =
-  "w-full rounded-lg border border-[#E2E0E6] bg-white px-3.5 py-2.5 text-sm text-[#1B1338] placeholder:text-[#A8A3B3] outline-none focus:border-[#7951BD] focus:ring-2 focus:ring-[#7951BD]/20 transition";
-const labelCls = "mb-1.5 block text-sm font-semibold text-[#1B1338]";
+  "w-full rounded-[10px] border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-sm text-[#1B1338] placeholder:text-[#A8A3B3] outline-none focus:border-[#7951BD] focus:ring-2 focus:ring-[#7951BD]/20 transition";
+const labelCls = "mb-1.5 block text-sm font-semibold text-[#241A3B]";
 
 /* Field definitions — apiField names mirror the /contact-us form. The
    `half` containerClass flag drives the Figma 2-col rows:
@@ -199,11 +199,11 @@ function FooterFormInner({ onDone }: { onDone: () => void }) {
       <button
         type="submit"
         disabled={loading}
-        className="col-span-full w-full rounded-lg bg-[#543585] py-3.5 text-base font-semibold text-white transition hover:bg-[#7951BD] disabled:cursor-not-allowed disabled:opacity-60"
+        className="col-span-full w-full rounded-[12px] bg-[#543585] shadow-[0_10px_24px_-8px_rgba(84,53,133,0.20)] py-3.5 text-base font-bold text-white transition hover:bg-[#7951BD] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Sending..." : CONTACT.form.submitLabel}
       </button>
-      <p className="col-span-full text-center text-xs text-[#6E687C]">
+      <p className="col-span-full text-center text-xs text-[#6B7280]">
         {CONTACT.form.disclaimer}
       </p>
     </form>
@@ -230,11 +230,11 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="rounded-xl bg-white p-7 shadow-xl tab-sm:p-5">
-      <h3 className="font-poppins text-2xl font-bold text-[#1B1338]">
+    <div className="rounded-[16px] bg-white p-7 shadow-xl tab-sm:p-5">
+      <h3 className="font-poppins text-[22px] font-bold text-[#241A3B]">
         {CONTACT.form.title}
       </h3>
-      <p className="mt-1.5 text-sm text-[#6E687C]">{CONTACT.form.subtitle}</p>
+      <p className="mt-1.5 text-xs text-[#6B7280]">{CONTACT.form.subtitle}</p>
 
       <FormProviderV2
         fields={FORM_FIELDS}

@@ -15,20 +15,20 @@ import { GlobeIcon, MailIcon, PhoneIcon } from "./DpwIcons";
 
 export default function DpwFooter() {
   return (
-    <footer id="contact" className="scroll-mt-20 bg-[#F6F4F1] px-4 pb-4 tab-sm:px-2 tab-sm:pb-2">
+    <footer id="contact" className="scroll-mt-20 bg-[#FEEC64] tab-sm:px-2 tab-sm:pb-2">
       {/* Rounded dark panel — the design rounds the section's top corners
           against the yellow testimonial band above it. */}
-      <section className="rounded-3xl bg-[#241A3B]">
+      <section className="rounded-t-[40px] bg-[#241A3B]">
         <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-14 px-8 py-20 tab-md:grid-cols-1 tab-sm:px-5 tab-sm:py-12">
           {/* Left — pitch + direct contact rows. */}
           <div>
             <p className="font-poppins text-xl font-semibold text-[#FFE31F] tab-sm:text-lg">
               {CONTACT.eyebrow}
             </p>
-            <h2 className="mt-4 font-poppins text-5xl font-bold leading-[1.15] text-white desk-md:text-4xl tab-sm:text-3xl">
+            <h2 className="mt-4 font-poppins text-[40px] font-bold leading-[1.15] text-white desk-md:text-3xl tab-sm:text-2xl">
               {CONTACT.title}
             </h2>
-            <p className="mt-6 text-lg leading-relaxed text-[#C9C3DB] tab-sm:text-base">
+            <p className="mt-6 text-[20px] leading-relaxed text-[#D7CBEF] tab-sm:text-base">
               {CONTACT.description}
             </p>
 
@@ -36,7 +36,7 @@ export default function DpwFooter() {
               {/* Phone row. */}
               <a
                 href={`tel:${CONTACT.phone}`}
-                className="flex items-center gap-4 rounded-xl border border-white/10 bg-[#2F2645] px-6 py-4 font-semibold text-white transition hover:border-[#FFE31F]/60"
+                className="flex items-center gap-4 text-[15px] rounded-[14px] border border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.05)] px-6 py-4 font-semibold text-white transition hover:border-[#FFE31F]/60"
               >
                 <PhoneIcon className="h-5 w-5 text-[#FFE31F]" />
                 {CONTACT.phone}
@@ -44,13 +44,13 @@ export default function DpwFooter() {
               {/* Email row. */}
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="flex items-center gap-4 rounded-xl border border-white/10 bg-[#2F2645] px-6 py-4 font-semibold text-white transition hover:border-[#FFE31F]/60"
+                className="flex items-center gap-4 text-[15px] rounded-[14px] border border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.05)] px-6 py-4 font-semibold text-white transition hover:border-[#FFE31F]/60"
               >
                 <MailIcon className="h-5 w-5 text-[#FFE31F]" />
                 {CONTACT.email}
               </a>
               {/* Websites row — two outbound links separated by a comma. */}
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-white/10 bg-[#2F2645] px-6 py-4 font-semibold text-white">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] rounded-[14px] border border-[rgba(255,255,255,0.16)] bg-[rgba(255,255,255,0.05)] px-6 py-4 font-semibold text-white">
                 <GlobeIcon className="h-5 w-5 text-[#FFE31F]" />
                 {CONTACT.websites.map((site, index) => (
                   <span key={site.href} className="flex items-center gap-2">
@@ -71,7 +71,7 @@ export default function DpwFooter() {
           </div>
 
           {/* Right — purple frame around the white form card. */}
-          <div className="rounded-2xl bg-[#543585] p-6 tab-sm:p-4">
+          <div className="rounded-[28px] bg-[#543585] p-6 tab-sm:p-4">
             <ContactForm />
           </div>
         </div>

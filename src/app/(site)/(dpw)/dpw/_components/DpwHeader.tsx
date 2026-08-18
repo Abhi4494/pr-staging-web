@@ -26,7 +26,7 @@ export default function DpwHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="bg-[#7951BD]">
+    <header className="bg-[#7951BD] border-b border-[rgba(255,255,255,0.16)]">
       {/* NOTE: repo breakpoints are MAX-width (desktop-first) — `tab-lg:` fires ≤1023px. */}
       <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-8 py-4 tab-sm:px-5">
         {/* Wordmark — text-based (no image asset in the design export).

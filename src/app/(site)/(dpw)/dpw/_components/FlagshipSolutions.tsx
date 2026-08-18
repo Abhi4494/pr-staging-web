@@ -18,17 +18,33 @@ const ICONS = {
 } as const;
 
 export default function FlagshipSolutions() {
+  const style = {
+    background:
+      "var(--purple-darker, linear-gradient(0deg, rgba(0, 0, 0, 0.67) 0%, rgba(0, 0, 0, 0.67) 100%), linear-gradient(102deg, #4F46E5 6.63%, #7951BD 57.9%, #000 99.86%))",
+  };
+
+  const flagShipCardBGStyle = {
+    borderRadius: "18px",
+    border: "1px solid rgba(255, 255, 255, 0.16)",
+    background:
+      "linear-gradient(160deg, rgba(255, 255, 255, 0.06) 8.49%, rgba(255, 255, 255, 0.02) 91.51%)",
+  };
+
   return (
-    <section id="flagship-solutions" className="scroll-mt-20 bg-[#1C184A]">
+    <section
+      id="flagship-solutions"
+      className="scroll-mt-20 bg-[#1C184A]"
+      style={style}
+    >
       <div className="mx-auto max-w-[1280px] px-8 py-20 tab-sm:px-5 tab-sm:py-12">
         <p className="font-poppins text-xl font-semibold text-[#FFE31F] tab-sm:text-lg">
           {FLAGSHIP.eyebrow}
         </p>
         {/* whitespace-pre-line honors the designed 2-line break in the title. */}
-        <h2 className="mt-2 whitespace-pre-line font-poppins text-5xl font-bold leading-[1.15] text-white desk-md:text-4xl tab-sm:whitespace-normal tab-sm:text-3xl">
+        <h2 className="mt-2 whitespace-pre-line font-poppins text-[40px] font-bold leading-[1.15] text-white desk-md:text-4xl tab-sm:whitespace-normal tab-sm:text-3xl">
           {FLAGSHIP.title}
         </h2>
-        <p className="mt-5 max-w-[640px] text-lg leading-relaxed text-[#C9C3DB] tab-sm:text-base">
+        <p className="mt-5 max-w-[640px] leading-relaxed text-[#D7CBEF] tab-sm:text-base">
           {FLAGSHIP.description}
         </p>
 
@@ -38,6 +54,7 @@ export default function FlagshipSolutions() {
             return (
               <div
                 key={card.title}
+                style={flagShipCardBGStyle}
                 className="rounded-2xl border border-white/10 bg-[#2A224C] p-8 tab-sm:p-6"
               >
                 {/* Yellow icon tile + card title. */}
@@ -45,19 +62,21 @@ export default function FlagshipSolutions() {
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFE31F] text-[#1B1338]">
                     <Icon className="h-6 w-6" />
                   </span>
-                  <h3 className="font-poppins text-2xl font-bold text-white tab-sm:text-xl">
+                  <h3 className="font-poppins text-xl font-bold text-white tab-sm:text-xl">
                     {card.title}
                   </h3>
                 </div>
 
-                <p className="mt-5 leading-relaxed text-[#C9C3DB]">{card.description}</p>
+                <p className="mt-5 leading-relaxed text-[#D7CBEF] text-[14.5px]">
+                  {card.description}
+                </p>
 
                 {/* Outlined tag pills. */}
                 <div className="mt-5 flex flex-wrap gap-2.5">
                   {card.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/20 px-4 py-1.5 text-sm text-[#DDD6EC]"
+                      className="rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-[#D7CBEF]"
                     >
                       {tag}
                     </span>
@@ -72,7 +91,9 @@ export default function FlagshipSolutions() {
                         <p className="font-poppins text-2xl font-bold text-[#FFE31F]">
                           {stat.value}
                         </p>
-                        <p className="mt-1 text-sm text-[#C9C3DB]">{stat.label}</p>
+                        <p className="mt-1 text-xs text-[rgba(255,255,255,0.70)]">
+                          {stat.label}
+                        </p>
                       </div>
                     ))}
                   </div>

@@ -72,21 +72,21 @@ export const WHY_CHOOSE = {
       chip: "DATA",
       // chip colors: teal-tinted for DATA, purple for AI, olive for HI —
       // sampled from tile-07.
-      chipClass: "bg-[#E0F5F0] text-[#0E7A66]",
+      chipClass: "bg-[rgba(51,223,207,0.15)] text-[#0E8F83]",
       title: "Verified market data",
       description:
         "Millions of verified procurement, market, supplier and trade data points, refreshed continuously.",
     },
     {
       chip: "AI",
-      chipClass: "bg-[#EDE7F8] text-[#543585]",
+      chipClass: "bg-[rgba(84,53,133,0.12)] text-[#543585]",
       title: "Enterprise-grade AI",
       description:
         "Turns raw information into insights, forecasts, and recommendations — improving every layer with use.",
     },
     {
       chip: "HI",
-      chipClass: "bg-[#EFF2DC] text-[#5F6B1E]",
+      chipClass: "bg-[rgba(155,181,72,0.16)] text-[#5D7025]",
       title: "Human intelligence",
       description:
         "Our global procurement analysts validate, enrich, and continuously improve every recommendation.",

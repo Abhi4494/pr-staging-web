@@ -23,13 +23,13 @@ export default function DigitalSolutions() {
   return (
     <section id="digital-tools" className="scroll-mt-20 bg-[#F6F4F1]">
       <div className="mx-auto max-w-[1280px] px-8 py-20 text-center tab-sm:px-5 tab-sm:py-12">
-        <p className="font-poppins text-xl font-semibold text-[#7951BD] tab-sm:text-lg">
+        <p className="font-poppins text-xl font-semibold text-[#543585] tab-sm:text-lg">
           {DIGITAL.eyebrow}
         </p>
-        <h2 className="mx-auto mt-2 max-w-[820px] whitespace-pre-line font-poppins text-5xl font-bold leading-[1.15] text-[#1B1338] desk-md:text-4xl tab-sm:whitespace-normal tab-sm:text-3xl">
+        <h2 className="mx-auto mt-2 max-w-[820px] whitespace-pre-line font-poppins text-[40px] font-bold leading-[1.15] text-[#161320] desk-md:text-4xl tab-sm:whitespace-normal tab-sm:text-3xl">
           {DIGITAL.title}
         </h2>
-        <p className="mt-4 text-lg text-[#4A4458] tab-sm:text-base">{DIGITAL.description}</p>
+        <p className="mt-4 text-[#514C5F] tab-sm:text-base">{DIGITAL.description}</p>
 
         {/* 5-up card row — grid-cols-5 desktop, 2/1 as space shrinks. */}
         <div className="mt-12 grid grid-cols-5 gap-6 desk-md:grid-cols-3 tab-md:grid-cols-2 mob-lg:grid-cols-1">
@@ -49,15 +49,15 @@ export default function DigitalSolutions() {
                   className={`mx-auto h-8 w-8 ${card.highlighted ? "text-[#FFE31F]" : "text-[#543585]"}`}
                 />
                 <h3
-                  className={`mt-4 font-poppins text-lg font-bold ${
-                    card.highlighted ? "text-white" : "text-[#1B1338]"
+                  className={`mt-4 font-poppins text-[15px] font-bold ${
+                    card.highlighted ? "text-white" : "text-[#161320]"
                   }`}
                 >
                   {card.title}
                 </h3>
                 <p
-                  className={`mt-2 text-sm leading-relaxed ${
-                    card.highlighted ? "text-[#E4DCF3]" : "text-[#6E687C]"
+                  className={`mt-2 text-xs leading-relaxed ${
+                    card.highlighted ? "text-[#D7CBEF]" : "text-[#615C70]"
                   }`}
                 >
                   {card.description}
