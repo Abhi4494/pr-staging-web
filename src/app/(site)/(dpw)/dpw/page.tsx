@@ -30,6 +30,13 @@ import PlatformsSection from "./_components/PlatformsSection";
 import AiEngineSection from "./_components/AiEngineSection";
 import TestimonialBand from "./_components/TestimonialBand";
 import DpwFooter from "./_components/DpwFooter";
+// Ref-based smooth in-page navigation (2026-08-18 brief) — provider owns a
+// registry of section refs; header nav + hero CTAs scroll via
+// scrollIntoView({ behavior: "smooth" }) instead of #hash anchor jumps.
+import {
+  DpwScrollProvider,
+  DpwSectionAnchor,
+} from "./_components/DpwScrollNav";
 
 export const metadata: Metadata = {
   // Title mirrors the Figma frame's own page title.
@@ -40,7 +47,38 @@ export const metadata: Metadata = {
 
 export default function DpwPage() {
   // Pure composition — every section owns its own background + container.
+  // Nav-target sections are wrapped in <DpwSectionAnchor> so the sticky
+  // header's nav can smooth-scroll to them by ref; sections stay
+  // server-rendered (passed through as children of the client wrappers).
   return (
+    <DpwScrollProvider>
+      <DpwHeader />
+      <DpwSectionAnchor name="top">
+        <DpwHero />
+      </DpwSectionAnchor>
+      <WhyChooseUs />
+      <DpwSectionAnchor name="flagship-solutions">
+        <FlagshipSolutions />
+      </DpwSectionAnchor>
+      <DpwSectionAnchor name="digital-tools">
+        <DigitalSolutions />
+      </DpwSectionAnchor>
+      <DpwSectionAnchor name="platforms">
+        <PlatformsSection />
+      </DpwSectionAnchor>
+      <DpwSectionAnchor name="ai-engine">
+        <AiEngineSection />
+      </DpwSectionAnchor>
+      <TestimonialBand />
+      <DpwSectionAnchor name="contact">
+        <DpwFooter />
+      </DpwSectionAnchor>
+      {/* Contact modal, auto-open on every page open/refresh (QR landing). */}
+      <DpwAutoContactModal />
+    </DpwScrollProvider>
+  );
+  /* OLD (pre ref-based scroll, 2026-08-18) — flat composition, header nav
+     used #hash anchors:
     <>
       <DpwHeader />
       <DpwHero />
@@ -51,8 +89,7 @@ export default function DpwPage() {
       <AiEngineSection />
       <TestimonialBand />
       <DpwFooter />
-      {/* Contact modal, auto-open on every page open/refresh (QR landing). */}
       <DpwAutoContactModal />
     </>
-  );
+  */
 }

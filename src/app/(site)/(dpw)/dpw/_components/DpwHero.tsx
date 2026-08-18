@@ -4,10 +4,13 @@
  * dual outbound link bars (Visit Procurement Resource / Visit Claight —
  * hover flips to yellow fill per Figma "Section 4" variants).
  *
- * Server component — fully static, no interactivity.
+ * Server component — fully static; the two in-page CTAs use the client
+ * <DpwScrollLink> button (ref-based smooth scroll, 2026-08-18 brief).
  */
 import { HERO, HERO_STATS, HERO_LINKS } from "./content";
 import { ArrowRightIcon, ExternalArrowIcon } from "./DpwIcons";
+// Client scroll-button — replaces the #hash anchor CTAs.
+import { DpwScrollLink } from "./DpwScrollNav";
 
 export default function DpwHero() {
 
@@ -40,21 +43,25 @@ export default function DpwHero() {
             {HERO.description}
           </p>
 
-          {/* CTAs — yellow pill + outline pill. */}
+          {/* CTAs — yellow pill + outline pill. v3 (2026-08-18): ref-based
+              smooth scroll via DpwScrollLink. OLD (#hash anchor jumps):
+                <a href={HERO.primaryCta.href} className="...">...</a>
+                <a href={HERO.secondaryCta.href} className="...">...</a> */}
           <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href={HERO.primaryCta.href}
+            <DpwScrollLink
+              // href "#platforms" → registered section name "platforms".
+              target={HERO.primaryCta.href.slice(1)}
               className="inline-flex items-center gap-2 rounded-full bg-[#FFE31F] px-7 py-3.5 text-base font-bold text-[#241A3B] transition hover:brightness-95"
             >
               {HERO.primaryCta.label}
               <ArrowRightIcon className="h-4 w-4" />
-            </a>
-            <a
-              href={HERO.secondaryCta.href}
+            </DpwScrollLink>
+            <DpwScrollLink
+              target={HERO.secondaryCta.href.slice(1)}
               className="inline-flex items-center rounded-full border border-[rgba(255,255,255,0.16)] px-7 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
             >
               {HERO.secondaryCta.label}
-            </a>
+            </DpwScrollLink>
           </div>
 
           {/* Stat strip — thin top rule, 4 columns collapsing to 2 on mobile. */}
