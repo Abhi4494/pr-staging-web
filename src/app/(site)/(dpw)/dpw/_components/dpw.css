@@ -1,0 +1,17 @@
+/**
+ * /dpw route-local styles — kept to the bare minimum (Tailwind covers the
+ * rest, per the build brief).
+ *
+ * Why this file exists at all: globals.css ships an UNLAYERED element rule
+ *   h1, h2, h3, h4, h5, h6 { font-family: Lora, serif; }
+ * Unlayered rules beat ANY @layer utilities rule regardless of specificity,
+ * so no Tailwind font utility can put Poppins on this page's headings.
+ * The .font-poppins class below is also unlayered → same cascade tier →
+ * later in source order + higher specificity, so it wins.
+ *
+ * --font-poppins is defined by the (dpw) layout via next/font (scoped to
+ * this surface only).
+ */
+.font-poppins {
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
