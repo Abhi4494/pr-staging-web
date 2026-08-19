@@ -10,9 +10,11 @@
  * (src/components/ui/sections/get-in-touch/ContactForm.tsx):
  *   - FormProviderV2 owns state/validation/country data; we render a
  *     CUSTOM layout (not FormV2) to match the Figma design exactly.
- *   - Submits to the site's contact-us API (form/contact-us-submit) via
- *     objectToFormData + fetchFormDataAPI("contact", ...) — TEMPORARY per
- *     brief ("use the contact us api for now but it will be changed").
+ *   - v3 (2026-08-18): now submits to the DEDICATED DPW endpoint
+ *     (admin/auth/store-contact-dpw on the admin_sourcing_compass service)
+ *     via submitDpwContactForm — this is the "it will be changed" the v2
+ *     note below anticipated. OLD target was the site's contact-us API
+ *     (form/contact-us-submit) via objectToFormData + fetchFormDataAPI.
  *   - Dummy captchaV2 field + testing={true} bypass captcha validation
  *     (no captcha in the design) — same trick as the napes form.
  *   - On success the parent shows DpwThankYouPopup (redirectTo={null}
@@ -29,8 +31,12 @@ import {
 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import type { Field } from "@/components/ui/common/forms/type";
 import type { OBJECT } from "@/types";
+// Dedicated /dpw lead endpoint + the shared FormProviderV2-body → payload
+// mapper (see src/lib/dpw/api.ts for the verified API contract).
+import { mapDpwFormBody, submitDpwContactForm } from "@/lib/dpw/api";
+/* OLD (v2, contact-us API — superseded 2026-08-18):
 import { objectToFormData } from "@/utils/helpers";
-import { fetchFormDataAPI } from "@/lib/forms/api";
+import { fetchFormDataAPI } from "@/lib/forms/api"; */
 import { CONTACT_MODAL } from "./content";
 import { CloseIcon } from "./DpwIcons";
 import DpwPhoneInput from "./DpwPhoneInput";
@@ -189,7 +195,7 @@ function ModalFormInner({ onDone }: { onDone: () => void }) {
       >
         {loading ? "Sending..." : CONTACT_MODAL.submitLabel}
       </button>
-      <p className="text-[11px] text-[#A8A3B3]">{CONTACT_MODAL.requiredNote}</p>
+      <p className="text-[11px] text-[#A8A3B3]"> <span className="text-red-500">*</span>{CONTACT_MODAL.requiredNote}</p>
     </form>
   );
 }
@@ -223,17 +229,36 @@ export default function ContactModal({
   if (!open) return null;
 
   /**
-   * Submit — posts to the contact-us endpoint (form/contact-us-submit).
-   * TEMPORARY target per brief; swap this fn body when the dedicated
-   * DPW endpoint ships.
+   * Submit — posts to the dedicated DPW endpoint (store-contact-dpw).
+   *
+   * This modal has no Designation input, so `Designation` is absent from the
+   * body and the mapper defaults it to "" — accepted by the API and stored
+   * as NULL.
+   *
+   * MUST throw on failure: FormProviderV2 catches the throw and shows its
+   * message as an error toast, and the throw is what keeps okRef false so
+   * the parent does NOT advance to the thank-you popup on a failed lead.
    */
+  const submitModalForm = async (body: OBJECT): Promise<unknown> => {
+    okRef.current = false;
+    const result = await submitDpwContactForm(
+      mapDpwFormBody(body as Record<string, unknown>),
+    );
+    // Rate limit (429), validation (400), server (500) and network failures
+    // all arrive here as success:false with a presentable message.
+    if (!result.success) throw new Error(result.message);
+    okRef.current = true;
+    return result.data;
+  };
+
+  /* OLD (v2, contact-us API — superseded 2026-08-18):
   const submitModalForm = async (body: OBJECT): Promise<unknown> => {
     okRef.current = false;
     const formBody = objectToFormData(body as Record<string, string>);
     const result = await fetchFormDataAPI("contact", formBody);
     okRef.current = true;
     return result;
-  };
+  }; */
 
   return (
     // Overlay — dimmed backdrop per the design (#101124 @ ~80%); clicking it closes.

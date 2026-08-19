@@ -321,5 +321,5 @@ export const CONTACT_MODAL = {
   title: "Contact Us",
   subtitle: "We'll get back to you in less than 24 hours.",
   submitLabel: "Send Message",
-  requiredNote: "* Required fields",
+  requiredNote: "Required fields",
 } as const;
