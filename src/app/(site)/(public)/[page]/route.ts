@@ -20,6 +20,44 @@ const SITEMAP_FRESH_HEADERS = {
   "CDN-Cache-Control": "no-store",
 };
 
+// =========================================================================
+// Miss headers (2026-08-19) — stop a miss from being cached ANYWHERE.
+// =========================================================================
+// This handler is a ROOT-LEVEL single-segment catch-all: it matches ANY
+// `/<one-segment>` path that no static route claimed. On production that
+// makes it the last thing standing between a visitor and a URL the running
+// instance doesn't recognise — including, critically, `/public` assets, which
+// fall through to routing when the file isn't on that instance's disk.
+//
+// WHY THIS MATTERS (diagnosed 2026-08-19 against prod):
+//   Prod serves from MORE THAN ONE Next instance behind IIS ARR + PM2, and a
+//   stale instance doesn't know newly-added routes. Every miss on such an
+//   instance used to return `NextResponse.redirect(...)` — a 307 — and Next
+//   served it carrying `Cache-Control: public, max-age=31536000, immutable`.
+//   Cloudflare duly cached the REDIRECT for a year:
+//     /pr-claight-logo-white.svg -> 307 -> /error-404  (cf HIT, Age 2157)
+//   long after the real file was on the origin. A one-second deploy gap could
+//   therefore break an asset for twelve months.
+//
+// These headers make every miss response uncacheable, so a miss can never
+// outlive the condition that caused it. They do NOT fix the stale-instance
+// root cause (that is a deploy/PM2 concern — all workers must be restarted
+// against the new build); they stop it from leaving permanent damage.
+const MISS_NO_CACHE_HEADERS = {
+  "Cache-Control": "no-store, max-age=0, must-revalidate",
+  "CDN-Cache-Control": "no-store",
+};
+
+/**
+ * Does this path look like a static FILE rather than a page?
+ *
+ * Matches a short trailing extension: ".svg", ".webp", ".css", ".woff2".
+ * Deliberately capped at 5 chars so a page slug that merely contains a dot —
+ * "/v2.5-pricing" — is NOT mistaken for an asset and keeps the friendly
+ * error page.
+ */
+const ASSET_EXTENSION = /\.[a-z0-9]{1,5}$/i;
+
 // This function will handle requests to dynamic `.xml` routes
 export async function GET(req: Request) {
   const temp = new URL(req.url);
@@ -28,7 +66,42 @@ export async function GET(req: Request) {
 
   // Only handle .xml requests (sitemaps) — skip everything else
   if (pathname.split(".").at(-1) !== "xml") {
-    return NextResponse.redirect(new URL("/error-404", req.url));
+    /**
+     * ASSET-LIKE MISS → honest, uncacheable 404.
+     *
+     * A missing image/font/stylesheet must never answer with a redirect to an
+     * HTML page. Redirecting one is wrong on every axis: the browser reports
+     * a broken image either way, and the 307 is what Cloudflare pinned for a
+     * year in the incident above. A 404 says exactly what happened and cannot
+     * be replayed as a redirect once the file is back.
+     *
+     * OLD (pre-2026-08-19) — assets took the same redirect as pages:
+     *   return NextResponse.redirect(new URL("/error-404", req.url));
+     */
+    if (ASSET_EXTENSION.test(pathname)) {
+      return new NextResponse(null, {
+        status: 404,
+        headers: MISS_NO_CACHE_HEADERS,
+      });
+    }
+
+    /**
+     * PAGE-LIKE MISS → unchanged destination, but now uncacheable.
+     *
+     * Kept as a redirect to the friendly /error-404 page so a mistyped URL
+     * still lands somewhere useful — changing that is a separate, SEO-visible
+     * decision (a redirect reads as a soft-404 to crawlers, where a real 404
+     * would be more honest). The only change here is MISS_NO_CACHE_HEADERS,
+     * so a miss served by a stale instance can't be cached and replayed to
+     * visitors that a healthy instance would have served correctly.
+     *
+     * NOTE the status stays 307 (NextResponse.redirect's default) — that is
+     * the diagnostic tell for this handler. The redirect middleware issues
+     * 301, so any 307 to /error-404 in the wild came from HERE, not there.
+     */
+    return NextResponse.redirect(new URL("/error-404", req.url), {
+      headers: MISS_NO_CACHE_HEADERS,
+    });
   }
 
   try {
@@ -36,7 +109,10 @@ export async function GET(req: Request) {
       `${process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${pathname}`,
     );
     if (response.status !== 200) {
-      return NextResponse.redirect(new URL("/error-404", req.url));
+      // Sitemap upstream said no — uncacheable redirect (see note above).
+      return NextResponse.redirect(new URL("/error-404", req.url), {
+        headers: MISS_NO_CACHE_HEADERS,
+      });
     }
     const xmlText = await response.text();
 
@@ -46,7 +122,11 @@ export async function GET(req: Request) {
     });
   } catch (err) {
     console.error("Error fetching sitemap:", err);
-    return NextResponse.redirect(new URL("/error-404", req.url));
+    // Backend unreachable/timed out. Uncacheable for the same reason: this is
+    // a transient upstream failure and must not be pinned by the CDN.
+    return NextResponse.redirect(new URL("/error-404", req.url), {
+      headers: MISS_NO_CACHE_HEADERS,
+    });
   }
 }
 
