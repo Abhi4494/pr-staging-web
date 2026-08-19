@@ -26,11 +26,18 @@ import { NAV_LINKS } from "./content";
 // Ref-based smooth scroll to sections (replaces #hash anchors, 2026-08-18).
 import { useDpwScroll } from "./DpwScrollNav";
 
+// Active-tab accent (design yellow, same token as the "Book a demo" pill).
+// 2026-08-18 brief: "make the tabs active inactive ... #FFE31F for active".
+const NAV_ACTIVE_CLS = "text-[#FFE31F]";
+const NAV_INACTIVE_CLS = "text-white/95 hover:text-white";
+
 export default function DpwHeader() {
   // menuOpen — mobile nav disclosure.
   const [menuOpen, setMenuOpen] = useState(false);
   // scrollTo(name) — smooth scrollIntoView on the registered section ref.
-  const { scrollTo } = useDpwScroll();
+  // activeSection — name of the section currently under the header line,
+  // fed by the provider's scroll spy; "" (or "top") means no tab is active.
+  const { scrollTo, activeSection } = useDpwScroll();
 
   return (
     // STICKY header (2026-08-18 brief) — pins to the top while the page
@@ -91,17 +98,25 @@ export default function DpwHeader() {
             #hash anchors. OLD:
               <a key={link.href} href={link.href} className="...">{link.label}</a> */}
         <nav className="flex items-center gap-7 tab-lg:hidden" aria-label="Page sections">
-          {NAV_LINKS.map((link) => (
-            <button
-              key={link.href}
-              type="button"
-              // href "#platforms" → registered section name "platforms".
-              onClick={() => scrollTo(link.href.slice(1))}
-              className="text-sm font-medium text-white/95 transition hover:text-white hover:underline hover:underline-offset-4"
-            >
-              {link.label}
-            </button>
-          ))}
+          {NAV_LINKS.map((link) => {
+            // href "#platforms" → registered section name "platforms".
+            const section = link.href.slice(1);
+            const isActive = activeSection === section;
+            return (
+              <button
+                key={link.href}
+                type="button"
+                onClick={() => scrollTo(section)}
+                // aria-current marks the tab for screen readers, not just colour.
+                aria-current={isActive ? "true" : undefined}
+                className={`text-sm font-medium transition hover:underline hover:underline-offset-4 ${
+                  isActive ? NAV_ACTIVE_CLS : NAV_INACTIVE_CLS
+                }`}
+              >
+                {link.label}
+              </button>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -141,21 +156,28 @@ export default function DpwHeader() {
           className="hidden border-t border-white/20 px-5 pb-4 tab-lg:block"
           aria-label="Page sections mobile"
         >
-          {NAV_LINKS.map((link) => (
-            <button
-              key={link.href}
-              type="button"
-              onClick={() => {
-                // Close the disclosure first so the collapsing menu doesn't
-                // shift the scroll destination mid-animation.
-                setMenuOpen(false);
-                scrollTo(link.href.slice(1));
-              }}
-              className="block w-full py-2.5 text-left text-sm font-medium text-white/95"
-            >
-              {link.label}
-            </button>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const section = link.href.slice(1);
+            const isActive = activeSection === section;
+            return (
+              <button
+                key={link.href}
+                type="button"
+                onClick={() => {
+                  // Close the disclosure first so the collapsing menu doesn't
+                  // shift the scroll destination mid-animation.
+                  setMenuOpen(false);
+                  scrollTo(section);
+                }}
+                aria-current={isActive ? "true" : undefined}
+                className={`block w-full py-2.5 text-left text-sm font-medium ${
+                  isActive ? NAV_ACTIVE_CLS : "text-white/95"
+                }`}
+              >
+                {link.label}
+              </button>
+            );
+          })}
           {/* Book a demo inside the menu — ONLY ≤425px, where the top-bar
               pill is hidden (user request 2026-08-18). Redirects to the PR
               /contact-us page like the top-bar pill. */}
