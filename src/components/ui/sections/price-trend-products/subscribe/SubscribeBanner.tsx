@@ -7,7 +7,10 @@ import { containsString } from "@/utils/helpers";
 import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 
 const SubscribeBanner = ({ isUserLoggedIn }: { isUserLoggedIn: boolean }) => {
-  const { productName, breadcrumb, slug, langCode } = usePriceTrendSubscribe();
+  // `staticWords` (2026-08-19): localized-route-only; undefined on EN, so the
+  // <h1> below falls back to the original hardcoded "Product".
+  const { productName, breadcrumb, slug, langCode, staticWords } =
+    usePriceTrendSubscribe();
 
   const url = containsString(slug, "-price-trends")
     ? slug
@@ -29,7 +32,11 @@ const SubscribeBanner = ({ isUserLoggedIn }: { isUserLoggedIn: boolean }) => {
     <section className="mb-0">
       <div className="stn-pad-x pr-gradient-1 py-[25px]">
         <div>
-          <h1 className="stn-h1 text-white">Product</h1>
+          {/* ORIGINAL (hardcoded EN, pre-2026-08-19):
+              <h1 className="stn-h1 text-white">Product</h1> */}
+          <h1 className="stn-h1 text-white">
+            {staticWords?.product || "Product"}
+          </h1>
           <BreadCrumbs>
             <BreadCrumb
               name="Home"

@@ -128,4 +128,52 @@ export type PriceTrendsStaticKey =
   | "newsletter_section"
   | "newsletter_subscribe_text"
   | "enter_email_address"
-  | "subscribe_button";
+  | "subscribe_button"
+  // ── /pricerequest sub-page (2026-08-19) ──────────────────────────────────
+  // Added after confirming against the LIVE `product/price-trend` response for
+  // 1-3-butadiene-price-trends (EN + ES both return all 10, translated). The
+  // backend had already shipped these keys; the union simply never listed them,
+  // so the pricerequest sub-page rendered hardcoded English on localized routes.
+  // Consumed by SubscribeForm.tsx (the 4 "what you'll unlock" bullets) and
+  // SubscribeBenefits.tsx (the 3 benefit cards).
+  //
+  // The EN copy currently returned by the API is a REWORDED variant of the
+  // hardcoded strings. Per the 2026-08-19 decision the backend will realign the
+  // EN values to the existing on-page copy, so the components below keep the
+  // current hardcoded strings as fallbacks and the EN route deliberately does
+  // NOT pass staticWords — English output is byte-identical to before.
+  // SubscribeForm feature bullets
+  | "real_time_historical_price_charts"
+  | "region_grade_currency_coverage"
+  | "daily_updates_forecast_trendlines"
+  | "direct_support_procurement_analysts"
+  // SubscribeBenefits cards (heading + body per card)
+  | "assistance_from_experts"
+  | "one_stop_procurement_solution"
+  | "client_satisfaction"
+  | "customized_procurement_support"
+  | "assured_quality"
+  | "assured_quality_description"
+  // ── /pricerequest chrome (2026-08-19) ────────────────────────────────────
+  // The user supplied these as the payload the backend "will add" — but by the
+  // time the wiring was verified the API was ALREADY returning all four, so
+  // `static_words` went from 77 keys to 81. Confirmed live on
+  // 1-3-butadiene-price-trends:
+  //   EN → "Product" / "Read More" / "Request Form" / "Send Message"
+  //        (identical to the strings that were hardcoded here — so the EN page
+  //         is unaffected either way)
+  //   ES → "Producto" / "Leer Más" / "Formulario de Solicitud" / "Enviar Mensaje"
+  // Consumed as:
+  //   product      → SubscribeBanner <h1>
+  //   request_form → SubscribeBanner current breadcrumb (set in SubscribeContainer)
+  //   read_more    → SubscribeForm "Read More" link
+  //   send_message → SubscribeForm submit button label
+  // Each read keeps a `|| "<original English>"` fallback, so a language whose
+  // translation has not been published yet degrades to English instead of
+  // rendering an empty heading/button.
+  // NOTE: the "Home" breadcrumb + the form's field labels/placeholders/captcha
+  // label are still un-keyed — they need their own backend keys.
+  | "product"
+  | "read_more"
+  | "request_form"
+  | "send_message";

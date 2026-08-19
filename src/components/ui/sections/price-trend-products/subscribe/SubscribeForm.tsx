@@ -31,7 +31,12 @@ const defaultInputStyle = {
 };
 
 function SubscribeForm({ className, isUserLoggedIn }: Props) {
-  const { id, productName, slug, seoData, langCode } = usePriceTrendSubscribe();
+  // `staticWords` (2026-08-19): translated copy for this sub-page, present only
+  // on the localized /{lang}/resource-center/{slug}/pricerequest route. The EN
+  // route omits it, so the feature bullets below fall back to their original
+  // hardcoded English labels and the English page is unchanged.
+  const { id, productName, slug, seoData, langCode, staticWords } =
+    usePriceTrendSubscribe();
 
   const url = containsString(slug, "-price-trends")
     ? slug
@@ -273,9 +278,12 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
             region, grade, currency, and more. For customized dashboards or
             additional details, contact our team.`
             )}{" "}
+            {/* ORIGINAL (hardcoded EN, pre-2026-08-19): Read More
+                The leading {" "} is preserved so the space between the
+                description and the link is unchanged. */}
             <Link href={redirectUrl} className="text-blue-1">
               {" "}
-              Read More
+              {staticWords?.read_more || "Read More"}
             </Link>
           </p>
         </div>
@@ -291,7 +299,9 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
                 resourceName: productName || "",
                 resourceCategory: "Price Trend Product",
               }}
-              buttonText="Send Message"
+              // ORIGINAL (hardcoded EN, pre-2026-08-19):
+              //   buttonText="Send Message"
+              buttonText={staticWords?.send_message || "Send Message"}
               apiEndpoint="/api/submit" // Update with your actual API endpoint
               onSubmit={handleFormSubmit}
               isCountryDataNeeded={true} // Indicate that this field is a phone input
@@ -357,22 +367,34 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
                 overlap with the generic benefit cards rendered just below in
                 SubscribeBenefits.tsx. */}
             <ul className="space-y-4">
+              {/* 2026-08-19 — labels now read from `static_words` when the
+                  localized route supplies them. ORIGINAL (hardcoded EN) labels
+                  are preserved verbatim as the `||` fallbacks, which is what
+                  the EN route still renders (it passes no staticWords). */}
               {[
                 {
                   Icon: LineChart,
-                  label: "Real-time & historical price charts",
+                  label:
+                    staticWords?.real_time_historical_price_charts ||
+                    "Real-time & historical price charts",
                 },
                 {
                   Icon: Globe2,
-                  label: "Region, grade & currency-level coverage",
+                  label:
+                    staticWords?.region_grade_currency_coverage ||
+                    "Region, grade & currency-level coverage",
                 },
                 {
                   Icon: BellRing,
-                  label: "Daily updates with forecast trendlines",
+                  label:
+                    staticWords?.daily_updates_forecast_trendlines ||
+                    "Daily updates with forecast trendlines",
                 },
                 {
                   Icon: Headphones,
-                  label: "Direct support from procurement analysts",
+                  label:
+                    staticWords?.direct_support_procurement_analysts ||
+                    "Direct support from procurement analysts",
                 },
               ].map(({ Icon, label }, i) => (
                 <li key={i} className="flex items-start gap-3">
