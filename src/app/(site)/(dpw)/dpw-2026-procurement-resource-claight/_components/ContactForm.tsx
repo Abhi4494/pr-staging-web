@@ -3,36 +3,44 @@
  *
  * Page-local FORK of @/components/ui/sections/get-in-touch/ContactForm.tsx
  * (2026-08-19). Layout, copy and styling are unchanged from the napes
- * original; TWO things were rewired napes → dpw:
+ * original.
  *
- *   1. LEAD ENDPOINT. The napes form posts to the QR-scan endpoint
- *      (store-contact-qr-scan via src/lib/get-in-touch/api.ts). This one
- *      posts to the DEDICATED DPW endpoint (store-contact-dpw via
- *      src/lib/dpw/api.ts), so submissions from this campaign land in the
- *      same bucket as the /dpw page's two forms — the server stamps
- *      inquiryType:"dpw" on them. Without this the DPW campaign's leads
- *      would be indistinguishable from napes' in the admin panel.
- *      OLD: import { submitQRContactForm } from "@/lib/get-in-touch/api";
+ * ── LEAD ENDPOINT: back on the NAPES endpoint (2026-08-19, user brief:
+ *    "for the dpw-2026 form the api end point will be the same as the napes
+ *    one not the one in we are using in /dpw folder").
  *
- *   2. apiField NAMES. Bumped to the capitalised keys the shared
- *      mapDpwFormBody() expects (Name / Email / PhoneNumber / CompanyName /
- *      Designation / Message) so this form can reuse that mapper VERBATIM
- *      instead of hand-rolling a third copy of the payload mapping. Reusing
- *      it also inherits its phone normalisation, which is stricter than the
- *      napes original's plain space-strip: it reduces anything the visitor
- *      types — "+1 (905) 886-1391", "905.886.1391" — down to "+<digits>",
- *      which is the only shape the API accepts (it 400s on punctuation).
- *      Each field's `name` is untouched (lowercase) because it drives the
- *      DOM ids, the validation-error keys and the `field.name === "phone"`
- *      branch in the renderer below.
- *      OLD apiFields: name / phone / email / company / designation / message
+ *    So this form posts to the QR-scan endpoint — POST
+ *    /admin/auth/store-contact-qr-scan via submitQRContactForm in
+ *    src/lib/get-in-touch/api.ts — exactly like the page it was cloned from.
+ *
+ *    SUPERSEDED (the first cut of this file, 2026-08-19 earlier): it briefly
+ *    pointed at the DEDICATED DPW endpoint (store-contact-dpw via
+ *    src/lib/dpw/api.ts) so this campaign's leads would land in the same
+ *    bucket as the /dpw page's two forms. That was reversed by the brief
+ *    above — leads from THIS page now land in the qr-scan bucket alongside
+ *    napes', NOT with /dpw's. The two DPW surfaces therefore write to two
+ *    different tables by design; that is the requested behaviour, so don't
+ *    "fix" it back.
+ *      OLD: import { mapDpwFormBody, submitDpwContactForm } from "@/lib/dpw/api";
+ *
+ *    apiField names went back to the napes lowercase set with the endpoint
+ *    (name / phone / email / company / designation / message) — they had only
+ *    been capitalised (Name / PhoneNumber / …) to feed mapDpwFormBody, and
+ *    with that mapper gone the capitals had no consumer. Each field's `name`
+ *    was never touched: it drives the DOM ids, the validation-error keys and
+ *    the `field.name === "phone"` branch in the renderer below.
+ *
+ * ── SUCCESS UX: on-page popup, no redirect (2026-08-19, same brief:
+ *    "instead of redirecting show the popup just like we are doing in the
+ *    /dpw route"). See redirectTo={null} + <ThankYouPopup/> at the bottom of
+ *    this file and the note in ThankYouPopup.tsx.
  *
  * Uses FormProviderV2 for state management and country-code data.
  * Renders a CUSTOM form layout (not FormV2) to match the HTML design exactly.
  */
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useRef } from "react";
 import {
   FormProviderV2,
   useFormContextV2,
@@ -40,17 +48,17 @@ import {
 import type { Field } from "@/components/ui/common/forms/type";
 import type { OBJECT } from "@/types";
 import PhoneInput from "./PhoneInput";
-// DPW lead endpoint + the shared FormProviderV2-body → payload mapper.
-// OLD (napes): import { submitQRContactForm } from "@/lib/get-in-touch/api";
-import { mapDpwFormBody, submitDpwContactForm } from "@/lib/dpw/api";
+import ThankYouPopup from "./ThankYouPopup";
+// NAPES (QR-scan) lead endpoint — see the header note. Restored 2026-08-19.
+import { submitQRContactForm } from "@/lib/get-in-touch/api";
 
 /* Field definitions */
 const FIELDS: Field[] = [
   {
     name: "name",
     label: "Full Name",
-    // OLD (napes): apiField: "name"
-    apiField: "Name",
+    // Back to the napes key with the napes endpoint (was: "Name").
+    apiField: "name",
     type: "text",
     value: "",
     placeholder: "John Smith",
@@ -59,8 +67,8 @@ const FIELDS: Field[] = [
   {
     name: "phone",
     label: "Phone Number",
-    // OLD (napes): apiField: "phone"
-    apiField: "PhoneNumber",
+    // Back to the napes key with the napes endpoint (was: "PhoneNumber").
+    apiField: "phone",
     type: "phone",
     value: "",
     placeholder: "555 000 0000",
@@ -70,8 +78,8 @@ const FIELDS: Field[] = [
   {
     name: "email",
     label: "Email Address",
-    // OLD (napes): apiField: "email"
-    apiField: "Email",
+    // Back to the napes key with the napes endpoint (was: "Email").
+    apiField: "email",
     type: "email",
     value: "",
     placeholder: "john@company.com",
@@ -80,8 +88,8 @@ const FIELDS: Field[] = [
   {
     name: "company",
     label: "Company Name",
-    // OLD (napes): apiField: "company"
-    apiField: "CompanyName",
+    // Back to the napes key with the napes endpoint (was: "CompanyName").
+    apiField: "company",
     type: "text",
     value: "",
     placeholder: "Acme Corporation",
@@ -90,8 +98,9 @@ const FIELDS: Field[] = [
   {
     name: "designation",
     label: "Designation",
-    // OLD (napes): apiField: "designation"
-    apiField: "Designation",
+    // Back to the napes key with the napes endpoint (was: "Designation" —
+    // same word, but lowercase is what the hand-rolled mapping now reads).
+    apiField: "designation",
     type: "text",
     value: "",
     placeholder: "e.g. Procurement Manager, VP Supply Chain",
@@ -101,8 +110,8 @@ const FIELDS: Field[] = [
   {
     name: "message",
     label: "Message",
-    // OLD (napes): apiField: "message"
-    apiField: "Message",
+    // Back to the napes key with the napes endpoint (was: "Message").
+    apiField: "message",
     type: "textarea",
     value: "",
     placeholder:
@@ -129,45 +138,72 @@ const FIELDS: Field[] = [
 ];
 
 /**
- * Submit handler — maps the FormProviderV2 body to the DPW payload and posts
- * it. FormProviderV2 compiles the body keyed by each field's `apiField`, and
- * for the phone field (countryCodeRequired:true) it emits "<dial> <number>";
- * mapDpwFormBody handles both that and any punctuation the visitor typed.
+ * Submit handler — posts to the NAPES (QR-scan) endpoint, mapping the
+ * FormProviderV2 body by hand exactly like the napes original does.
  *
- * Throws on failure so FormProviderV2 knows the submission failed and shows
- * its error state. submitDpwContactForm itself never throws — it resolves to
+ * FormProviderV2 compiles the body keyed by each field's `apiField`, and for
+ * the phone field (countryCodeRequired:true) it emits "<dial> <number>" —
+ * e.g. "+91 9058861391". The API wants "+919058861391", hence the strip.
+ *
+ * The strip is a full non-digit strip rather than the napes original's
+ * `.replace(/\s+/g, "")` whitespace-only version. Cheap insurance: the API
+ * 400s on ANY punctuation ("Please provide a valid mobile number in
+ * international format"), and while FormProviderV2's handleChange already
+ * filters typed input down to digits, a pasted or browser-autofilled
+ * "+1 (905) 886-1391" is the kind of thing that quietly loses a lead. Same
+ * normalisation the /dpw mapper does.
+ *   OLD (napes original): const rawPhone = ((body.phone as string) || "").replace(/\s+/g, "");
+ *
+ * Throws on failure so FormProviderV2 catches it, shows the error toast, and
+ * — critically — leaves okRef false so the thank-you popup does NOT open on a
+ * failed lead. submitQRContactForm itself never throws: it resolves to
  * { success:false, message } for every failure path (validation, 429 rate
  * limit, 5xx, network drop, timeout), so `result.message` is always a
  * user-presentable string.
  *
- * OLD (napes) — hand-rolled mapping against the lowercase apiFields, posting
- * to the QR-scan endpoint:
- *   const rawPhone = ((body.phone as string) || "").replace(/\s+/g, "");
- *   const result = await submitQRContactForm({
- *     name: (body.name as string) || "",
- *     email: (body.email as string) || "",
- *     mobile: rawPhone,
- *     company_name: (body.company as string) || "",
- *     designation: (body.designation as string) || "",
- *     message: (body.message as string) || "",
- *   });
+ * SUPERSEDED (first cut of this file, 2026-08-19) — posted to the dedicated
+ * /dpw endpoint via the shared mapper, against the capitalised apiFields:
+ *   const result = await submitDpwContactForm(mapDpwFormBody(body));
+ *   if (!result.success) throw new Error(result.message);
+ *   return result.data;
+ *
+ * @param okRef - set true ONLY on a confirmed 200; read by the wrapper below
+ *   to decide whether to open the thank-you popup.
  */
-const submitContactForm = async (body: OBJECT): Promise<unknown> => {
-  const result = await submitDpwContactForm(mapDpwFormBody(body));
+const makeSubmitContactForm =
+  (okRef: React.RefObject<boolean>) =>
+  async (body: OBJECT): Promise<unknown> => {
+    okRef.current = false;
 
-  if (!result.success) {
-    throw new Error(result.message);
-  }
+    const phone = ((body.phone as string) || "").trim();
+    // "+91 9058861391" → "+919058861391"; "+1 (905) 886-1391" → "+19058861391"
+    const rawPhone = phone
+      ? (phone.startsWith("+") ? "+" : "") + phone.replace(/\D/g, "")
+      : "";
 
-  return result.data;
-};
+    const result = await submitQRContactForm({
+      name: (body.name as string) || "",
+      email: (body.email as string) || "",
+      mobile: rawPhone,
+      company_name: (body.company as string) || "",
+      designation: (body.designation as string) || "",
+      message: (body.message as string) || "",
+    });
+
+    if (!result.success) {
+      throw new Error(result.message);
+    }
+
+    okRef.current = true;
+    return result.data;
+  };
 
 /* Input style matching HTML exactly */
 const INPUT_CLASS =
   "w-full bg-[#f9f9f9] border-[1.5px] border-[#e5e5e5] rounded-[9px] py-[11px] px-[13px] text-[14px] text-black placeholder:text-[#9a9a9a] outline-none transition-all duration-200 focus:border-[#7847DC] focus:bg-white focus:shadow-[0_0_0_3px_rgba(120,71,220,0.1)]";
 
 /* Inner form renderer */
-function ContactFormInner({ onSuccess }: { onSuccess: () => void }) {
+function ContactFormInner({ onDone }: { onDone: () => void }) {
   const {
     fields,
     formData,
@@ -178,11 +214,19 @@ function ContactFormInner({ onSuccess }: { onSuccess: () => void }) {
   } = useFormContextV2();
 
   const onFormSubmit = async (e: React.FormEvent) => {
+    // handleSubmit swallows API errors (it catches and toasts them), so it
+    // resolves either way — the parent reads okRef to tell success from
+    // failure before deciding to open the thank-you popup. Awaiting is what
+    // guarantees okRef is already settled by the time onDone() runs.
     await handleSubmit(e);
     // OLD (napes): console.log("Form submitted successfully with data:", formData);
     // Dropped in this copy — it printed the visitor's name/email/phone into
     // the browser console on every submit.
-    setTimeout(() => onSuccess(), 100);
+    // OLD (first cut): setTimeout(() => onSuccess(), 100);
+    // The 100ms defer is gone with the redirect: onSubmit is awaited inside
+    // handleSubmit, so okRef is set before the await above returns and there
+    // is nothing left to wait for.
+    onDone();
   };
 
   return (
@@ -305,20 +349,48 @@ function ContactFormInner({ onSuccess }: { onSuccess: () => void }) {
 
 /* Outer wrapper */
 export default function ContactForm() {
+  // Thank-you popup visibility. Was `showSuccess` (which only ever fed the
+  // permanently-hidden inline bar below); now it also — and mainly — drives
+  // <ThankYouPopup/>, this page's replacement for the /thank-you redirect.
   const [showSuccess, setShowSuccess] = useState(false);
 
-  const handleSuccess = useCallback(() => {
+  /**
+   * Success flag. Needed because FormProviderV2.handleSubmit catches API
+   * failures internally (turning them into an error toast) and resolves
+   * normally either way — so "the submit finished" is NOT "the lead landed".
+   * makeSubmitContactForm sets this true only on a confirmed 200, which is
+   * what stops the thank-you popup opening on a failed submit. A ref, not
+   * state, because it must be readable synchronously right after the await
+   * without waiting for a re-render.
+   */
+  const okRef = useRef(false);
+
+  // Bind the ref into the submit fn. Not memoised on purpose: FormProviderV2
+  // only ever *calls* onSubmit inside handleSubmit — it never compares its
+  // identity or puts it in a dependency array — so a fresh closure per render
+  // costs nothing and avoids a useCallback with an un-analysable callee.
+  const submitContactForm = makeSubmitContactForm(okRef);
+
+  const handleDone = useCallback(() => {
+    // Failed submit → FormProviderV2 already showed an error toast; the
+    // visitor stays on the (still-filled) form. Nothing more to do here.
+    if (!okRef.current) return;
     setShowSuccess(true);
-    setTimeout(() => setShowSuccess(false), 7000);
+    // NOTE: no auto-dismiss timer. The napes original hid the inline bar
+    // after 7s; a modal that vanishes on its own would be worse than one the
+    // visitor closes, so the popup now stays until dismissed (× / Close /
+    // Escape / backdrop click).
+    // OLD: setTimeout(() => setShowSuccess(false), 7000);
   }, []);
 
   return (
     <div className="flex flex-col gap-[14px]">
       {/* Success bar — matches HTML exactly.
           NOTE: carried over from the napes original as-is, including the
-          `&& false` that keeps it permanently hidden (FormProviderV2 shows
-          its own thank-you state). Left alone deliberately so this copy
-          behaves identically to the page it was cloned from. */}
+          `&& false` that keeps it permanently hidden. On napes this was dead
+          because FormProviderV2 redirected to /thank-you instead; here it
+          stays dead because <ThankYouPopup/> below is the confirmation.
+          Left in place rather than deleted, per repo convention. */}
       {showSuccess && false && (
         <div
           className="flex items-center gap-[10px] rounded-[9px] px-[15px] py-[12px] text-[13.5px] a1"
@@ -349,12 +421,27 @@ export default function ContactForm() {
         isCountryDataNeeded={true}
         onSubmit={submitContactForm}
         clearAfterSubmit={true}
+        /**
+         * Stay on-page — the thank-you POPUP is the confirmation.
+         *
+         * Without this the provider falls back to its default
+         * redirectTo = THANK_YOU_ROUTE ("/thank-you"), which is what was
+         * navigating visitors off this campaign surface and into the main PR
+         * site shell. Same opt-out the two /dpw forms use.
+         */
+        redirectTo={null}
         testing={
           true
         } /* Skip captcha validation — this form has no captcha field */
       >
-        <ContactFormInner onSuccess={handleSuccess} />
+        <ContactFormInner onDone={handleDone} />
       </FormProviderV2>
+
+      {/* Thank-you popup — shown only on a confirmed successful submit. */}
+      <ThankYouPopup
+        open={showSuccess}
+        onClose={() => setShowSuccess(false)}
+      />
     </div>
   );
 }

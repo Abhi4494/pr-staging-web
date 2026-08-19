@@ -8,9 +8,8 @@
  *           hosts: only admin_sourcing_compass answers this route; both main
  *           PR API tiers (procurement_resource_api / _live) return
  *           `Cannot POST /api/v1/admin/auth/store-contact-dpw` (404). So NO
- *           new environment variable is required — but a dedicated
- *           NEXT_PUBLIC_DPW_CONTACT_API_URL is honoured first if it is ever
- *           set, so the two surfaces can be split later without a code change.
+ *           new environment variable is required, and none is read: this
+ *           module and src/lib/get-in-touch/api.ts share the one var.
  *
  * This is a PUBLIC endpoint — no x-auth-token needed (all verification calls
  * were made without one and succeeded), which is why this module uses native
@@ -39,13 +38,24 @@
  */
 
 /**
- * Dedicated var wins if present; otherwise fall back to the QR contact base,
- * which today points at the very same service. Both are NEXT_PUBLIC_* so they
- * are inlined at build time — this is a compile-time choice, not a runtime one.
+ * The one and only base for this service — the same var src/lib/get-in-touch
+ * /api.ts reads, because store-contact-dpw and store-contact-qr-scan live on
+ * the same host (admin_sourcing_compass). NEXT_PUBLIC_* is inlined at build
+ * time, so changing it in the environment needs a redeploy to take effect.
+ *
+ * SIMPLIFIED 2026-08-19 (user: "the base url is same so you can use
+ * NEXT_PUBLIC_QR_CONTACT_API_URL ... infact there is no
+ * NEXT_PUBLIC_DPW_CONTACT_API_URL variable in env"). It previously read a
+ * dedicated var first, purely as a future split-the-surfaces hook:
+ *   const BASE_URL =
+ *     process.env.NEXT_PUBLIC_DPW_CONTACT_API_URL ??
+ *     process.env.NEXT_PUBLIC_QR_CONTACT_API_URL;
+ * That var was never defined in any .env, so the ?? always fell through — the
+ * override was dead weight that only made the "not configured" error below
+ * name a variable nobody could find. If the two surfaces ever need different
+ * hosts, add the dedicated var back here deliberately.
  */
-const BASE_URL =
-  process.env.NEXT_PUBLIC_DPW_CONTACT_API_URL ??
-  process.env.NEXT_PUBLIC_QR_CONTACT_API_URL;
+const BASE_URL = process.env.NEXT_PUBLIC_QR_CONTACT_API_URL;
 
 /** Request body accepted by store-contact-dpw. */
 export interface DpwContactPayload {
@@ -153,7 +163,7 @@ export async function submitDpwContactForm(
 ): Promise<DpwContactResult> {
   if (!BASE_URL) {
     console.error(
-      "NEXT_PUBLIC_QR_CONTACT_API_URL (or NEXT_PUBLIC_DPW_CONTACT_API_URL) is not configured",
+      "NEXT_PUBLIC_QR_CONTACT_API_URL is not configured",
     );
     return {
       success: false,
