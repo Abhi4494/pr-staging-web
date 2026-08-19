@@ -8,6 +8,7 @@
 import SubscribeContainer from "@/components/ui/sections/price-trend-products/subscribe/SubscribeContainer";
 import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
 import {
+  asStaticWords,
   normalizeLangCode,
   pathForPriceTrendProduct,
 } from "@/lib/price-trends/lang";
@@ -133,7 +134,17 @@ async function LocalizedPriceTrendPriceRequest({
     notFound();
   }
 
-  const { price_trend_seo_data: seoData } = response;
+  // `static_words` (2026-08-19): the localized `product/price-trend` response
+  // already carries every key this sub-page needs — the 4 SubscribeForm feature
+  // bullets and the 3 SubscribeBenefits cards (verified live on EN + ES for
+  // 1-3-butadiene-price-trends). Until now the page only threaded `langCode`
+  // (for the breadcrumb / "Read More" hrefs) and left all copy hardcoded in
+  // English. `asStaticWords` narrows the untyped API blob to the
+  // PriceTrendsStaticKey-partial shape, returning `undefined` for anything that
+  // isn't a plain object — so a malformed/missing field degrades to the
+  // components' English fallbacks instead of throwing.
+  const { price_trend_seo_data: seoData, static_words } = response;
+  const staticWords = asStaticWords(static_words);
 
   return (
     <>
@@ -142,6 +153,10 @@ async function LocalizedPriceTrendPriceRequest({
         productName={response?.Name || slug.split("-").join(" ")}
         slug={slug}
         seoData={seoData}
+        // Localized route only. The EN pricerequest page deliberately omits
+        // this prop, so every consumer keeps its hardcoded English string via
+        // the `||` fallback and English output stays byte-identical.
+        staticWords={staticWords}
         // Localized route: pass the normalized lang code so the breadcrumb +
         // "Read More" links resolve to /{lang}/resource-center/{slug} instead
         // of the English path. (EN page omits this → links stay un-prefixed.)
