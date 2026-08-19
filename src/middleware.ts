@@ -169,6 +169,10 @@ async function getRedirectCached(url: string): Promise<string | null> {
 /** Routes that should bypass the redirect-lookup entirely */
 const SKIP_REDIRECT_ROUTES = [
   "/napes-2026-procurement-resource-claight",
+  // DPW copy of the above (2026-08-19). Same reasoning: it is a brand-new
+  // campaign URL, so it can NEVER have a legacy redirect mapping — the
+  // lookup would be a guaranteed miss costing ~2s of TTFB on a cold worker.
+  "/dpw-2026-procurement-resource-claight",
 ];
 
 export async function middleware(req: NextRequest) {
