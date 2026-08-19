@@ -104,6 +104,14 @@ const FIELDS: Field[] = [
     type: "text",
     value: "",
     placeholder: "e.g. Procurement Manager, VP Supply Chain",
+    // REQUIRED — as in the napes original. Briefly flipped to `false` on
+    // 2026-08-19 ("make the designation optional not required") and reverted
+    // the same day at the user's request, before shipping. So the label keeps
+    // its red asterisk (the renderer keys it off field.required) and
+    // FormProviderV2.validate keeps blocking on "Designation is required".
+    // Note the API itself treats this field as optional — an empty string
+    // persists as NULL — so making it optional again is a one-word change
+    // here with no backend involvement.
     required: true,
     style: { containerClass: "col-span-full" },
   },

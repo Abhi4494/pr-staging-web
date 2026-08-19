@@ -49,7 +49,13 @@ const inputCls =
 const labelCls = "mb-1.5 block text-[13px] font-semibold text-[#1B1338]";
 
 /* Field definitions — apiField names mirror the /contact-us form
-   (Name / Email / PhoneNumber / CompanyName / Message). */
+   (Name / Email / PhoneNumber / CompanyName / Message).
+
+   The `half` containerClass marker (2026-08-19) pairs Name + Email onto one
+   row on every screen above the mobile floor — see .dpw-modal-half in
+   dpw.css. Only these two carry it; every other field spans the full width
+   exactly as before. Same marker convention the sibling ContactForm.tsx
+   already uses for its 2-col rows. */
 const MODAL_FIELDS: Field[] = [
   {
     name: "name",
@@ -60,6 +66,7 @@ const MODAL_FIELDS: Field[] = [
     placeholder: "John Doe",
     required: true,
     customValidator: (v: string) => (v.trim() === "" ? "Name is required" : null),
+    style: { containerClass: "half" },
   },
   {
     name: "email",
@@ -71,6 +78,7 @@ const MODAL_FIELDS: Field[] = [
     required: true,
     customValidator: (v: string) =>
       !/\S+@\S+\.\S+/.test(v) ? "Invalid email address" : null,
+    style: { containerClass: "half" },
   },
   {
     name: "phone",
@@ -125,7 +133,14 @@ function ModalFormInner({ onDone }: { onDone: () => void }) {
 
   return (
     <form
-      className="mt-5 space-y-4"
+      /**
+       * 2-col grid (2026-08-19). Was `space-y-4`; the swap is visually
+       * identical while every child spans both columns — gap-4 reproduces the
+       * same 16px rhythm — and it is what lets the two `half` fields sit side
+       * by side above the mobile floor. Everything else, including the submit
+       * button and the required-note, keeps col-span-full.
+       */
+      className="mt-5 grid grid-cols-2 gap-4"
       onSubmit={async (e) => {
         // handleSubmit swallows errors internally (toast on failure) — the
         // submit fn flips a success flag read by the parent via onDone.
@@ -138,9 +153,15 @@ function ModalFormInner({ onDone }: { onDone: () => void }) {
         if (field.type === "captcha" || field.type === "captchaV2") return null;
         const hasError = !!validationErrors[field.name];
         const id = `dpw-m-${field.name}`;
+        // `half` → .dpw-modal-half, which is full-width on mobile and narrows
+        // to one column from 577px up (see dpw.css).
+        const isHalf = field.style?.containerClass === "half";
 
         return (
-          <div key={field.name}>
+          <div
+            key={field.name}
+            className={isHalf ? "dpw-modal-half" : "col-span-full"}
+          >
             <label className={labelCls} htmlFor={id}>
               {field.label}{" "}
               {field.required && <span className="text-red-500">*</span>}
@@ -191,11 +212,11 @@ function ModalFormInner({ onDone }: { onDone: () => void }) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-lg bg-[#7951BD] py-3 text-sm font-semibold text-white transition hover:bg-[#543585] disabled:cursor-not-allowed disabled:opacity-60"
+        className="col-span-full w-full rounded-lg bg-[#7951BD] py-3 text-sm font-semibold text-white transition hover:bg-[#543585] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Sending..." : CONTACT_MODAL.submitLabel}
       </button>
-      <p className="text-[11px] text-[#A8A3B3]"> <span className="text-red-500">*</span>{CONTACT_MODAL.requiredNote}</p>
+      <p className="col-span-full text-[11px] text-[#A8A3B3]"> <span className="text-red-500">*</span>{CONTACT_MODAL.requiredNote}</p>
     </form>
   );
 }
