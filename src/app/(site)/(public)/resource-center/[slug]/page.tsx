@@ -54,6 +54,7 @@ import {
   buildHreflangAlternates,
 } from "@/lib/price-trends/lang";
 import type { LanguageVersion } from "@/lib/localization/types";
+import { asStaticWords } from "@/lib/mcr/lang";
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
@@ -315,7 +316,12 @@ const PriceTrendProducts = async ({
     // left-side description column. No extra network round-trip — same
     // `fetchPostServerPriceTrendsProductDetail` call already in flight.
     ModifiedDate: modifiedDate,
+    //English static words dynamic
+    static_words,
   } = data;
+
+  const staticWords = asStaticWords(static_words);
+  
 
   const pageData = {
     id,
@@ -530,6 +536,7 @@ const PriceTrendProducts = async ({
           // empty case renders nothing (no empty shell, no CLS).
           latestNews={latestNews}
           authors={authors}
+          staticWords={staticWords}
           // Server "now" (2026-07-17): frozen epoch-ms handed to the client
           // HistoricalPriceTrend so its rolling-12-month default slice is
           // computed from a single stable timestamp (no SSR/hydration drift →

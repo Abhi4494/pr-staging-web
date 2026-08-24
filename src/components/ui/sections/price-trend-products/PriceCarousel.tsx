@@ -7,8 +7,9 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
-import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
+// import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 import ImageComp from "../../common/defaults/ImageComp";
+import PriceRequestModal from "./subscribe/PriceRequestModal";
 // "Latest Developments" card (2026-05-28) — RETIRED on resource-center
 // 2026-07-24. This right-column bordered card (opened a modal) is REPLACED by
 // the new inline <LatestDevelopmentInline/> block rendered in the LEFT
@@ -27,7 +28,7 @@ import LatestDevelopmentInline from "./LatestDevelopmentInline";
 // Banner.tsx so the CTA lands on /resource-center/{url}-price-trends/pricerequest.
 // next/link gives us prefetch-on-hover for free with zero INP cost (no new
 // click listener on our side — handled internally by the router).
-import Link from "next/link";
+import { useCallback, useState } from "react";
 // `formatDate` is the project-standard date formatter (see
 // src/utils/helpers.ts:546). It outputs "Mon DD, YYYY" via
 // `toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })`
@@ -371,33 +372,48 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   // deep-link that Banner.tsx already uses. The slug already comes
   // through context (mirror of Props.url in PriceTrendDetailContainer),
   // so no extra prop-drilling is needed.
-  const { clientLogos, testimonials, productName, url, staticWords, langCode } =
+  const {
+    clientLogos,
+    testimonials,
+    productName,
+    url,
+    staticWords,
+    langCode,
+    id,
+    seoData,
+  } =
     usePriceTrendProduct();
+  const [isPriceRequestOpen, setIsPriceRequestOpen] = useState(false);
+  const closePriceRequest = useCallback(
+    () => setIsPriceRequestOpen(false),
+    [],
+  );
 
   const needLatestText = staticWords?.need_latest || "Need latest";
   const priceText = staticWords?.prices || "price";
   const priceInsights =
     staticWords?.priceInsights ||
     "Get real-time price assessments, periodic trends, forecasts and price driver insights across key global markets.";
-  const unlockPriceInsightsNowText = staticWords?.unlock_price_insights_now || "Unlock Price Insights Now";
+  const unlockPriceInsightsNowText =
+    staticWords?.unlock_price_insights_now || "Unlock Price Insights Now";
 
   const ourClientsText = staticWords?.our_clients || "Our Clients";
 
-  // Build the pricerequest deep-link the same way Banner.tsx and
-  // ProcurementBasement do. Falls back to "#" when `url` is missing so the
-  // markup stays valid in degraded states (same contract as Banner.tsx).
-  //
-  // ORIGINAL (EN-only — pointed at the English pricerequest page even on a
-  // localized route):
-  //   const enquireHref = url
-  //     ? `/resource-center/${url}-price-trends/pricerequest`
-  //     : "#";
-  // Now: localize via the shared PT URL builder when a langCode is present; EN
-  // is the default (un-prefixed). The "-price-trends" suffix is added by the
-  // builder, so we pass the bare `url`.
-  const enquireHref = url
-    ? pathForPriceTrendProduct(url, langCode || "EN", "pricerequest")
-    : "#";
+  //   // Build the pricerequest deep-link the same way Banner.tsx and
+  // // ProcurementBasement do. Falls back to "#" when `url` is missing so the
+  // // markup stays valid in degraded states (same contract as Banner.tsx).
+  // //
+  // // ORIGINAL (EN-only — pointed at the English pricerequest page even on a
+  // // localized route):
+  // //   const enquireHref = url
+  // //     ? `/resource-center/${url}-price-trends/pricerequest`
+  // //     : "#";
+  // // Now: localize via the shared PT URL builder when a langCode is present; EN
+  // // is the default (un-prefixed). The "-price-trends" suffix is added by the
+  // // builder, so we pass the bare `url`.
+  // const enquireHref = url
+  //   ? pathForPriceTrendProduct(url, langCode || "EN", "pricerequest")
+  //   : "#";
 
   const style = {
     background:
@@ -470,12 +486,14 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   // are honored verbatim.
   const enquireCtaStyle: React.CSSProperties = {
     borderRadius: "999px",
-    background: "#FFB83C",
+    // background: "#FFB83C",
+    background: "#fff",
     boxShadow:
       "0 0 0 1px rgba(255, 255, 255, 0.40) inset, 0 8px 24px -6px rgba(61, 39, 0, 0.80), 0 0 28px 0 rgba(61, 39, 0, 0.50)",
-    color: "#06243A",
+    color: "#ff0000",
     fontFamily: "Inter",
-    fontSize: "14px",
+    // fontSize: "14px",
+    fontSize: "17px",
     fontWeight: 700,
     lineHeight: "normal",
     textAlign: "center",
@@ -546,16 +564,24 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             to the same destination. `mt-1` gives a touch of breathing
             room above the button without breaking the card's overall
             vertical rhythm. */}
-        <Link
-          href={enquireHref}
+        <button
+          type="button"
+          onClick={() => setIsPriceRequestOpen(true)}
           style={enquireCtaStyle}
           className="inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
         >
-          {unlockPriceInsightsNowText || "Unlock Price Insights Now"}
+          <ImageComp
+            src={"/price-trends/excel_download_green.webp"}
+            alt="Excel download"
+            width={50}
+            height={50}
+          />
+          {/* {unlockPriceInsightsNowText || "Unlock Price Insights Now"} */}
+          {unlockPriceInsightsNowText || "Download Free Sample"}
           {/* Inline arrow glyph — kept inline (raw SVG, currentColor)
               to match Banner.tsx's CTA and avoid pulling in another
               icon dep for a single glyph. */}
-          <svg
+          {/* <svg
             width="16"
             height="16"
             viewBox="0 0 24 24"
@@ -569,9 +595,21 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-          </svg>
-        </Link>
+          </svg> */}
+        </button>
       </div>
+
+      {isPriceRequestOpen && (
+        <PriceRequestModal
+          id={id ?? 0}
+          productName={productName ?? ""}
+          slug={url ?? ""}
+          seoData={seoData as Parameters<typeof PriceRequestModal>[0]["seoData"]}
+          langCode={langCode ?? undefined}
+          staticWords={staticWords ?? undefined}
+          onClose={closePriceRequest}
+        />
+      )}
 
       {/* "Latest Developments" card (2026-05-28) — RETIRED 2026-07-24.
           Moved OUT of the sticky right column and INTO the left analytical-
