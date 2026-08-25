@@ -580,6 +580,8 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             alt="Excel download"
             width={50}
             height={50}
+            customClassName="w-[20px]"
+            defaultImageClassName = "object-contain w-full h-full"
           />
           {/* {unlockPriceInsightsNowText || "Unlock Price Insights Now"} */}
           {unlockPriceInsightsNowText || "Download Free Sample"}

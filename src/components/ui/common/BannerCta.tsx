@@ -1,4 +1,11 @@
-import Link from "next/link";
+// 2026-08-25 — the CTA no longer navigates when a page wires the in-banner
+// popup: <BannerSampleTrigger/> renders the SAME `<Link href>` but intercepts a
+// plain left click and opens the request-sample popup instead. With no
+// BannerSamplePopupProvider above it, it falls through to the plain link — so
+// this file's behaviour is unchanged for any caller that doesn't opt in.
+// OLD (preserved per repo rule "never delete old code"):
+//   import Link from "next/link";
+import { BannerSampleTrigger } from "./BannerSamplePopup";
 import { ArrowRight } from "lucide-react";
 
 // In-banner CTA designed to live INSIDE an RD-page banner, beneath the
@@ -47,7 +54,10 @@ function BannerCta({
 }: Props) {
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
-      <Link
+      {/* OLD (preserved per repo rule "never delete old code") — plain
+          navigation, restored by swapping the two tag names back:
+            <Link href={href} className="...same classes...">  …  </Link> */}
+      <BannerSampleTrigger
         href={href}
         className="group flex items-center justify-between gap-3 w-full px-3 py-2.5 rounded-xl border border-white/20 bg-gradient-to-br from-[#FFB83C] to-[#FF9800] text-[#06243A] shadow-[0_4px_14px_rgba(255,184,60,0.35)] hover:shadow-[0_6px_18px_rgba(255,184,60,0.5)] hover:from-[#FFC72C] hover:to-[#FFA21F] transition-all btn-highlighted"
       >
@@ -67,7 +77,7 @@ function BannerCta({
           aria-hidden="true"
           className="shrink-0 transition-transform group-hover:translate-x-0.5"
         />
-      </Link>
+      </BannerSampleTrigger>
       {caption && (
         <p className="text-[11px] leading-snug italic text-white/80 text-center">
           {caption}

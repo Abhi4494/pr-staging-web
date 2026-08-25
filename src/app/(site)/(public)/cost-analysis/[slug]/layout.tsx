@@ -6,6 +6,10 @@ import ReportFAQ from "@/components/ui/common/ReportFAQ";
 import OrderReport from "@/components/ui/sections/preseability-report/OrderReport";
 import PricingDetails from "@/components/ui/sections/preseability-report/PricingDetails";
 import Banner from "@/components/ui/sections/report-sample/banner";
+// 2026-08-25 — client provider that owns the in-banner request-sample popup
+// and publishes its opener on context for the banner pill. See the wrapper note
+// in the JSX below.
+import { BannerSamplePopupProvider } from "@/components/ui/common/BannerSamplePopup";
 import ReportUseCases from "@/components/ui/sections/report-sample/ReportUseCases";
 import { fetchPostPricingDetails } from "@/lib/common/api";
 // "Latest Developments" card (2026-06-01): SSR first-page (limit 4) fetch for
@@ -357,12 +361,32 @@ export default async function Layout({
         {/* 2026-05-11: pass `slug` so the new "Request Sample" CTA in
             the banner can route to `/cost-analysis/<slug>/requestsample`
             — same target as navTabsList[1] below and the PCR card lists. */}
-        <Banner
-          reportDetail={reportDetail}
-          pricingDetails={pricingDetails}
-          authors={authors}
-          slug={slug}
-        />
+        {/* 2026-08-25 — the banner's "Request Sample" pill now OPENS the
+            request-sample popup instead of navigating to the `requestsample`
+            tab (user spec: banner CTAs only). The provider is a client
+            component wrapping a SERVER child — legal, and context still reaches
+            the pill because context resolves where an element is RENDERED.
+            `apiEndPoint`/`ReportId`/`resourceCategory` mirror what the PCR
+            REPORT request-sample page form submits (see
+            report-sample/RequestSample.tsx: "pcrreport", ReportId =
+            reportDetail.id, resourceCategory "PCR Report").
+            OLD (preserved per repo rule "never delete old code") — <Banner/>
+            was rendered directly, with no wrapper. */}
+        <BannerSamplePopupProvider
+          // `shortName` is the banner's own H1, so the popup header repeats the
+          // heading the user just clicked under.
+          productName={(reportDetail.shortName as string) || ""}
+          apiEndPoint="pcrreport"
+          ReportId={String(reportDetail.id ?? "")}
+          resourceCategory="PCR Report"
+        >
+          <Banner
+            reportDetail={reportDetail}
+            pricingDetails={pricingDetails}
+            authors={authors}
+            slug={slug}
+          />
+        </BannerSamplePopupProvider>
         <ReportOverview
           tabs={navTabsList}
           report={reportDetail}

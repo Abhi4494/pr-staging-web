@@ -49,6 +49,13 @@ import type { Author } from "@/lib/author/api";
 // tablet. Same href, label, and Factory icon as the desktop version,
 // so the user gets one consistent CTA regardless of viewport.
 import BannerCta from "../../common/BannerCta";
+// 2026-08-25 — in-banner request-sample popup. Wrapping <Banner/> publishes the
+// opener on context, which BOTH BannerCta instances on this page pick up: the
+// DESKTOP one (built as JSX inside `bannerData.rightSection` by the server
+// layout — reports/[slug]/layout.tsx — and rendered by <Banner/> here, i.e.
+// inside this provider) and the MOBILE twin below. Every other request-sample
+// link on the page (nav tabs, AdditionalLinks) is untouched and still navigates.
+import { BannerSamplePopupProvider } from "../../common/BannerSamplePopup";
 import { Factory } from "lucide-react";
 // "Latest Developments" card (2026-06-01): the same right-column news card
 // shipped on /resource-center/[slug], ported here per user ask. Now LIVE —
@@ -346,6 +353,21 @@ Props) {
             resourceCategory="Manufacturing Report"
           />
         )}
+        {/* 2026-08-25 — banner-CTA popup scope. Only <Banner/> is wrapped, so
+            nothing else on the page can accidentally pick up the trigger.
+            `apiEndPoint`/`ReportId`/`resourceCategory` mirror the values the
+            MCR request-sample PAGE form submits (see
+            mcr-reports-detail/RequestSample.tsx: endpoint "requestmrr",
+            ReportId = context id, resourceCategory "Manufacturing Report"), so
+            the lead lands in the CRM exactly where it did before.
+            OLD (preserved per repo rule "never delete old code") — the
+            <Banner/> below was rendered directly, with no wrapper. */}
+        <BannerSamplePopupProvider
+          productName={reportName}
+          apiEndPoint="requestmrr"
+          ReportId={String(id ?? "")}
+          resourceCategory="Manufacturing Report"
+        >
         <Banner
           {...bannerData}
           // leftExtra: the author byline ("Last Updated <date>" + "Written By")
@@ -379,6 +401,7 @@ Props) {
             icon={<Factory size={18} strokeWidth={2.25} />}
           />
         </Banner>
+        </BannerSamplePopupProvider>
         <AdditionalLinks />
         <NavLinks seclinks={tabsData} />
         {activeTabPath !== "pricing-details" ? (

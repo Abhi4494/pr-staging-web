@@ -273,3 +273,41 @@ button {
   animation: fadeUp 0.55s ease both;
   animation-delay: 0.16s;
 }
+/* =========================================================================
+   Sticky "Enquire" strip — resource-center RD page, mobile only
+   (2026-08-25, user spec)
+   -------------------------------------------------------------------------
+   The whole strip is now one red button, and it BLINKS so it reads as an
+   action rather than a banner (the EMR reference the user shared alternates
+   a light frame with a dark one).
+
+   The animation is attached via the extra `.is-blinking` class, which the
+   component only adds while the strip is actually on screen — so no frames
+   are spent animating an `opacity-0` element for the length of the page.
+
+   `background-color` (not `opacity`) is animated on purpose: opacity would
+   fight the strip's own show/hide opacity transition, and a compositor-only
+   background-color pulse costs no layout and no paint of the text.
+   ========================================================================= */
+@keyframes prEnquireBlink {
+  0%,
+  100% {
+    background-color: #d50000; /* bright red — the "on" frame */
+  }
+  50% {
+    background-color: #7a0000; /* deep red — the "off" frame */
+  }
+}
+
+.pr-enquire-blink.is-blinking {
+  animation: prEnquireBlink 1.2s steps(1, end) infinite;
+}
+
+/* Accessibility: users who ask for reduced motion get a solid red strip with
+   no flashing at all (a blinking full-width bar is exactly the kind of thing
+   this media query exists for). */
+@media (prefers-reduced-motion: reduce) {
+  .pr-enquire-blink.is-blinking {
+    animation: none;
+  }
+}
