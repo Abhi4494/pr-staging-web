@@ -633,7 +633,12 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
       <PopupModalV2
         isOpen={isPriceRequestOpen}
         onClose={closePriceRequest}
-        config={downloadFreeSampleConfig(productName ?? "")}
+        // 2026-08-25 — heading is built from TWO parts: the product name and a
+        // trailing suffix. Price trend has no suffix field in its API payload,
+        // and the page's own heading convention is "<Product> Price Trends", so
+        // it is supplied literally here.
+        //   OLD: config={downloadFreeSampleConfig(productName ?? "")}
+        config={downloadFreeSampleConfig(productName ?? "", "Price Trends")}
         apiEndPoint="requestpt"
         ProductId={String(id ?? "")}
         resourceName={productName ?? ""}

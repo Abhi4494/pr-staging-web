@@ -75,9 +75,16 @@ export interface PopupFormV2Config {
   /** CSS background for the header bar. Kept as a raw string so presets can
    *  hand over any gradient without needing a Tailwind arbitrary-value class. */
   headerGradient: string;
-  /** Bold white line in the header. Usually the report/product name. */
+  /** Bold white line in the header — the report / product NAME on its own. */
   title: string;
-  /** Lighter line under the title, e.g. "Download Free Sample". */
+  /**
+   * 2026-08-25 — trailing words appended to `title` to form the heading the
+   * page itself uses: "Price Trends" → "Sugar Price Trends", or the PCR API's
+   * `HeadingForProductionCost`. Kept as a SECOND prop rather than pre-joined by
+   * the caller so the two halves can be styled apart later. Empty = name only.
+   */
+  titleSuffix?: string;
+  /** Lighter line under the heading, e.g. "Download Free Sample". */
   subtitle: string;
   /** Value written into the hidden `cf_query_type` CRM field. */
   queryTypePrefix: string;
@@ -179,6 +186,17 @@ const CORPORATE_STEP_GENERIC_ALERT =
   "Generic email addresses are not accepted. Please enter your corporate email address.";
 const CORPORATE_STEP_SAME_EMAIL_ALERT =
   "This is the same email address you already provided. Please enter your corporate email address.";
+
+/**
+ * 2026-08-25 — TypeId the amend endpoint expects for a PRICE TREND lead.
+ *
+ * The submit response carries TypeId "1"-"3" for the MCR / PCR report / PCR
+ * product forms, but **null** for price trend — that form's own endpoint has no
+ * type to report. The amend endpoint still needs to know which table the
+ * RequestSampleId lives in, and price trend is 4 there, so null is translated
+ * to "4" on the way out rather than forwarded as-is.
+ */
+const PRICE_TREND_TYPE_ID = "4";
 
 // ── Country code selector ────────────────────────────────────────────────────
 // Local, EMR-shaped dial-code picker: a grey pill attached to the LEFT edge of
@@ -670,8 +688,14 @@ function PopupFormV2({
           // Backend contract: `ReportId` carries the RequestSampleId.
           ReportId: leadRef.requestSampleId,
           company_email: nextEmail,
-          // Echoed verbatim — null on price trend, "1"-"3" on MCR / PCR.
-          TypeId: leadRef.typeId,
+          // "1"-"3" echoed verbatim from the submit response (MCR / PCR report /
+          // PCR product). Price trend reports null there, so it is sent as "4" —
+          // see PRICE_TREND_TYPE_ID.
+          //
+          // OLD (pre-2026-08-25, preserved per repo rule "never delete old
+          // code") — forwarded the null straight through:
+          //   TypeId: leadRef.typeId,
+          TypeId: leadRef.typeId ?? PRICE_TREND_TYPE_ID,
         });
 
         // The amend always succeeds; `isPersonalEmail` is what decides the view.
@@ -716,6 +740,10 @@ function PopupFormV2({
   );
 
   // ── Header bar (shared by the form view and the thank-you view) ────────────
+  // Heading = name + trailing suffix, joined here (2026-08-25). They arrive as
+  // two separate config props precisely so this join is the ONLY place that
+  // decides how they read together.
+  const headingText = `${config.title} ${config.titleSuffix || ""}`.trim();
   const header = (
     <div
       style={{ background: config.headerGradient }}
@@ -726,7 +754,7 @@ function PopupFormV2({
       ) : null}
       <div className="min-w-0 pr-8">
         <p className="font-heading text-base font-bold leading-snug text-white md:text-lg">
-          {config.title}
+          {headingText}
         </p>
         <p className="mt-0.5 text-xs text-white/85 md:text-sm">
           {config.subtitle}
@@ -734,7 +762,15 @@ function PopupFormV2({
       </div>
       <button
         type="button"
-        onClick={() => closeForm?.(true)}
+        // 2026-08-25 — NO forceClose here. The shell decides: PopupModalV2
+        // ignores the flag and just closes, while RenderPopUp (../index.tsx)
+        // uses its absence to raise its "Discard changes?" dialog when fields
+        // are dirty. The thank-you Close buttons below still force, since there
+        // is nothing left to discard at that point.
+        //
+        // OLD (preserved per repo rule "never delete old code"):
+        //   onClick={() => closeForm?.(true)}
+        onClick={() => closeForm?.()}
         aria-label="Close form"
         className="absolute right-3 top-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/20 transition hover:bg-white/30"
       >

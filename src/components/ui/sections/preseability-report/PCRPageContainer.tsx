@@ -120,6 +120,12 @@ function PCRPageContainer(props: Props) {
             productId={productDetails.id as string}
             resourceName={productName}
             resourceCategory="Product"
+            // 2026-08-25 — same suffix the page's own H1 uses below
+            // (`HeadingForProductionCost`), so the popup header reads
+            // "<Product> Production Cost Report" rather than the bare name.
+            // Cast matches the H1 line below — `productDetails` is a loose
+            // record from LayoutPropsProvider, so its fields arrive as `{}`.
+            titleSuffix={(productDetails.titleSuffix as string) || ""}
           />
         )}
         <PreseabilityReportBanner

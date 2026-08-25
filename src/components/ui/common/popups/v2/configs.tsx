@@ -12,6 +12,7 @@
 //   --blue-1 #0029ff  (the submit button; matches EMR's blue almost exactly)
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { ChartColumn, ShoppingCart, Sparkles } from "lucide-react";
 import type { PopupFormV2Config } from "./PopupFormV2";
 
 // Shared header gradient: deep indigo → purple, left to right. Matches the EMR
@@ -63,23 +64,143 @@ export const PdfDownloadBadge = (
   </svg>
 );
 
+// Trust line under the submit button. Identical on every variant — declared
+// once so a copy change lands on all four popups at the same time.
+const V2_SECURE_NOTE = "Your data is secure and never sold or shared.";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 2026-08-25 — HEADING = NAME + TRAILING SUFFIX (two separate inputs).
+//
+// Every preset below is a factory taking the SAME two arguments:
+//   productName — the report / product name on its own ("Sugar").
+//   titleSuffix — the trailing words that turn it into the page's own heading
+//                 ("Price Trends" → "Sugar Price Trends", or the PCR API's
+//                 `HeadingForProductionCost` → "Sugar Production Cost Report").
+//
+// They are kept APART rather than pre-joined by the caller so the popup header
+// can render them independently later (different weight, wrap point, …) without
+// every call site having to change again.
+//
+// The suffix is dropped whenever `productName` is blank: the title then falls
+// back to the popup's own label, and "Request Customisation Price Trends" would
+// be nonsense.
+// ─────────────────────────────────────────────────────────────────────────────
+function buildV2Config(
+  base: Omit<PopupFormV2Config, "title" | "titleSuffix">,
+  /** Label used when no product/report name is available. */
+  fallbackTitle: string,
+  productName?: string,
+  titleSuffix?: string,
+): PopupFormV2Config {
+  const name = productName?.trim() || "";
+  return {
+    ...base,
+    title: name || fallbackTitle,
+    titleSuffix: name ? titleSuffix?.trim() || "" : "",
+  };
+}
+
 /**
  * "Download Free Sample" — the resource-center / price-trend product CTA.
- * `title` is per-page (the product name), so this is a factory, not a constant.
+ *
+ * OLD SIGNATURE (pre-2026-08-25, preserved per repo rule "never delete old
+ * code"): `downloadFreeSampleConfig(productName)` — single argument, no suffix.
+ * The new second argument is optional, so existing call sites still compile.
  */
 export function downloadFreeSampleConfig(
   productName: string,
+  titleSuffix?: string,
 ): PopupFormV2Config {
-  return {
-    formIdPrefix: "download-free-sample",
-    headerIcon: PdfDownloadBadge,
-    headerGradient: V2_HEADER_GRADIENT,
-    // Falls back to a generic label so an empty product name never renders a
-    // blank header line.
-    title: productName?.trim() || "Download Free Sample",
-    subtitle: "Download Free Sample",
-    queryTypePrefix: "Download Free Sample",
-    submitText: "Submit",
-    secureNote: "Your data is secure and never sold or shared.",
-  };
+  return buildV2Config(
+    {
+      formIdPrefix: "download-free-sample",
+      headerIcon: PdfDownloadBadge,
+      headerGradient: V2_HEADER_GRADIENT,
+      subtitle: "Download Free Sample",
+      queryTypePrefix: "Download Free Sample",
+      submitText: "Submit",
+      secureNote: V2_SECURE_NOTE,
+    },
+    "Download Free Sample",
+    productName,
+    titleSuffix,
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// The three legacy popups, restated as v2 presets (2026-08-25).
+//
+// `formIdPrefix` and `queryTypePrefix` are carried over VERBATIM from the old
+// ../RequestCustomisation.tsx / ../AskOurAnalyst.tsx / ../InquiryBeforeBuying.tsx
+// configs — those two strings reach Freshworks (the DOM scrape keys off the form
+// id, and `cf_query_type` is written straight from the prefix), so changing
+// either would silently re-label existing leads.
+//
+// What DOES change is the presentation: the per-popup gradient is replaced by the
+// shared V2 gradient and the title becomes the report/product name, with the old
+// title demoted to the subtitle line — that is what makes all four popups look
+// like one family. The original gradients live on in the legacy config files.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** "Request Customisation" — MCR / PCR detail pages. */
+export function requestCustomisationConfigV2(
+  productName?: string,
+  titleSuffix?: string,
+): PopupFormV2Config {
+  return buildV2Config(
+    {
+      formIdPrefix: "request-customization",
+      headerIcon: <Sparkles className="text-white" size={26} />,
+      headerGradient: V2_HEADER_GRADIENT,
+      subtitle: "Request Customisation",
+      queryTypePrefix: "Request Customisation",
+      submitText: "Submit",
+      secureNote: V2_SECURE_NOTE,
+    },
+    "Request Customisation",
+    productName,
+    titleSuffix,
+  );
+}
+
+/** "Ask Our Analyst" — MCR / PCR detail pages. */
+export function askOurAnalystConfigV2(
+  productName?: string,
+  titleSuffix?: string,
+): PopupFormV2Config {
+  return buildV2Config(
+    {
+      formIdPrefix: "ask-an-analyst",
+      headerIcon: <ChartColumn className="text-white" size={26} />,
+      headerGradient: V2_HEADER_GRADIENT,
+      subtitle: "Ask Our Analyst",
+      queryTypePrefix: "Ask Our Analyst",
+      submitText: "Submit",
+      secureNote: V2_SECURE_NOTE,
+    },
+    "Ask Our Analyst",
+    productName,
+    titleSuffix,
+  );
+}
+
+/** "Inquiry Before Buying" — MCR / PCR detail pages. */
+export function inquiryBeforeBuyingConfigV2(
+  productName?: string,
+  titleSuffix?: string,
+): PopupFormV2Config {
+  return buildV2Config(
+    {
+      formIdPrefix: "inquiry-before-buying",
+      headerIcon: <ShoppingCart className="text-white" size={26} />,
+      headerGradient: V2_HEADER_GRADIENT,
+      subtitle: "Inquiry Before Buying",
+      queryTypePrefix: "Inquiry Before Buying",
+      submitText: "Submit",
+      secureNote: V2_SECURE_NOTE,
+    },
+    "Inquiry Before Buying",
+    productName,
+    titleSuffix,
+  );
 }
