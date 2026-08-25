@@ -12,7 +12,12 @@
 //   --blue-1 #0029ff  (the submit button; matches EMR's blue almost exactly)
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { ChartColumn, ShoppingCart, Sparkles } from "lucide-react";
+// 2026-08-25 — the three migrated popups used to carry their own lucide
+// glyph in the header (Sparkles / ChartColumn / ShoppingCart). Dropped on
+// feedback: they read as generic AI-template icons. All four presets now show
+// the same PdfDownloadBadge below, which is what makes the family look like
+// one product. Import commented rather than deleted, per repo rule.
+// import { ChartColumn, ShoppingCart, Sparkles } from "lucide-react";
 import type { PopupFormV2Config } from "./PopupFormV2";
 
 // Shared header gradient: deep indigo → purple, left to right. Matches the EMR
@@ -150,7 +155,9 @@ export function requestCustomisationConfigV2(
   return buildV2Config(
     {
       formIdPrefix: "request-customization",
-      headerIcon: <Sparkles className="text-white" size={26} />,
+      // OLD (preserved per repo rule "never delete old code"):
+      //   headerIcon: <Sparkles className="text-white" size={26} />,
+      headerIcon: PdfDownloadBadge,
       headerGradient: V2_HEADER_GRADIENT,
       subtitle: "Request Customisation",
       queryTypePrefix: "Request Customisation",
@@ -171,7 +178,9 @@ export function askOurAnalystConfigV2(
   return buildV2Config(
     {
       formIdPrefix: "ask-an-analyst",
-      headerIcon: <ChartColumn className="text-white" size={26} />,
+      // OLD (preserved per repo rule "never delete old code"):
+      //   headerIcon: <ChartColumn className="text-white" size={26} />,
+      headerIcon: PdfDownloadBadge,
       headerGradient: V2_HEADER_GRADIENT,
       subtitle: "Ask Our Analyst",
       queryTypePrefix: "Ask Our Analyst",
@@ -192,7 +201,9 @@ export function inquiryBeforeBuyingConfigV2(
   return buildV2Config(
     {
       formIdPrefix: "inquiry-before-buying",
-      headerIcon: <ShoppingCart className="text-white" size={26} />,
+      // OLD (preserved per repo rule "never delete old code"):
+      //   headerIcon: <ShoppingCart className="text-white" size={26} />,
+      headerIcon: PdfDownloadBadge,
       headerGradient: V2_HEADER_GRADIENT,
       subtitle: "Inquiry Before Buying",
       queryTypePrefix: "Inquiry Before Buying",
