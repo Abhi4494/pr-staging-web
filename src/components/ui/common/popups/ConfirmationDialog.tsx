@@ -1,4 +1,5 @@
 import React from "react";
+import { createPortal } from "react-dom";
 import { AlertTriangle } from "lucide-react";
 
 type Props = {
@@ -59,10 +60,32 @@ function ConfirmationDialog({ isOpen, onConfirm, onCancel }: Props) {
     };
   }, [isOpen]);
 
-  if (!isOpen) return null;
+  // 2026-08-25 — Portal gate (same reason as ../index.tsx): `document` is
+  // absent during SSR, so the portal can only exist after the first client
+  // render. The dialog is closed on first paint, so nothing is lost.
+  const [isMounted, setIsMounted] = React.useState(false);
+  React.useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
-  return (
-    <div className="fixed z-[100] top-0 left-0 w-full h-full bg-black/80 flex items-center justify-center">
+  if (!isOpen || !isMounted) return null;
+
+  // 2026-08-25 — PORTALLED, AND RAISED ABOVE THE POPUP OVERLAY.
+  // ../index.tsx now portals its popup overlay to <body> at z-[9999]. This
+  // dialog is rendered by that same component but must sit ON TOP of it, so it
+  // portals too (a transformed ancestor would otherwise trap it) and moves from
+  // z-[100] to z-[10000]. Without both changes the "Discard changes?" prompt
+  // renders UNDERNEATH the popup it is asking about.
+  //
+  // OLD (preserved per repo rule "never delete old code"):
+  //   if (!isOpen) return null;
+  //   return (
+  //     <div className="fixed z-[100] top-0 left-0 w-full h-full bg-black/80 flex items-center justify-center">
+  //       ...
+  //     </div>
+  //   );
+  return createPortal(
+    <div className="fixed z-[10000] top-0 left-0 w-full h-full bg-black/80 flex items-center justify-center">
       <div
         ref={dialogRef}
         className="bg-white rounded-xl shadow-2xl p-6 mx-4 max-w-md w-full"
@@ -96,7 +119,8 @@ function ConfirmationDialog({ isOpen, onConfirm, onCancel }: Props) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

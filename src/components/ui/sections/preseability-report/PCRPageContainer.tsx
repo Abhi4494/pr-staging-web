@@ -6,6 +6,10 @@ import { Children } from "@/types";
 import { transformSlug } from "@/utils/helpers";
 import { useLayoutProps, useLayoutProp } from "@/providers/LayoutPropsProvider";
 import PreseabilityReportBanner from "./Banner";
+// 2026-08-25 — publishes the in-banner request-sample popup opener on context;
+// the two BannerCta instances inside the banner consume it. See the wrapper
+// note at the JSX below.
+import { BannerSamplePopupProvider } from "../../common/BannerSamplePopup";
 import ExtLinks from "./ExtLinks";
 import { PCRPricingPlan } from "@/interfaces";
 // Author Module (2026-06-04 — PCR PRODUCT pass). `authors` is read here only
@@ -120,8 +124,42 @@ function PCRPageContainer(props: Props) {
             productId={productDetails.id as string}
             resourceName={productName}
             resourceCategory="Product"
+            // 2026-08-25 — same suffix the page's own H1 uses below
+            // (`HeadingForProductionCost`), so the popup header reads
+            // "<Product> Production Cost Report" rather than the bare name.
+            // Cast matches the H1 line below — `productDetails` is a loose
+            // record from LayoutPropsProvider, so its fields arrive as `{}`.
+            titleSuffix={(productDetails.titleSuffix as string) || ""}
           />
         )}
+        {/* 2026-08-25 — banner-CTA popup scope. Both BannerCta instances inside
+            <PreseabilityReportBanner/> (the desktop one under the book image and
+            the `lg:hidden` mobile twin) now open the request-sample popup
+            instead of navigating to `/production-cost-report-store/<slug>/
+            request-sample`. ExtLinks below is deliberately OUTSIDE this wrapper
+            — its request-sample link keeps navigating, per user spec.
+            `apiEndPoint`/`ProductId`/`resourceCategory` mirror what the PCR
+            PRODUCT request-sample page form submits (see
+            preseability-report/request-sample/RequestSample.tsx: "pcrproduct",
+            ProductId = productDetails.id, resourceCategory "Product").
+            OLD (preserved per repo rule "never delete old code") — the banner
+            below was rendered directly, with no wrapper. */}
+        <BannerSamplePopupProvider
+          productName={productName}
+          // Same suffix the H1 and RenderPopUp above already use, so the popup
+          // header reads "<Product> Production Cost Report".
+          titleSuffix={(productDetails.titleSuffix as string) || ""}
+          apiEndPoint="pcrproduct"
+          ProductId={productDetails.id as string}
+          resourceCategory="Product"
+          // Freshworks identity copied VERBATIM from this page's own
+          // request-sample form (preseability-report/request-sample/
+          // RequestSample.tsx → additionalData). `cf_report_name` needs no
+          // override: that form sends `productDetails.name`, which is exactly
+          // what `productName` above resolves to.
+          formId="pcr-product-request-sample-form"
+          queryType="Request Sample - Product"
+        >
         <PreseabilityReportBanner
           h1Text={
             `${productName} ${productDetails.titleSuffix || ""}` as string
@@ -150,6 +188,7 @@ function PCRPageContainer(props: Props) {
           staticWords={staticWords}
           requestSampleHref={requestSampleHref}
         />
+        </BannerSamplePopupProvider>
         <ExtLinks
           handleHowToOrderReport={handleHowToOrderReport}
           handlePopUpOpen={handlePopUpOpen}

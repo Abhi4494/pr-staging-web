@@ -11,6 +11,13 @@ const APIFORMENDPOINTS = {
   requestmrr: "form/request-sample/mrr",
   requestpt: "form/request-sample/price-trend/product",
   applyJob: "form/apply/job",
+  // 2026-08-25 — corporate-email step of the v2 popup thank-you flow.
+  // Amends the email on an already-submitted lead. Shared by every request-sample
+  // variant (MCR / PCR report / PCR product / price trend), which is why the body
+  // carries a TypeId: it tells the backend which table the RequestSampleId is in.
+  // Body: { ReportId: <RequestSampleId>, company_email, TypeId }
+  // Returns: { statusCode, message, isPersonalEmail: boolean, data: [] }
+  emailupdate: "form/request-sample/email-update",
 };
 
 export async function fetchQuickFormAPI(

@@ -8,7 +8,11 @@ import Image from "next/image";
 // consumes the curated array.
 import WrittenBySection from "../../common/WrittenBySection";
 import type { Author } from "@/lib/author/api";
-import Link from "next/link";
+// 2026-08-25 — the banner's "Request Sample" pill switched from a plain <Link>
+// to the popup trigger (see the JSX below). `Link` is no longer referenced in
+// this file, so the import is commented rather than deleted, per repo rule.
+// import Link from "next/link";
+import { BannerSampleTrigger } from "../../common/BannerSamplePopup";
 import { PCRStaticKey } from "@/lib/pcr/static-translations";
 
 type Props = {
@@ -152,7 +156,20 @@ function Banner({ reportDetail, pricingDetails, authors, slug, requestSampleHref
                       to "#" only if `slug` somehow isn't threaded — the
                       layout always passes it, so the fallback is purely
                       defensive against future callers. */}
-                  <Link
+                  {/* 2026-08-25 — this banner pill now OPENS THE REQUEST-SAMPLE
+                      POPUP instead of navigating to the requestsample tab (user
+                      spec: banner CTAs only — every other link to that page,
+                      including navTabsList[1] and the PCR card lists, still
+                      navigates). <BannerSampleTrigger/> keeps the same `<a href>`
+                      so the URL stays a crawlable internal link and
+                      ctrl/cmd-click still opens the page; only a plain left
+                      click is intercepted. Falls back to plain navigation when
+                      no BannerSamplePopupProvider is mounted above it.
+                      OLD (preserved per repo rule "never delete old code"):
+                        <Link href={...} className="...same classes...">
+                          {requestSampleText || "Request Sample"}
+                        </Link> */}
+                  <BannerSampleTrigger
                     href={
                       requestSampleHref ||
                       (slug ? `/cost-analysis/${slug}/requestsample` : "#")
@@ -160,7 +177,7 @@ function Banner({ reportDetail, pricingDetails, authors, slug, requestSampleHref
                     className="inline-flex items-center justify-center gap-2 bg-[#FFB83C] hover:bg-[#FFC72C] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted"
                   >
                     {requestSampleText || "Request Sample"}
-                  </Link>
+                  </BannerSampleTrigger>
                 </div>
               </div>
             </div>

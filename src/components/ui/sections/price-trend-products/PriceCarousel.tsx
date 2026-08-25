@@ -9,7 +9,15 @@ import "swiper/css/pagination";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 // import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 import ImageComp from "../../common/defaults/ImageComp";
-import PriceRequestModal from "./subscribe/PriceRequestModal";
+// 2026-08-25 — EMR-parity popup for the "Download Free Sample" CTA below.
+// PriceRequestModal (the 2026-08-24 original) is untouched on disk at
+// ./subscribe/PriceRequestModal — only this import is commented out, because an
+// unused import fails `next lint`. Restore this line together with the
+// commented <PriceRequestModal/> render block near the CTA to roll back. The
+// new shell + form live in src/components/ui/common/popups/v2/.
+//   import PriceRequestModal from "./subscribe/PriceRequestModal";
+import PopupModalV2 from "../../common/popups/v2/PopupModalV2";
+import { downloadFreeSampleConfig } from "../../common/popups/v2/configs";
 // "Latest Developments" card (2026-05-28) — RETIRED on resource-center
 // 2026-07-24. This right-column bordered card (opened a modal) is REPLACED by
 // the new inline <LatestDevelopmentInline/> block rendered in the LEFT
@@ -372,16 +380,13 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   // deep-link that Banner.tsx already uses. The slug already comes
   // through context (mirror of Props.url in PriceTrendDetailContainer),
   // so no extra prop-drilling is needed.
-  const {
-    clientLogos,
-    testimonials,
-    productName,
-    url,
-    staticWords,
-    langCode,
-    id,
-    seoData,
-  } =
+  // 2026-08-25 — `url`, `langCode` and `seoData` were only ever read by the old
+  // <PriceRequestModal/> render block (now commented out below), so they are
+  // commented out here too — an unused destructured binding fails `next lint`.
+  // Restore these three keys alongside that block to roll back.
+  //   const { clientLogos, testimonials, productName, url, staticWords,
+  //           langCode, id, seoData } = usePriceTrendProduct();
+  const { clientLogos, testimonials, productName, staticWords, id } =
     usePriceTrendProduct();
   const [isPriceRequestOpen, setIsPriceRequestOpen] = useState(false);
   const closePriceRequest = useCallback(
@@ -575,6 +580,8 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             alt="Excel download"
             width={50}
             height={50}
+            customClassName="w-[20px]"
+            defaultImageClassName = "object-contain w-full h-full"
           />
           {/* {unlockPriceInsightsNowText || "Unlock Price Insights Now"} */}
           {unlockPriceInsightsNowText || "Download Free Sample"}
@@ -599,17 +606,46 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
         </button>
       </div>
 
-      {isPriceRequestOpen && (
-        <PriceRequestModal
-          id={id ?? 0}
-          productName={productName ?? ""}
-          slug={url ?? ""}
-          seoData={seoData as Parameters<typeof PriceRequestModal>[0]["seoData"]}
-          langCode={langCode ?? undefined}
-          staticWords={staticWords ?? undefined}
-          onClose={closePriceRequest}
-        />
-      )}
+      {/* ──────────────────────────────────────────────────────────────
+          "Download Free Sample" popup — 2026-08-25
+          ──────────────────────────────────────────────────────────────
+          Swapped from PriceRequestModal to the new EMR-parity PopupModalV2.
+          Same trigger (`isPriceRequestOpen`), same close handler, and the same
+          API contract the old modal used: endpoint "requestpt" with the product
+          id sent as `ProductId`, and resourceName / resourceCategory driving the
+          hidden Freshworks CRM fields — so no lead-routing behaviour changes.
+
+          ORIGINAL (preserved per repo rule "never delete old code" — restore by
+          re-enabling this block and removing the <PopupModalV2/> below; the
+          PriceRequestModal import above is deliberately left in place):
+            {isPriceRequestOpen && (
+              <PriceRequestModal
+                id={id ?? 0}
+                productName={productName ?? ""}
+                slug={url ?? ""}
+                seoData={
+                  seoData as Parameters<typeof PriceRequestModal>[0]["seoData"]
+                }
+                langCode={langCode ?? undefined}
+                staticWords={staticWords ?? undefined}
+                onClose={closePriceRequest}
+              />
+            )}
+      */}
+      <PopupModalV2
+        isOpen={isPriceRequestOpen}
+        onClose={closePriceRequest}
+        // 2026-08-25 — heading is built from TWO parts: the product name and a
+        // trailing suffix. Price trend has no suffix field in its API payload,
+        // and the page's own heading convention is "<Product> Price Trends", so
+        // it is supplied literally here.
+        //   OLD: config={downloadFreeSampleConfig(productName ?? "")}
+        config={downloadFreeSampleConfig(productName ?? "", "Price Trends")}
+        apiEndPoint="requestpt"
+        ProductId={String(id ?? "")}
+        resourceName={productName ?? ""}
+        resourceCategory="Price Trend Product"
+      />
 
       {/* "Latest Developments" card (2026-05-28) — RETIRED 2026-07-24.
           Moved OUT of the sticky right column and INTO the left analytical-

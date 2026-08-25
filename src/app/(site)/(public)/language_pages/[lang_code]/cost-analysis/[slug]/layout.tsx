@@ -6,6 +6,10 @@ import ReportFAQ from "@/components/ui/common/ReportFAQ";
 import OrderReport from "@/components/ui/sections/preseability-report/OrderReport";
 import PricingDetails from "@/components/ui/sections/preseability-report/PricingDetails";
 import Banner from "@/components/ui/sections/report-sample/banner";
+// 2026-08-25 — client provider that owns the in-banner request-sample popup
+// and publishes its opener on context for the banner pill. See the wrapper note
+// in the JSX below.
+import { BannerSamplePopupProvider } from "@/components/ui/common/BannerSamplePopup";
 import ReportUseCases from "@/components/ui/sections/report-sample/ReportUseCases";
 import { fetchPostPricingDetails } from "@/lib/common/api";
 // "Latest Developments" card is EN-ONLY (2026-07-24) — removed from every
@@ -369,14 +373,35 @@ export default async function Layout({
         {/* 2026-05-11: pass `slug` so the new "Request Sample" CTA in
             the banner can route to `/cost-analysis/<slug>/requestsample`
             — same target as navTabsList[1] below and the PCR card lists. */}
-        <Banner
-          reportDetail={reportDetail}
-          pricingDetails={pricingDetails}
-          authors={authors}
-          slug={slug}
-          requestSampleHref={pathForCostAnalysis(slug, langCode, "requestsample")}
-          staticWords={staticWords}
-        />
+        {/* 2026-08-25 — same in-banner popup treatment as the EN
+            cost-analysis layout; see the note there. The localized tree shares
+            report-sample/banner.tsx, so the pill picks the opener up from this
+            provider identically. The popup body itself is NOT translated yet
+            (PopupFormV2 has no static_words wiring), so the localized route
+            shows an English form — flagged for the lang-conversion pass.
+            OLD (preserved per repo rule "never delete old code") — <Banner/>
+            was rendered directly, with no wrapper. */}
+        <BannerSamplePopupProvider
+          productName={(reportDetail.shortName as string) || ""}
+          apiEndPoint="pcrreport"
+          ReportId={String(reportDetail.id ?? "")}
+          resourceCategory="PCR Report"
+          // Freshworks identity — same values as the EN tree (the CRM fields
+          // are deliberately NOT localized; only the visible chrome is). See
+          // the note on the EN layout for the resourceName / shortName split.
+          resourceName={(reportDetail.name as string) || ""}
+          formId="pcr-report-request-sample-form"
+          queryType="Request Sample - Production Cost Report"
+        >
+          <Banner
+            reportDetail={reportDetail}
+            pricingDetails={pricingDetails}
+            authors={authors}
+            slug={slug}
+            requestSampleHref={pathForCostAnalysis(slug, langCode, "requestsample")}
+            staticWords={staticWords}
+          />
+        </BannerSamplePopupProvider>
         <ReportOverview
           tabs={navTabsList}
           report={reportDetail}
