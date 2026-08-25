@@ -12,6 +12,14 @@ import { useEffect, useRef, useState } from "react";
 //   import "intl-tel-input/build/css/intlTelInput.css"; // Import the CSS for the library
 import type { Iti } from "intl-tel-input";
 
+/**
+ * intl-tel-input types `setCountry`/`geoIpLookup` against a literal union of
+ * every ISO2 code rather than plain `string`; detection returns a runtime
+ * string, so it needs one cast at the boundary. Derived from the library's own
+ * signature so it tracks any change to that union. Mirrors useCountryData.ts.
+ */
+type Iso2 = Parameters<Iti["setCountry"]>[0];
+
 // interface UsePhoneInputReturn {
 //   inputRef: React.RefObject<HTMLInputElement>;
 //   countryCode: string;
@@ -57,23 +65,36 @@ const usePhoneInput = (isNeeded = true) => {
       iti = intlTelInput(inputEl, {
         initialCountry: "auto",
         geoIpLookup: function (callback) {
-          // Was a direct browser call to ipapi.co — blocked by CORS (ipapi's
-          // free tier omits Access-Control-Allow-Origin for our origin). Now
-          // routed through our same-origin /api/geo proxy (Vercel geo header →
-          // ipapi server-to-server fallback). See src/app/api/geo/route.ts.
-          // fetch("https://ipapi.co/json/", {
-          //   headers: { Accept: "application/json" },
-          // })
-          fetch("/api/geo", {
-            headers: { Accept: "application/json" },
-          })
-            .then((resp) => resp.json())
+          // 2026-08-25: same switch as useCountryData.ts — see the long note
+          // there and in src/utils/detectCountry.ts. Short version: the
+          // /api/geo server proxy returned "us" to every visitor (ipapi
+          // rate-limits by calling IP and rejects the server runtime's
+          // User-Agent), so detection now runs in the BROWSER against
+          // CORS-open providers, carrying the visitor's own IP.
+          // OLD (preserved per repo "never delete old code" rule):
+          //   fetch("https://ipapi.co/json/", { headers: {...} })
+          //   fetch("/api/geo", { headers: { Accept: "application/json" } })
+          //     .then((resp) => resp.json())
+          //     .then((resp) => { callback(resp?.country || "us"); })
+          //     .catch(() => { callback("us"); });
+          import("@/utils/detectCountry")
+            .then(({ detectCountry }) => detectCountry())
             .then((resp) => {
-              const countryCode = resp?.country || "us";
+              // null = every source failed → US is the LAST step, not a guess
+              // dressed up as an answer.
+              const countryCode = (resp.country ?? "us") as Iso2;
               callback(countryCode);
+              // Force the selection so `countrychange` fires and setCountryCode
+              // below actually updates. With separateDialCode +
+              // initialCountry:"auto", ITI parks on the globe placeholder and
+              // never selects on its own, which left the dial code stuck on the
+              // seeded default even when detection succeeded. Mirrors what
+              // useCountryData has done since 2026-06-30.
+              iti?.setCountry(countryCode);
             })
             .catch(() => {
               callback("us");
+              iti?.setCountry("us");
             });
         },
         separateDialCode: true, // Ensure the dial code is separated
@@ -105,6 +126,20 @@ const usePhoneInput = (isNeeded = true) => {
         // }
       };
       inputEl.addEventListener("input", handleInput);
+
+      // 2026-08-25 — authoritative country sync; see the long note in
+      // useCountryData.ts. Short version: intl-tel-input caches the auto
+      // country in a module-level static, so `geoIpLookup` only ever runs for
+      // the FIRST instance on a page and every later phone field (popups,
+      // second forms) stayed on the "+1" seed. Each instance now resolves the
+      // country itself — `detectCountry()` is cached per tab, so this adds no
+      // network requests — and syncs state explicitly, because `setCountry`
+      // only fires `countrychange` when the country actually changes.
+      const { detectCountry } = await import("@/utils/detectCountry");
+      const detected = await detectCountry();
+      if (cancelled || !iti) return;
+      iti.setCountry((detected.country ?? "us") as Iso2);
+      onCountryChange();
     })();
 
     // Cleanup — this is the useEffect's return (NOT inside the async IIFE):

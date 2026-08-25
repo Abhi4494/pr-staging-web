@@ -21,7 +21,8 @@ No test runner is configured.
 
 - **Axios clients** in `src/lib/axios/`: `prLocalClientApi` (with Content-Type) and `prApiClientWithoutContent` (for FormData uploads). Both attach `x-auth-token` from `NEXT_PUBLIC_API_KEY`.
 - Feature-specific API modules (`pcr/`, `mcr/`, `price-trends/`, `forms/`, `seo-data/`, `homepage/`, `blog/`, etc.) export async functions consumed by pages and hooks.
-- Backend is a **Node** API at `NEXT_PUBLIC_LOCAL_BASE_URL` with versioned REST endpoints (`/api/v1/`). (The project was migrated from a legacy .NET app to Next/Node end-to-end; only the `login` page is still served from .NET. Self-hosted Node app sits behind IIS Application Request Routing (`ARR/3.0`) + Cloudflare, so prod responses carry an `X-Powered-By: ASP.NET` header that is an IIS default artifact, NOT evidence of a .NET backend.)
+- Backend is a **Node** API at `NEXT_PUBLIC_LOCAL_BASE_URL` with versioned REST endpoints (`/api/v1/`). (The project was migrated from a legacy .NET app to Next/Node end-to-end; only the `login` page is still served from .NET. Self-hosted Node app sits behind IIS Application Request Routing (`ARR/3.0`), so prod responses carry an `X-Powered-By: ASP.NET` header that is an IIS default artifact, NOT evidence of a .NET backend.)
+- **Cloudflare does NOT proxy `www.procurementresource.com`** (measured 2026-08-25: prod responses carry `X-Powered-By: ARR/3.0` only — no `cf-ray`, no `server: cloudflare`, i.e. DNS-only / grey-clouded). Never rely on Cloudflare-injected request headers (`cf-ipcountry`, `cf-connecting-ip`) in server code — they never arrive. This assumption is what broke geo detection site-wide; see `src/utils/detectCountry.ts`.
 
 ### Data Fetching
 

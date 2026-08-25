@@ -117,25 +117,39 @@ export default function PhoneInput({
    */
   const userPickedRef = useRef(false);
 
-  // 1) Ask the DPW-owned endpoint where the visitor is. Same-origin; the
-  //    Cloudflare-header path costs nothing, and the ipapi fallback is cached
-  //    per-IP for an hour server-side.
+  // 1) Ask where the visitor is.
+  //
+  //    2026-08-25 — WHY THIS NO LONGER CALLS /api/dpw-geo:
+  //    That route read Cloudflare's `cf-ipcountry` header, assuming Cloudflare
+  //    fronts www. It does not — prod responses carry only `X-Powered-By:
+  //    ARR/3.0`, no `cf-ray`, no `server: cloudflare`. The header never
+  //    arrived, its ipapi fallback was rate-limited/UA-blocked, so the route
+  //    answered `resolved: false` to everyone and this page showed +31 to
+  //    EVERY visitor regardless of location.
+  //
+  //    `detectCountry()` runs the lookup in the BROWSER against CORS-open
+  //    providers (ipinfo.io first), so it carries the visitor's own IP and its
+  //    rate limits are per-visitor. It still reports failure honestly
+  //    (`country: null`), which keeps +31 meaningful as a true last resort.
+  //    Sibling copy of this block lives in dpw/_components/DpwPhoneInput.tsx.
+  //
+  //    OLD (preserved per repo "never delete old code" rule):
+  //      fetch("/api/dpw-geo", { headers: { Accept: "application/json" } })
+  //        .then((resp) => resp.ok ? resp.json() : Promise.reject(...))
+  //        .then((resp) => {
+  //          setGeoIso(resp?.resolved && typeof resp.country === "string"
+  //            ? resp.country.toLowerCase() : "");
+  //        })
+  //        .catch(() => setGeoIso(""));
   useEffect(() => {
     let cancelled = false;
 
-    fetch("/api/dpw-geo", { headers: { Accept: "application/json" } })
-      .then((resp) =>
-        resp.ok ? resp.json() : Promise.reject(new Error(String(resp.status))),
-      )
+    import("@/utils/detectCountry")
+      .then(({ detectCountry }) => detectCountry())
       .then((resp) => {
         if (cancelled) return;
-        // `resolved: false` is the route saying "I don't know" rather than
-        // guessing a country — that's the case +31 exists for.
-        setGeoIso(
-          resp?.resolved && typeof resp.country === "string"
-            ? resp.country.toLowerCase()
-            : "",
-        );
+        // null = every source failed → "" keeps step 2 on +31.
+        setGeoIso(resp.country ?? "");
       })
       .catch(() => {
         if (!cancelled) setGeoIso("");

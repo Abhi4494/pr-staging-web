@@ -110,26 +110,44 @@ export default function DpwPhoneInput({
    */
   const userPickedRef = useRef(false);
 
-  // 1) Ask the DPW-owned endpoint where the visitor is. Same-origin; the
-  //    Cloudflare-header path costs nothing, and the ipapi fallback is cached
-  //    per-IP for an hour server-side, so mounting two of these on /dpw (the
-  //    inline form + the auto-opening modal) is cheap.
+  // 1) Ask where the visitor is.
+  //
+  //    2026-08-25 — WHY THIS NO LONGER CALLS /api/dpw-geo:
+  //    That route resolved the country from Cloudflare's `cf-ipcountry`
+  //    header, on the assumption that Cloudflare fronts www. IT DOES NOT —
+  //    prod responses carry only `X-Powered-By: ARR/3.0`, with no `cf-ray` and
+  //    no `server: cloudflare`, i.e. the domain is not proxied. The header was
+  //    therefore never present, its ipapi fallback was rate-limited/UA-blocked,
+  //    the route answered `resolved: false` to everyone, and this page showed
+  //    +31 to EVERY visitor — including the reported "opening it in India".
+  //
+  //    `detectCountry()` runs the lookup in the BROWSER against CORS-open
+  //    providers (ipinfo.io first — the approach EMR has always used), so the
+  //    request carries the visitor's own IP and rate limits are charged per
+  //    visitor rather than to one shared server IP. It still reports failure
+  //    honestly (`country: null`), which is what keeps +31 meaningful as a
+  //    last resort. The result is cached per tab and de-duplicated across
+  //    mounts, so the two inputs on /dpw (inline form + auto-opening modal)
+  //    share a single lookup.
+  //
+  //    OLD (preserved per repo "never delete old code" rule):
+  //      fetch("/api/dpw-geo", { headers: { Accept: "application/json" } })
+  //        .then((resp) => resp.ok ? resp.json() : Promise.reject(...))
+  //        .then((resp) => {
+  //          setGeoIso(resp?.resolved && typeof resp.country === "string"
+  //            ? resp.country.toLowerCase() : "");
+  //        })
+  //        .catch(() => setGeoIso(""));
   useEffect(() => {
     let cancelled = false;
 
-    fetch("/api/dpw-geo", { headers: { Accept: "application/json" } })
-      .then((resp) =>
-        resp.ok ? resp.json() : Promise.reject(new Error(String(resp.status))),
-      )
+    import("@/utils/detectCountry")
+      .then(({ detectCountry }) => detectCountry())
       .then((resp) => {
         if (cancelled) return;
-        // `resolved: false` is the route saying "I don't know" rather than
-        // guessing a country — that's the case +31 exists for.
-        setGeoIso(
-          resp?.resolved && typeof resp.country === "string"
-            ? resp.country.toLowerCase()
-            : "",
-        );
+        // country === null means every source failed — "" tells step 2 to stay
+        // on +31 rather than guessing a country.
+        setGeoIso(resp.country ?? "");
       })
       .catch(() => {
         if (!cancelled) setGeoIso("");
