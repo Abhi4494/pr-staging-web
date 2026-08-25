@@ -152,6 +152,13 @@ function PCRPageContainer(props: Props) {
           apiEndPoint="pcrproduct"
           ProductId={productDetails.id as string}
           resourceCategory="Product"
+          // Freshworks identity copied VERBATIM from this page's own
+          // request-sample form (preseability-report/request-sample/
+          // RequestSample.tsx → additionalData). `cf_report_name` needs no
+          // override: that form sends `productDetails.name`, which is exactly
+          // what `productName` above resolves to.
+          formId="pcr-product-request-sample-form"
+          queryType="Request Sample - Product"
         >
         <PreseabilityReportBanner
           h1Text={

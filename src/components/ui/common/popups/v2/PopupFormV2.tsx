@@ -70,6 +70,21 @@ import { SetState } from "@/types";
 export interface PopupFormV2Config {
   /** Prefix for the <form id> — used by Freshworks' DOM scrape + GTM selectors. */
   formIdPrefix: string;
+  /**
+   * 2026-08-25 — FULL form-id BASE, verbatim, bypassing the
+   * `${formIdPrefix}-${resourceCategory}` join below. `-v2` is still appended,
+   * so passing "mcr-report-request-sample-form" renders
+   * id="mcr-report-request-sample-form-v2" — byte-identical to what
+   * FormV2.tsx renders from `additionalData.formId` on the request-sample
+   * PAGE this popup replaced.
+   *
+   * WHY: Freshworks scrapes the form by its DOM id. When a CTA that used to
+   * navigate to that page now opens this popup instead, the id (like every
+   * other FW input — user spec 2026-08-25) must not change, or the lead
+   * arrives against a form the CRM doesn't recognise. Omitted → the join is
+   * used, unchanged.
+   */
+  formId?: string;
   /** Left-hand badge inside the gradient header bar (EMR shows a PDF badge). */
   headerIcon?: ReactNode;
   /** CSS background for the header bar. Kept as a raw string so presets can
@@ -86,8 +101,26 @@ export interface PopupFormV2Config {
   titleSuffix?: string;
   /** Lighter line under the heading, e.g. "Download Free Sample". */
   subtitle: string;
-  /** Value written into the hidden `cf_query_type` CRM field. */
+  /**
+   * Prefix for the hidden `cf_query_type` CRM field, joined with
+   * `resourceCategory` as `"<prefix> - <category>"`. Used unless `queryType`
+   * below overrides the whole value.
+   */
   queryTypePrefix: string;
+  /**
+   * 2026-08-25 — FULL `cf_query_type` value, verbatim, bypassing the
+   * prefix + category join above.
+   *
+   * WHY: this popup is now opened from CTAs that used to navigate to a
+   * request-sample PAGE, and those pages' forms send a query type that the
+   * join can't reproduce — the PCR report page sends
+   * "Request Sample - Production Cost Report" while its resourceCategory is
+   * "PCR Report", and the price-trend page sends a bare "Price Trend Product"
+   * with no prefix at all. The CRM value must not change just because the lead
+   * now comes from a popup (user spec 2026-08-25), so callers pass the exact
+   * string the old form sent. Omitted → the join is used, unchanged.
+   */
+  queryType?: string;
   /** Submit button label. Rendered uppercase by the button class. */
   submitText?: string;
   /** Trust line under the submit button. Pass "" to hide it entirely. */
@@ -901,7 +934,16 @@ function PopupFormV2({
       {header}
 
       <form
-        id={`${config.formIdPrefix}-${resourceCategory ? resourceCategory.split(" ").join("-").toLowerCase() : ""}-form-v2`}
+        // 2026-08-25 — `config.formId` wins when a preset needs to reproduce a
+        // specific page form's id exactly (see PopupFormV2Config.formId).
+        // OLD (preserved per repo rule "never delete old code") — the derived
+        // id, still used by every preset that sets no override:
+        //   id={`${config.formIdPrefix}-${resourceCategory ? ... : ""}-form-v2`}
+        id={
+          config.formId
+            ? `${config.formId}-v2`
+            : `${config.formIdPrefix}-${resourceCategory ? resourceCategory.split(" ").join("-").toLowerCase() : ""}-form-v2`
+        }
         data-fw-form="true"
         className="flex flex-col gap-4 px-5 py-5 md:px-6 md:py-6"
         onSubmit={handleSubmit}
@@ -1099,7 +1141,15 @@ function PopupFormV2({
           type="hidden"
           id="cf_query_type"
           name="cf_query_type"
-          value={`${config.queryTypePrefix} - ${resourceCategory || ""}`}
+          // 2026-08-25 — `config.queryType` wins when a preset must reproduce
+          // a page form's exact CRM value (see PopupFormV2Config.queryType).
+          // OLD (preserved per repo rule "never delete old code") — the join,
+          // still used by every preset that sets no override:
+          //   value={`${config.queryTypePrefix} - ${resourceCategory || ""}`}
+          value={
+            config.queryType ||
+            `${config.queryTypePrefix} - ${resourceCategory || ""}`
+          }
         />
         {!!resourceName && (
           <input

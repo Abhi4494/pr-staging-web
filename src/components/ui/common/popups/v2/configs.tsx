@@ -132,6 +132,50 @@ export function downloadFreeSampleConfig(
   );
 }
 
+/**
+ * "Download Free Sample", opened from an RD-page BANNER CTA — 2026-08-25.
+ *
+ * Visually identical to `downloadFreeSampleConfig` above (same badge, gradient,
+ * subtitle), but it carries the Freshworks identity of the request-sample PAGE
+ * the CTA used to navigate to.
+ *
+ * WHY: these CTAs stopped navigating and now open this popup. Per user spec
+ * ("all freshworks inputs will be same, no changes") the CRM must not be able
+ * to tell the difference — so the form id and `cf_query_type` are passed in
+ * verbatim from the page's own <FormProviderV2 additionalData> instead of being
+ * derived. The other two FW inputs already match without an override:
+ * `cf_report_name` = resourceName and `cf_report_segment` = resourceCategory,
+ * which the provider passes exactly as the page does.
+ *
+ * @param crm.formId    Page value of `additionalData.formId` — PopupFormV2
+ *                      appends "-v2" just like FormV2 does.
+ * @param crm.queryType Page value of `additionalData.queryType`, in full.
+ */
+export function requestSampleConfigV2(
+  productName: string,
+  titleSuffix: string | undefined,
+  crm: { formId: string; queryType: string },
+): PopupFormV2Config {
+  return buildV2Config(
+    {
+      // Kept for the fallback path only — `formId` below overrides it.
+      formIdPrefix: "download-free-sample",
+      formId: crm.formId,
+      headerIcon: PdfDownloadBadge,
+      headerGradient: V2_HEADER_GRADIENT,
+      subtitle: "Download Free Sample",
+      // Kept for the fallback path only — `queryType` below overrides it.
+      queryTypePrefix: "Download Free Sample",
+      queryType: crm.queryType,
+      submitText: "Submit",
+      secureNote: V2_SECURE_NOTE,
+    },
+    "Download Free Sample",
+    productName,
+    titleSuffix,
+  );
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // The three legacy popups, restated as v2 presets (2026-08-25).
 //

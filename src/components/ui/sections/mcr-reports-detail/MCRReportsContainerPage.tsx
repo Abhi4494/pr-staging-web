@@ -367,6 +367,12 @@ Props) {
           apiEndPoint="requestmrr"
           ReportId={String(id ?? "")}
           resourceCategory="Manufacturing Report"
+          // Freshworks identity copied VERBATIM from this page's own
+          // request-sample form (mcr-reports-detail/RequestSample.tsx →
+          // additionalData), so a banner-popup lead is indistinguishable from
+          // one raised on /reports/[slug]/request-sample.
+          formId="mcr-report-request-sample-form"
+          queryType="Request Sample - Manufacturing Report"
         >
         <Banner
           {...bannerData}

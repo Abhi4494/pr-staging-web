@@ -379,6 +379,15 @@ export default async function Layout({
           apiEndPoint="pcrreport"
           ReportId={String(reportDetail.id ?? "")}
           resourceCategory="PCR Report"
+          // Freshworks identity copied VERBATIM from this page's own
+          // request-sample form (report-sample/RequestSample.tsx →
+          // additionalData). NOTE the `resourceName` split: that form sends
+          // `report?.name` (the full report name) while the banner heading —
+          // and therefore `productName` above — uses `shortName`, so
+          // cf_report_name is passed separately to keep the CRM value identical.
+          resourceName={(reportDetail.name as string) || ""}
+          formId="pcr-report-request-sample-form"
+          queryType="Request Sample - Production Cost Report"
         >
           <Banner
             reportDetail={reportDetail}

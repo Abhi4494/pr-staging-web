@@ -37,7 +37,12 @@
 import React from "react";
 import Link from "next/link";
 import PopupModalV2 from "./popups/v2/PopupModalV2";
-import { downloadFreeSampleConfig } from "./popups/v2/configs";
+// 2026-08-25 — swapped from `downloadFreeSampleConfig` to the banner variant so
+// the popup keeps the request-sample PAGE's Freshworks identity (form id +
+// cf_query_type). User spec: "all freshworks inputs will be same, no changes".
+// OLD (preserved per repo rule "never delete old code"):
+//   import { downloadFreeSampleConfig } from "./popups/v2/configs";
+import { requestSampleConfigV2 } from "./popups/v2/configs";
 
 // ── Context ──────────────────────────────────────────────────────────────────
 // `null` is a MEANINGFUL default: "no popup is wired on this page, behave like
@@ -85,6 +90,25 @@ type ProviderProps = {
    *   MCR "Manufacturing Report" · PCR report "PCR Report" · PCR product "Product"
    */
   resourceCategory?: string;
+  /**
+   * 2026-08-25 — hidden Freshworks `cf_report_name`. Defaults to `productName`
+   * because on two of the three banners they ARE the same string; the PCR
+   * report page is the exception (its form sends `reportDetail.name` while the
+   * banner heading shows `shortName`), so it passes this explicitly.
+   */
+  resourceName?: string;
+  /**
+   * 2026-08-25 — the request-sample PAGE's own `additionalData.formId`
+   * (PopupFormV2 appends "-v2", exactly like FormV2 does) and its full
+   * `additionalData.queryType`. Passed straight through so a lead raised from
+   * this popup is indistinguishable in Freshworks from one raised on that page
+   * — user spec: "all freshworks inputs will be same, no changes".
+   *   MCR         "mcr-report-request-sample-form" / "Request Sample - Manufacturing Report"
+   *   PCR report  "pcr-report-request-sample-form" / "Request Sample - Production Cost Report"
+   *   PCR product "pcr-product-request-sample-form" / "Request Sample - Product"
+   */
+  formId: string;
+  queryType: string;
 };
 
 /**
@@ -100,6 +124,9 @@ export function BannerSamplePopupProvider({
   ProductId,
   ReportId,
   resourceCategory,
+  resourceName,
+  formId,
+  queryType,
 }: ProviderProps) {
   const [isOpen, setIsOpen] = React.useState(false);
 
@@ -116,9 +143,13 @@ export function BannerSamplePopupProvider({
   // as an object — the two PCR/MCR callers are server components, and keeping
   // the boundary props primitive avoids shipping a JSX-bearing config object
   // through the RSC payload.
+  // OLD (preserved per repo rule "never delete old code") — derived the CRM
+  // values from the shared preset, which re-labelled the lead as
+  // "Download Free Sample - <category>":
+  //   () => downloadFreeSampleConfig(productName, titleSuffix),
   const config = React.useMemo(
-    () => downloadFreeSampleConfig(productName, titleSuffix),
-    [productName, titleSuffix],
+    () => requestSampleConfigV2(productName, titleSuffix, { formId, queryType }),
+    [productName, titleSuffix, formId, queryType],
   );
 
   return (
@@ -135,7 +166,9 @@ export function BannerSamplePopupProvider({
         apiEndPoint={apiEndPoint}
         ProductId={ProductId}
         ReportId={ReportId}
-        resourceName={productName}
+        // cf_report_name. Defaults to the heading name — see `resourceName` on
+        // ProviderProps for why the PCR report banner overrides it.
+        resourceName={resourceName || productName}
         resourceCategory={resourceCategory}
       />
     </BannerSamplePopupContext.Provider>

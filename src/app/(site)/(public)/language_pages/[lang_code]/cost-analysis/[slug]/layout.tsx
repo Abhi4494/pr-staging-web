@@ -386,6 +386,12 @@ export default async function Layout({
           apiEndPoint="pcrreport"
           ReportId={String(reportDetail.id ?? "")}
           resourceCategory="PCR Report"
+          // Freshworks identity — same values as the EN tree (the CRM fields
+          // are deliberately NOT localized; only the visible chrome is). See
+          // the note on the EN layout for the resourceName / shortName split.
+          resourceName={(reportDetail.name as string) || ""}
+          formId="pcr-report-request-sample-form"
+          queryType="Request Sample - Production Cost Report"
         >
           <Banner
             reportDetail={reportDetail}
