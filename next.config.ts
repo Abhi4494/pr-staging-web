@@ -29,6 +29,40 @@ const nextConfig: NextConfig = {
   // from shipping their full packages when only a few exports are imported.
   experimental: {
     optimizePackageImports: ["lucide-react", "@nivo/core", "@nivo/line", "d3"],
+
+    // Build-worker memory guard (2026-08-25) — fixes intermittent
+    // "Jest worker encountered 2 child process exceptions, exceeding retry limit".
+    //
+    // WHAT WAS HAPPENING: `next build` fans static page generation out across
+    // jest-worker child processes. With this option off (the Next default),
+    // `getNumberOfWorkers()` in next/dist/build/index.js falls straight through
+    // to `experimental.cpus`, which itself defaults to `os.cpus().length - 1`
+    // — 11 workers on this 12-core box. Each worker is a full Node process that
+    // renders React pages AND makes live axios calls to the Node API, so 11 of
+    // them in parallel is several GB of heap. On a 16 GB machine that is already
+    // sitting at ~3 GB free, workers get OOM-killed the moment they spawn;
+    // jest-worker retries twice, then throws the "exceeding retry limit" error.
+    // It is intermittent precisely because it depends on what else is running.
+    //
+    // WHAT THIS DOES: switches worker count to the memory-aware formula
+    //   max(min(cpus, floor(freemem / 1GB)), 4)
+    // i.e. roughly one worker per GB of FREE memory, never fewer than 4 and
+    // never more than the cpus default. On this machine (~3-4 GB free) that is
+    // 4 workers instead of 11; on a well-resourced build box (Vercel, the
+    // self-hosted prod builder) free memory is high so it still scales back up
+    // to the full 11 and build time is unaffected.
+    //
+    // DO NOT also set `experimental.cpus` here: an explicit `cpus` value that
+    // differs from the default is checked FIRST in getNumberOfWorkers() and
+    // returns early, which would silently disable this adaptive behaviour and
+    // hard-cap every machine — including CI — at that fixed number.
+    //
+    // CWV impact: NONE. This is build-time worker scheduling only — it changes
+    // no emitted HTML, JS, CSS or cache header, so LCP/TTFB/FCP/CLS/INP/TTI are
+    // all untouched. The only observable effect is build wall-clock on
+    // memory-starved machines (slightly slower, but it completes instead of
+    // crashing).
+    memoryBasedWorkersCount: true,
     // [LCP LAB EXPERIMENT — Lever A `inlineCss` — REVERTED 2026-06-30 after A/B]
     // `experimental.inlineCss: true` was re-applied and A/B-tested (mobile
     // Lighthouse, median of 3, localhost prod build) against the JS-bundle
