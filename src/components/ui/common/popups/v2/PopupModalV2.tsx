@@ -187,10 +187,10 @@ function PopupModalV2({
       {/* `min-h-full` + centring: the card is vertically centred while it fits,
           and falls back to top-aligned-and-scrollable once it's taller than the
           viewport (plain `items-center` would clip its top edge instead). */}
-      <div className="flex min-h-full items-center justify-center p-4">
+      <div className="pv-overlay-pad flex min-h-full items-center justify-center p-4">
         <div
           ref={cardRef}
-          className={`w-full max-w-[520px] ${containerClassName}`}
+          className={`w-full max-w-[425px] ${containerClassName}`}
         >
           <PopupFormV2
             config={config}

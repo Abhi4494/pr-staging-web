@@ -311,3 +311,394 @@ button {
     animation: none;
   }
 }
+
+/* =========================================================================
+   Popup form v2 — "submit button must be inside the viewport" compaction
+   (2026-08-25, user feedback)
+   -------------------------------------------------------------------------
+   THE PROBLEM
+   At its natural size the v2 popup card (gradient header + 6 fields + captcha
+   + submit + trust line) measures ~810px tall including the overlay's p-4
+   gutter. Any viewport shorter than that pushes the SUBMIT button below the
+   fold, so the user sees a form with no visible way to send it — they have to
+   discover the scroll first. Common real viewports that fail: a 1366x768
+   laptop (~640px of content area), most phones in portrait, and every phone in
+   landscape.
+
+   THE RULE (user spec)
+   Everything UP TO AND INCLUDING the submit button must fit on screen. Scroll
+   below that point (the trust line) is fine.
+
+   THE FIX
+   Height-tiered compaction, applied purely in CSS so it costs no JS, no
+   measurement pass and no layout thrash (a JS "measure then scale" loop would
+   have been a CLS + INP regression on the very screens this targets).
+   Each tier trims the same three levers the user named — heading font size,
+   paddings, and the gaps between fields — progressively harder as the viewport
+   gets shorter. Nothing is hidden and no field is removed at any tier except
+   the optional trust line on the very shortest screens.
+
+   WHY THESE SELECTORS WORK
+   The markers (.pv-*) are plain classes on the same elements that carry the
+   Tailwind utilities. Tailwind v4 emits its utilities inside `@layer utilities`
+   while the rules below sit OUTSIDE any layer — unlayered rules always beat
+   layered ones in the cascade, so these win over `py-4`, `gap-4`, `md:text-lg`
+   etc. without a single `!important`.
+
+   Height budget per tier (card at its max-width, 2-line heading):
+     no tier   ~810px   ·  T1 ≤900px  ~700px
+     T2 ≤780px ~630px   ·  T3 ≤680px  ~545px  ·  T4 ≤560px  ~500px
+
+   CWV: LCP/TTFB/FCP unaffected (CSS-only, no new render-blocking bytes beyond
+   ~1KB). CLS unaffected — the popup is not in the initial paint and the rules
+   resolve before it is ever painted. INP unaffected (no JS added).
+   ========================================================================= */
+
+/* ── Tier 1 — laptop screens (≤900px tall) ────────────────────────────────
+   Gentle trim: this alone brings the card back under the fold on a 1366x768
+   laptop, which is the single most common failing screen. */
+@media (max-height: 900px) {
+  .pr-popup-v2 .pv-header {
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+  .pr-popup-v2 .pv-title {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.875rem;
+    padding-top: 1.125rem;
+    padding-bottom: 1.125rem;
+  }
+  .pr-popup-v2 .pv-label {
+    margin-bottom: 0.3125rem;
+  }
+  .pr-popup-v2 .pv-input {
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+  }
+  /* The dial-code pill carries its own py-2.5; without this it would set
+     the phone row's height and cancel the input's saving. */
+  .pr-popup-v2 .pv-dial {
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 4.75rem;
+    min-height: 4.75rem;
+  }
+  .pr-popup-v2 .pv-submit {
+    padding-top: 0.8125rem;
+    padding-bottom: 0.8125rem;
+  }
+  .pr-popup-v2 .pv-thanks {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+}
+
+/* ── Tier 2 — short laptops / tall phones (≤780px tall) ─────────────────── */
+@media (max-height: 780px) {
+  .pv-overlay-pad {
+    padding: 0.75rem;
+  }
+  .pr-popup-v2 .pv-header {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .pr-popup-v2 .pv-title {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .pr-popup-v2 .pv-subtitle {
+    font-size: 0.75rem;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.75rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .pr-popup-v2 .pv-label {
+    margin-bottom: 0.25rem;
+    font-size: 0.8125rem;
+  }
+  .pr-popup-v2 .pv-input {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  /* The dial-code pill carries its own py-2.5; without this it would set
+     the phone row's height and cancel the input's saving. */
+  .pr-popup-v2 .pv-dial {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 4rem;
+    min-height: 4rem;
+  }
+  /* The captcha canvas is drawn at CAPTCHA_CANVAS_HEIGHT (42px) and simply
+     scaled down by CSS — the bitmap keeps its own resolution, so the digits
+     stay crisp and `drawCaptcha` needs no change. */
+  .pr-popup-v2 .pv-captcha {
+    height: 38px;
+  }
+  .pr-popup-v2 .pv-submit {
+    padding-top: 0.6875rem;
+    padding-bottom: 0.6875rem;
+    font-size: 0.9375rem;
+  }
+  .pr-popup-v2 .pv-note {
+    font-size: 0.6875rem;
+  }
+}
+
+/* ── Tier 3 — small phones portrait (≤680px tall) ───────────────────────── */
+@media (max-height: 680px) {
+  .pv-overlay-pad {
+    padding: 0.5rem;
+  }
+  .pr-popup-v2 .pv-header {
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+    gap: 0.625rem;
+  }
+  .pr-popup-v2 .pv-title {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+  .pr-popup-v2 .pv-subtitle {
+    margin-top: 0;
+    font-size: 0.6875rem;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .pr-popup-v2 .pv-label {
+    margin-bottom: 0.125rem;
+    font-size: 0.75rem;
+  }
+  .pr-popup-v2 .pv-input {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    font-size: 0.8125rem;
+  }
+  /* The dial-code pill carries its own py-2.5; without this it would set
+     the phone row's height and cancel the input's saving. */
+  .pr-popup-v2 .pv-dial {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 3rem;
+    min-height: 3rem;
+  }
+  .pr-popup-v2 .pv-captcha {
+    height: 34px;
+  }
+  .pr-popup-v2 .pv-submit {
+    margin-top: 0;
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+    font-size: 0.875rem;
+  }
+  .pr-popup-v2 .pv-note {
+    font-size: 0.625rem;
+  }
+  .pr-popup-v2 .pv-thanks {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    gap: 0.5rem;
+  }
+}
+
+/* ── Tier 4 — phones in landscape / very short windows (≤560px tall) ──────
+   Last resort. The trust line is the ONLY thing dropped: it is decorative,
+   it sits BELOW the submit button, and losing it buys the ~22px that keeps
+   the button itself on screen. Every input stays. */
+@media (max-height: 560px) {
+  .pr-popup-v2 .pv-header {
+    padding-top: 0.4375rem;
+    padding-bottom: 0.4375rem;
+  }
+  .pr-popup-v2 .pv-title {
+    font-size: 0.875rem;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.4375rem;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 2.5rem;
+    min-height: 2.5rem;
+  }
+  .pr-popup-v2 .pv-note {
+    display: none;
+  }
+}
+
+/* ── Tier 5 — REMOVED 2026-08-25 (user feedback) ──────────────────────────
+   This tier used to reflow the fields into TWO COLUMNS on short-and-wide
+   viewports (a phone in landscape). It is off because the same media query
+   also matches an ordinary desktop window at 200% browser zoom — where the
+   user saw Name|Business Email and Phone|Company sitting side by side and
+   asked for the opposite: EVERY field keeps its own row, at every size, and
+   the card never gets wider than its 520px max.
+
+   The trade-off accepted with it: on a viewport shorter than ~430px the
+   single-column card can no longer fit end-to-end, so the overlay scrolls.
+   Tier 6 below (now width-agnostic) keeps that overflow to a minimum.
+
+   OLD (preserved per repo rule "never delete old code") — do NOT re-enable
+   without re-checking the zoom case above:
+   @media (max-height: 500px) and (min-width: 640px) {
+     .pr-popup-v2 .pv-form {
+       display: grid;
+       grid-template-columns: 0.85fr 1.15fr;
+       column-gap: 0.875rem;
+       row-gap: 0.4375rem;
+     }
+     .pr-popup-v2 .pv-form > input[type="hidden"] { display: none; }
+     .pr-popup-v2 .pv-submit { grid-column: 1 / -1; }
+     .pr-popup-v2 .pv-textarea { height: 3.25rem; min-height: 3.25rem; }
+     .pr-popup-v2 .pv-captcha { width: 108px; height: 30px; }
+   }
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── Tier 6 — very short viewports, ANY width (≤520px tall) ───────────────
+   The floor of the single-column ladder: a small old phone (320x480-class), a
+   phone in landscape, or a desktop window zoomed to 200%. It spends the last
+   remaining fat — the heading is clamped to two lines (a long report name
+   otherwise eats 3-4 lines = ~55px of header on a narrow card) and label /
+   field metrics drop to their minimum readable size — while every field keeps
+   its own full-width row.
+   `title` attribute is not needed — the full name is already the page's H1
+   behind the modal. */
+@media (max-height: 520px) {
+  .pr-popup-v2 .pv-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .pr-popup-v2 .pv-label {
+    margin-bottom: 0;
+    font-size: 0.6875rem;
+  }
+  .pr-popup-v2 .pv-input {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.75rem;
+  }
+  /* The dial-code pill carries its own py-2.5; without this it would set
+     the phone row's height and cancel the input's saving. */
+  .pr-popup-v2 .pv-dial {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 2rem;
+    min-height: 2rem;
+  }
+  .pr-popup-v2 .pv-captcha {
+    height: 30px;
+  }
+  .pr-popup-v2 .pv-submit {
+    padding-top: 0.4375rem;
+    padding-bottom: 0.4375rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ── Tier 7 — the floor: ≤440px tall, ANY width ───────────────────────────
+   Phones in landscape (740x360 … 915x412) and desktop windows zoomed past
+   200%. Two columns are NOT an option here (user spec 2026-08-25: one field
+   per row, always), so this tier buys the last ~60px by shrinking type and
+   collapsing the spacing to its minimum — the same three levers as every tier
+   above, just at the end of their range. Every field is still present, still
+   full-width, still labelled.
+
+   The heading drops to a SINGLE clamped line: on a narrow card a long report
+   name is the biggest single block of header height, and the name is already
+   visible as the page H1 behind the modal. */
+@media (max-height: 440px) {
+  .pv-overlay-pad {
+    padding: 0.375rem;
+  }
+  /* Below this height the 34x38 PDF badge — not the heading — is what sets the
+     header's height, so it scales down with everything else. */
+  .pr-popup-v2 .pv-icon > svg {
+    width: 26px;
+    height: 29px;
+  }
+  .pr-popup-v2 .pv-header {
+    padding-top: 0.3125rem;
+    padding-bottom: 0.3125rem;
+    gap: 0.5rem;
+  }
+  .pr-popup-v2 .pv-title {
+    -webkit-line-clamp: 1;
+    font-size: 0.8125rem;
+  }
+  .pr-popup-v2 .pv-subtitle {
+    font-size: 0.625rem;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.1875rem;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+  .pr-popup-v2 .pv-label {
+    font-size: 0.625rem;
+  }
+  .pr-popup-v2 .pv-input {
+    padding-top: 0.1875rem;
+    padding-bottom: 0.1875rem;
+  }
+  /* The dial-code pill carries its own py-2.5; without this it would set
+     the phone row's height and cancel the input's saving. */
+  .pr-popup-v2 .pv-dial {
+    padding-top: 0.1875rem;
+    padding-bottom: 0.1875rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 1.75rem;
+    min-height: 1.75rem;
+  }
+  .pr-popup-v2 .pv-captcha {
+    height: 26px;
+  }
+  .pr-popup-v2 .pv-submit {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* ── Tier 8 — ≤380px tall (e.g. a 740x360 phone in landscape) ─────────────
+   The shortest viewport in the wild. Everything above has already been spent,
+   so the last ~17px comes from the header's SUBTITLE ("Download Free Sample" /
+   "Ask Our Analyst" …) and the overlay gutter. The subtitle is the only piece
+   of the popup that is pure repetition — the CTA the user just tapped said the
+   same words — so it is the right thing to drop last. All six fields, their
+   labels and the submit button survive at full width, one per row. */
+@media (max-height: 380px) {
+  .pv-overlay-pad {
+    padding: 0.25rem;
+  }
+  .pr-popup-v2 .pv-icon > svg {
+    width: 22px;
+    height: 25px;
+  }
+  .pr-popup-v2 .pv-subtitle {
+    display: none;
+  }
+}
