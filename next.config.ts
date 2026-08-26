@@ -126,18 +126,40 @@ const nextConfig: NextConfig = {
     // Since our images rarely change, 1 year cache saves CPU and improves TTFB.
     minimumCacheTTL: 31536000,
 
-    domains: [
-      "api.claight.net",
-      "adminportal.procurementresource.com",
-      "adminportal-new.procurementresource.com",
-      "www.procurementresource.com",
-      "localhost",
-    ],
+    // 2026-08-26 — migrated off `images.domains`, which Next 15 logs on every
+    // boot as: `⚠ The "images.domains" configuration is deprecated. Please use
+    // "images.remotePatterns" configuration instead.` (seen in the PM2 error
+    // log). `domains` is protocol-agnostic, so each host is ported WITHOUT a
+    // `protocol` key — in remotePatterns `protocol` is optional and an omitted
+    // one matches http AND https, keeping the allow-list byte-for-byte as
+    // permissive as it was. Adding a protocol here would silently start
+    // rejecting the other scheme.
+    //
+    // OLD (preserved per repo rule "never delete old code"):
+    //   domains: [
+    //     "api.claight.net",
+    //     "adminportal.procurementresource.com",
+    //     "adminportal-new.procurementresource.com",
+    //     "www.procurementresource.com",
+    //     "localhost",
+    //   ],
     remotePatterns: [
+      // Pre-existing entry — kept exactly as it was (apex domain, https only).
       {
         protocol: "https",
         hostname: "procurementresource.com",
       },
+      // ── Ported from `domains` ────────────────────────────────────────────
+      { hostname: "api.claight.net" },
+      { hostname: "adminportal.procurementresource.com" },
+      // The admin portal that serves every news/blog banner image. NOTE: this
+      // host is also the one throwing `upstream image response timed out` in
+      // prod — that is an ORIGIN latency problem (Next's image optimiser gives
+      // an upstream 7s and it is not configurable), not an allow-list problem,
+      // so it is unaffected by this migration.
+      { hostname: "adminportal-new.procurementresource.com" },
+      { hostname: "www.procurementresource.com" },
+      { hostname: "localhost" },
     ],
 
     // Custom device sizes to match actual carousel display sizes
