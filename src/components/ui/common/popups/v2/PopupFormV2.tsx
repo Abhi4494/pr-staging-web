@@ -53,7 +53,7 @@ import { InputFields } from "@/data/Inputs";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import ImageComp from "../../defaults/ImageComp";
 import LoaderV6 from "../../loader/LoaderV6";
-import { CheckCircle2, ChevronDown, Lock, RefreshCw, X } from "lucide-react";
+import { CheckCircle2, ChevronDown, Lock, RefreshCw, Send, X } from "lucide-react";
 import React, {
   ReactNode,
   useCallback,
@@ -123,6 +123,13 @@ export interface PopupFormV2Config {
   queryType?: string;
   /** Submit button label. Rendered uppercase by the button class. */
   submitText?: string;
+  /**
+   * 2026-08-26 — CSS background for the SUBMIT button, so each popup variant
+   * keeps the accent gradient it had before the v2 migration (the three legacy
+   * popups each had their own; see ./configs.tsx). Raw string for the same
+   * reason as `headerGradient`. Omitted → the solid `bg-blue-1` fallback below.
+   */
+  submitGradient?: string;
   /** Trust line under the submit button. Pass "" to hide it entirely. */
   secureNote?: string;
 }
@@ -353,6 +360,22 @@ function PopupFormV2({
   onFormDataChange,
   config,
 }: PopupFormV2Props) {
+  // ───────────────────────────────────────────────────────────────────────
+  // 2026-08-26 — one resolved query-type value, used TWICE.
+  //
+  // It has always fed the hidden `cf_query_type` input (Freshworks). It now
+  // ALSO goes into the backend payload as `query_from_type` (see the submit
+  // handler below), matching what FormProviderV2 does for the page forms.
+  // Computed once here so the two can never drift apart — previously the
+  // fallback join was written inline on the input.
+  // ───────────────────────────────────────────────────────────────────────
+  const resolvedQueryType = useMemo(
+    () =>
+      config.queryType ||
+      `${config.queryTypePrefix} - ${resourceCategory || ""}`,
+    [config.queryType, config.queryTypePrefix, resourceCategory],
+  );
+
   // Field set mirrors the EMR modal exactly: Name, Business Email, Phone,
   // Company, Any Additional Requirements, Captcha. `Country` is hidden and
   // auto-derived from the dial-code picker (same contract as ../PopupForm.tsx).
@@ -572,12 +595,26 @@ function PopupFormV2({
         Country: resolvedCountry,
         MobileNumber: `${effectiveCountryCode} ${formData.MobileNumber}`,
       };
+      // 2026-08-26 — `query_from_type` carries the same value as the hidden
+      // `cf_query_type` CRM input, so the backend can attribute the lead to
+      // the popup it came from (user spec). Always present here: every preset
+      // in ./configs.tsx sets a `queryTypePrefix`, so `resolvedQueryType` is
+      // never blank.
+      //
+      // OLD (preserved per repo rule "never delete old code"):
+      //   const apiBody =
+      //     ProductId !== ""
+      //       ? { ...body, ProductId }
+      //       : ReportId !== ""
+      //         ? { ...body, ReportId }
+      //         : { ...body };
+      const bodyWithQueryType = { ...body, query_from_type: resolvedQueryType };
       const apiBody =
         ProductId !== ""
-          ? { ...body, ProductId }
+          ? { ...bodyWithQueryType, ProductId }
           : ReportId !== ""
-            ? { ...body, ReportId }
-            : { ...body };
+            ? { ...bodyWithQueryType, ReportId }
+            : { ...bodyWithQueryType };
 
       try {
         if (apiEndPoint === "") throw new Error("No End Point");
@@ -642,6 +679,8 @@ function PopupFormV2({
       ProductId,
       ReportId,
       apiEndPoint,
+      // 2026-08-26 — added with the `query_from_type` payload key.
+      resolvedQueryType,
       validate,
       initialFormData,
       selectedCountryData?.dialCodePlus,
@@ -774,10 +813,39 @@ function PopupFormV2({
   );
 
   // ── Header bar (shared by the form view and the thank-you view) ────────────
-  // Heading = name + trailing suffix, joined here (2026-08-25). They arrive as
-  // two separate config props precisely so this join is the ONLY place that
-  // decides how they read together.
-  const headingText = `${config.title} ${config.titleSuffix || ""}`.trim();
+  // Heading = name + trailing suffix (2026-08-25). They arrive as two separate
+  // config props precisely so this is the ONLY place that decides how they read
+  // together.
+  //
+  // 2026-08-26 — the heading is now ALWAYS ONE LINE, at every viewport, and
+  // overflow is ellipsised rather than wrapped (user spec). The two halves are
+  // NOT concatenated any more, because the name must survive the truncation and
+  // only the suffix may be cut:
+  //
+  //   "Raw Sugar Manufacturing Plant Project Report Price Trends"
+  //    └─ name, kept ─────────────────────────────┘ └─ suffix, may ellipsis ─┘
+  //
+  // HOW: the name is `shrink-0` — flexbox may NEVER take a pixel off it — while
+  // the suffix is the only shrinkable item, so it absorbs the whole overflow
+  // and ellipsises on its own. `max-w-full` is what still lets the NAME
+  // truncate in the one case where cutting it is unavoidable: a name longer
+  // than the entire row (the suffix is already at zero by then). `min-w-0` on
+  // the suffix is what allows it to shrink below its text width at all;
+  // without it `truncate` never engages.
+  //
+  // A shrink FACTOR split (name 1 / suffix 999) was tried first and is wrong:
+  // proportional shrinking still hands the name ~1/1000th of the deficit, and a
+  // sub-pixel shortfall (85.57px of an 86px word) is enough for the browser to
+  // draw the ellipsis and drop three or four characters — "Raw Sug…" while the
+  // suffix still had 50px of slack left to give.
+  //
+  // OLD (pre-2026-08-26, preserved per repo rule "never delete old code") —
+  // single joined string that wrapped to 2-3 lines on narrow cards:
+  //   const headingText = `${config.title} ${config.titleSuffix || ""}`.trim();
+  //   <p className="pv-title font-heading text-base font-bold leading-snug text-white md:text-lg">
+  //     {headingText}
+  //   </p>
+  const headingSuffix = config.titleSuffix?.trim() || "";
   const header = (
     <div
       style={{ background: config.headerGradient }}
@@ -787,8 +855,23 @@ function PopupFormV2({
         <span className="pv-icon shrink-0">{config.headerIcon}</span>
       ) : null}
       <div className="min-w-0 pr-8">
-        <p className="pv-title font-heading text-base font-bold leading-snug text-white md:text-lg">
-          {headingText}
+        {/* `title` attribute so the full heading is still readable on hover /
+            to a screen reader when the suffix is visually cut off. */}
+        <p
+          className="pv-title flex min-w-0 items-baseline gap-[0.3em] font-heading text-base font-bold leading-snug text-white md:text-lg"
+          title={`${config.title} ${headingSuffix}`.trim()}
+        >
+          {/* Never shrinks; capped at the row width so an over-long name on
+              its own still ellipsises instead of overflowing the card. */}
+          <span className="pv-title-name max-w-full shrink-0 truncate">
+            {config.title}
+          </span>
+          {/* The only shrinkable half — absorbs all of the overflow itself. */}
+          {!!headingSuffix && (
+            <span className="pv-title-suffix min-w-0 shrink truncate">
+              {headingSuffix}
+            </span>
+          )}
         </p>
         <p className="pv-subtitle mt-0.5 text-xs text-white/85 md:text-sm">
           {config.subtitle}
@@ -1147,10 +1230,9 @@ function PopupFormV2({
           // OLD (preserved per repo rule "never delete old code") — the join,
           // still used by every preset that sets no override:
           //   value={`${config.queryTypePrefix} - ${resourceCategory || ""}`}
-          value={
-            config.queryType ||
-            `${config.queryTypePrefix} - ${resourceCategory || ""}`
-          }
+          // 2026-08-26 — hoisted to `resolvedQueryType` above so the API body
+          // sends the identical string as `query_from_type`.
+          value={resolvedQueryType}
         />
         {!!resourceName && (
           <input
@@ -1169,15 +1251,34 @@ function PopupFormV2({
           />
         )}
 
+        {/*
+          2026-08-26 — the button is back to the per-variant GRADIENT + a Send
+          glyph, matching the pre-v2 popups (../PopupForm.tsx rendered exactly
+          this pair). `bg-blue-1` stays as the fallback for any preset that does
+          not declare a gradient, so nothing breaks if one is added later.
+
+          OLD (preserved per repo rule "never delete old code"):
+            className={`pv-submit mt-1 w-full ... bg-blue-1 ...`}
+            {submitting ? "Submitting..." : config.submitText || "Submit"}
+        */}
         <button
           type="submit"
           disabled={submitting}
-          className={`pv-submit mt-1 w-full cursor-pointer rounded-lg bg-blue-1 py-3.5 text-base font-bold uppercase tracking-wide text-white transition hover:opacity-90 ${
+          style={
+            config.submitGradient
+              ? { background: config.submitGradient }
+              : undefined
+          }
+          className={`pv-submit mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg py-3.5 text-base font-bold uppercase tracking-wide text-white transition hover:opacity-90 ${
+            config.submitGradient ? "" : "bg-blue-1"
+          } ${
             submitting
               ? "pointer-events-none animate-pulse cursor-not-allowed"
               : ""
           } disabled:opacity-55`}
         >
+          {/* Hidden while submitting so the label can't wrap on narrow cards. */}
+          {!submitting && <Send size={18} />}
           {submitting ? "Submitting..." : config.submitText || "Submit"}
         </button>
 

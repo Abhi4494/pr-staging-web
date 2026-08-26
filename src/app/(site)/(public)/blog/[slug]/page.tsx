@@ -478,13 +478,48 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
       ? tagsResponse2.data
       : null;
 
-  const formattedDate = new Date(
-    blogDetail?.PublishedDate || "",
-  ).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  // Visible date under the hero banner (clock icon, no "Published"/"Updated"
+  // label beside it — so which of the two dates it carries is a pure editorial
+  // choice, not a copy contradiction).
+  //
+  // 2026-08-26 — switched from `PublishedDate` to `ModifiedDate` (user spec):
+  // most posts were written in 2024 but are re-reviewed regularly, and showing
+  // the stale original date made evergreen content look abandoned.
+  //
+  // GUARDED (2026-08-26). `ModifiedDate` is OPTIONAL on the `Blog` interface,
+  // and `new Date("")` / `new Date(<unparseable>)` is an Invalid Date whose
+  // `.toLocaleDateString()` returns the literal string "Invalid Date" — which
+  // would have been printed straight onto the page. Every blog the live API
+  // returns today carries a parseable `ModifiedDate` (verified across a sample
+  // on 2026-08-26, e.g. "Aug 18, 2026"), so this is belt-and-braces against a
+  // single null from the backend, not a bug being fixed. Three-step fallback:
+  //   1. `ModifiedDate` — the intended value.
+  //   2. `PublishedDate` — the pre-2026-08-26 behaviour, if 1 is missing.
+  //   3. the raw string — if the API ever sends a shape `Date` can't parse
+  //      (both fields are already human-formatted, e.g. "Aug 18, 2026"), print
+  //      it verbatim rather than "Invalid Date". Empty → renders nothing.
+  //
+  // OLD (pre-2026-08-26, preserved per repo rule "never delete old code"):
+  //   const formattedDate = new Date(
+  //     blogDetail?.PublishedDate || "",
+  //   ).toLocaleDateString("en-US", {
+  //     year: "numeric",
+  //     month: "short",
+  //     day: "numeric",
+  //   });
+  // OLD (2026-08-26, unguarded first cut — "Invalid Date" if the field is absent):
+  //   const formattedDate = new Date(
+  //     blogDetail?.ModifiedDate || "",
+  //   ).toLocaleDateString("en-US", { ... });
+  const rawBlogDate = blogDetail?.ModifiedDate || blogDetail?.PublishedDate || "";
+  const parsedBlogDate = new Date(rawBlogDate);
+  const formattedDate = isNaN(parsedBlogDate.getTime())
+    ? rawBlogDate
+    : parsedBlogDate.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
 
   const relatedBlogs = blogDetail?.relatedBlogs || [];
 

@@ -97,7 +97,7 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
               <BreadCrumbs>
                 <BreadCrumb name="Home" href="/" />
                 <BreadCrumb
-                  name="All Product"
+                  name="All Products"
                   href="/industrial-products-list"
                   separator={<span className={`mx-1 text-gray-2`}>/</span>}
                   />

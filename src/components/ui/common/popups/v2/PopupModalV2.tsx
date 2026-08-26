@@ -190,7 +190,19 @@ function PopupModalV2({
       <div className="pv-overlay-pad flex min-h-full items-center justify-center p-4">
         <div
           ref={cardRef}
-          className={`w-full max-w-[425px] ${containerClassName}`}
+          // 2026-08-26 — WIDER ON DESKTOP ONLY (user spec): the heading is a single
+          // ellipsised line now, and at 425px a full report name
+          // ("Raw Sugar Manufacturing Plant Project Report") was being cut on a
+          // 1440px screen where there is plenty of room. 560px lets a typical
+          // full name render whole; ≤1023px (tab-lg and down) keeps the 425px
+          // card unchanged, since narrow viewports have no spare width and the
+          // ellipsis is the intended behaviour there.
+          // NOTE: `tab-lg` is a MAX-width variant in this repo (see the
+          // @custom-variant block in globals.css), so the bare class is the
+          // desktop value and the variant is the small-screen override.
+          // OLD (preserved per repo rule "never delete old code"):
+          //   max-w-[425px]
+          className={`w-full max-w-[560px] tab-lg:max-w-[425px] ${containerClassName}`}
         >
           <PopupFormV2
             config={config}

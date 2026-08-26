@@ -292,12 +292,46 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
       }
     }, {});
 
+    // ─────────────────────────────────────────────────────────────────────
+    // 2026-08-26 — mirror `cf_query_type` into the BACKEND payload.
+    //
+    // Until now `additionalData.queryType` only reached Freshworks, via the
+    // hidden `cf_query_type` input FormV2 renders (see ./FormV2.tsx). The
+    // backend had no way to tell a "Contact Us" lead from a "Request Sample -
+    // Manufacturing Report" one, so the same value is now sent alongside the
+    // ordinary form data under the key `query_from_type` (key named by the
+    // user).
+    //
+    // Injected HERE, centrally, rather than at each call site because every
+    // `onSubmit` handler forwards the body it is handed verbatim — so one
+    // insertion covers all 14 forms that pass a `queryType`: the eight
+    // contact-us forms (contact-us, homepage, about-us, blog-detail,
+    // industries, complexity-reduction, price-trends, schedule-demo) and the
+    // RD forms (MCR request-sample, PCR report + PCR product request-sample,
+    // and the price-trend forms / subscribe modals).
+    //
+    // Guarded on a non-empty value so forms that pass NO `queryType`
+    // (careers, newsletter, …) keep their payload byte-identical — this must
+    // not silently add a key to leads that never carried one.
+    // `additionalData` is a `Record<string, unknown>`, so the type is checked
+    // rather than asserted — a non-string `queryType` would otherwise throw on
+    // `.trim()` and take the whole submit down.
+    const queryFromType =
+      typeof additionalData?.queryType === "string"
+        ? additionalData.queryType.trim()
+        : "";
+    const apiBodyWithQueryType = queryFromType
+      ? { ...apiBody, query_from_type: queryFromType }
+      : apiBody;
+
     setLoading(true);
     setError(null);
 
     try {
       if (onSubmit) {
-        await onSubmit(apiBody);
+        // OLD (preserved per repo rule "never delete old code"):
+        //   await onSubmit(apiBody);
+        await onSubmit(apiBodyWithQueryType);
         // On success, redirect to the thank-you page (default behaviour). When a
         // redirect target is set we're navigating away, so the in-page success
         // toast + form clear below are skipped — the thank-you page is the

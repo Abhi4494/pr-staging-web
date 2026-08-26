@@ -56,7 +56,7 @@ function Banner({ reportDetail, pricingDetails, authors, slug, requestSampleHref
               <BreadCrumb
                 // href={"/products/industrial-products-covered"}
                 href={"/cost-analysis"}
-                name="All Product"
+                name="All Products"
               />
               <BreadCrumb
                 name={reportDetail.breadcrumb as string}

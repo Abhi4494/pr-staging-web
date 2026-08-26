@@ -94,7 +94,28 @@ function NewsArticleDetailContainer(props: Props) {
                     <div className="flex absolute top-2 left-2 items-center gap-2 bg-black/50 p-2 rounded-lg">
                       <Clock className="w-4 h-4 text-white" />
                       <span className="block text-white text-sm">
-                        {props.PublishedDate}
+                        {/* 2026-08-26 — show the last-modified date instead of
+                            the original publish date (user spec; there is no
+                            "Published"/"Updated" label beside the clock icon,
+                            so either value reads correctly).
+
+                            Both fields arrive PRE-FORMATTED from the API
+                            (e.g. "Aug 18, 2026"), so they are printed verbatim
+                            — no `new Date()` parsing here, hence no way to
+                            render "Invalid Date".
+
+                            GUARDED (2026-08-26): `ModifiedDate` is OPTIONAL on
+                            the `Article` interface. Every article the live API
+                            returns today carries it (verified on 2026-08-26),
+                            but if one ever comes back without it the badge
+                            would render as a bare clock icon with no text —
+                            so fall back to `PublishedDate`, the pre-2026-08-26
+                            value.
+
+                            OLD (preserved per repo rule "never delete old code"):
+                              {props.PublishedDate}
+                              {props?.ModifiedDate} */}
+                        {props?.ModifiedDate || props?.PublishedDate}
                         {/* Sep 15, 2024 */}
                       </span>
                     </div>
