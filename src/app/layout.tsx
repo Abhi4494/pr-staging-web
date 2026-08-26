@@ -1,74 +1,54 @@
 /**
- * Root layout — bare shell shared by EVERY route group.
+ * PASSTHROUGH ROOT LAYOUT — renders NO <html> / <body>, only `children`.
  *
- * Owns ONLY:
- *   - <html> element
- *   - Font CSS variables (cascaded from <html> so descendants inherit)
- *   - globals.css critical styles
- *   - Default metadata + viewport
+ * 2026-08-26 — why this file exists (and why it is empty)
+ * ------------------------------------------------------
+ * The root-layout split earlier the same day DELETED this file so that each
+ * top-level route group could own its own <html> (that is what let the
+ * localized tree at /{lang}/... finally serve a real `lang` attribute in
+ * view-source instead of a hardcoded "en").
  *
- * Does NOT own (delegated to children — see /docs of each layout):
- *   - <head> / <body>          → (site) provides for site routes; (dashboard)
- *                                provides its own body (no head).
- *   - PR_Header / PR_Footer    → (site)/(public) only
- *   - Counter / categories     → (site)/(public)
- *   - Analytics / Webmaster    → (site) (the (dashboard) surface skips them)
- *   - ClientOnlyWidgets        → (site)
+ * Deleting it cost us `src/app/not-found.tsx` — the GLOBAL not-found that
+ * catches URLs matching NO route at all (e.g. /admin/author, /a/b/c). Next
+ * refuses to build a root-level not-found.tsx when there is no root layout
+ * above it ("not-found.tsx doesn't have a root layout"), so the branded
+ * ErrorPage was replaced by Next's built-in plain 404.
  *
- * Why so thin: each child group can opt in to the chrome and scripts it
- * actually needs. The (dashboard) surface ships zero analytics, no header, no
- * categories fetch — saves bytes + API hits. (The internal admin/ops tooling
- * that also lived off-chrome was removed 2026-07-07 — it now lives in the
- * standalone project-admin app.)
+ * This file brings the branded 404 back WITHOUT re-breaking `lang`:
+ *   - It satisfies Next's "every page needs a root layout" rule, so
+ *     src/app/not-found.tsx is legal again.
+ *   - It renders no markup of its own, so the FIRST element in the output is
+ *     still the <html> emitted by whichever group layout handles the request:
+ *       src/app/(site)/layout.tsx                            → lang="en"
+ *       src/app/(lang)/language_pages/[lang_code]/layout.tsx → lang={lang_code}
+ *       src/app/(dashboard)/layout.tsx                       → lang="en"
+ *       src/app/not-found.tsx                                → lang="en"
+ *     Each of those still emits a complete document; nothing about the
+ *     localized `lang` fix changes.
  *
- * Historical note: pre-route-groups, this layout fetched all 3 cached APIs
- * (counter / categories / headScript), rendered <head>+<body>+PR_Header+
- * PR_Footer+ClientOnlyWidgets, and the napes campaign page used inline CSS
- * to display:none the header/footer it didn't want. That hack is no longer
- * needed because (napes) is now a sibling of (public), not a child.
+ * Yes, Next's convention is that the root layout owns <html>/<body>. A
+ * passthrough is deliberate and was verified end-to-end (dev + prod build):
+ * no "Missing <html> and <body> tags in the root layout" warning is emitted,
+ * every tree renders exactly one <html>/<body>, and the localized pages keep
+ * their correct lang/dir in the raw HTML.
+ *
+ * SIDE EFFECT — an improvement, not a regression: with a root layout present
+ * again, Next's `isNavigatingToNewRootLayout()` sees the SAME root layout on
+ * both sides of an EN↔lang link, so those navigations are soft (RSC) again
+ * instead of the full page reloads the split had introduced. React 19 treats
+ * <html>/<body> as host SINGLETONS — they are never destroyed/recreated, only
+ * re-acquired with new attributes — so swapping between the two group layouts
+ * just updates lang/dir/class on the existing document element.
+ *
+ * DO NOT put <html>, <body>, globals.css, fonts, metadata or viewport in here.
+ * Anything rendered at this level would appear on EVERY tree and would once
+ * again make the localized <html> unreachable. Keep it a passthrough.
+ *
+ * The pre-split original (which DID render <html lang="en">) is preserved at
+ * dummy/old-code/2026-08-26/root-layout-split/app__layout.tsx.
  */
-import type { Metadata, Viewport } from "next";
-import "./globals.css"; // ← critical only (no footer/sections/gradients)
-
-import { Inter, Lora } from "next/font/google";
-
-// Inter — body font. Variable attached to <html> so every descendant
-// resolves var(--font-inter) without needing it on <body>.
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-  preload: true,
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-// Lora — heading font.
-const lora = Lora({
-  subsets: ["latin"],
-  variable: "--font-lora",
-  display: "swap",
-  preload: true,
-  weight: ["400", "500", "600", "700"],
-});
-
-export const metadata: Metadata = {
-  title: "Procurement Resource",
-  description: "Generated by create next app",
-  icons: { icon: "/fav.svg" },
-};
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1.0,
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  // No <head>, no <body>, no fetches. Each route group provides its own.
-  return (
-    <html lang="en" className={`${inter.variable} ${lora.variable}`}>
-      {children}
-    </html>
-  );
+  return <>{children}</>;
 }
