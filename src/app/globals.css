@@ -571,19 +571,25 @@ button {
 /* ── Tier 6 — very short viewports, ANY width (≤520px tall) ───────────────
    The floor of the single-column ladder: a small old phone (320x480-class), a
    phone in landscape, or a desktop window zoomed to 200%. It spends the last
-   remaining fat — the heading is clamped to two lines (a long report name
-   otherwise eats 3-4 lines = ~55px of header on a narrow card) and label /
-   field metrics drop to their minimum readable size — while every field keeps
-   its own full-width row.
-   `title` attribute is not needed — the full name is already the page's H1
-   behind the modal. */
+   remaining fat: label / field metrics drop to their minimum readable size,
+   while every field keeps its own full-width row.
+   2026-08-26 — the heading no longer needs a clamp here at all; it is one line
+   everywhere by construction (PopupFormV2 renders name + suffix as a flex row,
+   suffix ellipsising first) and carries its own `title` attribute for the full
+   text. The full name is also the page's H1 behind the modal. */
 @media (max-height: 520px) {
-  .pr-popup-v2 .pv-title {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-  }
+  /* 2026-08-26 — the 2-line clamp is GONE: the heading is now a single line at
+     every viewport (user spec), built as a flex row of name + suffix in
+     PopupFormV2 with the suffix ellipsising first. `display: -webkit-box` here
+     would override that flex row and re-introduce wrapping, so the whole rule
+     is retired rather than edited.
+     OLD (preserved per repo rule "never delete old code"):
+       .pr-popup-v2 .pv-title {
+         display: -webkit-box;
+         -webkit-box-orient: vertical;
+         -webkit-line-clamp: 2;
+         overflow: hidden;
+       } */
   .pr-popup-v2 .pv-form {
     gap: 0.25rem;
     padding-top: 0.5rem;
@@ -645,7 +651,10 @@ button {
     gap: 0.5rem;
   }
   .pr-popup-v2 .pv-title {
-    -webkit-line-clamp: 1;
+    /* 2026-08-26 — clamp dropped, the heading is single-line by construction
+       now (see the note in the max-height:520px tier above). Only the type
+       scale is still tier-specific here.
+       OLD: -webkit-line-clamp: 1; */
     font-size: 0.8125rem;
   }
   .pr-popup-v2 .pv-subtitle {

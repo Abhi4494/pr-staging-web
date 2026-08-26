@@ -8,6 +8,13 @@ import {
   SetState,
 } from "@/types";
 import React, { SyntheticEvent } from "react";
+// 2026-08-26: OG/Twitter share-image constants below now derive their URL from
+// the single source of truth in @/data/seoConstants instead of hardcoding the
+// production origin, so the next logo swap is a one-line change there.
+// seoConstants has ZERO runtime dependencies (string constants + pure arrow
+// functions), so pulling it into helpers.ts — which is imported almost
+// everywhere — adds no meaningful bundle weight.
+import { seoLogo } from "@/data/seoConstants";
 // 2026-06-30 (perf/lcp-lab-experiments — JS bundle action #2): react-toastify
 // used to be statically imported here. Because helpers.ts is imported by a very
 // large number of components across the app, that single static import dragged
@@ -744,13 +751,51 @@ export const sliceUntil = (text: string, keyword: string) => {
   return index !== -1 ? text.slice(0, index + keyword.length).trim() : text;
 };
 
-export const seoImage =
-  "https://www.procurementresource.com/pr-logo.webp";
+// Site-wide fallback share image.
+//
+// `seoImage` feeds `twitter.images` and `seoImageObj` feeds `openGraph.images`
+// in the `metadata` export of ~190 pages — it is what renders on a link preview
+// whenever a page has no image of its own.
+//
+// 2026-08-26 (two fixes in one):
+//
+//   1. LOGO SWAP. Was pointing at /pr-logo.webp, the RETIRED "Procurement
+//      Resource by CLAIGHT" stacked lockup. Now resolves to the current
+//      "Procurement Resource | claight" mark via seoLogo() — the same asset the
+//      header, footer and every JSON-LD schema use, so branding is finally
+//      consistent across page chrome, structured data and social previews.
+//
+//   2. HONEST DIMENSIONS. The old object declared width 1200 / height 630. That
+//      was never true: /pr-logo.webp is a 737x281 PNG (mislabelled .webp). The
+//      declared size is what crawlers use to lay the card out before the bytes
+//      arrive, so a wrong value makes the preview render badly. The values below
+//      are the real intrinsic dimensions of pr_claight_logo_v2.webp.
+//
+// NOTE for whoever touches this next: 1172x212 is a ~5.5:1 wordmark, not the
+// 1.91:1 that Facebook/X/LinkedIn want for a large summary card. It is CORRECT
+// metadata, but these platforms will letterbox it or fall back to a small
+// thumbnail. The proper fix is a purpose-built 1200x630 share card with the logo
+// centred on a branded background; when that asset exists, point the two
+// constants below at it and restore width 1200 / height 630.
+//
+// Old values (retired logo + fictional dimensions — kept for rollback):
+// export const seoImage =
+//   "https://www.procurementresource.com/pr-logo.webp";
+//
+// export const seoImageObj = {
+//   url: "https://www.procurementresource.com/pr-logo.webp",
+//   width: 1200,
+//   height: 630,
+//   alt: "Procurement Resource Logo",
+// };
+export const seoImage = seoLogo();
 
 export const seoImageObj = {
-  url: "https://www.procurementresource.com/pr-logo.webp",
-  width: 1200,
-  height: 630,
+  url: seoLogo(),
+  // Intrinsic size of public/pr_claight_logo_v2.webp — verified by decoding the
+  // WebP VP8X header, not copied from the previous (incorrect) declaration.
+  width: 1172,
+  height: 212,
   alt: "Procurement Resource Logo",
 };
 

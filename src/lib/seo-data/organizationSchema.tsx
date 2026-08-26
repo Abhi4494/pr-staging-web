@@ -14,11 +14,11 @@ export function generateOrganizationSchema() {
       "@type": "Organization",
       name: "Claight Corporation",
     },
-    numberOfEmployees: {
-      "@type": "QuantitativeValue",
-      minValue: 200,
-      maxValue: 500,
-    },
+    // numberOfEmployees: {
+    //   "@type": "QuantitativeValue",
+    //   minValue: 200,
+    //   maxValue: 500,
+    // },
     sameAs: [
       "https://twitter.com/procurementres",
       "https://www.instagram.com/procurementresource/",

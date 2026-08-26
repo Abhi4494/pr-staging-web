@@ -145,6 +145,7 @@ export interface Article {
   AddedBy: string;
   Source: string;
   PublishedDate: string;
+  ModifiedDate?: string;
   Status: number;
   IsActive: boolean;
   IsVisibleOnWebsite: boolean;
@@ -210,6 +211,7 @@ export interface Blog {
   CardAltTag: string;
   category: Category;
   relatedBlogs: RelatedBlog[];
+  ModifiedDate?: string;
   // jsonDateModified (2026-07-22): OPTIONAL dedicated API field used ONLY to
   // drive the JSON-LD `dateModified` on the blog page. Not yet returned by prod
   // (backend ships it later); absent → schema omits dateModified.

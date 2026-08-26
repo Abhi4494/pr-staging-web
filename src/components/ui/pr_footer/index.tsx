@@ -101,10 +101,10 @@ function PR_Footer(props: Props) {
         //   linkText: "Testimonial",
         //   link: "#",
         // },
-        {
-          linkText: "Press Releases",
-          link: "pressreleases",
-        },
+        // {
+        //   linkText: "Press Releases",
+        //   link: "pressreleases",
+        // },
         {
           linkText: "About Us",
           link: "about-us",
