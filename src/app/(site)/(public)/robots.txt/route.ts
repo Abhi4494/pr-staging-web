@@ -2,6 +2,42 @@ import { fetchHeadScript } from "@/lib/seo-data/api";
 import { NextResponse } from "next/server";
 
 // =========================================================================
+// force-dynamic (2026-08-25) — THE fix for "admin uploads a new robots file
+// but /robots.txt keeps serving the old one".
+// =========================================================================
+// Root cause, measured on prod before this change:
+//   GET https://www.procurementresource.com/robots.txt
+//     Cache-Control: s-maxage=31536000
+//     x-nextjs-cache: HIT
+//     x-nextjs-prerender: 1        <-- built once, at BUILD TIME
+// This handler used no dynamic API (no request/cookies/headers access), so
+// Next.js statically prerendered it during `next build`, froze that output in
+// the full-route cache and served it with a ONE-YEAR s-maxage. The handler
+// then never ran again — so `fetchHeadScript()` was never re-called and the
+// admin panel's new RobotFile was never picked up. Only a rebuild changed it.
+//
+// Why the 2026-06-17 no-store headers below didn't already fix this: they were
+// applied only to the DEFAULT_ROBOTS fallback exits, not to the success exit
+// that actually serves the admin file — so the real response carried no cache
+// directive and Next's own prerender header (s-maxage) won.
+//
+// Why /sitemap.xml never had this bug despite identical caching intent: it is
+// served by the `[page]` catch-all route handler, and a DYNAMIC segment with
+// no generateStaticParams can never be prerendered — so it re-ran every hit.
+// /robots.txt sits on a STATIC segment, which is prerenderable. That asymmetry
+// is the whole difference.
+//
+// `force-dynamic` opts this route out of static generation entirely: the GET
+// handler re-runs on every request, re-reads RobotFile from the admin API and
+// re-pulls the file body. Cost is nil — robots.txt is crawler-only, off every
+// user's render path, so there is zero LCP/TTFB/FCP/CLS/INP/TTI impact.
+//
+// Side benefit: the route is no longer executed during `next build`, so a
+// backend outage at build time can no longer bake DEFAULT_ROBOTS into a
+// year-long cached response.
+export const dynamic = "force-dynamic";
+
+// =========================================================================
 // Cache-Control headers (2026-06-17) — "always fresh" posture.
 // =========================================================================
 // Why: this route previously sent NO cache directive, so whatever sits in
@@ -57,6 +93,13 @@ export async function GET() {
     // Step 2: Fetch the actual file content from the admin URL
     const fileResponse = await fetch(
       `${process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${robotFileUrl}`,
+      {
+        // Belt-and-braces: Next 15 already defaults fetch to no-store (and
+        // force-dynamic above would too), but stating it explicitly keeps the
+        // "never serve a stale robots body" intent from silently regressing if
+        // the framework default flips back, as it did between 14 and 15.
+        cache: "no-store",
+      },
     );
 
     if (!fileResponse.ok) {
@@ -72,13 +115,23 @@ export async function GET() {
     // Step 3: Serve it as text/plain on /robots.txt
     return new NextResponse(robotsContent, {
       status: 200,
-      headers: { "Content-Type": "text/plain" },
+      // 2026-08-25: the success exit — the branch that actually serves the
+      // admin-uploaded file — was the ONE path still missing these headers.
+      // OLD: headers: { "Content-Type": "text/plain" },
+      headers: ROBOTS_FRESH_HEADERS,
     });
   } catch (error) {
     console.error("Error serving robots.txt:", error);
     return new NextResponse(DEFAULT_ROBOTS, {
       status: 200,
-      headers: { "Content-Type": "text/plain" },
+      // 2026-08-25: was the last branch still sending a bare Content-Type with
+      // NO cache directive. `force-dynamic` stops *Next* caching this, but a
+      // directive-less response still lets the browser / IIS-ARR apply their
+      // own heuristic freshness — so a transient backend outage could get the
+      // DEFAULT_ROBOTS fallback pinned in front of crawlers well after the API
+      // recovered. All four exits now share the "always fresh" headers.
+      // OLD: headers: { "Content-Type": "text/plain" },
+      headers: ROBOTS_FRESH_HEADERS,
     });
   }
 }

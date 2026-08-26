@@ -234,12 +234,12 @@ function RenderPopUp({
                 fits, and falls back to top-aligned-and-scrollable once it is
                 taller than the viewport (plain `items-center` would clip its
                 top edge instead). */}
-            <div className="flex min-h-full items-center justify-center p-4">
+            <div className="pv-overlay-pad flex min-h-full items-center justify-center p-4">
               <div
                 ref={popupContainerRef}
                 // Width matches PopupModalV2 so all four popups are the same
                 // card. No max-height / overflow here — the overlay scrolls.
-                className="w-full max-w-[520px]"
+                className="w-full max-w-[425px]"
               >
                 {popUpName === "request-customisation" && (
                   <RequestCustomisation

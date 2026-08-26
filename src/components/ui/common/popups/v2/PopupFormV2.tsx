@@ -143,8 +143,9 @@ export interface PopupFormV2Props {
 // Shared input chrome — declared once so every field (and the thank-you view's
 // email field) stays pixel-identical.
 const INPUT_CLASS =
-  "w-full rounded-lg border border-gray-5 bg-white px-4 py-2.5 text-sm text-black-1 placeholder:text-gray-400 outline-none transition focus:border-purple-1 focus:ring-1 focus:ring-purple-1";
-const LABEL_CLASS = "block text-sm font-medium text-black-1 mb-1.5";
+  "pv-input w-full rounded-lg border border-gray-5 bg-white px-4 py-2.5 text-sm text-black-1 placeholder:text-gray-400 outline-none transition focus:border-purple-1 focus:ring-1 focus:ring-purple-1";
+const LABEL_CLASS =
+  "pv-label block text-sm font-medium text-black-1 mb-1.5";
 
 // Splits "Full Name" into first/last for the hidden Freshworks mirrors.
 // Mirrored verbatim from ../PopupForm.tsx so both surfaces agree on the split:
@@ -294,7 +295,7 @@ function CountryCodeSelect({
         // a11y: the visible text is just "+91", so spell out what it controls.
         aria-label="Select country dial code"
         aria-expanded={isOpen}
-        className="flex h-full cursor-pointer items-center gap-1 rounded-l-lg border border-r-0 border-gray-5 bg-gray-0 px-3 py-2.5 text-sm text-black-1"
+        className="pv-dial flex h-full cursor-pointer items-center gap-1 rounded-l-lg border border-r-0 border-gray-5 bg-gray-0 px-3 py-2.5 text-sm text-black-1"
       >
         <span>{selectedCountryCode}</span>
         <ChevronDown size={14} className="text-black-2" />
@@ -780,16 +781,16 @@ function PopupFormV2({
   const header = (
     <div
       style={{ background: config.headerGradient }}
-      className="relative flex items-center gap-3 px-5 py-4"
+      className="pv-header relative flex items-center gap-3 px-5 py-4"
     >
       {config.headerIcon ? (
-        <span className="shrink-0">{config.headerIcon}</span>
+        <span className="pv-icon shrink-0">{config.headerIcon}</span>
       ) : null}
       <div className="min-w-0 pr-8">
-        <p className="font-heading text-base font-bold leading-snug text-white md:text-lg">
+        <p className="pv-title font-heading text-base font-bold leading-snug text-white md:text-lg">
           {headingText}
         </p>
-        <p className="mt-0.5 text-xs text-white/85 md:text-sm">
+        <p className="pv-subtitle mt-0.5 text-xs text-white/85 md:text-sm">
           {config.subtitle}
         </p>
       </div>
@@ -820,9 +821,9 @@ function PopupFormV2({
   // it loses nothing.
   if (submitted && showCorporateStep) {
     return (
-      <div className="w-full overflow-hidden rounded-2xl bg-white shadow-2xl">
+      <div className="pr-popup-v2 w-full overflow-hidden rounded-2xl bg-white shadow-2xl">
         {header}
-        <div className="flex flex-col items-center gap-3 px-5 py-6 text-center md:px-6">
+        <div className="pv-thanks flex flex-col items-center gap-3 px-5 py-6 text-center md:px-6">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-green-2/10">
             <CheckCircle2 className="text-green-2" size={34} />
           </div>
@@ -902,9 +903,9 @@ function PopupFormV2({
   // the step above (case 3).
   if (submitted) {
     return (
-      <div className="w-full overflow-hidden rounded-2xl bg-white shadow-2xl">
+      <div className="pr-popup-v2 w-full overflow-hidden rounded-2xl bg-white shadow-2xl">
         {header}
-        <div className="flex flex-col items-center gap-3 px-5 py-6 text-center md:px-6">
+        <div className="pv-thanks flex flex-col items-center gap-3 px-5 py-6 text-center md:px-6">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-green-2/10">
             <CheckCircle2 className="text-green-2" size={34} />
           </div>
@@ -930,7 +931,7 @@ function PopupFormV2({
 
   // ── Form view ──────────────────────────────────────────────────────────────
   return (
-    <div className="w-full overflow-hidden rounded-2xl bg-white shadow-2xl">
+    <div className="pr-popup-v2 w-full overflow-hidden rounded-2xl bg-white shadow-2xl">
       {header}
 
       <form
@@ -945,7 +946,7 @@ function PopupFormV2({
             : `${config.formIdPrefix}-${resourceCategory ? resourceCategory.split(" ").join("-").toLowerCase() : ""}-form-v2`
         }
         data-fw-form="true"
-        className="flex flex-col gap-4 px-5 py-5 md:px-6 md:py-6"
+        className="pv-form flex flex-col gap-4 px-5 py-5 md:px-6 md:py-6"
         onSubmit={handleSubmit}
         noValidate
       >
@@ -1074,7 +1075,7 @@ function PopupFormV2({
             data-field="SpecificRequest"
             rows={3}
             placeholder="Tell us what you'd like to know..."
-            className={`${INPUT_CLASS} resize-none`}
+            className={`${INPUT_CLASS} pv-textarea resize-none`}
             value={formData.SpecificRequest}
             onChange={handleChange}
           />
@@ -1102,7 +1103,7 @@ function PopupFormV2({
                   ref={canvasRef}
                   width={CAPTCHA_CANVAS_WIDTH}
                   height={CAPTCHA_CANVAS_HEIGHT}
-                  className="rounded-lg"
+                  className="pv-captcha rounded-lg"
                   role="img"
                   aria-label="Captcha image"
                 />
@@ -1171,7 +1172,7 @@ function PopupFormV2({
         <button
           type="submit"
           disabled={submitting}
-          className={`mt-1 w-full cursor-pointer rounded-lg bg-blue-1 py-3.5 text-base font-bold uppercase tracking-wide text-white transition hover:opacity-90 ${
+          className={`pv-submit mt-1 w-full cursor-pointer rounded-lg bg-blue-1 py-3.5 text-base font-bold uppercase tracking-wide text-white transition hover:opacity-90 ${
             submitting
               ? "pointer-events-none animate-pulse cursor-not-allowed"
               : ""
@@ -1182,7 +1183,7 @@ function PopupFormV2({
 
         {/* Trust line. Pass config.secureNote = "" to suppress. */}
         {config.secureNote !== "" && (
-          <p className="flex items-center justify-center gap-1.5 text-xs text-blue-1">
+          <p className="pv-note flex items-center justify-center gap-1.5 text-xs text-blue-1">
             <Lock size={12} />
             {config.secureNote ||
               "Your data is secure and never sold or shared."}
