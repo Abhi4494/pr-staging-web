@@ -596,6 +596,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
           image={DUMMYBLOGDETAIL.bannerImage}
           breadcrumb={blogDetail?.BreadCrumb}
           h1Text={blogDetail?.BlogTitle}
+          authors={authors}
         />
         <div className="stn-pad-x w-full relative z-11 mob-lg:mt-[25px]">
           <h2 className="text-lg md:text-2xl max-md:mt-6 mb-4 md:text-white font-semibold capitalize">

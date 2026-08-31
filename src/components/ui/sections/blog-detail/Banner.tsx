@@ -1,12 +1,23 @@
 import Banner from "../../common/CustomBanner";
+// Author Module (2026-08-27 — blog banner pass): same "Written By" byline
+// pill the RD-page banners render directly under their breadcrumbs (via
+// CustomBanner's `leftExtra` slot — see MCRReportsContainerPage.tsx). Blog's
+// banner already wraps the same shared <Banner/>, so this is the identical
+// wiring, just fed the blog's own `authors` array instead of a report's.
+import WrittenBySection from "../../common/WrittenBySection";
+import type { Author } from "@/lib/author/api";
 
 type Props = {
   image?: string;
   breadcrumb?: string;
   h1Text?: string;
+  // Already-filtered (hasPublicProfile) authors from the blog page's data
+  // boundary. Nullable — WrittenBySection renders nothing when empty, so a
+  // blog post with no qualifying author looks exactly as before.
+  authors?: Author[] | null;
 };
 
-function BlogDetailBanner({ image, breadcrumb = "" }: Props) {
+function BlogDetailBanner({ image, breadcrumb = "", authors }: Props) {
   const breadcrumbs = [
     { name: "Home", href: "/", isCurrent: false },
     { name: "Blogs", href: "/blogs", isCurrent: false },
@@ -14,7 +25,7 @@ function BlogDetailBanner({ image, breadcrumb = "" }: Props) {
   ];
 
   return (
-    <div className="h-auto xl:h-42 lg:h-36 md:h-36">
+    <div className="h-auto xl:h-46 md:h-44">
       {/* MOBILE-BANNER-BG LCP FIX (2026-07-06, ported from the v2 sandbox
           BlogBanner). The blog detail page had TWO large mobile LCP candidates —
           this full-width banner backdrop AND the article hero — so the "winning"
@@ -62,6 +73,11 @@ function BlogDetailBanner({ image, breadcrumb = "" }: Props) {
         h1text="Blogs"
         headClassName="mb-0"
         breadcrumbsList={breadcrumbs}
+        // Renders directly under the breadcrumb trail inside CustomBanner's
+        // left column (same slot the RD-page banners use). Null/empty
+        // authors → WrittenBySection returns null, so the banner looks
+        // exactly as before.
+        leftExtra={<WrittenBySection authors={authors} />}
       >
         {/* MOBILE backdrop — gradient only. `md:hidden` when an image exists so the
             image layer owns md+; if NO image is supplied, drop `md:hidden` so the
