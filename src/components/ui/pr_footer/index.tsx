@@ -7,6 +7,7 @@ import { Minus, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 // import { useState } from "react";
 
 interface Props {
@@ -247,7 +248,7 @@ function PR_Footer(props: Props) {
                     {header}
                   </p>
                   <button
-                    className="link-accr-btn"
+                    className="link-accr-btn active:scale-[0.98] active:opacity-75 transition-all duration-100"
                     onClick={(e) => mobAccr(e, id)}
                   >
                     <span
@@ -272,8 +273,10 @@ function PR_Footer(props: Props) {
                           <Link
                             href={`/${link}`}
                             onClick={(e) => link === "#" && e.preventDefault()}
+                            className="inline-block active:scale-[0.97] transition-transform duration-100"
                           >
                             {linkText}
+                            <LinkPendingIndicator />
                           </Link>
                         </li>
                       ))
@@ -289,8 +292,10 @@ function PR_Footer(props: Props) {
                         <Link
                           href={`/${viewAllLink}/`}
                           aria-label={`View all ${header}`}
+                          className="inline-block active:scale-[0.97] transition-transform duration-100"
                         >
                           View All
+                          <LinkPendingIndicator />
                         </Link>
                       </li>
                     )}
@@ -307,7 +312,7 @@ function PR_Footer(props: Props) {
         </div>
         <ul className="flex gap-3">
           <li>
-            <a href={"https://twitter.com/procurementres"}>
+            <a href={"https://twitter.com/procurementres"} className="inline-block active:scale-90 transition-transform duration-100">
               <Image
                 src={"/blog-detail/twitter-logo-2.webp"}
                 width={25}
@@ -317,7 +322,7 @@ function PR_Footer(props: Props) {
             </a>
           </li>
           <li>
-            <a href={"https://www.instagram.com/procurementresource/"}>
+            <a href={"https://www.instagram.com/procurementresource/"} className="inline-block active:scale-90 transition-transform duration-100">
               <Image
                 src={"/insta.svg"}
                 width={25}
@@ -327,7 +332,7 @@ function PR_Footer(props: Props) {
             </a>
           </li>
           <li>
-            <a href={"https://www.linkedin.com/company/procurement-resource-official/"}>
+            <a href={"https://www.linkedin.com/company/procurement-resource-official/"} className="inline-block active:scale-90 transition-transform duration-100">
               <Image
                 src={"/in.svg"}
                 width={25}
@@ -337,7 +342,7 @@ function PR_Footer(props: Props) {
             </a>
           </li>
           <li>
-            <Link href={"https://www.facebook.com/procurementresourceofficial"}>
+            <Link href={"https://www.facebook.com/procurementresourceofficial"} className="inline-block active:scale-90 transition-transform duration-100">
               <Image
                 src={"/fb.svg"}
                 width={25}
