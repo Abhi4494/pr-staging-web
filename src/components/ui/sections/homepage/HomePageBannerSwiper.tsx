@@ -7,6 +7,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import Image from "next/image";
 import Link from "next/link";
+import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 // 2026-05-08 — `useState` no longer used here; the swiperReady state moved
 // up to the parent (`HomePageBanner.tsx`) as part of the skeleton-until-init
 // CLS fix. The parent decides whether to render the static fallback or this
@@ -102,8 +103,9 @@ export default function HomePageBannerSwiper({
           {item.img && (
             <Link
               href={item.url}
-              className="block relative w-full rounded-lg md:border border-white/20 aspect-[431/216]"
+              className="block relative w-full rounded-lg md:border border-white/20 aspect-[431/216] active:scale-[0.98] transition-transform duration-100"
             >
+              <LinkPendingIndicator overlay />
               <Image
                 alt={item.name}
                 src={item.img}

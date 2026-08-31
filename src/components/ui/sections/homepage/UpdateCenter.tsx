@@ -15,6 +15,7 @@ import React from "react";
 import { fetchNewsAndArticles } from "@/lib/news-and-articles/api";
 import { fetchBlogsList } from "@/lib/blog-listings/api";
 import UpdateCenterSkeleton from "./skeletons/UpdateCenterSkeleton";
+import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 
 // interface Posts = {}
 
@@ -207,21 +208,23 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
             <div className="flex flex-wrap md:justify-center tab-sm:items-center gap-4 mb-10">
               <Link
                 href={"/news-and-articles"}
-                className="flex items-center gap-2 bg-white border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1"
+                className="flex items-center gap-2 bg-white border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1 active:scale-[0.97] transition-transform duration-100"
               >
                 <span>
                   <SquareMenu />
                 </span>{" "}
                 View All News
+                <LinkPendingIndicator />
               </Link>
               <Link
                 href={"/blogs"}
-                className="flex items-center gap-2 bg-white border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1"
+                className="flex items-center gap-2 bg-white border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1 active:scale-[0.97] transition-transform duration-100"
               >
                 <span>
                   <File strokeWidth={1.5} />
                 </span>{" "}
                 View All Blogs
+                <LinkPendingIndicator />
               </Link>
             </div>
 
@@ -229,7 +232,7 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
             <div className="flex justify-end gap-3 mb-4 tab-sm:mb-10">
               <button
                 aria-label="Previous updates"
-                className="swiper-button-prev-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer "
+                className="swiper-button-prev-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer active:scale-90 transition-transform duration-100"
               >
                 <ArrowLeft
                   className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
@@ -238,7 +241,7 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
               </button>
               <button
                 aria-label="Next updates"
-                className="swiper-button-next-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer"
+                className="swiper-button-next-custom rounded-sm bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer active:scale-90 transition-transform duration-100"
               >
                 <ArrowRight
                   className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
@@ -324,9 +327,10 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
                         </div>
                         <Link
                           href={url}
-                          className="text-purple-1 text-md mt-2 underline underline-offset-4 hover:text-purple-500"
+                          className="text-purple-1 text-md mt-2 underline underline-offset-4 hover:text-purple-500 inline-block w-fit active:scale-[0.97] transition-transform duration-100"
                         >
                           Learn More
+                          <LinkPendingIndicator />
                         </Link>
                       </div>
                     </div>

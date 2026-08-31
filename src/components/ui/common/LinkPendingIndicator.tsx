@@ -1,6 +1,7 @@
 "use client";
 
 import { useLinkStatus } from "next/link";
+import type { CSSProperties } from "react";
 
 /**
  * Next wraps <Link> navigation in a React transition, which keeps the current
@@ -12,15 +13,58 @@ import { useLinkStatus } from "next/link";
  *
  * Must be rendered as a CHILD of <Link> — useLinkStatus reads context set by
  * the nearest ancestor Link, e.g. `<Link href="/x">Label <LinkPendingIndicator /></Link>`.
+ *
+ * `overlay`: for whole-card links that wrap an <Image fill> with no text to
+ * anchor next to (e.g. the homepage banner cards). Pins the spinner to the
+ * card's top-right corner via `position: absolute` instead of the zero-width
+ * inline trick — the parent <Link> must already have `position: relative`
+ * (both current overlay usages do, for the fill image).
  */
 export default function LinkPendingIndicator({
   className = "",
+  overlay = false,
 }: {
   className?: string;
+  overlay?: boolean;
 }) {
   const { pending } = useLinkStatus();
 
   if (!pending) return null;
+
+  const spinnerStyle: CSSProperties = {
+    border: "2px solid currentColor",
+    borderTopColor: "transparent",
+    borderRadius: "50%",
+    animation: "link-pending-spin 0.6s linear infinite",
+    opacity: 0.7,
+  };
+
+  if (overlay) {
+    return (
+      <>
+        <style>{`
+          @keyframes link-pending-spin {
+            to { transform: rotate(360deg); }
+          }
+        `}</style>
+        <span
+          role="status"
+          aria-label="Loading"
+          className={`inline-block shrink-0 ${className}`}
+          style={{
+            ...spinnerStyle,
+            position: "absolute",
+            top: 8,
+            right: 8,
+            width: 18,
+            height: 18,
+            color: "#fff",
+            zIndex: 5,
+          }}
+        />
+      </>
+    );
+  }
 
   return (
     <>
@@ -53,17 +97,13 @@ export default function LinkPendingIndicator({
           aria-label="Loading"
           className={`inline-block shrink-0 ${className}`}
           style={{
+            ...spinnerStyle,
             position: "absolute",
             left: 4,
             top: "50%",
             width: 12,
             height: 12,
             marginTop: -6,
-            border: "2px solid currentColor",
-            borderTopColor: "transparent",
-            borderRadius: "50%",
-            animation: "link-pending-spin 0.6s linear infinite",
-            opacity: 0.7,
           }}
         />
       </span>
