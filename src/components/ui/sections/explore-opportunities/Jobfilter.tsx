@@ -132,7 +132,11 @@ const Jobfilter = (props: Props) => {
       {/* =========Jobs Available Section==========  */}
       <div className="counter-jobs-strip  max-w-4xl mx-auto flex flex-col items-center justify-center my-5 gap-3">
         <span className="text-5xl md:text-8xl font-medium leading-none text-purple-1">
-          {apiJobsList?.length}
+          {loading ? (
+            <span className="inline-block w-20 h-14 md:w-32 md:h-24 rounded-md bg-gray-2 animate-pulse align-middle" />
+          ) : (
+            apiJobsList?.length ?? 0
+          )}
         </span>
 
         <p className="text-lg md:text-xl font-normal text-black">
