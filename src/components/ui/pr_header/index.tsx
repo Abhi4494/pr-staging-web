@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import HoverMenu from "./hover_menu";
 import HamburgerMenu from "./hamburger_menu";
+import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 import { API_COUNTER_TYPE } from "@/types";
 import { Category } from "@/interfaces";
 import React from "react";
@@ -183,7 +184,7 @@ function PR_Header(props: Props) {
 
             {/* <!-- Logo --> */}
             <div className="logo">
-              <Link href="/" className="block w-full h-full">
+              <Link href="/" className="block w-full h-full active:scale-95 transition-transform duration-100">
                 {/*
                   CLS fix (2026-04-22) — the logo previously caused a sitewide
                   ~41 px header shift at the moment the image finished loading,
@@ -313,7 +314,7 @@ function PR_Header(props: Props) {
             <div className="nav-icons flex items-center gap-4 mob-md:gap-2">
               <a
                 href="https://www.linkedin.com/company/procurement-resource-official/"
-                className=" p-1 rounded-sm tab-sm:hidden"
+                className=" p-1 rounded-sm tab-sm:hidden active:scale-90 transition-transform duration-100 inline-block"
                 aria-label="LinkedIn"
               >
                 <Image
@@ -326,7 +327,7 @@ function PR_Header(props: Props) {
               </a>
               <Link
                 href="/contact-us"
-                className="tab-sm:hidden"
+                className="tab-sm:hidden active:scale-90 transition-transform duration-100 inline-block"
                 aria-label="Call Support"
               >
                 <Image
@@ -336,7 +337,7 @@ function PR_Header(props: Props) {
                   alt="Call Support Icon"
                 />
               </Link>
-              <Link href={"/websearch"} aria-label="Search">
+              <Link href={"/websearch"} aria-label="Search" className="active:scale-90 transition-transform duration-100 inline-block">
                 <Image
                   src="/search.svg"
                   width={22}
@@ -353,6 +354,7 @@ function PR_Header(props: Props) {
                 className={`${styles['login-button']} btn btn-login`}
               >
                 {isUserLoggedIn ? "Dashboard" : "Login"}
+                <LinkPendingIndicator />
               </Link>
             </div>
           </div>

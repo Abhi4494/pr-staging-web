@@ -5,6 +5,7 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { ChevronDown, ChevronsRight } from "lucide-react";
 import styles from "../header.module.css";
+import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 
 interface HoverMenuProps {
   label: string;
@@ -61,6 +62,7 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
         >
           {label}
           {isArrayValidAndNotEmpty(menuItems) && <ChevronDown size={14} className={`text-gray-6 transition-transform duration-300 ${open ? "rotate-180" : ""}`} />}
+          <LinkPendingIndicator />
         </Link>
       ) : (
         <button
@@ -95,7 +97,7 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
               onMouseDown={(e) => e.preventDefault()}
             >
               <Link
-                className="flex items-center gap-2 py-2 px-4 hover:bg-gray-0 hover:text-purple-1 transition-colors rounded group"
+                className="flex items-center gap-2 py-2 px-4 hover:bg-gray-0 hover:text-purple-1 active:scale-[0.98] active:opacity-75 transition-all duration-100 rounded group"
                 href={`/${item.link}`}
                 onClick={(e) => {
                   if (item.link === "#") e.preventDefault();
@@ -113,6 +115,7 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
                     {item.value}
                   </span>
                 )}
+                <LinkPendingIndicator />
               </Link>
             </li>
           ))}
