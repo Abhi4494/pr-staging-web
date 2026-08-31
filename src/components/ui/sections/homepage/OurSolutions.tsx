@@ -263,7 +263,7 @@ export default function OurSolutions() {
                                   onClick={() =>
                                     feature.url === "#" && preventDefault
                                   }
-                                  className="text-md text-purple-1 flex items-center gap-2 hover:font-medium hover:cursor-pointer active:scale-[0.98] transition-transform duration-100"
+                                  className="relative text-md text-purple-1 flex items-center gap-2 hover:font-medium hover:cursor-pointer active:scale-[0.98] transition-transform duration-100"
                                 >
                                   <span className="w-2 h-2 bg-purple-1 rounded-full"></span>
                                   {feature.label}
@@ -274,7 +274,7 @@ export default function OurSolutions() {
                             <div className="col-span-1 text-purple-1">
                               <Link
                                 href={`/${item.url}`}
-                                className="link-btn flex active:scale-[0.98] transition-transform duration-100"
+                                className="relative link-btn flex active:scale-[0.98] transition-transform duration-100"
                                 onClick={() =>
                                   item.url === "#" && preventDefault
                                 }
@@ -352,7 +352,7 @@ export default function OurSolutions() {
                               onClick={() =>
                                 feature.url === "#" && preventDefault
                               }
-                              className="text-md text-purple-1 flex items-center gap-2 active:scale-[0.98] transition-transform duration-100"
+                              className="relative text-md text-purple-1 flex items-center gap-2 active:scale-[0.98] transition-transform duration-100"
                             >
                               <span className="w-2 h-2 bg-purple-1 rounded-full"></span>
                               {feature.label}
@@ -363,7 +363,7 @@ export default function OurSolutions() {
                         <div className="col-span-1 text-purple-1 mt-4">
                           <Link
                             href={`/${item.url}`}
-                            className="link-btn flex active:scale-[0.98] transition-transform duration-100"
+                            className="relative link-btn flex active:scale-[0.98] transition-transform duration-100"
                             onClick={() => item.url === "#" && preventDefault}
                           >
                             <>Find Out More</>

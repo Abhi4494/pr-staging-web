@@ -39,8 +39,10 @@
  * Admin / napes / websearch surfaces don't render this, so they still skip the
  * counter/categories fetch entirely.
  */
+import { Suspense } from "react";
 import PR_HeaderServer from "@/components/ui/pr_header/PR_HeaderServer";
 import PR_FooterServer from "@/components/ui/pr_footer/PR_FooterServer";
+import NavigationProgressBar from "@/components/ui/common/NavigationProgressBar";
 // FloatingNav — bottom-right quick-access widget (FAQs / Contact Us / Login
 // + scroll-to-top / scroll-to-bottom). Mirrors the V3 floating nav, trimmed
 // per user request.
@@ -104,8 +106,16 @@ export default function PublicChrome({
       {/* root-header / root-footer wrappers retained — legacy CSS hooks may
           target them, and keeping the IDs makes any in-flight ad-hoc styles
           continue to resolve. */}
-      <div id="root-header">
+      <div id="root-header" style={{ position: "relative" }}>
         <PR_HeaderServer />
+        {/* useSearchParams() inside requires a local Suspense boundary for
+            static rendering — see the loading.tsx note on why this can't
+            just rely on (site)/loading.tsx (that boundary sits below the
+            layout, not around it). Suspense fallback is null either way, so
+            there's nothing to flash between. */}
+        <Suspense fallback={null}>
+          <NavigationProgressBar />
+        </Suspense>
       </div>
       <main className="space-y-[50px]">{children}</main>
       <div id="root-footer">

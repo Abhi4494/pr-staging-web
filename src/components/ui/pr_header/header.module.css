@@ -44,6 +44,7 @@
   background-color: #7847dc;
   box-shadow: 1px 2px 4px 0px #ebefff;
   display: inline-block;
+  position: relative;
 }
 
 .login-button:hover {
@@ -93,6 +94,7 @@
   border-width: 0;
   color: #545454;
   transition: transform 100ms ease;
+  position: relative;
 }
 
 .nav-item-btn:active {

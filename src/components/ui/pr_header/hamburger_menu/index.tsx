@@ -146,7 +146,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
                               if (item.link === "#") { e.preventDefault(); return; }
                               closeDrawer();
                             }}
-                            className="flex items-baseline xl:items-center gap-2 py-2 pl-6 pr-4 text-sm text-black-2 hover:text-purple-1 active:scale-[0.98] active:opacity-75 transition-all duration-100"
+                            className="relative flex items-baseline xl:items-center gap-2 py-2 pl-6 pr-4 text-sm text-black-2 hover:text-purple-1 active:scale-[0.98] active:opacity-75 transition-all duration-100"
                           >
                             {/* Old (hardcoded chevron for every category):
                                 <ChevronsRight size={14} className="text-purple-1 opacity-60 flex-shrink-0" /> */}
@@ -169,13 +169,13 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
 
               {/* Extra links */}
               <div className="border-b border-gray-2">
-                <Link href="/contact-us" onClick={closeDrawer} className="block py-3 px-4 text-sm text-black-1 active:scale-[0.98] active:opacity-75 transition-all duration-100">
+                <Link href="/contact-us" onClick={closeDrawer} className="relative block py-3 px-4 text-sm text-black-1 active:scale-[0.98] active:opacity-75 transition-all duration-100">
                   Contact Us
                   <LinkPendingIndicator />
                 </Link>
               </div>
               <div className="border-b border-gray-2">
-                <Link href={`/${redirectUrl}`} onClick={closeDrawer} className="block py-3 px-4 text-sm text-black-1 active:scale-[0.98] active:opacity-75 transition-all duration-100">
+                <Link href={`/${redirectUrl}`} onClick={closeDrawer} className="relative block py-3 px-4 text-sm text-black-1 active:scale-[0.98] active:opacity-75 transition-all duration-100">
                   {isUserLoggedIn ? "Dashboard" : "Login"}
                   <LinkPendingIndicator />
                 </Link>

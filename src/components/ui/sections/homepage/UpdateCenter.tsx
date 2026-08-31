@@ -208,7 +208,7 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
             <div className="flex flex-wrap md:justify-center tab-sm:items-center gap-4 mb-10">
               <Link
                 href={"/news-and-articles"}
-                className="flex items-center gap-2 bg-white border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1 active:scale-[0.97] transition-transform duration-100"
+                className="relative flex items-center gap-2 bg-white border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1 active:scale-[0.97] transition-transform duration-100"
               >
                 <span>
                   <SquareMenu />
@@ -218,7 +218,7 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
               </Link>
               <Link
                 href={"/blogs"}
-                className="flex items-center gap-2 bg-white border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1 active:scale-[0.97] transition-transform duration-100"
+                className="relative flex items-center gap-2 bg-white border border-purple-1 px-2 md:px-5 py-2 rounded-xl text-purple-1 hover:text-white text-md hover:bg-purple-1 active:scale-[0.97] transition-transform duration-100"
               >
                 <span>
                   <File strokeWidth={1.5} />
@@ -327,7 +327,7 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
                         </div>
                         <Link
                           href={url}
-                          className="text-purple-1 text-md mt-2 underline underline-offset-4 hover:text-purple-500 inline-block w-fit active:scale-[0.97] transition-transform duration-100"
+                          className="relative text-purple-1 text-md mt-2 underline underline-offset-4 hover:text-purple-500 inline-block w-fit active:scale-[0.97] transition-transform duration-100"
                         >
                           Learn More
                           <LinkPendingIndicator />

@@ -37,7 +37,7 @@ function WorkWithUs() {
                     </p>
                     <Link
                       href="/careers"
-                      className="hidden! inline-flex items-center text-purple-1 font-medium link-btn active:scale-[0.97] transition-transform duration-100"
+                      className="relative hidden! inline-flex items-center text-purple-1 font-medium link-btn active:scale-[0.97] transition-transform duration-100"
                     >
                       Join Us{" "}
                       <span className="ml-2 bg-purple-1 transition-all p-1">
@@ -66,7 +66,7 @@ function WorkWithUs() {
                     </p>
                     <Link
                       href="/careers"
-                      className="hidden! inline-flex items-center text-purple-1 font-medium link-btn active:scale-[0.97] transition-transform duration-100"
+                      className="relative hidden! inline-flex items-center text-purple-1 font-medium link-btn active:scale-[0.97] transition-transform duration-100"
                     >
                       Join Us{" "}
                       <span className="ml-2 bg-purple-1 p-1  transition-all">
@@ -99,7 +99,7 @@ function WorkWithUs() {
                   </p>
                   <Link
                     href="/careers"
-                    className="inline-flex hover:underline items-center w-fit rounded-lg mt-4 bg-purple-1 px-4 py-2 text-white font-medium link-btn active:scale-[0.97] transition-transform duration-100"
+                    className="relative inline-flex hover:underline items-center w-fit rounded-lg mt-4 bg-purple-1 px-4 py-2 text-white font-medium link-btn active:scale-[0.97] transition-transform duration-100"
                   >
                     Join Us{" "}
                     <span className="ml-2 hidden transition-all p-1">

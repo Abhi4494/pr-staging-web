@@ -273,7 +273,7 @@ function PR_Footer(props: Props) {
                           <Link
                             href={`/${link}`}
                             onClick={(e) => link === "#" && e.preventDefault()}
-                            className="inline-block active:scale-[0.97] transition-transform duration-100"
+                            className="relative inline-block active:scale-[0.97] transition-transform duration-100"
                           >
                             {linkText}
                             <LinkPendingIndicator />
@@ -292,7 +292,7 @@ function PR_Footer(props: Props) {
                         <Link
                           href={`/${viewAllLink}/`}
                           aria-label={`View all ${header}`}
-                          className="inline-block active:scale-[0.97] transition-transform duration-100"
+                          className="relative inline-block active:scale-[0.97] transition-transform duration-100"
                         >
                           View All
                           <LinkPendingIndicator />

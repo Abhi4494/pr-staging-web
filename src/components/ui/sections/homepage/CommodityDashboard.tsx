@@ -428,7 +428,7 @@ export default function CommodityDashboard(props: Props) {
                           >
                             <Link
                               href={productUrl}
-                              className="text-purple-1 hover:underline hover:font-medium flex-shrink-0 w-35 flex truncate active:scale-[0.97] transition-transform duration-100"
+                              className="relative text-purple-1 hover:underline hover:font-medium flex-shrink-0 w-35 flex truncate active:scale-[0.97] transition-transform duration-100"
                             >
                               {item.ProductName}
                               <LinkPendingIndicator />
@@ -474,7 +474,7 @@ export default function CommodityDashboard(props: Props) {
                         query: { cat: activeCommodityTab?.CategoryId },
                       }}
                       aria-label="View all commodity prices"
-                      className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
+                      className="relative text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
                     >
                       View All
                       <LinkPendingIndicator />
@@ -590,7 +590,7 @@ export default function CommodityDashboard(props: Props) {
                                 ? `-price-trends`
                                 : ""
                             }`}
-                            className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
+                            className="relative text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
                           >
                             <span>View</span>
                             <span className="hidden">
@@ -612,7 +612,7 @@ export default function CommodityDashboard(props: Props) {
                     <Link
                       href={`/${activeReportTab?.url}`}
                       aria-label={`View all ${activeReportTab?.tabName ?? "reports"}`}
-                      className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
+                      className="relative text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
                     >
                       View All
                       <LinkPendingIndicator />

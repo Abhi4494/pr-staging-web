@@ -97,7 +97,7 @@ const HoverMenu: React.FC<HoverMenuProps> = ({
               onMouseDown={(e) => e.preventDefault()}
             >
               <Link
-                className="flex items-center gap-2 py-2 px-4 hover:bg-gray-0 hover:text-purple-1 active:scale-[0.98] active:opacity-75 transition-all duration-100 rounded group"
+                className="relative flex items-center gap-2 py-2 px-4 hover:bg-gray-0 hover:text-purple-1 active:scale-[0.98] active:opacity-75 transition-all duration-100 rounded group"
                 href={`/${item.link}`}
                 onClick={(e) => {
                   if (item.link === "#") e.preventDefault();
