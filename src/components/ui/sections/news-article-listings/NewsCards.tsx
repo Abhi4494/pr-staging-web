@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import {
   // Clock,
   Share2,
@@ -10,6 +9,7 @@ import { NewsArticle } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
 import { REF } from "@/types";
 import { handleShareV2 } from "@/utils/helpers";
+import Btn from "../../common/Btn";
 
 type Props = {
   newsListRef?: REF<HTMLDivElement | null>;
@@ -23,9 +23,10 @@ const NewsCards = (props: Props) => {
     <div ref={newsListRef} className="w-full">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {newsList.map((news, index) => (
-          <Link
+          <Btn
             href={`/news-and-articles/${news.Url}`}
             key={index}
+            pressScale={0.98}
             className="@container group rounded-lg shadow-sm border bg-white overflow-hidden relative flex flex-col p-4"
           >
             {/* Date badge */}
@@ -66,18 +67,19 @@ const NewsCards = (props: Props) => {
                     </div>
                   )}
                 </div>
-                <button
+                <Btn
                   onClick={() =>
                     handleShareV2({
                       url: `/news-and-articles/${news.Url}`,
                       title: news.Title,
                     })
                   }
+                  pressScale={0.97}
                   className="text-sm flex items-center gap-2"
                 >
                   <Share2 size={16} />
                   <span>Share</span>
-                </button>
+                </Btn>
               </div>
 
               {/* <div className="border-b border-gray-2 pt-1.5 mb-1.5"> </div> */}
@@ -95,7 +97,7 @@ const NewsCards = (props: Props) => {
                 {news.ShortDescription}
               </p>
             </div>
-          </Link>
+          </Btn>
         ))}
       </div>
     </div>

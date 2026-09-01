@@ -1,5 +1,5 @@
 import ImageComp from "../../common/defaults/ImageComp";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 import { API_PCR_Reports_List_TYPE, REF } from "@/types";
 import React from "react";
 import Icon from "@/components/svgs";
@@ -59,20 +59,22 @@ function Card({ report }: { report: API_PCR_Reports_List_TYPE }) {
             </div>
           </div>
           <div className="flex md:items-center flex-col md:flex-row gap-2">
-            <Link
+            <Btn
               href={`/cost-analysis/${report.Url}/requestsample`}
+              pressScale={0.97}
               className="flex justify-center mob-sm:text-xs gap-2 py-3 sm:px-5 bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1"
             >
               {" "}
               <Icon name="downloadDocument" className="hidden" />{" "}
               <span>Request Free Sample</span>
-            </Link>
-            <Link
+            </Btn>
+            <Btn
               href={`/cost-analysis/${report.Url}`}
+              pressScale={0.97}
               className="text-center mob-sm:text-xs py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent"
             >
               View More
-            </Link>
+            </Btn>
           </div>
         </div>
       </div>
