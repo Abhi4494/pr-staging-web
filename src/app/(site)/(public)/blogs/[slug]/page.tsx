@@ -12,6 +12,7 @@ import Comments, {
   Comment,
 } from "@/components/ui/sections/blog-detail/Comments";
 import OtherBlogs from "@/components/ui/sections/blog-detail/OtherBlogs";
+import Btn from "@/components/ui/common/Btn";
 import { fetchBlogDetails } from "@/lib/blog-detail/api";
 // const blogCardGradient = "linear-gradient(90deg, #FFF 33.98%, #EAEEFE 83.54%)";
 // const blogIdGradient = "linear-gradient(90deg, #2100FF 0%, #AE0DFF 100%)";
@@ -204,7 +205,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                   </div>
                 </div>
                 <div className="flex flex-col md:flex-row gap-3">
-                  <button className="w-full">
+                  <Btn pressScale={0.9} className="w-full">
                     <Image
                       className="w-6 h-6"
                       src={"/blog-detail/facebook-logo.webp"}
@@ -212,8 +213,8 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                       width={500}
                       height={500}
                     />
-                  </button>
-                  <button className="w-full">
+                  </Btn>
+                  <Btn pressScale={0.9} className="w-full">
                     <Image
                       className="w-full h-full"
                       src={"/blog-detail/twitter-logo-2.webp"}
@@ -221,8 +222,8 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                       width={500}
                       height={500}
                     />
-                  </button>
-                  <button className="w-full">
+                  </Btn>
+                  <Btn pressScale={0.9} className="w-full">
                     <Image
                       className="w-full h-full"
                       src={"/blog-detail/linkedin-logo.webp"}
@@ -230,8 +231,8 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                       width={500}
                       height={500}
                     />
-                  </button>
-                  <button className="w-full">
+                  </Btn>
+                  <Btn pressScale={0.9} className="w-full">
                     <Image
                       className="w-6 h-6"
                       src={"/blog-detail/whatsapp-logo.webp"}
@@ -239,7 +240,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                       width={500}
                       height={500}
                     />
-                  </button>
+                  </Btn>
                 </div>
               </div>
               {/* <div>{DUMMYBLOGCONTENT}</div> */}
@@ -260,7 +261,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
               other
             </div>
             <div className="flex flex-row gap-3">
-              <button className="w-full">
+              <Btn pressScale={0.9} className="w-full">
                 <Image
                   className="w-8 h-8"
                   src={"/blog-detail/facebook-logo.webp"}
@@ -268,8 +269,8 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                   width={500}
                   height={500}
                 />
-              </button>
-              <button className="w-full">
+              </Btn>
+              <Btn pressScale={0.9} className="w-full">
                 <Image
                   className="w-8 h-8"
                   src={"/blog-detail/twitter-logo-2.webp"}
@@ -277,8 +278,8 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                   width={500}
                   height={500}
                 />
-              </button>
-              <button className="w-full">
+              </Btn>
+              <Btn pressScale={0.9} className="w-full">
                 <Image
                   className="w-8 h-8"
                   src={"/blog-detail/linkedin-logo.webp"}
@@ -286,8 +287,8 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                   width={500}
                   height={500}
                 />
-              </button>
-              <button className="w-full">
+              </Btn>
+              <Btn pressScale={0.9} className="w-full">
                 <Image
                   className="w-8 h-8"
                   src={"/blog-detail/whatsapp-logo.webp"}
@@ -295,7 +296,7 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
                   width={500}
                   height={500}
                 />
-              </button>
+              </Btn>
             </div>
           </div>
           <LeaveAComment />

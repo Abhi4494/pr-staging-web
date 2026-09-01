@@ -1,6 +1,6 @@
 import React from "react";
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import Btn from "../../common/Btn";
 
 const ComingSoon = () => {
   return (
@@ -22,15 +22,16 @@ const ComingSoon = () => {
             supplier strategies, and support continuity planning with structured
             risk insights.
           </p>
-          <Link
+          <Btn
             href="/contact-us"
+            pressScale={0.97}
             className="flex items-center gap-1 text-purple-2 text-lg font-medium group w-max border-b border-bg-purple-2 pb-1 mt-auto"
           >
             Contact Us
             <span className="inline-flex bg-purple-2 rounded-xs text-white  transition-transform duration-300 group-hover:translate-x-2">
               <ChevronRight size={19} />
             </span>
-          </Link>
+          </Btn>
         </div>
         {/* Card 2 */}
         <div className="bg-white rounded-xl  shadow-[1px_2px_4px_0_#EBEFFF] p-6  hover:shadow-xl transition-all flex flex-col justify-between">
@@ -44,15 +45,16 @@ const ComingSoon = () => {
             market presence, capabilities, and trends, helping teams make
             informed sourcing and supplier selection decisions.
           </p>
-          <Link
+          <Btn
             href="/contact-us"
+            pressScale={0.97}
             className="flex items-center gap-1 text-purple-2 text-lg font-medium group w-max border-b border-bg-purple-2 pb-1 mt-auto"
           >
             Contact Us
             <span className="inline-flex bg-purple-2 rounded-xs text-white  transition-transform duration-300 group-hover:translate-x-2">
               <ChevronRight size={19} />
             </span>
-          </Link>
+          </Btn>
         </div>
       </div>
     </section>

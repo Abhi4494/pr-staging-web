@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import Btn from "../../common/Btn";
 
 type Props = {
   title?: string;
@@ -26,12 +26,13 @@ function ContactCta({
         <p className="text-[20px] text-[#364153] leading-[28px] mt-[11px]">
           {description}
         </p>
-        <Link
+        <Btn
           href={buttonHref}
+          pressScale={0.97}
           className="mt-[46px] inline-flex items-center gap-2 bg-[#9810FA] text-white text-[16px] font-medium leading-[24px] px-10 py-3.5 rounded-[12px] hover:bg-[#8200DB] transition-colors"
         >
           {buttonText} <ArrowRight size={18} />
-        </Link>
+        </Btn>
       </div>
     </section>
   );
