@@ -1,8 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
 // import Image from "next/image";
-import Link from "next/link";
 import { ChevronDown, CalendarDays } from "lucide-react";
+import Btn from "../../common/Btn";
 // import NewsList from "../news-article-listings/NewsList";
 import { fetchNewsLetterFilters } from "@/lib/newsletter/api";
 import {
@@ -195,12 +195,13 @@ const Dropdown = ({
 
   return (
     <div ref={dropdownRef} className="relative">
-      <button
+      <Btn
         type="button"
         className="bg-gray-1 text-black-1 border border-gray-4 rounded-xl px-5 py-2 w-48 flex justify-between items-center"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label="Toggle dropdown"
+        pressScale={0.98}
       >
         <span>{label}</span>
         <ChevronDown
@@ -209,21 +210,23 @@ const Dropdown = ({
           }`}
           size={18}
         />
-      </button>
+      </Btn>
       {open && (
         <div className="absolute z-10 left-0 top-12 min-w-[128px] bg-white rounded-xl  ring-1 ring-gray-4 w-full max-h-60 overflow-auto">
           {dropdown.map((opt, index) => {
             return (
-              <button
+              <Btn
                 key={index}
                 onClick={() => {
                   setValue(opt?.value || "");
                   setOpen(false);
                 }}
+                pressScale={0.98}
+                dim
                 className={`w-full rounded-xl  text-left px-4 py-2  text-black-1 ${value === opt?.value ? "bg-gray-1 text-purple-1" : ""}`}
               >
                 {opt?.label}
-              </button>
+              </Btn>
             );
           })}
         </div>
@@ -310,11 +313,12 @@ const NewsletterCards = ({ breadCrumb }: Props) => {
 
           {/* FILTER button for mobile/tablet */}
           <div className="w-full md:hidden">
-            <button
+            <Btn
               className="mb-3 flex items-center gap-2 justify-between px-4 py-2 rounded-xl text-black-1 w-full bg-gray-1 border border-gray-4"
               onClick={() => setShowFilters((s) => !s)}
               aria-expanded={showFilters}
               aria-label="Toggle filter dropdown"
+              pressScale={0.98}
             >
               <span>Filter</span>
               <ChevronDown
@@ -323,7 +327,7 @@ const NewsletterCards = ({ breadCrumb }: Props) => {
                 }`}
                 size={18}
               />
-            </button>
+            </Btn>
             {/* Accordion panel for dropdowns */}
             {showFilters && (
               <div className="flex flex-col gap-3 w-full animate-fade-in">
@@ -425,12 +429,13 @@ const NewsletterCards = ({ breadCrumb }: Props) => {
                   >
                     {/* {card.desc} */}
                   </p>
-                  <Link
+                  <Btn
                     href={card.link}
+                    pressScale={0.97}
                     className="bg-purple-1 text-white rounded-lg px-2 sm:px-3 py-2 sm:py-2 text-sm sm:text-sm font-normal mt-auto w-fit shadow-none hover:bg-purple-2 transition"
                   >
                     Read More
-                  </Link>
+                  </Btn>
                 </div>
               </div>
             ))}
