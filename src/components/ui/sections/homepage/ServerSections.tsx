@@ -256,14 +256,14 @@ export async function CommodityDashboardServer() {
   const mfgBody = {
     category_id: "",
     search_text: "",
-    Url: "whey-manufacturing-plant-project-report,ammonia-manufacturing-plant-project-report,soda-ash-manufacturing-plant-project-report,laminaria-manufacturing-plant-project-report,cresol-manufacturing-plant-project-report",
+    // Url: "whey-manufacturing-plant-project-report,ammonia-manufacturing-plant-project-report,soda-ash-manufacturing-plant-project-report,laminaria-manufacturing-plant-project-report,cresol-manufacturing-plant-project-report",
   };
 
   // Parallel + resilient: one failure does not poison the others.
   // (Same reason `page.tsx` originally used allSettled here.)
   const results = await Promise.allSettled([
     fetchCommodityDashboardApi(),
-    fetchMCRReportsList(mfgBody),
+    fetchMCRReportsList(mfgBody, params),
     fetchPostReportList(body, params),
     fetchPostProducts(params, {
       ...body,
