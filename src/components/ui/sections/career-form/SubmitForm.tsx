@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { ChevronDown, Upload, Mail } from 'lucide-react';
+import Btn from "../../common/Btn";
 
 const SubmitForm = () => {
     const [resume, setResume] = useState('');
@@ -103,9 +103,9 @@ const SubmitForm = () => {
                         <textarea rows={3} placeholder="Mention Your required Product and region" className="w-full rounded-md border bg-gray-1 border-gray-4  focus:outline-gray-2 px-4 py-2  resize-none" />
                     </div>
                     {/* Submit Button */}
-                    <button type="submit" className="w-full mt-4 py-3 mb-1 bg-purple-1 hover:bg-purple-2 text-white font-medium rounded text-center md:text-lg text-base transition shadow">
+                    <Btn type="submit" pressScale={0.97} className="w-full mt-4 py-3 mb-1 bg-purple-1 hover:bg-purple-2 text-white font-medium rounded text-center md:text-lg text-base transition shadow">
                         Send Message
-                    </button>
+                    </Btn>
                 </form>
             </div>
 
@@ -118,12 +118,13 @@ const SubmitForm = () => {
                         </span>
                         <span className="text-white text-lg md:text-xl font-medium select-none">Mail us at</span>
                     </span>
-                    <Link
+                    <Btn
                         href="mailto:careers@procurementresource.com"
+                        pressScale={0.98}
                         className="rounded-xl bg-white bg-opacity-90 px-6 py-4 text-purple-1 text-base md:text-lg font-medium break-all shadow transition hover:text-purple-2 text-center min-w-[240px]"
                     >
                         careers@procurementresource.com
-                    </Link>
+                    </Btn>
                 </div>
             </div>
         </section>
