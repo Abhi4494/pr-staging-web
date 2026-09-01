@@ -19,6 +19,7 @@
 // ============================================================================
 
 import { useRef, useState } from "react";
+import Btn from "../../common/Btn";
 
 // ── ONE-LINE SWAP POINTS ──────────────────────────────────────────────────
 // Paste the CDN link here when it's shared. Empty string ("") keeps the
@@ -99,10 +100,11 @@ const TradeIntelligenceContainer = () => {
                     Sits on top of the native <video>; pointer events pass to
                     the button only. */}
                 {!isPlaying && (
-                  <button
+                  <Btn
                     type="button"
                     onClick={handlePlay}
                     aria-label="Play video"
+                    pressScale={0.97}
                     className="group absolute inset-0 flex items-center justify-center bg-black/30 transition-colors hover:bg-black/20"
                   >
                     <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#6B46C1] shadow-lg transition-transform group-hover:scale-110">
@@ -116,7 +118,7 @@ const TradeIntelligenceContainer = () => {
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     </span>
-                  </button>
+                  </Btn>
                 )}
               </>
             ) : (
