@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import HoverMenu from "./hover_menu";
 import HamburgerMenu from "./hamburger_menu";
-import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 import { API_COUNTER_TYPE } from "@/types";
 import { Category } from "@/interfaces";
 import React from "react";
@@ -354,7 +353,6 @@ function PR_Header(props: Props) {
                 className={`${styles['login-button']} btn btn-login`}
               >
                 {isUserLoggedIn ? "Dashboard" : "Login"}
-                <LinkPendingIndicator />
               </Link>
             </div>
           </div>

@@ -1,150 +1,90 @@
-"use client";
-
-import { useLinkStatus } from "next/link";
-
 /**
- * 2026-08-31 — DISABLED. User testing found both attempts here caused more
- * problems than they solved when spread across many links:
- *   1. A round spinner (first attempt) — overflowed outside rounded/
- *      overflow-hidden buttons, misaligned with adjacent text, and caused a
- *      line-wrap flicker on longer labels when it appeared/disappeared.
- *   2. A bottom-edge "fill and empty" bar (second attempt, same day) — still
- *      didn't look right per user review.
+ * 2026-09-01 — DROPPED (the underline too, same day it was confirmed
+ * "looking right"). User call: for now, rely on the press effect alone
+ * (`active:scale-*`, applied directly on each Link/button's className —
+ * untouched by this file, present at every call site already) plus the
+ * global top-of-viewport bar (`NavigationProgressBar.tsx`, revived the same
+ * day) for click feedback. No per-link overlay of any kind is rendered now.
  *
- * Per-link feedback is no longer part of the plan. Click feedback is now:
- *   - the `active:scale-*` press effect applied directly on each Link/button
- *     className (unaffected by any of this — still live everywhere it was
- *     added).
- *   - `NavigationProgressBar` (mounted once in PublicChrome) — a single
- *     global top-of-page loading bar that covers every page without needing
- *     per-link wiring.
+ * Kept as a no-op per repo convention (never delete old code) — every call
+ * site (`<LinkPendingIndicator />` inside header nav items, dropdown rows,
+ * footer links, "Learn More"/"Find Out More", product names) still renders
+ * fine, it just paints nothing. Full working underline implementation kept
+ * below, commented out:
  *
- * This component is kept as a no-op (rather than ripping out the ~30 call
- * sites across header/footer/homepage) so those callers don't need editing
- * again — `<LinkPendingIndicator />` / `<LinkPendingIndicator overlay />`
- * simply render nothing now. Safe to delete the call sites entirely in a
- * future cleanup pass; nothing depends on them being present.
+ * "use client";
  *
- * Both retired implementations are kept below, commented out, per repo
- * convention (never delete old code):
+ * import { useEffect, useRef, useState } from "react";
+ * import { useLinkStatus } from "next/link";
  *
- * --- Attempt 1: round spinner ---
+ * const TRICKLE_INTERVAL_MS = 200;
+ * const TRICKLE_CAP = 90;
+ * const START_PROGRESS = 8;
+ * const HIDE_DELAY_MS = 250;
  *
- *   const spinnerStyle: CSSProperties = {
- *     border: "2px solid currentColor",
- *     borderTopColor: "transparent",
- *     borderRadius: "50%",
- *     animation: "link-pending-spin 0.6s linear infinite",
- *     opacity: 0.7,
- *   };
+ * function useTrickleProgress(pending: boolean) {
+ *   const [progress, setProgress] = useState(0);
+ *   const [visible, setVisible] = useState(false);
+ *   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+ *   const hideTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+ *   const wasPending = useRef(false);
  *
- *   if (overlay) {
- *     return (
- *       <>
- *         <style>{`
- *           @keyframes link-pending-spin { to { transform: rotate(360deg); } }
- *         `}</style>
- *         <span
- *           role="status"
- *           aria-label="Loading"
- *           className={`inline-block shrink-0 ${className}`}
- *           style={{
- *             ...spinnerStyle,
- *             position: "absolute",
- *             top: 8,
- *             right: 8,
- *             width: 18,
- *             height: 18,
- *             color: "#fff",
- *             zIndex: 5,
- *           }}
- *         />
- *       </>
- *     );
- *   }
+ *   useEffect(() => {
+ *     const clearTimers = () => {
+ *       if (intervalRef.current) clearInterval(intervalRef.current);
+ *       if (hideTimeoutRef.current) clearTimeout(hideTimeoutRef.current);
+ *       intervalRef.current = null;
+ *       hideTimeoutRef.current = null;
+ *     };
  *
- *   return (
- *     <>
- *       <style>{`
- *         @keyframes link-pending-spin { to { transform: rotate(360deg); } }
- *       `}</style>
- *       <span
- *         style={{
- *           display: "inline-block",
- *           width: 0,
- *           height: 0,
- *           overflow: "visible",
- *           position: "relative",
- *           verticalAlign: "middle",
- *         }}
- *       >
- *         <span
- *           role="status"
- *           aria-label="Loading"
- *           className={`inline-block shrink-0 ${className}`}
- *           style={{
- *             ...spinnerStyle,
- *             position: "absolute",
- *             left: 4,
- *             top: "50%",
- *             width: 12,
- *             height: 12,
- *             marginTop: -6,
- *           }}
- *         />
- *       </span>
- *     </>
- *   );
+ *     if (pending && !wasPending.current) {
+ *       wasPending.current = true;
+ *       clearTimers();
+ *       setVisible(true);
+ *       setProgress(START_PROGRESS);
+ *       intervalRef.current = setInterval(() => {
+ *         setProgress((p) =>
+ *           Math.min(p + (TRICKLE_CAP - p) * 0.1 + 0.5, TRICKLE_CAP)
+ *         );
+ *       }, TRICKLE_INTERVAL_MS);
+ *     } else if (!pending && wasPending.current) {
+ *       wasPending.current = false;
+ *       clearTimers();
+ *       setProgress(100);
+ *       hideTimeoutRef.current = setTimeout(() => {
+ *         setVisible(false);
+ *         setProgress(0);
+ *       }, HIDE_DELAY_MS);
+ *     }
  *
- * --- Attempt 2: bottom-edge fill/empty bar ---
+ *     return clearTimers;
+ *   }, [pending]);
+ *
+ *   return { progress, visible };
+ * }
+ *
+ * export default function LinkPendingIndicator() {
+ *   const { pending } = useLinkStatus();
+ *   const { progress, visible } = useTrickleProgress(pending);
+ *
+ *   if (!visible) return null;
+ *
+ *   const style = {
+ *     "--link-progress": `${progress}%`,
+ *     opacity: progress >= 100 ? 0 : 1,
+ *     transition: "opacity 200ms ease-out 100ms",
+ *   } as React.CSSProperties;
  *
  *   return (
- *     <>
- *       <style>{`
- *         @keyframes link-pending-fill {
- *           0% { width: 0%; }
- *           50% { width: 100%; }
- *           100% { width: 0%; }
- *         }
- *       `}</style>
- *       <span
- *         aria-hidden
- *         className={className}
- *         style={{
- *           position: "absolute",
- *           left: 0,
- *           right: 0,
- *           bottom: 0,
- *           height: overlay ? 3 : 2,
- *           overflow: "hidden",
- *           borderRadius: "inherit",
- *           pointerEvents: "none",
- *         }}
- *       >
- *         <span
- *           style={{
- *             display: "block",
- *             height: "100%",
- *             width: "0%",
- *             background: overlay ? "#fff" : "currentColor",
- *             opacity: overlay ? 0.9 : 0.6,
- *             animation: "link-pending-fill 1.1s ease-in-out infinite",
- *           }}
- *         />
- *       </span>
- *     </>
+ *     <span aria-hidden className="link-progress-underline" style={style}>
+ *       <span />
+ *     </span>
  *   );
+ * }
+ *
+ * (see the retired `.link-progress-underline` / `@property --link-progress`
+ * block in globals.css)
  */
-export default function LinkPendingIndicator({
-  className = "",
-  overlay = false,
-}: {
-  className?: string;
-  overlay?: boolean;
-}) {
-  const { pending } = useLinkStatus();
-  void pending;
-  void className;
-  void overlay;
+export default function LinkPendingIndicator() {
   return null;
 }

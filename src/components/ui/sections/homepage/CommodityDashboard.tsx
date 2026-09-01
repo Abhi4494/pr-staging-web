@@ -301,7 +301,6 @@ export default function CommodityDashboard(props: Props) {
                         className="!hidden xl:hidden flex tab-md:hidden tab-sm:flex  relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white active:scale-[0.97] transition-transform duration-100"
                       >
                         View All
-                        <LinkPendingIndicator />
                       </Link>
                       <span className="hidden ">
                         <Tooltip text={"View All"}>
@@ -362,7 +361,6 @@ export default function CommodityDashboard(props: Props) {
                         className="!hidden relative bottom-2 text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-3 hover:bg-purple-1 hover:text-white desk-sm:hidden tab-md:flex tab-sm:hidden active:scale-[0.97] transition-transform duration-100"
                       >
                         View All
-                        <LinkPendingIndicator />
                       </Link>
                     </div>
                   </div>
@@ -477,7 +475,6 @@ export default function CommodityDashboard(props: Props) {
                       className="relative text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
                     >
                       View All
-                      <LinkPendingIndicator />
                     </Link>
                   </div>
                 </div>
@@ -518,7 +515,6 @@ export default function CommodityDashboard(props: Props) {
                         className="hidden! xl:hidden flex tab-md:hidden tab-sm:flex relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white active:scale-[0.97] transition-transform duration-100"
                       >
                         View All
-                        <LinkPendingIndicator />
                       </Link>
                     </div>
 
@@ -558,7 +554,6 @@ export default function CommodityDashboard(props: Props) {
                         className=" hidden! relative bottom-2 text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-3 hover:bg-purple-1 hover:text-white desk-sm:hidden tab-md:flex tab-sm:hidden active:scale-[0.97] transition-transform duration-100"
                       >
                         View All
-                        <LinkPendingIndicator />
                       </Link>
                     </div>
                   </div>
@@ -596,7 +591,6 @@ export default function CommodityDashboard(props: Props) {
                             <span className="hidden">
                               <ArrowUpRight size={18} color={"#fff"} />
                             </span>
-                            <LinkPendingIndicator />
                           </Link>
                         </div>
                       );
@@ -615,7 +609,6 @@ export default function CommodityDashboard(props: Props) {
                       className="relative text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
                     >
                       View All
-                      <LinkPendingIndicator />
                     </Link>
                   </div>
                 </div>

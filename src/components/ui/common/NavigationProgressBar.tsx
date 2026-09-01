@@ -4,34 +4,24 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
 /**
- * Thin, top-of-page loading bar — the site-wide answer to "did my click
- * even register" (Next wraps <Link> navigation in a React transition that
- * keeps the current page on screen with zero visual change until the
- * destination is ready). Mounted ONCE in PublicChrome, directly under the
- * header, so — unlike a per-link indicator — it needs no per-page wiring to
- * cover new pages.
+ * 2026-09-01 — REVIVED, third design in the same click-feedback effort:
+ * top-of-viewport bar (this file, first tried 2026-08-31, dropped same day
+ * for per-link indicators) → per-link underline/border/outline overlays on
+ * every Link (`LinkPendingIndicator.tsx`) → a small fixed corner badge
+ * (`NavCornerLoader.tsx`, now retired, see that file) → back to this bar,
+ * per user request, now `position: fixed` to the viewport instead of
+ * `position: absolute` inside `#root-header`. The 08-31 version sat at the
+ * bottom of the (relatively-positioned) header, so it only appeared in the
+ * header's own box and needed the page scrolled to the top to be visible;
+ * `fixed` pins it to the top of the viewport regardless of scroll position,
+ * which is what "appear whenever a link is pressed on any scroll point"
+ * requires. Height bumped 3px → 4px ("make it a little wide") since it's
+ * the only global feedback again.
  *
- * Renders `position: absolute; bottom: 0` inside `#root-header` (which
- * PublicChrome gives `position: relative`) rather than taking a layout slot
- * of its own — an in-flow bar would either permanently reserve empty space
- * under the header or cause a layout shift every time it toggled. As an
- * overlay pinned to the header's bottom edge it does neither.
- *
- * Mechanism: a capturing document click listener starts the bar the instant
- * a left-click lands on a same-origin, in-app <a href>, skipping external
- * links, new-tab/download links, modifier-key clicks, and clicks that don't
- * actually change the URL. This never calls preventDefault — it only
- * observes — so it can't interfere with Next's own Link handling/prefetch.
- *
- * Progress is a real (asymptotic) trickle, not a decorative loop: it jumps
- * to 8% immediately for instant feedback, then eases toward 90% while the
- * navigation is in flight (never reaching 100% on its own, since we don't
- * know the real remaining time). A route change (pathname OR search params)
- * snaps it to 100% and fades it out — the standard NProgress/GitHub-style
- * pattern.
- *
- * Requires a Suspense boundary where it's rendered (useSearchParams) — see
- * the local <Suspense> wrap in PublicChrome.tsx.
+ * Mechanism unchanged: a capturing document click listener starts the
+ * trickle on a same-origin, in-app, URL-changing left-click (never calls
+ * preventDefault, so it can't interfere with Next's own Link handling);
+ * finishes when the observed pathname/search-params pair actually changes.
  */
 function isInternalNavigationClick(e: MouseEvent): boolean {
   if (e.defaultPrevented) return false;
@@ -88,7 +78,9 @@ export default function NavigationProgressBar() {
     setVisible(true);
     setProgress(START_PROGRESS);
     intervalRef.current = setInterval(() => {
-      setProgress((p) => Math.min(p + (TRICKLE_CAP - p) * 0.1 + 0.5, TRICKLE_CAP));
+      setProgress((p) =>
+        Math.min(p + (TRICKLE_CAP - p) * 0.1 + 0.5, TRICKLE_CAP)
+      );
     }, TRICKLE_INTERVAL_MS);
   };
 
@@ -110,18 +102,12 @@ export default function NavigationProgressBar() {
       document.removeEventListener("click", onClick, true);
       clearTimers();
     };
-    // Intentionally mount-once: `start` only touches refs/setState, so it
-    // doesn't need to be in the dependency array — including it would just
-    // re-attach the listener every render for no behavioral difference.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (prevRouteKey.current !== routeKey) {
       prevRouteKey.current = routeKey;
-      // Only finish a bar we actually started — a route change that didn't
-      // originate from a tracked click (e.g. router.replace elsewhere)
-      // shouldn't flash the bar to 100% and back.
       if (intervalRef.current) finish();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -131,13 +117,13 @@ export default function NavigationProgressBar() {
     <div
       aria-hidden
       style={{
-        position: "absolute",
+        position: "fixed",
+        top: 0,
         left: 0,
         right: 0,
-        bottom: 0,
-        height: 3,
+        height: 4,
         overflow: "hidden",
-        zIndex: 20,
+        zIndex: 9999,
         pointerEvents: "none",
       }}
     >

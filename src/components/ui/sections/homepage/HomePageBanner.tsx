@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
-import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 
 // Dynamically import Swiper - defers ~30KB of JS until after initial render.
 // 2026-05-08 — Loading fallback changed from `<StaticCarouselFallback/>` to
@@ -70,7 +69,6 @@ function StaticCarouselFallback() {
           href={item.url}
           className="block relative flex-shrink-0 w-full md:w-[calc(50%-15px)] lg:w-[calc(33.33%-20px)] rounded-lg md:border border-white/20 aspect-[431/216] active:scale-[0.98] transition-transform duration-100"
         >
-          <LinkPendingIndicator overlay />
           <Image
             alt={item.name}
             src={item.img}

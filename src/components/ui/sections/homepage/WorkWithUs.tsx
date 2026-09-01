@@ -105,7 +105,6 @@ function WorkWithUs() {
                     <span className="ml-2 hidden transition-all p-1">
                       <ChevronRight color={"#fff"} size={18} />
                     </span>
-                    <LinkPendingIndicator />
                   </Link>
 
                   {/* Certification Badge */}

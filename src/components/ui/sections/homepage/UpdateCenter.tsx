@@ -214,7 +214,6 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
                   <SquareMenu />
                 </span>{" "}
                 View All News
-                <LinkPendingIndicator />
               </Link>
               <Link
                 href={"/blogs"}
@@ -224,7 +223,6 @@ export default function UpdateCenter({ initialData }: UpdateCenterProps = {}) {
                   <File strokeWidth={1.5} />
                 </span>{" "}
                 View All Blogs
-                <LinkPendingIndicator />
               </Link>
             </div>
 

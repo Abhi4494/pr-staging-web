@@ -43,6 +43,13 @@ import { Suspense } from "react";
 import PR_HeaderServer from "@/components/ui/pr_header/PR_HeaderServer";
 import PR_FooterServer from "@/components/ui/pr_footer/PR_FooterServer";
 import NavigationProgressBar from "@/components/ui/common/NavigationProgressBar";
+// NavCornerLoader (small fixed bottom-right badge) — DROPPED 2026-09-01,
+// same day it shipped: user asked to go back to a top-of-viewport progress
+// bar instead (NavigationProgressBar above), this time `position: fixed`
+// so it shows at any scroll position, not just at the top of the header.
+// Component kept on disk as a no-op per the repo "do not delete old code"
+// rule.
+// import NavCornerLoader from "@/components/ui/common/NavCornerLoader";
 // FloatingNav — bottom-right quick-access widget (FAQs / Contact Us / Login
 // + scroll-to-top / scroll-to-bottom). Mirrors the V3 floating nav, trimmed
 // per user request.
@@ -103,19 +110,23 @@ export default function PublicChrome({
 
   return (
     <>
+      {/* NavigationProgressBar is `position: fixed` to the viewport (not
+          scoped to the header box), so it's mounted here at the top of the
+          tree rather than inside #root-header — it needs to show at the top
+          of the screen at any scroll position, not just when the header
+          itself is in view. useSearchParams() inside requires a local
+          Suspense boundary for static rendering — see the loading.tsx note
+          on why this can't just rely on (site)/loading.tsx (that boundary
+          sits below the layout, not around it). Suspense fallback is null
+          either way, so there's nothing to flash between. */}
+      <Suspense fallback={null}>
+        <NavigationProgressBar />
+      </Suspense>
       {/* root-header / root-footer wrappers retained — legacy CSS hooks may
           target them, and keeping the IDs makes any in-flight ad-hoc styles
           continue to resolve. */}
       <div id="root-header" style={{ position: "relative" }}>
         <PR_HeaderServer />
-        {/* useSearchParams() inside requires a local Suspense boundary for
-            static rendering — see the loading.tsx note on why this can't
-            just rely on (site)/loading.tsx (that boundary sits below the
-            layout, not around it). Suspense fallback is null either way, so
-            there's nothing to flash between. */}
-        <Suspense fallback={null}>
-          <NavigationProgressBar />
-        </Suspense>
       </div>
       <main className="space-y-[50px]">{children}</main>
       <div id="root-footer">
