@@ -13,6 +13,7 @@
 import { useState, useRef } from "react";
 import { useFormContextV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import useOutsideClick from "@/hooks/useOutsideClick";
+import Btn from "../../common/Btn";
 
 interface PhoneInputProps {
   name: string;
@@ -74,9 +75,10 @@ export default function PhoneInput({
       {/* Row: prefix box + input — min-w-0 prevents flex children from overflowing grid column */}
       <div className="flex gap-[8px] min-w-0">
         {/* Clickable country code prefix */}
-        <button
+        <Btn
           type="button"
           onClick={() => setOpen(!open)}
+          pressScale={0.98}
           className="flex-shrink-0 w-[56px] rounded-[9px] flex items-center justify-center text-[13px] font-semibold cursor-pointer transition-all hover:opacity-80"
           style={{
             background: "#ede3ff",
@@ -85,7 +87,7 @@ export default function PhoneInput({
           }}
         >
           {selectedCountryCode || "+1"}
-        </button>
+        </Btn>
 
         {/* Phone number input */}
         <input
@@ -121,17 +123,19 @@ export default function PhoneInput({
           <div className="overflow-y-auto flex-1">
             {filtered.length > 0 ? (
               filtered.map((country) => (
-                <button
+                <Btn
                   key={country.iso2}
                   type="button"
                   onClick={() => selectCountry(country.dialCodePlus || `+${country.dialCode}`)}
+                  pressScale={0.98}
+                  dim
                   className="w-full flex items-center gap-[10px] px-[12px] py-[8px] text-left text-[13px] hover:bg-[#f0ebfa] transition-colors cursor-pointer"
                 >
                   <span className="text-[#7847DC] font-semibold min-w-[40px]">
                     {country.dialCodePlus || `+${country.dialCode}`}
                   </span>
                   <span className="text-[#333] truncate">{country.name}</span>
-                </button>
+                </Btn>
               ))
             ) : (
               <div className="px-[12px] py-[10px] text-[13px] text-[#999]">
