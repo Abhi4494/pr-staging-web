@@ -38,7 +38,7 @@ function BlogDetailBanner({ image, breadcrumb = "", authors }: Props) {
           `style={{ backgroundImage }}` can't be media-queried away for mobile
           (inline always wins). And `pr-gradient-1` lives in an UNLAYERED stylesheet
           (sections/style.css) using a `background:` shorthand, so it out-cascades a
-          layered Tailwind `md:bg-[url()]` utility → the gradient would keep winning
+          layered Tailwind background-image arbitrary-value utility (md, bg, url(...)) → the gradient would keep winning
           even at md+. So the backdrop is painted with two dedicated sibling layers
           behind the content instead. */}
       {/* OLD (single inline-style bg on the section — same image on mobile+desktop;
