@@ -1,10 +1,10 @@
 "use client";
 import React from "react";
-import Link from "next/link";
 import { FileText, ChevronRight } from "lucide-react";
 import { useIndustryDetailProps } from "./IndustryDetailContainer";
 import { isArrayValidAndNotEmpty, preventDefault } from "@/utils/helpers";
 import useAuth from "@/hooks/useAuth";
+import Btn from "../../../common/Btn";
 
 const MarketWeServe = () => {
   const {
@@ -96,21 +96,23 @@ const MarketWeServe = () => {
               </h3>
 
               {/* View All Button */}
-              <Link
+              <Btn
                 href={`/report-center/${Url}`}
+                pressScale={0.97}
                 className="inline-flex items-center justify-center"
               >
                 <span className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
                   View All
                 </span>
-              </Link>
+              </Btn>
             </div>
 
             <div className="cards-new grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               {mcrReportsData.map((report) => (
-                <Link
+                <Btn
                   key={report.id}
                   href={`/reports/${report.link}`}
+                  pressScale={0.98}
                   className="group block"
                 >
                   <div className="relative flex items-start gap-4 p-5 md:p-6 bg-white border border-gray-4 rounded-xl hover:border-purple-1/20 hover:shadow-md transition-all duration-200 cursor-pointer h-full">
@@ -145,7 +147,7 @@ const MarketWeServe = () => {
                       />
                     </div>
                   </div>
-                </Link>
+                </Btn>
               ))}
             </div>
           </>
@@ -168,14 +170,15 @@ const MarketWeServe = () => {
               </h3>
 
               {/* View All Button */}
-              <Link
+              <Btn
                 href={`/price-trend-center/${Url}`}
+                pressScale={0.97}
                 className="inline-flex items-center justify-center"
               >
                 <span className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-white border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
                   View All
                 </span>
-              </Link>
+              </Btn>
             </div>
 
             {/* Price Trends Grid */}
@@ -185,13 +188,13 @@ const MarketWeServe = () => {
                   ? `price-trend-dashboard/${item.link}`
                   : `/resource-center/${item.link}-price-trends`;
                 return (
-                  <Link key={item.id} href={productUrl} className="group block">
+                  <Btn key={item.id} href={productUrl} pressScale={0.98} className="group block">
                     <div className="px-4 py-3  bg-white ind-box-con border border-gray-4 group-hover:border-purple-1/50 group-hover:shadow-md transition-all duration-200 cursor-pointer text-center">
                       <span className="text-sm md:text-base font-normal text-black-1 group-hover:text-purple-1 transition-colors duration-200">
                         {item.title}
                       </span>
                     </div>
-                  </Link>
+                  </Btn>
                 );
               })}
             </div>
@@ -208,21 +211,23 @@ const MarketWeServe = () => {
             </h3>
 
             {/* View All Button */}
-            <Link
+            <Btn
               href={`/pcr-center/${Url}`}
+              pressScale={0.97}
               className="inline-flex items-center justify-center"
             >
               <span className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
                 View All
               </span>
-            </Link>
+            </Btn>
           </div>
 
           <div className="cards-new grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             {pcrReportsData.map((report) => (
-              <Link
+              <Btn
                 key={report.id}
                 href={`/cost-analysis/${report.link}`}
+                pressScale={0.98}
                 className="group block"
               >
                 <div className="relative flex items-start gap-4 p-5 md:p-6 bg-white border border-gray-4 rounded-xl hover:border-purple-1/20 hover:shadow-md transition-all duration-200 cursor-pointer h-full">
@@ -257,7 +262,7 @@ const MarketWeServe = () => {
                     />
                   </div>
                 </div>
-              </Link>
+              </Btn>
             ))}
           </div>
         </div>
@@ -272,20 +277,21 @@ const MarketWeServe = () => {
             </h3>
 
             {/* View All Button */}
-            <Link
+            <Btn
               href={`#`}
               onClick={preventDefault}
+              pressScale={0.97}
               className="inline-flex items-center justify-center"
             >
               <span className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
                 View All
               </span>
-            </Link>
+            </Btn>
           </div>
 
           <div className="cards-new grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             {categoryReportsData.map((report) => (
-              <Link key={report.id} href={report.link} className="group block">
+              <Btn key={report.id} href={report.link} pressScale={0.98} className="group block">
                 <div className="relative flex items-start gap-4 p-5 md:p-6 bg-white border border-gray-4 rounded-xl hover:border-purple-1/20 hover:shadow-md transition-all duration-200 cursor-pointer h-full">
                   {/* Icon Container */}
                   <div className="flex-shrink-0">
@@ -318,7 +324,7 @@ const MarketWeServe = () => {
                     />
                   </div>
                 </div>
-              </Link>
+              </Btn>
             ))}
           </div>
         </div>
@@ -333,20 +339,21 @@ const MarketWeServe = () => {
             </h3>
 
             {/* View All Button */}
-            <Link
+            <Btn
               href={`#`}
               onClick={preventDefault}
+              pressScale={0.97}
               className="inline-flex items-center justify-center"
             >
               <span className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
                 View All
               </span>
-            </Link>
+            </Btn>
           </div>
 
           <div className="cards-new grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             {forecastingReportsData.map((report) => (
-              <Link key={report.id} href={report.link} className="group block">
+              <Btn key={report.id} href={report.link} pressScale={0.98} className="group block">
                 <div className="relative flex items-start gap-4 p-5 md:p-6 bg-white border border-gray-4 rounded-xl hover:border-purple-1/20 hover:shadow-md transition-all duration-200 cursor-pointer h-full">
                   {/* Icon Container */}
                   <div className="flex-shrink-0">
@@ -379,7 +386,7 @@ const MarketWeServe = () => {
                     />
                   </div>
                 </div>
-              </Link>
+              </Btn>
             ))}
           </div>
         </div>
