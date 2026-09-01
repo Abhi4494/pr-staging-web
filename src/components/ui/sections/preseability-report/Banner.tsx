@@ -1,6 +1,6 @@
 import Image from "next/image";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 // Author Module (2026-06-04 — PCR product authors API wired). Renders the
 // dark "Written By <Name>" byline pill stacked under the "Last Updated <date>"
 // line. When `authors` is null/empty WrittenBySection renders ONLY the date
@@ -87,12 +87,13 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                 1,1-Difluoroethane production, including the cost of
                 1,1-Difluoroethane production, 1,1-Difl...
               </p> */}
-              <Link
+              <Btn
                 href="/cost-analysis"
+                pressScale={0.97}
                 className="py-3 px-5 w-fit relative z-50 font-light text-white inline-block mb-6 bg-white/16 hover:bg-white hover:text-black border border-white rounded-xl"
                 >
                 View All Reports
-              </Link>
+              </Btn>
 
               <BreadCrumbs>
                 <BreadCrumb name="Home" href="/" />

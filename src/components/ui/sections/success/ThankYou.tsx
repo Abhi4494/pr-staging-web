@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { useRouter } from "next/navigation";
+import Btn from "../../common/Btn";
 
 // Thank-you screen shown after a successful (non-purchase, multi-field) form
 // submission. Template mirrors PaymentSuccess.tsx so the post-submit experience
@@ -63,18 +64,20 @@ const ThankYou = () => {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center items-center">
             {/* Go Back — returns to the originating page via browser history */}
-            <button
+            <Btn
               onClick={handleGoBack}
+              pressScale={0.97}
               className="w-full sm:w-auto px-6 py-3 text-purple-1 bg-white border border-purple-1 rounded-lg hover:bg-purple-1 hover:text-white transition duration-300"
             >
               Go Back
-            </button>
-            <button
+            </Btn>
+            <Btn
               onClick={() => (window.location.href = "/")}
+              pressScale={0.97}
               className="w-full sm:w-auto px-6 py-3 text-white bg-purple-1 rounded-lg hover:bg-purple-2 transition duration-300"
             >
               Return to Home
-            </button>
+            </Btn>
           </div>
         </div>
       </div>

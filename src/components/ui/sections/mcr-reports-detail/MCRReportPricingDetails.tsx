@@ -6,7 +6,7 @@ import React, { useState } from "react";
 // import { cardData, features } from "./ConstantsVariables";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { CommonPricingPlan, PlanRule, SubFeature } from "@/interfaces";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 // Static-words wiring (2026-05-26): translate the two visible English
 // strings on this section (Compare-&-Choose heading and the per-card
 // BUY NOW CTA) via the API's `static_words` object surfaced on
@@ -329,11 +329,12 @@ export default function MCRReportPricingDetails({
                           ${card.price}
                         </p>
                       </div>
-                      <Link
+                      <Btn
                         href={{
                           pathname: "/purchase/buymrrreport",
                           query: { reportid, licenseid: card.lid },
                         }}
+                        pressScale={0.97}
                         className={`block text-center w-full ${
                           true ? "mt-4" : ""
                         } px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
@@ -351,7 +352,7 @@ export default function MCRReportPricingDetails({
                             Now driven by staticWords?.buy_now (same key as the
                             side-card on MCRPricingCard.tsx). */}
                         {buyNowLabel}
-                      </Link>
+                      </Btn>
                     </div>
 
                     {dynamicFeatures && (

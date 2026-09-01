@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight, X } from "lucide-react";
+import Btn from "../../common/Btn";
 
 const Overview = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -47,15 +47,16 @@ const Overview = () => {
               50% annual growth, showcasing our diverse community and team
               achievements in a dynamic environment.
             </p>
-            <Link
+            <Btn
               href="/careers"
+              pressScale={0.98}
               className="inline-flex items-center gap-1 text-purple-1 group hover:underline text-base md:text-lg"
             >
               Get To Know Us
               <span className="transition-transform bg-purple-1 px-0.5 py-0.5 rounded-xs text-white  duration-300 group-hover:translate-x-1.5">
                 <ChevronRight size={20} />
               </span>
-            </Link>
+            </Btn>
           </div>
         </div>
       </div>
@@ -98,12 +99,12 @@ const Overview = () => {
                 a 50% annual growth, showcasing our diverse community and team
                 achievements in a dynamic environment.
               </p>
-              <Link href="/careers" className="link-custom">
+              <Btn href="/careers" pressScale={0.97} className="link-custom">
                 Get To Know Us
                 <span className="link-custom-span">
                   <ChevronRight size={20} />
                 </span>
-              </Link>
+              </Btn>
             </div>
           </div>
         </div>
@@ -140,15 +141,16 @@ const Overview = () => {
                 inspiring the team members to deliver unmatched market research
                 solutions.
               </p>
-              <button
+              <Btn
                 onClick={openModal}
+                pressScale={0.97}
                 className="link-custom flex items-center gap-1"
               >
                 Letter From CEO
                 <span className="link-custom-span">
                   <ChevronRight size={20} />
                 </span>
-              </button>
+              </Btn>
             </div>
           </div>
         </div>
@@ -169,12 +171,13 @@ const Overview = () => {
                   Letter From Our CEO
                 </h4>
 
-                <button
+                <Btn
                   onClick={closeModal}
+                  pressScale={0.9}
                   className="text-lg text-white flex justify-center items-center h-[30px] w-[30px] border border-white   hover:bg-purple-1 hover:border hover:border-transparent rounded-full"
                 >
                   <X size={20} />
-                </button>
+                </Btn>
               </div>
 
               <div className="flex flex-col md:flex-row items-start md:items-center space-y-4 md:space-y-0 md:space-x-4">
@@ -185,7 +188,7 @@ const Overview = () => {
               </div>
 
               <div className="flex space-x-4 mt-4 md:mt-0">
-                <Link href="https://www.facebook.com" passHref>
+                <Btn href="https://www.facebook.com" external pressScale={0.9}>
                   <Image
                     src="/career/facebook.webp" // Replace with your image path
                     alt="Facebook"
@@ -193,8 +196,8 @@ const Overview = () => {
                     height={38}
                     className="cursor-pointer"
                   />
-                </Link>
-                <Link href="https://www.instagram.com" passHref>
+                </Btn>
+                <Btn href="https://www.instagram.com" external pressScale={0.9}>
                   <Image
                     src="/career/ig.webp" // Replace with your image path
                     alt="Instagram"
@@ -202,8 +205,8 @@ const Overview = () => {
                     height={38}
                     className="cursor-pointer"
                   />
-                </Link>
-                <Link href="https://www.linkedin.com" passHref>
+                </Btn>
+                <Btn href="https://www.linkedin.com" external pressScale={0.9}>
                   <Image
                     src="/career/linkdin.webp" // Replace with your image path
                     alt="LinkedIn"
@@ -211,8 +214,8 @@ const Overview = () => {
                     height={38}
                     className="cursor-pointer"
                   />
-                </Link>
-                <Link href="https://www.youtube.com" passHref>
+                </Btn>
+                <Btn href="https://www.youtube.com" external pressScale={0.9}>
                   <Image
                     src="/career/youtube.webp" // Replace with your image path
                     alt="YouTube"
@@ -220,7 +223,7 @@ const Overview = () => {
                     height={38}
                     className="cursor-pointer"
                   />
-                </Link>
+                </Btn>
               </div>
             </div>
 
@@ -311,12 +314,13 @@ const Overview = () => {
 
             {/* Modal Footer */}
             <div className="flex p-3 md:p-5  justify-end  pt-3">
-              <button
+              <Btn
                 onClick={closeModal}
+                pressScale={0.97}
                 className="px-4 py-2 bg-purple-1 text-white rounded-lg hover:bg-purple-2 transition"
               >
                 Close
-              </button>
+              </Btn>
             </div>
           </div>
         </div>

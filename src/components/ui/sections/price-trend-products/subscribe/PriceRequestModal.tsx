@@ -9,6 +9,7 @@ import { InputFields } from "@/data/Inputs";
 import { fetchQuickFormAPI } from "@/lib/forms/api";
 import { FormProviderV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import FormV2 from "@/components/ui/common/forms/v2/FormV2";
+import Btn from "@/components/ui/common/Btn";
 
 type Props = {
   id: number;
@@ -261,14 +262,15 @@ function PriceRequestModal({
       }}
     >
       <div className="relative max-h-[100dvh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-gray-1 shadow-lg scrollbar-hide">
-        <button
+        <Btn
           type="button"
+          pressScale={0.9}
           className="absolute right-2 top-2 z-10 rounded-full border border-purple-1 bg-white p-1 hover:scale-105"
           onClick={onClose}
           aria-label="Close price request form"
         >
           <X color="var(--color-purple-1)" />
-        </button>
+        </Btn>
         <SubscribeForm
           {...{
             id,

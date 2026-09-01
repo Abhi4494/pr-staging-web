@@ -1,7 +1,7 @@
 // components/Buttons.tsx
 // import { Link } from "lucide-react";
-import Link from "next/link";
 import { ReactNode } from "react";
+import Btn from "./Btn";
 
 type ButtonsProps = {
   children: ReactNode;
@@ -27,16 +27,16 @@ export const ButtonItem = ({
 }: ButtonItemProps) => {
   return type === "link" ? (
     href && (
-      <Link href={href} className={`flex gap-2 px-4 py-3 ${className}`}>
+      <Btn href={href} className={`flex gap-2 px-4 py-3 ${className}`}>
         {icon}
         {label}
-      </Link>
+      </Btn>
     )
   ) : (
-    <button onClick={onClick} className={`flex gap-2 px-4 py-3 ${className}`}>
+    <Btn onClick={onClick} className={`flex gap-2 px-4 py-3 ${className}`}>
       {icon}
       {label}
-    </button>
+    </Btn>
   );
 };
 

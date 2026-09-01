@@ -1,5 +1,6 @@
 import React from "react";
 import Button from "../../common/Button";
+import Btn from "../../common/Btn";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import { cn, wrapTagWithContainer } from "@/utils/helpers";
@@ -210,10 +211,11 @@ function HistoricalPriceTrend({ ref }: Props) {
                 PriceTrendsStaticWords and read it from context here. */}
             {hasHidden && (
               <div className="flex justify-center pt-2">
-                <button
+                <Btn
                   type="button"
                   onClick={() => setShowAll((prev) => !prev)}
                   aria-expanded={showAll}
+                  pressScale={0.97}
                   // Solid-purple CTA matching the site's "View Detail
                   // Methodology" button on this same page (bg-purple-1 →
                   // hover:bg-purple-2). Replaces the earlier white/outline pill
@@ -227,7 +229,7 @@ function HistoricalPriceTrend({ ref }: Props) {
                   ) : (
                     <ChevronDown className="h-5 w-5" />
                   )}
-                </button>
+                </Btn>
               </div>
             )}
           </div>

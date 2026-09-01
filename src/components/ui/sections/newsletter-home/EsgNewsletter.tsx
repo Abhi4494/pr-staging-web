@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 import { fetchNewsLetter } from "@/lib/newsletter/api";
 import { NewsletterItem } from "@/interfaces";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
@@ -88,12 +88,13 @@ const EsgNewsletter = async () => {
             over 9 years and related proficiency.
           </p>
           <div className="mt-2 inline-block">
-            <Link
+            <Btn
               href="/newsletter/esg"
+              pressScale={0.97}
               className="bg-purple-1 flex justify-center items-center  text-white rounded-xl px-4 sm:px-8 py-2 sm:py-3 text-sm sm:text-lg font-normal mt-auto w-fit shadow-none hover:bg-purple-2 transition"
             >
               View All
-            </Link>
+            </Btn>
           </div>
         </div>
 
@@ -101,12 +102,13 @@ const EsgNewsletter = async () => {
           <ul className="space-y-2">
             {commodityNewsLetter.map((item, idx) => (
               <li key={idx} className=" border border-gray-4 p-4 rounded-lg">
-                <Link
+                <Btn
                   href={item.link}
+                  pressScale={0.98}
                   className="text-xl mb-2 inline-block main-lora font-medium text-purple-1 hover:underline"
                 >
                   {item.title}
-                </Link>
+                </Btn>
                 <div className="text-black-1 text-base leading-relaxed line-clamp-2" dangerouslySetInnerHTML={{__html:item.description}}>
                   {/* {item.description} */}
                 </div>

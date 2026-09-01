@@ -16,6 +16,7 @@
  */
 
 import React from "react";
+import Btn from "@/components/ui/common/Btn";
 
 /**
  * Contact information entries rendered as icon + label + value rows.
@@ -132,9 +133,9 @@ export default function SidePanel() {
                 {item.label}
               </span>
               {item.href ? (
-                <a href={item.href} className="text-[13px] text-[#888] hover:text-[#7847DC] transition-colors">
+                <Btn href={item.href} external pressScale={0.98} className="text-[13px] text-[#888] hover:text-[#7847DC] transition-colors">
                   {item.value}
-                </a>
+                </Btn>
               ) : (
                 <span className="text-[13px] text-[#888]">{item.value}</span>
               )}

@@ -39,14 +39,22 @@
   padding-bottom: 0.5rem;
   color: #fff;
   border-radius: 0.75rem;
-  transition-property: color, background-color, border-color;
+  transition-property: color, background-color, border-color, transform;
   transition-duration: 150ms;
   background-color: #7847dc;
   box-shadow: 1px 2px 4px 0px #ebefff;
+  display: inline-block;
+  position: relative;
 }
 
 .login-button:hover {
   background-color: #5000b8;
+}
+
+/* "Pressed button" feedback — old-school tactile press, no color/border change
+   so the existing look is untouched, just a brief inward scale on click. */
+.login-button:active {
+  transform: scale(0.95);
 }
 
 /* xl: min-width 1280px */
@@ -85,6 +93,12 @@
 .nav-item-btn {
   border-width: 0;
   color: #545454;
+  transition: transform 100ms ease;
+  position: relative;
+}
+
+.nav-item-btn:active {
+  transform: scale(0.96);
 }
 
 .nav-item-menu {

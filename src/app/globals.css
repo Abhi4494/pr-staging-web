@@ -711,3 +711,126 @@ button {
     display: none;
   }
 }
+
+/* ── Link click-feedback progress indicator (2026-08-31) — RETIRED
+   2026-09-01, underline included this time (it had been the one survivor
+   through the earlier rounds — see LinkPendingIndicator.tsx). Current
+   click-feedback answer is just the press effect (`active:scale-*`,
+   untouched, on every Link/button's own className) plus the global
+   top-of-viewport bar (NavigationProgressBar.tsx, `position: fixed`). Full
+   implementation kept per repo convention:
+
+   @property --link-progress {
+     syntax: "<percentage>";
+     inherits: true;
+     initial-value: 0%;
+   }
+
+   .link-progress-underline {
+     position: absolute;
+     left: 0;
+     right: 0;
+     bottom: -2px;
+     height: 2px;
+     overflow: hidden;
+     border-radius: 1px;
+     pointer-events: none;
+   }
+   .link-progress-underline > span {
+     display: block;
+     height: 100%;
+     width: var(--link-progress, 0%);
+     background: currentColor;
+     transition: width 200ms ease-out;
+   }
+
+   2026-08-31 — RETIRED same day: a conic-gradient sweep masked into a ring
+   (inset:0, i.e. drawn INSIDE the button's own edge) read poorly — it sat on
+   top of/overlapped the button's real background right at the corner instead
+   of sitting cleanly outside it like a real button "loading" affordance
+   should. Replaced by .link-progress-outline below, kept per repo
+   convention:
+
+     .link-progress-border {
+       position: absolute;
+       inset: 0;
+       border-radius: inherit;
+       padding: 2px;
+       pointer-events: none;
+       transition: --link-progress 200ms ease-out;
+       background: conic-gradient(
+         currentColor var(--link-progress, 0%),
+         transparent 0
+       );
+       -webkit-mask:
+         linear-gradient(#fff 0 0) content-box,
+         linear-gradient(#fff 0 0);
+       -webkit-mask-composite: xor;
+       mask-composite: exclude;
+     }
+
+   2026-09-01 — RETIRED the next day: a CSS `outline` ring OUTSIDE the
+   button (fixing the overlap problem above) with a slow pulse while
+   pending, styled after the Google "AI Mode" pill's gradient glow. Still
+   didn't read right per user review. Kept per repo convention:
+
+     @keyframes link-outline-pulse {
+       0%, 100% { opacity: 0.55; }
+       50% { opacity: 1; }
+     }
+     .link-progress-outline {
+       position: absolute;
+       inset: 0;
+       border-radius: inherit;
+       pointer-events: none;
+       outline: 2px solid #7847dc;
+       outline-offset: 3px;
+       animation: link-outline-pulse 900ms ease-in-out infinite;
+     }
+*/
+
+/* ── Global nav corner loader (2026-09-01) — RETIRED same day, dropped in
+   favor of NavigationProgressBar (a top-of-viewport bar again, this time
+   `position: fixed`). Was a small fixed bottom-right badge rendered by
+   NavCornerLoader (now a no-op, see that file). Kept per repo convention:
+
+     .nav-corner-spinner {
+       width: 16px;
+       height: 16px;
+       border: 2px solid rgba(255, 255, 255, 0.35);
+       border-top-color: #fff;
+       border-radius: 50%;
+       animation: nav-corner-spin 0.7s linear infinite;
+     }
+     @keyframes nav-corner-spin {
+       to {
+         transform: rotate(360deg);
+       }
+     }
+*/
+
+/* ── Shared press effect (2026-09-01) ────────────────────────────────────────
+   Backing CSS for `Btn` (src/components/ui/common/Btn.tsx), the common
+   button/link wrapper being rolled out page-by-page (homepage done; RD pages
+   next, starting with MCR) to replace one-off `active:scale-[0.97]
+   transition-transform duration-100` classes copy-pasted at every call site.
+   Goal: change the mechanism or the default feel ONCE, here, instead of
+   hunting through ~180 files of ad-hoc Tailwind classes.
+
+   `Btn` always adds `.press-fx`; the per-instance intensity comes from the
+   `pressScale` prop (falls back to the CSS default below when omitted) via
+   the inline custom property `--press-scale`, so a handful of elements that
+   genuinely need a different feel (e.g. a large icon-only button vs. a
+   small text link) can still say so without duplicating the transition
+   timing/easing everywhere. `.press-fx-dim` adds the extra opacity dip used
+   by ghost dropdown rows (the old `active:scale-[0.98] active:opacity-75`
+   combo). */
+.press-fx {
+  transition: transform 100ms ease;
+}
+.press-fx:active {
+  transform: scale(var(--press-scale, 0.97));
+}
+.press-fx-dim:active {
+  opacity: 0.75;
+}

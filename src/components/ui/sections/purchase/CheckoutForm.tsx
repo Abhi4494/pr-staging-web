@@ -19,6 +19,7 @@ import useCountryData from "@/hooks/useCountryData";
 import { fetchBuyMrrReportForm } from "@/lib/purchase/api";
 import { useRouter } from "next/navigation";
 import ClientLogosCarousel from "./ClientLogosCarosel";
+import Btn from "../../common/Btn";
 
 interface Props extends Partial<BuyMrrReport> {
   lId?: string;
@@ -251,10 +252,11 @@ const CheckoutForm = (props: Props) => {
 
                   {/* Plan Dropdown */}
                   <div className="relative flex-shrink-0 self-end md:self-center">
-                    <button
+                    <Btn
                       onClick={() => {
                         setPlanOpen(!planOpen);
                       }}
+                      pressScale={0.98}
                       className={`px-3 py-1.5 rounded text-white  border border-gray-4 text-base  flex items-center justify-between w-[120px] ${planGradient}`}
                     >
                       <span
@@ -269,7 +271,7 @@ const CheckoutForm = (props: Props) => {
                       ) : (
                         <ChevronUp className="ml-2 w-5 h-5 text-white" />
                       )}
-                    </button>
+                    </Btn>
                     {planOpen && (
                       <div className="absolute w-full right-0 mt-2 w-32 bg-white shadow-lg rounded z-10  border border-gray-4">
                         {priceData.map((option) => (
@@ -329,8 +331,9 @@ const CheckoutForm = (props: Props) => {
                   {/* License Dropdown */}
                   <div className="mb-2">
                     <div className="flex relative justify-between items-center mb-3">
-                      <button
+                      <Btn
                         onClick={() => setLicenseOpen(!licenseOpen)}
+                        pressScale={0.98}
                         className="relative flex items-center bg-white px-3 py-2 rounded border border-gray-4  text-base @sm:min-w-[200px] justify-between"
                       >
                         <span
@@ -372,7 +375,7 @@ const CheckoutForm = (props: Props) => {
                             ))}
                           </div>
                         )}
-                      </button>
+                      </Btn>
                       <span className="text-black text-base font-medium">
                         USD {Number(selectedLicense?.price).toFixed(2)}
                       </span>
@@ -380,8 +383,9 @@ const CheckoutForm = (props: Props) => {
 
                     {/* Print Format Dropdown */}
                     <div className="flex justify-between items-center hidden">
-                      <button
+                      <Btn
                         onClick={() => setFormatOpen(!formatOpen)}
+                        pressScale={0.98}
                         className="relative flex items-center bg-white px-3 py-2 rounded border border-gray-4  text-base  min-w-[200px] justify-between"
                       >
                         <span
@@ -419,7 +423,7 @@ const CheckoutForm = (props: Props) => {
                             ))}
                           </div>
                         )}
-                      </button>
+                      </Btn>
                       <span className="text-black text-base font-medium">
                         USD 0.00
                       </span>
@@ -456,16 +460,17 @@ const CheckoutForm = (props: Props) => {
                   USD {subTotal}
                 </span>
               </div>
-              <button
+              <Btn
                 onClick={handleProceed}
                 disabled={submitting || !captchVerified}
+                pressScale={0.97}
                 className={`w-full mt-4 py-3 bg-purple-3 hover:bg-purple-4 text-white rounded-md text-lg font-normal flex items-center justify-center gap-2 transition ${
                   submitting ? "animate-pulse " : ""
                 } disabled:bg-gray-400`}
               >
                 <Lock className="w-4 h-4" />
                 {submitting ? "Proceeding...." : "Proceed"}
-              </button>
+              </Btn>
             </div>
           </div>
         </div>

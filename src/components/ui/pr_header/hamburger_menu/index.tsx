@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ChevronDown, ChevronsRight, X } from "lucide-react";
 import { NavLinks } from "@/types";
+import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 
 interface HamburgerMenuProps {
   onToggle?: (open: boolean) => void;
@@ -59,7 +60,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
         aria-expanded={open}
         aria-controls="mobile-menu-drawer"
         onClick={handleToggle}
-        className="flex flex-col justify-center items-center w-10 h-10 p-0 bg-none border-none cursor-pointer relative"
+        className="flex flex-col justify-center items-center w-10 h-10 p-0 bg-none border-none cursor-pointer relative active:scale-90 transition-transform duration-100"
         type="button"
       >
         <span className={`block w-7 h-[3px] rounded bg-neutral-800 transition-all duration-300 ${open ? "absolute rotate-45 top-1/2" : "relative rotate-0 my-1"}`} />
@@ -93,7 +94,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
             {/* Drawer header */}
             <div className="flex items-center justify-between p-4 border-b border-gray-2">
               <span className="font-medium text-sm text-gray-6">Menu</span>
-              <button onClick={closeDrawer} aria-label="Close menu" className="p-1 rounded-md hover:bg-gray-0 cursor-pointer">
+              <button onClick={closeDrawer} aria-label="Close menu" className="p-1 rounded-md hover:bg-gray-0 cursor-pointer active:scale-90 transition-transform duration-100">
                 <X size={22} />
               </button>
             </div>
@@ -119,7 +120,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
                     <button
                       onClick={() => hasItems ? toggleSubmenu(label) : (href && (window.location.href = href))}
                       aria-expanded={hasItems ? isSubmenuOpen : undefined}
-                      className="flex items-center w-full py-3 px-4 text-sm text-black-1 cursor-pointer border-none bg-transparent text-left"
+                      className="flex items-center w-full py-3 px-4 text-sm text-black-1 cursor-pointer border-none bg-transparent text-left active:scale-[0.98] active:opacity-75 transition-all duration-100"
                     >
                       <span className="flex-1">{label}</span>
                       {hasItems && (
@@ -145,7 +146,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
                               if (item.link === "#") { e.preventDefault(); return; }
                               closeDrawer();
                             }}
-                            className="flex items-baseline xl:items-center gap-2 py-2 pl-6 pr-4 text-sm text-black-2 hover:text-purple-1"
+                            className="relative flex items-baseline xl:items-center gap-2 py-2 pl-6 pr-4 text-sm text-black-2 hover:text-purple-1 active:scale-[0.98] active:opacity-75 transition-all duration-100"
                           >
                             {/* Old (hardcoded chevron for every category):
                                 <ChevronsRight size={14} className="text-purple-1 opacity-60 flex-shrink-0" /> */}
@@ -157,6 +158,7 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
                                 {item.value}
                               </span>
                             )}
+                            <LinkPendingIndicator />
                           </Link>
                         ))}
                       </div>
@@ -167,13 +169,15 @@ const HamburgerMenu: React.FC<HamburgerMenuProps> = ({
 
               {/* Extra links */}
               <div className="border-b border-gray-2">
-                <Link href="/contact-us" onClick={closeDrawer} className="block py-3 px-4 text-sm text-black-1">
+                <Link href="/contact-us" onClick={closeDrawer} className="relative block py-3 px-4 text-sm text-black-1 active:scale-[0.98] active:opacity-75 transition-all duration-100">
                   Contact Us
+                  <LinkPendingIndicator />
                 </Link>
               </div>
               <div className="border-b border-gray-2">
-                <Link href={`/${redirectUrl}`} onClick={closeDrawer} className="block py-3 px-4 text-sm text-black-1">
+                <Link href={`/${redirectUrl}`} onClick={closeDrawer} className="relative block py-3 px-4 text-sm text-black-1 active:scale-[0.98] active:opacity-75 transition-all duration-100">
                   {isUserLoggedIn ? "Dashboard" : "Login"}
+                  <LinkPendingIndicator />
                 </Link>
               </div>
             </nav>

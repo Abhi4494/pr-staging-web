@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 const Error404 = () => {
   return (
@@ -188,27 +188,30 @@ const Error404 = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
-            <Link href="/">
-              <span className="bg-purple-1 hover:bg-purple-2 text-white text-base lg:text-lg px-8 py-3 rounded-xl font-medium transition-all inline-flex items-center justify-center gap-2 min-w-[160px] shadow-lg shadow-purple-1/25">
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-                  />
-                </svg>
-                Go Home
-              </span>
-            </Link>
+            <Btn
+              href="/"
+              pressScale={0.97}
+              className="bg-purple-1 hover:bg-purple-2 text-white text-base lg:text-lg px-8 py-3 rounded-xl font-medium transition-all inline-flex items-center justify-center gap-2 min-w-[160px] shadow-lg shadow-purple-1/25"
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+                />
+              </svg>
+              Go Home
+            </Btn>
 
-            <button
+            <Btn
               onClick={() => window.history.back()}
+              pressScale={0.97}
               className="bg-white hover:bg-gray-50 text-purple-1 border-2 border-purple-1 text-base lg:text-lg px-8 py-3 rounded-xl font-medium transition-all inline-flex items-center justify-center gap-2 min-w-[160px]"
             >
               <svg
@@ -225,19 +228,20 @@ const Error404 = () => {
                 />
               </svg>
               Go Back
-            </button>
+            </Btn>
           </div>
         </div>
 
         {/* Help Text */}
         <p className="mt-6 text-sm text-black-1">
           Need help?{" "}
-          <Link
+          <Btn
             href="/contact-us"
+            pressScale={0.98}
             className="text-purple-1 hover:text-purple-2 underline font-medium"
           >
             Contact our support team
-          </Link>
+          </Btn>
         </p>
       </div>
     </section>

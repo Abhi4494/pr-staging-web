@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { preventDefault } from "@/utils/helpers";
+import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 
 const solutions = [
   {
@@ -201,7 +202,7 @@ export default function OurSolutions() {
               type="button"
               aria-label="Previous solution"
               onClick={prev}
-              className="transition-all absolute left-0 top-1/2 -translate-y-1/2 z-10 text-purple-1 hover:-translate-x-[10px]"
+              className="transition-all absolute left-0 top-1/2 -translate-y-1/2 z-10 text-purple-1 hover:-translate-x-[10px] active:scale-90"
             >
               <ChevronLeft size={62} />
             </button>
@@ -262,17 +263,18 @@ export default function OurSolutions() {
                                   onClick={() =>
                                     feature.url === "#" && preventDefault
                                   }
-                                  className="text-md text-purple-1 flex items-center gap-2 hover:font-medium hover:cursor-pointer"
+                                  className="relative text-md text-purple-1 flex items-center gap-2 hover:font-medium hover:cursor-pointer active:scale-[0.98] transition-transform duration-100"
                                 >
                                   <span className="w-2 h-2 bg-purple-1 rounded-full"></span>
                                   {feature.label}
+                                  <LinkPendingIndicator />
                                 </Link>
                               ))}
                             </div>
                             <div className="col-span-1 text-purple-1">
                               <Link
                                 href={`/${item.url}`}
-                                className="link-btn flex"
+                                className="relative link-btn flex active:scale-[0.98] transition-transform duration-100"
                                 onClick={() =>
                                   item.url === "#" && preventDefault
                                 }
@@ -281,6 +283,7 @@ export default function OurSolutions() {
                                 <span className="ml-2 hidden bg-purple-2 transition-all p-1">
                                   <ChevronRight color={"#fff"} size={18} />
                                 </span>
+                                <LinkPendingIndicator />
                               </Link>
                             </div>
                           </div>
@@ -299,7 +302,7 @@ export default function OurSolutions() {
               type="button"
               aria-label="Next solution"
               onClick={next}
-              className="transition-all absolute right-0 top-1/2 -translate-y-1/2 z-10 text-purple-1 hover:hover:translate-x-[10px]"
+              className="transition-all absolute right-0 top-1/2 -translate-y-1/2 z-10 text-purple-1 hover:hover:translate-x-[10px] active:scale-90"
             >
               <ChevronRight size={62} />
             </button>
@@ -309,7 +312,7 @@ export default function OurSolutions() {
             {solutions.map((item, index) => (
               <div key={index}>
                 <button
-                  className="w-full flex justify-between items-center py-4 text-left text-lg font-medium text-gray-800 focus:outline-none"
+                  className="w-full flex justify-between items-center py-4 text-left text-lg font-medium text-gray-800 focus:outline-none active:scale-[0.99] transition-transform duration-100"
                   onClick={() => toggle(index)}
                 >
                   <h3 className="text-lg font-semibold text-purple-1 mb-2">
@@ -349,23 +352,25 @@ export default function OurSolutions() {
                               onClick={() =>
                                 feature.url === "#" && preventDefault
                               }
-                              className="text-md text-purple-1 flex items-center gap-2"
+                              className="relative text-md text-purple-1 flex items-center gap-2 active:scale-[0.98] transition-transform duration-100"
                             >
                               <span className="w-2 h-2 bg-purple-1 rounded-full"></span>
                               {feature.label}
+                              <LinkPendingIndicator />
                             </Link>
                           ))}
                         </div>
                         <div className="col-span-1 text-purple-1 mt-4">
                           <Link
                             href={`/${item.url}`}
-                            className="link-btn flex"
+                            className="relative link-btn flex active:scale-[0.98] transition-transform duration-100"
                             onClick={() => item.url === "#" && preventDefault}
                           >
                             <>Find Out More</>
                             <span className="ml-2 hidden bg-purple-2 transition-all p-1">
                               <ChevronRight color={"#fff"} size={18} />
                             </span>
+                            <LinkPendingIndicator />
                           </Link>
                         </div>
                       </div>

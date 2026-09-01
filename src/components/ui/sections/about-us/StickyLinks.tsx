@@ -1,6 +1,7 @@
 "use client";
 
 import { useAboutUsProps } from "./AboutUsContainer";
+import Btn from "../../common/Btn";
 
 const StickyLinks = () => {
   // const pathname = usePathname();
@@ -27,11 +28,12 @@ const StickyLinks = () => {
           const isActive = activeTab?.id === tab.id;
           return (
             <li ref={tab.ref} key={tab.label} className="flex-1">
-              <button
+              <Btn
                 onClick={() => {
                   handleScrollIntoView(tab);
                 }}
                 // href={tab.href}
+                pressScale={0.98}
                 className={`
                   md:min-w-[120px] flex items-center justify-center h-16 w-full text-base  font-normal transition
                   ${
@@ -43,7 +45,7 @@ const StickyLinks = () => {
                 // style={{ minWidth: 120 }}
               >
                 {tab.label}
-              </button>
+              </Btn>
             </li>
           );
         })}

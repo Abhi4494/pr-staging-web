@@ -2,6 +2,7 @@ import Image from "next/image";
 // import "../style.css";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
+import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 
 function WorkWithUs() {
   return (
@@ -36,12 +37,13 @@ function WorkWithUs() {
                     </p>
                     <Link
                       href="/careers"
-                      className="hidden! inline-flex items-center text-purple-1 font-medium link-btn"
+                      className="relative hidden! inline-flex items-center text-purple-1 font-medium link-btn active:scale-[0.97] transition-transform duration-100"
                     >
                       Join Us{" "}
                       <span className="ml-2 bg-purple-1 transition-all p-1">
                         <ChevronRight color={"#fff"} size={18} />
                       </span>
+                      <LinkPendingIndicator />
                     </Link>
                   </div>
                 </div>
@@ -64,12 +66,13 @@ function WorkWithUs() {
                     </p>
                     <Link
                       href="/careers"
-                      className="hidden! inline-flex items-center text-purple-1 font-medium link-btn"
+                      className="relative hidden! inline-flex items-center text-purple-1 font-medium link-btn active:scale-[0.97] transition-transform duration-100"
                     >
                       Join Us{" "}
                       <span className="ml-2 bg-purple-1 p-1  transition-all">
                         <ChevronRight color="#fff" size={18} />
                       </span>
+                      <LinkPendingIndicator />
                     </Link>
                   </div>
                 </div>
@@ -96,7 +99,7 @@ function WorkWithUs() {
                   </p>
                   <Link
                     href="/careers"
-                    className="inline-flex hover:underline items-center w-fit rounded-lg mt-4 bg-purple-1 px-4 py-2 text-white font-medium link-btn"
+                    className="relative inline-flex hover:underline items-center w-fit rounded-lg mt-4 bg-purple-1 px-4 py-2 text-white font-medium link-btn active:scale-[0.97] transition-transform duration-100"
                   >
                     Join Us{" "}
                     <span className="ml-2 hidden transition-all p-1">

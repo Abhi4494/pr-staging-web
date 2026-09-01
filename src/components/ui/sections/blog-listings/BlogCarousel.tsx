@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import ImageComp from "../../common/defaults/ImageComp";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -58,8 +58,9 @@ function LatestBlogCarousel(props: Props) {
           >
             {blogs.map((blog, index) => (
               <SwiperSlide key={index}>
-                <Link
+                <Btn
                   href={`/blog/${blog.Url}`}
+                  pressScale={0.98}
                   className={`overflow-hidden relative h-full group`}
                 >
                   <div className="flex flex-col md:flex-row relative w-full">
@@ -98,7 +99,7 @@ function LatestBlogCarousel(props: Props) {
                       </div>
                     </div>
                   </div>
-                </Link>
+                </Btn>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -123,19 +124,21 @@ function BlogNavigation({ className }: { className?: string }) {
   return (
     <div className={`flex gap-2 ${className || ""}`}>
       {/* Previous Slide Button */}
-      <button
+      <Btn
         className="blog-latest-prev-btn bg-gray-1 text-purple-1 hover:bg-purple-1 hover:text-gray-1 p-2"
         aria-label="Previous Slide"
+        pressScale={0.9}
       >
         <ChevronLeft className="w-6 h-6 mob-lg:w-4 mob-lg:h-4" />
-      </button>
+      </Btn>
       {/* Next Slide Button */}
-      <button
+      <Btn
         className="blog-latest-next-btn bg-gray-1 text-purple-1 hover:bg-purple-1 hover:text-gray-1 p-2"
         aria-label="Next Slide"
+        pressScale={0.9}
       >
         <ChevronRight className="w-6 h-6 mob-lg:w-4 mob-lg:h-4" />
-      </button>
+      </Btn>
     </div>
   );
 }

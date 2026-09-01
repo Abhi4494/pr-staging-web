@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 import {
   Play,
@@ -68,12 +68,12 @@ const AboutOurTool = () => {
           comparison, and stronger negotiation decisions.
         </p>
         <div className="flex justify-center items-center leading-relaxed mb-6 md:mb-10">
-          <Link href="/contact-us" className="w-fit cost-new-btn-v2">
+          <Btn href="/contact-us" pressScale={0.98} className="w-fit cost-new-btn-v2">
             <span className="flex items-center justify-center w-full px-8 py-3.5 text-white md:text-lg  text-base transition-all ease-in-out duration-300 group">
               Schedule Your Demo Today
               <ArrowUpRight className="ml-2 w-5 h-5 transform transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-0" />
             </span>
-          </Link>
+          </Btn>
         </div>
         {/* Thumbnail (about-v3.webp) is a PERMANENT static poster — it never
             gets replaced in the page flow, so the box can never shift. The
@@ -95,10 +95,11 @@ const AboutOurTool = () => {
 
             {/* Play button overlay — styled to match the purple button
                 baked into about-v2.webp (reference image). */}
-            <button
+            <Btn
               type="button"
               onClick={handleOpen}
               aria-label="Play video"
+              pressScale={0.97}
               className="absolute inset-0 z-20 flex items-center justify-center cursor-pointer group"
             >
               {/* Play-control cluster (2026-05-21) — `relative` so the
@@ -142,7 +143,7 @@ const AboutOurTool = () => {
               >
                 Watch the video
               </span>
-            </button>
+            </Btn>
           </div>
         </div>
       </div>
@@ -164,14 +165,15 @@ const AboutOurTool = () => {
                 full-width, so we tuck it just INSIDE the top corner to avoid
                 clipping off-screen. Solid high-contrast fill so it never
                 merges into the video frame or the backdrop. */}
-            <button
+            <Btn
               type="button"
               onClick={handleClose}
               aria-label="Close video"
+              pressScale={0.9}
               className="absolute top-0 right-[-3rem] desk-md:top-2 desk-md:right-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-purple-1 shadow-lg ring-1 ring-black/10 transition hover:bg-gray-100 hover:scale-105"
             >
               <X className="h-6 w-6" />
-            </button>
+            </Btn>
             {/* The WRAPPER is locked to 16:9 (aspect-video) so the modal box is
                 the same size from the instant it opens (poster showing) right
                 through playback — no resize snap. The <video> just fills this

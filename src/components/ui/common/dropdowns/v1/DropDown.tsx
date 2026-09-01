@@ -1,5 +1,6 @@
 import { ChevronDown, ChevronUp } from "lucide-react";
 import React, { useState, useRef } from "react";
+import Btn from "../../Btn";
 
 type DropdownProps = {
   options?: {
@@ -40,15 +41,16 @@ const CustomDropdown: React.FC<DropdownProps> = ({
       onKeyDown={handleKeyDown}
       ref={dropdownRef}
     >
-      <button
+      <Btn
         onClick={toggleDropdown}
         aria-haspopup="listbox"
         aria-expanded={isOpen ? "true" : "false"}
+        pressScale={0.98}
         className=" flex gap-2 justify-between px-4 py-2 border border-gray-4 rounded-lg bg-gray-1 text-black-1"
       >
         {selectedOption}
         {isOpen ? <ChevronUp /> : <ChevronDown />}
-      </button>
+      </Btn>
       {options && options.length > 0 ? (
         <div>
           {isOpen && (

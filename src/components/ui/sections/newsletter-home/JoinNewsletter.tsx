@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import { handleNotify } from "@/utils/helpers";
 import { fetchQuickFormAPI } from "@/lib/forms/api";
+import Btn from "../../common/Btn";
 const newsletterOptions = ["All", "Commodity Newsletter", "ESG Newsletter"];
 
 const JoinNewsletter = () => {
@@ -61,19 +62,21 @@ const JoinNewsletter = () => {
             className="px-4 py-2 rounded-lg border border-gray-4 w-full flex-1 focus:outline-none focus:border-gray-2 bg-white placeholder:text-gray-6 placeholder:text-base"
           />
           {/* Subscribe Button */}
-          <button
+          <Btn
             type="submit"
             disabled={loading}
+            pressScale={0.97}
             className={`${
               loading ? "animate-pulse" : ""
             } bg-purple-1 hover:bg-purple-2 transition px-6 py-2 rounded-lg text-white`}
           >
             {loading ? "Submitting..." : "Subscribe"}
-          </button>
+          </Btn>
           {/* Dropdown */}
           <div className="relative w-full sm:w-44">
-            <button
+            <Btn
               type="button"
+              pressScale={0.98}
               className={`flex w-full justify-between items-center px-4 py-2 rounded-lg border border-gray-4 bg-white text-black-1 focus:outline-none focus:border-gray-2  truncate`}
               onClick={() => setDropdownOpen((d) => !d)}
             >
@@ -82,13 +85,15 @@ const JoinNewsletter = () => {
                 className={` ml-2 flex-shrink-0 text-black-1 transition-transform duration-300 ${dropdownOpen ? "rotate-180" : ""}`}
                 size={18}
               />
-            </button>
+            </Btn>
             {dropdownOpen && (
               <div className="absolute z-10 left-0 mt-2 w-full bg-white rounded-lg shadow-lg border border-gray-4 overflow-hidden">
                 {newsletterOptions.map((option, idx) => (
-                  <button
+                  <Btn
                     key={option}
                     type="button"
+                    pressScale={0.98}
+                    dim
                     className={`block w-full text-left px-4 py-2 transition
                       ${idx !== newsletterOptions.length - 1 ? "border-b border-gray-200" : ""}
                       ${option === "All" ? "text-purple-1 bg-[#F7F8FC] font-medium" : "text-black"}
@@ -99,7 +104,7 @@ const JoinNewsletter = () => {
                     }}
                   >
                     {option}
-                  </button>
+                  </Btn>
                 ))}
               </div>
             )}

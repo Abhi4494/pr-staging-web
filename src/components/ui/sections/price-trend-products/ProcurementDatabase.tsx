@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Btn from "../../common/Btn";
 import Image from "next/image";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -262,30 +263,32 @@ const ProcurementDatabase = () => {
             height — no shift on hydration, no breakpoint-driven resize.
             Originals preserved in the inline comments next to each line. */}
         <div className="flex justify-start items-center gap-4 mt-6 min-h-[40px]">
-          <button
+          <Btn
             ref={prevRef}
             // prev: "flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 p-2 transition"
+            pressScale={0.9}
             className="flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 transition w-10 h-10"
             aria-label="Previous Slide"
           >
             {/* prev: <ArrowLeft className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" /> */}
             <ArrowLeft className="w-5 h-5" />
-          </button>
+          </Btn>
 
           {/* prev: className="text-base w-auto lg:w-[2%] block text-black-2 font-medium" */}
           <span className="text-base w-auto block text-black-2 font-medium">
             {activeIndex}/{data.length}
           </span>
 
-          <button
+          <Btn
             ref={nextRef}
             // prev: "flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 p-2 transition"
+            pressScale={0.9}
             className="flex items-center justify-center bg-purple-1 text-white hover:bg-purple-2 transition w-10 h-10"
             aria-label="Next Slide"
           >
             {/* prev: <ArrowRight className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" /> */}
             <ArrowRight className="w-5 h-5" />
-          </button>
+          </Btn>
         </div>
       </Swiper>
     </section>

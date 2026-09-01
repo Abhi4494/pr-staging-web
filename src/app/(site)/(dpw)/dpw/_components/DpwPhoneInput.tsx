@@ -13,6 +13,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useFormContextV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import useOutsideClick from "@/hooks/useOutsideClick";
+import Btn from "@/components/ui/common/Btn";
 
 /**
  * DPW default dial code — the Netherlands / Amsterdam (2026-08-19, user:
@@ -213,16 +214,17 @@ export default function DpwPhoneInput({
     <div className="relative min-w-0" ref={wrapperRef}>
       {/* Row: dial-code button + number input. min-w-0 keeps grid columns intact. */}
       <div className="flex min-w-0 gap-2">
-        <button
+        <Btn
           type="button"
           onClick={() => setOpen(!open)}
+          pressScale={0.98}
           className="w-[56px] shrink-0 cursor-pointer rounded-lg border-[1.5px] border-[#7951BD]/20 bg-[#EDE7F8] text-[13px] font-semibold text-[#7951BD] transition-all hover:opacity-80"
         >
           {/* OLD: {selectedCountryCode || "+1"} — the shared context value,
               which starts at "+1" and flips again when the shared lookup
               resolves. Reads from pageDial now (see the note above). */}
           {pageDial}
-        </button>
+        </Btn>
 
         <input
           id={name}
@@ -256,19 +258,21 @@ export default function DpwPhoneInput({
           <div className="flex-1 overflow-y-auto">
             {filtered.length > 0 ? (
               filtered.map((country) => (
-                <button
+                <Btn
                   key={country.iso2}
                   type="button"
                   onClick={() =>
                     selectCountry(country.dialCodePlus || `+${country.dialCode}`)
                   }
+                  pressScale={0.98}
+                  dim
                   className="flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[13px] transition-colors hover:bg-[#EDE7F8]"
                 >
                   <span className="min-w-[40px] font-semibold text-[#7951BD]">
                     {country.dialCodePlus || `+${country.dialCode}`}
                   </span>
                   <span className="truncate text-[#4A4458]">{country.name}</span>
-                </button>
+                </Btn>
               ))
             ) : (
               <div className="px-3 py-2.5 text-[13px] text-[#A8A3B3]">

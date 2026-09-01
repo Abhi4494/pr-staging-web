@@ -38,6 +38,7 @@ import { fetchFormDataAPI } from "@/lib/forms/api"; */
 import { CONTACT } from "./content";
 import DpwPhoneInput from "./DpwPhoneInput";
 import DpwThankYouPopup from "./DpwThankYouPopup";
+import Btn from "@/components/ui/common/Btn";
 
 // Field styling shared across inputs/textarea.
 const inputCls =
@@ -202,13 +203,14 @@ function FooterFormInner({ onDone }: { onDone: () => void }) {
       })}
 
       {/* Send message — purple bar per the design; spans both columns. */}
-      <button
+      <Btn
         type="submit"
         disabled={loading}
+        pressScale={0.97}
         className="col-span-full w-full rounded-[12px] bg-[#543585] shadow-[0_10px_24px_-8px_rgba(84,53,133,0.20)] py-3.5 text-base font-bold text-white transition hover:bg-[#7951BD] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Sending..." : CONTACT.form.submitLabel}
-      </button>
+      </Btn>
       <p className="col-span-full text-center text-xs text-[#6B7280]">
         {CONTACT.form.disclaimer}
       </p>

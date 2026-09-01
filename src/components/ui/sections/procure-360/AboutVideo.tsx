@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Play, X } from "lucide-react";
 import { useOutsideClickV2 } from "@/hooks/useOutsideClickV2";
 import useScrollLock from "@/hooks/useScrollLock";
+import Btn from "../../common/Btn";
 
 // Procure360 "About Our Tool" showcase video.
 // Implementation mirrors cost-model/AboutOurTool exactly (per request): the
@@ -77,10 +78,11 @@ const AboutVideo = () => {
 
         {/* Play button overlay — fills the poster so the whole thumbnail is the
             click target. */}
-        <button
+        <Btn
           type="button"
           onClick={handleOpen}
           aria-label="Play video"
+          pressScale={0.97}
           className="absolute inset-0 z-20 flex items-center justify-center cursor-pointer group"
         >
           {/* Play-control cluster — `relative` so the pulsing ring sits absolutely
@@ -112,7 +114,7 @@ const AboutVideo = () => {
           >
             Watch the video
           </span>
-        </button>
+        </Btn>
       </div>
 
       {/* Video popup — fixed overlay, so mounting/unmounting it does NOT shift
@@ -130,14 +132,15 @@ const AboutVideo = () => {
                 top-right edge (room to spare at max-w-5xl). Below 1280px the
                 modal stretches near full-width, so we tuck it just INSIDE the
                 top corner to avoid clipping off-screen. */}
-            <button
+            <Btn
               type="button"
               onClick={handleClose}
               aria-label="Close video"
+              pressScale={0.9}
               className="absolute top-0 right-[-3rem] desk-md:top-2 desk-md:right-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-purple-1 shadow-lg ring-1 ring-black/10 transition hover:bg-gray-100 hover:scale-105"
             >
               <X className="h-6 w-6" />
-            </button>
+            </Btn>
             {/* The WRAPPER is locked to 16:9 (aspect-video) so the modal box is
                 the same size from the instant it opens (poster showing) through
                 playback — no resize snap. object-contain keeps the frame

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Btn from "../../common/Btn";
 // import { ActiveTabContext } from "./ReportOverview";
 
 type Props = {
@@ -119,12 +120,13 @@ function ReportSample({ className }: Props) {
               ></textarea>
             </div>
 
-            <button
+            <Btn
               type="submit"
+              pressScale={0.97}
               className="mt-6 w-full bg-purple-3 text-white py-3 rounded hover:bg-purple-43 transition"
             >
               Send Message
-            </button>
+            </Btn>
           </form>
         </div>
       </>

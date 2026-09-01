@@ -3,7 +3,7 @@
 import { Children } from "@/types";
 import PaymentCards from "../../common/PaymentCards";
 import { CommonPricingPlan } from "@/interfaces";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 // Static-words wiring (2026-05-26): pull the API-shipped translations off
 // ReportDetails context for the 4 hardcoded English strings on this card
 // (heading, Buy Now CTA on each PlanCard, View Full Comparison link, Pay Via
@@ -126,11 +126,12 @@ function PlanCard({
         </span>
       )}
       <div className="pricing-side-card-footer  rounded-b-lg">
-        <Link
+        <Btn
           href={{
             pathname: "/purchase/buymrrreport",
             query: { reportid, licenseid: lId },
           }}
+          pressScale={0.97}
           className={`block text-center w-full text-white py-2 rounded transition ${
             reportid === "" ? "pointer-events-none opacity-55 cursor-not-allowed" : ""
           }`}
@@ -140,7 +141,7 @@ function PlanCard({
               Now driven by `buyNowLabel` prop — parent resolves the API
               translation (staticWords?.buy_now) and falls back to "Buy Now". */}
           {buyNowLabel}
-        </Link>
+        </Btn>
       </div>
     </div>
   );
@@ -256,15 +257,17 @@ function MCRPricingCard({
               )
             )}
           </div>
-          <a
+          <Btn
             href="#pricing-details-section"
+            external
+            pressScale={0.97}
             className="block text-center text-blue-1 mt-1 cursor-pointer pb-2"
           >
             {/* OLD (preserved per memory rule "never delete old code"):
                   View Full Comparison
                 Now driven by staticWords?.view_full_comparison. */}
             {viewFullComparisonLabel}
-          </a>
+          </Btn>
         </div>
 
         {displayPayementMethods && (

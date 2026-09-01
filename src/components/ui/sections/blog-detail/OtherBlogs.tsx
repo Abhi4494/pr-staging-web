@@ -11,8 +11,8 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { RelatedBlog } from "@/interfaces";
-import Link from "next/link";
 import ImageComp from "../../common/defaults/ImageComp";
+import Btn from "../../common/Btn";
 
 function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
 
@@ -26,7 +26,9 @@ function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
             Read Other Blogs In This Category
           </h4>
           <div className="flex justify-between items-center gap-3">
-            <button
+            <Btn
+              type="button"
+              pressScale={0.9}
               className={`swiper-button-prev-blogs-1 rounded bg-white hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer ${
                 false ? "opacity-20 pointer-events-none" : ""
               }`}
@@ -36,8 +38,10 @@ function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
                 strokeWidth={1.5}
                 // color={"#7847dc"}
               />
-            </button>
-            <button
+            </Btn>
+            <Btn
+              type="button"
+              pressScale={0.9}
               className={`swiper-button-next-blogs-1 rounded bg-white hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer ${
                 false ? "opacity-20 pointer-events-none" : ""
               }`}
@@ -47,7 +51,7 @@ function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
                 strokeWidth={1.5}
                 // color={"#7847dc"}
               />
-            </button>
+            </Btn>
           </div>
         </div>
         <Swiper
@@ -75,7 +79,7 @@ function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
         >
           {blogs.map((blog, index) => (
             <SwiperSlide key={index}>
-              <Link href={blog.Url} className="group">
+              <Btn href={blog.Url} pressScale={0.98} className="group">
                 <div className="rounded border border-gray-4 md:h-[170px] min-[400px]:h-[194px] min-[350px]:h-[170px] h-[140px]">
                   <ImageComp
                     src={blog.CardImage}
@@ -92,7 +96,7 @@ function OtherBlogs({ blogs }: { blogs?: RelatedBlog[] }) {
                     {blog.Title}
                   </h5>
                 </div>
-              </Link>
+              </Btn>
             </SwiperSlide>
           ))}
         </Swiper>

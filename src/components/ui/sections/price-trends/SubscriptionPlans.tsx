@@ -5,7 +5,7 @@ import {
 } from "@/lib/price-trends/lang";
 import type { PriceTrendsLangCode } from "@/lib/price-trends/static-translations";
 import Image from "next/image";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 const paymentIcons = [
   { src: "/price-trends/master.webp", alt: "Mastercard" },
@@ -118,8 +118,9 @@ const SubscriptionPlans = ({
             <p className="text-black-1 text-lg md:text-2xl font-medium mb-6">
               {stillHaveQuestionsText || "Still have any Questions"}
             </p>
-            <Link
+            <Btn
               href="/contact-us"
+              pressScale={0.97}
               className="inline-flex items-center stn-h3 text-purple-1 font-semibold  group"
             >
               {contactUsText || "Contact Us"}
@@ -137,7 +138,7 @@ const SubscriptionPlans = ({
                   <polyline points="9 18 15 12 9 6" />
                 </svg>
               </span>
-            </Link>
+            </Btn>
           </div>
         </div>
 
@@ -189,14 +190,15 @@ const SubscriptionPlans = ({
                 );
               })}
             </div>
-            <Link
+            <Btn
               // href={url ? `${url}/pricerequest` : `#`}
               // ORIGINAL: href={url ? `${url}-price-trends/pricerequest` : `priceindex/subscription`}
               href={subscribeNowHref}
+              pressScale={0.97}
               className="bg-purple-1 block text-center hover:bg-purple-2 text-white md:w-2/3 w-full py-3 rounded-md font-medium transition"
             >
               {subscribeNowText || "Subscribe Now"}
-            </Link>
+            </Btn>
           </div>
         </div>
       </div>

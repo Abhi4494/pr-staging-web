@@ -31,10 +31,10 @@
 // ============================================================================
 
 import { CSSProperties, FormEvent, useRef, useState, useEffect } from "react";
-import Link from "next/link";
 import { ArrowRight, Search as SearchIcon } from "lucide-react";
 import ImageComp from "../../common/defaults/ImageComp";
 import CustomLoader from "../../common/loader/LoaderV5";
+import Btn from "../../common/Btn";
 // Reuse the Industry type from the legacy component to keep call sites
 // type-compatible (PageContainers already import `Industry` from there).
 import { Industry } from "./BrowseIndustry";
@@ -362,12 +362,13 @@ function BrowseByCategoryV2({
                     aria-label={searchPlaceholder}
                   />
                 </label>
-                <button
+                <Btn
                   type="submit"
+                  pressScale={0.97}
                   className="bg-purple-1 text-white font-medium text-sm md:text-base rounded-xl px-7 md:px-10 py-2.5 md:py-3 border border-transparent hover:bg-white hover:text-purple-1 hover:border-purple-1 transition"
                 >
                   Search
-                </button>
+                </Btn>
               </form>
 
               {/* Autocomplete dropdown. Position-absolute so it never shifts
@@ -396,9 +397,11 @@ function BrowseByCategoryV2({
                       ).map((item) => (
                         <li key={item.id}>
                           {item.link ? (
-                            <Link
+                            <Btn
                               href={item.link}
                               onClick={() => handleResultActivate(item)}
+                              pressScale={0.98}
+                              dim
                               className="block px-4 py-2.5 text-sm text-black-1 hover:bg-gray-1 hover:text-purple-1 transition"
                             >
                               {item.name}
@@ -407,11 +410,13 @@ function BrowseByCategoryV2({
                                   {item.description}
                                 </span>
                               ) : null}
-                            </Link>
+                            </Btn>
                           ) : (
-                            <button
+                            <Btn
                               type="button"
                               onClick={() => handleResultActivate(item)}
+                              pressScale={0.98}
+                              dim
                               className="block w-full text-left px-4 py-2.5 text-sm text-black-1 hover:bg-gray-1 hover:text-purple-1 transition"
                             >
                               {item.name}
@@ -420,7 +425,7 @@ function BrowseByCategoryV2({
                                   {item.description}
                                 </span>
                               ) : null}
-                            </button>
+                            </Btn>
                           )}
                         </li>
                       ))}
@@ -437,13 +442,14 @@ function BrowseByCategoryV2({
             {contactLabel ? (
               <p className="text-sm text-gray-6">
                 {contactPrefix}{" "}
-                <Link
+                <Btn
                   href={contactHref}
+                  pressScale={0.98}
                   className="text-purple-1 font-semibold inline-flex items-center gap-1 hover:underline"
                 >
                   {contactLabel}
                   <ArrowRight className="w-4 h-4" aria-hidden />
-                </Link>
+                </Btn>
               </p>
             ) : null}
           </div>
@@ -480,10 +486,11 @@ function BrowseByCategoryV2({
                   Uses the shared `pillClasses` helper so it's pixel-identical
                   to the industry pills next to it. */}
               {showAllProductsPill && industryList.length > 0 ? (
-                <button
+                <Btn
                   type="button"
                   onClick={() => onAllProductsSelect?.()}
                   aria-pressed={!anyActive}
+                  pressScale={0.97}
                   className={pillClasses(!anyActive)}
                 >
                   <span className="text-[13px] font-medium whitespace-nowrap">
@@ -513,7 +520,7 @@ function BrowseByCategoryV2({
                       </span>
                     </>
                   ) : null}
-                </button>
+                </Btn>
               ) : null}
 
               {industryList.map(
@@ -528,11 +535,12 @@ function BrowseByCategoryV2({
                   const count = roundCountToNearestFive(stripped);
 
                   return (
-                    <button
+                    <Btn
                       type="button"
                       key={id ?? name}
                       onClick={() => onIndustrySelect(id, name, !isActive)}
                       aria-pressed={!!isActive}
+                      pressScale={0.97}
                       className={pillClasses(!!isActive)}
                     >
                       {/* Icon thumbnail (off by default — figma uses text-only pills) */}
@@ -580,7 +588,7 @@ function BrowseByCategoryV2({
                           </span>
                         </>
                       ) : null}
-                    </button>
+                    </Btn>
                   );
                 },
               )}

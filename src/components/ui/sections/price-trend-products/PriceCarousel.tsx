@@ -9,6 +9,7 @@ import "swiper/css/pagination";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 // import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 import ImageComp from "../../common/defaults/ImageComp";
+import Btn from "../../common/Btn";
 // 2026-08-25 — EMR-parity popup for the "Download Free Sample" CTA below.
 // PriceRequestModal (the 2026-08-24 original) is untouched on disk at
 // ./subscribe/PriceRequestModal — only this import is commented out, because an
@@ -569,9 +570,10 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             to the same destination. `mt-1` gives a touch of breathing
             room above the button without breaking the card's overall
             vertical rhythm. */}
-        <button
+        <Btn
           type="button"
           onClick={() => setIsPriceRequestOpen(true)}
+          pressScale={0.97}
           style={enquireCtaStyle}
           className="inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
         >
@@ -603,7 +605,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
               strokeLinejoin="round"
             />
           </svg> */}
-        </button>
+        </Btn>
       </div>
 
       {/* ──────────────────────────────────────────────────────────────

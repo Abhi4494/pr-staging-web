@@ -49,6 +49,7 @@ import type { Field } from "@/components/ui/common/forms/type";
 import type { OBJECT } from "@/types";
 import PhoneInput from "./PhoneInput";
 import ThankYouPopup from "./ThankYouPopup";
+import Btn from "@/components/ui/common/Btn";
 // NAPES (QR-scan) lead endpoint — see the header note. Restored 2026-08-19.
 import { submitQRContactForm } from "@/lib/get-in-touch/api";
 
@@ -328,10 +329,11 @@ function ContactFormInner({ onDone }: { onDone: () => void }) {
         </div>
 
         {/* Submit button — matches HTML exactly */}
-        <button
+        <Btn
           type="submit"
           disabled={loading}
-          className="mt-[22px] w-full py-[13px] px-[28px] bg-[#7847DC] hover:bg-[#6535c8] hover:-translate-y-[1px] hover:shadow-[0_8px_24px_rgba(120,71,220,0.32)] active:translate-y-0 text-white text-[14.5px] font-semibold rounded-[9px] flex items-center justify-center gap-[8px] transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+          pressScale={0.97}
+          className="mt-[22px] w-full py-[13px] px-[28px] bg-[#7847DC] hover:bg-[#6535c8] hover:-translate-y-[1px] hover:shadow-[0_8px_24px_rgba(120,71,220,0.32)] text-white text-[14.5px] font-semibold rounded-[9px] flex items-center justify-center gap-[8px] transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
         >
           {loading ? "Sending…" : "Send Message"}
           {!loading && (
@@ -349,7 +351,7 @@ function ContactFormInner({ onDone }: { onDone: () => void }) {
               <polyline points="12 5 19 12 12 19" />
             </svg>
           )}
-        </button>
+        </Btn>
       </form>
     </div>
   );

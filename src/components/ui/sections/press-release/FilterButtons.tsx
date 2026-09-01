@@ -4,6 +4,7 @@
 import React from "react";
 import { X } from "lucide-react";
 import { usePressReleasesProps } from "./PressReleaseContainer";
+import Btn from "../../common/Btn";
 
 function FilterButtons() {
   //   const [active, setActive] = useState("Prefeasibility Reports");
@@ -12,8 +13,9 @@ function FilterButtons() {
   return (
     <div className="stn-pad-x flex gap-3 flex-wrap bg-transparent pt-[25px]">
       {FILTERS.map((filter) => (
-        <button
+        <Btn
           key={filter.label}
+          pressScale={0.98}
           className={`flex items-center px-7 py-2 rounded-md font-medium border-2
              ${
                active === filter.label
@@ -36,7 +38,7 @@ function FilterButtons() {
               <X size={20} />
             </span>
           )}
-        </button>
+        </Btn>
       ))}
     </div>
   );

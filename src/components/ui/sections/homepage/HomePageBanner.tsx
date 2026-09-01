@@ -67,7 +67,7 @@ function StaticCarouselFallback() {
         <Link
           key={idx}
           href={item.url}
-          className="block relative flex-shrink-0 w-full md:w-[calc(50%-15px)] lg:w-[calc(33.33%-20px)] rounded-lg md:border border-white/20 aspect-[431/216]"
+          className="block relative flex-shrink-0 w-full md:w-[calc(50%-15px)] lg:w-[calc(33.33%-20px)] rounded-lg md:border border-white/20 aspect-[431/216] active:scale-[0.98] transition-transform duration-100"
         >
           <Image
             alt={item.name}
@@ -202,7 +202,7 @@ function HomePageBanner() {
           <div className="caro-nav-cont md:absolute w-full flex justify-center items-center gap-3 mb-4 tab-sm:mb-10 mob-md:mb-4">
             <button
               aria-label="Previous slide"
-              className="swiper-button-prev-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer"
+              className="swiper-button-prev-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer active:scale-90 transition-transform duration-100"
             >
               <ArrowLeft
                 className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
@@ -212,7 +212,7 @@ function HomePageBanner() {
             <span className="text-gray-5">Our Digital Offerings</span>
             <button
               aria-label="Next slide"
-              className="swiper-button-next-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer"
+              className="swiper-button-next-custom-1 rounded-[20px] bg-black-6 hover:bg-purple-1 text-white hover:text-white p-2 cursor-pointer active:scale-90 transition-transform duration-100"
             >
               <ArrowRight
                 className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"

@@ -1,3 +1,5 @@
+import Btn from "../../common/Btn";
+
 function LeaveAComment() {
   return (
     <>
@@ -33,7 +35,7 @@ function LeaveAComment() {
               required
             />
           </label>
-          <button className="p-[10px_24px] bg-purple-1 rounded-lg text-center text-white md:self-end">Comment</button>
+          <Btn pressScale={0.97} className="p-[10px_24px] bg-purple-1 rounded-lg text-center text-white md:self-end">Comment</Btn>
         </form>
       </div>
     </>

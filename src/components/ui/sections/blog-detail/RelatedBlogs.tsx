@@ -2,7 +2,7 @@
 import { RelatedBlog } from "@/interfaces";
 // import Image from "next/image";
 import ImageComp from "../../common/defaults/ImageComp";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 function RelatedBlogs({ relatedBlogs }: { relatedBlogs?: RelatedBlog[] }) {
   if (!relatedBlogs) return null;
@@ -21,9 +21,10 @@ function RelatedBlogs({ relatedBlogs }: { relatedBlogs?: RelatedBlog[] }) {
               const isLastBlog = index === relatedBlogs.length - 1;
 
               return (
-                <Link
+                <Btn
                   href={blog.Url}
                   key={index}
+                  pressScale={0.98}
                   className={`flex group gap-2 items-center ${
                     isLastBlog ? "" : "pb-4"
                   }`}
@@ -59,7 +60,7 @@ function RelatedBlogs({ relatedBlogs }: { relatedBlogs?: RelatedBlog[] }) {
                   <h5 className="line-clamp-3 group-hover:underline w-8/12 text-purple-3 text-sm md:text-lg lg:text-sm xl:text-lg font-medium">
                     {blog.Title}
                   </h5>
-                </Link>
+                </Btn>
               );
             })
           ) : (

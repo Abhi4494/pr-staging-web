@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Tooltip from "@/components/ui/common/Tooltip";
+import LinkPendingIndicator from "@/components/ui/common/LinkPendingIndicator";
 import {
   API_COMMODITY_HOME_PAGE,
   API_MCR_Reports_List_TYPE,
@@ -297,7 +298,7 @@ export default function CommodityDashboard(props: Props) {
                       </h2>
                       <Link
                         href={"/"}
-                        className="!hidden xl:hidden flex tab-md:hidden tab-sm:flex  relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white"
+                        className="!hidden xl:hidden flex tab-md:hidden tab-sm:flex  relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white active:scale-[0.97] transition-transform duration-100"
                       >
                         View All
                       </Link>
@@ -312,14 +313,14 @@ export default function CommodityDashboard(props: Props) {
                       <div className="flex gap-1">
                         <button
                           aria-label="Previous commodity category"
-                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
+                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80 active:scale-70 transition-transform duration-100"
                           onClick={() => handleCommodityArrowClick("left")}
                         >
                           <ArrowLeft color="white" />
                         </button>
                         <button
                           aria-label="Next commodity category"
-                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
+                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80 active:scale-70 transition-transform duration-100"
                           onClick={() => handleCommodityArrowClick("right")}
                         >
                           <ArrowRight color="white" />
@@ -344,7 +345,7 @@ export default function CommodityDashboard(props: Props) {
                                 // setActiveCommodityTab(tab.CategoryName)
                                 handleTabClick(tab.CategoryName, index)
                               }
-                              className={`text-sm px-4 desk-sm:px-2 py-1 rounded-[24px] truncate  border border-transparent  ${
+                              className={`text-sm px-4 desk-sm:px-2 py-1 rounded-[24px] truncate  border border-transparent active:scale-95 transition-transform duration-100 ${
                                 isActiveTab
                                   ? "text-white bg-purple-1 border-purple-1"
                                   : "text-purple-1"
@@ -357,7 +358,7 @@ export default function CommodityDashboard(props: Props) {
                       </div>
                       <Link
                         href={"/"}
-                        className="!hidden relative bottom-2 text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-3 hover:bg-purple-1 hover:text-white desk-sm:hidden tab-md:flex tab-sm:hidden"
+                        className="!hidden relative bottom-2 text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-3 hover:bg-purple-1 hover:text-white desk-sm:hidden tab-md:flex tab-sm:hidden active:scale-[0.97] transition-transform duration-100"
                       >
                         View All
                       </Link>
@@ -425,9 +426,10 @@ export default function CommodityDashboard(props: Props) {
                           >
                             <Link
                               href={productUrl}
-                              className="text-purple-1 hover:underline hover:font-medium flex-shrink-0 w-35 flex truncate"
+                              className="relative text-purple-1 hover:underline hover:font-medium flex-shrink-0 w-35 flex truncate active:scale-[0.97] transition-transform duration-100"
                             >
                               {item.ProductName}
+                              <LinkPendingIndicator />
                             </Link>
                             <span className="flex-shrink-0 flex-grow-1 w-20 whitespace-nowrap">
                               {trendIcon}
@@ -470,7 +472,7 @@ export default function CommodityDashboard(props: Props) {
                         query: { cat: activeCommodityTab?.CategoryId },
                       }}
                       aria-label="View all commodity prices"
-                      className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px]"
+                      className="relative text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
                     >
                       View All
                     </Link>
@@ -491,7 +493,7 @@ export default function CommodityDashboard(props: Props) {
                       <div className="min-[1360px]:hidden flex gap-1">
                         <button
                           aria-label="Previous report category"
-                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
+                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80 active:scale-70 transition-transform duration-100"
                           onClick={() => {
                             handleReportArrowClick("left");
                           }}
@@ -500,7 +502,7 @@ export default function CommodityDashboard(props: Props) {
                         </button>
                         <button
                           aria-label="Next report category"
-                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80"
+                          className="bg-purple-1 rounded-full flex justify-center p-1 scale-80 active:scale-70 transition-transform duration-100"
                           onClick={() => {
                             handleReportArrowClick("right");
                           }}
@@ -510,7 +512,7 @@ export default function CommodityDashboard(props: Props) {
                       </div>
                       <Link
                         href={"/"}
-                        className="hidden! xl:hidden flex tab-md:hidden tab-sm:flex relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white"
+                        className="hidden! xl:hidden flex tab-md:hidden tab-sm:flex relative text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-2 hover:bg-purple-1 hover:text-white active:scale-[0.97] transition-transform duration-100"
                       >
                         View All
                       </Link>
@@ -535,7 +537,7 @@ export default function CommodityDashboard(props: Props) {
                                     index,
                                   )
                                 }
-                                className={`text-sm px-4 desk-sm:px-2 mob-md:flex-1 py-1 rounded-[24px] border border-transparent ${
+                                className={`text-sm px-4 desk-sm:px-2 mob-md:flex-1 py-1 rounded-[24px] border border-transparent active:scale-95 transition-transform duration-100 ${
                                   isActiveTab
                                     ? "text-white bg-purple-1 border-purple-1"
                                     : "text-purple-1"
@@ -549,7 +551,7 @@ export default function CommodityDashboard(props: Props) {
                       </div>
                       <Link
                         href={"/"}
-                        className=" hidden! relative bottom-2 text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-3 hover:bg-purple-1 hover:text-white desk-sm:hidden tab-md:flex tab-sm:hidden"
+                        className=" hidden! relative bottom-2 text-sm text-purple-1 font-medium border border-purple-1 rounded-[24px] py-1 px-3 hover:bg-purple-1 hover:text-white desk-sm:hidden tab-md:flex tab-sm:hidden active:scale-[0.97] transition-transform duration-100"
                       >
                         View All
                       </Link>
@@ -583,7 +585,7 @@ export default function CommodityDashboard(props: Props) {
                                 ? `-price-trends`
                                 : ""
                             }`}
-                            className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px]"
+                            className="relative text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
                           >
                             <span>View</span>
                             <span className="hidden">
@@ -604,7 +606,7 @@ export default function CommodityDashboard(props: Props) {
                     <Link
                       href={`/${activeReportTab?.url}`}
                       aria-label={`View all ${activeReportTab?.tabName ?? "reports"}`}
-                      className="text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px]"
+                      className="relative text-white text flex items-center gap-1 hover:underline text-sm rounded-lg bg-purple-1 p-[3px_6px] active:scale-[0.97] transition-transform duration-100"
                     >
                       View All
                     </Link>

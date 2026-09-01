@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Btn from "../../common/Btn";
 // import Icon from "@/components/svgs";
 import { Circle } from "lucide-react";
 
@@ -14,12 +14,13 @@ function ContactUsSec() {
             <p className="font-heading text-purple-1 text-[25px] md:text-[30px] capitalize">
               Looking for a Customize Solution
             </p>
-            <Link
+            <Btn
               href={"/contact-us"}
+              pressScale={0.97}
               className="px-6 py-3 bg-purple-2 rounded-lg text-white text-[20px] truncate"
             >
               Contact Us
-            </Link>
+            </Btn>
           </div>
         </div>
       </div>

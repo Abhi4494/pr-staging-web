@@ -14,9 +14,9 @@ import {
   WebSearch,
 } from "@/interfaces";
 import { useDebounce } from "@/hooks/useDebounce";
-import Link from "next/link";
 import CustomLoader from "../../common/loader/LoaderV5";
 import Button from "../../common/Button";
+import Btn from "../../common/Btn";
 import { useStaticPageData } from "@/hooks/useStaticPageData";
 import useAuth from "@/hooks/useAuth";
 // import Loader from "../../common/Loader";  // Assuming you have a Loader component
@@ -78,15 +78,16 @@ function AnchorGroup() {
       <div className="anchor-group flex flex-wrap justify-center mx-auto gap-4 lg:gap-6">
         {anchorTitles.map((anchor, index) => {
           return (
-            <Link
+            <Btn
               key={index}
               href={anchor.url}
+              pressScale={0.97}
               className={`search-links text-center p-2 border border-black/40 hover:text-white hover:bg-blue-1 rounded-3xl ${
                 anchor.show ? "" : "hidden"
               }`}
             >
               {anchor.label}
-            </Link>
+            </Btn>
           );
         })}
       </div>
@@ -431,13 +432,14 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
     // height so the sticky cookie strip pins to the viewport bottom correctly.
     <section className="relative min-h-screen w-full z-9999 bg-white flex stn-pad-x">
       <div className="w-full mt-10">
-        <button
+        <Btn
           className="absolute top-4 right-5 text-gray-400 hover:text-gray-800 text-6xl font-medium scale-120"
           onClick={onClose}
           aria-label="Close"
+          pressScale={0.9}
         >
           <X size={25} />
-        </button>
+        </Btn>
         <div className="flex flex-col items-center mb-6">
           <h1 className="text-[25px] md:text-3xl lg:text-5xl text-center mb-2">
             {h1Text || "Procurement Resource Search Tools"}
@@ -474,15 +476,16 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
             value={searchTerm}
           />
           {
-            <button
+            <Btn
               type="button"
+              pressScale={0.9}
               className={`"absolute -z-1 bg-blue-1 hover:bg-[#6b38b1] text-white rounded-[40px] p-[10px_19px] ${
                 searchTerm === "" ? "opacity-100" : "opacity-0 w-0"
               }`}
               onClick={() => setSearchTerm("")}
             >
               <Search />
-            </button>
+            </Btn>
           }
         </div>
         {searchTerm === "" ? (
@@ -550,11 +553,12 @@ export default function SearchModal({ isOpen }: { isOpen: boolean }) {
                                   the section-level prefix; every other
                                   section leaves it undefined so behaviour is
                                   unchanged there. */}
-                              <Link
+                              <Btn
                                 href={`/${item.prefix ?? result.prefix}/${item.Url}`}
+                                pressScale={0.98}
                               >
                                 {highlightMatch(item.name, searchTerm)}
-                              </Link>
+                              </Btn>
                             </li>
                           ))}
                         <Button

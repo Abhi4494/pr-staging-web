@@ -102,7 +102,7 @@ export default function HomePageBannerSwiper({
           {item.img && (
             <Link
               href={item.url}
-              className="block relative w-full rounded-lg md:border border-white/20 aspect-[431/216]"
+              className="block relative w-full rounded-lg md:border border-white/20 aspect-[431/216] active:scale-[0.98] transition-transform duration-100"
             >
               <Image
                 alt={item.name}

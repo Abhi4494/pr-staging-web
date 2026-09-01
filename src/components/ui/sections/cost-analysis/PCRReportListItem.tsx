@@ -2,7 +2,7 @@ import Icon from "@/components/svgs";
 import { CostAnalysisReportListType } from "./PCRReportList";
 // import ImageComp from "../../common/defaults/ImageComp";
 import ImageCompV2 from "../../common/defaults/ImageCompV2";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 type Props = {
   report: CostAnalysisReportListType;
@@ -87,20 +87,22 @@ function PCRReport({ report }: Props) {
               }
             </div>
             <div className="self-end flex md:items-start flex-col md:flex-row gap-2">
-              <Link
+              <Btn
                 href={`/cost-analysis/${url}/requestsample`}
+                pressScale={0.97}
                 className="px-2 flex justify-center items-start gap-2 py-3 sm:px-5 bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1"
               >
                 {" "}
                 {/* <Icon name="downloadDocument" className="translate-y-1" />{" "} */}
                 <span>Request Free Sample</span>
-              </Link>
-              <Link
+              </Btn>
+              <Btn
                 href={`/cost-analysis/${url}`}
+                pressScale={0.97}
                 className="text-center py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent"
               >
                 View More
-              </Link>
+              </Btn>
             </div>
           </div>
           {false && (

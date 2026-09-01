@@ -9,8 +9,8 @@
  */
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
+import Btn from "@/components/ui/common/Btn";
 
 // const NAV_ITEMS = [
 //   { label: "Home", href: "/", active: false },
@@ -23,7 +23,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-[100] bg-white border-b border-[#e5e5e5] h-[64px] flex items-center justify-between px-[52px] tab-sm:px-[20px]">
       {/* Logo */}
-      <Link href="/" className="block">
+      <Btn href="/" pressScale={0.97} className="block">
         <Image
           src="/pr_claight_logo_v2.webp"
           width={214}
@@ -32,7 +32,7 @@ export default function Header() {
           priority
           className="object-contain"
         />
-      </Link>
+      </Btn>
 
       {/* Nav — commented out for now */}
       {/* <nav className="flex gap-[30px] tab-sm:hidden">

@@ -1,6 +1,6 @@
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 import { ArrowUpRight, FileDown } from "lucide-react";
 
 type Props = {
@@ -75,20 +75,22 @@ function RelatedReports({ ref }: Props) {
                       </p>
 
                       <div className="flex flex-col justify-end md:flex-row gap-3 mt-4 md:mt-0 shrink-0">
-                        <Link
+                        <Btn
                           href={`${report.Url}/${report.downloadSample}`}
+                          pressScale={0.97}
                           className="flex gap-2 items-center justify-center px-4 py-2 text-base font-medium border border-purple-1 text-purple-1 rounded-lg hover:bg-purple-2 hover:text-white transition"
                         >
                           <FileDown className="h-5 w-5" />
                           {requestSampleText || "Request Free Sample"}
-                        </Link>
-                        <Link
+                        </Btn>
+                        <Btn
                           href={report.Url}
+                          pressScale={0.97}
                           className="flex gap-2 items-center justify-center bg-purple-1 hover:bg-purple-2 text-white text-center text-base font-medium rounded-lg px-8 py-2 transition"
                         >
                           {viewMoreText || "View More"}
                           <ArrowUpRight />
-                        </Link>
+                        </Btn>
                       </div>
                     </div>
                   </div>

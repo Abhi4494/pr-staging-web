@@ -16,6 +16,7 @@ import Icon from "@/components/svgs";
 // import ImageComp from "../../common/defaults/ImageComp";
 import { useOutsideClickV2 } from "@/hooks/useOutsideClickV2";
 import useScrollLock from "@/hooks/useScrollLock";
+import Btn from "../../common/Btn";
 // import { API_COUNTER_TYPE } from "@/types";
 // import { fetchCounterValues } from "@/lib/common/api";
 
@@ -183,15 +184,16 @@ function AboutOurTool() {
 
           {/* "Watch How It Works" pill — opens the SAME video modal as the play
               button. Outlined purple pill per Figma; hover fills purple. */}
-          <button
+          <Btn
             type="button"
             onClick={handleOpen}
             aria-label="Watch how it works"
+            pressScale={0.97}
             className="group mt-6 max-xl:mt-8 inline-flex items-center gap-2 rounded-[20px] border border-[#CCB2F2] px-6 py-3 text-xs font-medium uppercase tracking-wide text-purple-2 transition-colors duration-300 bg-[#EDE5FF] hover:bg-purple-1 hover:text-white"
           >
             Watch How It Works
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
+          </Btn>
         </div>
 
         {/* ── RIGHT: video thumbnail + play overlay ── */}
@@ -242,10 +244,11 @@ function AboutOurTool() {
 
             {/* Play button overlay — reused from cost-model/AboutOurTool.tsx
                 (pulsing ring + translucent halo + inner purple circle). */}
-            <button
+            <Btn
               type="button"
               onClick={handleOpen}
               aria-label="Play video"
+              pressScale={0.97}
               className="absolute inset-0 z-20 flex items-center justify-center cursor-pointer group"
             >
               <span className="relative flex items-center justify-center">
@@ -272,7 +275,7 @@ function AboutOurTool() {
               >
                 Watch the video
               </span>
-            </button>
+            </Btn>
             </div>
           </div>
         </div>
@@ -291,14 +294,15 @@ function AboutOurTool() {
           <div ref={modalRef} className="relative w-full max-w-5xl">
             {/* Close button. ≥1280px sits just OUTSIDE the top-right edge; below
                 1280px (desk-md) it tucks just INSIDE to avoid clipping. */}
-            <button
+            <Btn
               type="button"
               onClick={handleClose}
               aria-label="Close video"
+              pressScale={0.9}
               className="absolute top-0 right-[-3rem] desk-md:top-2 desk-md:right-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white text-purple-1 shadow-lg ring-1 ring-black/10 transition hover:bg-gray-100 hover:scale-105"
             >
               <X className="h-6 w-6" />
-            </button>
+            </Btn>
             {/* Wrapper locked to 16:9 (aspect-video) so the modal box is the
                 same size from open (poster) through playback — no resize snap. */}
             <div className="relative w-full aspect-video overflow-hidden rounded-lg bg-black">

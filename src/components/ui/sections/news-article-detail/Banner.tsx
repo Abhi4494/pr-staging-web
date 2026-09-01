@@ -1,15 +1,20 @@
 import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import { useNewsArticleProps } from "./NewsArticleDetailContainer";
+// Author Module (2026-08-27 — news banner pass): same "Written By" byline
+// pill the RD-page + blog banners render directly under their breadcrumbs.
+// This banner is hand-rolled (not CustomBanner), so it's placed manually
+// right after the <BreadCrumbs> block below.
+import WrittenBySection from "../../common/WrittenBySection";
 
 // Same asset prod's `.news-banner-main` used.
 const BANNER_IMAGE = "/news-article/main.webp";
 
 const Banner = () => {
-  const { BreadCrumb: breadCrumb } = useNewsArticleProps();
+  const { BreadCrumb: breadCrumb, authors } = useNewsArticleProps();
 
   return (
-    <div className="h-auto xl:h-54 lg:h-50 md:h-45">
+    <div className="h-auto xl:h-58 lg:h-55 md:h-52">
       {/* MOBILE-BANNER-BG LCP FIX (2026-07-06, ported from the v2 sandbox
           NewsBanner). The news article page had TWO large mobile LCP candidates —
           the article hero AND this full-width banner backdrop (prod's
@@ -98,6 +103,10 @@ const Banner = () => {
               />
               <BreadCrumb name={breadCrumb} isCurrent={true} />
             </BreadCrumbs>
+            {/* Renders directly below the breadcrumb trail, same slot RD-page
+                + blog banners use. Null/empty authors → WrittenBySection
+                returns null, so the banner looks exactly as before. */}
+            <WrittenBySection authors={authors} className="mt-2" />
           </div>
         </div>
       </section>

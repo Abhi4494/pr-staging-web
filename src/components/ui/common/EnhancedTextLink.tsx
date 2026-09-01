@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useMemo, memo } from "react";
-import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
+import Btn from "./Btn";
 
 type EnhancedTextLinkProps = {
   href: string;
@@ -112,7 +112,7 @@ function EnhancedTextLinkComponent({
   };
 
   return (
-    <Link
+    <Btn
       href={href}
       onClick={handleClick}
       className={`
@@ -160,7 +160,7 @@ function EnhancedTextLinkComponent({
           {icon}
         </span>
       )}
-    </Link>
+    </Btn>
   );
 }
 

@@ -1,8 +1,8 @@
 "use client";
 import React from 'react'
-import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
+import Btn from "../../common/Btn";
 
 interface DataInfoProps {
   title: string;
@@ -30,12 +30,12 @@ function DatInfoCard({
       <div className="flex-1 min-w-[260px]">
         <h2 className="text-xl md:text-2xl stn-h2 font-normal text-purple-1 mb-4">{title}</h2>
         <p className="text-black-1 text-lg mb-8 leading-relaxed">{description}</p>
-        <Link href={linkHref} className="flex items-center gap-2 text-purple-2 text-lg font-medium group w-max mt-2 border-b border-bg-purple-2 py-1">
+        <Btn href={linkHref} pressScale={0.97} className="flex items-center gap-2 text-purple-2 text-lg font-medium group w-max mt-2 border-b border-bg-purple-2 py-1">
           {linkLabel}
           <span className="inline-flex bg-purple-2 rounded-xs text-white transition-transform duration-300 group-hover:translate-x-2">
             <ChevronRight size={19} />
           </span>
-        </Link>
+        </Btn>
       </div>
 
       <div className="flex-1 flex justify-center xl:justify-end items-center w-full">

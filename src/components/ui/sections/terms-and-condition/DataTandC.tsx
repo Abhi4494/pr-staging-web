@@ -1,6 +1,6 @@
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
+import Btn from "../../common/Btn";
 
 const DataTandC = () => {
   return (
@@ -12,11 +12,11 @@ const DataTandC = () => {
 
         <p className="text-base text-black-1 leading-relaxed">
           By accessing the content on this Website{" "}
-          <Link href="https://www.procurementresource.com">
+          <Btn href="https://www.procurementresource.com" external pressScale={0.98}>
             <span className=" text-purple-1 hover:underline cursor-pointer">
               procurementresource.com
             </span>
-          </Link>{" "}
+          </Btn>{" "}
           you agree to be lawfully bound by these terms of use. Under these
           terms, &quot;You&quot; and the &quot;User&quot; refer to anyone who
           accesses the Procurement Resource website or any of its sub-domains
@@ -32,11 +32,11 @@ const DataTandC = () => {
           Procurement Resource, a division of MARC Services Pvt. Ltd., may
           change these Terms of Use at any time without notice. Changes will be
           posted at{" "}
-          <Link href="https://www.procurementresource.com">
+          <Btn href="https://www.procurementresource.com" external pressScale={0.98}>
             <span className=" text-purple-1 hover:underline cursor-pointer">
               www.procurementresource.com
             </span>
-          </Link>{" "}
+          </Btn>{" "}
           under &quot;Terms of Use&quot;.
         </p>
 
@@ -127,11 +127,11 @@ const DataTandC = () => {
         <p className="text-base text-black-1 leading-relaxed">
           For information on how personal data is collected, used, and stored,
           please refer to our Privacy and Cookie Notice at{" "}
-          <Link href="https://www.procurementresource.com/privacy-policy">
+          <Btn href="https://www.procurementresource.com/privacy-policy" external pressScale={0.98}>
             <span className=" text-purple-1 hover:underline cursor-pointer">
               www.procurementresource.com/privacy-policy
             </span>
-          </Link>
+          </Btn>
           .
         </p>
 
@@ -271,12 +271,13 @@ const DataTandC = () => {
           <span className="text-white text-lg lg:text-2xl font-medium  md:mr-6">
             Still have any queries?
           </span>
-          <Link
+          <Btn
             href="/contact-us"
+            pressScale={0.97}
             className="bg-purple-2 hover:bg-purple-1 text-white text-lg lg:text-2xl px-6 py-2 md:px-6 md:py-2 lg:px-8 lg:py-3 rounded-xl font-normal transition-all inline-flex items-center justify-center"
           >
             Contact us
-          </Link>
+          </Btn>
         </div>
       </div>
     </section>

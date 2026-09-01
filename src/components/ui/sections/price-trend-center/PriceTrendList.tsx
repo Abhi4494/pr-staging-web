@@ -1,7 +1,7 @@
 "use client";
 import { Price_Trend_Product_TYPE, REF } from "@/types";
-import Link from "next/link";
 import React from "react";
+import Btn from "../../common/Btn";
 import CustomLoader from "../../common/loader/LoaderV5";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
@@ -44,9 +44,9 @@ function Product(props: ProductProps) {
       //   key={id}
       className="text-center bg-white rounded border border-gray-4 industrial-product-card"
     >
-      <Link href={productUrl} className="p-2 block">
+      <Btn href={productUrl} pressScale={0.98} className="p-2 block">
         {name}
-      </Link>
+      </Btn>
     </div>
   );
 }

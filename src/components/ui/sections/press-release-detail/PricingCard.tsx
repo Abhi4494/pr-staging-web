@@ -2,6 +2,7 @@
 
 import { Children } from "@/types";
 import PaymentCards from "../../common/PaymentCards";
+import Btn from "../../common/Btn";
 
 type Props = {
   className?: string;
@@ -95,9 +96,9 @@ function PlanCard({
         </span>
       )}
       <div className="pricing-side-card-footer  rounded-b-lg">
-        <button className=" w-full text-white py-2 rounded transition">
+        <Btn pressScale={0.97} className=" w-full text-white py-2 rounded transition">
           Buy Now
-        </button>
+        </Btn>
       </div>
     </div>
   );
@@ -168,12 +169,13 @@ function PricingCard({
                 );
               })}
             </div>
-            <a
+            <Btn
               href="#pricing-details-section"
+              pressScale={0.98}
               className="block text-center text-blue-1 mt-1 cursor-pointer pb-2"
             >
               View Full Comparison
-            </a>
+            </Btn>
           </div>
 
           {displayPayementMethods && (

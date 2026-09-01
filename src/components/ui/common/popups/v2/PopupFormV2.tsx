@@ -53,6 +53,7 @@ import { InputFields } from "@/data/Inputs";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import ImageComp from "../../defaults/ImageComp";
 import LoaderV6 from "../../loader/LoaderV6";
+import Btn from "../../Btn";
 import { CheckCircle2, ChevronDown, Lock, RefreshCw, Send, X } from "lucide-react";
 import React, {
   ReactNode,
@@ -293,7 +294,7 @@ function CountryCodeSelect({
 
   return (
     <div ref={containerRef} className="relative shrink-0">
-      <button
+      <Btn
         type="button"
         onClick={() => {
           setIsOpen((prev) => !prev);
@@ -302,11 +303,12 @@ function CountryCodeSelect({
         // a11y: the visible text is just "+91", so spell out what it controls.
         aria-label="Select country dial code"
         aria-expanded={isOpen}
+        pressScale={0.97}
         className="pv-dial flex h-full cursor-pointer items-center gap-1 rounded-l-lg border border-r-0 border-gray-5 bg-gray-0 px-3 py-2.5 text-sm text-black-1"
       >
         <span>{selectedCountryCode}</span>
         <ChevronDown size={14} className="text-black-2" />
-      </button>
+      </Btn>
 
       {isOpen && (
         <div className="absolute left-0 top-full z-20 mt-1 max-h-60 w-64 overflow-auto rounded-md border border-gray-5 bg-white shadow-md">
@@ -322,10 +324,11 @@ function CountryCodeSelect({
           </div>
           {isArrayValidAndNotEmpty(filtered) ? (
             filtered.map((country, index) => (
-              <button
+              <Btn
                 type="button"
                 key={`${country.iso2}-${index}`}
                 onClick={() => handleSelect(country.dialCodePlus, country.iso2)}
+                pressScale={0.98}
                 className="flex w-full cursor-pointer items-center gap-2 p-2 text-sm hover:bg-gray-2"
               >
                 <ImageComp
@@ -339,7 +342,7 @@ function CountryCodeSelect({
                 <span className="ml-auto text-black-2">
                   {country.dialCodePlus}
                 </span>
-              </button>
+              </Btn>
             ))
           ) : (
             <div className="p-2 text-sm text-black-2">No Country Code Found</div>
@@ -877,7 +880,7 @@ function PopupFormV2({
           {config.subtitle}
         </p>
       </div>
-      <button
+      <Btn
         type="button"
         // 2026-08-25 — NO forceClose here. The shell decides: PopupModalV2
         // ignores the flag and just closes, while RenderPopUp (../index.tsx)
@@ -889,10 +892,11 @@ function PopupFormV2({
         //   onClick={() => closeForm?.(true)}
         onClick={() => closeForm?.()}
         aria-label="Close form"
+        pressScale={0.9}
         className="absolute right-3 top-3 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/20 transition hover:bg-white/30"
       >
         <X size={18} className="text-white" />
-      </button>
+      </Btn>
     </div>
   );
 
@@ -947,9 +951,10 @@ function PopupFormV2({
                   if (updateEmailAlert) setUpdateEmailAlert("");
                 }}
               />
-              <button
+              <Btn
                 type="submit"
                 disabled={updatingEmail}
+                pressScale={0.97}
                 className={`shrink-0 cursor-pointer rounded-lg bg-blue-1 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 ${
                   updatingEmail
                     ? "pointer-events-none animate-pulse cursor-not-allowed"
@@ -957,7 +962,7 @@ function PopupFormV2({
                 } disabled:opacity-55`}
               >
                 {updatingEmail ? "Updating..." : "Update Email"}
-              </button>
+              </Btn>
             </div>
 
             {/* Cases 1 & 2 — red alert BELOW the input. */}
@@ -968,13 +973,14 @@ function PopupFormV2({
             )}
           </form>
 
-          <button
+          <Btn
             type="button"
             onClick={() => closeForm?.(true)}
+            pressScale={0.97}
             className="mt-1 cursor-pointer text-sm font-medium text-purple-1 underline-offset-2 hover:underline"
           >
             Close
-          </button>
+          </Btn>
         </div>
       </div>
     );
@@ -1000,13 +1006,14 @@ function PopupFormV2({
             to you shortly.
           </p>
 
-          <button
+          <Btn
             type="button"
             onClick={() => closeForm?.(true)}
+            pressScale={0.97}
             className="mt-1 cursor-pointer text-sm font-medium text-purple-1 underline-offset-2 hover:underline"
           >
             Close
-          </button>
+          </Btn>
         </div>
       </div>
     );
@@ -1201,16 +1208,17 @@ function PopupFormV2({
               value={formData.captcha}
               onChange={handleChange}
             />
-            <button
+            <Btn
               type="button"
               // a11y: icon-only button — needs a discernible name.
               aria-label="Refresh CAPTCHA"
               title="Refresh CAPTCHA"
+              pressScale={0.9}
               className="flex shrink-0 cursor-pointer items-center justify-center rounded-lg border border-gray-5 bg-white px-3 text-blue-1 transition hover:bg-gray-1"
               onClick={() => handleCaptchaRefresh(500, setCaptcha, setSpin)}
             >
               <RefreshCw size={18} className={spin ? "animate-spin" : ""} />
-            </button>
+            </Btn>
           </div>
         </div>
 
@@ -1261,9 +1269,10 @@ function PopupFormV2({
             className={`pv-submit mt-1 w-full ... bg-blue-1 ...`}
             {submitting ? "Submitting..." : config.submitText || "Submit"}
         */}
-        <button
+        <Btn
           type="submit"
           disabled={submitting}
+          pressScale={0.97}
           style={
             config.submitGradient
               ? { background: config.submitGradient }
@@ -1280,7 +1289,7 @@ function PopupFormV2({
           {/* Hidden while submitting so the label can't wrap on narrow cards. */}
           {!submitting && <Send size={18} />}
           {submitting ? "Submitting..." : config.submitText || "Submit"}
-        </button>
+        </Btn>
 
         {/* Trust line. Pass config.secureNote = "" to suppress. */}
         {config.secureNote !== "" && (

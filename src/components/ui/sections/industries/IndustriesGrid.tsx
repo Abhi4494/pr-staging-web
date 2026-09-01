@@ -4,7 +4,7 @@ import React from "react";
 import { Category } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
 import { isEven } from "@/utils/helpers";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 type Props = {
   categories: Category[];
@@ -39,8 +39,9 @@ const IndustriesGrid = (props: Props) => {
       <div className="grid gap-4 grid-cols-1 md:grid-cols-2 w-full">
         {/* Large main card */}
         {category1 && (
-          <Link
+          <Btn
             href={link(category1.Url)}
+            pressScale={0.98}
             className="relative col-span-1 md:col-span-2 h-[370px] md:h-[400px] rounded-xl overflow-hidden"
           >
             {blur}
@@ -63,13 +64,14 @@ const IndustriesGrid = (props: Props) => {
                 </p>
               )}
             </div>
-          </Link>
+          </Btn>
         )}
 
         {/* Left card */}
         {category2 && (
-          <Link
+          <Btn
             href={link(category2.Url)}
+            pressScale={0.98}
             className="relative rounded-xl overflow-hidden" //h-[170px] md:h-[500px]
           >
             {blur}
@@ -92,14 +94,15 @@ const IndustriesGrid = (props: Props) => {
                 </p>
               )}
             </div>
-          </Link>
+          </Btn>
         )}
 
         {/* Right 2 stacked cards */}
         <div className="flex flex-col gap-4 md:h-full h-[340px]">
           {category3 && (
-            <Link
+            <Btn
               href={link(category3.Url)}
+              pressScale={0.98}
               className="relative h-[85px] md:h-[400px] rounded-xl overflow-hidden flex-1"
             >
               {blur}
@@ -122,11 +125,12 @@ const IndustriesGrid = (props: Props) => {
                   </p>
                 )}
               </div>
-            </Link>
+            </Btn>
           )}
           {category4 && (
-            <Link
+            <Btn
               href={link(category4.Url)}
+              pressScale={0.98}
               className="relative h-[85px] md:h-[400px] rounded-xl overflow-hidden flex-1"
             >
               {blur}
@@ -149,7 +153,7 @@ const IndustriesGrid = (props: Props) => {
                   </p>
                 )}
               </div>
-            </Link>
+            </Btn>
           )}
         </div>
       </div>
@@ -172,9 +176,10 @@ const IndustriesGrid = (props: Props) => {
                   : "col-span-4"
                 : "col-span-full";
             return (
-              <Link
+              <Btn
                 href={link(category.Url)}
                 key={index}
+                pressScale={0.98}
                 className={`relative col-span-1 md:${colClass} rounded-xl overflow-hidden relative h-[170px] md:h-[160px] lg:h-[300px]`}
               >
                 {blur}
@@ -197,7 +202,7 @@ const IndustriesGrid = (props: Props) => {
                     </p>
                   )}
                 </div>
-              </Link>
+              </Btn>
             );
           })}
         </div>
@@ -205,8 +210,9 @@ const IndustriesGrid = (props: Props) => {
 
       {lastCategory && (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
-          <Link
+          <Btn
             href={link(lastCategory.Url)}
+            pressScale={0.98}
             className="col-span-1 md:col-span-12 rounded-xl overflow-hidden relative h-[170px] md:h-[160px] lg:h-[300px]"
           >
             {blur}
@@ -228,7 +234,7 @@ const IndustriesGrid = (props: Props) => {
                 </p>
               )}
             </div>
-          </Link>
+          </Btn>
         </div>
       )}
     </section>

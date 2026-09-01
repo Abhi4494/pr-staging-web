@@ -19,12 +19,12 @@
  * frame is desktop-only, so mobile collapses to a burger).
  */
 import { useState } from "react";
-import Link from "next/link";
 // next/image — logo lockup (see wordmark block below).
 import Image from "next/image";
 import { NAV_LINKS } from "./content";
 // Ref-based smooth scroll to sections (replaces #hash anchors, 2026-08-18).
 import { useDpwScroll } from "./DpwScrollNav";
+import Btn from "@/components/ui/common/Btn";
 
 // Active-tab accent (design yellow, same token as the "Book a demo" pill).
 // 2026-08-18 brief: "make the tabs active inactive ... #FFE31F for active".
@@ -68,9 +68,10 @@ export default function DpwHeader() {
               <Image src="/pr_claight_logo_v2.webp" width={172} height={31}
                 className="... brightness-0 invert" /> */}
         {/* OLD (anchor jump): <a href="#top" className="flex items-center gap-2 text-white"> */}
-        <button
+        <Btn
           type="button"
           onClick={() => scrollTo("top")}
+          pressScale={0.97}
           className="flex shrink-0 items-center text-white"
           aria-label="Back to top"
         >
@@ -91,7 +92,7 @@ export default function DpwHeader() {
             unoptimized
             className="h-[31px] w-auto object-contain tab-sm:h-[26px]"
           />
-        </button>
+        </Btn>
 
         {/* Desktop nav — hidden at ≤1023px (tab-lg is a max-width variant).
             v3 (2026-08-18): buttons + ref-based smooth scroll instead of
@@ -103,18 +104,19 @@ export default function DpwHeader() {
             const section = link.href.slice(1);
             const isActive = activeSection === section;
             return (
-              <button
+              <Btn
                 key={link.href}
                 type="button"
                 onClick={() => scrollTo(section)}
                 // aria-current marks the tab for screen readers, not just colour.
                 aria-current={isActive ? "true" : undefined}
+                pressScale={0.97}
                 className={`text-sm font-medium transition hover:underline hover:underline-offset-4 ${
                   isActive ? NAV_ACTIVE_CLS : NAV_INACTIVE_CLS
                 }`}
               >
                 {link.label}
-              </button>
+              </Btn>
             );
           })}
         </nav>
@@ -125,25 +127,27 @@ export default function DpwHeader() {
               ≤425px: hidden here (bar too cramped) — the pill moves into
               the hamburger menu instead (user request 2026-08-18). */}
           {/* next/link (was <a href>) — eslint no-html-link-for-pages. */}
-          <Link
+          <Btn
             href="/contact-us"
+            pressScale={0.97}
             className="rounded-full bg-[#FFE31F] px-5 py-2.5 text-sm font-semibold text-[#1B1338] transition hover:brightness-95 max-[425px]:hidden"
           >
             Book a demo
-          </Link>
+          </Btn>
 
           {/* Mobile burger — toggles the collapsed anchor list. */}
-          <button
+          <Btn
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle navigation"
             aria-expanded={menuOpen}
+            pressScale={0.9}
             className="hidden flex-col gap-1.5 p-1 tab-lg:flex"
           >
             <span className="h-0.5 w-6 bg-white" />
             <span className="h-0.5 w-6 bg-white" />
             <span className="h-0.5 w-6 bg-white" />
-          </button>
+          </Btn>
         </div>
       </div>
 
@@ -160,7 +164,7 @@ export default function DpwHeader() {
             const section = link.href.slice(1);
             const isActive = activeSection === section;
             return (
-              <button
+              <Btn
                 key={link.href}
                 type="button"
                 onClick={() => {
@@ -170,25 +174,27 @@ export default function DpwHeader() {
                   scrollTo(section);
                 }}
                 aria-current={isActive ? "true" : undefined}
+                pressScale={0.98}
                 className={`block w-full py-2.5 text-left text-sm font-medium ${
                   isActive ? NAV_ACTIVE_CLS : "text-white/95"
                 }`}
               >
                 {link.label}
-              </button>
+              </Btn>
             );
           })}
           {/* Book a demo inside the menu — ONLY ≤425px, where the top-bar
               pill is hidden (user request 2026-08-18). Redirects to the PR
               /contact-us page like the top-bar pill. */}
           {/* next/link (was <a href>) — eslint no-html-link-for-pages. */}
-          <Link
+          <Btn
             href="/contact-us"
             onClick={() => setMenuOpen(false)}
+            pressScale={0.97}
             className="mt-3 hidden w-full rounded-full bg-[#FFE31F] px-5 py-2.5 text-center text-sm font-semibold text-[#1B1338] transition hover:brightness-95 max-[425px]:block"
           >
             Book a demo
-          </Link>
+          </Btn>
         </nav>
       )}
     </header>

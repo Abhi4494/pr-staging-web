@@ -3,6 +3,7 @@
 import React from "react";
 import Icon from "@/components/svgs";
 import { handlePrint, handleShare } from "@/utils/helpers";
+import Btn from "./Btn";
 
 type Props = {
   className?: string;
@@ -12,23 +13,25 @@ type Props = {
 export default function SharePrintActions({ className = "" }: Props) {
   return (
     <>
-      <button
+      <Btn
         type="button"
         onClick={() => handleShare()}
+        pressScale={0.97}
         className={`flex items-center gap-1 pr-4 ${className}`}
       >
         <Icon name="share" />
         Share
-      </button>
+      </Btn>
 
-      <button
+      <Btn
         type="button"
         onClick={handlePrint}
+        pressScale={0.97}
         className={`flex items-center gap-1 ${className}`}
       >
         <Icon name="print" />
         Print
-      </button>
+      </Btn>
     </>
   );
 }

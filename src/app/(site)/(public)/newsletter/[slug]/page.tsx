@@ -8,6 +8,7 @@ import { seoImage, seoImageObj } from "@/utils/helpers";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import React, { cache } from "react";
+import Btn from "@/components/ui/common/Btn";
 
 export const revalidate = 300; // Revalidate every 5 minutes
 
@@ -141,7 +142,7 @@ const NewsletterPdf = async ({ params }: UrlParams) => {
                 ))}
               <div className="flex gap-2">
                 {pdf && (
-                  <a href={pdf} target="_blank" rel="noopener noreferrer">
+                  <Btn href={pdf} external target="_blank" rel="noopener noreferrer" pressScale={0.9}>
                     <Image
                       src="/pdf.webp"
                       width={50}
@@ -149,13 +150,15 @@ const NewsletterPdf = async ({ params }: UrlParams) => {
                       alt="PDF Icon"
                       className="w-6 h-6"
                     />
-                  </a>
+                  </Btn>
                 )}
                 {linkedin_url && (
-                  <a
+                  <Btn
                     href={linkedin_url}
+                    external
                     target="_blank"
                     rel="noopener noreferrer"
+                    pressScale={0.9}
                   >
                     <Image
                       src="/in.svg"
@@ -164,7 +167,7 @@ const NewsletterPdf = async ({ params }: UrlParams) => {
                       alt="linkedin Icon"
                       className="w-6 h-6"
                     />
-                  </a>
+                  </Btn>
                 )}
               </div>
             </div>

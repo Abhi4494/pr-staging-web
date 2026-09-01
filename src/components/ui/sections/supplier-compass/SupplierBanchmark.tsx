@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
+import Btn from "../../common/Btn";
 
 const data = [
     {
@@ -59,22 +60,24 @@ const SupplierBanchmark = () => {
                     <p className="text-black-2 text-base leading-relaxed">Compare suppliers across critical performance indicators to drive strategic sourcing and cost optimization.</p>
 
                     <div className="flex gap-4 mt-6">
-                        <button
+                        <Btn
                             ref={prevRef}
+                            pressScale={0.9}
                             className="flex items-center justify-center bg-gray-1 text-purple-1 hover:bg-gray-2 p-2 transition"
                             aria-label="Previous Slide"
                         >
                             <ArrowLeft className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" />
-                        </button>
+                        </Btn>
 
 
-                        <button
+                        <Btn
                             ref={nextRef}
+                            pressScale={0.9}
                             className="flex items-center justify-center bg-gray-1 text-purple-1 hover:bg-gray-2 p-2 transition"
                             aria-label="Next Slide"
                         >
                             <ArrowRight className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" />
-                        </button>
+                        </Btn>
                     </div>
                 </div>
 

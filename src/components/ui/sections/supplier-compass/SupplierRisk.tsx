@@ -6,6 +6,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
+import Btn from "../../common/Btn";
 
 const data = [
     {
@@ -60,22 +61,24 @@ const SupplierRisk = () => {
 
                 {/* Custom Navigation Controls */}
                 <div className="flex justify-center items-center gap-4 xl:pr-10">
-                    <button
+                    <Btn
                         ref={prevRef}
+                        pressScale={0.9}
                         className="flex items-center justify-center bg-gray-1 text-purple-1 hover:bg-gray-2 p-2 transition"
                         aria-label="Previous Slide"
                     >
                         <ArrowLeft className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" />
-                    </button>
+                    </Btn>
 
 
-                    <button
+                    <Btn
                         ref={nextRef}
+                        pressScale={0.9}
                         className="flex items-center justify-center bg-gray-1 text-purple-1 hover:bg-gray-2 p-2 transition"
                         aria-label="Next Slide"
                     >
                         <ArrowRight className="w-7 h-7 mob-lg:w-4 mob-lg:h-4" />
-                    </button>
+                    </Btn>
                 </div>
             </div>
 

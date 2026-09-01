@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import Btn from "../../common/Btn";
 import { useAboutUsProps } from "./AboutUsContainer";
 
 interface ServiceCardProps {
@@ -66,12 +66,12 @@ const ServiceCard = ({ title, desc, image, link, className="" }: ServiceCardProp
             <div className="p-4">
                 <h3 className="text-lg main-inter text-purple-1 font-medium mb-1">{title}</h3>
                 <p className="text-black-1 text-base mb-4 leading-relaxed">{desc}</p>
-                <Link href={link} className="flex items-center gap-2 text-purple-3 font-medium group">
+                <Btn href={link} pressScale={0.97} className="flex items-center gap-2 text-purple-3 font-medium group">
                     View More
                     <span className="ml-1 bg-purple-4 p-1 w-6 flex text-white justify-center h-6 items-center group-hover:translate-x-1 transition-transform duration-200">
                         <ChevronRight size={20} />
                     </span>
-                </Link>
+                </Btn>
             </div>
         </div>
     );

@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import FieldInputV2 from "./fieldInputV2";
 import { useFormContextV2 } from "./FormProviderv2";
+import Btn from "../../Btn";
 
 type Props = {
   clearBtn?: boolean;
@@ -161,17 +162,18 @@ const FormV2: React.FC = (props: Props) => {
                       row={field.row}
                     />
                     {formData[field.name] && showClearButton && (
-                      <button
+                      <Btn
                         type="button"
                         tabIndex={-1}
                         onClick={() =>
                           setFormData((prev) => ({ ...prev, [field.name]: "" }))
                         }
+                        pressScale={0.9}
                         className="absolute top-2 right-1 border border-[#4b5ece] rounded-full transition-all hover:scale-105"
                         aria-label="Clear input"
                       >
                         <X color="#4b5ece" size={11} />
-                      </button>
+                      </Btn>
                     )}
                   </div>
                   {validationErrors[field.name] && (
@@ -231,25 +233,27 @@ const FormV2: React.FC = (props: Props) => {
             </div>
           )}
           <div className="flex gap-2 mt-2">
-            <button
+            <Btn
               type="submit"
               disabled={loading}
+              pressScale={0.97}
               className={`w-full py-2 px-4 ${loading ? "animate-pulse cursor-not-allowed pointer-events-none" : ""} ${
                 SubmitbuttonClass ||
                 "bg-blue-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
               } disabled:bg-gray-400`}
             >
               {loading ? "Submitting..." : buttonText}
-            </button>
+            </Btn>
             {/* Conditionally render "Clear Form" button after successful form submission */}
             {displayClearBtn && (
-              <button
+              <Btn
                 type="button"
                 onClick={handleClearForm}
+                pressScale={0.97}
                 className="w-full py-2 px-4 bg-gray-400 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-gray-500"
               >
                 Clear Form
-              </button>
+              </Btn>
             )}
           </div>
         </form>

@@ -2,11 +2,11 @@
 
 import { useDebounce } from "@/hooks/useDebounce";
 import { convertDataToProductTypeData } from "@/utils/helpers";
-import Link from "next/link";
 import React, { useRef } from "react";
 import { Product } from "../industrial-products-covered/ProductList";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import CustomLoader from "../../common/loader/LoaderV5";
+import Btn from "../../common/Btn";
 
 const ProductSearch = () => {
   const [searchTerm, setSearchTerm] = React.useState("");
@@ -151,8 +151,9 @@ const ProductSearch = () => {
                   }
                 }}
               />
-              <Link
+              <Btn
                 href={`/search/${searchTerm}`}
+                pressScale={0.97}
                 className={`${
                   searchTerm.length >= 3
                     ? ""
@@ -160,7 +161,7 @@ const ProductSearch = () => {
                 } bg-purple-1 text-center text-white px-8 py-3 rounded-xl hover:bg-purple-2 transition md:w-[150px]`}
               >
                 Search
-              </Link>
+              </Btn>
             </div>
             {isOpen && (
               <div
@@ -182,12 +183,14 @@ const ProductSearch = () => {
                         products.map((product) => {
                           return (
                             <div key={product.id} className="">
-                              <Link
+                              <Btn
                                 href={`/production-cost-report-store/${product.url}`}
+                                pressScale={0.98}
+                                dim
                                 className="block w-fit px-4 py-1 hover:bg-white/15 text-purple-1"
                               >
                                 {product.title}
-                              </Link>
+                              </Btn>
                             </div>
                           );
                         })
@@ -195,12 +198,13 @@ const ProductSearch = () => {
                         displayContactUs === "show" && (
                           <div className="pt-4 pb-6 px-4 shadow-sm rounded-b-xl translate-y-3">
                             No Products Found!!!{" "}
-                            <Link
+                            <Btn
                               href={"/contact-us"}
+                              pressScale={0.97}
                               className="text-blue-1 font-bold"
                             >
                               Contact Us
-                            </Link>
+                            </Btn>
                           </div>
                         )
                       )
@@ -215,13 +219,14 @@ const ProductSearch = () => {
             )}
           </div>
 
-          <Link
+          <Btn
             href={"/products/industrial-products-covered"}
+            pressScale={0.97}
             className="flex items-center justify-center w-full sm:w-[250px] h-[58px] border border-indigo-400 text-indigo-700 rounded-xl hover:bg-indigo-50 transition"
           >
             {/* View All Reports */}
             View All Products
-          </Link>
+          </Btn>
           {/* <button className="w-[150px] h-[58px] border border-indigo-400 text-indigo-700 rounded-xl hover:bg-indigo-50 transition text-md ">
                         Contact Us
                     </button> */}

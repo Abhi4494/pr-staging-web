@@ -2,6 +2,7 @@ import React from "react";
 import { BreadCrumbs, BreadCrumb } from "../../common/BreadCrumbs";
 import { Search, ArrowRight } from "lucide-react";
 import { useSearch } from "../../common/new_context_providers/SearchContext";
+import Btn from "../../common/Btn";
 
 type Props = {
   handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
@@ -62,15 +63,16 @@ const Banner = (props: Props) => {
                 className="pl-11 pr-4 py-3 w-full rounded-md outline-none bg-white text-black-1 focus:ring-2 focus:ring-purple-1 text-base shadow transition-all"
               />
             </div>
-            <button
+            <Btn
               type="submit"
+              pressScale={0.97}
               className="bg-purple-1 hover:bg-purple-2 transition-colors text-white text-base font-normal rounded-md px-7 py-3 flex items-center justify-center gap-2 shadow"
             >
               Search Jobs
               <span>
                 <ArrowRight size={19} />
               </span>
-            </button>
+            </Btn>
           </form>
         </div>
       </div>
