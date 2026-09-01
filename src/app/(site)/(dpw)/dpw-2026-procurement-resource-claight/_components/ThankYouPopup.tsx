@@ -35,6 +35,7 @@
  * this overlay — a known, pre-existing conflict on /dpw as well.
  */
 import { useEffect } from "react";
+import Btn from "@/components/ui/common/Btn";
 
 export default function ThankYouPopup({
   open,
@@ -71,10 +72,11 @@ export default function ThankYouPopup({
         className="relative w-full max-w-[380px] rounded-[18px] bg-white p-8 text-center shadow-2xl"
       >
         {/* Close (×) */}
-        <button
+        <Btn
           type="button"
           onClick={onClose}
           aria-label="Close"
+          pressScale={0.9}
           className="absolute right-4 top-4 rounded-full p-1 text-[#9a9a9a] transition hover:bg-[#f0ebfa] hover:text-black cursor-pointer"
         >
           <svg
@@ -90,7 +92,7 @@ export default function ThankYouPopup({
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
-        </button>
+        </Btn>
 
         {/* Green check badge */}
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E9F8F0]">
@@ -118,13 +120,14 @@ export default function ThankYouPopup({
           We&apos;ve received your message and will get back to you shortly.
         </p>
 
-        <button
+        <Btn
           type="button"
           onClick={onClose}
+          pressScale={0.97}
           className="mt-6 w-full rounded-[9px] bg-[#7847DC] py-3 text-[14.5px] font-semibold text-white transition-all duration-200 hover:bg-[#6535c8] cursor-pointer"
         >
           Close
-        </button>
+        </Btn>
       </div>
     </div>
   );
