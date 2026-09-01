@@ -1,5 +1,6 @@
 import React from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import Btn from "@/components/ui/common/Btn";
 
 interface PaginationComponentProps {
   page: number;
@@ -47,9 +48,10 @@ export default function CustomPagination({
           ...
         </span>
       ) : (
-        <button
+        <Btn
           key={pg}
           onClick={() => onPageChange(pg)}
+          pressScale={0.98}
           className={`px-3 py-1 rounded ${
             pg === page
               ? "bg-purple-1 text-white font-bold hover:bg-purple-2"
@@ -57,7 +59,7 @@ export default function CustomPagination({
           }`}
         >
           {pg}
-        </button>
+        </Btn>
       )
     );
   };
@@ -66,25 +68,27 @@ export default function CustomPagination({
     <div className="pagination flex flex-col md:flex-row justify-between gap-4 items-center">
       {/* Page Controls */}
       <div className="flex gap-2 items-center mob-lg:flex-wrap mob-lg:justify-center">
-        <button
+        <Btn
           className="flex items-center gap-1 px-3 py-1 border border-gray-300 rounded disabled:opacity-40"
           disabled={totalPages === 1 || page === 1}
           onClick={() => onPageChange(page - 1)}
+          pressScale={0.98}
         >
           <ChevronLeftIcon className="w-4 h-4" />
           <span className="hidden md:inline">Back</span>
-        </button>
+        </Btn>
 
         {renderPages()}
 
-        <button
+        <Btn
           className="flex items-center gap-1 px-3 py-1 border border-gray-300 rounded disabled:opacity-40"
           disabled={totalPages === 1 || page === totalPages}
           onClick={() => onPageChange(page + 1)}
+          pressScale={0.98}
         >
           <span className="hidden md:inline">Next</span>
           <ChevronRightIcon className="w-4 h-4" />
-        </button>
+        </Btn>
       </div>
 
       {/* Page Size */}

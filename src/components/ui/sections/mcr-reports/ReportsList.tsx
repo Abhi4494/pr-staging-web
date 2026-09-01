@@ -7,8 +7,8 @@
 import React, { CSSProperties } from "react";
 import Section from "../../containers/Section";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
+import Btn from "../../common/Btn";
 // ImageComp = shared client island under common/defaults; supports
 // `fallbackSrc` prop + onError swap. We use the no-loader version
 // (ImageComp, not ImageCompV2) because these cards are above the fold
@@ -56,9 +56,10 @@ function MCRReportsList({ className, style, reportList }: Props) {
           reportList.map((report) => {
             const { headline, summary } = report.description;
             return (
-              <Link
+              <Btn
                 key={report.id}
                 href={`/reports/${report.url}`}
+                pressScale={0.98}
                 className="p-4 bg-white rounded-lg overflow-hidden hover:shadow-lg transition flex flex-col"
                 style={reportBoxShadow}
               >
@@ -138,7 +139,7 @@ function MCRReportsList({ className, style, reportList }: Props) {
                     </button>
                   </div>
                 </div>
-              </Link>
+              </Btn>
             );
           })
         ) : (

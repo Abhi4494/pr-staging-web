@@ -1,8 +1,8 @@
 import { Price_Trend_Product_TYPE } from "@/types";
-import Link from "next/link";
 import CustomLoader from "../../common/loader/LoaderV5";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import useAuth from "@/hooks/useAuth";
+import Btn from "../../common/Btn";
 // 2026-07-10 — pilot-slug guard retired with the /price-trends/[slug] clean-room
 // EXPERIMENT (backed up to dummy/old-code/2026-07-10/price-trends-slug-experiment).
 // OLD (preserved per never-delete-old-code rule):
@@ -66,9 +66,9 @@ function ProductList({ productList, isLoading }: Props) {
                       key={id}
                       className="text-center bg-white rounded border border-gray-4 industrial-product-card"
                     >
-                      <Link href={url} className="p-2 block">
+                      <Btn href={url} pressScale={0.98} className="p-2 block">
                         {name}
-                      </Link>
+                      </Btn>
                     </div>
                   );
                 })

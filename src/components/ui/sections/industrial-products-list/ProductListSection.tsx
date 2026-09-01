@@ -1,6 +1,6 @@
-import Link from "next/link";
 import React from "react";
 import CustomLoader from "../../common/loader/LoaderV5";
+import Btn from "../../common/Btn";
 
 type Product = {
   id: number;
@@ -42,13 +42,14 @@ function ProductsListSection({
                           className="text-center min-w-1/5 rounded border border-transparent hover:border-gray-4 bg-white industrial-product-card"
                         >
                           <div>
-                            <Link
+                            <Btn
                               href={`/production-cost-report-store${link}`}
                               aria-label={`View ${name} details`}
+                              pressScale={0.98}
                             >
                               <span className="hidden">{id}</span>
                               <div className="p-2">{name}</div>
-                            </Link>
+                            </Btn>
                           </div>
                         </div>
                       );

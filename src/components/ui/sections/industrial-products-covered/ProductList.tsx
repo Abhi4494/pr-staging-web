@@ -1,7 +1,7 @@
 import React, { CSSProperties } from "react";
-import Link from "next/link";
 import Icon from "@/components/svgs";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
+import Btn from "../../common/Btn";
 
 type Report1 = {
   title?: string;
@@ -60,12 +60,13 @@ export default function ProductList({ products, style }: Props) {
                     <p className="basis-[60%] line-clamp-2 font-medium text-lg text-purple-1">
                       {product.title}
                     </p>
-                    <Link
+                    <Btn
                       href={`/production-cost-report-store/${product.url}`}
+                      pressScale={0.97}
                       className="text-purple-1 rounded-lg border border-purple-1 bg-white hover:bg-white/37 px-3 py-1"
                     >
                       {isReportsPresent(product.reports) ? "View All" : "View"}
-                    </Link>
+                    </Btn>
                   </div>
                   <ul className="text-sm text-gray-700 list-disc space-y-2">
                     {Array.isArray(product.reports) &&
@@ -75,15 +76,16 @@ export default function ProductList({ products, style }: Props) {
                           key={idx}
                           className="flex border-2 border-white bg-white/52 rounded-lg shadow-product-list p-2"
                         >
-                          <Link
+                          <Btn
                             href={`/cost-analysis/${Url}`}
+                            pressScale={0.98}
                             className="flex items-center gap-2"
                           >
                             <Icon name="documentDesc" className="" />
                             <span className="line-clamp-2 xl:line-clamp-none">
                               {ShortName}
                             </span>
-                          </Link>
+                          </Btn>
                         </li>
                       ))
                     ) : (

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, CSSProperties } from "react";
-import Link from "next/link";
+import Btn from "@/components/ui/common/Btn";
 
 import Banner from "@/components/ui/sections/industrial-products-covered/Bannner";
 // Legacy filter (kept for `Industry` type + commented JSX revert path).
@@ -285,12 +285,13 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
                     setPage(1); // Reset page when pageSize changes
                   }}
                 />
-                <Link
+                <Btn
                   href="/industrial-products-list"
+                  pressScale={0.98}
                   className="text-purple-1 hover:underline font-semibold text-base leading-5"
                 >
                   View All Products
-                </Link>
+                </Btn>
               </div>
             )}
 

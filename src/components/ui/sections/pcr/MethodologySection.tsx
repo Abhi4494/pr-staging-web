@@ -1,7 +1,7 @@
 "use client";
 // MethodologySection.tsx
 import Image from "next/image";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 type Props = {
   bottomBgcolor?: string;
@@ -32,12 +32,13 @@ export default function MethodologySection({
           <p className="text-black-1 col-span-full lg:col-span-7 md:text-lg leading-8">
             {description}
           </p>
-          <Link
+          <Btn
             href={path}
+            pressScale={0.97}
             className="mt-4 px-4 py-2 md:px-15 md:py-4 w-fit md:col-span-full rounded-full bg-purple-1 text-white text-sm hover:bg-purple-2 transition"
           >
             {buttonText}
-          </Link>
+          </Btn>
         </div>
 
         {/* Image Section */}
