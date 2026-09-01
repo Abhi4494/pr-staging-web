@@ -5,7 +5,7 @@ import { BlogContent } from "@/app/(site)/(public)/blogs/page";
 import { handleShareV2 } from "@/utils/helpers";
 import { Share2 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 function Blog(blogContent: BlogContent) {
   const { headline, content, date, blogBgImage, Url, categoryName } =
@@ -27,8 +27,9 @@ function Blog(blogContent: BlogContent) {
 
   return (
     <>
-      <Link
+      <Btn
         href={`/blog/${Url}`}
+        pressScale={0.98}
         className={`@container group relative flex flex-col justify-between rounded-lg bg-cover bg-center w-full h-full border border-gray-4 bg-white`}
         // style={backgroundImageStyle}
         // data-type={backgroundImageStyle.backgroundImage}
@@ -67,15 +68,16 @@ function Blog(blogContent: BlogContent) {
                 </div>
               )}
             </div>
-            <button
+            <Btn
               onClick={() =>
                 handleShareV2({ url: `/blog/${Url}`, title: headline })
               }
+              pressScale={0.97}
               className="text-sm flex items-center gap-2"
             >
               <Share2 size={16} />
               <span>Share</span>
-            </button>
+            </Btn>
           </div>
           <div className="flex flex-col pb-4 gap-2">
             {/* <h4 className="font-semibold line-clamp-2 group-hover:underline text-black-1 text-lg">
@@ -87,7 +89,7 @@ function Blog(blogContent: BlogContent) {
             <p className="line-clamp-3 text-black-2">{content}</p>
           </div>
         </div>
-      </Link>
+      </Btn>
     </>
   );
 }

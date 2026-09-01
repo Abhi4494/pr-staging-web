@@ -27,8 +27,8 @@ import NoSearchResults from "../../common/defaults/NoSearchResults";
 import SideNews from "./SideNews";
 import ImageComp from "../../common/defaults/ImageComp";
 import { REF } from "@/types";
-import Link from "next/link";
 import { isArrayValidAndNotEmpty, handleScrollIntoView } from "@/utils/helpers";
+import Btn from "../../common/Btn";
 // import LoaderV2 from "../../common/loader/LoaderV2";
 
 type Props = {
@@ -234,8 +234,9 @@ const ArticleCard = (props: Props) => {
               >
                 {carouselNews.map((news, index) => (
                   <SwiperSlide key={index}>
-                    <Link
+                    <Btn
                       href={`/news-and-articles/${news.Url}`}
+                      pressScale={0.98}
                       className={`overflow-hidden relative h-full group ${searchTerm}`}
                     >
                       <div className="flex flex-col md:flex-row relative w-full">
@@ -257,7 +258,7 @@ const ArticleCard = (props: Props) => {
                           </p>
                         </div>
                       </div>
-                    </Link>
+                    </Btn>
                   </SwiperSlide>
                 ))}
               </Swiper>
@@ -270,19 +271,21 @@ const ArticleCard = (props: Props) => {
                 {/* Custom Navigation Controls */}
                 <div className="flex gap-2">
                   {/* Previous Slide Button */}
-                  <button
+                  <Btn
                     className="newsAndarticles-latest-prev-btn bg-gray-1 text-purple-1 hover:bg-purple-1 hover:text-gray-1 p-2"
                     aria-label="Previous Slide"
+                    pressScale={0.9}
                   >
                     <ChevronLeft className="w-6 h-6 mob-lg:w-4 mob-lg:h-4" />
-                  </button>
+                  </Btn>
                   {/* Next Slide Button */}
-                  <button
+                  <Btn
                     className="newsAndarticles-latest-next-btn bg-gray-1 text-purple-1 hover:bg-purple-1 hover:text-gray-1 p-2"
                     aria-label="Next Slide"
+                    pressScale={0.9}
                   >
                     <ChevronRight className="w-6 h-6 mob-lg:w-4 mob-lg:h-4" />
-                  </button>
+                  </Btn>
                 </div>
               </div>
             </div>
@@ -316,15 +319,16 @@ const ArticleCard = (props: Props) => {
               const hideOnMobile =
                 !tagsExpanded && index >= MOBILE_COLLAPSED_TAGS;
               return (
-                <Link
+                <Btn
                   key={index}
                   href={`news-and-articles/tag/${tag.TagUrl}`}
+                  pressScale={0.97}
                   className={`bg-gray-1 p-3 backdrop-blur-[26.4px] text-purple-1${
                     hideOnMobile ? " hidden md:block" : ""
                   }`}
                 >
                   <p className="">#{tag.TagName}</p>
-                </Link>
+                </Btn>
               );
             })}
             {/* Toggle pill — brand purple so it reads as an action. Shown when
@@ -333,9 +337,10 @@ const ArticleCard = (props: Props) => {
                 count differs per breakpoint, so both labels are rendered and
                 CSS picks the right one. */}
             {showToggleMobile && (
-              <button
+              <Btn
                 type="button"
                 onClick={() => setTagsExpanded((prev) => !prev)}
+                pressScale={0.97}
                 className={`bg-purple-1 text-white p-3 rounded-sm hover:opacity-90 transition-opacity${
                   showToggleDesktop ? "" : " md:hidden"
                 }`}
@@ -355,7 +360,7 @@ const ArticleCard = (props: Props) => {
                     )}
                   </>
                 )}
-              </button>
+              </Btn>
             )}
           </div>
         </div>

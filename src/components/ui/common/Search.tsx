@@ -1,5 +1,5 @@
 import { OnChangeValue } from "@/types";
-import Link from "next/link";
+import Btn from "./Btn";
 
 type Props = {
   placeHolder?: string;
@@ -73,23 +73,25 @@ function Search({
           {showButton && (
             <>
               {buttonType === "link" ? (
-                <Link
+                <Btn
                   href={ValidLink}
+                  pressScale={0.97}
                   className={`bg-purple-1 inline-flex items-center rounded-[10px] px-4 py-1 border border-transparent hover:border-purple-1 transition hover:bg-white text-white  hover:text-purple-1 ${
                     btnClassNames ?? ""
                   }`}
                 >
                   Search
-                </Link>
+                </Btn>
               ) : (
-                <button
+                <Btn
+                  pressScale={0.97}
                   className={`bg-purple-1 rounded-[10px] px-4 py-1 border border-transparent hover:border-purple-1 transition hover:bg-white text-white  hover:text-purple-1 ${
                     btnClassNames ?? ""
                   }`}
                   onClick={onBtnClick}
                 >
                   Search
-                </button>
+                </Btn>
               )}
             </>
           )}

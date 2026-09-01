@@ -18,6 +18,7 @@ import { useSearch } from "../../common/new_context_providers/SearchContext";
 import { loadIndustries } from "@/utils/api.helpers";
 import { Industry } from "../industrial-products-covered/BrowseIndustry";
 import { REF } from "@/types";
+import Btn from "../../common/Btn";
 
 type Props = {
   newsListRef?: REF<HTMLDivElement | null>;
@@ -81,12 +82,13 @@ const Banner = (props: Props) => {
                 placeholder="Search for Headlines"
                 className="w-full px-4 py-3 rounded-l-lg text-base text-white placeholder-white focus:outline-none"
               />
-              <button
+              <Btn
                 onClick={handleScrollToNewsList}
+                pressScale={0.97}
                 className="bg-white/20 px-4 md:px-8 py-3 mt-3 md:mt-0 rounded-xl text-white font-medium hover:bg-white hover:text-purple-1  transition-all"
               >
                 Search
-              </button>
+              </Btn>
             </div>
           </div>
 
@@ -112,18 +114,20 @@ const Banner = (props: Props) => {
             <div className="">
               {/* Custom Pagination with Arrow Icons */}
               <div className="flex items-center  space-x-4 mb-4">
-                <button
+                <Btn
                   className={`newsAndarticles-banner-prev-btn p-3 bg-white/20 text-white rounded-md transition-colors duration-200 hover:bg-white hover:text-black`}
                   aria-label="Previous Slide"
+                  pressScale={0.9}
                 >
                   <ArrowLeft className="w-5 h-5" />
-                </button>
-                <button
+                </Btn>
+                <Btn
                   className={`newsAndarticles-banner-next-btn p-3 bg-white/20 text-white rounded-md transition-colors duration-200 hover:bg-white hover:text-black`}
                   aria-label="Next Slide"
+                  pressScale={0.9}
                 >
                   <ArrowRight className="w-5 h-5" />
-                </button>
+                </Btn>
               </div>
 
               {/* Swiper Container */}
@@ -163,9 +167,10 @@ const Banner = (props: Props) => {
                   modules={[Navigation, Pagination, Scrollbar]}
                 >
                   <SwiperSlide>
-                    <button
+                    <Btn
                       onClick={() => handleSlideClick(0, undefined)}
                       // onClick={() => goToSlide(index)}
+                      pressScale={0.97}
                       className={`flex items-center w-[205px] md:w-auto md:min-w-[245px] h-[72px] md:h-auto px-2 py-3 rounded-lg text-base font-normal transition-colors transition-transform duration-300 ${
                         activeIndex === 0
                           ? "bg-white text-purple-2 justify-center"
@@ -173,13 +178,14 @@ const Banner = (props: Props) => {
                       }`}
                     >
                       {"All"}
-                    </button>
+                    </Btn>
                   </SwiperSlide>
                   {categories.map((category, index) => (
                     <SwiperSlide key={index}>
-                      <button
+                      <Btn
                         onClick={() => handleSlideClick(index + 1, category)}
                         // onClick={() => goToSlide(index)}
+                        pressScale={0.97}
                         className={`flex items-center w-[205px] md:w-auto md:min-w-[245px] h-[72px] md:h-auto px-2 py-3 rounded-lg text-base font-normal transition-colors transition-transform duration-300 ${
                           activeIndex === index + 1
                             ? "bg-white text-purple-2 justify-center"
@@ -187,7 +193,7 @@ const Banner = (props: Props) => {
                         }`}
                       >
                         {category.name}
-                      </button>
+                      </Btn>
                     </SwiperSlide>
                   ))}
                 </Swiper>
