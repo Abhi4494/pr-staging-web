@@ -15,7 +15,8 @@ export async function fetchPostProducts(
     });
     return response.data;
   } catch (err) {
-    return err;
+    console.error("Error fetching Products: ", err);
+    return null;
   }
 }
 
@@ -28,7 +29,8 @@ export async function fetchPostIndustries() {
     );
     return response.data;
   } catch (err) {
-    return err;
+    console.error("Error fetching Industries: ", err);
+    return null;
   }
 }
 
@@ -65,7 +67,8 @@ export async function fetchTestimonials() {
     const response = await prLocalClientApi.get(`master/testimonial/list`);
     return response.data;
   } catch (err) {
-    return { statusCode: 0, message: "Error fetching Tetimonials", err: err };
+    console.error("Error fetching Testimonials: ", err);
+    return { statusCode: 0, message: "Error fetching Testimonials" };
   }
 }
 
@@ -92,7 +95,8 @@ export async function fetchPostPricingDetails(
 
     return data;
   } catch (err) {
-    return err;
+    console.error("Error fetching Pricing Details: ", err);
+    return null;
   }
 }
 

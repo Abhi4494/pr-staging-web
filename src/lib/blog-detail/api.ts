@@ -5,10 +5,10 @@ export async function fetchBlogDetails(blogName: string) {
     const resp = await prLocalClientApi.get(`master/blog/view/${blogName}`);
     return resp.data;
   } catch (err) {
+    console.error("Error fetching Blog Details: ", err);
     return {
       statusCode: 0,
       message: "Error fetching Blogs!!!",
-      err: err,
     };
   }
 }

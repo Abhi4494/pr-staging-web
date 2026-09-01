@@ -20,7 +20,7 @@ export async function fetchBlogsList(params?: ApiParams, signal?: AbortSignal) {
 
     return resp.data;
   } catch (err) {
-    console.log(err);
-    return { statusCode: 0, message: "error fetching blogs", err: err };
+    console.error("Error fetching Blogs List: ", err);
+    return { statusCode: 0, message: "error fetching blogs" };
   }
 }

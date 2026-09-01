@@ -7,7 +7,7 @@ export async function fetchCommodityDashboardApi() {
       return response.data;
     }
   } catch (err) {
-    console.log(err);
-    return new Error("No Data Found!!!");
+    console.error("Error fetching Commodity Dashboard: ", err);
+    return null;
   }
 }
