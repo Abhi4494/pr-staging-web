@@ -71,7 +71,7 @@ import {
   wrapTagWithContainer,
 } from "@/utils/helpers";
 import { cache } from "react";
-import Link from "next/link";
+import Btn from "@/components/ui/common/Btn";
 import SharePrintActions from "@/components/ui/common/ShareAndPrint";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
@@ -256,9 +256,10 @@ function SocialIcons({ size = 24 }: { size?: number }) {
       {SOCIAL_ICONS.map(
         (icon, index) =>
           icon.show && (
-            <Link
+            <Btn
               key={index}
               href={icon.href}
+              pressScale={0.9}
               className="w-full"
               aria-label={icon.alt}
             >
@@ -277,7 +278,7 @@ function SocialIcons({ size = 24 }: { size?: number }) {
                   Tailwind colour wiring is needed at the call site.
               */}
               <Icon name={icon.iconName} className={sizeClass} />
-            </Link>
+            </Btn>
           ),
       )}
     </>

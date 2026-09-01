@@ -11,7 +11,7 @@ import "swiper/css/pagination";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useNewsArticleProps } from "./NewsArticleDetailContainer";
 import ImageComp from "../../common/defaults/ImageComp";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 const RelatedArticle = () => {
   const { relatedNewsArticles } = useNewsArticleProps();
@@ -24,7 +24,9 @@ const RelatedArticle = () => {
             Read other news in this category
           </h4>
           <div className="flex justify-between items-center gap-3">
-            <button
+            <Btn
+              type="button"
+              pressScale={0.9}
               className={`swiper-button-prev-blogs-1 rounded bg-gray-4 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer ${
                 false ? "opacity-20 pointer-events-none" : ""
               }`}
@@ -34,8 +36,10 @@ const RelatedArticle = () => {
                 strokeWidth={1.5}
                 // color={"#7847dc"}
               />
-            </button>
-            <button
+            </Btn>
+            <Btn
+              type="button"
+              pressScale={0.9}
               className={`swiper-button-next-blogs-1 rounded bg-gray-4 hover:bg-purple-1 text-purple-1 hover:text-white p-2 cursor-pointer ${
                 false ? "opacity-20 pointer-events-none" : ""
               }`}
@@ -45,7 +49,7 @@ const RelatedArticle = () => {
                 strokeWidth={1.5}
                 // color={"#7847dc"}
               />
-            </button>
+            </Btn>
           </div>
         </div>
         <Swiper
@@ -73,7 +77,7 @@ const RelatedArticle = () => {
         >
           {relatedNewsArticles.map((article, index) => (
             <SwiperSlide key={index}>
-              <Link href={`${article.Url}`} className="group">
+              <Btn href={`${article.Url}`} pressScale={0.98} className="group">
                 <div className="rounded border border-gray-4 md:h-[170px] min-[400px]:h-[194px] min-[350px]:h-[170px] h-[140px]">
                   <ImageComp
                     src={article.CardImage}
@@ -90,7 +94,7 @@ const RelatedArticle = () => {
                     {article.Title}
                   </h5>
                 </div>
-              </Link>
+              </Btn>
             </SwiperSlide>
           ))}
         </Swiper>

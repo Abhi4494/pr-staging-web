@@ -2,7 +2,7 @@
 // import Image from "next/image";
 import { useNewsArticleProps } from "./NewsArticleDetailContainer";
 import ImageComp from "../../common/defaults/ImageComp";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 function RecentArticles() {
   const { recentNewsArticles } = useNewsArticleProps();
@@ -22,9 +22,10 @@ function RecentArticles() {
               const isLastArticle = index === articlesList.length - 1;
 
               return (
-                <Link
+                <Btn
                   href={article.Url}
                   key={index}
+                  pressScale={0.98}
                   className={`flex gap-2 items-center group ${
                     isLastArticle ? "" : "pb-4"
                   }`}
@@ -59,7 +60,7 @@ function RecentArticles() {
                   <h5 className="w-8/12 group-hover:underline line-clamp-3 text-purple-3 text-sm md:text-lg lg:text-sm xl:text-lg font-medium">
                     {article.Title}
                   </h5>
-                </Link>
+                </Btn>
               );
             })}
           </div>

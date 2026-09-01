@@ -2,6 +2,7 @@
 import Banner from "@/components/ui/sections/news-article-detail/Banner";
 import React from "react";
 import Icon from "@/components/svgs";
+import Btn from "../../common/Btn";
 import Tags from "@/components/ui/sections/news-article-detail/Tags";
 import RecentArticles from "@/components/ui/sections/news-article-detail/RecentArticles";
 import { Clock } from "lucide-react";
@@ -128,14 +129,14 @@ function NewsArticleDetailContainer(props: Props) {
                       </span>}
                     </div>
                     <div className="flex md:flex-row justify-between gap-4 md:divide-x divide-gray-5 text-black-1">
-                      <button onClick={handleShare} className="flex items-center gap-1 pr-4 text-black-2">
+                      <Btn onClick={handleShare} pressScale={0.97} className="flex items-center gap-1 pr-4 text-black-2">
                         <Icon name="share" />
                         Share
-                      </button>
-                      <button onClick={handlePrint} className="flex items-center gap-1 text-black-2 ">
+                      </Btn>
+                      <Btn onClick={handlePrint} pressScale={0.97} className="flex items-center gap-1 text-black-2 ">
                         <Icon name="print" />
                         Print
-                      </button>
+                      </Btn>
                     </div>
                   </div>
                   <div className="article-description">

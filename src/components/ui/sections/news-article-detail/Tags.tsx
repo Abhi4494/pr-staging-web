@@ -8,8 +8,8 @@
 // Rollback backup: dummy/old-code/2026-06-25/news-article-detail_Tags.tsx.bak
 import React, { useState } from "react";
 import { useNewsArticleProps } from "./NewsArticleDetailContainer";
-import Link from "next/link";
 import ToolTip from "../../common/tooltips/v1/TooltipV1";
+import Btn from "../../common/Btn";
 
 // How many tags to show before the "+N more" toggle (user spec 2026-06-25: 3).
 const COLLAPSED_COUNT = 3;
@@ -42,9 +42,10 @@ function Tags() {
           {visibleTags.map((tag, index) => {
             const name = tag.TagName;
             return (
-              <Link
+              <Btn
                 href={`/news-and-articles/tag/${tag.TagUrl}`}
                 key={index}
+                pressScale={0.97}
                 // max-w + truncate keeps very long tag names from blowing out a
                 // row; the ToolTip below recovers the full name on hover.
                 className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 px-3 py-2 max-w-full overflow-hidden"
@@ -54,22 +55,23 @@ function Tags() {
                   placement="top"
                   label={`#${name}`}
                 />
-              </Link>
+              </Btn>
             );
           })}
           {/* Toggle pill — styled like a tag but in the brand purple so it reads
               as an action. Toggles both ways (user spec 2026-06-25). */}
           {isToggleable && (
-            <button
+            <Btn
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
+              pressScale={0.97}
               className="bg-purple-1 text-white px-3 py-2 rounded-sm hover:opacity-90 transition-opacity"
               aria-expanded={expanded}
             >
               {expanded
                 ? "Show less"
                 : `+${category.length - COLLAPSED_COUNT} more`}
-            </button>
+            </Btn>
           )}
         </div>
       </div>

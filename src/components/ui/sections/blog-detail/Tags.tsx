@@ -9,9 +9,9 @@
 // a half-column. Tooltip + truncation kept so long tag names stay readable.
 // Rollback backup: dummy/old-code/2026-06-25/blog-detail_Tags.tsx.bak
 
-import Link from "next/link";
 import React, { useState } from "react";
 import ToolTip from "../../common/tooltips/v1/TooltipV1";
+import Btn from "../../common/Btn";
 import { HashTagList } from "@/interfaces";
 
 type Props = {
@@ -54,9 +54,10 @@ function Tags({ tags }: Props) {
           {visibleTags.map((tag, index) => {
             const hashTag = tag.TagName;
             return (
-              <Link
+              <Btn
                 key={index}
                 href={`/blogs/tag/${tag.TagUrl}`}
+                pressScale={0.97}
                 // max-w + truncate keeps very long tag names from blowing out a
                 // row; the ToolTip below recovers the full name on hover.
                 className="group relative bg-gray-1 backdrop-blur-[26.4px] text-purple-1 px-3 py-2 max-w-full overflow-hidden"
@@ -67,20 +68,21 @@ function Tags({ tags }: Props) {
                   placement="top"
                   label={`#${hashTag}`}
                 />
-              </Link>
+              </Btn>
             );
           })}
           {/* Toggle pill — styled like a tag but in the brand purple so it reads
               as an action. Toggles both ways (user spec 2026-06-25). */}
           {isToggleable && (
-            <button
+            <Btn
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
+              pressScale={0.97}
               className="bg-purple-1 text-white px-3 py-2 rounded-sm hover:opacity-90 transition-opacity"
               aria-expanded={expanded}
             >
               {expanded ? "Show less" : `+${tags.length - COLLAPSED_COUNT} more`}
-            </button>
+            </Btn>
           )}
         </div>
       </div>
