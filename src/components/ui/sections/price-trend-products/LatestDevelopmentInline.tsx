@@ -49,6 +49,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import React, { useRef, useState } from "react";
+import Btn from "../../common/Btn";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import { fetchPostPriceTrendsLatestNews } from "@/lib/price-trends/api";
 
@@ -324,9 +325,10 @@ const LatestDevelopmentInline = () => {
               Loading…
             </span>
           ) : expanded ? (
-            <button
+            <Btn
               type="button"
               onClick={handleViewLess}
+              pressScale={0.97}
               className="inline-flex items-center gap-1 font-body text-sm font-medium text-purple-2 hover:underline"
             >
               View Less
@@ -339,11 +341,12 @@ const LatestDevelopmentInline = () => {
                   strokeLinejoin="round"
                 />
               </svg>
-            </button>
+            </Btn>
           ) : (
-            <button
+            <Btn
               type="button"
               onClick={handleViewMore}
+              pressScale={0.97}
               className="inline-flex items-center gap-1 font-body text-sm font-medium text-purple-2 hover:underline"
             >
               View More
@@ -356,7 +359,7 @@ const LatestDevelopmentInline = () => {
                   strokeLinejoin="round"
                 />
               </svg>
-            </button>
+            </Btn>
           )}
         </div>
       ) : null}

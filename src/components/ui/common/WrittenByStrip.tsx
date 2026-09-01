@@ -14,8 +14,8 @@
  */
 
 import React from "react";
-import Link from "next/link";
 import ImageComp from "./defaults/ImageComp";
+import Btn from "./Btn";
 
 interface WrittenByStripProps {
   /** Author's full name */
@@ -199,13 +199,14 @@ const WrittenByStrip = ({
         */}
         <span className="text-white font-semibold text-base leading-normal mt-1">
           {profileUrl ? (
-            <Link
+            <Btn
               href={profileUrl}
               prefetch={false}
+              pressScale={0.98}
               className="hover:underline focus-visible:underline"
             >
               {name}
-            </Link>
+            </Btn>
           ) : (
             name
           )}

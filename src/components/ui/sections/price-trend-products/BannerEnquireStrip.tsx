@@ -25,8 +25,8 @@
 // provider. position:fixed means its DOM location is irrelevant to layout.
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
+import Btn from "../../common/Btn";
 import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 // 2026-08-25 — the strip now opens the same EMR-parity "Download Free Sample"
 // popup the Enquire CARD opens (PriceCarousel → PopupModalV2) instead of
@@ -255,12 +255,13 @@ const BannerEnquireStrip = () => {
               </Link>
             </div>
           ──────────────────────────────────────────────────────────────── */}
-      <Link
+      <Btn
         href={pricerequestHref}
         // `tabIndex` gated on visibility keeps the control out of the tab
         // order while the strip is invisible (paired with aria-hidden above).
         tabIndex={isStripStuck ? 0 : -1}
         aria-haspopup="dialog"
+        pressScale={0.98}
         style={stripHeadingStyle}
         className="stn-pad-x py-3 flex items-center justify-center gap-2 text-center"
         onClick={(event) => {
@@ -300,7 +301,7 @@ const BannerEnquireStrip = () => {
             strokeLinejoin="round"
           />
         </svg>
-      </Link>
+      </Btn>
 
       {/* Same popup, same API contract as the Enquire CARD in PriceCarousel
           ("requestpt" + ProductId + "Price Trend Product"), so a lead raised

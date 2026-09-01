@@ -10,7 +10,7 @@ import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import HistoricalPriceTrend from "./HistoricalPriceTrend";
 import RelatedReports from "./RelatedReports";
 // import PriceTrenForm from "./PriceTrendForm";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 // import ScheduleaDemo from "../../common/schedule-demo/ScheduleADemo";
 import AuthorsSection from "../../common/AuthorsSection";
 import PriceTrendScheduleDemo from "./PriceTrendScheduleDemo";
@@ -308,14 +308,15 @@ const HistoricalNav = () => {
               />
             </div>
 
-            <Link
+            <Btn
               // href="/procurement-resource-product-coverage"
               href="/methodology/price-trends"
+              pressScale={0.97}
               className=" mt-8 md:mt-10 bg-purple-1 text-white relative px-6 py-4  rounded-3xl flex items-center gap-2 hover:bg-purple-2 xl:text-[20px] text-base transition-colors"
             >
               {viewDetailMethodologyText || "View Detail Methodology"}
               <ArrowUpRight size={25} />
-            </Link>
+            </Btn>
           </div>
         </div>
 

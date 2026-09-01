@@ -61,6 +61,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import Btn from "./Btn";
 import { fetchPostPriceTrendsLatestNews } from "@/lib/price-trends/api";
 
 // Item shape mirrors the API envelope's `data[]` entry (same as the
@@ -463,10 +464,11 @@ const LatestDevelopmentsModal = ({
               type="button" so an enclosing form can never accidentally
               submit it. aria-label since the bare × glyph isn't
               announced by screen readers. */}
-          <button
+          <Btn
             type="button"
             aria-label="Close"
             onClick={onClose}
+            pressScale={0.9}
             className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-[20px] bg-[#F2F5F7] text-black-1 hover:bg-[#E5EBF0] transition-colors"
           >
             <svg
@@ -483,7 +485,7 @@ const LatestDevelopmentsModal = ({
                 strokeLinecap="round"
               />
             </svg>
-          </button>
+          </Btn>
         </div>
 
         {/* Scroll body. `ref` is the IO root. `overscroll-contain`
@@ -602,13 +604,14 @@ const LatestDevelopmentsModal = ({
               never has to scroll back to the top. */}
           {errored ? (
             <div className="py-6 flex items-center justify-center">
-              <button
+              <Btn
                 type="button"
                 onClick={() => loadPage(page + 1 || 1)}
+                pressScale={0.97}
                 className="font-body text-sm text-purple-1 underline"
               >
                 Couldn&apos;t load more — tap to retry
-              </button>
+              </Btn>
             </div>
           ) : null}
         </div>

@@ -5,7 +5,7 @@ import { fetchQuickFormAPI } from "@/lib/forms/api";
 import { FormProviderV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import FormV2 from "@/components/ui/common/forms/v2/FormV2";
 import { usePriceTrendSubscribe } from "./SubscribeContainer";
-import Link from "next/link";
+import Btn from "../../../common/Btn";
 import Image from "next/image";
 import { containsString } from "@/utils/helpers";
 import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
@@ -281,10 +281,10 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
             {/* ORIGINAL (hardcoded EN, pre-2026-08-19): Read More
                 The leading {" "} is preserved so the space between the
                 description and the link is unchanged. */}
-            <Link href={redirectUrl} className="text-blue-1">
+            <Btn href={redirectUrl} pressScale={0.98} className="text-blue-1">
               {" "}
               {staticWords?.read_more || "Read More"}
-            </Link>
+            </Btn>
           </p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 items-stretch">

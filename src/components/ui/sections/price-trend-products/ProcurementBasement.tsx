@@ -6,7 +6,7 @@ import Button from "../../common/Button";
 import Counter from "../../common/Counter";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 // CHANGED: DashboardInclusion usage is commented out below, so its import is disabled
 // to satisfy no-unused-vars (kept for future re-enable)
 // import DashboardInclusion from "./DashboardInclusion";
@@ -83,18 +83,20 @@ const ProcurementBasement = () => {
               </p>
 
               <div className="flex items-center flex-wrap md:flex-none gap-4">
-                <Link
+                <Btn
                   href={"https://www.procurementresource.com/account/login"}
+                  pressScale={0.97}
                   className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium hover:bg-purple-1 hover:text-white transition ease-in-out"
                 >
                   {loginText || "Login"}
-                </Link>
-                <Link
+                </Btn>
+                <Btn
                   href={subscribeHref}
+                  pressScale={0.97}
                   className="text-center flex-1 border border-purple-1 text-purple-1 px-6 py-4 rounded-full font-medium hover:bg-purple-1 hover:text-white transition ease-in-out"
                 >
                   {subscribeText || "Subscribe"}
-                </Link>
+                </Btn>
               </div>
 
               {/* <p className="text-base text-black-2 mt-4">

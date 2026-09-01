@@ -37,6 +37,7 @@
 
 import React, { useState } from "react";
 import dynamic from "next/dynamic";
+import Btn from "./Btn";
 
 // Lazy / deferred modal — identical defer strategy to the original card:
 // chunk is not fetched until React renders <LatestDevelopmentsModal/>, which
@@ -245,7 +246,7 @@ const LatestDevelopmentsView = ({
                   // Click-to-open-single-item wrapper. Full-row tap target,
                   // no visual change vs the plain <p> branch; underline only
                   // the purple heading on hover via the `group` marker.
-                  <button
+                  <Btn
                     type="button"
                     onClick={() => {
                       // Order matters: set the filter id BEFORE opening so
@@ -254,6 +255,7 @@ const LatestDevelopmentsView = ({
                       setSelectedNewsId(realApiId);
                       setIsModalOpen(true);
                     }}
+                    pressScale={0.99}
                     className="block w-full text-left cursor-pointer group"
                     aria-haspopup="dialog"
                     aria-expanded={isModalOpen}
@@ -285,7 +287,7 @@ const LatestDevelopmentsView = ({
                         {heading}
                       </span>
                     </p>
-                  </button>
+                  </Btn>
                 ) : (
                   <p>
                     {dateLabel ? (
@@ -340,7 +342,7 @@ const LatestDevelopmentsView = ({
         {/* "Read More" CTA — opens the dynamic modal (chunk only fetched on
             first click). text-link in purple-1 with an arrow glyph. */}
         <div className="pt-3 mt-1 flex justify-center">
-          <button
+          <Btn
             type="button"
             onClick={() => {
               // Clear any prior single-item selection so Read More always
@@ -348,6 +350,7 @@ const LatestDevelopmentsView = ({
               setSelectedNewsId(null);
               setIsModalOpen(true);
             }}
+            pressScale={0.97}
             className="inline-flex items-center gap-1 font-body text-sm font-semibold text-purple-1 hover:underline"
             aria-haspopup="dialog"
             aria-expanded={isModalOpen}
@@ -369,7 +372,7 @@ const LatestDevelopmentsView = ({
                 strokeLinejoin="round"
               />
             </svg>
-          </button>
+          </Btn>
         </div>
       </div>
 
