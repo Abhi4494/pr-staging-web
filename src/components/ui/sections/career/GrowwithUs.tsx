@@ -1,8 +1,8 @@
 "use client";
 import React from 'react'
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
+import Btn from "../../common/Btn";
 
 const TABS = [
     {
@@ -56,8 +56,9 @@ const GrowwithUs = () => {
                 {/* Nav */}
                 <nav className="flex flex-col md:flex-row gap-2 justify-center mx-auto md:gap-10 bg-indigo-50 px-4 rounded-lg">
                     {TABS.map((tab, idx) => (
-                        <button
+                        <Btn
                             key={tab.label}
+                            pressScale={0.98}
                             className={`md:py-5 py-2 transition-colors duration-200
               ${activeIndex === idx
                                     ? "text-purple-2 border-b-2 xl:text-lg  border-purple-1 font-normal"
@@ -68,7 +69,7 @@ const GrowwithUs = () => {
                             onClick={() => setActiveIndex(idx)}
                         >
                             {tab.label}
-                        </button>
+                        </Btn>
                     ))}
                 </nav>
 
@@ -85,15 +86,16 @@ const GrowwithUs = () => {
                         <h2 className="text-2xl md:text-3xl font-medium text-black-1 mb-6">{TABS[activeIndex].title}</h2>
                         <p className="mb-6 text-black-1 text-base text-justify leading-relaxed">{TABS[activeIndex].content}</p>
 
-                        <Link
+                        <Btn
                             href={TABS[activeIndex].link}
+                            pressScale={0.97}
                             className="link-custom"
                         >
                             View Jobs
                             <span className="link-custom-span">
                                 <ChevronRight size={20} />
                             </span>
-                        </Link>
+                        </Btn>
                     </div>
                 </div>
             </div>

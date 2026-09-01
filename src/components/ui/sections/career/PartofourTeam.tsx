@@ -1,6 +1,6 @@
 import React from "react";
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import Btn from "../../common/Btn";
 
 const PartofourTeam = () => {
   return (
@@ -21,12 +21,12 @@ const PartofourTeam = () => {
         </h3>
       </div>
 
-      <Link href="/explore-opportunities" className="link-custom new-text">
+      <Btn href="/explore-opportunities" pressScale={0.97} className="link-custom new-text">
         Apply Now
         <span className="link-custom-span">
           <ChevronRight size={20} />
         </span>
-      </Link>
+      </Btn>
     </section>
   );
 };
