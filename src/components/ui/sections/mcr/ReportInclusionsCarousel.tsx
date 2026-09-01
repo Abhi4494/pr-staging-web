@@ -13,6 +13,7 @@ import Section from "../../containers/Section";
 import { H2, H3 } from "../../containers/Header";
 import Icon from "@/components/svgs";
 import type { Swiper as SwiperType } from "swiper";
+import Btn from "../../common/Btn";
 
 // data.ts
 const reportInclusions = [
@@ -385,28 +386,30 @@ export default function ReportInclusionsCarousel() {
 
         {/* Carousel Navigation */}
         <div className="w-full flex justify-center items-center gap-3 py-4 mt-4">
-          <button
+          <Btn
             onClick={handlePrev}
             disabled={activeIndex === 0}
+            pressScale={0.9}
             className={` mcr-custom-swiper-prev rounded-[40px] bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 disabled:bg-gray-400 disabled:opacity-55 disabled:pointer-events-none`}
           >
             <ArrowLeft
               className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
               strokeWidth={1.5}
             />
-          </button>
+          </Btn>
           {/* <span className="text-gray-5">Our Digital Offerings</span> */}
           <div className="mcr-custom-pagination w-fit! flex justify-center items-center gap-2 mob-sm:hidden"></div>
-          <button
+          <Btn
             onClick={handleNext}
             disabled={activeIndex === totalSlides - 1}
+            pressScale={0.9}
             className={`mcr-custom-swiper-next rounded-[40px] bg-white border border-purple-1 hover:bg-purple-1 text-purple-1 hover:text-white p-2 disabled:bg-gray-400 disabled:opacity-55 disabled:pointer-events-none`}
           >
             <ArrowRight
               className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
               strokeWidth={1.5}
             />
-          </button>
+          </Btn>
         </div>
       </Swiper>
     </Section>

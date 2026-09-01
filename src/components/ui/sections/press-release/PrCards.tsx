@@ -5,7 +5,7 @@ import { usePressReleasesProps } from "./PressReleaseContainer";
 import CustomLoader from "../../common/loader/LoaderV5";
 import ImageComp from "../../common/defaults/ImageComp";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 const PrCards = () => {
   const { data, isLoading, pressReleaseListRef: ref } = usePressReleasesProps();
@@ -75,12 +75,13 @@ const PrCards = () => {
                 <p className="text-black-2 text-base leading-relaxed my-2 flex-grow">
                   {card.content}
                 </p>
-                <Link
+                <Btn
                   href={`pressreleases/${card.link}`}
+                  pressScale={0.97}
                   className="mt-2 px-3 py-2 rounded-lg bg-purple-1 hover:bg-purple-2 text-white text-sm font-normal transition w-fit"
                 >
                   Read More
-                </Link>
+                </Btn>
               </div>
             </div>
           ))}

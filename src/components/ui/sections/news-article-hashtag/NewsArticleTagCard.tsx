@@ -1,8 +1,8 @@
 import Icon from "@/components/svgs";
-import Link from "next/link";
 import { NewsArticle } from "@/interfaces";
 import ImageComp from "../../common/defaults/ImageComp";
 import { handleShareV2 } from "@/utils/helpers";
+import Btn from "../../common/Btn";
 
 function NewsArticleTagCard(props: NewsArticle) {
   const {
@@ -24,8 +24,9 @@ function NewsArticleTagCard(props: NewsArticle) {
 
   return (
     <>
-      <Link
+      <Btn
         href={`/news-and-articles/${Url}`}
+        pressScale={0.98}
         className={`blog-${ArticleID} p-3 bg-gray-1 border border-gray-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-start rounded`}
       >
         <div className="lg:col-span-2 md:col-span-4">
@@ -48,21 +49,22 @@ function NewsArticleTagCard(props: NewsArticle) {
               <Icon name="clock1" />
               {formattedDate}
             </div>
-            <button
+            <Btn
               onClick={() =>
                 handleShareV2({
                   url: `/news-and-articles/${Url}`,
                   title: Title,
                 })
               }
+              pressScale={0.97}
               className="flex gap-1 items-center"
             >
               <Icon name="share" />
               {"Share"}
-            </button>
+            </Btn>
           </div>
         </div>
-      </Link>
+      </Btn>
     </>
   );
 }

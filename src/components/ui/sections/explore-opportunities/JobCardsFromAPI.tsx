@@ -1,9 +1,9 @@
 import React from "react";
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import Icon from "@/components/svgs";
 import NoSearchResults from "../../common/defaults/NoSearchResults";
 import { API_Job_Listing } from "@/interfaces";
+import Btn from "../../common/Btn";
 
 type Props = {
   jobs: API_Job_Listing[];
@@ -64,19 +64,20 @@ const JobCardsFromAPI = (props: Props) => {
                   </div>
 
                   {/* Right: Apply */}
-                  <Link
+                  <Btn
                     // href={"#"}
                     href={{
                       pathname: "/career-form",
                       query: { careerId: CareerID },
                     }}
+                    pressScale={0.97}
                     className="link-custom text-base inline-flex items-center gap-3"
                   >
                     <span>Apply Now</span>
                     <span className="link-custom-span">
                       <ChevronRight size={21} />
                     </span>
-                  </Link>
+                  </Btn>
                 </div>
               </div>
             </article>

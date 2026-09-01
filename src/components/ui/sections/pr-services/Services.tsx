@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 const cards = [
   {
@@ -89,12 +89,13 @@ const Services = () => {
                         {card.description}
                       </p>
                     </div>
-                    <Link
+                    <Btn
                       href={`/${card.url}`}
+                      pressScale={0.97}
                       className="bg-purple-1 text-white rounded-xl px-4 sm:px-6 py-2 sm:py-2.5 text-sm sm:text-base font-normal mt-auto w-fit shadow-none hover:bg-purple-2 transition"
                     >
                       {card.button}
-                    </Link>
+                    </Btn>
                   </div>
                 </>
               ) : (
@@ -109,12 +110,13 @@ const Services = () => {
                         {card.description}
                       </p>
                     </div>
-                    <Link
+                    <Btn
                       href={`/${card.url}`}
+                      pressScale={0.97}
                       className="bg-purple-1 text-white rounded-xl px-4 sm:px-6 py-2 sm:py-2.5 text-sm sm:text-base font-normal mt-auto w-fit shadow-none hover:bg-purple-2 transition"
                     >
                       {card.button}
-                    </Link>
+                    </Btn>
                   </div>
                   {/* Image Right */}
                   <div className="md:col-span-2 flex justify-center order-2">

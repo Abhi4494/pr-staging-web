@@ -2,8 +2,8 @@
 import React from "react";
 import { Mail, Phone, MapPin, Globe } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import ContactForm from "./ContactForm";
+import Btn from "../../common/Btn";
 
 const offices = [
   {
@@ -82,25 +82,28 @@ const GetinTouch = () => {
                 <span className="inline-flex items-center justify-center bg-gray-1 rounded-md h-8 w-8">
                   <Globe size={18} className="text-purple-1" />
                 </span>
-                <Link
+                <Btn
                   className="hover:underline"
                   href="https://www.procurementresource.com"
+                  external
                   target="_blank"
                   rel="noopener noreferrer"
+                  pressScale={0.98}
                 >
                   www.procurementresource.com
-                </Link>
+                </Btn>
               </div>
               <div className="flex items-center gap-3 text-black text-base break-all">
                 <span className="inline-flex items-center justify-center bg-gray-1 rounded-md h-8 w-8">
                   <Mail size={18} className="text-purple-1" />
                 </span>
-                <Link
+                <Btn
                   className="hover:underline"
                   href="mailto:sales@procurementresource.com"
+                  pressScale={0.98}
                 >
                   sales@procurementresource.com
-                </Link>
+                </Btn>
               </div>
             </div>
           </div>

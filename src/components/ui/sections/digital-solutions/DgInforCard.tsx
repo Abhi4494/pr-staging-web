@@ -1,7 +1,7 @@
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
+import Btn from "../../common/Btn";
 
 interface InfoCardProps {
   title: string;
@@ -30,15 +30,16 @@ function InfoCard({
         >
           {/* {description} */}
         </p>
-        {linkHref !=="#" && <Link
+        {linkHref !=="#" && <Btn
           href={linkHref}
+          pressScale={0.97}
           className="flex items-center gap-2 text-purple-2 text-lg font-medium group w-max mt-2 border-b border-bg-purple-2 py-1"
         >
           {linkLabel}
           <span className="inline-flex bg-purple-2 rounded-xs text-white transition-transform duration-300 group-hover:translate-x-2">
             <ChevronRight size={19} />
           </span>
-        </Link>}
+        </Btn>}
       </div>
       <div className="flex-1 flex justify-center xl:justify-end items-center w-full">
         <Image

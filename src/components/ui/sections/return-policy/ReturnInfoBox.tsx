@@ -1,5 +1,5 @@
 import React from 'react'
-import Link from 'next/link'
+import Btn from '../../common/Btn'
 
 const infoSections = [
     {
@@ -52,12 +52,13 @@ const ReturnInfoBox = () => {
                         <span className="font-medium text-lg text-black">
                             In case of any queries contact
                         </span>
-                        <Link
+                        <Btn
                             href="mailto:sales@procurementresource.com"
+                            pressScale={0.98}
                             className="text-purple-1 text-base hover:underline font-medium break-all"
                         >
                             sales@procurementresource.com
-                        </Link>
+                        </Btn>
                     </div>
                 </div>
             </div>

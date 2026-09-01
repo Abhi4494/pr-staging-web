@@ -214,6 +214,10 @@ export function BannerSampleTrigger({
       aria-label={ariaLabel}
       // Announce that this control opens a dialog rather than moving the user.
       aria-haspopup="dialog"
+      // Tells NavigationProgressBar this click never navigates (see the
+      // BUGFIX note in NavigationProgressBar.tsx) — otherwise the global
+      // route-transition bar fires for a click that only opens this popup.
+      data-skip-progress-bar
       onClick={(event) => {
         // Let the browser do its normal thing for "open in a new tab/window"
         // gestures — ctrl/cmd/shift/alt-click and middle-click (button 1 fires

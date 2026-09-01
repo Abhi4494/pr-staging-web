@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import ImageComp from "../../common/defaults/ImageComp";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 import { API_MCR_Reports_List_TYPE, REF } from "@/types";
 import React from "react";
 import CustomLoader from "../../common/loader/LoaderV5";
@@ -19,8 +19,9 @@ function Card({ report }: { report: API_MCR_Reports_List_TYPE }) {
   };
 
   return (
-    <Link
+    <Btn
       href={`/reports/${report.Url}`}
+      pressScale={0.98}
       style={style}
       className="group bg-white rounded-lg p-4 border border-gray-4 hover:bg-gray-1  hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col"
     >
@@ -79,7 +80,7 @@ function Card({ report }: { report: API_MCR_Reports_List_TYPE }) {
           <ArrowRight className="ml-1 w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" />
         </span>
       </div>
-    </Link>
+    </Btn>
   );
 }
 

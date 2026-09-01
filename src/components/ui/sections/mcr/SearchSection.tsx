@@ -12,7 +12,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { fetchMCRReportsList } from "@/lib/mcr/api";
 import SearchResults from "../../common/defaults/searchResults";
 import { API_MCR_Reports_List_TYPE } from "@/types";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 import CustomLoader from "../../common/loader/LoaderV5";
 
 function SearchSection() {
@@ -82,13 +82,15 @@ function SearchSection() {
                   className="grid md:grid-cols-2 gap-6 max-h-60 overflow-auto relative z-9"
                   renderItem={(item, index) => {
                     return (
-                      <Link
+                      <Btn
                         key={index}
                         href={`/reports/${item.Url}`}
+                        pressScale={0.98}
+                        dim
                         className="text-purple-1"
                       >
                         {item.ShortTitle}
-                      </Link>
+                      </Btn>
                     );
                   }}
                 />
