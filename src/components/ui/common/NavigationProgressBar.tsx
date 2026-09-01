@@ -18,10 +18,36 @@ import { usePathname, useSearchParams } from "next/navigation";
  * requires. Height bumped 3px → 4px ("make it a little wide") since it's
  * the only global feedback again.
  *
- * Mechanism unchanged: a capturing document click listener starts the
- * trickle on a same-origin, in-app, URL-changing left-click (never calls
- * preventDefault, so it can't interfere with Next's own Link handling);
- * finishes when the observed pathname/search-params pair actually changes.
+ * Mechanism: a CAPTURE-phase document click listener starts the trickle on
+ * a same-origin, in-app, URL-changing left-click (never calls
+ * preventDefault itself, so it can't interfere with Next's own Link
+ * handling); finishes when the observed pathname/search-params pair
+ * actually changes.
+ *
+ * 2026-09-02 — BUGFIX attempt #1 (WRONG, reverted): moving the listener to
+ * the bubble phase so `e.defaultPrevented` could see a popup-trigger's own
+ * `preventDefault()` (see below) breaks EVERY real navigation instead.
+ * Verified in `next/dist/client/link.js`: Link's attached `onClick` runs the
+ * caller's `onClick` first, and ONLY IF that didn't call `preventDefault()`
+ * does it go on to call `e.preventDefault()` itself before starting the
+ * client-side transition (`onClick(e)` then `if (e.defaultPrevented) return`
+ * then its own `e.preventDefault()`). So by the time a bubble-phase
+ * `document` listener runs, `defaultPrevented` is `true` for BOTH a real
+ * Link navigation and an intercepted popup click — the two cases are
+ * indistinguishable from the outside by that flag alone. Capture phase
+ * doesn't have this problem (nothing has run yet, so the flag is
+ * meaningless there either way) but at least doesn't false-negative real
+ * navigations.
+ *
+ * BUGFIX (actual): kept the listener on the CAPTURE phase and added an
+ * explicit opt-out instead — an anchor (or an ancestor of the click target)
+ * carrying `data-skip-progress-bar` is treated as "this control never
+ * navigates" and skipped outright, independent of `defaultPrevented`. Popup
+ * triggers that render a real `<Link href>` but intercept the click to open
+ * a modal (e.g. `BannerSampleTrigger` in `BannerSamplePopup.tsx` —
+ * request-sample CTAs on the MCR/PCR/price-trend RD banners) set this
+ * attribute on the `Btn` they render so the bar never lights up for a click
+ * that was only ever going to open a dialog.
  */
 function isInternalNavigationClick(e: MouseEvent): boolean {
   if (e.defaultPrevented) return false;
@@ -33,6 +59,11 @@ function isInternalNavigationClick(e: MouseEvent): boolean {
   if (!anchor) return false;
   if (anchor.target && anchor.target !== "_self") return false;
   if (anchor.hasAttribute("download")) return false;
+  // Explicit opt-out for controls that render a real `<a href>` (for SEO /
+  // ctrl-click-to-new-tab) but intercept the plain click to do something
+  // OTHER than navigate — e.g. opening a popup. See BUGFIX note above for
+  // why `e.defaultPrevented` can't be used to detect this case.
+  if (anchor.closest("[data-skip-progress-bar]")) return false;
 
   let url: URL;
   try {

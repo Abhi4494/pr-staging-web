@@ -262,6 +262,9 @@ const BannerEnquireStrip = () => {
         tabIndex={isStripStuck ? 0 : -1}
         aria-haspopup="dialog"
         pressScale={0.98}
+        // Tells NavigationProgressBar this click never navigates (see the
+        // BUGFIX note in NavigationProgressBar.tsx).
+        data-skip-progress-bar
         style={stripHeadingStyle}
         className="stn-pad-x py-3 flex items-center justify-center gap-2 text-center"
         onClick={(event) => {
