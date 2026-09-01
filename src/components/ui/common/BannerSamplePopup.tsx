@@ -35,7 +35,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import React from "react";
-import Link from "next/link";
+import Btn from "./Btn";
 import PopupModalV2 from "./popups/v2/PopupModalV2";
 // 2026-08-25 — swapped from `downloadFreeSampleConfig` to the banner variant so
 // the popup keeps the request-sample PAGE's Freshworks identity (form id +
@@ -201,14 +201,14 @@ export function BannerSampleTrigger({
   // No provider → the ORIGINAL behaviour, byte-for-byte.
   if (!popup) {
     return (
-      <Link href={href} className={className} aria-label={ariaLabel}>
+      <Btn href={href} className={className} aria-label={ariaLabel}>
         {children}
-      </Link>
+      </Btn>
     );
   }
 
   return (
-    <Link
+    <Btn
       href={href}
       className={className}
       aria-label={ariaLabel}
@@ -232,7 +232,7 @@ export function BannerSampleTrigger({
       }}
     >
       {children}
-    </Link>
+    </Btn>
   );
 }
 

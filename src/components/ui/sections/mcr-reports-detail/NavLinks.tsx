@@ -3,6 +3,7 @@
 import React from "react";
 // import { ReportSummary } from "./MCRReportsContainerPage";
 import { usePathname, useRouter } from "next/navigation";
+import Btn from "@/components/ui/common/Btn";
 // OLD (commented per memory rule "never delete old code"): ReportDetails was
 // imported only to read `context.slug` for the hardcoded `/reports/${slug}`
 // URL reconstruction in handleButtonClick. That reconstruction dropped the
@@ -91,10 +92,11 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
               return (
                 link.isActive &&
                 !isReportSample && (
-                  <button
+                  <Btn
                     key={link.index}
                     ref={ref}
                     // href={`${true?"":link.href}`}
+                    pressScale={0.98}
                     className={`max-md:py-1 lg:flex-1 flex justify-center gradient-border ${
                       isActiveTab
                         ? "gradient-border-active text-purple-2"
@@ -118,7 +120,7 @@ function NavLinks({ seclinks }: { seclinks: SectionLink[] }) {
                       )}
                     */}
                     <span className="md:py-4 py-2 ">{link.label}</span>
-                  </button>
+                  </Btn>
                 )
               );
             })}

@@ -8,6 +8,7 @@ import React, { useState } from "react";
 // byte-identical to before. Localized MCR tree passes the API map so each
 // heading / step title / step description swaps to its translation.
 import type { StaticWords } from "@/lib/mcr/lang";
+import Btn from "@/components/ui/common/Btn";
 
 interface Step {
   title: string;
@@ -114,10 +115,11 @@ function OrderReport({ ref, staticWords }: Props) {
           <div className="space-y-4">
             {steps.map((step, idx) => (
               <div key={idx} className="border border-gray-200 rounded-md">
-                <button
+                <Btn
                   className={`flex flex-col w-full text-left transition-colors duration-200 bg-white rounded-xl ${
                     openStep === idx ? "" : ""
                   }`}
+                  pressScale={0.99}
                   onClick={() => setOpenStep(openStep === idx ? null : idx)}
                 >
                   <div className="flex items-center p-4 py-2 order-rep-gradient lg:w-1/2">
@@ -144,7 +146,7 @@ function OrderReport({ ref, staticWords }: Props) {
                       )}
                     </div>
                   )}
-                </button>
+                </Btn>
               </div>
             ))}
           </div>

@@ -5,6 +5,7 @@ import { Plus, Minus } from "lucide-react";
 import { API_ProductFaqs } from "@/interfaces";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { REF } from "@/types";
+import Btn from "@/components/ui/common/Btn";
 
 /**
  * Reusable dynamic FAQ accordion. Originally built for
@@ -193,10 +194,11 @@ function ProductFaqs({
                     : "border-gray-4 bg-white"
                 }`}
               >
-                <button
+                <Btn
                   type="button"
                   onClick={() => toggle(index)}
                   aria-expanded={isOpen}
+                  pressScale={0.99}
                   className="flex w-full items-center justify-between gap-4 p-4 text-left md:p-5"
                 >
                   {/* Question — Inter 18/500, -0.36px, purple-3 */}
@@ -215,7 +217,7 @@ function ProductFaqs({
                       <Plus className="h-4 w-4" strokeWidth={2.5} />
                     )}
                   </span>
-                </button>
+                </Btn>
 
                 {/* Grid-rows 0fr→1fr collapse: animates without a hard-coded
                     max-height, so tall answers never get clipped and the

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ReactNode } from "react";
+import Btn from "./Btn";
 
 interface BreadCrumbsProps {
   children: ReactNode;
@@ -28,12 +28,13 @@ export function BreadCrumb({
     <>
       <li className={`flex items-center text-gray-2/70 ${classes} ${className}`}>
         {href && !isCurrent ? (
-          <Link
+          <Btn
             href={href}
+            pressScale={0.98}
             className={`${isCurrent ? "text-gray-2" : ""} `}
           >
             {name}
-          </Link>
+          </Btn>
         ) : (
           <span
             className={`${

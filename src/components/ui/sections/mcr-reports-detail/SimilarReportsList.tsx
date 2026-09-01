@@ -1,7 +1,7 @@
 import React from "react";
 import { ReportDetails } from "./MCRReportsContainerPage";
 import ImageComp from "../../common/defaults/ImageComp";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 function SimilarReportSList() {
   const context = React.useContext(ReportDetails);
@@ -28,9 +28,10 @@ function SimilarReportSList() {
         <div className="flex flex-wrap gap-2">
           {reportList?.map((report, index) => {
             return (
-              <Link
+              <Btn
                 href={`${report.Url}`}
                 key={index}
+                pressScale={0.98}
                 className="group flex flex-col lg:w-auto md:w-[49%] gap-4 p-3 bg-white border border-gray-2 rounded-lg"
               >
                 <div className="flex gap-2 bg-gray-1 border border-gray-4 rounded p-2">
@@ -67,7 +68,7 @@ function SimilarReportSList() {
                 <p className="text-purple-1 line-clamp-2 group-hover:underline">
                   {report.ShortTitle}
                 </p>
-              </Link>
+              </Btn>
             );
           })}
         </div>

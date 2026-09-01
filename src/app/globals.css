@@ -808,3 +808,29 @@ button {
        }
      }
 */
+
+/* ── Shared press effect (2026-09-01) ────────────────────────────────────────
+   Backing CSS for `Btn` (src/components/ui/common/Btn.tsx), the common
+   button/link wrapper being rolled out page-by-page (homepage done; RD pages
+   next, starting with MCR) to replace one-off `active:scale-[0.97]
+   transition-transform duration-100` classes copy-pasted at every call site.
+   Goal: change the mechanism or the default feel ONCE, here, instead of
+   hunting through ~180 files of ad-hoc Tailwind classes.
+
+   `Btn` always adds `.press-fx`; the per-instance intensity comes from the
+   `pressScale` prop (falls back to the CSS default below when omitted) via
+   the inline custom property `--press-scale`, so a handful of elements that
+   genuinely need a different feel (e.g. a large icon-only button vs. a
+   small text link) can still say so without duplicating the transition
+   timing/easing everywhere. `.press-fx-dim` adds the extra opacity dip used
+   by ghost dropdown rows (the old `active:scale-[0.98] active:opacity-75`
+   combo). */
+.press-fx {
+  transition: transform 100ms ease;
+}
+.press-fx:active {
+  transform: scale(var(--press-scale, 0.97));
+}
+.press-fx-dim:active {
+  opacity: 0.75;
+}

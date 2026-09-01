@@ -1,6 +1,7 @@
 import React from "react";
 import { createPortal } from "react-dom";
 import { AlertTriangle } from "lucide-react";
+import Btn from "../Btn";
 
 type Props = {
   isOpen: boolean;
@@ -104,18 +105,20 @@ function ConfirmationDialog({ isOpen, onConfirm, onCancel }: Props) {
           </p>
 
           <div className="flex gap-3 w-full">
-            <button
+            <Btn
               onClick={onCancel}
+              pressScale={0.97}
               className="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition font-medium"
             >
               Cancel
-            </button>
-            <button
+            </Btn>
+            <Btn
               onClick={onConfirm}
+              pressScale={0.97}
               className="flex-1 px-4 py-2.5 bg-purple-1 text-white rounded-lg hover:bg-purple-2 transition font-medium"
             >
               Discard
-            </button>
+            </Btn>
           </div>
         </div>
       </div>
