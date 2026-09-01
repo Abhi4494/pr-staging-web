@@ -40,6 +40,7 @@ import { fetchFormDataAPI } from "@/lib/forms/api"; */
 import { CONTACT_MODAL } from "./content";
 import { CloseIcon } from "./DpwIcons";
 import DpwPhoneInput from "./DpwPhoneInput";
+import Btn from "@/components/ui/common/Btn";
 
 // Shared input styling — matches the design's bordered, rounded fields.
 const inputCls =
@@ -209,13 +210,14 @@ function ModalFormInner({ onDone }: { onDone: () => void }) {
       })}
 
       {/* Send Message — full-width purple bar per the design. */}
-      <button
+      <Btn
         type="submit"
         disabled={loading}
+        pressScale={0.97}
         className="col-span-full w-full rounded-lg bg-[#7951BD] py-3 text-sm font-semibold text-white transition hover:bg-[#543585] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Sending..." : CONTACT_MODAL.submitLabel}
-      </button>
+      </Btn>
       <p className="col-span-full text-[11px] text-[#A8A3B3]"> <span className="text-red-500">*</span>{CONTACT_MODAL.requiredNote}</p>
     </form>
   );
@@ -296,14 +298,15 @@ export default function ContactModal({
         className="relative max-h-[90vh] w-full max-w-[420px] overflow-y-auto rounded-xl bg-white p-6 shadow-2xl"
       >
         {/* Close (×) — top-right, subtle grey. */}
-        <button
+        <Btn
           type="button"
           onClick={onClose}
           aria-label="Close"
+          pressScale={0.9}
           className="absolute right-4 top-4 rounded-full p-1 text-[#A8A3B3] transition hover:bg-[#F2F0F5] hover:text-[#1B1338]"
         >
           <CloseIcon className="h-4 w-4" />
-        </button>
+        </Btn>
 
         <h3 className="font-poppins text-xl font-bold text-[#1B1338]">
           {CONTACT_MODAL.title}

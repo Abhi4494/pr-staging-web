@@ -12,6 +12,7 @@
  */
 import { useEffect } from "react";
 import { CloseIcon } from "./DpwIcons";
+import Btn from "@/components/ui/common/Btn";
 
 export default function DpwThankYouPopup({
   open,
@@ -46,14 +47,15 @@ export default function DpwThankYouPopup({
         className="relative w-full max-w-[380px] rounded-xl bg-white p-8 text-center shadow-2xl"
       >
         {/* Close (×). */}
-        <button
+        <Btn
           type="button"
           onClick={onClose}
           aria-label="Close"
+          pressScale={0.9}
           className="absolute right-4 top-4 rounded-full p-1 text-[#A8A3B3] transition hover:bg-[#F2F0F5] hover:text-[#1B1338]"
         >
           <CloseIcon className="h-4 w-4" />
-        </button>
+        </Btn>
 
         {/* Green check badge. */}
         <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E9F8F0]">
@@ -78,13 +80,14 @@ export default function DpwThankYouPopup({
           We&apos;ve received your message and will get back to you shortly.
         </p>
 
-        <button
+        <Btn
           type="button"
           onClick={onClose}
+          pressScale={0.97}
           className="mt-6 w-full rounded-lg bg-[#7951BD] py-3 text-sm font-semibold text-white transition hover:bg-[#543585]"
         >
           Close
-        </button>
+        </Btn>
       </div>
     </div>
   );

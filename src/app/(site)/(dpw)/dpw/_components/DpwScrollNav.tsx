@@ -32,6 +32,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import Btn from "@/components/ui/common/Btn";
 
 /**
  * Y-offset (px from the viewport top) of the imaginary line that decides
@@ -208,8 +209,8 @@ export function DpwScrollLink({
 }) {
   const { scrollTo } = useDpwScroll();
   return (
-    <button type="button" onClick={() => scrollTo(target)} className={className}>
+    <Btn type="button" onClick={() => scrollTo(target)} pressScale={0.97} className={className}>
       {children}
-    </button>
+    </Btn>
   );
 }
