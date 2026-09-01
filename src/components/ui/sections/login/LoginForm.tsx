@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { Mail, Phone, Eye, EyeOff } from "lucide-react";
+import Btn from "../../common/Btn";
 
 const LoginForm: React.FC = () => {
   const [showPass, setShowPass] = useState(false);
@@ -88,11 +88,12 @@ const LoginForm: React.FC = () => {
                 required
                 autoComplete="new-password"
               />
-              <button
+              <Btn
                 type="button"
                 tabIndex={-1}
                 onClick={() => setShowPass((v) => !v)}
                 aria-label={showPass ? "Hide password" : "Show password"}
+                pressScale={0.9}
                 className="absolute right-3 top-12 text-gray-400"
               >
                 {showPass ? (
@@ -100,23 +101,25 @@ const LoginForm: React.FC = () => {
                 ) : (
                   <EyeOff size={22} className="h-5 w-5" />
                 )}
-              </button>
+              </Btn>
             </div>
-            <button
+            <Btn
               type="submit"
+              pressScale={0.97}
               className="w-full bg-purple-1 text-white rounded-xl py-3 md:text-xl text-lg font-medium mt-2 hover:bg-purple-2 transition"
             >
               Login
-            </button>
+            </Btn>
           </form>
           <p className="mt-4 text-left text-black-2 md:text-lg text-base">
             Don&apos;t have an account?{" "}
-            <Link
+            <Btn
               href="/register"
+              pressScale={0.98}
               className="text-blue-1 font-medium md:text-lg text-base"
             >
               Register
-            </Link>
+            </Btn>
           </p>
         </div>
       </div>

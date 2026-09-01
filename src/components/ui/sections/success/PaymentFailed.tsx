@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Btn from "../../common/Btn";
 
 const PaymentFailed = () => {
   return (
@@ -44,12 +45,13 @@ const PaymentFailed = () => {
           <p className="md:text-lg text-base text-black-2 mt-4">
             Please check your payment method and try again.
           </p>
-          <button
+          <Btn
             onClick={() => (window.location.href = "/")}
+            pressScale={0.97}
             className="mt-8 px-6 py-3 text-white bg-purple-1 rounded-lg hover:bg-purple-2 transition duration-300"
           >
             Try Again
-          </button>
+          </Btn>
         </div>
       </div>
     </section>
