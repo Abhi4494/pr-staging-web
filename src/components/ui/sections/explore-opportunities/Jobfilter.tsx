@@ -14,6 +14,7 @@ import {
 } from "@/hooks/career/useExploreOpportunities";
 import JobCardsFromAPI from "./JobCardsFromAPI";
 import CustomLoader from "../../common/loader/LoaderV5";
+import Btn from "../../common/Btn";
 
 type Props = {
   jobs?: Job[];
@@ -114,16 +115,17 @@ const Jobfilter = (props: Props) => {
           <hr className="mb-4 border-gray-2" />
           <div className="w-full flex flex-wrap md:flex-nowrap gap-y-2 gap-x-2 md:gap-x-7 justify-between">
             {filters.map((filter) => (
-              <button
+              <Btn
               key={filter.label}
               type="button"
                 onClick={() => openModal(filter.label)}
+                pressScale={0.98}
                 className="w-full md:w-auto flex items-center justify-start md:justify-center px-4 py-3 text-lg text-black font-medium bg-transparent hover:bg-gray-2 rounded transition border-none shadow-none"
                 >
                 {filter.icon}
                 {filter.label}
                 <ChevronDown size={20} className="ml-2 text-black-2" />
-              </button>
+              </Btn>
             ))}
           </div>
         </div>

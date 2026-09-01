@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 const DataPrP = () => {
   return (
@@ -19,11 +19,11 @@ const DataPrP = () => {
               Procurement Resource respects your privacy and takes all necessary
               steps to protect the personal information you share while using
               our website&nbsp;
-              <Link href="https://www.procurementresource.com">
+              <Btn href="https://www.procurementresource.com" external pressScale={0.98}>
                 <span className="text-purple-1 hover:underline cursor-pointer">
                   (procurementresource.com)
                 </span>
-              </Link>
+              </Btn>
               &nbsp; or availing of our services. This Privacy Policy explains
               how we collect, use, and safeguard your information.
             </p>

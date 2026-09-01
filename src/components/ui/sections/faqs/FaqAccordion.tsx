@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import { HelpCircle, ChevronRight, ChevronDown } from "lucide-react";
-import Link from "next/link";
 import { API_FAQs } from "@/interfaces";
+import Btn from "../../common/Btn";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 
 interface Props {
@@ -59,8 +59,9 @@ const FaqAccordion = (props: Props) => {
                 className="bg-white rounded-lg border border-gray-4 overflow-hidden transition-all duration-300 [&~a]:text-blue-1"
               >
                 {/* Accordion Header */}
-                <button
+                <Btn
                   onClick={() => toggleAccordion(index)}
+                  pressScale={0.99}
                   className="w-full flex items-center gap-3 md:gap-4 p-4 md:p-5 text-left  transition-colors duration-200"
                 >
                   {/* Icon */}
@@ -93,7 +94,7 @@ const FaqAccordion = (props: Props) => {
                       />
                     </div>
                   </div>
-                </button>
+                </Btn>
 
                 {/* Accordion Content with Smooth Animation */}
                 <div
@@ -130,11 +131,13 @@ const FaqAccordion = (props: Props) => {
           friendly team.
         </p>
         {/* CTA Button */}
-        <Link href="/contact-us">
-          <button className="bg-purple-1 text-white text-base md:text-lg font-medium px-8 py-3 rounded-xl shadow-sm hover:bg-purple-2 transition-all duration-200">
-            Contact Us
-          </button>
-        </Link>
+        <Btn
+          href="/contact-us"
+          pressScale={0.97}
+          className="bg-purple-1 text-white text-base md:text-lg font-medium px-8 py-3 rounded-xl shadow-sm hover:bg-purple-2 transition-all duration-200"
+        >
+          Contact Us
+        </Btn>
       </div>
     </section>
   );
