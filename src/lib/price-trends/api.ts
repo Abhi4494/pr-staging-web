@@ -25,7 +25,8 @@ export async function fetchPostPriceTrendsProductDetail(
 
     return response.data;
   } catch (err) {
-    return err;
+    console.error("fetchPostPriceTrendsProductDetail failed:", err);
+    return null;
   }
 }
 
@@ -144,7 +145,8 @@ async function postLatestNewsList(
     });
     return response.data;
   } catch (err) {
-    return err;
+    console.error("postLatestNewsList failed:", err);
+    return null;
   }
 }
 

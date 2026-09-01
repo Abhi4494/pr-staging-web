@@ -12,7 +12,8 @@ export async function fetchProducts(params: Record<string, string | number>) {
     });
     return response.data;
   } catch (err) {
-    return err;
+    console.error("Error fetching Products: ", err);
+    return null;
   }
 }
 
@@ -21,7 +22,8 @@ export async function fetchIndustries() {
     const response = await prLocalClientApi.get(`master/industries`);
     return response.data;
   } catch (err) {
-    return err;
+    console.error("Error fetching Industries: ", err);
+    return null;
   }
 }
 
@@ -277,7 +279,8 @@ export async function fetchPostProductReportSummary(
       },
     };
   } catch (err) {
-    return err;
+    console.error("fetchPostProductReportSummary failed:", err);
+    return null;
   }
 }
 
@@ -305,7 +308,8 @@ export async function fetchPostReportList(
 
     return { data, totalPages };
   } catch (err) {
-    return err;
+    console.error("fetchPostReportList failed:", err);
+    return null;
   }
 }
 

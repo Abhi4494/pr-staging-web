@@ -17,7 +17,7 @@ export async function fetchWebSearch(
       return response.data;
     }
   } catch (err) {
-    console.log(err);
-    return new Error("No Data Found!!!");
+    console.error("Error fetching Websearch: ", err);
+    return null;
   }
 }

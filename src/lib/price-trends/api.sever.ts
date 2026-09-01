@@ -21,7 +21,8 @@ export const fetchPostServerPriceTrendsProductDetail = cache(
       );
       return response.data;
     } catch (err) {
-      return err;
+      console.error("fetchPostServerPriceTrendsProductDetail failed:", err);
+      return null;
     }
   }
 );
