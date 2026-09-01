@@ -35,7 +35,7 @@
  */
 
 import React from "react";
-import Link from "next/link";
+import Btn from "./Btn";
 import WrittenByStrip from "./WrittenByStrip";
 import type { Author } from "@/lib/author/api";
 
@@ -177,14 +177,15 @@ function joinAuthorNodes(authors: Author[]): React.ReactNode {
     const url = a.author_slug ? `/author/${a.author_slug}` : "";
     out.push(
       url ? (
-        <Link
+        <Btn
           key={a.id}
           href={url}
           prefetch={false}
+          pressScale={0.98}
           className="hover:underline focus-visible:underline"
         >
           {a.author_name}
-        </Link>
+        </Btn>
       ) : (
         <React.Fragment key={a.id}>{a.author_name}</React.Fragment>
       )

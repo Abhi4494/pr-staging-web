@@ -20,7 +20,7 @@
 
 import React from "react";
 // import Image from "next/image";
-import Link from "next/link";
+import Btn from "./Btn";
 import { ArrowRight } from "lucide-react";
 import ImageComp from "./defaults/ImageComp";
 
@@ -212,21 +212,24 @@ const AuthorCard = ({
               <div className="flex items-center gap-3 tab-sm:justify-center">
                 {/* Button: rounded-[10px], bg #EAEEFE, subtle shadow */}
                 {!!profileUrl && (
-                  <Link
+                  <Btn
                     href={profileUrl}
+                    pressScale={0.97}
                     className="inline-flex items-center gap-1.5 px-4 py-2 text-[12px] font-semibold leading-[16px] text-[#7847DC] text-center rounded-[10px] bg-[#EAEEFE] shadow-[0_1px_3px_0_rgba(0,0,0,0.10),0_1px_2px_-1px_rgba(0,0,0,0.10)] no-underline whitespace-nowrap transition-all duration-200 hover:shadow-[0_2px_6px_0_rgba(0,0,0,0.15)] hover:brightness-[0.97]"
                   >
                     {readFullBioLabel || "Read Full Bio"} <ArrowRight size={14} aria-hidden="true" />
-                  </Link>
+                  </Btn>
                 )}
 
                 {/* LinkedIn icon: 32x32, white fill, #EAEEFE stroke, rx 3.5 */}
                 {linkedinUrl && (
-                  <a
+                  <Btn
                     href={linkedinUrl}
+                    external
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${name} on LinkedIn`}
+                    pressScale={0.9}
                     className="inline-flex items-center justify-center no-underline transition-opacity duration-200 hover:opacity-80"
                   >
                     <svg
@@ -257,7 +260,7 @@ const AuthorCard = ({
                         fill="#5E49EC"
                       />
                     </svg>
-                  </a>
+                  </Btn>
                 )}
               </div>
             </div>

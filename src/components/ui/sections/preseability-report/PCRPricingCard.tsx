@@ -4,7 +4,7 @@ import { Children } from "@/types";
 import PaymentCards from "../../common/PaymentCards";
 import { PCRPricingPlan } from "@/interfaces";
 import type { PCRStaticWords } from "@/lib/pcr/lang";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 type Props = {
   className?: string;
@@ -120,7 +120,7 @@ function PlanCard({
         </span>
       )}
       <div className="pricing-side-card-footer  rounded-b-lg">
-        <Link
+        <Btn
           href={{
             pathname: !!productId
               ? "/purchase/BuyProduct"
@@ -133,6 +133,7 @@ function PlanCard({
               LicenseId: lId,
             },
           }}
+          pressScale={0.97}
           className={`block text-center w-full text-white py-2 rounded transition ${
             reportId !== "" || productId !== ""
               ? ""
@@ -140,7 +141,7 @@ function PlanCard({
           }`}
         >
           {buyNowLabel || "Buy Now"}
-        </Link>
+        </Btn>
       </div>
     </div>
   );
@@ -226,12 +227,14 @@ function PCRPricingCard({
               ),
             )}
           </div>
-          <a
+          <Btn
             href="#pricing-details-section"
+            external
+            pressScale={0.97}
             className="block text-center text-blue-1 mt-1 cursor-pointer pb-2"
           >
             {viewFullComparisonLabel}
-          </a>
+          </Btn>
         </div>
 
         {displayPayementMethods && (

@@ -5,7 +5,7 @@ import type { PCRStaticWords } from "@/lib/pcr/lang";
 import { PCRPlanRule, PCRPricingPlan, PCRSubFeature } from "@/interfaces";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import Image from "next/image";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 import React, { useState } from "react";
 
 type Props = {
@@ -326,7 +326,7 @@ export default function PricingDetails({
                         ${card.price}
                       </p>
                     </div>
-                    <Link
+                    <Btn
                       href={{
                         pathname: !!productId
                           ? "/purchase/BuyProduct"
@@ -344,6 +344,7 @@ export default function PricingDetails({
                           LicenseId: card.lid,
                         },
                       }}
+                      pressScale={0.97}
                       className={`block text-center w-full ${
                         true ? "mt-4" : ""
                       } px-4 py-2 rounded-xl border hover:bg-purple-1 hover:text-white transition-colors bg-white text-purple-1 ${
@@ -357,7 +358,7 @@ export default function PricingDetails({
                       }`}
                     >
                       {staticWords?.buy_now || staticWords?.click_buy_now || "BUY NOW"}
-                    </Link>
+                    </Btn>
                   </div>
 
                   {dynamicFeatures && (

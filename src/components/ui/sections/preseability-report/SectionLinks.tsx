@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Btn from "../../common/Btn";
 
 type SectionLink = {
   index: number;
@@ -85,9 +86,10 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
           <div className="flex mob-xs:gap-2 tab-lg:justify-between md:gap-2 overflow-x-auto scrollbar-hide truncate" //mob-md:flex-col
           >
             {seclinks?.map((link) => (
-              <button
+              <Btn
                 key={link.index}
                 type="button"
+                pressScale={0.98}
                 className={`lg:flex-1 flex justify-center gradient-border whitespace-nowrap cursor-pointer ${
                   activeSec === link.secId
                     ? "gradient-border-active text-purple-2"
@@ -96,7 +98,7 @@ function SectionLinks({ seclinks }: { seclinks: SectionLink[] }) {
                 onClick={() => handleSectionClick(link.secId)}
               >
                 <span className="md:py-4 py-2 ">{link.label}</span>
-              </button>
+              </Btn>
             ))}
           </div>
         </div>

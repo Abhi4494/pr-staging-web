@@ -3,7 +3,7 @@ import type { Report } from "@/types";
 import { Phone } from "lucide-react";
 import Image from "next/image";
 import ReportFAQ from "../../common/ReportFAQ";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 // Author Module (2026-06-04 — PCR PRODUCT pass). The author card sits just
 // ABOVE the "Need more help" contact block (user spec). `showVerifiedBadge`
 // turns on the gold star badge — scoped to this PCR-product route (other
@@ -193,8 +193,9 @@ function Report({ productName, faqs, reportList, authors, staticWords }: props) 
                           </div>
                         </div>
                         <div className="flex md:items-center flex-col md:flex-row gap-2">
-                          <Link
+                          <Btn
                             href={`/cost-analysis/${report.url}/requestsample`}
+                            pressScale={0.97}
                             className="flex justify-center mob-sm:text-xs gap-2 py-3 sm:px-5 bg-white hover:bg-purple-1 rounded-xl text-purple-1 hover:text-white hover:border-white border border-purple-1"
                           >
                             {" "}
@@ -204,14 +205,15 @@ function Report({ productName, faqs, reportList, authors, staticWords }: props) 
                               {staticWords?.request_free_sample ||
                                 "Request Free Sample"}
                             </span>
-                          </Link>
-                          <Link
+                          </Btn>
+                          <Btn
                             href={`/cost-analysis/${report.url}`}
+                            pressScale={0.97}
                             className="text-center mob-sm:text-xs py-3 px-5 bg-purple-1 hover:bg-white rounded-xl text-white hover:text-purple-1 hover:border-purple-1 border border-transparent"
                           >
                             {/* Localized (2026-06-11); EN → English literal. */}
                             {staticWords?.view_more || "View More"}
-                          </Link>
+                          </Btn>
                         </div>
                       </div>
                     </div>

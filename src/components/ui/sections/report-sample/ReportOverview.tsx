@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import React, { ReactNode } from "react";
 import PCRPricingCard from "../preseability-report/PCRPricingCard";
+import Btn from "../../common/Btn";
 import { PCRPricingPlan } from "@/interfaces";
 // "Latest Developments" card (2026-06-01): ported from /resource-center/[slug]
 // per user ask. Now LIVE — the layout SSR-fetches the first page
@@ -112,16 +113,17 @@ function ReportOverview({
                   pathName === href;
                   // `/cost-analysis/${slug}${href ? `/${href}` : ""}`;
                 return (
-                  <button
+                  <Btn
                     key={label}
                     onClick={() => handleClick(id)}
+                    pressScale={0.98}
                     className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "bg-gradient-to-r to-[#4908D9] from-[#FF6A2E] rounded-tr-xl" : ""} ${
                       activeTab ? "bg-purple-1 font-medium" : ""
                     }`}
                     style={id === 1 ? navGradient : {}}
                   >
                     {label}
-                  </button>
+                  </Btn>
                 );
               })}
             </nav>
