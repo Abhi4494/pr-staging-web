@@ -13,6 +13,7 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import React, { useState } from "react";
 import { Testimonial } from "../../sections/homepage/TestimonialCarousel";
+import Btn from "../Btn";
 // 2026-05-07 — Earlier today this imported TestimonialCarouselSkeleton
 // (cross-folder common→sections) for use as the skeleton-until-init
 // fallback. Reverted same day: that skeleton has its own heading-area
@@ -83,26 +84,28 @@ const StaticTestimonial = ({
             </div>
 
             <div className="flex gap-2">
-              <button
+              <Btn
                 aria-label="Previous testimonial"
                 disabled={isBeginning}
+                pressScale={0.9}
                 className="swiper-button-prev-custom-complex bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
               >
                 <ArrowLeft
                   className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
                   strokeWidth={1.5}
                 />
-              </button>
-              <button
+              </Btn>
+              <Btn
                 aria-label="Next testimonial"
                 disabled={isEnd}
+                pressScale={0.9}
                 className="swiper-button-next-custom-complex bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
               >
                 <ArrowRight
                   className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
                   strokeWidth={1.5}
                 />
-              </button>
+              </Btn>
             </div>
           </div>
 

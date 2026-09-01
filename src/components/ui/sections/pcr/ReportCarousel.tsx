@@ -9,6 +9,7 @@ import "swiper/css/navigation";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import ImageComp from "../../common/defaults/ImageComp";
 import type { Swiper as SwiperType } from "swiper";
+import Btn from "../../common/Btn";
 
 const reportData = [
   {
@@ -147,23 +148,25 @@ const ReportCarousel = () => {
           </h2>
           {/* Arrows */}
           <div className="flex gap-3 justify-end">
-            <button
+            <Btn
               // ref={prevRef}
               disabled={isBeginning}
+              pressScale={0.9}
               className="pcr-swiper-prev bg-purple-1 hover:bg-white text-white hover:text-purple-1 w-10 h-10 rounded-md flex items-center justify-center shadow-md disabled:opacity-50 disabled:pointer-events-none"
               aria-label="Previous slide"
             >
               <ArrowLeft className="w-5 h-5" />
-            </button>
+            </Btn>
 
-            <button
+            <Btn
               // ref={nextRef}
               disabled={isEnd}
+              pressScale={0.9}
               className="pcr-swiper-next bg-purple-1 hover:bg-white text-white hover:text-purple-1 w-10 h-10 rounded-md flex items-center justify-center shadow-md disabled:opacity-50 disabled:pointer-events-none"
               aria-label="Next slide"
             >
               <ArrowRight className="w-5 h-5" />
-            </button>
+            </Btn>
           </div>
         </div>
         <div>

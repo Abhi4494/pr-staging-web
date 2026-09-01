@@ -7,7 +7,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { API_COMMODITY_HOME_PAGE } from "@/types";
 import LineGraph from "../../graphs/MyLine";
 import useAuth from "@/hooks/useAuth";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 type Props = {
   commodityData: API_COMMODITY_HOME_PAGE;
@@ -89,26 +89,28 @@ const MarketReview = (props: Props) => {
           Market Review
         </h2>
         <div className="flex gap-2">
-          <button
+          <Btn
             aria-label="Previous market review"
             // disabled={isBeginning}
+            pressScale={0.9}
             className="swiper-button-prev-custom-marketreview rounded-lg bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
           >
             <ArrowLeft
               className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
               strokeWidth={1.5}
             />
-          </button>
-          <button
+          </Btn>
+          <Btn
             aria-label="Next market review"
             // disabled={isEnd}
+            pressScale={0.9}
             className="swiper-button-next-custom-marketreview rounded-lg bg-purple-1 hover:bg-purple-700 text-white p-2 disabled-class"
           >
             <ArrowRight
               className="w-7 h-7 mob-lg:w-4 mob-lg:h-4"
               strokeWidth={1.5}
             />
-          </button>
+          </Btn>
         </div>
       </div>
 
@@ -138,12 +140,13 @@ const MarketReview = (props: Props) => {
         >
           {swiperArray.map((item, idx) => (
             <SwiperSlide key={idx} className="h-auto! md:max-h-[190px] md:max-w-[540px]">
-              <Link
+              <Btn
                 href={
                   isUserLoggedIn
                     ? `/price-trend-dashboard/${item.name.toLowerCase()}`
                     : `/resource-center/${item.url}`
                 }
+                pressScale={0.98}
                 className="group"
               >
                 <div className="bg-gray-1 border-1 border-gray-4 flex flex-col gap-5 items-start justify-between rounded-lg p-5 w-full h-full">
@@ -214,7 +217,7 @@ const MarketReview = (props: Props) => {
                     </svg>
                   </div>
                 </div>
-              </Link>{" "}
+              </Btn>{" "}
             </SwiperSlide>
           ))}
         </Swiper>
