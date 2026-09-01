@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import Btn from "../../common/Btn";
 
 interface Step {
   title: string;
@@ -64,7 +65,8 @@ const ComplexityFaq = () => {
         <div className="space-y-4">
           {steps.map((step, idx) => (
             <div key={idx} className="border border-gray-200 rounded-md">
-              <button
+              <Btn
+                pressScale={0.99}
                 className={`flex flex-col w-full text-left transition-colors duration-200 bg-white rounded-xl ${
                   openStep === idx ? "" : ""
                 }`}
@@ -95,7 +97,7 @@ const ComplexityFaq = () => {
                     )}
                   </div>
                 )}
-              </button>
+              </Btn>
             </div>
           ))}
         </div>

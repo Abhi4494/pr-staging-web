@@ -9,6 +9,7 @@ import Image from "next/image";
 import Icon from "../../../svgs/index";
 import "swiper/css";
 import "swiper/css/navigation";
+import Btn from "../../common/Btn";
 
 const complexityData = [
   {
@@ -78,20 +79,22 @@ const ComplexityCarousel = () => {
 
         {/* Swiper Controls */}
         <div className="flex justify-end gap-3 mb-6 pr-2 md:pr-4 text-white">
-          <button
+          <Btn
             ref={prevRef}
             aria-label="Previous Slide"
+            pressScale={0.9}
             className="w-10 h-10 rounded-full bg-purple-1 hover:bg-purple-2 transition-all ease-in-out duration-200 flex items-center justify-center"
           >
             <ArrowLeft size={20} />
-          </button>
-          <button
+          </Btn>
+          <Btn
             ref={nextRef}
             aria-label="Next Slide"
+            pressScale={0.9}
             className="w-10 h-10 rounded-full bg-purple-1 hover:bg-purple-2 transition-all ease-in-out duration-200 flex items-center justify-center"
           >
             <ArrowRight size={20} />
-          </button>
+          </Btn>
         </div>
       </div>
 

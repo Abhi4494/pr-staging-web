@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 // the interactive AboutVideo thumbnail. Kept commented in case we revert.
 // import ImageComp from "../../common/defaults/ImageComp";
 import AboutVideo from "./AboutVideo";
-import Link from "next/link";
+import Btn from "../../common/Btn";
 
 function About() {
   // const style = {
@@ -34,7 +34,7 @@ function About() {
                   every step.
                 </p>
               </div>
-              <Link href="/contact-us" className="max-xl:lg:hidden font-heading font-medium rounded-xl py-3 text-purple-2 text-lg md:text-2xl lg:text-3xl flex items-center justify-center gap-2 md:gap-3 lg:gap-6 bg-gray-4 border border-gray-4">
+              <Btn href="/contact-us" pressScale={0.98} className="max-xl:lg:hidden font-heading font-medium rounded-xl py-3 text-purple-2 text-lg md:text-2xl lg:text-3xl flex items-center justify-center gap-2 md:gap-3 lg:gap-6 bg-gray-4 border border-gray-4">
                 {/* <span>Take me to the Tool</span> */}
                 <span>Schedule Your Demo Today</span>
                 <span>
@@ -43,7 +43,7 @@ function About() {
                     strokeWidth={1.5}
                   />
                 </span>
-              </Link>
+              </Btn>
             </div>
             {/* Right-hand slot now holds the showcase video thumbnail (replaces
                 the old static about.webp). AboutVideo renders the same 90%
@@ -56,13 +56,13 @@ function About() {
               <AboutVideo />
             </div>
           </div>
-          <Link href="/contact-us" className="xl:hidden max-lg:hidden font-heading font-medium rounded-xl py-3 text-purple-2 text-lg md:text-2xl lg:text-3xl flex items-center justify-center gap-2 md:gap-3 lg:gap-6 bg-gray-4 border border-gray-4">
+          <Btn href="/contact-us" pressScale={0.98} className="xl:hidden max-lg:hidden font-heading font-medium rounded-xl py-3 text-purple-2 text-lg md:text-2xl lg:text-3xl flex items-center justify-center gap-2 md:gap-3 lg:gap-6 bg-gray-4 border border-gray-4">
             {/* <span>Take me to the Tool</span> */}
             <span>Schedule Your Demo Today</span>
             <span>
               <ArrowUpRight size={50} strokeWidth={1} />
             </span>
-          </Link>
+          </Btn>
         </div>
       </section>
     </>
