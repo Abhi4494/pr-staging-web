@@ -552,6 +552,77 @@ export const generateCaptchaToken = (
 // Generate a CAPTCHA token
 export const captchaToken = generateCaptchaToken();
 
+// Strips whatever the user typed down to what a real captcha could ever be:
+// same charset as CAPTCHA_MODE, capped at CAPTCHA_LENGTH. Every captcha input
+// site-wide runs its onChange value through this so typing extra characters
+// or the wrong charset is impossible rather than just failing on submit.
+// Reuses CAPTCHA_CHARSETS so it stays in lockstep with generateCaptchaToken —
+// flip CAPTCHA_MODE/CAPTCHA_LENGTH above and both adapt with no other change.
+export const sanitizeCaptchaInput = (
+  value: string,
+  length: number = CAPTCHA_LENGTH,
+  mode: CaptchaMode = CAPTCHA_MODE,
+): string => {
+  const allowedChars = new Set(CAPTCHA_CHARSETS[mode]);
+  let result = "";
+  for (const char of value) {
+    if (result.length >= length) break;
+    if (allowedChars.has(char)) result += char;
+  }
+  return result;
+};
+
+// Strips everything but digits from a phone-number field's typed value.
+// Deliberately does NOT cap length — a valid national number can be shorter
+// or longer than 10 digits depending on country, and the dial code is a
+// separate field/prefix, not part of this value — so length is left to
+// whatever validation the caller already does. Letters/symbols are never
+// valid in a phone number in any country, so filtering those is safe
+// everywhere this is used.
+export const sanitizePhoneDigits = (value: string): string =>
+  value.replace(/[^0-9]/g, "");
+
+// The same anchored email shape already used (and proven safe) elsewhere in
+// the codebase — PurchaseForm.tsx / PCRPurchaseForm.tsx have used this exact
+// pattern for real submissions for a while. Reused here rather than inventing
+// a stricter/looser variant so "valid email" means the same thing everywhere.
+// Anchored (^...$), unlike the popups' old /\S+@\S+\.\S+/, which matched a
+// SUBSTRING and so passed values with junk before/after a valid-looking core.
+export const EMAIL_PATTERN = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+
+// Strips characters an email can never legitimately contain, at the
+// keystroke — the anchored EMAIL_PATTERN above still does the real
+// (whole-value) validation on submit; this just stops obviously-wrong
+// characters (`!`, `#`, `(`, `)`, etc.) from being typed at all.
+export const sanitizeEmailCharacters = (value: string): string =>
+  value.replace(/[^a-zA-Z0-9._%+@-]/g, "");
+
+// Strips characters a person's name can never legitimately contain, at the
+// keystroke: keeps letters from ANY script (\p{L}), combining marks for
+// accented letters typed via composing input (\p{M}), spaces, hyphens (for
+// hyphenated names like "Anne-Marie"), and straight/curly apostrophes (for
+// names like "O'Brien"). Deliberately unicode-aware rather than [a-zA-Z]
+// only, so this doesn't reject real names in non-Latin scripts.
+export const sanitizeNameInput = (value: string): string =>
+  value.replace(/[^\p{L}\p{M}\s'’-]/gu, "");
+
+// ─── Field length caps (single source of truth) ───────────────────────────
+// NAME_MAX_LENGTH: 100 — no RFC for this, but a generous, widely-used
+// practical convention for a full name (covers multi-part/titled names)
+// while still blocking paste-spam.
+// EMAIL_MAX_LENGTH: 254 — NOT a guess. RFC 5321 caps a valid email address's
+// total length at 254 characters (64 local-part + "@" + 255 domain, clamped
+// by SMTP path-length rules); anything longer cannot be a real address.
+// COMPANY_NAME_MAX_LENGTH: 150 — generous enough for long legal/trading
+// names while still blocking abuse; company names have no length RFC either.
+// These are applied as native HTML `maxLength` attributes wherever these
+// fields render, which the browser enforces on typing/paste directly — no
+// separate JS-side truncation needed alongside the character-class filters
+// above.
+export const NAME_MAX_LENGTH = 100;
+export const EMAIL_MAX_LENGTH = 254;
+export const COMPANY_NAME_MAX_LENGTH = 150;
+
 // utils/fileValidators.ts
 
 /**

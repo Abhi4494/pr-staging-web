@@ -41,6 +41,11 @@ import { CONTACT_MODAL } from "./content";
 import { CloseIcon } from "./DpwIcons";
 import DpwPhoneInput from "./DpwPhoneInput";
 import Btn from "@/components/ui/common/Btn";
+import {
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+} from "@/utils/helpers";
 
 // Shared input styling — matches the design's bordered, rounded fields.
 const inputCls =
@@ -62,7 +67,8 @@ const MODAL_FIELDS: Field[] = [
     name: "name",
     label: "Name",
     apiField: "Name",
-    type: "text",
+    type: "name",
+    maxLength: NAME_MAX_LENGTH,
     value: "",
     placeholder: "John Doe",
     required: true,
@@ -74,6 +80,7 @@ const MODAL_FIELDS: Field[] = [
     label: "Email Address",
     apiField: "Email",
     type: "email",
+    maxLength: EMAIL_MAX_LENGTH,
     value: "",
     placeholder: "john@example.com",
     required: true,
@@ -96,6 +103,7 @@ const MODAL_FIELDS: Field[] = [
     label: "Company Name",
     apiField: "CompanyName",
     type: "text",
+    maxLength: COMPANY_NAME_MAX_LENGTH,
     value: "",
     placeholder: "Acme Corp",
     required: false,
@@ -193,11 +201,16 @@ function ModalFormInner({ onDone }: { onDone: () => void }) {
               <input
                 id={id}
                 name={field.name}
-                type={field.type}
+                // `type: "name"` isn't a real HTML input type — it's a
+                // marker so FormProviderV2's handleChange filters
+                // digits/symbols out of it without also filtering
+                // Company Name/Message. Render it as plain text.
+                type={field.type === "name" ? "text" : field.type}
                 value={formData[field.name] ?? ""}
                 placeholder={field.placeholder || ""}
                 required={field.required}
                 onChange={handleChange}
+                maxLength={field.maxLength}
                 className={`${inputCls} ${hasError ? "!border-red-500" : ""}`}
               />
             )}

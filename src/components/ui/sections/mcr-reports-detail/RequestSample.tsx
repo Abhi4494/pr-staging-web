@@ -7,6 +7,11 @@ import FormV2 from "../../common/forms/v2/FormV2";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import { ReportDetails } from "./MCRReportsContainerPage";
 import { InputFields } from "@/data/Inputs";
+import {
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+} from "@/utils/helpers";
 
 type Props = {
   className?: string;
@@ -74,7 +79,8 @@ function RequestSample({ className }: Props) {
       label: fullName.label,
       placeholder: fullName.placeholder,
       apiField: "Name",
-      type: "text",
+      type: "name",
+      maxLength: NAME_MAX_LENGTH,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -177,6 +183,7 @@ function RequestSample({ className }: Props) {
       placeholder: businessEmail.placeholder,
       apiField: "Email",
       type: "email",
+      maxLength: EMAIL_MAX_LENGTH,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -202,6 +209,7 @@ function RequestSample({ className }: Props) {
       placeholder: companyName.placeholder,
       apiField: "CompanyName",
       type: "text",
+      maxLength: COMPANY_NAME_MAX_LENGTH,
       value: "",
       required: true,
       style: defaultInputStyle,

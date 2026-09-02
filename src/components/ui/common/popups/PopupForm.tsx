@@ -9,10 +9,18 @@ import { fetchQuickFormAPI } from "@/lib/forms/api";
 import {
   CAPTCHA_CANVAS_HEIGHT,
   CAPTCHA_CANVAS_WIDTH,
+  CAPTCHA_LENGTH,
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  EMAIL_PATTERN,
   generateCaptchaToken,
   handleCaptchaRefresh,
   handleNotify,
+  NAME_MAX_LENGTH,
   removeKey,
+  sanitizeCaptchaInput,
+  sanitizeEmailCharacters,
+  sanitizeNameInput,
 } from "@/utils/helpers";
 import { CheckCircle2, Mail, Send, ShieldAlert, UserRound } from "lucide-react";
 import React, {
@@ -163,7 +171,7 @@ function PopupForm({
 
     if (!formData.Email.trim()) {
       errors.Email = "Email is required.";
-    } else if (!/\S+@\S+\.\S+/.test(formData.Email)) {
+    } else if (!EMAIL_PATTERN.test(formData.Email)) {
       errors.Email = "Please enter a valid email address.";
     }
 
@@ -184,9 +192,13 @@ function PopupForm({
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const key = e.target.dataset?.field || e.target.name;
-      const value = e.target.value;
       // 2026-05-29 — Derive firstName + lastName from fullName for Freshworks mirrors.
       if (key === "fullName") {
+        // A person's name never legitimately contains a digit or a symbol
+        // like @/#/* — filter those at the keystroke rather than only
+        // rejecting on submit. Unicode-aware, so real names in any script,
+        // hyphenated names, and names with apostrophes all still work.
+        const value = sanitizeNameInput(e.target.value);
         const { first, last } = splitFullName(value);
         setFormData((prev) => ({
           ...prev,
@@ -196,7 +208,7 @@ function PopupForm({
         }));
         return;
       }
-      setFormData((prev) => ({ ...prev, [key]: value }));
+      setFormData((prev) => ({ ...prev, [key]: e.target.value }));
     },
     [],
   );
@@ -380,6 +392,7 @@ function PopupForm({
             className="w-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
             value={formData.fullName}
             onChange={handleChange}
+            maxLength={NAME_MAX_LENGTH}
           />
           {validationErrors.fullName && (
             <span className="absolute left-0 top-full text-red-500 text-xs">
@@ -422,7 +435,15 @@ function PopupForm({
               !!formData.Email ? "" : "truncate"
             }`}
             value={formData.Email}
-            onChange={handleChange}
+            onChange={(event) => {
+              // Strips whitespace AND any character an email can never
+              // legitimately contain (!, #, spaces, etc.) at the keystroke.
+              // EMAIL_PATTERN below still does the real whole-value check on
+              // submit.
+              event.target.value = sanitizeEmailCharacters(event.target.value);
+              handleChange(event);
+            }}
+            maxLength={EMAIL_MAX_LENGTH}
           />
           {validationErrors.Email && (
             <span className="absolute left-0 top-full text-red-500 text-xs">
@@ -473,6 +494,7 @@ function PopupForm({
             className="w-full text-sm border border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
             value={formData.CompanyName}
             onChange={handleChange}
+            maxLength={COMPANY_NAME_MAX_LENGTH}
           />
           {validationErrors.CompanyName && (
             <span className="absolute left-0 top-full text-red-500 text-xs">
@@ -583,7 +605,16 @@ function PopupForm({
                 name="captcha"
                 value={formData.captcha}
                 placeholder={InputFields.captcha.placeholder}
-                onChange={handleChange}
+                onChange={(event) => {
+                  // Cap what can ever be typed to the real captcha's
+                  // charset/length instead of letting an obviously-wrong
+                  // value sit in the field until submit rejects it.
+                  event.target.value = sanitizeCaptchaInput(
+                    event.target.value,
+                  );
+                  handleChange(event);
+                }}
+                maxLength={CAPTCHA_LENGTH}
                 className="w-full h-full border text-sm border-gray-4 bg-gray-50 rounded-md px-4 py-2 focus:border-gray-2 focus:ring-1 focus:ring-gray-1 outline-none transition placeholder:text-sm"
               />
             </div>

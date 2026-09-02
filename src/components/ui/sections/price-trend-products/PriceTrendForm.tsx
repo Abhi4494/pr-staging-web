@@ -4,6 +4,11 @@ import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import { InputFields } from "@/data/Inputs";
+import {
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+} from "@/utils/helpers";
 
 function PriceTrenForm() {
   const { id, productName } = usePriceTrendProduct();
@@ -42,7 +47,8 @@ function PriceTrenForm() {
       name: InputFields.fullName.name,
       label: InputFields.fullName.label,
       apiField: "Name",
-      type: "text",
+      type: "name",
+      maxLength: NAME_MAX_LENGTH,
       placeholder: InputFields.fullName.placeholder,
       value: "",
       required: true,
@@ -168,6 +174,7 @@ function PriceTrenForm() {
       label: InputFields.businessEmail.label,
       apiField: "Email",
       type: "email",
+      maxLength: EMAIL_MAX_LENGTH,
       placeholder: InputFields.businessEmail.placeholder,
       value: "",
       required: true,
@@ -221,6 +228,7 @@ function PriceTrenForm() {
       label: InputFields.companyName.label,
       apiField: "CompanyName",
       type: "text",
+      maxLength: COMPANY_NAME_MAX_LENGTH,
       placeholder: InputFields.companyName.placeholder,
       value: "",
       required: false,

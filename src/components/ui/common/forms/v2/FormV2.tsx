@@ -133,6 +133,7 @@ const FormV2: React.FC = (props: Props) => {
                       onChange={handleChange}
                       required={field.required}
                       pattern={field.pattern}
+                      maxLength={field.maxLength}
                       aria-invalid={
                         validationErrors[field.name] ? "true" : "false"
                       }

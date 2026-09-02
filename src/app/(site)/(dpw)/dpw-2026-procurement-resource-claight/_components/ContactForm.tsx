@@ -52,6 +52,11 @@ import ThankYouPopup from "./ThankYouPopup";
 import Btn from "@/components/ui/common/Btn";
 // NAPES (QR-scan) lead endpoint — see the header note. Restored 2026-08-19.
 import { submitQRContactForm } from "@/lib/get-in-touch/api";
+import {
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+} from "@/utils/helpers";
 
 /* Field definitions */
 const FIELDS: Field[] = [
@@ -60,7 +65,8 @@ const FIELDS: Field[] = [
     label: "Full Name",
     // Back to the napes key with the napes endpoint (was: "Name").
     apiField: "name",
-    type: "text",
+    type: "name",
+    maxLength: NAME_MAX_LENGTH,
     value: "",
     placeholder: "John Smith",
     required: true,
@@ -82,6 +88,7 @@ const FIELDS: Field[] = [
     // Back to the napes key with the napes endpoint (was: "Email").
     apiField: "email",
     type: "email",
+    maxLength: EMAIL_MAX_LENGTH,
     value: "",
     placeholder: "john@company.com",
     required: true,
@@ -92,6 +99,7 @@ const FIELDS: Field[] = [
     // Back to the napes key with the napes endpoint (was: "CompanyName").
     apiField: "company",
     type: "text",
+    maxLength: COMPANY_NAME_MAX_LENGTH,
     value: "",
     placeholder: "Acme Corporation",
     required: true,
@@ -309,11 +317,16 @@ function ContactFormInner({ onDone }: { onDone: () => void }) {
                   <input
                     id={field.name}
                     name={field.name}
-                    type={field.type}
+                    // `type: "name"` isn't a real HTML input type — it's a
+                    // marker so FormProviderV2's handleChange filters
+                    // digits/symbols out of it without also filtering
+                    // Company Name/Message. Render it as plain text.
+                    type={field.type === "name" ? "text" : field.type}
                     value={formData[field.name] ?? ""}
                     placeholder={field.placeholder || ""}
                     required={field.required}
                     onChange={handleChange}
+                    maxLength={field.maxLength}
                     className={`${INPUT_CLASS} ${hasError ? "!border-red-500" : ""}`}
                   />
                 )}

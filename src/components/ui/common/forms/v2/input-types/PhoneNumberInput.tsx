@@ -6,6 +6,7 @@ import React, { useEffect, useRef, useState } from "react";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { useFormContextV2 } from "../FormProviderv2";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { sanitizePhoneDigits } from "@/utils/helpers";
 // import { cout } from "@/utils/helpers";
 
 type Props = {
@@ -82,6 +83,11 @@ const PhoneNumberInputV2: React.FC<Props> = ({
     e: React.ChangeEvent<HTMLInputElement>,
     countryCode = ""
   ) => {
+    // Letters/symbols are never valid in a phone number in any country —
+    // filter them at the keystroke instead of only rejecting on submit.
+    // Deliberately no length cap here: national numbers vary in length by
+    // country, and that's left to whatever validation the form already does.
+    e.target.value = sanitizePhoneDigits(e.target.value);
     onChange?.(e, countryCode);
   };
 

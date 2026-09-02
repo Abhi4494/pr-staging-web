@@ -7,10 +7,19 @@ import {
   areKeysFilled,
   CAPTCHA_CANVAS_HEIGHT,
   CAPTCHA_CANVAS_WIDTH,
+  CAPTCHA_LENGTH,
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  EMAIL_PATTERN,
   handleCaptchaRefresh,
   handleNotify,
   isArrayValidAndNotEmpty,
+  NAME_MAX_LENGTH,
   removeKey,
+  sanitizeCaptchaInput,
+  sanitizeEmailCharacters,
+  sanitizeNameInput,
+  sanitizePhoneDigits,
 } from "@/utils/helpers";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { ChevronDown, ChevronUp } from "lucide-react";
@@ -134,9 +143,9 @@ function PurchaseForm(props: Props) {
       isValid = false;
     }
 
-    // Validate Email
-    const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
-    if (!formFields.email || !emailPattern.test(formFields.email)) {
+    // Validate Email — shared EMAIL_PATTERN (utils/helpers.ts) so "valid
+    // email" means the same thing on every form site-wide.
+    if (!formFields.email || !EMAIL_PATTERN.test(formFields.email)) {
       validationErrors.email = "Please enter a valid email.";
       isValid = false;
     }
@@ -234,7 +243,14 @@ function PurchaseForm(props: Props) {
           className="px-4 py-2 border rounded-md bg-gray-1 border-gray-4 w-full focus:outline-gray-2"
           placeholder="Full name i.e John Doe"
           value={formFields.name}
-          onChange={handleChange}
+          onChange={(event) => {
+            // A person's name never legitimately contains a digit or a
+            // symbol like @/#/* — filter at the keystroke. Unicode-aware,
+            // so real names in any script still work.
+            event.target.value = sanitizeNameInput(event.target.value);
+            handleChange(event);
+          }}
+          maxLength={NAME_MAX_LENGTH}
           required
         />
         {errors.name && (
@@ -256,7 +272,13 @@ function PurchaseForm(props: Props) {
           className="px-4 py-2 border rounded-md bg-gray-1 border-gray-4 w-full focus:outline-gray-2"
           placeholder="Email id i.e John.doe@mail.com"
           value={formFields.email}
-          onChange={handleChange}
+          onChange={(event) => {
+            // Strips whitespace AND any character an email can never
+            // legitimately contain (!, #, spaces, etc.) at the keystroke.
+            event.target.value = sanitizeEmailCharacters(event.target.value);
+            handleChange(event);
+          }}
+          maxLength={EMAIL_MAX_LENGTH}
           required
         />
         {errors.email && (
@@ -304,7 +326,14 @@ function PurchaseForm(props: Props) {
             className="border rounded-md py-2 px-3 bg-gray-1 border-gray-4 w-full focus:outline-gray-2"
             placeholder="Mobile no. i.e 9999555410"
             value={formFields.mobile}
-            onChange={handleChange}
+            onChange={(event) => {
+              // Letters/symbols are never valid in a phone number in any
+              // country — filter them at the keystroke. No length cap:
+              // national numbers vary by country and that's left to
+              // whatever validation the form already does.
+              event.target.value = sanitizePhoneDigits(event.target.value);
+              handleChange(event);
+            }}
             required
           />
           {isDropdownOpen && (
@@ -370,6 +399,7 @@ function PurchaseForm(props: Props) {
           placeholder="Company name i.e Imarc"
           value={formFields.company_name}
           onChange={handleChange}
+          maxLength={COMPANY_NAME_MAX_LENGTH}
           required
         />
         {errors.company_name && (
@@ -435,7 +465,14 @@ function PurchaseForm(props: Props) {
               name="captcha"
               value={formFields.captcha}
               placeholder="Enter captcha"
-              onChange={handleChange}
+              onChange={(event) => {
+                // Cap what can ever be typed to the real captcha's
+                // charset/length instead of letting an obviously-wrong value
+                // sit in the field until verify rejects it.
+                event.target.value = sanitizeCaptchaInput(event.target.value);
+                handleChange(event);
+              }}
+              maxLength={CAPTCHA_LENGTH}
               className="w-full mob-sm:w-full pl-1 text-left"
             />
             <div className="text-gray-2">|</div>

@@ -6,6 +6,11 @@ import React, { useContext } from "react";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import { ReportDetails } from "./MCRReportsContainerPage";
+import {
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+} from "@/utils/helpers";
 
 type Props = {
   className?: string;
@@ -28,7 +33,8 @@ function RequestSample({ className }: Props) {
       name: "fullName",
       label: "Full Name",
       apiField: "Name",
-      type: "text",
+      type: "name",
+      maxLength: NAME_MAX_LENGTH,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -40,6 +46,7 @@ function RequestSample({ className }: Props) {
       label: "Business E-mail",
       apiField: "Email",
       type: "email",
+      maxLength: EMAIL_MAX_LENGTH,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -63,6 +70,7 @@ function RequestSample({ className }: Props) {
       label: "Company Name",
       apiField: "CompanyName",
       type: "text",
+      maxLength: COMPANY_NAME_MAX_LENGTH,
       value: "",
       required: true,
       style: defaultInputStyle,

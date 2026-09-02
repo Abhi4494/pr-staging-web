@@ -38,11 +38,20 @@ import { fetchQuickFormAPI } from "@/lib/forms/api";
 import {
   CAPTCHA_CANVAS_HEIGHT,
   CAPTCHA_CANVAS_WIDTH,
+  CAPTCHA_LENGTH,
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  EMAIL_PATTERN,
   generateCaptchaToken,
   handleCaptchaRefresh,
   handleNotify,
   isArrayValidAndNotEmpty,
+  NAME_MAX_LENGTH,
   removeKey,
+  sanitizeCaptchaInput,
+  sanitizeEmailCharacters,
+  sanitizeNameInput,
+  sanitizePhoneDigits,
 } from "@/utils/helpers";
 import { drawCaptcha } from "@/utils/drawCaptcha";
 import useCountryData, {
@@ -503,7 +512,7 @@ function PopupFormV2({
 
     if (!formData.Email.trim()) {
       errors.Email = "Email is required.";
-    } else if (!/\S+@\S+\.\S+/.test(formData.Email)) {
+    } else if (!EMAIL_PATTERN.test(formData.Email)) {
       errors.Email = "Please enter a valid email address.";
     }
 
@@ -522,9 +531,13 @@ function PopupFormV2({
   const handleChange = useCallback(
     (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const key = event.target.dataset?.field || event.target.name;
-      const value = event.target.value;
       // Derive the hidden firstName / lastName Freshworks mirrors from fullName.
       if (key === "fullName") {
+        // A person's name never legitimately contains a digit or a symbol
+        // like @/#/* — filter those at the keystroke rather than only
+        // rejecting on submit. Unicode-aware, so real names in any script,
+        // hyphenated names, and names with apostrophes all still work.
+        const value = sanitizeNameInput(event.target.value);
         const { first, last } = splitFullName(value);
         setFormData((prev) => ({
           ...prev,
@@ -534,7 +547,7 @@ function PopupFormV2({
         }));
         return;
       }
-      setFormData((prev) => ({ ...prev, [key]: value }));
+      setFormData((prev) => ({ ...prev, [key]: event.target.value }));
     },
     [],
   );
@@ -736,7 +749,7 @@ function PopupFormV2({
         setUpdateEmailAlert("Email is required.");
         return;
       }
-      if (!/\S+@\S+\.\S+/.test(nextEmail)) {
+      if (!EMAIL_PATTERN.test(nextEmail)) {
         setUpdateEmailSuccess("");
         setUpdateEmailAlert("Please enter a valid email address.");
         return;
@@ -944,12 +957,15 @@ function PopupFormV2({
                 className={INPUT_CLASS}
                 value={updateEmail}
                 onChange={(event) => {
-                  setUpdateEmail(event.target.value);
+                  // Strips whitespace AND any character an email can never
+                  // legitimately contain, same as the main Email field above.
+                  setUpdateEmail(sanitizeEmailCharacters(event.target.value));
                   // Clear the alert as soon as they start correcting it, but keep
                   // the success line — that one describes the saved request, not
                   // this attempt.
                   if (updateEmailAlert) setUpdateEmailAlert("");
                 }}
+                maxLength={EMAIL_MAX_LENGTH}
               />
               <Btn
                 type="submit"
@@ -1053,6 +1069,7 @@ function PopupFormV2({
             className={INPUT_CLASS}
             value={formData.fullName}
             onChange={handleChange}
+            maxLength={NAME_MAX_LENGTH}
           />
           {validationErrors.fullName && (
             <span className="absolute left-0 top-full text-xs text-red-500">
@@ -1087,7 +1104,15 @@ function PopupFormV2({
             placeholder={InputFields.businessEmail.placeholder}
             className={INPUT_CLASS}
             value={formData.Email}
-            onChange={handleChange}
+            onChange={(event) => {
+              // Strips whitespace AND any character an email can never
+              // legitimately contain (!, #, spaces, etc.) at the keystroke.
+              // EMAIL_PATTERN below still does the real whole-value check on
+              // submit.
+              event.target.value = sanitizeEmailCharacters(event.target.value);
+              handleChange(event);
+            }}
+            maxLength={EMAIL_MAX_LENGTH}
           />
           {validationErrors.Email && (
             <span className="absolute left-0 top-full text-xs text-red-500">
@@ -1117,7 +1142,14 @@ function PopupFormV2({
               placeholder={InputFields.phnNumber.placeholder}
               className={`${INPUT_CLASS} rounded-l-none`}
               value={formData.MobileNumber}
-              onChange={handleChange}
+              onChange={(event) => {
+                // Letters/symbols are never valid in a phone number in any
+                // country — filter them at the keystroke. No length cap:
+                // national numbers vary by country and that's left to
+                // whatever validation the form already does.
+                event.target.value = sanitizePhoneDigits(event.target.value);
+                handleChange(event);
+              }}
             />
           </div>
           {validationErrors.MobileNumber && (
@@ -1141,6 +1173,7 @@ function PopupFormV2({
             className={INPUT_CLASS}
             value={formData.CompanyName}
             onChange={handleChange}
+            maxLength={COMPANY_NAME_MAX_LENGTH}
           />
           {validationErrors.CompanyName && (
             <span className="absolute left-0 top-full text-xs text-red-500">
@@ -1206,7 +1239,14 @@ function PopupFormV2({
               placeholder="Enter the digits"
               className={INPUT_CLASS}
               value={formData.captcha}
-              onChange={handleChange}
+              onChange={(event) => {
+                // Cap what can ever be typed to the real captcha's
+                // charset/length instead of letting an obviously-wrong value
+                // sit in the field until submit rejects it.
+                event.target.value = sanitizeCaptchaInput(event.target.value);
+                handleChange(event);
+              }}
+              maxLength={CAPTCHA_LENGTH}
             />
             <Btn
               type="button"

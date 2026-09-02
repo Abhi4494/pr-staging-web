@@ -39,6 +39,11 @@ import { CONTACT } from "./content";
 import DpwPhoneInput from "./DpwPhoneInput";
 import DpwThankYouPopup from "./DpwThankYouPopup";
 import Btn from "@/components/ui/common/Btn";
+import {
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+} from "@/utils/helpers";
 
 // Field styling shared across inputs/textarea.
 const inputCls =
@@ -53,7 +58,8 @@ const FORM_FIELDS: Field[] = [
     name: "name",
     label: "Name",
     apiField: "Name",
-    type: "text",
+    type: "name",
+    maxLength: NAME_MAX_LENGTH,
     value: "",
     placeholder: "Your full name",
     required: true,
@@ -76,6 +82,7 @@ const FORM_FIELDS: Field[] = [
     label: "Email",
     apiField: "Email",
     type: "email",
+    maxLength: EMAIL_MAX_LENGTH,
     value: "",
     placeholder: "you@company.com",
     required: true,
@@ -88,6 +95,7 @@ const FORM_FIELDS: Field[] = [
     label: "Company Name",
     apiField: "CompanyName",
     type: "text",
+    maxLength: COMPANY_NAME_MAX_LENGTH,
     value: "",
     placeholder: "Company name",
     required: true,
@@ -186,11 +194,16 @@ function FooterFormInner({ onDone }: { onDone: () => void }) {
               <input
                 id={id}
                 name={field.name}
-                type={field.type}
+                // `type: "name"` isn't a real HTML input type — it's a
+                // marker so FormProviderV2's handleChange filters
+                // digits/symbols out of it without also filtering
+                // Company Name/Message. Render it as plain text.
+                type={field.type === "name" ? "text" : field.type}
                 value={formData[field.name] ?? ""}
                 placeholder={field.placeholder || ""}
                 required={field.required}
                 onChange={handleChange}
+                maxLength={field.maxLength}
                 className={`${inputCls} ${hasError ? "!border-red-500" : ""}`}
               />
             )}

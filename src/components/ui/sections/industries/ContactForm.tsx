@@ -2,7 +2,13 @@ import { fetchFormDataAPI } from "@/lib/forms/api";
 import { FormProviderV2 } from "../../common/forms/v2/FormProviderv2";
 import FormV2 from "../../common/forms/v2/FormV2";
 import { OBJECT } from "@/types";
-import { objectToFormData, splitFullName } from "@/utils/helpers";
+import {
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+  objectToFormData,
+  splitFullName,
+} from "@/utils/helpers";
 import { InputFields } from "@/data/Inputs";
 
 function ContactForm() {
@@ -21,7 +27,8 @@ function ContactForm() {
       label: InputFields.fullName.label,
       // Full Name IS the API name field (posts as "Name", like request-sample).
       apiField: "Name",
-      type: "text",
+      type: "name",
+      maxLength: NAME_MAX_LENGTH,
       placeholder: InputFields.fullName.placeholder,
       value: "",
       required: true,
@@ -71,6 +78,7 @@ function ContactForm() {
       label: InputFields.businessEmail.label,
       apiField: "Email",
       type: "email",
+      maxLength: EMAIL_MAX_LENGTH,
       placeholder: InputFields.businessEmail.placeholder,
       value: "",
       required: true,
@@ -106,6 +114,7 @@ function ContactForm() {
       label: InputFields.companyName.label,
       apiField: "CompanyName",
       type: "text",
+      maxLength: COMPANY_NAME_MAX_LENGTH,
       placeholder: InputFields.companyName.placeholder,
       value: "",
       required: true,

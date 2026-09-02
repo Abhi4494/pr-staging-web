@@ -7,7 +7,14 @@ import { OBJECT, SetState } from "@/types";
 import React, { createContext, useContext, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Field } from "../type";
-import { generateCaptchaToken, handleNotify, removeKey } from "@/utils/helpers";
+import {
+  generateCaptchaToken,
+  handleNotify,
+  removeKey,
+  sanitizeEmailCharacters,
+  sanitizeNameInput,
+  sanitizePhoneDigits,
+} from "@/utils/helpers";
 
 // Default destination after a successful submit. Every multi-field form that
 // goes through FormProviderV2 (contact-us, request-sample, subscribe, etc.)
@@ -168,9 +175,19 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     const { name, value } = e.target;
     const fieldType = fields.find((f) => f.name === name)?.type;
     setValidationErrors((prev) => removeKey(prev, name));
-    // For phone input, strip any non-numeric characters before storing.
+    // Filter obviously-invalid characters at the keystroke, per field type —
+    // a person's name never contains a digit, an email never contains a
+    // space or symbols outside its charset, a phone number never contains a
+    // letter. maxLength (native HTML attribute, set per-field in each form's
+    // config) handles length; this only handles character class.
     const nextValue =
-      fieldType === "phone" ? value.replace(/[^0-9]/g, "") : value;
+      fieldType === "phone"
+        ? sanitizePhoneDigits(value)
+        : fieldType === "name"
+          ? sanitizeNameInput(value)
+          : fieldType === "email"
+            ? sanitizeEmailCharacters(value)
+            : value;
     setFormData((prev) => {
       const updated = { ...prev, [name]: nextValue };
       // After the user-driven change is merged, walk every field with a

@@ -14,6 +14,7 @@ import { useState, useRef } from "react";
 import { useFormContextV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import Btn from "../../common/Btn";
+import { sanitizePhoneDigits } from "@/utils/helpers";
 
 interface PhoneInputProps {
   name: string;
@@ -67,6 +68,10 @@ export default function PhoneInput({
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // Letters/symbols are never valid in a phone number in any country —
+    // filter them at the keystroke. No length cap: national numbers vary by
+    // country and that's left to whatever validation the form already does.
+    e.target.value = sanitizePhoneDigits(e.target.value);
     onChange(e, selectedCountryCode || "+1");
   };
 

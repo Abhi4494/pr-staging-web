@@ -17,6 +17,11 @@ import type { OBJECT } from "@/types";
 import PhoneInput from "./PhoneInput";
 import { submitQRContactForm } from "@/lib/get-in-touch/api";
 import Btn from "../../common/Btn";
+import {
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+} from "@/utils/helpers";
 
 /* Field definitions */
 const FIELDS: Field[] = [
@@ -24,7 +29,8 @@ const FIELDS: Field[] = [
     name: "name",
     label: "Full Name",
     apiField: "name",
-    type: "text",
+    type: "name",
+    maxLength: NAME_MAX_LENGTH,
     value: "",
     placeholder: "John Smith",
     required: true,
@@ -44,6 +50,7 @@ const FIELDS: Field[] = [
     label: "Email Address",
     apiField: "email",
     type: "email",
+    maxLength: EMAIL_MAX_LENGTH,
     value: "",
     placeholder: "john@company.com",
     required: true,
@@ -53,6 +60,7 @@ const FIELDS: Field[] = [
     label: "Company Name",
     apiField: "company",
     type: "text",
+    maxLength: COMPANY_NAME_MAX_LENGTH,
     value: "",
     placeholder: "Acme Corporation",
     required: true,
@@ -220,11 +228,16 @@ function ContactFormInner({ onSuccess }: { onSuccess: () => void }) {
                   <input
                     id={field.name}
                     name={field.name}
-                    type={field.type}
+                    // `type: "name"` isn't a real HTML input type — it's a
+                    // marker so FormProviderV2's handleChange filters
+                    // digits/symbols out of it without also filtering
+                    // Company Name/Message. Render it as plain text.
+                    type={field.type === "name" ? "text" : field.type}
                     value={formData[field.name] ?? ""}
                     placeholder={field.placeholder || ""}
                     required={field.required}
                     onChange={handleChange}
+                    maxLength={field.maxLength}
                     className={`${INPUT_CLASS} ${hasError ? "!border-red-500" : ""}`}
                   />
                 )}
