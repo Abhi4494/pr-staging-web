@@ -10,6 +10,11 @@ import Image from "next/image";
 import { containsString } from "@/utils/helpers";
 import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 import { InputFields } from "@/data/Inputs";
+import {
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+} from "@/utils/helpers";
 // Icons for the right-side "What you'll unlock" feature bullets. Picked to
 // align with what a price-trend subscription actually delivers (charts,
 // regional/grade coverage, daily updates, analyst access) — kept distinct
@@ -92,7 +97,8 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       label: InputFields.fullName.label,
       placeholder: InputFields.fullName.placeholder,
       apiField: "Name",
-      type: "text",
+      type: "name",
+      maxLength: NAME_MAX_LENGTH,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -191,6 +197,7 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       placeholder: InputFields.businessEmail.placeholder,
       apiField: "Email",
       type: "email",
+      maxLength: EMAIL_MAX_LENGTH,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -203,6 +210,7 @@ function SubscribeForm({ className, isUserLoggedIn }: Props) {
       placeholder: InputFields.companyName.placeholder,
       apiField: "CompanyName",
       type: "text",
+      maxLength: COMPANY_NAME_MAX_LENGTH,
       value: "",
       required: true,
       style: defaultInputStyle,

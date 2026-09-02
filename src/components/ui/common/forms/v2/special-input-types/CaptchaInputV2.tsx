@@ -3,7 +3,12 @@ import { RefreshCcw } from "lucide-react";
 import React, { useCallback } from "react";
 import LoaderV6 from "../../../loader/LoaderV6";
 import { useFormContextV2 } from "../FormProviderv2";
-import { CAPTCHA_CANVAS_HEIGHT, CAPTCHA_CANVAS_WIDTH } from "@/utils/helpers";
+import {
+  CAPTCHA_CANVAS_HEIGHT,
+  CAPTCHA_CANVAS_WIDTH,
+  CAPTCHA_LENGTH,
+  sanitizeCaptchaInput,
+} from "@/utils/helpers";
 
 type Props = {
   id: string;
@@ -126,6 +131,9 @@ function CaptchaInputV2(props: Props) {
   }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // Cap what can ever be typed to the real captcha's charset/length — a
+    // 4-digit numeric captcha shouldn't accept letters or a 20-char string.
+    e.target.value = sanitizeCaptchaInput(e.target.value);
     onChange(e);
   };
 
@@ -198,6 +206,7 @@ function CaptchaInputV2(props: Props) {
             className={`focus:outline-none ${inputClass || ""}`}
             value={value}
             onChange={handleInputChange}
+            maxLength={CAPTCHA_LENGTH}
             required={required}
             pattern={pattern}
             aria-invalid={error ? "true" : "false"}

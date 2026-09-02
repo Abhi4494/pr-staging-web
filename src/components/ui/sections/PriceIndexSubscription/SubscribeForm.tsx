@@ -6,6 +6,11 @@ import { FormProviderV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import FormV2 from "@/components/ui/common/forms/v2/FormV2";
 import React from "react";
 import { InputFields } from "@/data/Inputs";
+import {
+  COMPANY_NAME_MAX_LENGTH,
+  EMAIL_MAX_LENGTH,
+  NAME_MAX_LENGTH,
+} from "@/utils/helpers";
 // import { removeKey } from "@/utils/helpers";
 
 type Props = {
@@ -57,7 +62,8 @@ function SubscribeForm({ className }: Props) {
       label: InputFields.fullName.label,
       placeholder: InputFields.fullName.placeholder,
       apiField: "Name",
-      type: "text",
+      type: "name",
+      maxLength: NAME_MAX_LENGTH,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -160,6 +166,7 @@ function SubscribeForm({ className }: Props) {
       placeholder: InputFields.businessEmail.placeholder,
       apiField: "Email",
       type: "email",
+      maxLength: EMAIL_MAX_LENGTH,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -185,6 +192,7 @@ function SubscribeForm({ className }: Props) {
       placeholder: InputFields.companyName.placeholder,
       apiField: "CompanyName",
       type: "text",
+      maxLength: COMPANY_NAME_MAX_LENGTH,
       value: "",
       required: true,
       style: defaultInputStyle,

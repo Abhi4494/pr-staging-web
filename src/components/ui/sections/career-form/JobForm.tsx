@@ -11,6 +11,7 @@ import { fetchJobList } from "@/lib/career/api";
 // import { Field } from "../../common/forms/type";
 import LoaderV6 from "../../common/loader/LoaderV6";
 import { Field } from "../../common/forms/type";
+import { EMAIL_MAX_LENGTH, NAME_MAX_LENGTH } from "@/utils/helpers";
 
 type Props = {
   jobDetails: API_Job_Listing | null;
@@ -54,7 +55,8 @@ function JobSubmitForm(props: Props) {
       label: "Name",
       placeholder: "Full Name",
       apiField: "name",
-      type: "text",
+      type: "name",
+      maxLength: NAME_MAX_LENGTH,
       value: "",
       required: true,
       customValidator: (value: string) =>
@@ -100,6 +102,7 @@ function JobSubmitForm(props: Props) {
       placeholder: "Your Email",
       apiField: "email",
       type: "email",
+      maxLength: EMAIL_MAX_LENGTH,
       value: "",
       required: true,
       customValidator: (value: string) =>

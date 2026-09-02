@@ -2,7 +2,7 @@ import { AllCountryData, CountryData } from "@/hooks/useCountryData";
 import { ChevronDown, ChevronUp, Phone } from "lucide-react";
 import React, { useEffect, useRef } from "react";
 import ImageComp from "../defaults/ImageComp";
-import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import { isArrayValidAndNotEmpty, sanitizePhoneDigits } from "@/utils/helpers";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { SetState } from "@/types";
 
@@ -149,7 +149,14 @@ function CommonPhoneInput(props: Props) {
               className={"w-full " + phoneInputClassName}
               placeholder={placeholder}
               value={value}
-              onChange={onChange}
+              onChange={(e) => {
+                // Letters/symbols are never valid in a phone number in any
+                // country — filter them at the keystroke. No length cap:
+                // national numbers vary by country and that's left to
+                // whatever validation the form already does.
+                e.target.value = sanitizePhoneDigits(e.target.value);
+                onChange(e);
+              }}
               required={required}
             />
           </div>

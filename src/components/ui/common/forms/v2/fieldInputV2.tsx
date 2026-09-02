@@ -21,6 +21,7 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
       placeholder = "",
       required,
       pattern,
+      maxLength,
       error,
       onChange,
       className,
@@ -237,6 +238,13 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
       );
     }
 
+    // `type: "name"` isn't a real HTML input type (a person's-name field
+    // distinct from the shared Company-Name/Message "text" fields, added so
+    // FormProviderV2's handleChange can filter digits/symbols out of it
+    // without also filtering fields that legitimately need them) — render it
+    // as plain text on the DOM element while keeping the field-config type
+    // distinct for that filtering.
+    const htmlType = type === "name" ? "text" : type;
     return (
       <input
         id={name}
@@ -245,12 +253,13 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
         // skips autofill against it and it stays out of the tab order, even
         // if the container's `display: none` hide were ever bypassed.
         // Matches the same defense-in-depth pattern in CountryInputV2.
-        type={showField === false ? "hidden" : type}
+        type={showField === false ? "hidden" : htmlType}
         value={value ?? ""}
         placeholder={placeholder}
         onChange={handleChange}
         required={required}
         pattern={pattern}
+        maxLength={maxLength}
         aria-invalid={error ? "true" : "false"}
         aria-describedby={error ? `${name}-error` : undefined}
         className={className}

@@ -25,6 +25,13 @@ export type Field = {
   required?: boolean;
   pattern?: string; // For pattern validation (e.g., for email, password)
   customValidator?: (value: string ) => string | null; // Custom validation function
+  /**
+   * Native HTML `maxLength` for this field's `<input>`. The browser enforces
+   * this on typing/paste directly, so no JS-side truncation is needed
+   * alongside it. See NAME_MAX_LENGTH / EMAIL_MAX_LENGTH /
+   * COMPANY_NAME_MAX_LENGTH in utils/helpers.ts for the standard values.
+   */
+  maxLength?: number;
   row?: number;
   countryCodeRequired?: boolean;
   parentClass?: string;
@@ -92,6 +99,7 @@ export type FieldInputProps = {
   placeholder?: string;
   required?: boolean;
   pattern?: string;
+  maxLength?: number;
   error?: string;
   parentClass?: string;
   /** Mirrors `Field.hideSelectOption` — forwarded through FormV2 → fieldInputV2. */

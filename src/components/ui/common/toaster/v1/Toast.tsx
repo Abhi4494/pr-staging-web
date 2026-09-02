@@ -15,10 +15,21 @@ interface Props extends Partial<React.ComponentProps<typeof ToastContainer>> {
   message?: string;
 }
 
+// Every overlay/modal site-wide (both popup shells, FloatingNav, the
+// hamburger menu, PriceRequestModal) tops out at z-[9999], and several of
+// them portal straight to document.body, appended AFTER this container in
+// the DOM — with equal z-index, later DOM order wins, so a toast fired while
+// one of those is open used to render invisibly behind it. Toasts are
+// site-wide feedback and must always be visible regardless of what else is
+// open, so this stays above every one of them rather than the overlays being
+// chased down individually.
+const TOAST_Z_INDEX = 999999;
+
 export default function Toastify(props: Props) {
+  const { style, ...rest } = props;
   return (
     <div>
-      <ToastContainer {...props} />
+      <ToastContainer style={{ zIndex: TOAST_Z_INDEX, ...style }} {...rest} />
     </div>
   );
 }
