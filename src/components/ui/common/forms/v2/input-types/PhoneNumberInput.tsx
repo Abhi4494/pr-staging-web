@@ -2,7 +2,7 @@
 
 // import Icon from "@/components/svgs";
 import ImageComp from "@/components/ui/common/defaults/ImageComp";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import useOutsideClick from "@/hooks/useOutsideClick";
 import { useFormContextV2 } from "../FormProviderv2";
 import { ChevronDown, ChevronUp } from "lucide-react";
@@ -56,6 +56,17 @@ const PhoneNumberInputV2: React.FC<Props> = ({
   const phoneInputRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  // 2026-09-02 feedback — mirror the popup form's dial-code picker: the search
+  // box must take focus the moment the dropdown opens, so the user can type a
+  // country straight away instead of having to click into the field first.
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Focus AFTER the open render commits (the input only exists while isDropdownOpen).
+  // A ref+effect rather than the `autoFocus` attribute: autoFocus is flagged by
+  // jsx-a11y and also fires before the dropdown's own layout settles.
+  useEffect(() => {
+    if (isDropdownOpen) searchInputRef.current?.focus();
+  }, [isDropdownOpen]);
 
   const handleCountryChange = (iso2: string) => {
     const newCountry =
@@ -167,6 +178,7 @@ const PhoneNumberInputV2: React.FC<Props> = ({
             {/* Search Input */}
             <div className="p-2 sticky top-0 bg-white">
               <input
+                ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
