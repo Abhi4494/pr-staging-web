@@ -1,6 +1,6 @@
 import { AllCountryData, CountryData } from "@/hooks/useCountryData";
 import { ChevronDown, ChevronUp, Phone } from "lucide-react";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import ImageComp from "../defaults/ImageComp";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import useOutsideClick from "@/hooks/useOutsideClick";
@@ -62,6 +62,14 @@ function CommonPhoneInput(props: Props) {
   const [isDropdownOpen, setIsDropdownOpen] = React.useState(false);
   const [searchQuery, setSearchQuery] = React.useState<string>("");
   const mobileContainerRef = React.useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Focus the search box the moment the dropdown opens, mirroring the popup
+  // form's dial-code picker (ref+effect, not `autoFocus` — avoids the
+  // jsx-a11y warning and fires after the dropdown's own layout settles).
+  useEffect(() => {
+    if (isDropdownOpen) searchInputRef.current?.focus();
+  }, [isDropdownOpen]);
 
   // Toggle dropdown visibility
   const toggleDropdown = () => {
@@ -150,6 +158,7 @@ function CommonPhoneInput(props: Props) {
               {/* Search Input */}
               <div className="p-2 sticky top-0 bg-white">
                 <input
+                  ref={searchInputRef}
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
