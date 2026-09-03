@@ -537,17 +537,39 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   //     lineHeight: "normal",
   //     textAlign: "center",
   //   };
+  // 2026-09-03 (round 4) — `background` shorthand swapped for
+  // `backgroundColor`: the shared `.btn-fill-hover` hover sweep (style.css)
+  // adds a `background-image`, and a `background` SHORTHAND in an inline
+  // style resets `background-image` to `none` — inline styles always win
+  // over a stylesheet class, so the shorthand was silently killing the
+  // sweep on this one button. `backgroundColor` only touches its own
+  // sub-property, leaving `background-image` free for the class to set.
+  // Also added: `--btn-fill-color` (the green the border/text already use)
+  // and `--btn-fill-text` (flips the label to white once the sweep covers
+  // it) — see style.css for the full contract.
+  //
+  // 2026-09-03 (round 5) — `color` REMOVED from this object for the exact
+  // same reason `background` was: an inline style ALWAYS wins over a
+  // stylesheet rule, pseudo-class or not, so `.btn-fill-hover-invert:hover
+  // { color: var(--btn-fill-text) }` (style.css) could never have applied
+  // while `color` lived here — the label stayed green forever, which
+  // against the now-solid-green hover fill made the text disappear
+  // entirely (user-reported bug, screenshot: icon and arrow visible, no
+  // text). The idle green is now applied as the `text-[#16A34A]` Tailwind
+  // class on the <Btn> below instead, which the hover rule (higher
+  // specificity: class + pseudo) can legitimately override.
   const enquireCtaStyle: React.CSSProperties = {
     borderRadius: "999px",
-    background: "#fff",
+    // backgroundColor: "#fff",
     border: "1.5px solid #16A34A",
-    color: "#16A34A",
     fontFamily: "Inter",
     fontSize: "17px",
     fontWeight: 700,
     lineHeight: "normal",
     textAlign: "center",
     ["--btn-glow-color" as string]: "22, 163, 74",
+    ["--btn-fill-color" as string]: "#16A34A",
+    ["--btn-fill-text" as string]: "#fff",
   };
 
   return (
@@ -628,16 +650,29 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           onClick={() => setIsPriceRequestOpen(true)}
           pressScale={0.97}
           style={enquireCtaStyle}
-          className="btn-highlighted inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
+          className="btn-highlighted overflow-hidden btn-fill-hover btn-fill-hover-invert text-[#16A34A] inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
         >
-          <ImageComp
-            src={"/price-trends/excel_download_green.webp"}
-            alt="Excel download"
-            width={50}
-            height={50}
-            customClassName="w-[20px]"
-            defaultImageClassName = "object-contain w-full h-full"
-          />
+          {/* 2026-09-03 (round 4) — the icon itself is a green document
+              glyph; once `.btn-fill-hover` sweeps a SOLID GREEN fill
+              across the button on hover, the green-on-green icon nearly
+              vanished (user-reported bug, screenshot). Wrapping it in a
+              small permanent white chip guarantees contrast in both the
+              idle (white button) and hovered (green-filled) states,
+              matching the icon-tile treatment BannerCta.tsx already uses
+              for its own leading icon. */}
+          <span
+            className="flex items-center justify-center w-7 h-7 rounded-full bg-white shrink-0"
+            aria-hidden="true"
+          >
+            <ImageComp
+              src={"/price-trends/excel_download_green.webp"}
+              alt="Excel download"
+              width={50}
+              height={50}
+              customClassName="w-[20px]"
+              defaultImageClassName = "object-contain w-full h-full"
+            />
+          </span>
           {/* {unlockPriceInsightsNowText || "Unlock Price Insights Now"} */}
           {unlockPriceInsightsNowText || "Download Free Sample"}
           {/* Inline arrow glyph — kept inline (raw SVG, currentColor)

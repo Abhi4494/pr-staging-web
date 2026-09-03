@@ -140,7 +140,10 @@ function ReportOverview({
                     // className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-bold bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] rounded-tr-xl" : ""} ${
                     //   activeTab ? "bg-purple-1 font-medium" : ""
                     // }`}
-                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] rounded-tr-xl btn-highlighted-contained" : ""}`}
+                    // 2026-09-03 (round 2) — instant `hover:bg-[#FFCA33]`
+                    // swapped for `.btn-fill-hover` (style.css): same
+                    // target colour, now sweeps in left-to-right.
+                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] text-[#06243A] rounded-tr-xl btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]" : ""}`}
                     style={id === 1 ? navGradient : {}}
                   >
                     {label}

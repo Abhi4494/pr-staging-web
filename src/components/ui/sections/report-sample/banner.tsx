@@ -175,12 +175,15 @@ function Banner({ reportDetail, pricingDetails, authors, slug, requestSampleHref
                       OLD (preserved per repo rule "never delete old
                       code"):
                         className="inline-flex items-center justify-center gap-2 bg-[#FFB83C] hover:bg-[#FFC72C] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted" */}
+                  {/* 2026-09-03 (round 2) — instant `hover:bg-[#FFCA33]`
+                      swapped for `.btn-fill-hover` (style.css): same
+                      target colour, now sweeps in left-to-right. */}
                   <BannerSampleTrigger
                     href={
                       requestSampleHref ||
                       (slug ? `/cost-analysis/${slug}/requestsample` : "#")
                     }
-                    className="inline-flex items-center justify-center gap-2 bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted"
+                    className="inline-flex items-center justify-center gap-2 bg-[#ffbc00] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted btn-fill-hover [--btn-fill-color:#FFCA33]"
                   >
                     {requestSampleText || "Request Sample"}
                   </BannerSampleTrigger>

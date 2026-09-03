@@ -72,9 +72,12 @@ function BannerCta({
           tune either variant.
           OLD (preserved per repo rule "never delete old code"):
             className="...bg-[#ffbc00] text-[#06243A] shadow-[0_4px_14px_rgba(255,188,0,0.35)] hover:shadow-[0_6px_18px_rgba(255,188,0,0.5)] hover:bg-[#FFCA33] transition-all btn-highlighted" */}
+      {/* 2026-09-03 (round 4) — instant `hover:bg-[#FFCA33]` swapped for
+          `.btn-fill-hover` (style.css): the same target colour now sweeps
+          in left-to-right on hover instead of flipping instantly. */}
       <BannerSampleTrigger
         href={href}
-        className="group flex items-center justify-between gap-3 w-full px-3 py-2.5 rounded-xl border border-white/20 bg-[#ffbc00] text-[#06243A] shadow-[0_4px_14px_rgba(255,188,0,0.35)] hover:shadow-[0_6px_18px_rgba(255,188,0,0.5)] hover:bg-[#FFCA33] transition-all btn-highlighted"
+        className="group flex items-center justify-between gap-3 w-full px-3 py-2.5 rounded-xl border border-white/20 bg-[#ffbc00] text-[#06243A] shadow-[0_4px_14px_rgba(255,188,0,0.35)] hover:shadow-[0_6px_18px_rgba(255,188,0,0.5)] transition-all btn-highlighted btn-fill-hover [--btn-fill-color:#FFCA33]"
       >
         <span className="flex items-center gap-2.5 min-w-0">
           <span
