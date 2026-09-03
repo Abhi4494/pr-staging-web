@@ -99,7 +99,7 @@ function MCRReportsList({ className, style, reportList }: Props) {
                     // /no_image_available.jpg sitewide, but for MCR reports
                     // the user-facing convention is the book mock-up.
                     // fallbackSrc="/mcr-book-image.webp"
-                    fallbackSrc="/procurement_book_mockup.webp"
+                    fallbackSrc="/procurement_book_mockup-v2.webp"
                   />
                   {
                     <span className="absolute top-2 left-2 bg-blue-2 text-white px-2 py-2 rounded text-xs">

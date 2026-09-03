@@ -478,7 +478,7 @@ export default async function LocalizedMCRReportDetailLayout({
     name: data.MetaTitle || title,
     description: data.MetaDescription || shortDescription,
     url: pageUrl,
-    image: `${baseUrl}/banner-right-img.webp`,
+    image: `${baseUrl}/banner-right-img-v2.webp`,
     datePublished: data.CreatedDate || "",
     // OLD (bug — used the CREATE date as dateModified; preserved per repo rule):
     //   dateModified: data.CreatedDate || "",
@@ -494,7 +494,7 @@ export default async function LocalizedMCRReportDetailLayout({
     name: title,
     description: data.MetaDescription || shortDescription,
     url: pageUrl,
-    image: `${baseUrl}/banner-right-img.webp`,
+    image: `${baseUrl}/banner-right-img-v2.webp`,
     category: Array.isArray(data.categories)
       ? data.categories.map((c: { CategoryName: string }) => c.CategoryName).filter(Boolean)
       : undefined,
