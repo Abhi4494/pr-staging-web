@@ -741,9 +741,28 @@
    coincidental-not-correct behaviour worth not shipping). Scoping the
    swap to only the button that actually declares `--btn-fill-text`
    removes that risk instead of relying on the fallback never mattering. */
+/* 2026-09-03 (round 5) — `overflow: hidden` folded into the shared class
+   itself instead of being bolted onto individual call sites (BannerCta.tsx
+   and PriceCarousel.tsx had each grown their own ad-hoc `overflow-hidden`
+   Tailwind class to stop the sweep `::before` from visibly poking past a
+   rounded corner mid-transition). Centralising it here means every current
+   AND future `.btn-fill-hover` button gets the clip for free — no need to
+   remember to add it per instance again. This is safe precisely because
+   `overflow` only clips a box's DESCENDANTS (the `::before` pseudo counts
+   as one); it never clips the box's OWN `box-shadow` (used by the static
+   drop shadow and by `.btn-highlighted`'s glow on the same element) — that
+   only happens when an ANCESTOR has `overflow: hidden` and the shadow
+   bleeds past ITS bounds (see the `.btn-highlighted-contained` note above
+   for that separate, real bug). So folding it in here costs nothing.
+   OLD per-instance workaround (preserved per repo rule "never delete old
+   code" — now redundant, safe to leave or strip next time either file is
+   touched):
+     BannerCta.tsx      className="group overflow-hidden flex ..."
+     PriceCarousel.tsx  className="btn-highlighted overflow-hidden ..." */
 .btn-fill-hover {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
 }
 .btn-fill-hover::before {
   content: "";
@@ -757,11 +776,26 @@
   transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
   will-change: transform;
 }
-.btn-fill-hover:hover::before,
+/* 2026-09-03 (round 5) — `:hover` split out from `:focus-visible` and
+   gated behind `(hover: hover) and (pointer: fine)` so the sweep only
+   fires on devices that can actually hover (mouse/trackpad). Without this,
+   `:hover` on a touchscreen applies on tap and then STAYS applied (there's
+   no pointer to move away and un-hover), so the fill looked "stuck" filled
+   in until the user tapped elsewhere. `:focus-visible` is left ungated —
+   that's keyboard-driven (Tab), not a hover state, and touch devices don't
+   produce it, so there's nothing to gate there. */
+@media (hover: hover) and (pointer: fine) {
+  .btn-fill-hover:hover::before {
+    transform: scaleX(1);
+  }
+  .btn-fill-hover-invert:hover {
+    color: var(--btn-fill-text, inherit);
+    transition: color 0.25s ease 0.1s;
+  }
+}
 .btn-fill-hover:focus-visible::before {
   transform: scaleX(1);
 }
-.btn-fill-hover-invert:hover,
 .btn-fill-hover-invert:focus-visible {
   color: var(--btn-fill-text, inherit);
   transition: color 0.25s ease 0.1s;

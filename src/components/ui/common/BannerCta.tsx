@@ -43,6 +43,20 @@ type Props = {
   // pass 2026-05-27. Pass an empty string or `null` to omit it.
   caption?: string | null;
   className?: string;
+  // 2026-09-03 — PCR-product-only request: drop the breathing amber glow
+  // (`.btn-highlighted`) on this button. Defaulted `true` so every other
+  // caller (MCR banner, localized reports/[slug] layout) keeps the glow;
+  // only preseability-report/Banner.tsx passes `pulse={false}`.
+  pulse?: boolean;
+  // 2026-09-03 — PCR-product-only request: force the label onto ONE
+  // line instead of wrapping, WITHOUT widening the pill past the fixed
+  // column it shares with the banner image above (that column is what
+  // keeps the CTA's left/right edges flush with the image — widening
+  // the pill to fit a nowrap label would break that alignment). Tightens
+  // padding/gaps/icon-tile/arrow size and drops to a smaller, nowrap
+  // label instead. Defaulted `false` so every other caller (MCR banner,
+  // localized reports/[slug] layout) keeps the original sizing.
+  dense?: boolean;
 };
 
 function BannerCta({
@@ -51,6 +65,8 @@ function BannerCta({
   icon,
   caption = "Trusted by 200+ Clients",
   className = "w-full",
+  pulse = true,
+  dense = false,
 }: Props) {
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
@@ -75,23 +91,31 @@ function BannerCta({
       {/* 2026-09-03 (round 4) — instant `hover:bg-[#FFCA33]` swapped for
           `.btn-fill-hover` (style.css): the same target colour now sweeps
           in left-to-right on hover instead of flipping instantly. */}
+      {/* 2026-09-03 (round 5) — the `overflow-hidden` that used to be
+          bolted on here (to stop the sweep poking past the rounded corner
+          mid-transition) is now baked into `.btn-fill-hover` itself in
+          style.css, so it doesn't need repeating at every call site.
+          OLD (preserved per repo rule "never delete old code"):
+            className="group overflow-hidden flex items-center ..." */}
       <BannerSampleTrigger
         href={href}
-        className="group flex items-center justify-between gap-3 w-full px-3 py-2.5 rounded-xl border border-white/20 bg-[#ffbc00] text-[#06243A] shadow-[0_4px_14px_rgba(255,188,0,0.35)] hover:shadow-[0_6px_18px_rgba(255,188,0,0.5)] transition-all btn-highlighted btn-fill-hover [--btn-fill-color:#FFCA33]"
+        className={`group flex items-center justify-between gap-3 w-full ${dense ? "px-2.5 py-2" : "px-3 py-2.5"} rounded-xl border border-white/20 bg-[#ffbc00] text-[#06243A] shadow-[0_4px_14px_rgba(255,188,0,0.35)] hover:shadow-[0_6px_18px_rgba(255,188,0,0.5)] transition-all ${pulse ? "btn-highlighted" : ""} btn-fill-hover [--btn-fill-color:#FFCA33]`}
       >
-        <span className="flex items-center gap-2.5 min-w-0">
+        <span className={`flex items-center min-w-0 ${dense ? "gap-2" : "gap-2.5"}`}>
           <span
-            className="flex items-center justify-center w-8 h-8 rounded-md bg-[#06243A]/15 shrink-0"
+            className={`flex items-center justify-center rounded-md bg-[#06243A]/15 shrink-0 ${dense ? "w-7 h-7" : "w-8 h-8"}`}
             aria-hidden="true"
           >
             {icon}
           </span>
-          <span className="font-bold text-sm leading-tight whitespace-normal">
+          <span
+            className={`font-bold leading-tight ${dense ? "text-xs whitespace-nowrap tracking-tight shrink-0" : "text-sm whitespace-normal"}`}
+          >
             {label}
           </span>
         </span>
         <ArrowRight
-          size={18}
+          size={dense ? 16 : 18}
           aria-hidden="true"
           className="shrink-0 transition-transform group-hover:translate-x-0.5"
         />

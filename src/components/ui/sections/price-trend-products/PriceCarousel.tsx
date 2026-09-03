@@ -21,7 +21,12 @@ import PopupModalV2 from "../../common/popups/v2/PopupModalV2";
 import { downloadFreeSampleConfig } from "../../common/popups/v2/configs";
 // 2026-09-03 — trailing circular arrow bullet on the green CTA below (see
 // `enquireCtaStyle` + the `<Btn>` render). Already a project dependency
-// (BannerCta.tsx uses the same icon at the same size).
+// (BannerCta.tsx uses the same icon at the same size). RETIRED round 7
+// (same day, see the `<Btn>` render below) — the only usage is now inside
+// a preserved OLD-code comment block, so the import itself is otherwise
+// unused; disabled rather than removed per repo rule "never delete old
+// code" — restore the lint check when that block is ever uncommented.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { ArrowRight } from "lucide-react";
 // "Latest Developments" card (2026-05-28) — RETIRED on resource-center
 // 2026-07-24. This right-column bordered card (opened a modal) is REPLACED by
@@ -571,16 +576,20 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   // button can't overflow its card at any width in between.
   const enquireCtaStyle: React.CSSProperties = {
     borderRadius: "999px",
-    // backgroundColor: "#fff",
-    border: "1.5px solid #16A34A",
+    backgroundColor: "#fff",
+    // border: "1.5px solid #16A34A",
+    border: "1px solid #ff0000",
     fontFamily: "Inter",
     fontSize: "clamp(13px, 4.2vw, 17px)",
     fontWeight: 700,
     lineHeight: "normal",
     textAlign: "center",
-    ["--btn-glow-color" as string]: "22, 163, 74",
-    ["--btn-fill-color" as string]: "#16A34A",
-    ["--btn-fill-text" as string]: "#fff",
+    // ["--btn-glow-color" as string]: "22, 163, 74",
+    // ["--btn-fill-color" as string]: "#16A34A",
+    // ["--btn-fill-text" as string]: "#fff",
+    ["--btn-glow-color" as string]: "255, 0, 0",
+    // ["--btn-fill-color" as string]: "#ff0000",
+    // ["--btn-fill-text" as string]: "#fff",
   };
 
   return (
@@ -669,12 +678,25 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             shrink below and the `fontSize: clamp(...)` in
             `enquireCtaStyle` above; all three trims target the same
             320px failure. */}
+        {/* 2026-09-03 (round 7) — Enquire CTA accent swapped green
+            (`#16A34A`) → red (matches the Ext links accent swap on the
+            same day, see ExtLinks.tsx round 4). `--btn-fill-color` /
+            `--btn-fill-text` are commented out (not repointed to a red
+            fill) and `btn-fill-hover`/`btn-fill-hover-invert` dropped
+            from the className, so this button now renders a flat red
+            outline/text with the `.btn-highlighted` glow only — no
+            hover-fill sweep, unlike every other red/amber CTA in this
+            repo. That's intentional for this instance, not an
+            oversight. OLD (preserved per repo rule "never delete old
+            code"):
+              style: --btn-glow-color: 22, 163, 74; --btn-fill-color: #16A34A; --btn-fill-text: #fff
+              className="btn-highlighted overflow-hidden btn-fill-hover btn-fill-hover-invert text-[#16A34A] inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full" */}
         <Btn
           type="button"
           onClick={() => setIsPriceRequestOpen(true)}
           pressScale={0.97}
           style={enquireCtaStyle}
-          className="btn-highlighted overflow-hidden btn-fill-hover btn-fill-hover-invert text-[#16A34A] inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full"
+          className="btn-highlighted overflow-hidden text-red-500 inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full"
         >
           {/* 2026-09-03 (round 4) — the icon itself is a green document
               glyph; once `.btn-fill-hover` sweeps a SOLID GREEN fill
@@ -719,13 +741,19 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           </svg> */}
           {/* 2026-09-03 — trailing circular arrow bullet, matching the green
               CTA reference (row 2, right button): solid green circle, white
-              chevron. Replaces the plain-text-only trailing edge above. */}
-          <span
+              chevron. Replaces the plain-text-only trailing edge above.
+              RETIRED round 7 (same day) alongside the green→red accent
+              swap above — a solid green bullet no longer matched the
+              button's new red accent, and no red replacement was
+              requested, so the trailing bullet is dropped rather than
+              recoloured. Preserved per repo rule "never delete old
+              code". */}
+          {/* <span
             className="flex items-center justify-center w-7 h-7 mob-lg:w-6 mob-lg:h-6 rounded-full bg-[#16A34A] text-white shrink-0"
             aria-hidden="true"
           >
             <ArrowRight size={16} />
-          </span>
+          </span> */}
         </Btn>
       </div>
 

@@ -187,13 +187,31 @@ function ExtLinks({
                     {/* 2026-09-03 (round 2) — instant `hover:bg-[#FFCA33]`
                         swapped for `.btn-fill-hover` (style.css): same
                         target colour, now sweeps in left-to-right. */}
+                    {/* 2026-09-03 (round 3, PCR-product-only) — team request:
+                        this pill must no longer share the CTA's `#ffbc00`
+                        amber (the banner CTA is amber; this nav pill now
+                        reads as its own accent). First tried emerald
+                        (`#10B981`/`#059669`) — team review found green
+                        didn't read well here — RETIRED same day, kept per
+                        repo rule "never delete old code":
+                          "font-semibold bg-[#10B981] text-white btn-highlighted-contained btn-fill-hover [--btn-fill-color:#059669] [--btn-glow-color:16,185,129]"
+                        Round 4 — Tailwind red-600 (`#DC2626` base →
+                        `#B91C1C` fill-hover, white text), user-picked from
+                        4 red options. High-contrast against the gray-1 nav
+                        strip and distinct from both the amber CTA and the
+                        plain-blue "Back to Product Details" state.
+                        `--btn-glow-color` overridden to the same red (RGB)
+                        so the `.btn-highlighted-contained` pulse tints
+                        red instead of amber/green. OLD ROUND 0 (preserved
+                        per repo rule "never delete old code"):
+                          "font-semibold bg-[#ffbc00] text-[#06243A] btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]" */}
                     <EnhancedTextLink
                       href={linkHref}
                       icon={linkIcon}
                       iconPosition="left"
                       className={`${
                         !isOnRequestSample
-                          ? "font-semibold bg-[#ffbc00] text-[#06243A] btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]"
+                          ? "font-semibold bg-[#B91C1C] text-white btn-highlighted-contained btn-fill-hover [--btn-fill-color:#991B1B] [--btn-glow-color:220,38,38]"
                           : "bg-blue-5 text-white hover:opacity-90"
                       } rounded-sm px-4 py-2 w-full h-full lg:flex-1 justify-center whitespace-nowrap transition-colors`}
                     >

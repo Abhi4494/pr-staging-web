@@ -332,7 +332,7 @@ export default async function LocalizedMCRReportDetailLayout({
       rightSection: (
         <div className="min-w-[250px] flex flex-col gap-3">
           <Image
-            src={"/mcr-book-image.webp"}
+            src={"/mcr-book-image-v2.webp"}
             alt="Production Cost Report"
             width={500}
             height={500}
@@ -353,6 +353,10 @@ export default async function LocalizedMCRReportDetailLayout({
             }
             icon={<Factory size={18} strokeWidth={2.25} />}
             className="w-11/12 self-end"
+            // 2026-09-03 — team request: drop the pulsing amber glow on
+            // the MCR banner CTA (matches the PCR-product banner, which
+            // already opts out — see BannerCta.tsx `pulse` prop).
+            pulse={false}
           />
         </div>
       ),
