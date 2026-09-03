@@ -490,15 +490,34 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   // keeps the two CTAs visually consistent on the page. The spec's
   // box-shadow layers (inset white-40% + amber drop + amber bloom)
   // are honored verbatim.
+  //
+  // 2026-09-03 — team request (round 1): restyle to a solid `#FFB83C`/navy
+  // pill was tried, then REVERTED (round 2) — the ask was never the fill
+  // color, it was the pulsing/glowing border used on price-watch.ai's
+  // buy-now buttons (`.subsPlan { border: 2px solid #ffbc00; animation:
+  // 1.5s infinite pulse-border; }`). Colour/background restored to the
+  // original white/red pill; the pulsing amber border is added separately
+  // via the `.pt-pulse-border` class (style.css) on the Btn below.
+  // ROUND-1 ATTEMPT (preserved per repo rule "never delete old code"):
+  //   const enquireCtaStyle: React.CSSProperties = {
+  //     borderRadius: "999px",
+  //     background: "#FFB83C",
+  //     boxShadow:
+  //       "0 0 0 1px rgba(255, 255, 255, 0.40) inset, 0 8px 24px -6px rgba(61, 39, 0, 0.80), 0 0 28px 0 rgba(61, 39, 0, 0.50)",
+  //     color: "#06243A",
+  //     fontFamily: "Inter",
+  //     fontSize: "17px",
+  //     fontWeight: 700,
+  //     lineHeight: "normal",
+  //     textAlign: "center",
+  //   };
   const enquireCtaStyle: React.CSSProperties = {
     borderRadius: "999px",
-    // background: "#FFB83C",
     background: "#fff",
     boxShadow:
       "0 0 0 1px rgba(255, 255, 255, 0.40) inset, 0 8px 24px -6px rgba(61, 39, 0, 0.80), 0 0 28px 0 rgba(61, 39, 0, 0.50)",
     color: "#ff0000",
     fontFamily: "Inter",
-    // fontSize: "14px",
     fontSize: "17px",
     fontWeight: 700,
     lineHeight: "normal",
@@ -570,12 +589,17 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             to the same destination. `mt-1` gives a touch of breathing
             room above the button without breaking the card's overall
             vertical rhythm. */}
+        {/* 2026-09-03 — `.pt-pulse-border` (style.css) adds the pulsing
+            amber border price-watch.ai's buy-now buttons use
+            (`.subsPlan { border: 2px solid #ffbc00; animation: 1.5s
+            infinite pulse-border; }`) without touching this button's
+            existing fill/text colour. */}
         <Btn
           type="button"
           onClick={() => setIsPriceRequestOpen(true)}
           pressScale={0.97}
           style={enquireCtaStyle}
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
+          className="pt-pulse-border inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
         >
           <ImageComp
             src={"/price-trends/excel_download_green.webp"}
