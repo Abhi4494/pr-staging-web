@@ -95,6 +95,19 @@ function PlanCard({
         id ?? 0
       } relative`}
     >
+      {/* 2026-09-03 — Premium/Enterprise (id 2/3) are two REAL stacked
+          Figma frames (outer solid colour, inner translucent glass),
+          not a CSS gradient trick (explicitly flagged: no gradients).
+          This inner frame is a plain absolutely-positioned sibling,
+          `-z-10` so it paints behind the (non-positioned) content below
+          per normal stacking order — see `.pricing-side-card-N-inner`
+          in style.css. */}
+      {(id === 2 || id === 3) && (
+        <div
+          aria-hidden="true"
+          className={`pricing-side-card-${id}-inner absolute inset-0 rounded-lg -z-10 pointer-events-none`}
+        />
+      )}
       <div className="p-4">
         <div className="mb-2 font-light">{plan}</div>
         <div className="flex items-baseline space-x-2">
@@ -108,11 +121,15 @@ function PlanCard({
         </div>
       </div>
       {discount && (
-        <span className="absolute top-2 right-2 bg-white/20 text-xs text-white px-2 py-0.5 rounded">
+        <span className="pricing-discount-badge absolute top-2 right-2 px-2 py-0.5">
           {discount}
         </span>
       )}
-      <div className="pricing-side-card-footer  rounded-b-lg">
+      <div
+        className={`pricing-side-card-footer pricing-side-card-footer-${
+          id ?? 0
+        } rounded-b-lg`}
+      >
         <Link
           href={{
             pathname: "/purchase/buymrrreport",
