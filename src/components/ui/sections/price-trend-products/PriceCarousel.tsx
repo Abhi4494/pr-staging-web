@@ -558,12 +558,23 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   // text). The idle green is now applied as the `text-[#16A34A]` Tailwind
   // class on the <Btn> below instead, which the hover rule (higher
   // specificity: class + pseudo) can legitimately override.
+  // 2026-09-03 (round 6) — `fontSize` switched from a fixed `17px` to a
+  // `clamp()` so the label shrinks on its own down to 320px viewports
+  // instead of forcing the button (and the whole sticky card) wider than
+  // its container. Fixed 17px + the two 28px icon chips + gap/padding left
+  // only ~136px for "Download Free Sample" at 320px — nowhere near enough,
+  // so the button's own text pushed past the card edge and off the right
+  // side of the viewport (user-reported, screenshot at 320px). `clamp()`
+  // still resolves to the exact `17px` from before everywhere the card has
+  // room (tab-lg and up); it only steps down on narrow phones. Paired with
+  // the `mob-lg:`/`mob-sm:` padding+gap trims and `w-full` below so the
+  // button can't overflow its card at any width in between.
   const enquireCtaStyle: React.CSSProperties = {
     borderRadius: "999px",
     // backgroundColor: "#fff",
     border: "1.5px solid #16A34A",
     fontFamily: "Inter",
-    fontSize: "17px",
+    fontSize: "clamp(13px, 4.2vw, 17px)",
     fontWeight: 700,
     lineHeight: "normal",
     textAlign: "center",
@@ -645,12 +656,25 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             Request-Sample CTA site-wide.
             OLD (preserved per repo rule "never delete old code"):
               className="pt-pulse-border inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap" */}
+        {/* 2026-09-03 (round 6) — 320px overflow fix: `whitespace-nowrap`
+            dropped (the label can wrap to a second line under the icon row
+            instead of forcing the button wider than its card) and `w-full`
+            added so the button's own box can never exceed the card's
+            content width in the first place — previously it was shrink-
+            to-fit (`inline-flex`, no width class), so on narrow phones the
+            unbreakable one-line label pushed the whole button past the
+            card edge and off the right side of the viewport. `gap-2 px-5`
+            step down to `gap-1.5 px-3` at `mob-lg` (≤576px) and further to
+            `px-2` at `mob-sm` (≤320px) — see the matching icon-chip
+            shrink below and the `fontSize: clamp(...)` in
+            `enquireCtaStyle` above; all three trims target the same
+            320px failure. */}
         <Btn
           type="button"
           onClick={() => setIsPriceRequestOpen(true)}
           pressScale={0.97}
           style={enquireCtaStyle}
-          className="btn-highlighted overflow-hidden btn-fill-hover btn-fill-hover-invert text-[#16A34A] inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
+          className="btn-highlighted overflow-hidden btn-fill-hover btn-fill-hover-invert text-[#16A34A] inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full"
         >
           {/* 2026-09-03 (round 4) — the icon itself is a green document
               glyph; once `.btn-fill-hover` sweeps a SOLID GREEN fill
@@ -661,7 +685,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
               matching the icon-tile treatment BannerCta.tsx already uses
               for its own leading icon. */}
           <span
-            className="flex items-center justify-center w-7 h-7 rounded-full bg-white shrink-0"
+            className="flex items-center justify-center w-7 h-7 mob-lg:w-6 mob-lg:h-6 rounded-full bg-white shrink-0"
             aria-hidden="true"
           >
             <ImageComp
@@ -697,7 +721,7 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
               CTA reference (row 2, right button): solid green circle, white
               chevron. Replaces the plain-text-only trailing edge above. */}
           <span
-            className="flex items-center justify-center w-7 h-7 rounded-full bg-[#16A34A] text-white shrink-0"
+            className="flex items-center justify-center w-7 h-7 mob-lg:w-6 mob-lg:h-6 rounded-full bg-[#16A34A] text-white shrink-0"
             aria-hidden="true"
           >
             <ArrowRight size={16} />
