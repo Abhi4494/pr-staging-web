@@ -53,7 +53,7 @@ function Card({ report }: { report: API_MCR_Reports_List_TYPE }) {
           // mockup the /reports listing already uses (see mcr-reports/ReportsList
           // fallbackSrc), so null-image cards look identical to populated ones.
           // NOTE: permanent fix is backend — populate Image on image-less records.
-          fallbackSrc="/procurement_book_mockup.webp"
+          fallbackSrc="/procurement_book_mockup-v2.webp"
         />
       </div>
       {/* Card content */}

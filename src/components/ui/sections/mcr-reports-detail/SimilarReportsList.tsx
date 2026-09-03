@@ -58,7 +58,7 @@ function SimilarReportSList() {
                     // mock-up — same fallback used on the MCR reports
                     // listing page so detail-page similar-reports cards
                     // stay visually consistent with the listing grid.
-                    fallbackSrc="/procurement_book_mockup.webp"
+                    fallbackSrc="/procurement_book_mockup-v2.webp"
                   />
                   <p>
                     Price Starting From <br></br>

@@ -229,7 +229,7 @@ const CheckoutForm = (props: Props) => {
             <div className="flex items-center md:item-start gap-3 rounded-md p-4 border border-gray-4 mb-2 @container">
               <Image
                 // src="/report-sec-img.webp"
-                src="/mcr-book-image.webp"
+                src="/mcr-book-image-v2.webp"
                 alt="Book"
                 width={100}
                 height={50}
@@ -240,7 +240,7 @@ const CheckoutForm = (props: Props) => {
                   <div className="font-medium text-base leading-relaxed flex">
                     <Image
                       // src="/report-sec-img.webp"
-                      src="/mcr-book-image.webp"
+                      src="/mcr-book-image-v2.webp"
                       alt="Book"
                       width={100}
                       height={50}

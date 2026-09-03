@@ -240,7 +240,7 @@ const PCRReportCheckoutForm = (props: Props) => {
             </h2>
             <div className="flex items-center md:item-start gap-3 rounded-md p-4 border border-gray-4 mb-2 @container">
               <Image
-                src="/report-sec-img.webp"
+                src="/report-detail-img-without-shadow-v2.webp"
                 alt="Book"
                 width={100}
                 height={50}
@@ -250,7 +250,7 @@ const PCRReportCheckoutForm = (props: Props) => {
                 <div className="flex items-center flex-col md:flex-row justify-between gap-4 wrap">
                   <div className="font-medium text-base leading-relaxed flex">
                     <Image
-                      src="/report-sec-img.webp"
+                      src="/report-detail-img-without-shadow-v2.webp"
                       alt="Book"
                       width={100}
                       height={50}

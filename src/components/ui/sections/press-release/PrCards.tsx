@@ -47,7 +47,7 @@ const PrCards = () => {
               <div className="flex-shrink-0">
                 <ImageComp
                   src={card.image}
-                  fallbackSrc="/procurement_book_mockup.webp"
+                  fallbackSrc="/procurement_book_mockup-v2.webp"
                   alt={card.title}
                   width={206}
                   height={200}

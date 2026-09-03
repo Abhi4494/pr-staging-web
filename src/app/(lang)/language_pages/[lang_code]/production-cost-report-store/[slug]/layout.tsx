@@ -257,7 +257,7 @@ export default async function Layout({
     description: seoData?.MetaDescription || "",
     url: pageUrl,
     productName,
-    image: `${baseUrl}/banner-right-img.webp`,
+    image: `${baseUrl}/banner-right-img-v2.webp`,
     datePublished: (typedResp.CreatedDate as string) || "",
     // OLD (bug — used the CREATE date as dateModified; preserved per repo rule):
     //   dateModified: (typedResp.CreatedDate as string) || "",
@@ -269,7 +269,7 @@ export default async function Layout({
     name: seoData?.MetaTitle || `${productName} Production Cost Analysis Report`,
     description: seoData?.MetaDescription || "",
     url: pageUrl,
-    image: `${baseUrl}/banner-right-img.webp`,
+    image: `${baseUrl}/banner-right-img-v2.webp`,
     slug,
     category: (typedResp.category as Record<string, string>)?.CategoryName as
       | string
