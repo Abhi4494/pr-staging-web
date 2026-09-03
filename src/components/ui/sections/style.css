@@ -281,41 +281,72 @@
   );
   backdrop-filter: blur(20px);
 }
+/* 2026-09-03 — restyled per Figma handoff for the MCR/PCR report +
+   product "Choose What's Right for You" pricing card (screenshot +
+   exact CSS values supplied by the user). RETIRED gradients kept per
+   repo convention:
+     .pricing-side-card-1 {
+       border-radius: 8px;
+       background: linear-gradient(278deg, #35007a 3.93%, #5b00d2 98.04%);
+     }
+     .pricing-side-card-2 {
+       border-radius: 8px;
+       background:
+         linear-gradient(
+             -20deg,
+             #22083b 30%,
+             #2f1b58 47%,
+             #ca2a92 80%,
+             #3d286b 84%,
+             #26134b 100%
+           )
+           bottom right / 100% 50% no-repeat,
+         linear-gradient(
+             65deg,
+             #22083b 10%,
+             #2f1b58 24%,
+             #ca2a92 44%,
+             #3d286b 64%,
+             #26134b 80%
+           )
+           top right / 100% 50% no-repeat;
+     }
+     .pricing-side-card-3 {
+       background: linear-gradient(
+         45deg,
+         #c20606 1%,
+         #3d286b 40%,
+         #26134b 70%,
+         #22083b 90%,
+         #6082e1
+       );
+     }
+*/
 .pricing-side-card-1 {
   border-radius: 8px;
-  background: linear-gradient(278deg, #35007a 3.93%, #5b00d2 98.04%);
+  background: #3b0764;
 }
+/* Premium/Enterprise are actually TWO stacked Figma frames of identical
+   size — an OUTER solid-colour frame and an INNER translucent glass
+   frame on top of it (clarified by the user 2026-09-03 after the first
+   pass only had the inner frame's CSS). NO gradient trick this round —
+   that's exactly what the user flagged: two REAL nested elements, each
+   a plain solid colour, matching the two real Figma frames. The outer
+   class below is the card's own background; `-inner` is a separate
+   absolutely-positioned child the JSX renders on top of it (see
+   MCRPricingCard.tsx / PCRPricingCard.tsx PlanCard — id 2/3 only). */
 .pricing-side-card-2 {
   border-radius: 8px;
-  background:
-    linear-gradient(
-        -20deg,
-        #22083b 30%,
-        #2f1b58 47%,
-        #ca2a92 80%,
-        #3d286b 84%,
-        #26134b 100%
-      )
-      bottom right / 100% 50% no-repeat,
-    linear-gradient(
-        65deg,
-        #22083b 10%,
-        #2f1b58 24%,
-        #ca2a92 44%,
-        #3d286b 64%,
-        #26134b 80%
-      )
-      top right / 100% 50% no-repeat;
+  background: #4c1d95;
+}
+.pricing-side-card-2-inner,
+.pricing-side-card-3-inner {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(4.900000095367432px);
 }
 .pricing-side-card-3 {
-  background: linear-gradient(
-    45deg,
-    #c20606 1%,
-    #3d286b 40%,
-    #26134b 70%,
-    #22083b 90%,
-    #6082e1
-  );
+  border-radius: 8px;
+  background: #5b21b6;
 }
 .pricing-side-card-4 {
   background: linear-gradient(
@@ -331,6 +362,29 @@
 .pricing-side-card-footer {
   background: rgba(0, 0, 0, 0.39);
   backdrop-filter: blur(4.900000095367432px);
+}
+/* Per-plan "Buy Now" footer fill (Figma handoff 2026-09-03) — applied
+   ALONGSIDE `.pricing-side-card-footer` above (same specificity,
+   declared after it, so only `background` is overridden; the blur +
+   `rounded-b-lg` from the JSX still apply). */
+.pricing-side-card-footer-1 {
+  background: #1e0338;
+}
+.pricing-side-card-footer-2 {
+  background: #2e1065;
+}
+.pricing-side-card-footer-3 {
+  background: #3b0764;
+}
+
+.pricing-discount-badge {
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.59);
+  color: #fff;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: normal;
 }
 
 .cost-new-btn-v2 {
@@ -403,47 +457,186 @@
   transition: background 1s ease-in-out;
 }
 
-/* 2026-09-03 — Price Trend "Download Free Sample" CTA (PriceCarousel.tsx):
-   pulsing amber ring, matching price-watch.ai's buy-now buttons exactly
-   (`.subsPlan { border: 2px solid #ffbc00; animation: 1.5s infinite
-   pulse-border; }` — keyframes extracted from price-watch.ai/buy-now/
-   devtools by the user; the earlier border-color-only guess was wrong).
-   The ring itself is added as an EXTRA box-shadow layer stacked on top of
-   the button's existing 3 layers (inset highlight + drop shadow + glow —
-   set inline via `enquireCtaStyle` in PriceCarousel.tsx) so the pulse is
-   the only new thing and the pre-existing look survives underneath it. */
-@keyframes pulse-border {
-  0% {
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.4) inset,
-      0 8px 24px -6px rgba(61, 39, 0, 0.8),
-      0 0 28px 0 rgba(61, 39, 0, 0.5),
-      0 0 0 0 rgba(255, 209, 102, 0.7);
-  }
-  70% {
-    box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.4) inset,
-      0 8px 24px -6px rgba(61, 39, 0, 0.8),
-      0 0 28px 0 rgba(61, 39, 0, 0.5),
-      0 0 0 10px rgba(255, 209, 102, 0);
-  }
+/* 2026-09-03 (round 1, commit b69ddc6d) — Price Trend "Download Free
+   Sample" CTA (PriceCarousel.tsx): pulsing amber ring, matching
+   price-watch.ai's buy-now buttons (`.subsPlan { border: 2px solid
+   #ffbc00; animation: 1.5s infinite pulse-border; }` — keyframes
+   extracted from price-watch.ai/buy-now/ devtools by the user).
+   RETIRED round 2 same day — team review: this ripple-once-then-fade
+   ring read as "near invisible" at normal viewing distance. Superseded
+   by the unified `.btn-highlighted` glow below, wired onto every
+   Request-Sample/CTA button site-wide, not just this one. Kept per
+   repo convention:
+
+   @keyframes pulse-border {
+     0% {
+       box-shadow:
+         0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+         0 8px 24px -6px rgba(61, 39, 0, 0.8),
+         0 0 28px 0 rgba(61, 39, 0, 0.5),
+         0 0 0 0 rgba(255, 209, 102, 0.7);
+     }
+     70% {
+       box-shadow:
+         0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+         0 8px 24px -6px rgba(61, 39, 0, 0.8),
+         0 0 28px 0 rgba(61, 39, 0, 0.5),
+         0 0 0 10px rgba(255, 209, 102, 0);
+     }
+     100% {
+       box-shadow:
+         0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+         0 8px 24px -6px rgba(61, 39, 0, 0.8),
+         0 0 28px 0 rgba(61, 39, 0, 0.5),
+         0 0 0 0 rgba(255, 209, 102, 0);
+     }
+   }
+   .pt-pulse-border {
+     border: 2px solid #ffbc00;
+     animation: 1.5s infinite pulse-border;
+   }
+   @media (prefers-reduced-motion: reduce) {
+     .pt-pulse-border {
+       animation: none;
+     }
+   }
+*/
+
+/* 2026-09-03 (round 2) — UNIFIED "highlighted" CTA glow (`.btn-highlighted`).
+   `btn-highlighted` was already sprinkled on BannerCta.tsx and
+   report-sample/banner.tsx by round 1 with NO matching CSS anywhere —
+   a dead class name, pure no-op. Team feedback: the goal was never a
+   single button's ring, it's "highlight the button as much as
+   possible" on every Request-Sample/primary-CTA button site-wide, with
+   a reference screenshot of price-watch.ai-style neon halo buttons.
+   This is a persistent multi-layer blurred amber HALO that breathes in
+   size/intensity (rather than rippling once and vanishing like round
+   1's `pulse-border`) — box-shadow automatically follows the element's
+   own border-radius, so the same class works on pills, rounded-xl
+   cards and rounded-sm tabs alike. Colour is the shared `#ffbc00` CTA
+   token so the glow always reads as part of the button, not a
+   mismatched effect layered on top.
+
+   2026-09-03 (round 3) — two real bugs found in the wild (screenshot,
+   production-cost-report-store/[slug]): (1) the banner CTA's glow got
+   flat-CLIPPED because BannerCta.tsx sits inside
+   preseability-report/Banner.tsx's `<section ... overflow-hidden>`
+   (there for the decorative background pattern) — an outer box-shadow
+   glow can NEVER escape an `overflow:hidden` ancestor, no matter how
+   small; (2) the nav-strip "Request Sample" pill's glow was wide enough
+   to visibly wash over "Methodology" next to it (only `gap-3`/12px
+   between pills). Fixes: BannerCta.tsx now uses `.btn-highlighted-
+   contained` (inset, below) instead of the outer glow — same fix
+   pattern as ReportOverview.tsx's tab bar. The outer glow's own default
+   radius was also shrunk (was blur 16/32px + spread 4/12px, peaking at
+   28/56px + 8/20px — now 10/20px + 2/6px, peaking ~18/36 + 4/10) so it
+   reads as a tight halo hugging the button instead of a wide floodlight
+   bleeding into neighbours.
+
+   TO EXPERIMENT: every number that shapes the glow is a CSS custom
+   property with a default on `.btn-highlighted` below — override just
+   the ones you want to change, either in another CSS rule (more
+   specific selector or declared later) or inline via a Tailwind
+   arbitrary-property class, e.g.
+     className="btn-highlighted [--btn-glow-blur-2:40px] [--btn-glow-spread-2:14px]"
+   to make ONE instance bigger without touching every other button using
+   the class. The `50%` (brightest) keyframe below derives from these
+   same variables via `calc()`, so you only ever tune ONE set of
+   numbers, not two:
+     --btn-glow-color    "R, G, B" triplet (no rgba() wrapper) — default
+                          amber "255, 188, 0" to match the `#ffbc00` CTA
+                          fill. Swap for a different theme colour here.
+     --btn-glow-ring      solid ring width hugging the button edge.
+     --btn-glow-blur-1 /
+     --btn-glow-spread-1  the tight INNER soft layer — this is what
+                          reads as "the button is glowing" at a glance;
+                          shrink these first if a glow bleeds into
+                          neighbours.
+     --btn-glow-blur-2 /
+     --btn-glow-spread-2  the wider OUTER soft layer — the diffuse
+                          "halo" people notice from a distance; this is
+                          the one most likely to get clipped by an
+                          overflow:hidden ancestor, so shrink THIS first
+                          if you see a flat-cut edge like the banner bug
+                          above, or switch that instance to
+                          `.btn-highlighted-contained` instead (inset,
+                          can never clip, but reads as a dimmer effect
+                          since it can't extend past the button).
+   Wired onto: BannerCta.tsx (MCR/PCR-product in-banner CTA, now
+   `-contained`), report-sample/banner.tsx (PCR report banner CTA),
+   ExtLinks.tsx + AdditionalLinks.tsx (PCR/MCR nav-strip "Request
+   Sample" pill), PriceCarousel.tsx (Price Trend "Download Free Sample"
+   — replaces `.pt-pulse-border` above). */
+.btn-highlighted {
+  --btn-glow-color: 255, 188, 0;
+  --btn-glow-ring: 2px;
+  --btn-glow-blur-1: 10px;
+  --btn-glow-spread-1: 2px;
+  --btn-glow-blur-2: 20px;
+  --btn-glow-spread-2: 6px;
+  animation: btn-highlight-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes btn-highlight-glow {
+  0%,
   100% {
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.4) inset,
-      0 8px 24px -6px rgba(61, 39, 0, 0.8),
-      0 0 28px 0 rgba(61, 39, 0, 0.5),
-      0 0 0 0 rgba(255, 209, 102, 0);
+      0 0 0 var(--btn-glow-ring) rgba(var(--btn-glow-color), 0.9),
+      0 0 var(--btn-glow-blur-1) var(--btn-glow-spread-1)
+        rgba(var(--btn-glow-color), 0.65),
+      0 0 var(--btn-glow-blur-2) var(--btn-glow-spread-2)
+        rgba(var(--btn-glow-color), 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 var(--btn-glow-ring) rgba(var(--btn-glow-color), 1),
+      0 0 calc(var(--btn-glow-blur-1) * 1.8) calc(var(--btn-glow-spread-1) * 2)
+        rgba(var(--btn-glow-color), 0.9),
+      0 0 calc(var(--btn-glow-blur-2) * 1.8)
+        calc(var(--btn-glow-spread-2) * 1.7) rgba(var(--btn-glow-color), 0.55);
   }
 }
 
-.pt-pulse-border {
-  border: 2px solid #ffbc00;
-  animation: 1.5s infinite pulse-border;
+/* Contained variant — same colour/rhythm, but INSET so it survives an
+   `overflow: hidden` ancestor that would clip an outer glow no matter
+   how small (the joined "Report summary | Request sample" tab bar in
+   report-sample/ReportOverview.tsx; BannerCta.tsx inside
+   preseability-report/Banner.tsx's decorative-pattern section). Tunable
+   the same way — override `--btn-glow-color` (used here for the inner
+   amber wash only; the ring itself stays white for contrast against
+   whatever fill the button already has) or `--btn-glow-ring-inset`. */
+.btn-highlighted-contained {
+  --btn-glow-color: 255, 188, 0;
+  --btn-glow-ring-inset: 2px;
+  animation: btn-highlight-glow-contained 1.6s ease-in-out infinite;
+}
+
+@keyframes btn-highlight-glow-contained {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 var(--btn-glow-ring-inset) rgba(255, 255, 255, 0.5);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 var(--btn-glow-ring-inset) rgba(255, 255, 255, 0.95),
+      inset 0 0 20px 4px rgba(var(--btn-glow-color), 0.55);
+    filter: brightness(1.15);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pt-pulse-border {
+  .btn-highlighted {
     animation: none;
+    box-shadow:
+      0 0 0 var(--btn-glow-ring) rgba(var(--btn-glow-color), 0.9),
+      0 0 calc(var(--btn-glow-blur-2) * 1.2) calc(var(--btn-glow-spread-2) * 1.2)
+        rgba(var(--btn-glow-color), 0.6);
+  }
+  .btn-highlighted-contained {
+    animation: none;
+    box-shadow: inset 0 0 0 var(--btn-glow-ring-inset) rgba(255, 255, 255, 0.7);
+    filter: none;
   }
 }
 

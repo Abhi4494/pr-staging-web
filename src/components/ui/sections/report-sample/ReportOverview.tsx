@@ -126,6 +126,13 @@ function ReportOverview({
                   //   className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "bg-gradient-to-r to-[#4908D9] from-[#FF6A2E] rounded-tr-xl" : ""} ${
                   //     activeTab ? "bg-purple-1 font-medium" : ""
                   //   }`}
+                  // 2026-09-03 — `btn-highlighted-contained` (style.css),
+                  // NOT the plain `btn-highlighted` outer glow: the parent
+                  // <nav> above uses `overflow-hidden` to keep this tab's
+                  // top-right corner flush against "Report summary", which
+                  // would clip an outer box-shadow glow entirely. The
+                  // contained variant pulses an INSET ring + brightness
+                  // instead, so it survives the clip.
                   <Btn
                     key={label}
                     onClick={() => handleClick(id)}
@@ -133,7 +140,7 @@ function ReportOverview({
                     // className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-bold bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] rounded-tr-xl" : ""} ${
                     //   activeTab ? "bg-purple-1 font-medium" : ""
                     // }`}
-                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] rounded-tr-xl" : ""}`}
+                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] rounded-tr-xl btn-highlighted-contained" : ""}`}
                     style={id === 1 ? navGradient : {}}
                   >
                     {label}

@@ -19,6 +19,10 @@ import Btn from "../../common/Btn";
 //   import PriceRequestModal from "./subscribe/PriceRequestModal";
 import PopupModalV2 from "../../common/popups/v2/PopupModalV2";
 import { downloadFreeSampleConfig } from "../../common/popups/v2/configs";
+// 2026-09-03 — trailing circular arrow bullet on the green CTA below (see
+// `enquireCtaStyle` + the `<Btn>` render). Already a project dependency
+// (BannerCta.tsx uses the same icon at the same size).
+import { ArrowRight } from "lucide-react";
 // "Latest Developments" card (2026-05-28) — RETIRED on resource-center
 // 2026-07-24. This right-column bordered card (opened a modal) is REPLACED by
 // the new inline <LatestDevelopmentInline/> block rendered in the LEFT
@@ -511,17 +515,39 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   //     lineHeight: "normal",
   //     textAlign: "center",
   //   };
+  // 2026-09-03 — swapped white/red pill for the GREEN CTA from the reference
+  // screenshot (row 2, right button): white fill, green border, bold green
+  // label, trailing green circular arrow bullet (added in the JSX below).
+  // The old `boxShadow` is dropped — `.btn-highlighted`'s animated glow
+  // (still applied via className) draws the outer glow and was already
+  // overriding this static value at runtime (CSS animations win over
+  // inline box-shadow), so it was dead weight. Glow colour retinted to
+  // green via the `--btn-glow-color` custom property (default amber, see
+  // style.css).
+  // OLD (preserved per repo rule "never delete old code"):
+  //   const enquireCtaStyle: React.CSSProperties = {
+  //     borderRadius: "999px",
+  //     background: "#fff",
+  //     boxShadow:
+  //       "0 0 0 1px rgba(255, 255, 255, 0.40) inset, 0 8px 24px -6px rgba(61, 39, 0, 0.80), 0 0 28px 0 rgba(61, 39, 0, 0.50)",
+  //     color: "#ff0000",
+  //     fontFamily: "Inter",
+  //     fontSize: "17px",
+  //     fontWeight: 700,
+  //     lineHeight: "normal",
+  //     textAlign: "center",
+  //   };
   const enquireCtaStyle: React.CSSProperties = {
     borderRadius: "999px",
     background: "#fff",
-    boxShadow:
-      "0 0 0 1px rgba(255, 255, 255, 0.40) inset, 0 8px 24px -6px rgba(61, 39, 0, 0.80), 0 0 28px 0 rgba(61, 39, 0, 0.50)",
-    color: "#ff0000",
+    border: "1.5px solid #16A34A",
+    color: "#16A34A",
     fontFamily: "Inter",
     fontSize: "17px",
     fontWeight: 700,
     lineHeight: "normal",
     textAlign: "center",
+    ["--btn-glow-color" as string]: "22, 163, 74",
   };
 
   return (
@@ -589,17 +615,20 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             to the same destination. `mt-1` gives a touch of breathing
             room above the button without breaking the card's overall
             vertical rhythm. */}
-        {/* 2026-09-03 — `.pt-pulse-border` (style.css) adds the pulsing
-            amber border price-watch.ai's buy-now buttons use
-            (`.subsPlan { border: 2px solid #ffbc00; animation: 1.5s
-            infinite pulse-border; }`) without touching this button's
-            existing fill/text colour. */}
+        {/* 2026-09-03 (round 1) — `.pt-pulse-border` (style.css) added a
+            pulsing amber ring without touching this button's existing
+            fill/text colour. RETIRED round 2 same day — team review
+            called it "near invisible"; swapped for the unified
+            `.btn-highlighted` glow (style.css) used on every
+            Request-Sample CTA site-wide.
+            OLD (preserved per repo rule "never delete old code"):
+              className="pt-pulse-border inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap" */}
         <Btn
           type="button"
           onClick={() => setIsPriceRequestOpen(true)}
           pressScale={0.97}
           style={enquireCtaStyle}
-          className="pt-pulse-border inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
+          className="btn-highlighted inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
         >
           <ImageComp
             src={"/price-trends/excel_download_green.webp"}
@@ -629,6 +658,15 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
               strokeLinejoin="round"
             />
           </svg> */}
+          {/* 2026-09-03 — trailing circular arrow bullet, matching the green
+              CTA reference (row 2, right button): solid green circle, white
+              chevron. Replaces the plain-text-only trailing edge above. */}
+          <span
+            className="flex items-center justify-center w-7 h-7 rounded-full bg-[#16A34A] text-white shrink-0"
+            aria-hidden="true"
+          >
+            <ArrowRight size={16} />
+          </span>
         </Btn>
       </div>
 
