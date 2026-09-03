@@ -69,7 +69,7 @@ function Banner({ reportDetail, pricingDetails, authors, slug, requestSampleHref
               <div className="h-full md:min-w-[150px] mob-md:max-w-[90px]">
                 {true && (
                   <Image
-                    src={"/report-detail-img-without-shadow.webp"}
+                    src={"/report-detail-img-without-shadow-v2.webp"}
                     width={500}
                     height={500}
                     alt="Report Cover"
@@ -175,12 +175,24 @@ function Banner({ reportDetail, pricingDetails, authors, slug, requestSampleHref
                       OLD (preserved per repo rule "never delete old
                       code"):
                         className="inline-flex items-center justify-center gap-2 bg-[#FFB83C] hover:bg-[#FFC72C] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted" */}
+                  {/* 2026-09-03 (round 2) — instant `hover:bg-[#FFCA33]`
+                      swapped for `.btn-fill-hover` (style.css): same
+                      target colour, now sweeps in left-to-right. */}
+                  {/* 2026-09-03 (round 3) — team request: drop the pulsing
+                      amber glow (`btn-highlighted`) on the PCR report
+                      banner CTA, matching the MCR banner and the
+                      PCR-product banner (both already opted out via
+                      BannerCta.tsx's `pulse` prop — this file has no such
+                      prop, so the class is just dropped directly).
+                      OLD (preserved per repo rule "never delete old
+                      code"):
+                        className="...btn-highlighted btn-fill-hover [--btn-fill-color:#FFCA33]" */}
                   <BannerSampleTrigger
                     href={
                       requestSampleHref ||
                       (slug ? `/cost-analysis/${slug}/requestsample` : "#")
                     }
-                    className="inline-flex items-center justify-center gap-2 bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted"
+                    className="inline-flex items-center justify-center gap-2 bg-[#ffbc00] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-fill-hover [--btn-fill-color:#FFCA33]"
                   >
                     {requestSampleText || "Request Sample"}
                   </BannerSampleTrigger>

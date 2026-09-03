@@ -214,13 +214,16 @@ function AdditionalLinks() {
                         to the actual "Request Sample" state only; the
                         "Back to Product Details" swap keeps its plain
                         blue look. */}
+                    {/* 2026-09-03 (round 2) — instant `hover:bg-[#FFCA33]`
+                        swapped for `.btn-fill-hover` (style.css): same
+                        target colour, now sweeps in left-to-right. */}
                     <EnhancedTextLink
                       href={linkHref}
                       icon={linkIcon}
                       iconPosition="left"
                       className={`${
                         !isOnRequestSample
-                          ? "font-semibold bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] btn-highlighted-contained"
+                          ? "font-semibold bg-[#ffbc00] text-[#06243A] btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]"
                           : "bg-blue-5 text-white hover:opacity-90"
                       } rounded-sm px-4 py-2 w-full h-full lg:flex-1 justify-center whitespace-nowrap transition-colors`}
                     >

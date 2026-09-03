@@ -147,7 +147,7 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                   twin. `max-w-sm` prevents the pill from spanning the
                   full banner width on wider tablet viewports. */}
               <BannerCta
-                className="lg:hidden w-full max-w-sm mt-4"
+                className="lg:hidden w-full max-w-sm mt-4 overflow-hidden"
                 // Localized-aware (2026-06-10): lang-prefixed href on the
                 // localized tree, EN pattern otherwise. See `ctaHref` above.
                 href={ctaHref}
@@ -157,7 +157,16 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                   "Get Production Cost Insights"
                 }
                 caption={staticWords?.trusted_by_clients || "Trusted by 200+ Clients"}
-                icon={<BarChart3 size={18} strokeWidth={2.25} />}
+                icon={<BarChart3 size={16} strokeWidth={2.25} />}
+                // 2026-09-03 — PCR-product team request: drop the pulsing
+                // amber glow on this CTA (BannerCta defaults `pulse` to
+                // true for every other caller, e.g. the MCR banner).
+                pulse={false}
+                // 2026-09-03 — PCR-product team request: keep the label on
+                // one line without growing the pill past the image column's
+                // width (BannerCta's `dense` tightens padding/icon/text
+                // instead of wrapping).
+                dense
               />
             </div>
 
@@ -181,7 +190,7 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                 </div> */}
             <div className="min-w-[250px] hidden lg:flex lg:w-1/12 flex-col gap-3">
               <Image
-                src={"/banner-right-img.webp"} // Replace with your actual path
+                src={"/banner-right-img-v2.webp"} // Replace with your actual path
                 alt="Production Cost Report"
                 width={500}
                 height={500}
@@ -210,7 +219,16 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                   "Get Production Cost Insights"
                 }
                 caption={staticWords?.trusted_by_clients || "Trusted by 200+ Clients"}
-                icon={<BarChart3 size={18} strokeWidth={2.25} />}
+                icon={<BarChart3 size={16} strokeWidth={2.25} />}
+                // 2026-09-03 — PCR-product team request: drop the pulsing
+                // amber glow on this CTA (BannerCta defaults `pulse` to
+                // true for every other caller, e.g. the MCR banner).
+                pulse={false}
+                // 2026-09-03 — PCR-product team request: keep the label on
+                // one line without growing the pill past the image column's
+                // width (BannerCta's `dense` tightens padding/icon/text
+                // instead of wrapping).
+                dense
               />
             </div>
           </div>

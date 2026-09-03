@@ -21,7 +21,12 @@ import PopupModalV2 from "../../common/popups/v2/PopupModalV2";
 import { downloadFreeSampleConfig } from "../../common/popups/v2/configs";
 // 2026-09-03 — trailing circular arrow bullet on the green CTA below (see
 // `enquireCtaStyle` + the `<Btn>` render). Already a project dependency
-// (BannerCta.tsx uses the same icon at the same size).
+// (BannerCta.tsx uses the same icon at the same size). RETIRED round 7
+// (same day, see the `<Btn>` render below) — the only usage is now inside
+// a preserved OLD-code comment block, so the import itself is otherwise
+// unused; disabled rather than removed per repo rule "never delete old
+// code" — restore the lint check when that block is ever uncommented.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 import { ArrowRight } from "lucide-react";
 // "Latest Developments" card (2026-05-28) — RETIRED on resource-center
 // 2026-07-24. This right-column bordered card (opened a modal) is REPLACED by
@@ -537,17 +542,54 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
   //     lineHeight: "normal",
   //     textAlign: "center",
   //   };
+  // 2026-09-03 (round 4) — `background` shorthand swapped for
+  // `backgroundColor`: the shared `.btn-fill-hover` hover sweep (style.css)
+  // adds a `background-image`, and a `background` SHORTHAND in an inline
+  // style resets `background-image` to `none` — inline styles always win
+  // over a stylesheet class, so the shorthand was silently killing the
+  // sweep on this one button. `backgroundColor` only touches its own
+  // sub-property, leaving `background-image` free for the class to set.
+  // Also added: `--btn-fill-color` (the green the border/text already use)
+  // and `--btn-fill-text` (flips the label to white once the sweep covers
+  // it) — see style.css for the full contract.
+  //
+  // 2026-09-03 (round 5) — `color` REMOVED from this object for the exact
+  // same reason `background` was: an inline style ALWAYS wins over a
+  // stylesheet rule, pseudo-class or not, so `.btn-fill-hover-invert:hover
+  // { color: var(--btn-fill-text) }` (style.css) could never have applied
+  // while `color` lived here — the label stayed green forever, which
+  // against the now-solid-green hover fill made the text disappear
+  // entirely (user-reported bug, screenshot: icon and arrow visible, no
+  // text). The idle green is now applied as the `text-[#16A34A]` Tailwind
+  // class on the <Btn> below instead, which the hover rule (higher
+  // specificity: class + pseudo) can legitimately override.
+  // 2026-09-03 (round 6) — `fontSize` switched from a fixed `17px` to a
+  // `clamp()` so the label shrinks on its own down to 320px viewports
+  // instead of forcing the button (and the whole sticky card) wider than
+  // its container. Fixed 17px + the two 28px icon chips + gap/padding left
+  // only ~136px for "Download Free Sample" at 320px — nowhere near enough,
+  // so the button's own text pushed past the card edge and off the right
+  // side of the viewport (user-reported, screenshot at 320px). `clamp()`
+  // still resolves to the exact `17px` from before everywhere the card has
+  // room (tab-lg and up); it only steps down on narrow phones. Paired with
+  // the `mob-lg:`/`mob-sm:` padding+gap trims and `w-full` below so the
+  // button can't overflow its card at any width in between.
   const enquireCtaStyle: React.CSSProperties = {
     borderRadius: "999px",
-    background: "#fff",
-    border: "1.5px solid #16A34A",
-    color: "#16A34A",
+    backgroundColor: "#fff",
+    // border: "1.5px solid #16A34A",
+    border: "1px solid #ff0000",
     fontFamily: "Inter",
-    fontSize: "17px",
+    fontSize: "clamp(13px, 4.2vw, 17px)",
     fontWeight: 700,
     lineHeight: "normal",
     textAlign: "center",
-    ["--btn-glow-color" as string]: "22, 163, 74",
+    // ["--btn-glow-color" as string]: "22, 163, 74",
+    // ["--btn-fill-color" as string]: "#16A34A",
+    // ["--btn-fill-text" as string]: "#fff",
+    ["--btn-glow-color" as string]: "255, 0, 0",
+    // ["--btn-fill-color" as string]: "#ff0000",
+    // ["--btn-fill-text" as string]: "#fff",
   };
 
   return (
@@ -623,21 +665,60 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             Request-Sample CTA site-wide.
             OLD (preserved per repo rule "never delete old code"):
               className="pt-pulse-border inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap" */}
+        {/* 2026-09-03 (round 6) — 320px overflow fix: `whitespace-nowrap`
+            dropped (the label can wrap to a second line under the icon row
+            instead of forcing the button wider than its card) and `w-full`
+            added so the button's own box can never exceed the card's
+            content width in the first place — previously it was shrink-
+            to-fit (`inline-flex`, no width class), so on narrow phones the
+            unbreakable one-line label pushed the whole button past the
+            card edge and off the right side of the viewport. `gap-2 px-5`
+            step down to `gap-1.5 px-3` at `mob-lg` (≤576px) and further to
+            `px-2` at `mob-sm` (≤320px) — see the matching icon-chip
+            shrink below and the `fontSize: clamp(...)` in
+            `enquireCtaStyle` above; all three trims target the same
+            320px failure. */}
+        {/* 2026-09-03 (round 7) — Enquire CTA accent swapped green
+            (`#16A34A`) → red (matches the Ext links accent swap on the
+            same day, see ExtLinks.tsx round 4). `--btn-fill-color` /
+            `--btn-fill-text` are commented out (not repointed to a red
+            fill) and `btn-fill-hover`/`btn-fill-hover-invert` dropped
+            from the className, so this button now renders a flat red
+            outline/text with the `.btn-highlighted` glow only — no
+            hover-fill sweep, unlike every other red/amber CTA in this
+            repo. That's intentional for this instance, not an
+            oversight. OLD (preserved per repo rule "never delete old
+            code"):
+              style: --btn-glow-color: 22, 163, 74; --btn-fill-color: #16A34A; --btn-fill-text: #fff
+              className="btn-highlighted overflow-hidden btn-fill-hover btn-fill-hover-invert text-[#16A34A] inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full" */}
         <Btn
           type="button"
           onClick={() => setIsPriceRequestOpen(true)}
           pressScale={0.97}
           style={enquireCtaStyle}
-          className="btn-highlighted inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap"
+          className="btn-highlighted overflow-hidden text-red-500 inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full"
         >
-          <ImageComp
-            src={"/price-trends/excel_download_green.webp"}
-            alt="Excel download"
-            width={50}
-            height={50}
-            customClassName="w-[20px]"
-            defaultImageClassName = "object-contain w-full h-full"
-          />
+          {/* 2026-09-03 (round 4) — the icon itself is a green document
+              glyph; once `.btn-fill-hover` sweeps a SOLID GREEN fill
+              across the button on hover, the green-on-green icon nearly
+              vanished (user-reported bug, screenshot). Wrapping it in a
+              small permanent white chip guarantees contrast in both the
+              idle (white button) and hovered (green-filled) states,
+              matching the icon-tile treatment BannerCta.tsx already uses
+              for its own leading icon. */}
+          <span
+            className="flex items-center justify-center w-7 h-7 mob-lg:w-6 mob-lg:h-6 rounded-full bg-white shrink-0"
+            aria-hidden="true"
+          >
+            <ImageComp
+              src={"/price-trends/excel_download_green.webp"}
+              alt="Excel download"
+              width={50}
+              height={50}
+              customClassName="w-[20px]"
+              defaultImageClassName = "object-contain w-full h-full"
+            />
+          </span>
           {/* {unlockPriceInsightsNowText || "Unlock Price Insights Now"} */}
           {unlockPriceInsightsNowText || "Download Free Sample"}
           {/* Inline arrow glyph — kept inline (raw SVG, currentColor)
@@ -660,13 +741,19 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
           </svg> */}
           {/* 2026-09-03 — trailing circular arrow bullet, matching the green
               CTA reference (row 2, right button): solid green circle, white
-              chevron. Replaces the plain-text-only trailing edge above. */}
-          <span
-            className="flex items-center justify-center w-7 h-7 rounded-full bg-[#16A34A] text-white shrink-0"
+              chevron. Replaces the plain-text-only trailing edge above.
+              RETIRED round 7 (same day) alongside the green→red accent
+              swap above — a solid green bullet no longer matched the
+              button's new red accent, and no red replacement was
+              requested, so the trailing bullet is dropped rather than
+              recoloured. Preserved per repo rule "never delete old
+              code". */}
+          {/* <span
+            className="flex items-center justify-center w-7 h-7 mob-lg:w-6 mob-lg:h-6 rounded-full bg-[#16A34A] text-white shrink-0"
             aria-hidden="true"
           >
             <ArrowRight size={16} />
-          </span>
+          </span> */}
         </Btn>
       </div>
 
