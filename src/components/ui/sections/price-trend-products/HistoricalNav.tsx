@@ -222,13 +222,22 @@ const HistoricalNav = () => {
                   tab.show ? "" : "hidden"
                 }`}
               >
+                {/* 2026-09-03 — team request: the "Schedule a demo" tab
+                    (id 4) drops its purple/orange gradient pill for the
+                    same solid `#ffbc00` / navy `#06243A` text token used
+                    site-wide for CTA and Request Sample buttons
+                    (BannerCta.tsx, ExtLinks.tsx, AdditionalLinks.tsx,
+                    report-sample/banner.tsx, ReportOverview.tsx).
+                    OLD (preserved per repo rule "never delete old code"):
+                      isSchedule ? "pb-0 text-white" : ...
+                      isSchedule ? "px-4 mb-4 p-0 border-none bg-gradient-to-r from-[#4908D9] to-[#FF6A2E] " : ... */}
                 <Button
                   onClick={() => handleScroll(tab.id)}
                   label={
                     <span
                       className={`inline-block relative ${
                         isSchedule
-                          ? "pb-0 text-white"
+                          ? "pb-0  text-[#06243A] font-medium"
                           : isActive
                             ? "pb-1  text-transparent bg-clip-text bg-purple-2"
                             : "pb-1 text-black"
@@ -239,7 +248,7 @@ const HistoricalNav = () => {
                   }
                   classNames={`md:text-lg text-base text-center py-2 rounded-full ${
                     isSchedule
-                      ? "px-4 mb-4 p-0 border-none bg-gradient-to-r from-[#4908D9] to-[#FF6A2E] "
+                      ? "px-4 mb-4 p-0 border-none bg-[#ffbc00] hover:bg-[#FFCA33]"
                       : "bg-transparent pb-4"
                   }`}
                 />
