@@ -108,18 +108,32 @@ function ReportOverview({
               className="text-white flex rounded-t-xl overflow-hidden"
               // style={navGradient}
             >
-              {tabs.map(({ id, label, classNames, href }) => {
-                const activeTab =
-                  pathName === href;
-                  // `/cost-analysis/${slug}${href ? `/${href}` : ""}`;
+              {tabs.map(({ id, label, classNames }) => {
+                // `activeTab` no longer drives the className below (see the
+                // commented-out OLD block) — kept as a comment, not deleted,
+                // per repo rule "never delete old code".
+                //   const activeTab = pathName === href;
+                //   // `/cost-analysis/${slug}${href ? `/${href}` : ""}`;
                 return (
+                  // 2026-09-03 — team request: the "Request sample" tab
+                  // (id 2) no longer uses the orange/purple gradient —
+                  // swapped for the same solid `#ffbc00`/navy-text token
+                  // used everywhere else (BannerCta.tsx, ExtLinks.tsx,
+                  // AdditionalLinks.tsx, report-sample/banner.tsx). The
+                  // "Report summary" tab (id 1) keeps its purple
+                  // navGradient — not part of this request.
+                  // OLD (preserved per repo rule "never delete old code"):
+                  //   className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "bg-gradient-to-r to-[#4908D9] from-[#FF6A2E] rounded-tr-xl" : ""} ${
+                  //     activeTab ? "bg-purple-1 font-medium" : ""
+                  //   }`}
                   <Btn
                     key={label}
                     onClick={() => handleClick(id)}
                     pressScale={0.98}
-                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "bg-gradient-to-r to-[#4908D9] from-[#FF6A2E] rounded-tr-xl" : ""} ${
-                      activeTab ? "bg-purple-1 font-medium" : ""
-                    }`}
+                    // className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-bold bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] rounded-tr-xl" : ""} ${
+                    //   activeTab ? "bg-purple-1 font-medium" : ""
+                    // }`}
+                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] rounded-tr-xl" : ""}`}
                     style={id === 1 ? navGradient : {}}
                   >
                     {label}

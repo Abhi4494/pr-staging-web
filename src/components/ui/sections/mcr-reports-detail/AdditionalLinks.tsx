@@ -189,13 +189,36 @@ function AdditionalLinks() {
 
                 return (
                   <div key={idx} ref={linkRefs.current[idx]} className="flex-[1_1_max-content]">
+                    {/* 2026-09-03 — swapped the animated blue/orange
+                        gradient for a solid colour (team request: match
+                        the "Explore Plant Setup Costs" banner CTA style).
+                        Colour tightened to `#ffbc00` (round 2, team
+                        request) so this button, BannerCta.tsx and the
+                        cost-analysis Request-Sample pill (report-sample/
+                        banner.tsx) all share one exact token. "Back to
+                        Product Details" (isOnRequestSample) keeps the
+                        plain blue solid it always had.
+                        OLD ROUND 1 (preserved per repo rule "never delete
+                        old code"):
+                          className={`${
+                            !isOnRequestSample
+                              ? "bg-[#FFB83C] hover:bg-[#FFC72C] text-[#06243A]"
+                              : "bg-blue-5 text-white hover:opacity-90"
+                          } rounded-sm px-4 py-2 w-full h-full lg:flex-1 justify-center whitespace-nowrap transition-colors`}
+                        OLD ROUND 0 (preserved per repo rule "never delete
+                        old code"):
+                          className={`${
+                            !isOnRequestSample && "animated-gradient"
+                          } bg-blue-5 text-white rounded-sm px-4 py-2 w-full h-full lg:flex-1 justify-center whitespace-nowrap hover:opacity-90 transition-opacity`} */}
                     <EnhancedTextLink
                       href={linkHref}
                       icon={linkIcon}
                       iconPosition="left"
                       className={`${
-                        !isOnRequestSample && "animated-gradient"
-                      } bg-blue-5 text-white rounded-sm px-4 py-2 w-full h-full lg:flex-1 justify-center whitespace-nowrap hover:opacity-90 transition-opacity`}
+                        !isOnRequestSample
+                          ? "font-semibold bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A]"
+                          : "bg-blue-5 text-white hover:opacity-90"
+                      } rounded-sm px-4 py-2 w-full h-full lg:flex-1 justify-center whitespace-nowrap transition-colors`}
                     >
                       {linkLabel}
                     </EnhancedTextLink>

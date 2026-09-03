@@ -57,9 +57,15 @@ function BannerCta({
       {/* OLD (preserved per repo rule "never delete old code") — plain
           navigation, restored by swapping the two tag names back:
             <Link href={href} className="...same classes...">  …  </Link> */}
+      {/* 2026-09-03 — team request: solid `#ffbc00` fill instead of the
+          two-tone amber gradient, so this CTA and the Request Sample
+          buttons (ExtLinks.tsx / AdditionalLinks.tsx / report-sample
+          banner.tsx) all use the exact same colour.
+          OLD (preserved per repo rule "never delete old code"):
+            className="group flex items-center justify-between gap-3 w-full px-3 py-2.5 rounded-xl border border-white/20 bg-gradient-to-br from-[#FFB83C] to-[#FF9800] text-[#06243A] shadow-[0_4px_14px_rgba(255,184,60,0.35)] hover:shadow-[0_6px_18px_rgba(255,184,60,0.5)] hover:from-[#FFC72C] hover:to-[#FFA21F] transition-all btn-highlighted" */}
       <BannerSampleTrigger
         href={href}
-        className="group flex items-center justify-between gap-3 w-full px-3 py-2.5 rounded-xl border border-white/20 bg-gradient-to-br from-[#FFB83C] to-[#FF9800] text-[#06243A] shadow-[0_4px_14px_rgba(255,184,60,0.35)] hover:shadow-[0_6px_18px_rgba(255,184,60,0.5)] hover:from-[#FFC72C] hover:to-[#FFA21F] transition-all btn-highlighted"
+        className="group flex items-center justify-between gap-3 w-full px-3 py-2.5 rounded-xl border border-white/20 bg-[#ffbc00] text-[#06243A] shadow-[0_4px_14px_rgba(255,188,0,0.35)] hover:shadow-[0_6px_18px_rgba(255,188,0,0.5)] hover:bg-[#FFCA33] transition-all btn-highlighted"
       >
         <span className="flex items-center gap-2.5 min-w-0">
           <span

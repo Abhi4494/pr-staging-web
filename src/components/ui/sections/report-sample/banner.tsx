@@ -169,12 +169,18 @@ function Banner({ reportDetail, pricingDetails, authors, slug, requestSampleHref
                         <Link href={...} className="...same classes...">
                           {requestSampleText || "Request Sample"}
                         </Link> */}
+                  {/* 2026-09-03 — team request: tightened to `#ffbc00`
+                      so this pill, BannerCta.tsx and the MCR/PCR nav-tab
+                      Request Sample buttons all share one exact colour.
+                      OLD (preserved per repo rule "never delete old
+                      code"):
+                        className="inline-flex items-center justify-center gap-2 bg-[#FFB83C] hover:bg-[#FFC72C] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted" */}
                   <BannerSampleTrigger
                     href={
                       requestSampleHref ||
                       (slug ? `/cost-analysis/${slug}/requestsample` : "#")
                     }
-                    className="inline-flex items-center justify-center gap-2 bg-[#FFB83C] hover:bg-[#FFC72C] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted"
+                    className="inline-flex items-center justify-center gap-2 bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-highlighted"
                   >
                     {requestSampleText || "Request Sample"}
                   </BannerSampleTrigger>
