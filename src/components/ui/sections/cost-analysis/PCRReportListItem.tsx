@@ -34,7 +34,8 @@ function PCRReport({ report }: Props) {
         <div className="h-full xl:min-w-[190px] mob-md:max-w-[90px]">
           {
             <ImageCompV2
-              src={"/report-sec-img.webp"}
+              // src={"/report-sec-img.webp"}
+              src={"/report-detail-img-without-shadow-v2.webp"}
               width={500}
               height={500}
               alt="Report Cover"

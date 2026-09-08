@@ -363,7 +363,7 @@ export default async function MCRReportDetailLayout({
         //     priority
         //   />
         // </div>
-        <div className="min-w-[250px] flex flex-col gap-3">
+        <div className="min-w-[296px] flex flex-col gap-3">
           <Image
             src={"/mcr-book-image-v2.webp"} // Replace with your actual path
             alt="Production Cost Report"
@@ -389,7 +389,7 @@ export default async function MCRReportDetailLayout({
               project reports). */}
           <BannerCta
             href={`/reports/${slug}/request-sample`}
-            label="Explore Plant Setup Costs"
+            label="Get a Free Plant Cost Sample"
             icon={<Factory size={18} strokeWidth={2.25} />}
             className="w-11/12 self-end"
             // 2026-09-03 — team request: drop the pulsing amber glow on
@@ -400,6 +400,10 @@ export default async function MCRReportDetailLayout({
             // the PCR-product banner CTA (preseability-report/Banner.tsx),
             // which already opts into `dense` — see BannerCta.tsx `dense` prop.
             dense
+            // 2026-09-08 — MCR team request: bump the dense label to 14px
+            // (PCR-product keeps the smaller 12px default) — see
+            // BannerCta.tsx `denseLabelSizeClass`.
+            denseLabelSizeClass="text-sm"
           />
         </div>
       ),

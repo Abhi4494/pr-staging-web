@@ -187,12 +187,21 @@ function Banner({ reportDetail, pricingDetails, authors, slug, requestSampleHref
                       OLD (preserved per repo rule "never delete old
                       code"):
                         className="...btn-highlighted btn-fill-hover [--btn-fill-color:#FFCA33]" */}
+                  {/* 2026-09-08 — team request: recolour this banner CTA
+                      pill to white bg / red text / red border, matching
+                      the price-trend RD page's CTA (PriceCarousel.tsx
+                      `enquireCtaStyle`, `#ff0000` border, no hover-fill
+                      sweep) — same treatment applied to BannerCta.tsx
+                      (MCR + PCR-product banners) the same day.
+                      OLD (preserved per repo rule "never delete old
+                      code"):
+                        className="inline-flex items-center justify-center gap-2 bg-[#ffbc00] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-fill-hover [--btn-fill-color:#FFCA33]" */}
                   <BannerSampleTrigger
                     href={
                       requestSampleHref ||
                       (slug ? `/cost-analysis/${slug}/requestsample` : "#")
                     }
-                    className="inline-flex items-center justify-center gap-2 bg-[#ffbc00] text-[#06243A] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors btn-fill-hover [--btn-fill-color:#FFCA33]"
+                    className="inline-flex items-center justify-center gap-2 bg-white text-red-500 border border-[#ff0000] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors"
                   >
                     {requestSampleText || "Request Sample"}
                   </BannerSampleTrigger>

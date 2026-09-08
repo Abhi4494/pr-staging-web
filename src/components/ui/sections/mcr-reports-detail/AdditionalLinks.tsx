@@ -258,26 +258,24 @@ function AdditionalLinks() {
                         OLD (preserved per repo rule "never delete old code"):
                           "font-semibold bg-[#ffbc00] text-[#06243A] btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]"
                         OLD ROUND 2 (box-shadow pulse, preserved):
-                          "font-bold bg-white text-[#B91C1C] border border-[#B91C1C] btn-highlighted-contained btn-glow-red btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]" */}
+                          "font-bold bg-white text-[#B91C1C] border border-[#B91C1C] btn-highlighted-contained btn-glow-red btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]"
+                        OLD ROUND 4 (red border-loader + text pulse,
+                        preserved per repo rule "never delete old code" —
+                        REVERTED 2026-09-08 per user request, back to the
+                        original yellow/blink/hover below):
+                          className: "font-bold text-[#B91C1C] btn-border-loader btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]"
+                          children: {!isOnRequestSample ? (<span className="btn-text-pulse-red">{linkLabel}</span>) : (linkLabel)} */}
                     <EnhancedTextLink
                       href={linkHref}
                       icon={linkIcon}
                       iconPosition="left"
                       className={`${
                         !isOnRequestSample
-                          ? "font-bold text-[#B91C1C] btn-border-loader btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]"
+                          ? "font-semibold bg-[#ffbc00] text-[#06243A] btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]"
                           : "bg-blue-5 text-white hover:opacity-90"
                       } rounded-sm px-4 py-2 w-full h-full lg:flex-1 justify-center whitespace-nowrap transition-colors`}
                     >
-                      {/* 2026-09-08 — dark-red/light-red text pulse
-                          (`.btn-text-pulse-red`, style.css) scoped to just
-                          the label, only on the actual Request Sample
-                          state — "Back to Product Details" stays plain. */}
-                      {!isOnRequestSample ? (
-                        <span className="btn-text-pulse-red">{linkLabel}</span>
-                      ) : (
-                        linkLabel
-                      )}
+                      {linkLabel}
                     </EnhancedTextLink>
                   </div>
                 );

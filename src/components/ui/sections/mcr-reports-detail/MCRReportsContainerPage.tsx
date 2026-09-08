@@ -399,7 +399,7 @@ Props) {
             href={requestSampleHref ?? `/reports/${slug}/request-sample`}
             label={
               staticWords?.explore_plant_setup_costs ||
-              "Explore Plant Setup Costs"
+              "Get a Free Plant Cost Sample"
             }
             caption={
               staticWords?.trusted_by_clients || "Trusted by 200+ Clients"
@@ -413,6 +413,10 @@ Props) {
             // the PCR-product banner CTA (preseability-report/Banner.tsx),
             // which already opts into `dense` — see BannerCta.tsx `dense` prop.
             dense
+            // 2026-09-08 — MCR team request: bump the dense label to 14px
+            // (PCR-product keeps the smaller 12px default) — see
+            // BannerCta.tsx `denseLabelSizeClass`.
+            denseLabelSizeClass="text-sm"
           />
         </Banner>
         </BannerSamplePopupProvider>

@@ -154,7 +154,7 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                 // Localized CTA label (2026-06-11); undefined on EN → English.
                 label={
                   staticWords?.get_production_cost_insights ||
-                  "Get Production Cost Insights"
+                  "Get a Free Production Cost Sample"
                 }
                 caption={staticWords?.trusted_by_clients || "Trusted by 200+ Clients"}
                 icon={<BarChart3 size={16} strokeWidth={2.25} />}
@@ -167,6 +167,12 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                 // width (BannerCta's `dense` tightens padding/icon/text
                 // instead of wrapping).
                 dense
+                // 2026-09-08 — PCR-product team request: the longer "Get a
+                // Free Production Cost Sample" copy was crowding/overlapping
+                // the trailing arrow inside this dense, nowrap pill — drop
+                // the arrow rather than let the label wrap or widen the
+                // column (see BannerCta.tsx `showArrow`).
+                showArrow={false}
               />
             </div>
 
@@ -216,7 +222,7 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                 // Localized CTA label (2026-06-11); undefined on EN → English.
                 label={
                   staticWords?.get_production_cost_insights ||
-                  "Get Production Cost Insights"
+                  "Get a Free Production Cost Sample"
                 }
                 caption={staticWords?.trusted_by_clients || "Trusted by 200+ Clients"}
                 icon={<BarChart3 size={16} strokeWidth={2.25} />}
@@ -229,6 +235,12 @@ function PreseabilityReportBanner({ productName, h1Text="", lastUpdated = null, 
                 // width (BannerCta's `dense` tightens padding/icon/text
                 // instead of wrapping).
                 dense
+                // 2026-09-08 — PCR-product team request: the longer "Get a
+                // Free Production Cost Sample" copy was crowding/overlapping
+                // the trailing arrow inside this dense, nowrap pill — drop
+                // the arrow rather than let the label wrap or widen the
+                // column (see BannerCta.tsx `showArrow`).
+                showArrow={false}
               />
             </div>
           </div>
