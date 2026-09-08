@@ -13,10 +13,18 @@
  * Failure paths:
  *   - missing/empty slug      → handler returns null → notFound()
  *   - 404 envelope             → handler returns null → notFound()
- *   - 502 / network / parse    → handler returns null → notFound()
+ *   - other statusCode/parse   → handler returns null → notFound()
  *   No fallback UI by design — matches the report-detail behaviour
  *   (open question in the pickup prompt; default chosen here for
  *   consistency with `/reports/[slug]` and `/cost-analysis/[slug]`).
+ *
+ *   2026-09-08: a TRANSIENT failure (network drop/timeout, or a backend
+ *   5xx) is no longer folded into the null/notFound() path above — the
+ *   handler (`fetchAuthorDetails` in `@/lib/author/api`) now THROWS a
+ *   plain Error for that case instead, intentionally NOT caught here so
+ *   it propagates to the nearest error.tsx boundary ("Something went
+ *   wrong") rather than rendering a false 404 for a real slug hit by a
+ *   flaky backend. See that handler's doc comment for the full split.
  *
  * SEO: emits Person JSON-LD via `generateAuthorPersonSchema`. Per the
  * 2026-04-25 spec we hydrate the schema's `description` from the richer
@@ -29,6 +37,15 @@ import { fetchAuthorDetails } from "@/lib/author/api";
 import type { Author } from "@/lib/author/api";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale — a thrown error
+// during this ISR route's on-demand generation does not reach error.tsx, so
+// a transient (5xx/network) fetch failure is caught here and rendered as
+// normal page content instead, with revalidatePath keeping the branded
+// fallback from being stuck cached for the full revalidate window.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
+import { pageTemporarilyUnavailable } from "@/utils/helpers";
 
 // 7 existing section components — the dummy `app/author/page.tsx` already
 // wires these up with hardcoded defaults. We pass real props sourced from
@@ -179,7 +196,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const envelope = await fetchAuthorDetails(slug);
+  let envelope;
+  try {
+    envelope = await fetchAuthorDetails(slug);
+  } catch {
+    // Transient failure: fallback metadata. The page body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
   // No data → return empty metadata. notFound() will fire in the page
   // component below; metadata is harmless to emit for a 404 response since
   // the body is the styled 404 page.
@@ -220,7 +244,17 @@ export default async function AuthorDetailPage({
 
   // Single fetch — handler is cached + dedup'd via createCachedHandler.
   // Note: parallelizing is not useful here (only one upstream call needed).
-  const envelope = await fetchAuthorDetails(slug);
+  let envelope;
+  try {
+    envelope = await fetchAuthorDetails(slug);
+  } catch {
+    try {
+      revalidatePath(`/author/${slug}`);
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
   if (!envelope) notFound();
 
   // Type-narrow the envelope's `data`. The handler guarantees `data` is a

@@ -1,20 +1,25 @@
 "use client";
 
 /**
- * Global error boundary — catches unhandled runtime errors (including chunk load failures)
- * and shows a recovery UI instead of crashing the entire page.
+ * Global error boundary — catches unhandled runtime errors (including chunk load failures
+ * and transient backend/API failures) and shows a recovery UI instead of crashing the page.
  *
  * Common triggers:
  * - Stale JS chunks after a new deployment (hash mismatch)
  * - Network failures loading dynamic imports
  * - Unexpected API responses crashing client components
+ * - Transient backend failures (5xx / timeout / network) on detail-page fetches
+ *   (2026-09-08, team-provided copy) — these used to be caught by the fetcher
+ *   and collapsed into notFound(), showing "Page Not Found" for a real slug
+ *   just because the API was briefly down. Fetchers now throw a plain Error
+ *   in that case instead of returning null, so it lands here.
  */
 
 import { useEffect } from "react";
+import Link from "next/link";
 
 export default function GlobalError({
   error,
-  reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
@@ -53,21 +58,25 @@ export default function GlobalError({
         Something went wrong
       </h2>
       <p className="text-black-2 max-w-md">
-        We encountered an unexpected error. Please try again or refresh the
-        page.
+        {/* OLD (preserved per memory rule): We encountered an unexpected
+            error. Please try again or refresh the page. */}
+        We&apos;re having trouble loading this page right now. Please try
+        again in a few moments.
       </p>
       <div className="flex gap-3">
-        <button
-          onClick={() => reset()}
+        {/* OLD (preserved per memory rule): a "Try Again" button calling
+            reset() sat here, replaced by "Go Home" per team spec 2026-09-08. */}
+        <Link
+          href="/"
           className="px-6 py-2.5 bg-purple-1 text-white rounded-lg hover:opacity-90 transition-opacity"
         >
-          Try Again
-        </button>
+          Go Home
+        </Link>
         <button
           onClick={() => window.location.reload()}
           className="px-6 py-2.5 border border-gray-4 text-black-1 rounded-lg hover:bg-gray-1 transition-colors"
         >
-          Refresh Page
+          Refresh
         </button>
       </div>
     </div>

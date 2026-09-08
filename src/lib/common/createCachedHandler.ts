@@ -114,8 +114,16 @@ export type CachedHandlerOptions = {
  *
  * @param fetcher  Your raw async function. MUST be pure with respect to
  *                 its args (no side effects, no reading request-scoped
- *                 state like cookies/headers). MUST handle its own errors
- *                 and return a serializable value (including `null`).
+ *                 state like cookies/headers). Handle expected/genuine
+ *                 failure paths yourself and return a serializable value
+ *                 (including `null`) for those. EXCEPTION (2026-09-08,
+ *                 see fetchAuthorDetailsRaw in lib/author/api.ts): a
+ *                 fetcher MAY throw a plain `Error` for a TRANSIENT
+ *                 failure (network drop/timeout, backend 5xx) so a caller
+ *                 can let it propagate to an error.tsx boundary instead of
+ *                 a hard notFound(). `unstable_cache` does not cache a
+ *                 thrown/rejected result — a throw here is never cached,
+ *                 the next call re-attempts the underlying fetch.
  * @param options  Cache-key prefix, TTL, and tag config.
  * @returns        A cached version of `fetcher` with an identical signature.
  */

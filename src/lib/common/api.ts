@@ -1,5 +1,6 @@
 import { ApiBody, ApiParams } from "@/types";
 import prLocalClientApi from "../axios/prLocalClientApi";
+import { isTransientApiError } from "@/utils/apiErrorClassification";
 
 export async function fetchPostProducts(
   params: ApiParams,
@@ -201,6 +202,16 @@ export async function fetchPostPricingDetailsV2(
   } catch (err) {
     // Log other errors
     console.error("Error fetching Categories: ", err);
+    // OLD (preserved per memory rule): return null;
+    // A transient failure (no response / 5xx) used to collapse to null the
+    // same as a genuine backend "not found", so a real cluster/product ID
+    // hit by a slow/erroring pricing API rendered the same hard 404 as one
+    // that never existed. Throw instead so the purchase page's notFound()
+    // is skipped and the nearest error.tsx boundary renders "Something
+    // went wrong" instead.
+    if (isTransientApiError(err)) {
+      throw new Error("Temporarily unable to load pricing details.");
+    }
     return null;
   }
 }
@@ -263,6 +274,15 @@ export async function fetchNewsTagDetail(
 
     // Log other errors
     console.error("Error fetching Data!", err);
+    // OLD (preserved per memory rule): return null;
+    // A transient failure (no response / 5xx) used to collapse to null the
+    // same as a genuine backend "not found", so a real slug hit by a
+    // slow/erroring API rendered the same hard 404 as one that never
+    // existed. Throw instead so the page's notFound() is skipped and the
+    // nearest error.tsx boundary renders "Something went wrong" instead.
+    if (isTransientApiError(err)) {
+      throw new Error("Temporarily unable to load news tag details.");
+    }
     return null;
   }
 }
@@ -294,6 +314,15 @@ export async function fetchBlogTagDetail(
 
     // Log other errors
     console.error("Error fetching Data!", err);
+    // OLD (preserved per memory rule): return null;
+    // A transient failure (no response / 5xx) used to collapse to null the
+    // same as a genuine backend "not found", so a real slug hit by a
+    // slow/erroring API rendered the same hard 404 as one that never
+    // existed. Throw instead so the page's notFound() is skipped and the
+    // nearest error.tsx boundary renders "Something went wrong" instead.
+    if (isTransientApiError(err)) {
+      throw new Error("Temporarily unable to load blog tag details.");
+    }
     return null;
   }
 }

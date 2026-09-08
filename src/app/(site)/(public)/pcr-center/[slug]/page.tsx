@@ -2,11 +2,15 @@ import PCRReportContainer from "@/components/ui/sections/pcr-center/PCRReportCon
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
 import { UrlParams } from "@/types";
-import { capitalize, seoImage, seoImageObj } from "@/utils/helpers";
+import { capitalize, seoImage, seoImageObj, pageTemporarilyUnavailable } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 
 // ISR (2026-07-10 — Phase 3 slug batch). This route rendered fully DYNAMICALLY
 // (no revalidate + no generateStaticParams → Next keeps no cached copy, so every
@@ -32,11 +36,18 @@ export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
   // const response = await fetchSeoData(apiBody);
-  const response = await pageData({
-    body: {
-      url: slug,
-    },
-  });
+  let response;
+  try {
+    response = await pageData({
+      body: {
+        url: slug,
+      },
+    });
+  } catch {
+    // Transient failure: fallback metadata. The page body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   if (response === null) return;
 
@@ -132,18 +143,34 @@ const pageData = cache(async (args: API_Req_Params) => {
     };
   } catch (err) {
     console.log(err);
-    return null;
+    // OLD (preserved per memory rule): return null;
+    // fetchCategoryDetails now throws a plain Error for transient failures
+    // (network drop / 5xx) instead of collapsing to null. Don't swallow that
+    // back into null here — that would double-collapse it to the same
+    // notFound() path as a genuine backend-confirmed absence. Re-throw so it
+    // reaches the nearest error.tsx boundary instead.
+    throw err;
   }
 });
 
 async function PcrReports({ params }: UrlParams) {
   const { slug } = await params;
 
-  const response = await pageData({
-    body: {
-      url: slug,
-    },
-  });
+  let response;
+  try {
+    response = await pageData({
+      body: {
+        url: slug,
+      },
+    });
+  } catch {
+    try {
+      revalidatePath(`/pcr-center/${slug}`);
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   if (!response) {
     notFound();

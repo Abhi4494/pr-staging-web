@@ -16,7 +16,11 @@ import type { LanguageVersion } from "@/lib/localization/types";
 import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
 import { LayoutPropsProvider } from "@/providers/LayoutPropsProvider";
 import { SeoMetaDeta, UrlParams } from "@/types";
-import { pageNotFound, seoImage, seoImageObj } from "@/utils/helpers";
+import { pageNotFound, pageTemporarilyUnavailable, seoImage, seoImageObj } from "@/utils/helpers";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 import { notFound } from "next/navigation";
 // import Head from "next/head";
 import React, { cache } from "react";
@@ -102,7 +106,13 @@ const getPostProductsDetailCached = cache(async (bodyData: { url: string }) => {
   } catch (err) {
     // log server-side (optional)
     console.error("fetchPostProductsDetail failed:", err);
-    return null;
+    // OLD (preserved per memory rule): return null;
+    // fetchPostProductsDetail now throws (rather than returning null) when
+    // the failure is transient (no response / 5xx), so the caller can fall
+    // through to error.tsx instead of a hard notFound(). Re-throwing here
+    // preserves that signal instead of re-collapsing it to null a second
+    // time at this cache() wrapper layer.
+    throw err;
   }
 });
 
@@ -114,10 +124,17 @@ export async function generateMetadata({ params }: UrlParams) {
   // const resp = (await fetchPostProductsDetail(bodyData)) as {
   //   seoData: SeoMetaDeta;
   // };
-  const resp = (await getPostProductsDetailCached(bodyData)) as {
-    seoData: SeoMetaDeta;
-    languageVersions?: LanguageVersion[] | null;
-  };
+  let resp;
+  try {
+    resp = (await getPostProductsDetailCached(bodyData)) as {
+      seoData: SeoMetaDeta;
+      languageVersions?: LanguageVersion[] | null;
+    };
+  } catch {
+    // Transient failure: fallback metadata. The layout body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   if (!resp) return pageNotFound;
 
@@ -196,10 +213,22 @@ export default async function Layout({
   // error to null), so it can never reject this Promise.all or break the page.
   // OLD (preserved per repo rule "never delete old code"):
   //   const resp = await getPostProductsDetailCached(bodyData);
-  const [resp, authorsEnvelope] = await Promise.all([
-    getPostProductsDetailCached(bodyData),
-    fetchPCRProductAuthors(slug),
-  ]);
+  let resp, authorsEnvelope;
+  try {
+    [resp, authorsEnvelope] = await Promise.all([
+      getPostProductsDetailCached(bodyData),
+      fetchPCRProductAuthors(slug),
+    ]);
+  } catch {
+    // Transient (5xx/network) fetch failure. See reports/[slug]/layout.tsx
+    // for the full rationale on inline-render + revalidatePath vs. throwing.
+    try {
+      revalidatePath(`/production-cost-report-store/${slug}`);
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   if (!resp) notFound();
 

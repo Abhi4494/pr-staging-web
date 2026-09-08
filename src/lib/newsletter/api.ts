@@ -1,5 +1,9 @@
 import { ApiBody, ApiParams } from "@/types";
 import prLocalClientApi from "../axios/prLocalClientApi";
+import {
+  isTransientApiError,
+  isBackendNotFoundDespiteErrorStatus,
+} from "@/utils/apiErrorClassification";
 
 export async function fetchNewsLetterFilters(
   params?: ApiParams,
@@ -106,6 +110,20 @@ export async function fetchNewsLetterDetail(
 
     // Log other errors
     console.error("Error fetching Data!", err);
+    // OLD (preserved per memory rule): return null;
+    // A transient failure (no response / 5xx) used to collapse to null the
+    // same as a genuine backend "not found", so a real slug hit by a
+    // slow/erroring API rendered the same hard 404 as one that never
+    // existed. Throw instead so the page's notFound() is skipped and the
+    // nearest error.tsx boundary renders "Something went wrong" instead.
+    //
+    // `master/commodity-newsletter/details` answers a genuine missing slug
+    // with HTTP 500 (not 404) — see isBackendNotFoundDespiteErrorStatus's
+    // doc comment. Check that FIRST so a real "not found" doesn't get
+    // misread as a transient outage forever.
+    if (!isBackendNotFoundDespiteErrorStatus(err) && isTransientApiError(err)) {
+      throw new Error("Temporarily unable to load newsletter details.");
+    }
     return null;
   }
 }

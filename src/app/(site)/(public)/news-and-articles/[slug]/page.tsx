@@ -8,10 +8,15 @@ import {
   isArrayValidAndNotEmpty,
   seoImage,
   seoImageObj,
+  pageTemporarilyUnavailable,
 } from "@/utils/helpers";
 // import { loadIndustries } from "@/utils/api.helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generateNewsArticleSchema } from "@/lib/seo-data/newsArticleSchema";
@@ -74,7 +79,14 @@ const getArticleData = cache(async (slug: string) => {
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
-  const seoData = await getArticleData(slug);
+  let seoData;
+  try {
+    seoData = await getArticleData(slug);
+  } catch {
+    // Transient failure: fallback metadata. The page body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   if (!seoData) return;
 
@@ -124,6 +136,29 @@ const NewsArticleDetail = async ({ params }: UrlParams) => {
     fetchTagsList({ tag_for: "News" }),
     fetchNewsArticleAuthors(slug),
   ]);
+
+  // DOUBLE-COLLAPSE GUARD (transient-vs-genuine-404 fix, 2026-09-08):
+  // getArticleData -> fetchNewsArticleDetail can now throw a plain Error for
+  // a transient failure (5xx/network — see isTransientApiError). But
+  // Promise.allSettled NEVER rejects: it captures any thrown/rejected
+  // promise as a "rejected" entry instead of letting it propagate. Without
+  // this check that rejection would silently fall through to
+  // `article = null` below, hit `if (!article) notFound()`, and render the
+  // exact same hard 404 the fix is meant to prevent — allSettled acts as an
+  // implicit double-collapse here, same as a wrapping try/catch would.
+  // (2026-09-08) Render the fallback inline rather than throwing — this
+  // route is ISR, and a thrown error during on-demand generation does not
+  // reach error.tsx (see reports/[slug]/layout.tsx for the full writeup).
+  // The other two allSettled entries (tags, authors) are deliberately
+  // fail-soft and are NOT treated this way.
+  if (results[0].status === "rejected") {
+    try {
+      revalidatePath(`/news-and-articles/${slug}`);
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   const article = results[0].status === "fulfilled" ? results[0].value : null;
 
