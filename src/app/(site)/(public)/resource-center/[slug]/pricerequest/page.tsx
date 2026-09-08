@@ -1,11 +1,15 @@
 import SubscribeContainer from "@/components/ui/sections/price-trend-products/subscribe/SubscribeContainer";
 import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
 import { UrlParams } from "@/types";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { seoImage, seoImageObj, pageTemporarilyUnavailable } from "@/utils/helpers";
 import { AxiosError } from "axios";
 import { notFound } from "next/navigation";
 import React from "react";
 import { cache } from "react";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 
 // ISR (2026-07-10 — Phase 2 request-sample batch). This price-request variant
 // (/resource-center/<slug>/pricerequest) was rendering fully DYNAMICALLY. Unlike
@@ -53,7 +57,14 @@ const getPriceTrendDetail = cache(async (slug: string) => {
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
-  const data = await getPriceTrendDetail(slug);
+  let data;
+  try {
+    data = await getPriceTrendDetail(slug);
+  } catch {
+    // Transient failure: fallback metadata. The page body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   // No data → minimal noindex/nofollow fallback (kept consistent with the
   // page's own notFound() guard below).
@@ -127,7 +138,19 @@ export async function generateMetadata({ params }: UrlParams) {
 async function Subscribe({ params }: UrlParams) {
   const { slug } = await params;
 
-  const response = await getPriceTrendDetail(slug);
+  let response;
+  try {
+    response = await getPriceTrendDetail(slug);
+  } catch {
+    // Transient (5xx/network) fetch failure. See reports/[slug]/layout.tsx
+    // for the full rationale on inline-render + revalidatePath vs. throwing.
+    try {
+      revalidatePath(`/resource-center/${slug}/pricerequest`);
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   if (
     response === null ||

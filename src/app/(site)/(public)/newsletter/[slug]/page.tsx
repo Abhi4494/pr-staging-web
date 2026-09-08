@@ -4,11 +4,15 @@ import NewsLetterCaro from "@/components/ui/sections/newsletter-pdf/NewsLetterCa
 import { CommodityNewsletterDetail } from "@/interfaces";
 import { fetchNewsLetterDetail } from "@/lib/newsletter/api";
 import { UrlParams } from "@/types";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { seoImage, seoImageObj, pageTemporarilyUnavailable } from "@/utils/helpers";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import React, { cache } from "react";
 import Btn from "@/components/ui/common/Btn";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 
 export const revalidate = 300; // Revalidate every 5 minutes
 
@@ -57,7 +61,14 @@ const getNewsLetterDetails = cache(async (slug: string) => {
 export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
   // Fetch newsletter details using the slug
-  const response = await getNewsLetterDetails(slug);
+  let response;
+  try {
+    response = await getNewsLetterDetails(slug);
+  } catch {
+    // Transient failure: fallback metadata. The page body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   if (!response || response.statusCode !== 200 || response.data === undefined) {
     return {
@@ -104,7 +115,19 @@ const NewsletterPdf = async ({ params }: UrlParams) => {
   const { slug } = await params;
 
   // const response = await fetchNewsLetterDetail({ url: slug });
-  const response = await getNewsLetterDetails(slug);
+  let response;
+  try {
+    response = await getNewsLetterDetails(slug);
+  } catch {
+    // Transient (5xx/network) fetch failure. See reports/[slug]/layout.tsx
+    // for the full rationale on inline-render + revalidatePath vs. throwing.
+    try {
+      revalidatePath(`/newsletter/${slug}`);
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   if (!response || response.statusCode !== 200 || response.data === undefined) {
     return notFound();

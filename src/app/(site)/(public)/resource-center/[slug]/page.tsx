@@ -22,10 +22,14 @@ import {
   fetchServerLatestNewsFirstPage,
 } from "@/lib/price-trends/api.sever";
 import { API_COUNTER_TYPE, UrlParams } from "@/types";
-import { containsString, seoImage, seoImageObj } from "@/utils/helpers";
+import { containsString, seoImage, seoImageObj, pageTemporarilyUnavailable } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import React from "react";
 import { cache } from "react";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 // import { generatePriceTrendProductSchema } from "@/lib/seo-data/priceTrendProductSchema";
@@ -122,7 +126,14 @@ export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
   const isSlugValid = containsString(slug, "-price-trends");
-  const data = await getPriceTrendDetail(slug);
+  let data;
+  try {
+    data = await getPriceTrendDetail(slug);
+  } catch {
+    // Transient failure: fallback metadata. The page body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   if (!data || !isSlugValid) {
     return {
@@ -222,7 +233,19 @@ const PriceTrendProducts = async ({
     fetchPriceTrendProductAuthors(slug),
   ]);
 
-  const data = await detailPromise;
+  let data;
+  try {
+    data = await detailPromise;
+  } catch {
+    // Transient (5xx/network) fetch failure. See reports/[slug]/layout.tsx
+    // for the full rationale on inline-render + revalidatePath vs. throwing.
+    try {
+      revalidatePath(`/resource-center/${slug}`);
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   if (!data) {
     notFound();

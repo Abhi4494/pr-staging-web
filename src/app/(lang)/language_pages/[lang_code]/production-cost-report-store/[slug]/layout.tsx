@@ -38,7 +38,11 @@ import type { LanguageVersion } from "@/lib/localization/types";
 //   import { fetchServerLatestNewsFirstPage } from "@/lib/price-trends/api.sever";
 import { LayoutPropsProvider } from "@/providers/LayoutPropsProvider";
 import { SeoMetaDeta } from "@/types";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { seoImage, seoImageObj, pageTemporarilyUnavailable } from "@/utils/helpers";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 import { notFound } from "next/navigation";
 import React, { cache } from "react";
 import JsonLdHead from "@/components/seo/JsonLdHead";
@@ -94,7 +98,13 @@ const getLocalizedProductsDetailCached = cache(
       return resp;
     } catch (err) {
       console.error("localized fetchPostProductsDetail failed:", err);
-      return null;
+      // OLD (preserved per memory rule): return null;
+      // fetchPostProductsDetail now throws (rather than returning null) when
+      // the failure is transient (no response / 5xx), so the caller can fall
+      // through to error.tsx instead of a hard notFound(). Re-throw here
+      // instead of re-collapsing it to null a second time at this local
+      // cache() wrapper — same fix as the EN layout's getPostProductsDetailCached.
+      throw err;
     }
   },
 );
@@ -104,10 +114,17 @@ export async function generateMetadata({ params }: { params: LocalizedParams }) 
   const langCode = normalizeLangCode(lang_code);
   if (!langCode) return;
 
-  const resp = (await getLocalizedProductsDetailCached(slug, langCode)) as {
-    seoData: SeoMetaDeta;
-    languageVersions?: LanguageVersion[] | null;
-  } | null;
+  let resp;
+  try {
+    resp = (await getLocalizedProductsDetailCached(slug, langCode)) as {
+      seoData: SeoMetaDeta;
+      languageVersions?: LanguageVersion[] | null;
+    } | null;
+  } catch {
+    // Transient failure: fallback metadata. The layout body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   if (!resp) return;
 
@@ -177,10 +194,22 @@ export default async function Layout({
   // `slug`/`langCode` only — mirrors the EN layout's Promise.all.
   //   - product-detail failure → notFound() below (page must die)
   //   - authors failure → handler returns null → wrappers render nothing
-  const [resp, authorsEnvelope] = await Promise.all([
-    getLocalizedProductsDetailCached(slug, langCode),
-    fetchPCRProductAuthors(slug),
-  ]);
+  let resp, authorsEnvelope;
+  try {
+    [resp, authorsEnvelope] = await Promise.all([
+      getLocalizedProductsDetailCached(slug, langCode),
+      fetchPCRProductAuthors(slug),
+    ]);
+  } catch {
+    // Transient (5xx/network) fetch failure. See reports/[slug]/layout.tsx
+    // for the full rationale on inline-render + revalidatePath vs. throwing.
+    try {
+      revalidatePath(pathForProductionCostReport(slug, langCode));
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   if (!resp) notFound();
 

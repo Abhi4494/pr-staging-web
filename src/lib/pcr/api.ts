@@ -2,6 +2,7 @@ import { ApiBody, ApiParams } from "@/types";
 import { withLanguageCode } from "@/lib/localization/api";
 import type { PCRLangCode } from "./static-translations";
 import prLocalClientApi from "../axios/prLocalClientApi";
+import { isTransientApiError } from "@/utils/apiErrorClassification";
 
 export async function fetchProducts(params: Record<string, string | number>) {
   try {
@@ -153,6 +154,15 @@ export async function fetchPostProductsDetail(
   } catch (err) {
     // log server-side (optional)
     console.error("fetchPostProductsDetail failed:", err);
+    // OLD (preserved per memory rule): return null;
+    // A transient failure (no response / 5xx) used to collapse to null the
+    // same as a genuine backend "not found", so a real slug hit by a
+    // slow/erroring API rendered the same hard 404 as one that never
+    // existed. Throw instead so the layout's notFound() is skipped and the
+    // nearest error.tsx boundary renders "Something went wrong" instead.
+    if (isTransientApiError(err)) {
+      throw new Error("Temporarily unable to load PCR product details.");
+    }
     return null;
   }
 }
@@ -280,6 +290,15 @@ export async function fetchPostProductReportSummary(
     };
   } catch (err) {
     console.error("fetchPostProductReportSummary failed:", err);
+    // OLD (preserved per memory rule): return null;
+    // A transient failure (no response / 5xx) used to collapse to null the
+    // same as a genuine backend "not found", so a real slug hit by a
+    // slow/erroring API rendered the same hard 404 as one that never
+    // existed. Throw instead so the layout's notFound() is skipped and the
+    // nearest error.tsx boundary renders "Something went wrong" instead.
+    if (isTransientApiError(err)) {
+      throw new Error("Temporarily unable to load PCR report summary.");
+    }
     return null;
   }
 }

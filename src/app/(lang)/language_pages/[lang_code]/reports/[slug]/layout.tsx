@@ -57,7 +57,11 @@ import {
 import Image from "next/image";
 import ScrollToTop from "@/components/ui/common/defaults/ScrollToTop";
 import { notFound } from "next/navigation";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { seoImage, seoImageObj, pageTemporarilyUnavailable } from "@/utils/helpers";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx (EN) for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generateReportSchema } from "@/lib/seo-data/reportSchema";
@@ -123,7 +127,14 @@ export async function generateMetadata({ params }: { params: LocalizedParams }) 
   };
   // Pass langCode as the 3rd arg → api.ts merges it into the body as
   // `lang_code` (omitted for EN, but EN doesn't route here anyway).
-  const response = await fetchMCRReportCommonDetails(body, undefined, langCode);
+  let response;
+  try {
+    response = await fetchMCRReportCommonDetails(body, undefined, langCode);
+  } catch {
+    // Transient failure: fallback metadata. The layout body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   const seoData = response?.data;
 
@@ -222,10 +233,23 @@ export default async function LocalizedMCRReportDetailLayout({
   //   fetchMCRReportCommonDetails(body),
   //   fetchMCRReportAuthors(slug),
   // ]);
-  const [response, authorsEnvelope] = await Promise.all([
-    fetchMCRReportCommonDetails(body, undefined, langCode),
-    fetchMCRReportAuthors(slug),
-  ]);
+  let response, authorsEnvelope;
+  try {
+    [response, authorsEnvelope] = await Promise.all([
+      fetchMCRReportCommonDetails(body, undefined, langCode),
+      fetchMCRReportAuthors(slug),
+    ]);
+  } catch {
+    // Transient (5xx/network) fetch failure. See reports/[slug]/layout.tsx
+    // (EN) for the full rationale on inline-render + revalidatePath vs.
+    // throwing.
+    try {
+      revalidatePath(pathForReport(slug, langCode));
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx (EN) for the rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   if (!response) notFound();
   if (response.statusCode !== 200) notFound();

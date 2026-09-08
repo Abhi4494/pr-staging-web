@@ -24,7 +24,11 @@ import { fetchPostPricingDetails } from "@/lib/common/api";
 import React from "react";
 import ReportOverview from "@/components/ui/sections/report-sample/ReportOverview";
 import { notFound } from "next/navigation";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { seoImage, seoImageObj, pageTemporarilyUnavailable } from "@/utils/helpers";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generateCostAnalysisReportSchema } from "@/lib/seo-data/costAnalysisReportSchema";
@@ -100,14 +104,21 @@ export async function generateMetadata({ params }: { params: LocalizedParams }) 
 
   const body = { url: slug };
 
-  const response = (await fetchPostProductReportSummary(
-    body,
-    undefined,
-    langCode,
-  )) as {
-    seoData: SeoMetaDeta & { language_versions?: LanguageVersion[] };
-    reportDetail: Record<string, unknown>;
-  };
+  let response;
+  try {
+    response = (await fetchPostProductReportSummary(
+      body,
+      undefined,
+      langCode,
+    )) as {
+      seoData: SeoMetaDeta & { language_versions?: LanguageVersion[] };
+      reportDetail: Record<string, unknown>;
+    };
+  } catch {
+    // Transient failure: fallback metadata. The layout body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   // Crash-hardening (2026-07-29): guard `!response` before destructuring —
   // defensive against fetchPostProductReportSummary ever returning null.
@@ -192,13 +203,25 @@ export default async function Layout({
   // ----------------------------------------------------------------------
   // OLD (preserved per memory rule "never delete old code"):
   //   const response = (await fetchPostProductReportSummary(body)) as { ... };
-  const [response, authorsEnvelope] = await Promise.all([
-    fetchPostProductReportSummary(body, undefined, langCode) as Promise<{
-      seoData: SeoMetaDeta;
-      reportDetail: Record<string, unknown>;
-    }>,
-    fetchPCReportAuthors(slug),
-  ]);
+  let response, authorsEnvelope;
+  try {
+    [response, authorsEnvelope] = await Promise.all([
+      fetchPostProductReportSummary(body, undefined, langCode) as Promise<{
+        seoData: SeoMetaDeta;
+        reportDetail: Record<string, unknown>;
+      }>,
+      fetchPCReportAuthors(slug),
+    ]);
+  } catch {
+    // Transient (5xx/network) fetch failure. See reports/[slug]/layout.tsx
+    // for the full rationale on inline-render + revalidatePath vs. throwing.
+    try {
+      revalidatePath(pathForCostAnalysis(slug, langCode));
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   // Crash-hardening (2026-07-29): guard `!response` before destructuring
   // (defensive against a future null contract from fetchPostProductReportSummary).

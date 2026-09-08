@@ -29,12 +29,34 @@ import { UrlParams } from "@/types";
 // a proper noindex title instead of falling through to the parent listing
 // title ("Manufacturing Reports | …") — matches production-cost-report-store
 // and resource-center, which already do this.
-import { pageNotFound } from "@/utils/helpers";
+import { pageNotFound, pageTemporarilyUnavailable } from "@/utils/helpers";
 
 // import { generatePageMetaData } from "@/utils/api.helpers";
 import Image from "next/image";
 import ScrollToTop from "@/components/ui/common/defaults/ScrollToTop";
 import { notFound } from "next/navigation";
+// Inline transient-failure fallback (2026-09-08): this route is ISR
+// (revalidate + generateStaticParams => []), and a thrown error during a
+// slug's first-ever on-demand generation does NOT reach error.tsx — Next
+// falls back to its own generic unbranded 500 page instead (verified
+// empirically: same throw pattern rendered the branded error.tsx fine on a
+// non-ISR route, but raw-500'd here). So on a transient fetch failure we
+// catch it here and return the fallback as normal page content.
+// `unstable_noStore()` was tried first to keep this response out of the ISR
+// cache, but calling it during an on-demand ISR generation pass throws its
+// own hard, unhandled `DYNAMIC_SERVER_USAGE` error (that mechanism is for
+// opting a normally-static render dynamic, not for a render that's already
+// running as part of static generation) — verified empirically, worse
+// outcome than what it was meant to fix. `revalidatePath(this route's path)`
+// does not hit that conflict: it doesn't demand the CURRENT render go
+// dynamic, it just marks the just-cached entry stale for the next request.
+// Empirically verified end-to-end: fallback served + cached (as any
+// successful generation would be) → next request still serves the stale
+// fallback but triggers a background regen → the request after THAT gets
+// fresh real content. So the worst-case staleness after the backend
+// recovers is ~1 extra stale request, not the full 24h `revalidate` window.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 import { seoImage, seoImageObj } from "@/utils/helpers";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
@@ -117,7 +139,15 @@ export async function generateMetadata({ params }: UrlParams) {
     url: slug,
   };
   // const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
-  const response = await fetchMCRReportCommonDetails(body);
+  let response;
+  try {
+    response = await fetchMCRReportCommonDetails(body);
+  } catch {
+    // Transient (5xx/network) fetch failure: fallback metadata, no
+    // revalidatePath call needed here — the layout body below (same
+    // generation pass) handles that.
+    return pageTemporarilyUnavailable;
+  }
 
   // Null-guard (2026-06-22). `fetchMCRReportCommonDetails` returns `null` on a
   // non-200 / network error — including the backend's HTTP 404
@@ -210,10 +240,25 @@ export default async function MCRReportDetailLayout({
   // CWV: this saves one network roundtrip on cold cache vs. sequential.
   // -----------------------------------------------------------------------
   // const response = await fetchMCRReportCommonDetails(body);  // old serial path, preserved per memory rule
-  const [response, authorsEnvelope] = await Promise.all([
-    fetchMCRReportCommonDetails(body),
-    fetchMCRReportAuthors(slug),
-  ]);
+  let response, authorsEnvelope;
+  try {
+    [response, authorsEnvelope] = await Promise.all([
+      fetchMCRReportCommonDetails(body),
+      fetchMCRReportAuthors(slug),
+    ]);
+  } catch {
+    // Transient (5xx/network) fetch failure. See the import-site comment
+    // above for why this is an inline render + revalidatePath rather than a
+    // thrown error relying on error.tsx.
+    try {
+      revalidatePath(`/reports/${slug}`);
+    } catch {
+      // Best-effort: even if this fails, the fallback below still renders —
+      // worst case the entry stays cached for the full revalidate window
+      // instead of self-healing after ~1 extra request.
+    }
+    return <TransientErrorFallback />;
+  }
 
   // const response = await fetchMCRReportSummary(body);
   // // if (response.statusCode !== 200) return ;

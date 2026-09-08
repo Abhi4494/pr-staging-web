@@ -3,6 +3,7 @@ import prLocalClientApi from "../axios/prLocalClientApi";
 import { withLanguageCode } from "@/lib/localization/api";
 import type { ApiBody } from "@/types";
 import type { PriceTrendsLangCode } from "./static-translations";
+import { isTransientApiError } from "@/utils/apiErrorClassification";
 
 export const fetchPostServerPriceTrendsProductDetail = cache(
   async (
@@ -22,6 +23,15 @@ export const fetchPostServerPriceTrendsProductDetail = cache(
       return response.data;
     } catch (err) {
       console.error("fetchPostServerPriceTrendsProductDetail failed:", err);
+      // OLD (preserved per memory rule): return null;
+      // A transient failure (no response / 5xx) used to collapse to null the
+      // same as a genuine backend "not found", so a real slug hit by a
+      // slow/erroring API rendered the same hard 404 as one that never
+      // existed. Throw instead so the page's notFound() is skipped and the
+      // nearest error.tsx boundary renders "Something went wrong" instead.
+      if (isTransientApiError(err)) {
+        throw new Error("Temporarily unable to load price trend product details.");
+      }
       return null;
     }
   }

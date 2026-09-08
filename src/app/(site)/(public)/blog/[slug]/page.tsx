@@ -69,8 +69,13 @@ import {
   seoImage,
   seoImageObj,
   wrapTagWithContainer,
+  pageTemporarilyUnavailable,
 } from "@/utils/helpers";
 import { cache } from "react";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 import Btn from "@/components/ui/common/Btn";
 import SharePrintActions from "@/components/ui/common/ShareAndPrint";
 import JsonLdHead from "@/components/seo/JsonLdHead";
@@ -145,7 +150,14 @@ export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
   // Use cached function - shared with page component
-  const response = await getBlogData(slug);
+  let response;
+  try {
+    response = await getBlogData(slug);
+  } catch {
+    // Transient failure: fallback metadata. The page body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   // const { price_trend_seo_data: seoData } = response.data;
   const seoData = response.data;
@@ -458,6 +470,29 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
     // reject this allSettled or break the page; the card just won't render.
     fetchBlogAuthors(slug),
   ]);
+
+  // DOUBLE-COLLAPSE GUARD (transient-vs-genuine-404 fix, 2026-09-08):
+  // getBlogData -> fetchBlogDetails can now throw a plain Error for a
+  // transient failure (5xx/network — see isTransientApiError). But
+  // Promise.allSettled NEVER rejects: it captures any thrown/rejected
+  // promise as a "rejected" entry instead of letting it propagate. Without
+  // this check that rejection would silently fall through to
+  // `response = null` below, hit `if (!blogDetail) notFound()`, and render
+  // the exact same hard 404 the fix is meant to prevent — allSettled acts as
+  // an implicit double-collapse here, same as a wrapping try/catch would.
+  // (2026-09-08) Render the fallback inline rather than throwing — this
+  // route is ISR, and a thrown error during on-demand generation does not
+  // reach error.tsx (see reports/[slug]/layout.tsx for the full writeup).
+  // The other two allSettled entries (tags, authors) are deliberately fail-soft and
+  // are NOT rethrown.
+  if (results[0].status === "rejected") {
+    try {
+      revalidatePath(`/blog/${slug}`);
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   // Process blog data
   let blogDetail: Blog | undefined = undefined;

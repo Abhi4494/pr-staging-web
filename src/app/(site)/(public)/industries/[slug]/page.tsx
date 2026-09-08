@@ -2,9 +2,13 @@ import IndustryDetailContainer from "@/components/ui/sections/industries/industr
 import { API_Category, API_Req_Params } from "@/interfaces";
 import { fetchCategoryDetails } from "@/lib/category-detail/api";
 import { UrlParams } from "@/types";
-import { seoImage, seoImageObj } from "@/utils/helpers";
+import { seoImage, seoImageObj, pageTemporarilyUnavailable } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 
 // ISR (2026-07-10 — Phase 3 slug batch). This route rendered fully DYNAMICALLY
 // (no revalidate + no generateStaticParams → Next keeps no cached copy, so every
@@ -53,7 +57,13 @@ const pageData = cache(async (args: API_Req_Params) => {
     return response.data;
   } catch (err) {
     console.log(err);
-    return null;
+    // OLD (preserved per memory rule): return null;
+    // fetchCategoryDetails now throws a plain Error for transient failures
+    // (network drop / 5xx) instead of collapsing to null. Don't swallow that
+    // back into null here — that would double-collapse it to the same
+    // notFound() path as a genuine backend-confirmed absence. Re-throw so it
+    // reaches the nearest error.tsx boundary instead.
+    throw err;
   }
 });
 
@@ -61,11 +71,18 @@ export async function generateMetadata({ params }: UrlParams) {
   const { slug } = await params;
 
   // Fetch SEO data server-side
-  const resp = await pageData({
-    body: {
-      url: slug,
-    },
-  });
+  let resp;
+  try {
+    resp = await pageData({
+      body: {
+        url: slug,
+      },
+    });
+  } catch {
+    // Transient failure: fallback metadata. The page body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
   const seoData = resp ? resp : undefined;
 
   if (!seoData) return;
@@ -106,11 +123,21 @@ export async function generateMetadata({ params }: UrlParams) {
 async function IndustryDetailPage({ params }: UrlParams) {
   const { slug } = await params;
 
-  const response = await pageData({
-    body: {
-      url: slug,
-    },
-  });
+  let response;
+  try {
+    response = await pageData({
+      body: {
+        url: slug,
+      },
+    });
+  } catch {
+    try {
+      revalidatePath(`/industries/${slug}`);
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
 
   if (response === null) {
     notFound();

@@ -24,12 +24,27 @@
  *
  * - All public handlers return `null` on ANY failure path. Callers can
  *   safely `const x = await fetchX(...); if (!x) return <Fallback/>;`
+ *
+ * - EXCEPTION (2026-09-08): `fetchAuthorDetails` (POST author/details) no
+ *   longer collapses EVERY failure to `null`. A transient failure (no HTTP
+ *   response at all, or a 5xx) now throws a plain Error instead, so the
+ *   consuming page's `notFound()` is skipped in favor of the nearest
+ *   error.tsx boundary. Genuine backend-confirmed absence (404 envelope /
+ *   other statusCode / malformed-but-answered envelope) still returns
+ *   `null` exactly as documented above. See the comment on
+ *   `fetchAuthorDetailsRaw` below for the full rationale. Every OTHER
+ *   handler in this file (report-authors mapping fetchers) is unchanged
+ *   and keeps the blanket null-on-any-failure contract described above.
  */
 
 // Axios instance pre-configured with base URL + x-auth-token header.
 import prLocalClientApi from "../axios/prLocalClientApi";
 // Shared template: unstable_cache (cross-request) + React.cache (per-render).
 import { createCachedHandler } from "../common/createCachedHandler";
+// 2026-09-08: used ONLY by fetchAuthorDetailsRaw below (see its comment) —
+// every other handler in this file keeps the original "collapse everything
+// to null" contract untouched.
+import { isTransientApiError } from "@/utils/apiErrorClassification";
 
 // ---- Cache durations ----------------------------------------------------
 // Authors data is near-static (editorial content); cache aggressively.
@@ -471,6 +486,23 @@ export const fetchBlogAuthors = createCachedHandler(fetchBlogAuthorsRaw, {
 // =========================================================================
 // Raw fetcher. `data` here is an OBJECT (not an array), so validation
 // differs slightly from the report-authors variants.
+//
+// 2026-09-08: this handler used to be a blanket "collapse EVERY failure to
+// null" contract (see the module doc comment at the top of this file, and
+// the OLD catch block preserved below) — genuine backend "Author not
+// found" (404 envelope), a malformed/empty envelope, a 502, and a bare
+// network drop/timeout all fell through to the same `return null`, which
+// the page (`/author/[slug]/page.tsx`) then turned into `notFound()`. That
+// meant a REAL author slug hit by a slow/erroring backend rendered the
+// same hard 404 as a slug that never existed.
+//
+// Split below: genuine backend-confirmed absence (404 envelope / other
+// non-200 statusCode / malformed-but-answered envelope) still collapses to
+// `null` exactly as documented — the page's `if (!envelope) notFound()`
+// stays correct for those. Only the TRANSIENT case (no HTTP response at
+// all, or a 5xx) now throws a plain Error instead, so the page lets it
+// propagate to the nearest error.tsx boundary ("Something went wrong")
+// rather than rendering a false 404.
 async function fetchAuthorDetailsRaw(
   slug: string
 ): Promise<ApiEnvelope | null> {
@@ -499,11 +531,24 @@ async function fetchAuthorDetailsRaw(
       return envelope;
     }
 
-    // 404 ("Author not found") / other statusCodes / empty data → null.
+    // Backend ANSWERED (200 HTTP) but the envelope doesn't shape up as a
+    // successful author record — genuine "Author not found" / other
+    // statusCode / empty data. This is not a transient failure (the
+    // backend is up and responded), so keep collapsing to null exactly as
+    // documented.
     return null;
   } catch (err) {
     // Axios / network / abort / parse errors all land here.
     console.log("[fetchAuthorDetails]", err);
+    // OLD (preserved per memory rule): return null;
+    // A transient failure (no response / 5xx) used to collapse to null the
+    // same as a genuine backend "not found", so a real author slug hit by
+    // a slow/erroring API rendered the same hard 404 as one that never
+    // existed. Throw instead so the page's notFound() is skipped and the
+    // nearest error.tsx boundary renders "Something went wrong" instead.
+    if (isTransientApiError(err)) {
+      throw new Error("Temporarily unable to load author details.");
+    }
     return null;
   }
 }
@@ -513,7 +558,13 @@ async function fetchAuthorDetailsRaw(
  *   const envelope = await fetchAuthorDetails("arjun-kapoor");
  *   const author   = envelope?.data;
  *
- * Returns `null` on any failure (missing slug, 404, 502, network, etc.).
+ * Returns `null` on genuine backend-confirmed absence (missing slug, 404
+ * envelope, other statusCode, malformed-but-answered envelope). As of
+ * 2026-09-08, THROWS a plain Error instead of returning `null` on a
+ * transient failure (network drop/timeout, or a 5xx) — see the comment on
+ * `fetchAuthorDetailsRaw` above. Callers relying on the old "always null"
+ * contract must let the throw propagate to an error.tsx boundary rather
+ * than swallowing it.
  * Cached for AUTHOR_DETAILS_TTL seconds; invalidate with
  *   `revalidateTag("author-details")`.
  */

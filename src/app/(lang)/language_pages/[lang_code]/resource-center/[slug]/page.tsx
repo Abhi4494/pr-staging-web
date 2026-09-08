@@ -33,10 +33,14 @@ import {
 import type { LanguageVersion } from "@/lib/localization/types";
 import type { PriceTrendsLangCode } from "@/lib/price-trends/static-translations";
 import { API_COUNTER_TYPE } from "@/types";
-import { containsString, seoImage, seoImageObj } from "@/utils/helpers";
+import { containsString, seoImage, seoImageObj, pageTemporarilyUnavailable } from "@/utils/helpers";
 import { notFound } from "next/navigation";
 import React from "react";
 import { cache } from "react";
+// Inline transient-failure fallback (2026-09-08): see the matching comment
+// in reports/[slug]/layout.tsx for the full rationale.
+import { revalidatePath } from "next/cache";
+import TransientErrorFallback from "@/components/ui/common/TransientErrorFallback";
 import JsonLdHead from "@/components/seo/JsonLdHead";
 import { generateBreadcrumbSchema } from "@/lib/seo-data/breadcrumbSchema";
 import { generatePriceTrendArticleSchema } from "@/lib/seo-data/priceTrendArticleSchema";
@@ -107,7 +111,14 @@ export async function generateMetadata({
   const langCode = normalizeLangCode(lang_code);
   if (!langCode) return;
 
-  const data = await getLocalizedPriceTrendDetail(slug, langCode);
+  let data;
+  try {
+    data = await getLocalizedPriceTrendDetail(slug, langCode);
+  } catch {
+    // Transient failure: fallback metadata. The page body below (same
+    // generation pass) handles the revalidatePath call.
+    return pageTemporarilyUnavailable;
+  }
 
   if (!data || !containsString(slug, "-price-trends")) {
     return {
@@ -190,7 +201,19 @@ const LocalizedPriceTrendProduct = async ({
     fetchPriceTrendProductAuthors(slug),
   ]);
 
-  const data = await detailPromise;
+  let data;
+  try {
+    data = await detailPromise;
+  } catch {
+    // Transient (5xx/network) fetch failure. See reports/[slug]/layout.tsx
+    // for the full rationale on inline-render + revalidatePath vs. throwing.
+    try {
+      revalidatePath(pathForPriceTrendProduct(slug, langCode));
+    } catch {
+      // Best-effort — see reports/[slug]/layout.tsx for the full rationale.
+    }
+    return <TransientErrorFallback />;
+  }
   if (!data) notFound();
 
   // "Latest Developments" is EN-ONLY (2026-07-24). The localized RD pages no

@@ -957,3 +957,20 @@ export const pageNotFound = {
     breadcrumb: "Page Not Found",
   },
 };
+
+// Sibling of pageNotFound (2026-09-08): metadata for the TRANSIENT-failure
+// case on ISR detail routes, distinct from a genuine 404. Used by a route's
+// generateMetadata when its fetcher call throws (see
+// TransientErrorFallback.tsx for the full rationale on why these routes
+// catch-and-render-inline instead of throwing past this point). noindex for
+// the same reason as pageNotFound — this content is never meant to be the
+// canonical answer for the slug, it's a transient blip.
+export const pageTemporarilyUnavailable = {
+  title: "Something Went Wrong - Procurement Resource",
+  description:
+    "We're having trouble loading this page right now. Please try again in a few moments.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
