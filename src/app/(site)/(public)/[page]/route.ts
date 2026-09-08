@@ -105,8 +105,13 @@ export async function GET(req: Request) {
   }
 
   try {
+    // 2026-09-08 outage-fix: route handlers are server-only, so this is a
+    // safe unconditional swap to the internal shortcut when configured
+    // (falls back to the public URL when unset). See the full story in
+    // src/lib/axios/apiClient.ts.
+    // OLD (preserved per memory rule): `${process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${pathname}`
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${pathname}`,
+      `${process.env.ADMIN_API_INTERNAL_BASE || process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${pathname}`,
     );
     if (response.status !== 200) {
       // Sitemap upstream said no — uncacheable redirect (see note above).

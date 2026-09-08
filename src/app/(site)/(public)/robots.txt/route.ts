@@ -91,8 +91,13 @@ export async function GET() {
     }
 
     // Step 2: Fetch the actual file content from the admin URL
+    // 2026-09-08 outage-fix: route handlers are server-only, so this is a
+    // safe unconditional swap to the internal shortcut when configured
+    // (falls back to the public URL when unset). See the full story in
+    // src/lib/axios/apiClient.ts.
+    // OLD (preserved per memory rule): `${process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${robotFileUrl}`
     const fileResponse = await fetch(
-      `${process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${robotFileUrl}`,
+      `${process.env.ADMIN_API_INTERNAL_BASE || process.env.NEXT_PUBLIC_ADMIN_BASE_URL}/${robotFileUrl}`,
       {
         // Belt-and-braces: Next 15 already defaults fetch to no-store (and
         // force-dynamic above would too), but stating it explicitly keeps the

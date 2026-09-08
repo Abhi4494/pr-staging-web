@@ -18,7 +18,15 @@
  */
 import { cache } from "react";
 
-const BASE_URL = process.env.NEXT_PUBLIC_LOCAL_BASE_URL;
+// OLD (preserved per memory rule): const BASE_URL = process.env.NEXT_PUBLIC_LOCAL_BASE_URL;
+// These functions are ONLY ever called from layout.tsx / server wrapper
+// components (never "use client") — confirmed 2026-09-08 — so this is a safe
+// unconditional swap, no typeof-window branch needed. ADMIN_API_INTERNAL_URL
+// falls back to the public URL when unset (local dev, Vercel preview), so
+// behavior is unchanged everywhere except the real self-hosted box. See the
+// 2026-09-08 outage-fix note in src/lib/axios/apiClient.ts for the full story.
+const BASE_URL =
+  process.env.ADMIN_API_INTERNAL_URL || process.env.NEXT_PUBLIC_LOCAL_BASE_URL;
 const API_KEY = process.env.NEXT_PUBLIC_API_KEY;
 
 /** Common headers for all API calls */
