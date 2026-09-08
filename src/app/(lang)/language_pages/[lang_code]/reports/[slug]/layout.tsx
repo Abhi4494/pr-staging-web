@@ -354,7 +354,7 @@ export default async function LocalizedMCRReportDetailLayout({
       // lives in MCRReportsContainerPage. CTA href is lang-prefixed so it stays
       // inside the localized tree.
       rightSection: (
-        <div className="min-w-[250px] flex flex-col gap-3">
+        <div className="min-w-[296px] flex flex-col gap-3">
           <Image
             src={"/mcr-book-image-v2.webp"}
             alt="Production Cost Report"
@@ -370,7 +370,7 @@ export default async function LocalizedMCRReportDetailLayout({
             // OLD: label="Explore Plant Setup Costs" (no key existed at the time)
             label={
               staticWords?.explore_plant_setup_costs ||
-              "Explore Plant Setup Costs"
+              "Get a Free Plant Cost Sample"
             }
             caption={
               staticWords?.trusted_by_clients || "Trusted by 200+ Clients"
@@ -385,6 +385,10 @@ export default async function LocalizedMCRReportDetailLayout({
             // the PCR-product banner CTA (preseability-report/Banner.tsx),
             // which already opts into `dense` — see BannerCta.tsx `dense` prop.
             dense
+            // 2026-09-08 — MCR team request: bump the dense label to 14px
+            // (PCR-product keeps the smaller 12px default) — see
+            // BannerCta.tsx `denseLabelSizeClass`.
+            denseLabelSizeClass="text-sm"
           />
         </div>
       ),

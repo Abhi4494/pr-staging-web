@@ -57,6 +57,22 @@ type Props = {
   // label instead. Defaulted `false` so every other caller (MCR banner,
   // localized reports/[slug] layout) keeps the original sizing.
   dense?: boolean;
+  // 2026-09-08 — PCR-product-only request: the arrow glyph was
+  // overlapping/crowding the label once the copy grew to "Get a Free
+  // Production Cost Sample" (longer than the old "Get Production Cost
+  // Insights") inside this `dense` (nowrap, shrink-0) pill. Rather than
+  // let the label wrap (breaks the one-line contract `dense` exists
+  // for) or widen the column, the trailing arrow is simply omitted for
+  // that caller. Defaulted `true` so every other caller (MCR banner)
+  // keeps the arrow.
+  showArrow?: boolean;
+  // 2026-09-08 — MCR-only request: bump the dense label from 12px
+  // (`text-xs`) to 14px (`text-sm`) without affecting the PCR-product
+  // caller, which keeps the smaller size (it also has less room now
+  // that `showArrow` is off there but the label is longer). Only
+  // read when `dense` is true — the non-dense branch already uses
+  // `text-sm` unconditionally.
+  denseLabelSizeClass?: string;
 };
 
 function BannerCta({
@@ -67,6 +83,8 @@ function BannerCta({
   className = "w-full",
   pulse = true,
   dense = false,
+  showArrow = true,
+  denseLabelSizeClass = "text-xs",
 }: Props) {
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
@@ -97,28 +115,40 @@ function BannerCta({
           style.css, so it doesn't need repeating at every call site.
           OLD (preserved per repo rule "never delete old code"):
             className="group overflow-hidden flex items-center ..." */}
+      {/* 2026-09-08 — team request: recolour to a white bg / red text /
+          red border pill, matching the price-trend RD page's CTA
+          (price-trend-products/PriceCarousel.tsx `enquireCtaStyle` — same
+          `#ff0000` border, white fill, red label, no hover-fill sweep).
+          `.btn-fill-hover [--btn-fill-color:#FFCA33]` dropped along with
+          it since the price-trend reference has no hover-fill sweep
+          either — this is a flat pill, not a filling one. Icon tile tint
+          swapped from navy (`#06243A`) to match the new red text.
+          OLD (preserved per repo rule "never delete old code"):
+            className={`group flex items-center justify-between gap-3 w-full ${dense ? "px-2.5 py-2" : "px-3 py-2.5"} rounded-xl border border-white/20 bg-[#ffbc00] text-[#06243A] shadow-[0_4px_14px_rgba(255,188,0,0.35)] hover:shadow-[0_6px_18px_rgba(255,188,0,0.5)] transition-all ${pulse ? "btn-highlighted" : ""} btn-fill-hover [--btn-fill-color:#FFCA33]`} */}
       <BannerSampleTrigger
         href={href}
-        className={`group flex items-center justify-between gap-3 w-full ${dense ? "px-2.5 py-2" : "px-3 py-2.5"} rounded-xl border border-white/20 bg-[#ffbc00] text-[#06243A] shadow-[0_4px_14px_rgba(255,188,0,0.35)] hover:shadow-[0_6px_18px_rgba(255,188,0,0.5)] transition-all ${pulse ? "btn-highlighted" : ""} btn-fill-hover [--btn-fill-color:#FFCA33]`}
+        className={`group flex items-center justify-between gap-3 w-full ${dense ? "px-2.5 py-2" : "px-3 py-2.5"} rounded-xl border border-[#ff0000] bg-white text-red-500 shadow-[0_4px_14px_rgba(255,0,0,0.15)] hover:shadow-[0_6px_18px_rgba(255,0,0,0.25)] transition-all ${pulse ? "btn-highlighted" : ""}`}
       >
         <span className={`flex items-center min-w-0 ${dense ? "gap-2" : "gap-2.5"}`}>
           <span
-            className={`flex items-center justify-center rounded-md bg-[#06243A]/15 shrink-0 ${dense ? "w-7 h-7" : "w-8 h-8"}`}
+            className={`flex items-center justify-center rounded-md bg-red-500/15 shrink-0 ${dense ? "w-7 h-7" : "w-8 h-8"}`}
             aria-hidden="true"
           >
             {icon}
           </span>
           <span
-            className={`font-bold leading-tight ${dense ? "text-xs whitespace-nowrap tracking-tight shrink-0" : "text-sm whitespace-normal"}`}
+            className={`font-bold leading-tight ${dense ? `${denseLabelSizeClass} whitespace-nowrap tracking-tight shrink-0` : "text-sm whitespace-normal"}`}
           >
             {label}
           </span>
         </span>
-        <ArrowRight
-          size={dense ? 16 : 18}
-          aria-hidden="true"
-          className="shrink-0 transition-transform group-hover:translate-x-0.5"
-        />
+        {showArrow && (
+          <ArrowRight
+            size={dense ? 16 : 18}
+            aria-hidden="true"
+            className="shrink-0 transition-transform group-hover:translate-x-0.5"
+          />
+        )}
       </BannerSampleTrigger>
       {caption && (
         <p className="text-[11px] leading-snug italic text-white/80 text-center">

@@ -154,22 +154,25 @@ function ReportOverview({
                   //   className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] text-[#06243A] rounded-tr-xl btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]" : ""}`}
                   // OLD ROUND 2 (box-shadow pulse, preserved):
                   //   className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-bold bg-white text-[#B91C1C] border border-[#B91C1C] rounded-tr-xl btn-highlighted-contained btn-glow-red btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]" : ""}`}
+                  // OLD ROUND 4 (red border-loader + text pulse, preserved
+                  // per repo rule "never delete old code" — REVERTED
+                  // 2026-09-08 per user request, back to the original
+                  // yellow/blink/hover treatment below):
+                  //   className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-bold text-[#B91C1C] rounded-tr-xl btn-border-loader btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]" : ""}`}
+                  //   children:
+                  //     {id === 2 ? (
+                  //       <span className="btn-text-pulse-red">{label}</span>
+                  //     ) : (
+                  //       label
+                  //     )}
                   <Btn
                     key={label}
                     onClick={() => handleClick(id)}
                     pressScale={0.98}
-                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-bold text-[#B91C1C] rounded-tr-xl btn-border-loader btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]" : ""}`}
+                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] text-[#06243A] rounded-tr-xl btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]" : ""}`}
                     style={id === 1 ? navGradient : {}}
                   >
-                    {/* 2026-09-08 — dark-red/light-red text pulse
-                        (`.btn-text-pulse-red`, style.css) scoped to just the
-                        Request Sample tab's label; "Report summary" (id 1)
-                        stays plain. */}
-                    {id === 2 ? (
-                      <span className="btn-text-pulse-red">{label}</span>
-                    ) : (
-                      label
-                    )}
+                    {label}
                   </Btn>
                 );
               })}
