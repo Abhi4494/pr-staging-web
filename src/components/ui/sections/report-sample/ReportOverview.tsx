@@ -133,20 +133,43 @@ function ReportOverview({
                   // would clip an outer box-shadow glow entirely. The
                   // contained variant pulses an INSET ring + brightness
                   // instead, so it survives the clip.
+                  // 2026-09-08 (round 3) — user feedback: the inset
+                  // box-shadow pulse "is not looking good" on this white
+                  // tab. Two dead-end attempts (kept in style.css's
+                  // `.btn-border-loader` comment, not repeated here): a
+                  // `mask-composite` ring (rendered as a raw diagonal wedge
+                  // — the mask silently failed to apply) and a wrapper
+                  // `<span>` "double box" (worked, but needed its own
+                  // separate radius decision the user didn't want). ROUND 4
+                  // (current) — applied directly to THIS `<Btn>`, no
+                  // wrapper, no mask, and using ONLY solid colours (user
+                  // request: no gradient blending): `.btn-border-loader`
+                  // (style.css) is a transparent border + two flat
+                  // `background-clip` layers (a white padding-box fill, a
+                  // hard-stop two-colour border-box ring), the ring's
+                  // rotation driven by an animated `@property` angle.
+                  // Respects whatever radius this element already has
+                  // (`rounded-tr-xl` below) — no new radius introduced.
+                  // OLD (preserved per repo rule "never delete old code"):
+                  //   className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] text-[#06243A] rounded-tr-xl btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]" : ""}`}
+                  // OLD ROUND 2 (box-shadow pulse, preserved):
+                  //   className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-bold bg-white text-[#B91C1C] border border-[#B91C1C] rounded-tr-xl btn-highlighted-contained btn-glow-red btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]" : ""}`}
                   <Btn
                     key={label}
                     onClick={() => handleClick(id)}
                     pressScale={0.98}
-                    // className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-bold bg-[#ffbc00] hover:bg-[#FFCA33] text-[#06243A] rounded-tr-xl" : ""} ${
-                    //   activeTab ? "bg-purple-1 font-medium" : ""
-                    // }`}
-                    // 2026-09-03 (round 2) — instant `hover:bg-[#FFCA33]`
-                    // swapped for `.btn-fill-hover` (style.css): same
-                    // target colour, now sweeps in left-to-right.
-                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] text-[#06243A] rounded-tr-xl btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]" : ""}`}
+                    className={`capitalize px-4 py-3 grow-1 sm:grow-0  ${classNames} ${id === 2 ? "font-bold text-[#B91C1C] rounded-tr-xl btn-border-loader btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]" : ""}`}
                     style={id === 1 ? navGradient : {}}
                   >
-                    {label}
+                    {/* 2026-09-08 — dark-red/light-red text pulse
+                        (`.btn-text-pulse-red`, style.css) scoped to just the
+                        Request Sample tab's label; "Report summary" (id 1)
+                        stays plain. */}
+                    {id === 2 ? (
+                      <span className="btn-text-pulse-red">{label}</span>
+                    ) : (
+                      label
+                    )}
                   </Btn>
                 );
               })}

@@ -611,6 +611,176 @@
   animation: btn-highlight-glow-contained 1.6s ease-in-out infinite;
 }
 
+/* 2026-09-08 — Request-Sample white/red buttons (ExtLinks.tsx / AdditionalLinks.tsx
+   / report-sample/ReportOverview.tsx) tried to retint the pulse above via a
+   Tailwind arbitrary-property utility on the element itself, e.g.
+   `[--btn-glow-color:185,28,28]`. That silently lost to the default amber
+   `--btn-glow-color: 255, 188, 0` set on `.btn-highlighted-contained` right
+   above — Tailwind v4 emits its utilities inside `@layer utilities`, and this
+   file's rules are unlayered; unlayered ALWAYS beats layered regardless of
+   source order or specificity (see the identical note further down this
+   file, "WHY THESE SELECTORS WORK"), so the two declarations of the SAME
+   custom property on the SAME element resolved to this file's amber every
+   time. It read as a subtle amber wash on the old red backgrounds (easy to
+   miss) but showed up clearly as yellow once those buttons flipped to a
+   white background. Fix: declare the override HERE too — unlayered, same
+   specificity, declared AFTER `.btn-highlighted-contained`, so plain CSS
+   source order decides and this wins. */
+.btn-glow-red {
+  --btn-glow-color: 185, 28, 28;
+}
+
+/* 2026-09-08 — user request: pulse the "Request Sample" LABEL itself
+   between a dark red and a lighter red, back and forth, on top of the
+   existing white-bg/red-border/red-glow treatment above. Scoped to a span
+   around just the label text (not the whole button) so it never fights the
+   `.btn-fill-hover-invert` hover state, which flips the WHOLE button's text
+   to white once the red sweep lands — see the `:hover`/`:focus-visible`
+   overrides below, which cancel the pulse and fall back to `color: inherit`
+   so the label correctly turns solid white on hover instead of continuing
+   to cycle red shades on top of a now-red fill.
+   `#7a0000` (dark) is the same deep red already used as the "off" frame of
+   the price-trend Enquire-strip blink above — reused here for one
+   consistent dark-red token across the site rather than inventing a new one.
+   2026-09-08 (round 2) — user feedback: the light end (`#fca5a5`, pastel
+   pink) read as "too light". Swapped for `#c62828` (Material red-800) —
+   still a clearly dark, saturated red; the pulse now moves within a
+   dark-to-medium-dark range instead of reaching a pale tint.
+   Wired onto: ExtLinks.tsx (PCR product), AdditionalLinks.tsx (MCR),
+   report-sample/ReportOverview.tsx (PCR report) — the "Request Sample"
+   label text only. */
+@keyframes btnTextPulseRed {
+  0%,
+  100% {
+    color: #7a0000; /* dark red */
+  }
+  50% {
+    color: #c62828; /* still-dark red, only a little lighter */
+  }
+}
+.btn-text-pulse-red {
+  animation: btnTextPulseRed 1.6s ease-in-out infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-fill-hover:hover .btn-text-pulse-red {
+    animation: none;
+    color: inherit;
+  }
+}
+.btn-fill-hover:focus-visible .btn-text-pulse-red {
+  animation: none;
+  color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-text-pulse-red {
+    animation: none;
+    color: #b91c1c;
+  }
+}
+
+/* 2026-09-08 (round 2) — user feedback: the pulsing INSET glow
+   (`.btn-highlighted-contained` + `.btn-glow-red` above) "is not looking
+   good" as a box-shadow on the new white-bg Request-Sample buttons.
+   ROUND 2 ATTEMPT (retired same day, preserved per repo rule "never delete
+   old code") — a THIN ring via the classic padding+mask "conic-gradient
+   ring" trick (`::after` pseudo, `mask-composite` punching out everything
+   except a padding-wide band). Looked correct on paper but rendered as a
+   raw diagonal WEDGE across the whole button in the browser instead of a
+   ring — `mask`/`mask-composite` silently failed to apply (a known
+   cross-engine fragility with this exact trick; screenshot evidence). Never
+   re-attempt the mask route for this effect without verifying render first:
+     .btn-border-loader { position: relative; isolation: isolate; }
+     .btn-border-loader::after {
+       content: ""; position: absolute; inset: 0; z-index: -1;
+       border-radius: inherit; padding: 2px;
+       background: conic-gradient(from 0deg, transparent 0deg, #7a0000 25deg, #b91c1c 55deg, transparent 90deg, transparent 360deg);
+       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+       -webkit-mask-composite: xor; mask-composite: exclude;
+       animation: btnBorderLoaderSpin 1.4s linear infinite;
+     }
+
+   ROUND 3 ATTEMPT (retired same day, preserved) — mask-FREE "double box":
+   an extra wrapper `<span>` around the button, whose own background was the
+   rotating gradient, the button inset by the wrapper's `padding`. Worked
+   geometrically but got dropped at user request — it needed a SEPARATE
+   radius decision on the new wrapper element, which the user explicitly
+   didn't want ("don't need to introduce radius ... use the current radius
+   only"), and it rotated the WRAPPER itself via `transform`, which (wrongly)
+   spins the ENTIRE box including the button's own text/icon if that
+   rotation is ever applied one level too high — exactly the tilted-pill bug
+   a live screenshot caught. Not reused.
+
+   ROUND 4 (current) — ZERO extra elements, ZERO masks, SOLID colours (user
+   request: no gradient blending for either the base ring or the moving
+   patch — hard-edged colour segments only). Uses the classic
+   `border: transparent` + two `background-clip`-scoped layers, entirely
+   inside the box's own background/border PAINT step — which happens before
+   `overflow` even applies, so it can never fight `.btn-fill-hover`'s
+   `overflow: hidden` (unlike the mask/wrapper attempts above, this needs no
+   inset math and no extra clipping region):
+     - layer 1: a flat white fill, clipped to `padding-box` (stops exactly
+       at the inner edge of the transparent border) — this is the button's
+       own background now, so the Tailwind `bg-white` utility on the caller
+       is redundant-but-harmless (this unlayered rule already wins the
+       colour regardless — same cascade-layers rule documented on
+       `.btn-glow-red` above).
+     - layer 2: a conic-gradient with HARD stops (no fade — two flat
+       colours, dark red `#7a0000` for most of the ring, brighter `#ef4444`
+       for one wider arc = the "moving patch"), clipped to `border-box` —
+       since the padding-box layer never reaches the border area, this is
+       ALL that shows there: a solid-colour ring with one solid-colour
+       patch on it.
+   Rotation: `conic-gradient(from var(--btn-border-angle), ...)` where
+   `--btn-border-angle` is a registered `@property` (below) animated
+   0deg→360deg — `@property` is what makes a custom property SMOOTHLY
+   interpolable across a `@keyframes` animation (an unregistered custom
+   property only jumps between keyframe values, it doesn't tween); this is
+   the standard modern technique for an animated gradient angle, no JS.
+   `border-radius` is NOT set here — the button's own existing Tailwind
+   radius class (`rounded-sm` / `rounded-tr-xl`) already governs it, and
+   both background layers automatically clip to whatever that radius is.
+   `.btn-highlighted-contained` / `.btn-glow-red` are left defined above,
+   UNUSED by these three buttons now but still wired onto BannerCta.tsx —
+   do not remove.
+   NOT verified in a live browser (user asked not to open one this round —
+   test on your end before relying on it further).
+   Wired onto: ExtLinks.tsx (PCR product), AdditionalLinks.tsx (MCR),
+   report-sample/ReportOverview.tsx (PCR report) — applied directly to the
+   button element itself, no wrapper. */
+@property --btn-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.btn-border-loader {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(
+        from var(--btn-border-angle),
+        #7a0000 0deg,
+        #7a0000 300deg,
+        #ef4444 300deg,
+        #ef4444 360deg
+      )
+      border-box;
+  animation: btnBorderLoaderSpin 1.6s linear infinite;
+}
+@keyframes btnBorderLoaderSpin {
+  to {
+    --btn-border-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-border-loader {
+    animation: none;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      #7a0000 border-box;
+  }
+}
+
 @keyframes btn-highlight-glow-contained {
   0%,
   100% {

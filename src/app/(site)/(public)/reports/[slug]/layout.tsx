@@ -396,6 +396,10 @@ export default async function MCRReportDetailLayout({
             // the MCR banner CTA (matches the PCR-product banner, which
             // already opts out — see BannerCta.tsx `pulse` prop).
             pulse={false}
+            // 2026-09-08 — team request: keep the label on one line, matching
+            // the PCR-product banner CTA (preseability-report/Banner.tsx),
+            // which already opts into `dense` — see BannerCta.tsx `dense` prop.
+            dense
           />
         </div>
       ),
