@@ -691,12 +691,33 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             code"):
               style: --btn-glow-color: 22, 163, 74; --btn-fill-color: #16A34A; --btn-fill-text: #fff
               className="btn-highlighted overflow-hidden btn-fill-hover btn-fill-hover-invert text-[#16A34A] inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full" */}
+        {/* 2026-09-08 — user request: drop the pulsing/blinking glow border
+            on the price-trend RD page's "Enquire" CTA (same ask as the
+            mobile BannerEnquireStrip). `.btn-highlighted` was the ONLY
+            thing driving the blink (style.css keyframe animation) — the
+            flat red outline/text/fill from round 7 above is untouched.
+            OLD (preserved per repo rule "never delete old code"):
+              className="btn-highlighted overflow-hidden text-red-500 inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full" */}
+        {/* 2026-09-08 — `overflow-hidden` dropped: it was only ever needed to
+            clip `.btn-fill-hover`'s sweep pseudo-element, which round 7 above
+            already removed from this button (flat outline, no hover-fill).
+            Left in place it was DEAD WEIGHT that also happened to be clipping
+            the pill's own 1px `border` — `overflow: hidden` on a fully-round
+            (`border-radius: 999px`) box makes the browser compute its own
+            clip curve independently of the border-paint curve, and on this
+            button's flex-derived (non-round-number) height the two curves
+            didn't quite agree, so the bottom edge's hairline got shaved off
+            (visible: solid border on top/sides, faint-to-missing on the
+            bottom straight edge). Removing the class removes the competing
+            clip path — the border now paints as one continuous 1px ring.
+            OLD (preserved per repo rule "never delete old code"):
+              className="overflow-hidden text-red-500 inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full" */}
         <Btn
           type="button"
           onClick={() => setIsPriceRequestOpen(true)}
           pressScale={0.97}
           style={enquireCtaStyle}
-          className="btn-highlighted overflow-hidden text-red-500 inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full"
+          className="text-red-500 inline-flex items-center justify-center text-center gap-2 mob-lg:gap-1.5 px-5 mob-lg:px-3 mob-sm:px-2 py-3 mt-1 w-full"
         >
           {/* 2026-09-03 (round 4) — the icon itself is a green document
               glyph; once `.btn-fill-hover` sweeps a SOLID GREEN fill

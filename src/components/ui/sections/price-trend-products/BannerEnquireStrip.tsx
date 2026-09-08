@@ -215,6 +215,11 @@ const BannerEnquireStrip = () => {
     <div
       ref={stripRef}
       style={stripBgStyle}
+      // 2026-09-08 — user request (round 1): drop the blinking effect here.
+      // REVERTED same day (round 2) — user clarified the mobile strip should
+      // keep blinking; only the desktop "Enquire" CTA card in
+      // PriceCarousel.tsx (`.btn-highlighted` removed there) was meant to
+      // lose its blink. `is-blinking` restored below.
       // `pr-enquire-blink` (globals.css) pulses the background between a bright
       // and a deep red. Applied ONLY while the strip is actually visible so the
       // animation isn't burning frames on an invisible element for the whole

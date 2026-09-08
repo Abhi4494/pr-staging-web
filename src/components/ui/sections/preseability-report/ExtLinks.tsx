@@ -187,35 +187,80 @@ function ExtLinks({
                     {/* 2026-09-03 (round 2) — instant `hover:bg-[#FFCA33]`
                         swapped for `.btn-fill-hover` (style.css): same
                         target colour, now sweeps in left-to-right. */}
-                    {/* 2026-09-03 (round 3, PCR-product-only) — team request:
-                        this pill must no longer share the CTA's `#ffbc00`
-                        amber (the banner CTA is amber; this nav pill now
-                        reads as its own accent). First tried emerald
-                        (`#10B981`/`#059669`) — team review found green
-                        didn't read well here — RETIRED same day, kept per
-                        repo rule "never delete old code":
+                    {/* 2026-09-08 (round 5, PCR-product-only) — team request:
+                        flip round 4's red pill (red bg / white text) to a
+                        WHITE bg / RED text treatment, applied identically to
+                        the matching pills on MCR (AdditionalLinks.tsx) and
+                        PCR report (report-sample/ReportOverview.tsx) so all
+                        three "Request Sample" surfaces read as one family
+                        again. `border` added because a flat white fill needs
+                        definition against this strip's `bg-gray-1` — round 4
+                        didn't need one (red already popped). Hover now uses
+                        `.btn-fill-hover-invert` (style.css) so the sweep
+                        fills solid red AND flips the text white once it
+                        lands — the mirror image of round 4's white-on-red.
+                        `--btn-glow-color` retuned from red-600 (220,38,38)
+                        to red-700 (185,28,28) to match the new text/border/
+                        fill red exactly (#B91C1C) instead of the brighter
+                        shade that used to sit on the bg — via the new
+                        `.btn-glow-red` class (style.css), NOT a
+                        `[--btn-glow-color:...]` Tailwind arbitrary utility:
+                        that utility silently lost to the default amber
+                        `.btn-highlighted-contained` sets on this same
+                        element (unlayered CSS always beats a Tailwind
+                        `@layer utilities` rule for the same custom property,
+                        regardless of source order) — see the comment on
+                        `.btn-glow-red` in style.css for the full mechanism.
+                        Bold bumped from `font-semibold` to `font-bold`
+                        (2026-09-08 follow-up, same request).
+                        2026-09-08 (round 6) — user feedback: the inset
+                        box-shadow pulse "is not looking good" on this white
+                        pill. Two dead-end attempts (kept in style.css's
+                        `.btn-border-loader` comment, not repeated here):
+                        a `mask-composite` ring (rendered as a raw diagonal
+                        wedge — the mask silently failed to apply) and a
+                        wrapper `<span>` "double box" (worked, but needed its
+                        own separate radius decision the user didn't want,
+                        and risked rotating the whole box including the
+                        label if the rotation were ever applied one level
+                        too high). ROUND 4 (current) — applied directly to
+                        THIS element, no wrapper, no mask, and using ONLY
+                        solid colours (user request: no gradient blending):
+                        `.btn-border-loader` (style.css) is a transparent
+                        border + two flat `background-clip` layers (a white
+                        padding-box fill, a hard-stop two-colour border-box
+                        ring), the ring's rotation driven by an animated
+                        `@property` angle. Respects whatever radius this
+                        element already has (`rounded-sm` below) — no new
+                        radius introduced.
+                        OLD ROUND 4 (preserved per repo rule "never delete
+                        old code"):
+                          "font-semibold bg-[#B91C1C] text-white btn-highlighted-contained btn-fill-hover [--btn-fill-color:#991B1B] [--btn-glow-color:220,38,38]"
+                        OLD ROUND 3 (emerald, retired same day, preserved):
                           "font-semibold bg-[#10B981] text-white btn-highlighted-contained btn-fill-hover [--btn-fill-color:#059669] [--btn-glow-color:16,185,129]"
-                        Round 4 — Tailwind red-600 (`#DC2626` base →
-                        `#B91C1C` fill-hover, white text), user-picked from
-                        4 red options. High-contrast against the gray-1 nav
-                        strip and distinct from both the amber CTA and the
-                        plain-blue "Back to Product Details" state.
-                        `--btn-glow-color` overridden to the same red (RGB)
-                        so the `.btn-highlighted-contained` pulse tints
-                        red instead of amber/green. OLD ROUND 0 (preserved
-                        per repo rule "never delete old code"):
-                          "font-semibold bg-[#ffbc00] text-[#06243A] btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]" */}
+                        OLD ROUND 0 (amber, preserved):
+                          "font-semibold bg-[#ffbc00] text-[#06243A] btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]"
+                        OLD ROUND 5 (box-shadow pulse, preserved):
+                          "font-bold bg-white text-[#B91C1C] border border-[#B91C1C] btn-highlighted-contained btn-glow-red btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]" */}
                     <EnhancedTextLink
                       href={linkHref}
                       icon={linkIcon}
                       iconPosition="left"
                       className={`${
                         !isOnRequestSample
-                          ? "font-semibold bg-[#B91C1C] text-white btn-highlighted-contained btn-fill-hover [--btn-fill-color:#991B1B] [--btn-glow-color:220,38,38]"
+                          ? "font-bold text-[#B91C1C] btn-border-loader btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]"
                           : "bg-blue-5 text-white hover:opacity-90"
                       } rounded-sm px-4 py-2 w-full h-full lg:flex-1 justify-center whitespace-nowrap transition-colors`}
                     >
-                      {linkLabel}
+                      {/* 2026-09-08 — dark-red/light-red text pulse
+                          (`.btn-text-pulse-red`, style.css) scoped to just
+                          the label, only on the actual Request Sample
+                          state — "Back to Product Details" stays plain. */}
+                      {!isOnRequestSample ? (
+                        <span className="btn-text-pulse-red">{linkLabel}</span>
+                      ) : (
+                        linkLabel
+                      )}
                     </EnhancedTextLink>
                   </div>
                 );

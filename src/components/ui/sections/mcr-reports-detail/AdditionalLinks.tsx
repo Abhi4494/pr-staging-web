@@ -217,17 +217,67 @@ function AdditionalLinks() {
                     {/* 2026-09-03 (round 2) — instant `hover:bg-[#FFCA33]`
                         swapped for `.btn-fill-hover` (style.css): same
                         target colour, now sweeps in left-to-right. */}
+                    {/* 2026-09-08 — team request: swap the amber pill for a
+                        WHITE bg / RED text treatment, matching the same
+                        change on PCR product (preseability-report/ExtLinks.tsx)
+                        and PCR report (report-sample/ReportOverview.tsx) so
+                        the three "Request Sample" pills read as one family.
+                        Same red as the other two (#B91C1C); `border` gives it
+                        definition against this strip's `bg-gray-1`; hover
+                        uses `.btn-fill-hover-invert` so the sweep fills solid
+                        red and the text flips white. Glow retint uses the
+                        `.btn-glow-red` class (style.css), NOT a
+                        `[--btn-glow-color:...]` Tailwind arbitrary utility —
+                        that utility silently lost to the default amber
+                        `.btn-highlighted-contained` sets on this same element
+                        (unlayered CSS always beats a Tailwind `@layer
+                        utilities` rule for the same custom property,
+                        regardless of source order), which is why this pill's
+                        pulse still read as yellow after the first pass — see
+                        the comment on `.btn-glow-red` in style.css. Bold
+                        bumped from `font-semibold` to `font-bold` (2026-09-08
+                        follow-up, same request).
+                        2026-09-08 (round 3) — user feedback: the inset
+                        box-shadow pulse "is not looking good" on this white
+                        pill. Two dead-end attempts (kept in style.css's
+                        `.btn-border-loader` comment, not repeated here): a
+                        `mask-composite` ring (rendered as a raw diagonal
+                        wedge — the mask silently failed to apply) and a
+                        wrapper `<span>` "double box" (worked, but needed its
+                        own separate radius decision the user didn't want).
+                        ROUND 4 (current) — applied directly to THIS element,
+                        no wrapper, no mask, and using ONLY solid colours
+                        (user request: no gradient blending):
+                        `.btn-border-loader` (style.css) is a transparent
+                        border + two flat `background-clip` layers (a white
+                        padding-box fill, a hard-stop two-colour border-box
+                        ring), the ring's rotation driven by an animated
+                        `@property` angle. Respects whatever radius this
+                        element already has (`rounded-sm` below) — no new
+                        radius introduced.
+                        OLD (preserved per repo rule "never delete old code"):
+                          "font-semibold bg-[#ffbc00] text-[#06243A] btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]"
+                        OLD ROUND 2 (box-shadow pulse, preserved):
+                          "font-bold bg-white text-[#B91C1C] border border-[#B91C1C] btn-highlighted-contained btn-glow-red btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]" */}
                     <EnhancedTextLink
                       href={linkHref}
                       icon={linkIcon}
                       iconPosition="left"
                       className={`${
                         !isOnRequestSample
-                          ? "font-semibold bg-[#ffbc00] text-[#06243A] btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]"
+                          ? "font-bold text-[#B91C1C] btn-border-loader btn-fill-hover btn-fill-hover-invert [--btn-fill-color:#B91C1C] [--btn-fill-text:#ffffff]"
                           : "bg-blue-5 text-white hover:opacity-90"
                       } rounded-sm px-4 py-2 w-full h-full lg:flex-1 justify-center whitespace-nowrap transition-colors`}
                     >
-                      {linkLabel}
+                      {/* 2026-09-08 — dark-red/light-red text pulse
+                          (`.btn-text-pulse-red`, style.css) scoped to just
+                          the label, only on the actual Request Sample
+                          state — "Back to Product Details" stays plain. */}
+                      {!isOnRequestSample ? (
+                        <span className="btn-text-pulse-red">{linkLabel}</span>
+                      ) : (
+                        linkLabel
+                      )}
                     </EnhancedTextLink>
                   </div>
                 );
