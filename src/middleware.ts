@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const BASE_URL = process.env.NEXT_PUBLIC_LOCAL_BASE_URL;
+// OLD (preserved per memory rule): const BASE_URL = process.env.NEXT_PUBLIC_LOCAL_BASE_URL;
+// Middleware runs on the server for EVERY request, never in a browser, so
+// this is a safe unconditional swap to the internal shortcut when configured
+// (falls back to the public URL when unset, e.g. local dev / Vercel preview).
+// 2026-09-08 outage-fix — see src/lib/axios/apiClient.ts for the full story.
+const BASE_URL =
+  process.env.ADMIN_API_INTERNAL_URL || process.env.NEXT_PUBLIC_LOCAL_BASE_URL;
 const API_KEY = process.env.NEXT_PUBLIC_API_KEY;
 
 // ─────────────────────────────────────────────────────────────────────────────
