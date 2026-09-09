@@ -1,6 +1,13 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { ChevronDown, Calculator, Tag, Lock, ChevronUp } from "lucide-react";
+import {
+  ChevronDown,
+  Calculator,
+  Tag,
+  Lock,
+  ChevronUp,
+  ArrowLeft,
+} from "lucide-react";
 import Image from "next/image";
 import { BuyMrrReport, CommonPricingPlan, UserLicenseData } from "@/interfaces";
 import {
@@ -94,6 +101,17 @@ const CheckoutForm = (props: Props) => {
 
   const navigate = useRouter();
 
+  // Back button next to "Purchase Your Report" — router.back() so we return
+  // to the report/product page the user came from; falls back to home when
+  // this page was opened directly (no history to go back to).
+  const handleGoBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      navigate.back();
+    } else {
+      navigate.push("/");
+    }
+  };
+
   const planGradient = selectedPlan
     ? selectedPlan.Name.toLowerCase() === "premium"
       ? "check-bg"
@@ -184,12 +202,22 @@ const CheckoutForm = (props: Props) => {
   return (
     <section className={`stn-pad-x py-6 md:py-12 mb-0 ${planGradient}`}>
       <div className="bg-white rounded-lg">
-        <h1
+        <div
           style={hStyle}
-          className="mb-6 rounded-t-lg text-[25px] md:text-[30px] font-medium text-purple-1 py-2 min-[375px]:py-4 px-6 mob-sm:px-3"
+          className="mb-6 rounded-t-lg flex items-center gap-2 py-2 min-[375px]:py-4 px-6 mob-sm:px-3"
         >
-          Purchase Your Report
-        </h1>
+          <Btn
+            onClick={handleGoBack}
+            pressScale={0.95}
+            aria-label="Go back"
+            className="shrink-0 -ml-1.5 p-1.5 rounded-full text-purple-1 hover:bg-gray-1"
+          >
+            <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
+          </Btn>
+          <h1 className="text-[25px] md:text-[30px] font-medium text-purple-1">
+            Purchase Your Report
+          </h1>
+        </div>
 
         <div className=" grid grid-cols-1 lg:grid-cols-12 gap-4 p-6 mob-sm:p-3 bg-white rounded-xl items-stretch">
           {/* Left Form */}
