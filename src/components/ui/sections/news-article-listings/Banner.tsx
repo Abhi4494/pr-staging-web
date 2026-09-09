@@ -19,6 +19,14 @@ import { loadIndustries } from "@/utils/api.helpers";
 import { Industry } from "../industrial-products-covered/BrowseIndustry";
 import { REF } from "@/types";
 import Btn from "../../common/Btn";
+// see note 1
+import SearchWithSuggestions, {
+  SearchDropdownItem,
+} from "../../common/SearchWithSuggestions";
+import { useDebounce } from "@/hooks/useDebounce";
+import { fetchNewsAndArticles } from "@/lib/news-and-articles/api";
+
+const SEARCH_SUGGESTIONS_MIN_CHARS = 3;
 
 type Props = {
   newsListRef?: REF<HTMLDivElement | null>;
@@ -31,11 +39,60 @@ type Props = {
 };
 
 const Banner = (props: Props) => {
-  const { h1Text, categories, setCategories, setActiveCategory, newsListRef } =
-    props;
+  const {
+    h1Text,
+    categories,
+    setCategories,
+    activeCategory,
+    setActiveCategory,
+    newsListRef,
+  } = props;
   const { searchTerm, handleEventSearchChange } = useSearch();
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
   const swiperRef = useRef<SwiperRef | null>(null);
+
+  // see note 2
+  const [suggestions, setSuggestions] = useState<SearchDropdownItem[]>([]);
+  const [suggestionsLoading, setSuggestionsLoading] = useState(false);
+  const suggestionsControllerRef = useRef<AbortController | null>(null);
+
+  const fetchSuggestions = useDebounce(async (value: string, categoryId: string) => {
+    const controller = new AbortController();
+    if (suggestionsControllerRef.current) {
+      suggestionsControllerRef.current.abort();
+    }
+    suggestionsControllerRef.current = controller;
+    setSuggestionsLoading(true);
+    const response = await fetchNewsAndArticles(
+      { CategoryID: categoryId, search_text: value, ArticleType: "" },
+      { page: 1 },
+      controller.signal,
+    );
+    if (response.statusCode === 200 && response.data) {
+      setSuggestions(
+        response.data.map(
+          (article: { ArticleID: string; Title: string; Url: string }) => ({
+            id: article.ArticleID,
+            name: article.Title,
+            link: `/news-and-articles/${article.Url}`,
+          }),
+        ),
+      );
+    } else {
+      setSuggestions([]);
+    }
+    setSuggestionsLoading(false);
+  }, 300);
+
+  useEffect(() => {
+    const trimmed = searchTerm.trim();
+    if (trimmed.length < SEARCH_SUGGESTIONS_MIN_CHARS) {
+      setSuggestions([]);
+      return;
+    }
+    fetchSuggestions(trimmed, String(activeCategory?.id || ""));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchTerm, activeCategory]);
 
   const handleScrollToNewsList = () => {
     if (newsListRef && newsListRef.current) {
@@ -74,22 +131,30 @@ const Banner = (props: Props) => {
           <div className="flex  flex-col md:flex-row justify-between items-center">
             <h1 className="stn-h1">{h1Text || "News and Articles"}</h1>
 
-            <div className="flex justify-center md:justify-normal rounded-xl p-1 lg:max-w-lg bg-black/10">
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={handleEventSearchChange}
-                placeholder="Search for Headlines"
-                className="w-full px-4 py-3 rounded-l-lg text-base text-white placeholder-white focus:outline-none"
-              />
-              <Btn
-                onClick={handleScrollToNewsList}
-                pressScale={0.97}
-                className="bg-white/20 px-4 md:px-8 py-3 mt-3 md:mt-0 rounded-xl text-white font-medium hover:bg-white hover:text-purple-1  transition-all"
-              >
-                Search
-              </Btn>
-            </div>
+            {/* see note 3 */}
+            <SearchWithSuggestions
+              searchTerm={searchTerm}
+              results={suggestions}
+              loading={suggestionsLoading}
+              minChars={SEARCH_SUGGESTIONS_MIN_CHARS}
+            >
+              <div className="flex justify-center md:justify-normal rounded-xl p-1 lg:max-w-lg bg-black/10">
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={handleEventSearchChange}
+                  placeholder="Search for Headlines"
+                  className="w-full px-4 py-3 rounded-l-lg text-base text-white placeholder-white focus:outline-none"
+                />
+                <Btn
+                  onClick={handleScrollToNewsList}
+                  pressScale={0.97}
+                  className="bg-white/20 px-4 md:px-8 py-3 mt-3 md:mt-0 rounded-xl text-white font-medium hover:bg-white hover:text-purple-1  transition-all"
+                >
+                  Search
+                </Btn>
+              </div>
+            </SearchWithSuggestions>
           </div>
 
           <p className="max-w-2xl leading-7 my-3 md:my-1">
@@ -261,3 +326,34 @@ export default Banner;
 //   "Industrial Specialties",
 //   "Water Treatment",
 // ];
+
+/* NOTES
+
+[1] `SearchWithSuggestions` (2026-09-09) — the live suggestions dropdown
+("type → white box of matching results appears below the input"), same
+behaviour already shipped on the RD listing pages (reports, resource-center,
+industrial-products-list, all via `BrowseByCategoryV2`'s built-in dropdown).
+See `common/SearchWithSuggestions.tsx` for the extracted, standalone version
+used here.
+
+[2] Suggestions fetch — independent, debounced 300ms call to the SAME
+endpoint the main grid uses (`fetchNewsAndArticles`), no result cap (no
+`limit` passed — backend default page size), gated at
+`SEARCH_SUGGESTIONS_MIN_CHARS` (3, matching the site-wide search-min-chars
+convention). `CategoryID` is passed through from `activeCategory` (same
+`String(activeCategory?.id || "")` shape `ArticleCard` uses for the main
+grid) so the dropdown stays scoped to whichever category tab is selected —
+switching tabs re-fires the debounced fetch for the current search term.
+Deliberately separate from `ArticleCard`'s own full-grid fetch
+(which lives in a different component and drives pagination) rather than
+lifting shared state — mirrors how the PCR store's `ProductSearch.tsx`
+dropdown already does its own self-contained fetch. Each suggestion links
+straight to `/news-and-articles/<Url>`.
+
+[3] Wiring — the existing input/button markup is unchanged; it's now wrapped
+in `<SearchWithSuggestions>` so the dropdown panel positions directly under
+it. Typing still updates `searchTerm` via the existing `SearchContext`
+exactly as before (still drives the full grid below through `ArticleCard`);
+this dropdown is a pure addition, not a replacement for that.
+
+*/
