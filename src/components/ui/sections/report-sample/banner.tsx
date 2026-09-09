@@ -6,7 +6,7 @@ import type { Author } from "@/lib/author/api";
 import { BannerSampleTrigger } from "../../common/BannerSamplePopup";
 import { PCRStaticKey } from "@/lib/pcr/static-translations";
 import ExpandableDescription from "./ExpandableDescription";
-import { FileText } from "lucide-react"; // see note 8
+import { PdfDownloadIcon } from "./PdfDownloadIcon"; // see note 8
 
 type Props = {
   reportDetail: Record<string, unknown>;
@@ -87,7 +87,7 @@ function Banner({
                     }
                     className="inline-flex items-center justify-center gap-2 bg-white text-red-500 border border-[#ff0000] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors"
                   >
-                    <FileText className="w-4 h-4 text-[#ff0000] shrink-0" aria-hidden="true" />
+                    <PdfDownloadIcon className="w-4 h-4 shrink-0" />
                     {requestSampleText}
                   </BannerSampleTrigger>
                 </div>
@@ -197,12 +197,15 @@ export default Banner;
  *     tight against the clamped text.
  *
  * [8] <BannerSampleTrigger> (line 82) — CTA styling/behaviour history. The
- *     `FileText` import (lucide-react, top of file) is the red PDF icon added
- *     2026-09-09 (user spec) on the button's left side, `w-4 h-4 text-[#ff0000]`
- *     to match the border/text color; no dedicated PDF glyph exists in
- *     lucide, `FileText` is the closest document icon (same family already
- *     used for the popup submit button's `Send` glyph, see
- *     popups/v2/configs.tsx). Earlier history:
+ *     PDF icon on the button's left side (2026-09-09, user spec) went
+ *     through two versions same day: first a generic lucide-react
+ *     `FileText` glyph, then swapped for `<PdfDownloadIcon>`
+ *     (./PdfDownloadIcon.tsx) — the actual document+download-badge SVG used
+ *     on EMR's (expertmarketresearch.com) report banner "Download Free
+ *     Sample" CTA, ported path-for-path via chrome-devtools inspection of
+ *     that live page and recolored from EMR's `#DC1200` to this button's own
+ *     `#ff0000` red so it matches the border/text color exactly. Earlier
+ *     history:
  *       2026-08-25: replaced a plain <Link> so the banner pill OPENS THE
  *         REQUEST-SAMPLE POPUP instead of navigating — banner CTAs only;
  *         navTabsList[1] and the PCR card lists still navigate. It keeps the
