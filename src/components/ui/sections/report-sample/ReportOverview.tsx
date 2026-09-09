@@ -85,7 +85,7 @@ function ReportOverview({
                     key={label}
                     onClick={() => handleClick(id)}
                     pressScale={0.98}
-                    className={`capitalize px-4 py-3 grow-1 xl:w-[35%] xl:grow-0  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] text-[#06243A] rounded-tr-xl btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]" : ""}`}
+                    className={`capitalize px-4 py-3 grow-1  ${classNames} ${id === 2 ? "font-semibold bg-[#ffbc00] text-[#06243A] rounded-tr-xl btn-highlighted-contained btn-fill-hover [--btn-fill-color:#FFCA33]" : ""}`}
                     style={id === 1 ? navGradient : {}}
                   >
                     {label}
@@ -234,12 +234,12 @@ export default ReportOverview;
  *       bar. User reverted that (dropped the `style` prop entirely) and
  *       added `min-w-[300px]` to each tab instead (2026-09-09) so the tabs
  *       fill the nav width on their own, with no separate background
- *       needed. SUPERSEDED same day, twice: first to `max-lg:w-[35%]
- *       lg:grow-1` (fixed 35% below `lg`, `grow-1` fill at `lg`+), then
- *       (user spec) to the CURRENT `grow-1 xl:w-[35%] xl:grow-0` — `grow-1`
- *       fills the nav completely on every screen up to and including `lg`,
- *       and only at `xl`+ (1280px, matching the description's own
- *       `xl`-gated clamp in banner.tsx) does each tab lock to a fixed 35%.
+ *       needed. Went through three more revisions the same day (user spec
+ *       each time): `max-lg:w-[35%] lg:grow-1` (fixed 35% below `lg`,
+ *       `grow-1` fill at `lg`+) -> `grow-1 xl:w-[35%] xl:grow-0` (fill up to
+ *       and including `lg`, fixed 35% only at `xl`+) -> the CURRENT plain
+ *       `grow-1` — full-width fill at every breakpoint, no fixed-percentage
+ *       tier left at all.
  *
  * [5] `handleTabClick` (function body) — originally built the target path
  *     from the current pathname/slug before settling on using `buttonText`

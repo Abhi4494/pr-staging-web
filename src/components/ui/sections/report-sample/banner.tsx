@@ -6,6 +6,7 @@ import type { Author } from "@/lib/author/api";
 import { BannerSampleTrigger } from "../../common/BannerSamplePopup";
 import { PCRStaticKey } from "@/lib/pcr/static-translations";
 import ExpandableDescription from "./ExpandableDescription";
+import { FileText } from "lucide-react"; // see note 8
 
 type Props = {
   reportDetail: Record<string, unknown>;
@@ -30,7 +31,7 @@ function Banner({
   if (!reportDetail) return null;
 
   const requestSampleText =
-    staticWords?.request_sample || "Request a Free Sample Report"; // see note 5
+    staticWords?.request_sample || "Download Free Sample"; // see note 5
   const lastUpdatedText = staticWords?.last_updated || "Last Updated";
   const writtenByText = staticWords?.written_by || "Written By";
 
@@ -84,8 +85,9 @@ function Banner({
                       requestSampleHref ||
                       (slug ? `/cost-analysis/${slug}/requestsample` : "#")
                     }
-                    className="inline-flex items-center justify-center gap-2 bg-white text-red-500 border border-[#ff0000] font-bold text-sm leading-normal text-center px-5 py-1.5 rounded-full whitespace-nowrap transition-colors"
+                    className="inline-flex items-center justify-center gap-2 bg-white text-red-500 border border-[#ff0000] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors"
                   >
+                    <FileText className="w-4 h-4 text-[#ff0000] shrink-0" aria-hidden="true" />
                     {requestSampleText}
                   </BannerSampleTrigger>
                 </div>
@@ -137,7 +139,8 @@ export default Banner;
  *     without deleting `plan` / `pricingDetails`.
  *
  * [5] Request-sample CTA fallback text (lines 32-33) changed 2026-09-09 (user
- *     spec) from "Request Sample" to "Request a Free Sample Report". Still
+ *     spec): "Request Sample" -> "Request a Free Sample Report" -> (later
+ *     same day) "Download Free Sample", the current value. Still
  *     overridable via `staticWords.request_sample`.
  *
  * [6] Report-cover image (line 56) hidden below 768px (2026-09-09, user
@@ -193,7 +196,13 @@ export default Banner;
  *     (ExpandableDescription.tsx) also dropped its own `mt-1` so it sits
  *     tight against the clamped text.
  *
- * [8] <BannerSampleTrigger> (line 82) — CTA styling/behaviour history:
+ * [8] <BannerSampleTrigger> (line 82) — CTA styling/behaviour history. The
+ *     `FileText` import (lucide-react, top of file) is the red PDF icon added
+ *     2026-09-09 (user spec) on the button's left side, `w-4 h-4 text-[#ff0000]`
+ *     to match the border/text color; no dedicated PDF glyph exists in
+ *     lucide, `FileText` is the closest document icon (same family already
+ *     used for the popup submit button's `Send` glyph, see
+ *     popups/v2/configs.tsx). Earlier history:
  *       2026-08-25: replaced a plain <Link> so the banner pill OPENS THE
  *         REQUEST-SAMPLE POPUP instead of navigating — banner CTAs only;
  *         navTabsList[1] and the PCR card lists still navigate. It keeps the
@@ -218,7 +227,8 @@ export default Banner;
  *         `enquireCtaStyle`, `#ff0000` border, no hover-fill sweep) — same
  *         treatment applied to BannerCta.tsx (MCR + PCR-product banners) the
  *         same day.
- *       2026-09-09: padding tightened `py-3` -> `py-1.5`.
+ *       2026-09-09: padding tightened `py-3` -> `py-1.5` -> `py-1`, then
+ *       reverted back to `py-3` the same day (user spec), the current value.
  *
  * [9] <WrittenBySection> (line 96) — Author Module byline pill (2026-04-27)
  *     sits at the bottom of the banner, inside the section's own
