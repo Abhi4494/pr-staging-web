@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: UrlParams) {
     return pageTemporarilyUnavailable;
   }
 
-  if (!response || response.statusCode !== 200 || response.data === undefined) {
+  if (!response || response.statusCode !== 200 || !response.data) {
     return {
       title: "Newsletter Detail",
       description: "Detailed view of the newsletter.",
@@ -129,7 +129,7 @@ const NewsletterPdf = async ({ params }: UrlParams) => {
     return <TransientErrorFallback />;
   }
 
-  if (!response || response.statusCode !== 200 || response.data === undefined) {
+  if (!response || response.statusCode !== 200 || !response.data) {
     return notFound();
   }
 
