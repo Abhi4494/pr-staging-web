@@ -68,6 +68,9 @@ const Banner = (props: Props) => {
       { page: 1 },
       controller.signal,
     );
+    // see note 4: fetchNewsAndArticles swallows the abort and resolves
+    // instead of rejecting, so a superseded call must check this itself.
+    if (controller.signal.aborted) return;
     if (response.statusCode === 200 && response.data) {
       setSuggestions(
         response.data.map(
@@ -355,5 +358,13 @@ in `<SearchWithSuggestions>` so the dropdown panel positions directly under
 it. Typing still updates `searchTerm` via the existing `SearchContext`
 exactly as before (still drives the full grid below through `ArticleCard`);
 this dropdown is a pure addition, not a replacement for that.
+
+[4] Stale-response guard (2026-09-09) — `fetchNewsAndArticles` catches the
+abort internally and resolves with `{statusCode:0}` rather than rejecting,
+so the aborted call's own continuation still runs to completion. Without
+the `controller.signal.aborted` check, a stale call finishing after a
+newer one could flash "No results" (or hide the loading state) over the
+correct, already-set results. Mirrors the request-id guard added to the
+equivalent blog listing dropdown (`blog-listings/BlogListClient.tsx`).
 
 */

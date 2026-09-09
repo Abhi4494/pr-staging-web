@@ -37,17 +37,21 @@ function BlogListClient({ latestBlogs, h1Text, breadCrumb }: Props) {
   // see note 1
   const [suggestions, setSuggestions] = useState<SearchDropdownItem[]>([]);
   const [suggestionsLoading, setSuggestionsLoading] = useState(false);
+  // see note 3
+  const suggestionsRequestIdRef = React.useRef(0);
 
   function handleSearchChange(value: string) {
     setSearchTerm(value);
   }
 
   const fetchSuggestions = useDebounce(async (value: string) => {
+    const requestId = ++suggestionsRequestIdRef.current;
     setSuggestionsLoading(true);
     const res = await fetchBlogsList({
       page: 1,
       search_text: value,
     });
+    if (requestId !== suggestionsRequestIdRef.current) return;
     if (res.statusCode === 200 && res.data) {
       setSuggestions(
         res.data.map((blog: { BlogID: string; Title: string; Url: string }) => ({
@@ -175,6 +179,13 @@ list). Each
 suggestion links straight to `/blog/<Url>` (singular — the detail route,
 `/blogs` is the listing). See `common/SearchWithSuggestions.tsx` for the
 dropdown component itself.
+
+[3] Stale-response guard (2026-09-09) — the suggestions fetch is debounced
+but not aborted, so a slow response for an earlier keystroke could resolve
+after a faster one for a later keystroke and overwrite its (correct)
+results. `suggestionsRequestIdRef` tags each call and drops the result if a
+newer call has since started, mirroring the abort-based guard already used
+by the equivalent news listing dropdown (`news-article-listings/Banner.tsx`).
 
 [2] Main grid fetch debounce (2026-09-09) — this grid effect also runs on
 every `searchTerm` keystroke (not just page/pageSize), and previously fired
