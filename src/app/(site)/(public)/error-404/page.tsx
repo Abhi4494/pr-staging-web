@@ -52,7 +52,8 @@ export async function generateMetadata() {
 
   const seoData = response.data;
 
-  if (seoData === undefined) return;
+  if (seoData === undefined || seoData === null) return;
+  if (!seoData ) return;
 
   return {
     title: seoData.MetaTitle || "Page Not Found",
