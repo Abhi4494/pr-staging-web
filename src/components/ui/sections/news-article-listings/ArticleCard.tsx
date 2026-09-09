@@ -41,18 +41,7 @@ type Props = {
 const DEFAULT_PAGE_SIZE = 9;
 const SHOW_LATEST_NEWS = 5;
 const LATEST_NEWS_CARO = 3;
-// 2026-07-06 — Tags "show more / show less" on the NEWS LISTING page, mirroring
-// the detail-page pattern (blog-detail/Tags.tsx + news-article-detail/Tags.tsx,
-// shipped 2026-06-25). The listing rendered EVERY tag flat, so a large tag pool
-// pushed the news cards far down the page. Collapse to the first N behind a
-// toggle pill to hard-cap the block height regardless of tag count.
-// 2026-07-06 (later) — RESPONSIVE default per user: desktop keeps ~20 tags (the
-// wide sidebar fills nicely), mobile drops to 6 (a narrow phone column showed
-// far too many rows). Rather than branch the JS slice on viewport (which would
-// reflow the block AFTER hydration → CLS regressor), the collapsed render always
-// emits the DESKTOP set and CSS `hidden md:block` drops the mobile overflow — so
-// the server HTML is already correct per breakpoint and nothing shifts on load.
-// Rollback backup: dummy/old-code/2026-07-06/news-article-listings_ArticleCard.tsx.bak
+// see note 2
 const MOBILE_COLLAPSED_TAGS = 6; // tags shown by default on < md
 const DESKTOP_COLLAPSED_TAGS = 20; // tags shown by default on md+
 
@@ -61,17 +50,12 @@ const ArticleCard = (props: Props) => {
   const showTagList = isArrayValidAndNotEmpty(tagsList);
   // Expand/collapse state for the Tags block — false = collapsed (default).
   const [tagsExpanded, setTagsExpanded] = useState(false);
-  // Whether the toggle pill is needed at each breakpoint (mobile caps at 6,
-  // desktop at 20). If the whole tag pool fits under a breakpoint's cap, that
-  // breakpoint shows every tag and needs no toggle there.
+  // see note 3
   const totalTags = tagsList?.length ?? 0;
   const showToggleMobile = totalTags > MOBILE_COLLAPSED_TAGS;
   const showToggleDesktop = totalTags > DESKTOP_COLLAPSED_TAGS;
-  // seededSearchFromUrl — true only when the wrapping SearchProvider opted
-  // into the ?search= URL seed AND a valid param was applied on landing
-  // (websearch "View All" flow, 2026-08-13).
+  // see note 4
   const { searchTerm, seededSearchFromUrl } = useSearch();
-  // const [activeIndex, setActiveIndex] = useState(1);
   const [newsList, setNewsList] = useState<NewsArticle[]>([]);
   const [latestNewsList, setLatestNewsList] = useState<NewsArticle[]>([]);
   const [page, setPage] = useState(1);
@@ -80,19 +64,10 @@ const ArticleCard = (props: Props) => {
   const [loading, setLoading] = useState(false);
   const [onMountingLoad, setOnMountingLoad] = useState(true);
   const controllerRef = useRef<AbortController | null>(null);
-  // One-shot guard for the seeded-landing scroll below — scroll exactly once
-  // (first seeded results render), never on later loading flips from the
-  // user's own typing / category clicks / pagination.
+  // see note 5
   const seededScrollDoneRef = useRef(false);
 
-  // Seeded-landing auto-scroll (2026-08-13 follow-up): when the page landed
-  // via a websearch "View All" click, scroll the filtered news grid
-  // (`newsListRef` — attached inside NewsCards) into view ONCE after the
-  // seeded fetch resolves. `onMountingLoad` gate matters: while it's true the
-  // component renders only the full-page loader and NewsCards (the ref
-  // target) doesn't exist yet. Plain landings never scroll. If the seeded
-  // search has 0 results NewsCards isn't rendered, the ref stays null and
-  // handleScrollIntoView's optional chaining makes this a safe no-op.
+  // see note 6
   useEffect(() => {
     if (
       !seededSearchFromUrl ||
@@ -144,8 +119,8 @@ const ArticleCard = (props: Props) => {
       // Store the current controller reference
       controllerRef.current = controller;
 
+      // see note 7
       const apiParams = {
-        // product_type: "price-trend",
         page: currentPage,
         limit: pageSize,
       };
@@ -196,7 +171,6 @@ const ArticleCard = (props: Props) => {
     <section className=" py-[25px] space-y text-white">
       {latestNews && latestNews.length > 0 && (
         <div className="relative flex xl:flex-row flex-col bg-white p-4 gap-6 rounded-lg mb-6 tab-sm:shadow-sm">
-          {/* {left-- row} */}
           {carouselNews.length > 0 && (
             <div className="relative  w-full">
               <Swiper
@@ -240,14 +214,16 @@ const ArticleCard = (props: Props) => {
                       className={`overflow-hidden relative h-full group ${searchTerm}`}
                     >
                       <div className="flex flex-col md:flex-row relative w-full">
+                        {/* see note 8 */}
                         <ImageComp
                           src={news.BannerImage}
                           alt={news.Title}
                           width={500}
-                          height={500}
+                          height={306}
                           className="rounded-md"
-                          defaultClassName="lg:w-1/2 h-auto relative"
-                          customImageClassName="md:min-h-[306px] object-left"
+                          defaultClassName="lg:w-1/2 relative aspect-[16/9] lg:aspect-auto lg:h-[306px]"
+                          customImageClassName="object-left"
+                          {...(index === 0 && { priority: true })}
                         />
                         <div className="lg:w-1/2 p-2 md:p-6 self-center">
                           <h2 className="text-black-1 group-hover:underline md:text-2xl text-lg leading-relaxed font-medium">
@@ -291,12 +267,8 @@ const ArticleCard = (props: Props) => {
             </div>
           )}
 
-          {/* { right-row ==} */}
           <div className="xl:w-1/2 w-full space-y-7 hidden">
-            {/* { right-row card-1 ==} */}
             <SideNews sideNewsNo={1} news={sideNews1} />
-
-            {/* { right-row card-2 ==} */}
             <SideNews sideNewsNo={2} news={sideNews2} />
           </div>
         </div>
@@ -305,17 +277,12 @@ const ArticleCard = (props: Props) => {
         <div className="bg-white border border-gray-1 p-4 rounded mb-6">
           <h2 className="stn-h2 text-black-1 mb-5">Tags</h2>
           <div className="flex flex-wrap gap-4">
-            {/* Collapsed render emits the DESKTOP set (first 20); expanded emits
-                the full list. Original API order preserved (no sort), matching
-                the detail pages. */}
+            {/* see note 9 */}
             {(tagsExpanded
               ? tagsList
               : tagsList.slice(0, DESKTOP_COLLAPSED_TAGS)
             ).map((tag, index) => {
-              // While collapsed, tags past the MOBILE cap (6) are display:none on
-              // phones (`hidden`) but visible md+ (`md:block`), so the mobile
-              // default is ~6 and the desktop default ~20 from the SAME server
-              // HTML — no post-hydration reflow (no CLS). Expanded → all show.
+              // see note 10
               const hideOnMobile =
                 !tagsExpanded && index >= MOBILE_COLLAPSED_TAGS;
               return (
@@ -331,11 +298,7 @@ const ArticleCard = (props: Props) => {
                 </Btn>
               );
             })}
-            {/* Toggle pill — brand purple so it reads as an action. Shown when
-                EITHER breakpoint has hidden tags; `md:hidden` when only mobile
-                overflows (desktop already shows everything ≤ 20). The "+N more"
-                count differs per breakpoint, so both labels are rendered and
-                CSS picks the right one. */}
+            {/* see note 11 */}
             {showToggleMobile && (
               <Btn
                 type="button"
@@ -368,7 +331,6 @@ const ArticleCard = (props: Props) => {
       {newsList && newsList.length > 0 && !loading ? (
         <>
           <NewsCards newsListRef={newsListRef} newsList={newsList} />
-          {/* <NewsList /> */}
         </>
       ) : (
         <>
@@ -410,8 +372,97 @@ const ArticleCard = (props: Props) => {
 
 export default ArticleCard;
 
-{
-  /* <div className="flex lg:flex-row flex-col bg-white  gap-6 rounded-lg">
+/* NOTES
+
+[1] `LATEST_NEWS_CARO` / `MOBILE_COLLAPSED_TAGS` (line ~42) — Tags "show
+more / show less" on the NEWS LISTING page (2026-07-06), mirroring the
+detail-page pattern (blog-detail/Tags.tsx + news-article-detail/Tags.tsx,
+shipped 2026-06-25). The listing rendered EVERY tag flat, so a large tag
+pool pushed the news cards far down the page. Collapse to the first N
+behind a toggle pill to hard-cap the block height regardless of tag count.
+2026-07-06 (later) — RESPONSIVE default per user: desktop keeps ~20 tags
+(the wide sidebar fills nicely), mobile drops to 6 (a narrow phone column
+showed far too many rows). Rather than branch the JS slice on viewport
+(which would reflow the block AFTER hydration → CLS regressor), the
+collapsed render always emits the DESKTOP set and CSS `hidden md:block`
+drops the mobile overflow — so the server HTML is already correct per
+breakpoint and nothing shifts on load. Rollback backup:
+dummy/old-code/2026-07-06/news-article-listings_ArticleCard.tsx.bak
+
+[2] `totalTags` / `showToggleMobile` / `showToggleDesktop` — whether the
+toggle pill is needed at each breakpoint (mobile caps at 6, desktop at 20).
+If the whole tag pool fits under a breakpoint's cap, that breakpoint shows
+every tag and needs no toggle there.
+
+[3] `seededSearchFromUrl` — true only when the wrapping SearchProvider
+opted into the ?search= URL seed AND a valid param was applied on landing
+(websearch "View All" flow, 2026-08-13). Old/preserved:
+`const [activeIndex, setActiveIndex] = useState(1);` (pre-dates the Swiper
+ref-based nav wiring at the bottom of this note block).
+
+[4] `seededScrollDoneRef` — one-shot guard for the seeded-landing scroll
+below: scroll exactly once (first seeded results render), never on later
+loading flips from the user's own typing / category clicks / pagination.
+
+[5] Seeded-landing auto-scroll effect (2026-08-13 follow-up): when the page
+landed via a websearch "View All" click, scroll the filtered news grid
+(`newsListRef` — attached inside NewsCards) into view ONCE after the
+seeded fetch resolves. `onMountingLoad` gate matters: while it's true the
+component renders only the full-page loader and NewsCards (the ref target)
+doesn't exist yet. Plain landings never scroll. If the seeded search has 0
+results NewsCards isn't rendered, the ref stays null and
+handleScrollIntoView's optional chaining makes this a safe no-op.
+
+[6] `apiParams` — old/preserved: `product_type: "price-trend",` (this
+listing has never sent that field; leftover from an earlier copy-paste of
+a price-trend fetcher).
+
+[7] Latest-news Swiper image sizing (2026-09-09): mirrors the identical fix
+already shipped for the blog listing carousel
+(blog-listings/BlogCarousel.tsx, commit dfa441e0, "performance transfer to
+improving"). The old `defaultClassName="lg:w-1/2 h-auto relative"` +
+`customImageClassName="md:min-h-[306px] object-left"` gave the image
+container no reserved height of its own — `h-auto` just follows content,
+and `min-h-[306px]` sat on the INNER <Image>, not the outer relative
+wrapper Swiper measures. Before Swiper's JS fully initializes (and before
+the image finishes loading), the slide had no real height, so the whole
+carousel + pagination row rendered tall/collapsed and then snapped to its
+correct height once Swiper/the image settled — the large gap between the
+pagination and the image on first load that then "stabilizes". Fix: give
+the OUTER container an explicit box up front — `aspect-[16/9]` on mobile
+(no `lg:w-1/2` yet, image is full-width) and a fixed `lg:h-[306px]` at the
+`lg:` breakpoint where the image and text split into two `lg:w-1/2`
+columns (matching this component's own breakpoint, not blog's `md:`).
+`height={306}` on the `<ImageComp>` now matches the real rendered height
+(was 500, i.e. wrong intrinsic ratio). Also added `priority` on the first
+slide (`index === 0`) like the blog fix, since it's the LCP candidate on
+this page.
+
+[8] Tag list render (line ~309) — collapsed render emits the DESKTOP set
+(first 20); expanded emits the full list. Original API order preserved (no
+sort), matching the detail pages.
+
+[9] `hideOnMobile` — while collapsed, tags past the MOBILE cap (6) are
+display:none on phones (`hidden`) but visible md+ (`md:block`), so the
+mobile default is ~6 and the desktop default ~20 from the SAME server HTML
+— no post-hydration reflow (no CLS). Expanded → all show.
+
+[10] Toggle pill (line ~335) — brand purple so it reads as an action. Shown
+when EITHER breakpoint has hidden tags; `md:hidden` when only mobile
+overflows (desktop already shows everything ≤ 20). The "+N more" count
+differs per breakpoint, so both labels are rendered and CSS picks the right
+one.
+
+[11] Legacy scaffolding, pre-existing (predates this session, preserved
+rather than deleted per repo rule) — two commented-out example card
+layouts (side-news cards with a Share2 icon, a hardcoded "Sep 15, 2024"
+date, and Spy-Balloon/Airports placeholder copy) that were never wired up,
+plus a dead `data` array of 4 "Gold prices" carousel items and a
+ref-based Swiper nav-init effect (`onSwiper`/`onSlideChange` wiring
+`prevRef`/`nextRef`/`activeIndex`) from before the component switched to
+the `nextEl`/`prevEl` class-selector navigation it uses today:
+
+  {/* <div className="flex lg:flex-row flex-col bg-white  gap-6 rounded-lg">
   <div className="flex items-center md:flex-row lg:flex-row flex-col gap-4">
   <div className="lg:w-1/2 md:w-1/2 w-full">
   <div className="flex flex-col gap-2">
@@ -420,7 +471,6 @@ export default ArticleCard;
             <Clock className="w-4 h-4 text-gray-6" />
             <span className="text-gray-6">Sep 15, 2024</span>
             </div>
-
             <div className="flex items-center gap-2">
             <Share2 className="w-4 h-4 text-gray-6" />
             <span className="text-gray-6 cursor-pointer">
@@ -428,9 +478,7 @@ export default ArticleCard;
             </span>
             </div>
             </div>
-            
             <div className="border-b border-gray-2"></div>
-            
             <p className="text-black-2 text-base leading-relaxed">
             Secretary of State Antony J.Blinken on Friday canceled a
             weekend trip to Beijing after a Chinese spy balloon was
@@ -439,7 +487,6 @@ export default ArticleCard;
             </p>
             </div>
             </div>
-            
             <div className="lg:w-1/2 md:w-1/2 w-full">
             <div className="relative h-64 w-full rounded-md overflow-hidden">
             <Image
@@ -462,10 +509,8 @@ export default ArticleCard;
           </div>
             </div>
             </div>
-            </div> */
-}
-{
-  /* <div className="flex lg:flex-row  flex-col bg-white  gap-6 rounded-lg">
+            </div> *\/}
+  {/* <div className="flex lg:flex-row  flex-col bg-white  gap-6 rounded-lg">
               <div className="flex items-center md:flex-row lg:flex-row flex-col gap-4">
               <div className="md:w-4/10 w-full">
                   <div className="relative h-55 w-full rounded-md overflow-hidden">
@@ -478,7 +523,6 @@ export default ArticleCard;
                       />
                       </div>
                       </div>
-                      
                 <div className="md:w-6/10 w-full">
                 <div className="flex flex-col  gap-2">
                     <div className="flex items-center justify-between text-sm">
@@ -486,7 +530,6 @@ export default ArticleCard;
                         <Clock className="w-4 h-4 text-gray-6" />
                         <span className="text-gray-6">Sep 15, 2024</span>
                       </div>
-                      
                       <div className="flex items-center gap-2">
                       <Share2 className="w-4 h-4 text-gray-6" />
                       <span className="text-gray-6 cursor-pointer">
@@ -509,49 +552,35 @@ export default ArticleCard;
                       </div>
                 </div>
                 </div>
-            </div> */
-}
+            </div> *\/}
 
-//   {
-//     id: 1,
-//     image: "/news-article/caro.webp",
-//     title:
-//       "Gold prices have been recently rising amid slipping dollar value and global market instability",
-//   },
-//   {
-//     id: 2,
-//     image: "/news-article/caro.webp",
-//     title:
-//       "Gold prices 2 have been recently rising amid slipping dollar value and global market instability",
-//   },
-//   {
-//     id: 3,
-//     image: "/news-article/caro.webp",
-//     title:
-//       "Gold prices 3 have been recently rising amid slipping dollar value and global market instability",
-//   },
-//   {
-//     id: 4,
-//     image: "/news-article/caro.webp",
-//     title:
-//       "Gold prices 4 have been recently rising amid slipping dollar value and global market instability",
-//   },
-// ];
-// const data = [
+  //   {
+  //     id: 1,
+  //     image: "/news-article/caro.webp",
+  //     title:
+  //       "Gold prices have been recently rising amid slipping dollar value and global market instability",
+  //   },
+  //   { id: 2, image: "/news-article/caro.webp", title: "Gold prices 2 ..." },
+  //   { id: 3, image: "/news-article/caro.webp", title: "Gold prices 3 ..." },
+  //   { id: 4, image: "/news-article/caro.webp", title: "Gold prices 4 ..." },
+  // ];
+  // const data = [
 
-// onSwiper={(swiper) => {
-//   setTimeout(() => {
-//     if (
-//       swiper.params.navigation &&
-//       typeof swiper.params.navigation !== "boolean"
-//     ) {
-//       swiper.params.navigation.prevEl = prevRef.current;
-//       swiper.params.navigation.nextEl = nextRef.current;
-//       swiper.navigation.init();
-//       swiper.navigation.update();
-//     }
-//   });
-// }}
-// onSlideChange={(swiper) =>
-//   setActiveIndex((swiper.realIndex % data.length) + 1)
-// }
+  // onSwiper={(swiper) => {
+  //   setTimeout(() => {
+  //     if (
+  //       swiper.params.navigation &&
+  //       typeof swiper.params.navigation !== "boolean"
+  //     ) {
+  //       swiper.params.navigation.prevEl = prevRef.current;
+  //       swiper.params.navigation.nextEl = nextRef.current;
+  //       swiper.navigation.init();
+  //       swiper.navigation.update();
+  //     }
+  //   });
+  // }}
+  // onSlideChange={(swiper) =>
+  //   setActiveIndex((swiper.realIndex % data.length) + 1)
+  // }
+
+*/
