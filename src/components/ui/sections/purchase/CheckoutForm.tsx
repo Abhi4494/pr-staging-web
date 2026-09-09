@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ChevronDown,
   Calculator,
@@ -99,6 +99,12 @@ const CheckoutForm = (props: Props) => {
   const [captcha, setCaptcha] = useState("");
   const [captchVerified, setCaptchaVerfied] = useState<boolean>(false);
   const [spin, setSpin] = React.useState<boolean>(false);
+  // Synchronous submit lock — `submitting` state updates are batched/async,
+  // so two clicks fired close enough together (fast double-click, a stuck
+  // trackpad, etc.) can both read the same stale `submitting === false`
+  // before the first click's setSubmitting(true) re-renders. A ref updates
+  // immediately, so the second click's guard check sees it in time.
+  const submittingRef = useRef(false);
 
   const navigate = useRouter();
 
@@ -144,8 +150,11 @@ const CheckoutForm = (props: Props) => {
   const handleProceed = async () => {
     // Proceed is only visually disabled (no native `disabled` attribute) so
     // this handler still fires on click and can toast *why* it's blocked —
-    // a real `disabled` button swallows the click entirely.
-    if (submitting) return;
+    // a real `disabled` button swallows the click entirely. The ref (not
+    // the `submitting` state) is the actual lock — see its declaration for
+    // why: state alone lets rapid repeat clicks slip through and fire
+    // multiple real submissions.
+    if (submittingRef.current) return;
 
     // const validationErrors = initialFormErrors;
     const isValid = Object.values(formErrors).every((value) => value === "");
@@ -161,6 +170,7 @@ const CheckoutForm = (props: Props) => {
         return;
       }
 
+      submittingRef.current = true;
       setSubmitting(true);
       const body = {
         ...formFields,
@@ -183,6 +193,7 @@ const CheckoutForm = (props: Props) => {
         console.log(err);
         // setError(err instanceof Error ? err.message : "An error occurred");
       } finally {
+        submittingRef.current = false;
         setSubmitting(false);
         setFormFields(initialFormFields);
         setCaptchaVerfied(false);
