@@ -174,7 +174,7 @@ const PCRProductCheckoutForm = (props: Props) => {
         handleNotify({
           type: "error",
           message:
-            "Please enter details & verify captcha as shown & then proceed with the payment",
+            "Please enter the required details before proceeding to checkout.",
         });
         handleCaptchaRefresh(500, setCaptcha, setSpin);
         return;
