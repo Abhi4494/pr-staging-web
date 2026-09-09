@@ -70,6 +70,10 @@ function SearchWithSuggestions({
         const next = e.relatedTarget as Node | null;
         if (!next || !wrapRef.current?.contains(next)) setFocused(false);
       }}
+      // see note 2
+      onClick={(e) => {
+        if ((e.target as HTMLElement).tagName !== "INPUT") setFocused(false);
+      }}
     >
       {children}
       {showDropdown ? (
@@ -160,5 +164,17 @@ message). Caller owns the input/button markup as `children` and fetches its
 own `results` (independent debounced call, same pattern PCR's
 `pcr/ProductSearch.tsx` already uses) — this component is purely
 presentational + focus-state, it never fetches anything itself.
+
+[2] Bug fix (2026-09-09) — clicking the "Search" button never closed the
+dropdown. Both callers (blog + news banners) wrap a plain `<button>` that
+calls its own `onBtnClick`/`onClick`, not a form submit, so there was no
+event that told this component the primary search action had fired. The
+outside-click listener didn't help either, since the button lives INSIDE
+`wrapRef`. Result rows already close on activation (`handleActivate` calls
+`setFocused(false)`); the search button had no equivalent. Fixed generically
+at the wrapper: any click whose target isn't the `<input>` itself now closes
+the dropdown — covers the search button and (redundantly, harmlessly) result
+rows. Mirrors `BrowseByCategoryV2`'s `handleSubmit` closing the dropdown on
+form submit, adapted for children that aren't a `<form>`.
 
 */
