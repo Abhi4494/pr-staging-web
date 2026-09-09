@@ -7,6 +7,7 @@ import {
   Lock,
   ChevronUp,
   ArrowLeft,
+  ShoppingCart,
 } from "lucide-react";
 import Image from "next/image";
 import { BuyMrrReport, CommonPricingPlan, UserLicenseData } from "@/interfaces";
@@ -141,6 +142,11 @@ const CheckoutForm = (props: Props) => {
 
   // Handle form submission
   const handleProceed = async () => {
+    // Proceed is only visually disabled (no native `disabled` attribute) so
+    // this handler still fires on click and can toast *why* it's blocked —
+    // a real `disabled` button swallows the click entirely.
+    if (submitting) return;
+
     // const validationErrors = initialFormErrors;
     const isValid = Object.values(formErrors).every((value) => value === "");
 
@@ -204,17 +210,19 @@ const CheckoutForm = (props: Props) => {
       <div className="bg-white rounded-lg">
         <div
           style={hStyle}
-          className="mb-6 rounded-t-lg flex items-center gap-2 py-2 min-[375px]:py-4 px-6 mob-sm:px-3"
+          className="mb-6 rounded-t-lg flex items-center justify-between gap-2 py-2 min-[375px]:py-4 px-6 mob-sm:px-3"
         >
           <Btn
             onClick={handleGoBack}
             pressScale={0.95}
             aria-label="Go back"
-            className="shrink-0 -ml-1.5 p-1.5 rounded-full text-purple-1 hover:bg-gray-1"
+            className="shrink-0 flex items-center gap-1 text-purple-1 hover:opacity-80 text-sm md:text-base font-medium"
           >
-            <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
+            <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
+            Back
           </Btn>
-          <h1 className="text-[25px] md:text-[30px] font-medium text-purple-1">
+          <h1 className="flex items-center gap-2 text-[25px] md:text-[30px] font-medium text-purple-1">
+            <ShoppingCart className="w-5 h-5 md:w-6 md:h-6" />
             Purchase Your Report
           </h1>
         </div>
@@ -490,11 +498,15 @@ const CheckoutForm = (props: Props) => {
               </div>
               <Btn
                 onClick={handleProceed}
-                disabled={submitting || !captchVerified}
+                aria-disabled={submitting || !captchVerified}
                 pressScale={0.97}
-                className={`w-full mt-4 py-3 bg-purple-3 hover:bg-purple-4 text-white rounded-md text-lg font-normal flex items-center justify-center gap-2 transition ${
-                  submitting ? "animate-pulse " : ""
-                } disabled:bg-gray-400`}
+                className={`w-full mt-4 py-3 text-white rounded-md text-lg font-normal flex items-center justify-center gap-2 transition ${
+                  submitting
+                    ? "animate-pulse bg-purple-3"
+                    : !captchVerified
+                      ? "bg-gray-400 cursor-not-allowed"
+                      : "bg-purple-3 hover:bg-purple-4"
+                }`}
               >
                 <Lock className="w-4 h-4" />
                 {submitting ? "Proceeding...." : "Proceed"}
