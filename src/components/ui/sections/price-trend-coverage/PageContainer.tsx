@@ -93,6 +93,13 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   const [loading, setLoading] = useState(true);
 
   const productListRef = useRef<HTMLDivElement>(null);
+  // `loadInitialData` below already fetches the product list alongside
+  // industries. Without this guard, its own `setIsIndustryLoading(false)`
+  // flips the filter-effect's `isIndustryLoading` dependency, firing a
+  // second, redundant fetch of the same page immediately after mount (and
+  // again on every `categoryId` change). Set right before that flip so the
+  // very next filter-effect run is skipped once, then consumed.
+  const skipNextFilterFetchRef = useRef(true);
 
   const handleIndustryFilter = useCallback(
     async (id: number, name: string, isActive: boolean) => {
@@ -200,6 +207,7 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
         setTotalPages(totalPages);
       }
 
+      skipNextFilterFetchRef.current = true;
       setIsIndustryLoading(false);
       setLoading(false);
     };
@@ -210,6 +218,13 @@ export default function PageContainer({ h1Text, breadCrumb }: StaticPageData) {
   // Fetch products on any filter change (debounced)
   useEffect(() => {
     if (isIndustryLoading) return;
+    // `loadInitialData` above just fetched this exact page (mount, or a
+    // `categoryId` change) — skip the run it triggers so we don't fetch the
+    // same product list twice.
+    if (skipNextFilterFetchRef.current) {
+      skipNextFilterFetchRef.current = false;
+      return;
+    }
     // 3-char threshold gate: skip the API call while the user has typed
     // 1 or 2 characters. Empty string still goes through (no filter); industry
     // and pagination changes also go through regardless of search length.
