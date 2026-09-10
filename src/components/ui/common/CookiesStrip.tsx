@@ -14,6 +14,13 @@ function CookiesStrip() {
     }
   }, []);
 
+  // see note 1
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("cookie-banner-visibility", { detail: { visible: isVisible } })
+    );
+  }, [isVisible]);
+
   // Function to get a cookie by name
   const getCookie = (name: string): string | undefined => {
     const value = `; ${document.cookie}`;
@@ -85,3 +92,12 @@ function CookiesStrip() {
 }
 
 export default CookiesStrip;
+
+/* NOTES
+[1] `cookie-banner-visibility` custom event (2026-09-10): FloatingNav's FAB is
+    `fixed bottom-5 left-5` and this banner is `sticky bottom-0`, so when a
+    user scrolls past 200px without yet accepting/rejecting cookies, the FAB
+    paints on top of the "Accept" button (see FloatingNav.tsx note 1). This
+    fires on mount and on every isVisible change (init check, accept, reject)
+    so FloatingNav can hide itself while the banner is actually showing.
+*/
