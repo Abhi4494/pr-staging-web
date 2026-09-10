@@ -50,7 +50,8 @@ function CaseStudyProcure() {
                 nav.label !== "" && (
                   <li
                     key={nav.id}
-                    className={`cursor-pointer text-center px-4 py-2 rounded-lg transition-colors  ${
+                    // see note 1
+                    className={`cursor-pointer text-center rounded-lg transition-colors  ${
                       nav.isActive
                         ? "bg-purple-1 border border-transparent text-white"
                         : "bg-gray-1 border-1 border-gray-5 text-black"
@@ -58,7 +59,7 @@ function CaseStudyProcure() {
                   >
                     <Button
                       label={nav.label}
-                      classNames="w-full flex items-center justify-center"
+                      classNames="w-full flex items-center justify-center px-4 py-2"
                       labelclassName="capitalize"
                       onClick={() => {
                         setNavContent((prev) =>
@@ -133,3 +134,14 @@ function CaseStudyProcure() {
 }
 
 export default CaseStudyProcure;
+
+/* NOTES
+[1] Padding (px-4 py-2) moved from the <li> onto the inner <Button> (2026-09-10). The Button
+    is w-full inside the li, so with padding on the li the button's own hit area was inset from
+    the pill's visible edges — clicks near the edge of the pill could miss it. Padding now lives
+    on the Button itself so the whole visible pill is clickable. This nav is currently hidden
+    (`hidden` on the <nav>, line 44) since there's only one non-empty-label tab, but the fix was
+    applied here too for consistency with the other 3 case-study components. Same change applied
+    identically in common/case-study/CaseStudy.tsx, sections/complexity-reduction/CaseStudyComplexity.tsx,
+    and sections/mcr/CaseStudy.tsx.
+*/
