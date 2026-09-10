@@ -58,6 +58,20 @@ export default function FloatingNav() {
   // keeping the same name for direct comparability.
   const [expanded, setExpanded] = useState(false);
 
+  // see note 1
+  const [cookieBannerVisible, setCookieBannerVisible] = useState(() =>
+    typeof document === "undefined" ? false : !document.cookie.includes("cookie-consent=")
+  );
+
+  useEffect(() => {
+    const handleCookieBannerVisibility = (e: Event) => {
+      setCookieBannerVisible((e as CustomEvent<{ visible: boolean }>).detail.visible);
+    };
+    window.addEventListener("cookie-banner-visibility", handleCookieBannerVisibility);
+    return () =>
+      window.removeEventListener("cookie-banner-visibility", handleCookieBannerVisibility);
+  }, []);
+
   // --- scroll visibility -------------------------------------------------
   useEffect(() => {
     // Single handler reads scrollY once per event, sets visibility, AND
@@ -111,8 +125,9 @@ export default function FloatingNav() {
 
   // Don't render anything until the user has scrolled past the threshold.
   // This is what keeps initial paint clean (no CLS, no above-the-fold
-  // clutter on the homepage hero).
-  if (!visible) return null;
+  // clutter on the homepage hero). Also hidden while the cookie consent
+  // banner is showing — see note 1.
+  if (!visible || cookieBannerVisible) return null;
 
   return (
     <>
@@ -295,3 +310,17 @@ export default function FloatingNav() {
     </>
   );
 }
+
+/* NOTES
+[1] cookieBannerVisible (2026-09-10): the FAB is `fixed bottom-5 left-5`,
+    same corner as CookiesStrip's "Accept" button once a user has scrolled
+    past SCROLL_THRESHOLD without yet accepting/rejecting cookies — the FAB
+    painted on top of the button, clipping its text (reported as the
+    hamburger icon covering "Accept" down to "ept"). CookiesStrip now
+    dispatches a `cookie-banner-visibility` CustomEvent whenever its own
+    visibility changes (mount check, accept, reject — see CookiesStrip.tsx
+    note 1); this component also reads the `cookie-consent` cookie directly
+    on init so the very first render (before CookiesStrip's own effects have
+    had a chance to fire) already knows whether the banner is showing,
+    instead of racing sibling mount-effect order in ClientOnlyWidgets.
+*/
