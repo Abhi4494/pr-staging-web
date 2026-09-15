@@ -186,7 +186,7 @@ function ProductOverview({ ref }: Props) {
                               <h4 className="text-xl rounded-t-lg  text-center bg-purple-2 text-white p-2 font-medium mb-2">
                                 {key}
                               </h4>
-                              <div className="list-disc py-2 px-4 leading-[1.8] text-black-1 space-y-1">
+                              <div className="list-disc py-2 px-4 leading-[1.8] text-black-1 space-y-1 text-left">
                                 {value}
                               </div>
                             </div>
