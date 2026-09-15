@@ -95,7 +95,7 @@ export const DatabaseSection = ({
           <div className="w-full lg:w-1/2">
             <Image
               src="/price-trend-products/mockup.webp"
-              alt={`${productName} price dashboard on the Procurement Resource Database`}
+              alt="Procurement Resource price dashboard"
               width={600}
               height={400}
               sizes="(max-width: 1024px) 92vw, 600px"
@@ -127,11 +127,8 @@ export const DatabaseSection = ({
           </div>
         </div>
 
-        {/* Dashboard inclusion image REMOVED (2026-09-15, porting production
-            commit f9977ffe, 2026-07-28: "hid DashboardInclusion entirely") —
-            the second dashboard2.webp block duplicated the mockup image above
-            with no new information. Kept commented per repo rule "never
-            delete old code":
+        {/* Dashboard inclusion image (was DashboardInclusion.tsx — rebuilt
+            server-side so it isn't context-coupled). */}
         <div className="mt-10 md:mt-14">
           <h2 className="stn-h2 mb-6 font-light text-purple-1">
             {productName} Dashboard Inclusions
@@ -147,7 +144,6 @@ export const DatabaseSection = ({
             />
           </div>
         </div>
-        */}
 
         {/* 3 info tabs (Historical / Analysis / Region) — standalone island
             (PtInfoTabs), rebuilt so we don't import the heavy Swiper-bearing
@@ -201,13 +197,9 @@ export const Counters = ({
 // body still renders through `.pt-clean-prose` so the CURRENT table CSS +
 // typography are preserved. This is now a thin server passthrough to the client
 // island. The previous native-<details> implementation is preserved below.
-export const HistoricalAccordion = ({
-  productName,
-  items,
-}: {
-  productName: string;
-  items: HistoricalItem[];
-}) => <PtHistoricalAccordion productName={productName} items={items} />;
+export const HistoricalAccordion = ({ items }: { items: HistoricalItem[] }) => (
+  <PtHistoricalAccordion items={items} />
+);
 
 // --- PREVIOUS native-<details> version (kept for revert) --------------------
 // export const HistoricalAccordion = ({ items }: { items: HistoricalItem[] }) => {
@@ -317,13 +309,10 @@ export const ProductOverviewSection = ({
         <div className="gradient-header-acetoin px-4 py-6 md:px-[36px] md:py-12">
           {showProductDetailBox && (
             <div className="mx-auto w-full">
-              {/* sub-heading rung (24px) — below the 30px section headings.
-                  h5→h3 (2026-09-15, porting production's 2026-05-28 document-
-                  outline fix, commit 5239707c) — this route had no h4 between
-                  an h2 and this heading, so h5 was skipping a level. */}
-              <h3 className="mb-6 text-center text-xl font-normal text-purple-2 md:text-2xl">
+              {/* sub-heading rung (24px) — below the 30px section headings */}
+              <h5 className="mb-6 text-center text-xl font-normal text-purple-2 md:text-2xl">
                 {productName} Product Detail
-              </h3>
+              </h5>
               <div className="rounded-2xl bg-[rgba(255,255,255,0.5)] p-6 md:p-10">
                 {showSpecGrid && (
                 <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -393,11 +382,9 @@ export const ProductOverviewSection = ({
             <div className={`space-y-6 ${showProductDetailBox ? "mt-4 pt-8" : ""}`}>
               {showRegions && (
                 <>
-                  {/* h5→h3, tile h3→h4 (2026-09-15, porting production's
-                      2026-05-28 document-outline fix, commit 5239707c). */}
-                  <h3 className="mb-8 text-xl font-medium text-purple-1 md:text-2xl">
-                    {productName} Regional Coverage
-                  </h3>
+                  <h5 className="mb-8 text-xl font-medium text-purple-1 md:text-2xl">
+                    Regional Coverage
+                  </h5>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                     {(regions as Record<string, string>[]).map((region, index) => {
                       const { key, value } = region;
@@ -406,9 +393,9 @@ export const ProductOverviewSection = ({
                           key={index}
                           className="bg-white-50 rounded-lg transition-shadow duration-300 hover:shadow-lg"
                         >
-                          <h4 className="mb-2 rounded-t-lg bg-purple-2 p-2 text-center text-xl font-medium text-white">
+                          <h3 className="mb-2 rounded-t-lg bg-purple-2 p-2 text-center text-xl font-medium text-white">
                             {key}
-                          </h4>
+                          </h3>
                           <div className="list-disc space-y-1 px-4 py-2 leading-[1.8] text-black-1">
                             {value}
                           </div>

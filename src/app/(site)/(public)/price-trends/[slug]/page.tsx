@@ -31,13 +31,7 @@ import { notFound } from "next/navigation";
 import PriceTrendCleanPage, {
   PriceTrendCleanData,
 } from "@/components/ui/sections/price-trend-clean/PriceTrendCleanPage";
-import {
-  fetchPostServerPriceTrendsProductDetail,
-  // "Latest Development" block (2026-09-15 — porting production's 2026-07-24+
-  // feature): server-side first-page fetch for the top-of-column news block.
-  // Same module as the detail call so they share the `cache()` boundary.
-  fetchServerLatestNewsFirstPage,
-} from "@/lib/price-trends/api.sever";
+import { fetchPostServerPriceTrendsProductDetail } from "@/lib/price-trends/api.sever";
 import { containsString } from "@/utils/helpers";
 // Note (2026-05-25, Fix 3 redo): `fetchClientLogos` / `fetchTestimonials` /
 // `fetchCounterValues` are NO LONGER imported here. Each fetch now lives
@@ -201,15 +195,6 @@ const PriceTrendsCleanRoute = async ({
   const rawAuthors = (authorResp?.data as Author[] | undefined) ?? null;
   const authors: Author[] | null = rawAuthors?.filter(hasPublicProfile) ?? null;
 
-  // Latest Development (2026-09-15): needs detail.ProductID, which is only
-  // known after `detail` resolves — same overlap pattern production uses
-  // (kicks off the moment the id is known, fails soft to []).
-  const latestNews = await fetchServerLatestNewsFirstPage(
-    "price-trend-product",
-    detail.ProductID,
-    2,
-  ).catch(() => []);
-
   // Previous implementation (kept commented per repo "do not delete old code"
   // rule — revert by restoring this block + the imports above):
   //
@@ -244,7 +229,6 @@ const PriceTrendsCleanRoute = async ({
       (detail.category as Record<string, string>)?.CategoryName || "",
     modifiedDate: detail.ModifiedDate || "",
     url: detail.Url || productSlug,
-    productId: detail.ProductID,
     analyticsDescription: (detail.AnalyticsDescription as string) || "",
     otherDescription: (detail.OtherDescription as string) || "",
     metaDescription: seoData.MetaDescription || "",
@@ -257,12 +241,6 @@ const PriceTrendsCleanRoute = async ({
     pcrReportList: arr<Record<string, string>>(detail.pcr_report_list),
     mcrReportList: arr<Record<string, string>>(detail.mrr_report_list),
     articleList: arr<Record<string, string>>(detail.article_list),
-    // Latest Development (2026-09-15) — SSR first-page slice; PtLatestDevelopment
-    // fetches the rest client-side on "View More".
-    latestNews: arr<Record<string, string>>(latestNews),
-    // Visible Author byline (2026-09-15) — same hasPublicProfile-filtered list
-    // already used for the JSON-LD Person nodes above.
-    authors,
     // counterValues moved out of `data` (2026-05-25, Fix 3 redo) — the counter
     // values fetch now streams in under its own Suspense boundary via the
     // counterValuesPromise prop on PriceTrendCleanPage. See Sections.tsx →
@@ -287,18 +265,12 @@ const PriceTrendsCleanRoute = async ({
   // the Organization author in that case.
   const authorPersonSchemas = generateAuthorsPersonSchemas(authors, BASE_URL);
   const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
-  // jsonDateModified (2026-09-15, porting production commit 51704c77,
-  // 2026-07-22): dedicated API field for JSON-LD dateModified — ModifiedDate
-  // had been misreporting create/publish as modification date. Omitted
-  // entirely when absent (matches resource-center/[slug]/page.tsx:466-484).
-  const jsonDateModified =
-    ((detail as Record<string, unknown>).jsonDateModified as string) || "";
   const articleSchema = generatePriceTrendArticleSchema({
     headline: seoData.MetaTitle || `${productName} ${heading}`,
     description: seoData.MetaDescription || "",
     url: pageUrl,
     datePublished: detail.CreatedDate || "",
-    dateModified: jsonDateModified,
+    dateModified: detail.ModifiedDate || "",
     authorRefs,
   });
   const datasetSchema = generatePriceTrendDatasetSchema({
@@ -308,9 +280,7 @@ const PriceTrendsCleanRoute = async ({
     keywords: seoData.MetaKeywords
       ? seoData.MetaKeywords.split(",").map((k: string) => k.trim())
       : [],
-    // Unit suffix dropped 2026-09-15 (porting production commit cbc63949,
-    // 2026-06-09) — was `${productName} Price (USD/MT)`.
-    variableMeasured: `${productName} Price`,
+    variableMeasured: `${productName} Price (USD/MT)`,
   });
 
   // FAQPage — same `product_faqs` data the visible <ProductFaqs/> renders; null
