@@ -17,8 +17,6 @@ import dynamic from "next/dynamic";
 // rollback (raw `.data-container` HTML) + accordion move to PtHistoricalAccordion.
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
 import { ArrowUpRight, FileDown } from "lucide-react";
-// Round-3 query-coverage redesign (2026-09-15) — see splitHeadedSections.ts.
-import { splitHeadedSections } from "./splitHeadedSections";
 // ── Fix B (2026-05-25) — dynamic-import the below-fold client islands ──────
 // Each of these has its OWN client-JS chunk (carousel state, demo form +
 // canvas captcha, accordion state). Wrapping with `next/dynamic` (ssr:true
@@ -279,32 +277,8 @@ export const ProductOverviewSection = ({
 
   // Shortcode is a DELIMITER (discarded): [0] renders above the structured
   // detail box, [1] below it. (Verified the marker lives only in OtherDescription.)
-  // `|| ""` (2026-09-15, round 3): the marker is absent on every product
-  // sampled from the live API, so `lowerContent` was `undefined` in practice —
-  // `dangerouslySetInnerHTML={{ __html: undefined }}` renders the literal
-  // text "undefined" into the page. Pre-existing in production too (same
-  // unguarded split there); fixed here only, per the "don't touch
-  // resource-center" constraint.
-  const upperContent = otherDescription.split("{{PRICE_TREND_PRODUCT_DETAIL}}")[0] || "";
-  const lowerContent = otherDescription.split("{{PRICE_TREND_PRODUCT_DETAIL}}")[1] || "";
-
-  // Round-3 query-coverage redesign (2026-09-15): split each half into its
-  // real per-heading chunks (About {Product} / {Product} Product Details /
-  // {Product} Production Processes / Methodology — whichever exist) so each
-  // gets its own anchor + card instead of one undifferentiated blob. See
-  // splitHeadedSections.ts + the matching nav-tab build in
-  // PriceTrendCleanPage.tsx (same pure function, same input → same ids).
-  const upperSections = splitHeadedSections(upperContent);
-  const lowerSections = splitHeadedSections(lowerContent);
-  const renderSections = (sections: ReturnType<typeof splitHeadedSections>) =>
-    sections.map((s, i) => (
-      <div
-        key={s.id ?? `chunk-${i}`}
-        id={s.id}
-        className={`pt-clean-prose rounded-lg bg-white-50 p-6 ${s.id ? "scroll-mt-[100px]" : ""}`}
-        dangerouslySetInnerHTML={{ __html: s.bodyHtml }}
-      />
-    ));
+  const upperContent = otherDescription.split("{{PRICE_TREND_PRODUCT_DETAIL}}")[0];
+  const lowerContent = otherDescription.split("{{PRICE_TREND_PRODUCT_DETAIL}}")[1];
 
   if (detail) {
     const {
@@ -336,15 +310,11 @@ export const ProductOverviewSection = ({
 
     return (
       <div id="pt-overview" className="price-trend-product-overview scroll-mt-[100px]">
-        {upperSections.length > 0 && (
-          <div className="data-container upper-data-container-1 space-y-4">
-            {renderSections(upperSections)}
-          </div>
-        )}
         <div
-          id="pt-specs"
-          className="gradient-header-acetoin scroll-mt-[100px] px-4 py-6 md:px-[36px] md:py-12"
-        >
+          className="data-container upper-data-container-1"
+          dangerouslySetInnerHTML={{ __html: upperContent }}
+        />
+        <div className="gradient-header-acetoin px-4 py-6 md:px-[36px] md:py-12">
           {showProductDetailBox && (
             <div className="mx-auto w-full">
               {/* sub-heading rung (24px) — below the 30px section headings.
@@ -473,22 +443,21 @@ export const ProductOverviewSection = ({
           )}
         </div>
 
-        {lowerSections.length > 0 && (
-          <div className="data-container lower-data-container-1 space-y-4">
-            {renderSections(lowerSections)}
-          </div>
-        )}
+        <div
+          className="data-container lower-data-container-1"
+          dangerouslySetInnerHTML={{ __html: lowerContent }}
+        />
       </div>
     );
   }
 
-  // No structured detail → just the upper prose (matches old `data-container-2`),
-  // still split into its own per-heading anchored cards.
+  // No structured detail → just the upper prose (matches old `data-container-2`).
   return (
     <div id="pt-overview" className="price-trend-product-overview scroll-mt-[100px]">
-      <div className="data-container data-container-2 space-y-4">
-        {renderSections(upperSections)}
-      </div>
+      <div
+        className="data-container data-container-2"
+        dangerouslySetInnerHTML={{ __html: upperContent }}
+      />
     </div>
   );
 };
