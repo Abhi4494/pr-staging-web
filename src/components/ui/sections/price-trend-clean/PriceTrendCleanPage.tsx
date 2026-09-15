@@ -48,6 +48,8 @@ import PtLatestDevelopment from "./PtLatestDevelopment";
 // Popup-triggered Enquire CTA (2026-09-15) — replaces the plain <Link> to
 // /pricerequest, matching production's 2026-08-25 popup CTA.
 import PtEnquireTrigger from "./PtEnquireTrigger";
+// Round-3 query-coverage redesign (2026-09-15) — see splitHeadedSections.ts.
+import { splitHeadedSections, type HeadedSection } from "./splitHeadedSections";
 // PtNavTab is a TYPE — keeps its static import (types erase at build, no chunk
 // effect). The runtime component is dynamic'd below.
 import type { PtNavTab } from "./PtSectionNav";
@@ -109,6 +111,10 @@ export type PriceTrendCleanData = {
   // and by PtEnquireTrigger's popup lead payload.
   productId?: string | number;
   analyticsDescription: string;
+  // pt_table_data (2026-09-15) — real, quarterly-refreshed "{Product} Price
+  // Trend Q_ YYYY" block, rendered at the top of the left column. Was fetched
+  // but never wired into this route before (see page.tsx).
+  ptTableData: string;
   otherDescription: string;
   metaDescription: string;
   priceTrendProductDetail: Record<string, unknown> | null;
@@ -431,6 +437,7 @@ const PriceTrendCleanPage = ({ data }: Props) => {
     url,
     productId,
     analyticsDescription,
+    ptTableData,
     otherDescription,
     priceTrendProductDetail,
     historicalPriceTrend,
@@ -455,23 +462,59 @@ const PriceTrendCleanPage = ({ data }: Props) => {
     analyticsDescription || "",
     "table",
   );
+  const ptTableHtml = wrapTagWithContainer(ptTableData || "", "table");
 
   const hasReports =
     (pcrReportList && pcrReportList.length > 0) ||
     (mcrReportList && mcrReportList.length > 0);
 
+  // otherDescription heading split (2026-09-15) — computed here too (not just
+  // inside ProductOverviewSection) purely to read off {id,label} pairs for the
+  // nav tabs below. Same pure function, same input string as
+  // ProductOverviewSection uses internally, so the ids it produces here are
+  // guaranteed to match the anchors actually rendered — see
+  // splitHeadedSections.ts + Sections.tsx.
+  const OTHER_DESC_MARKER = "{{PRICE_TREND_PRODUCT_DETAIL}}";
+  const otherDescChunks: (HeadedSection & { id: string; label: string })[] = otherDescription
+    ? [
+        ...splitHeadedSections(otherDescription.split(OTHER_DESC_MARKER)[0] || ""),
+        ...splitHeadedSections(otherDescription.split(OTHER_DESC_MARKER)[1] || ""),
+      ].filter(
+        (c): c is HeadedSection & { id: string; label: string } => !!c.id && !!c.label,
+      )
+    : [];
+
   // Section-nav tabs — built server-side so only sections with data get a tab.
-  // 2026-09-15: reflects the new top-to-bottom order (real content first, the
-  // generic marketing tail — Methodology/Demo among it — no longer needs to be
-  // reachable from this nav since it now sits directly below the content it
-  // used to gate; Historical/Overview/Reports are the sections worth jumping
-  // to from a sticky nav that now appears much earlier on the page).
+  // 2026-09-15 (round 3): expanded from 3 fixed tabs to a dynamic list that
+  // mirrors the real named sections now on the page (query-coverage redesign,
+  // informed by expertmarketresearch.com's many-anchored-sections pattern —
+  // see the round-3 plan). Order matches page order top-to-bottom.
   const navTabs: PtNavTab[] = [
+    ptTableData
+      ? { label: "Latest Price Trend", targetId: "pt-price-trend-latest" }
+      : null,
+    analyticsDescription
+      ? { label: "Regional Price Overview", targetId: "pt-regional-overview" }
+      : null,
     historicalPriceTrend.length > 0
       ? { label: "Historical Price Trends", targetId: "pt-historical" }
       : null,
-    otherDescription
+    ...otherDescChunks.map((c) => ({ label: c.label, targetId: c.id })),
+    // Fallback single tab for the rare product whose OtherDescription has no
+    // recognizable <h2>/<h3> at all — otherDescChunks is then empty and this
+    // is the only way into that content. When chunks exist, they already
+    // cover this same container's anchors, so this tab would just duplicate
+    // the first chunk's scroll target.
+    otherDescription && otherDescChunks.length === 0
       ? { label: "Product Overview", targetId: "pt-overview" }
+      : null,
+    // Spec grid (HS Code / CAS / Chemical Formula / Regional Coverage) — its
+    // own anchor, separate from the prose chunks above (see Sections.tsx).
+    priceTrendProductDetail
+      ? { label: `${productName} Specifications`, targetId: "pt-specs" }
+      : null,
+    productFaqs && productFaqs.length > 0
+      ? { label: "Key Questions Answered", targetId: "pt-faqs" }
       : null,
     hasReports ? { label: "Other Reports", targetId: "pt-reports" } : null,
   ].filter(Boolean) as PtNavTab[];
@@ -504,6 +547,17 @@ const PriceTrendCleanPage = ({ data }: Props) => {
           </aside>
 
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+            {/* pt_table_data (2026-09-15, round 3) — real, quarterly-dated
+                "{Product} Price Trend Q_ YYYY" content, previously fetched but
+                never rendered on this route. Placed first, matching where
+                production's resource-center/[slug] renders it. */}
+            {ptTableData ? (
+              <article
+                id="pt-price-trend-latest"
+                className="pt-clean-prose scroll-mt-[100px]"
+                dangerouslySetInnerHTML={{ __html: ptTableHtml }}
+              />
+            ) : null}
             <PtLatestDevelopment
               items={latestNews}
               productId={productId}
@@ -511,7 +565,8 @@ const PriceTrendCleanPage = ({ data }: Props) => {
             />
             {analyticsDescription ? (
               <article
-                className="pt-clean-prose"
+                id="pt-regional-overview"
+                className="pt-clean-prose scroll-mt-[100px]"
                 dangerouslySetInnerHTML={{ __html: analyticsHtml }}
               />
             ) : null}
@@ -538,11 +593,19 @@ const PriceTrendCleanPage = ({ data }: Props) => {
         otherDescription={otherDescription}
         detail={priceTrendProductDetail}
       />
-      {/* Reused FAQ accordion (client island, CLS-safe; self-hides when empty) */}
-      <ProductFaqs
-        productName={productName}
-        faqs={productFaqs as unknown as API_ProductFaqs[]}
-      />
+      {/* Reused FAQ accordion (client island, CLS-safe; self-hides when empty).
+          id="pt-faqs" wraps it (component itself has no id) so it's
+          nav-reachable. Heading overridden to restate the product name +
+          EMR's "Key Questions Answered" framing instead of the shared
+          component's generic "Frequently Asked Questions" default — other
+          callers of ProductFaqs keep that default, unaffected. */}
+      <div id="pt-faqs" className="scroll-mt-[100px]">
+        <ProductFaqs
+          productName={productName}
+          faqs={productFaqs as unknown as API_ProductFaqs[]}
+          heading={`${productName} Price Trends — Key Questions Answered`}
+        />
+      </div>
       {/* Visible Author byline (2026-09-15) — porting production's 2026-06-17
           AuthorsSection; self-hides when there are no public-profile authors. */}
       <AuthorsSection authors={authors} className="bg-gray-1 py-10" />

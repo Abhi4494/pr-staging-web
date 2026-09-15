@@ -246,6 +246,11 @@ const PriceTrendsCleanRoute = async ({
     url: detail.Url || productSlug,
     productId: detail.ProductID,
     analyticsDescription: (detail.AnalyticsDescription as string) || "",
+    // pt_table_data (2026-09-15) — real, quarterly-refreshed "{Product} Price
+    // Trend Q_ YYYY" block. Already part of this same `detail` fetch; was
+    // never threaded through on this route (resource-center/[slug] renders it,
+    // this one didn't). Free content win, zero extra network cost.
+    ptTableData: (detail.pt_table_data as string) || "",
     otherDescription: (detail.OtherDescription as string) || "",
     metaDescription: seoData.MetaDescription || "",
     // Full data surface — every list the production page binds, threaded so no
