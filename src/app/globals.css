@@ -25,13 +25,11 @@
 @import "../components/ui/sections/style.css";
 @import "../components/ui/common/gradients/style.css";
 @import "../components/ui/sections/new-style.css";
-/* 2026-09-15 — /price-trends/[slug] resurrected on branch feat/price-trends-full-rebuild
-   (full-catalog rebuild, pilot allowlist removed) — re-enabling its scoped stylesheet.
-   OLD (preserved per never-delete-old-code rule — this is the 2026-07-10 retirement note):
-   2026-07-10 — /price-trends/[slug] clean-room experiment removed; its dedicated
+/* 2026-07-10 — /price-trends/[slug] clean-room experiment removed; its dedicated
    stylesheet was moved to dummy/old-code/2026-07-10/price-trends-slug-experiment,
-   so the import is retired to keep it out of the build. */
-@import "../components/ui/sections/price-trend-clean.css";
+   so the import is retired to keep it out of the build.
+   OLD (preserved per never-delete-old-code rule):
+   @import "../components/ui/sections/price-trend-clean.css"; */
 
 /* Custom breakpoints */
 @custom-variant desk-xl (@media (min-width: 1536px));
