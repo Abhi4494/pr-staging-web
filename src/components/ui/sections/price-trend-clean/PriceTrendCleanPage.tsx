@@ -30,7 +30,6 @@
 // ============================================================================
 
 import React, { Suspense } from "react";
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import BreadCrumb, { BreadCrumbs } from "../../common/BreadCrumbs";
 import { wrapTagWithContainer } from "@/utils/helpers";
@@ -39,6 +38,16 @@ import { wrapTagWithContainer } from "@/utils/helpers";
 // Sections.tsx, not here. The two arrays no longer appear in this file's Props.
 import SubscriptionPlans from "../price-trends/SubscriptionPlans";
 import type { API_ProductFaqs } from "@/interfaces";
+// Visible Author byline (2026-09-15) — plain server component, no "use client",
+// so it's a direct drop-in here. Porting production's 2026-06-17 wiring.
+import AuthorsSection from "../../common/AuthorsSection";
+import type { Author } from "@/lib/author/api";
+// Latest Development (2026-09-15) — props-driven port of production's
+// LatestDevelopmentInline.tsx (see file header for the delta).
+import PtLatestDevelopment from "./PtLatestDevelopment";
+// Popup-triggered Enquire CTA (2026-09-15) — replaces the plain <Link> to
+// /pricerequest, matching production's 2026-08-25 popup CTA.
+import PtEnquireTrigger from "./PtEnquireTrigger";
 // PtNavTab is a TYPE — keeps its static import (types erase at build, no chunk
 // effect). The runtime component is dynamic'd below.
 import type { PtNavTab } from "./PtSectionNav";
@@ -96,6 +105,9 @@ export type PriceTrendCleanData = {
   categoryName: string;
   modifiedDate: string;
   url: string;
+  // ProductID (2026-09-15) — needed by PtLatestDevelopment's "View More" fetch
+  // and by PtEnquireTrigger's popup lead payload.
+  productId?: string | number;
   analyticsDescription: string;
   otherDescription: string;
   metaDescription: string;
@@ -105,6 +117,12 @@ export type PriceTrendCleanData = {
   pcrReportList: Record<string, string>[];
   mcrReportList: Record<string, string>[];
   articleList: Record<string, string>[];
+  // Latest Development (2026-09-15) — SSR first-page slice, porting production's
+  // 2026-07-24+ feature (see PtLatestDevelopment.tsx).
+  latestNews: Record<string, string>[];
+  // Visible Author byline (2026-09-15) — hasPublicProfile-filtered list, porting
+  // production's 2026-06-17 AuthorsSection wiring.
+  authors: Author[] | null;
   // counterValues moved out of `data` (2026-05-25, Fix 3 redo) — it now arrives
   // as a Promise on Props (see below) and resolves under its own <Suspense>.
 };
@@ -120,13 +138,18 @@ type Props = {
   // `testimonials: TestimonialApiData[]` + `counterValues` on `data`.
 };
 
-// ── Enquire CTA card (KEPT VERBATIM — constraint #3; DO NOT change) ─────────
+// ── Enquire CTA card (visual shell KEPT VERBATIM — constraint #3; the CTA
+// button itself now opens the request-sample popup instead of navigating to
+// /pricerequest — 2026-09-15, porting production's 2026-08-25 popup CTA. The
+// old `href` is kept as `pricerequestHref` on PtEnquireTrigger's sibling
+// PtMobileCtaBar, which still navigates — only THIS in-card CTA changed, same
+// scope discipline CLAUDE.md documents for the production popup rollout.) ──
 const EnquireCard = ({
   productName,
-  href,
+  productId,
 }: {
   productName: string;
-  href: string;
+  productId?: string | number;
 }) => {
   const cardStyle: React.CSSProperties = {
     borderRadius: "16px",
@@ -186,8 +209,9 @@ const EnquireCard = ({
         Get real-time price assessments, periodic trends, forecasts and price
         driver insights across key global markets.
       </p>
-      <Link
-        href={href}
+      <PtEnquireTrigger
+        productName={productName}
+        productId={productId}
         style={ctaStyle}
         className="inline-flex items-center justify-center gap-2 px-5 py-3 mt-1 whitespace-nowrap hover:brightness-[1.03] transition-[filter]"
       >
@@ -207,7 +231,7 @@ const EnquireCard = ({
             strokeLinejoin="round"
           />
         </svg>
-      </Link>
+      </PtEnquireTrigger>
     </div>
   );
 };
@@ -405,6 +429,7 @@ const PriceTrendCleanPage = ({ data }: Props) => {
     categoryName,
     modifiedDate,
     url,
+    productId,
     analyticsDescription,
     otherDescription,
     priceTrendProductDetail,
@@ -413,10 +438,15 @@ const PriceTrendCleanPage = ({ data }: Props) => {
     pcrReportList,
     mcrReportList,
     articleList,
+    latestNews,
+    authors,
     // counterValues no longer on `data` (2026-05-25) — its promise streams in
     // under <Suspense> via CountersServer below.
   } = data;
 
+  // Still used by PtMobileCtaBar, which deliberately keeps navigating to the
+  // request-sample page rather than opening the popup — see the EnquireCard
+  // comment above for the scope rationale.
   const pricerequestHref = url
     ? `/resource-center/${url}-price-trends/pricerequest`
     : "#";
@@ -431,6 +461,11 @@ const PriceTrendCleanPage = ({ data }: Props) => {
     (mcrReportList && mcrReportList.length > 0);
 
   // Section-nav tabs — built server-side so only sections with data get a tab.
+  // 2026-09-15: reflects the new top-to-bottom order (real content first, the
+  // generic marketing tail — Methodology/Demo among it — no longer needs to be
+  // reachable from this nav since it now sits directly below the content it
+  // used to gate; Historical/Overview/Reports are the sections worth jumping
+  // to from a sticky nav that now appears much earlier on the page).
   const navTabs: PtNavTab[] = [
     historicalPriceTrend.length > 0
       ? { label: "Historical Price Trends", targetId: "pt-historical" }
@@ -438,8 +473,6 @@ const PriceTrendCleanPage = ({ data }: Props) => {
     otherDescription
       ? { label: "Product Overview", targetId: "pt-overview" }
       : null,
-    { label: "Methodology", targetId: "pt-methodology" },
-    { label: "Schedule a demo", targetId: "pt-demo" },
     hasReports ? { label: "Other Reports", targetId: "pt-reports" } : null,
   ].filter(Boolean) as PtNavTab[];
 
@@ -457,17 +490,25 @@ const PriceTrendCleanPage = ({ data }: Props) => {
       {/* ── Two-column body — analytics LEFT, sticky CTA rail RIGHT ──
           CSS-grid explicit placement: the CTA <aside> is first in DOM (above
           the fold on mobile) and placed into col 2 / row 1 on lg+ where it's
-          sticky. The right-side cards (Enquire + Why) are unchanged. */}
+          sticky. The right-side cards (Enquire + Why) are unchanged.
+          2026-09-15: PtLatestDevelopment now leads the left column (porting
+          production's 2026-08-12 placement) — real, dated, product-specific
+          content ahead of the CMS description. */}
       <div className="stn-pad-x py-9 md:py-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-10">
           <aside className="lg:col-start-2 lg:row-start-1">
             <div className="space-y-5 lg:sticky lg:top-2">
-              <EnquireCard productName={productName} href={pricerequestHref} />
+              <EnquireCard productName={productName} productId={productId} />
               <WhyCard />
             </div>
           </aside>
 
           <div className="min-w-0 lg:col-start-1 lg:row-start-1">
+            <PtLatestDevelopment
+              items={latestNews}
+              productId={productId}
+              productName={productName}
+            />
             {analyticsDescription ? (
               <article
                 className="pt-clean-prose"
@@ -478,19 +519,20 @@ const PriceTrendCleanPage = ({ data }: Props) => {
         </div>
       </div>
 
-      {/* Procurement Database (mockup + CTAs + dashboard image + info tabs) */}
-      <DatabaseSection productName={productName} url={url} />
-      {/* Counters — streamed in via Suspense (Fix 3, 2026-05-25). The
-          counter-values fetch lives INSIDE CountersServer; this file never
-          touches it. Fallback reserves 3×128px so the swap is CLS-neutral. */}
-      <Suspense fallback={<CountersFallback />}>
-        <CountersServer />
-      </Suspense>
-
-      {/* Sticky in-page nav — sits above the long content sections it links to */}
+      {/* Sticky in-page nav — moved up (2026-09-15) to sit directly below the
+          top content instead of after the generic DatabaseSection/Counters
+          blocks, so it (and the real content it links to) is reached sooner. */}
       <PtSectionNav tabs={navTabs} />
 
-      <HistoricalAccordion items={historicalPriceTrend} />
+      {/* ── Real, product-specific content cluster — reordered ahead of the
+          generic marketing tail (2026-09-15, user feedback: the old order put
+          ~2000-3600px of identical-on-every-product filler — DatabaseSection,
+          Counters — before this, pushing Historical further down than a
+          visitor searching for this exact commodity should have to scroll.
+          Competitive research (expertmarketresearch.com) confirmed this
+          content-before-marketing order is also the pattern that works for
+          query/ranking coverage, not just UX.) ── */}
+      <HistoricalAccordion productName={productName} items={historicalPriceTrend} />
       <ProductOverviewSection
         productName={productName}
         otherDescription={otherDescription}
@@ -501,15 +543,30 @@ const PriceTrendCleanPage = ({ data }: Props) => {
         productName={productName}
         faqs={productFaqs as unknown as API_ProductFaqs[]}
       />
-      <MethodologySection />
-      <DemoSection />
-      <StillNeedHelp />
+      {/* Visible Author byline (2026-09-15) — porting production's 2026-06-17
+          AuthorsSection; self-hides when there are no public-profile authors. */}
+      <AuthorsSection authors={authors} className="bg-gray-1 py-10" />
       <RelatedReportsSection pcr={pcrReportList} mcr={mcrReportList} />
+      <RelatedNewsSection articles={articleList} />
+
+      {/* ── Generic / identical-across-every-product marketing tail — moved
+          below the real content cluster above (2026-09-15). Same components,
+          same content, just reordered. ── */}
+      <DatabaseSection productName={productName} url={url} />
+      {/* Counters — streamed in via Suspense (Fix 3, 2026-05-25). The
+          counter-values fetch lives INSIDE CountersServer; this file never
+          touches it. Fallback reserves 3×128px so the swap is CLS-neutral. */}
+      <Suspense fallback={<CountersFallback />}>
+        <CountersServer />
+      </Suspense>
+      <MethodologySection />
+      <WhyDatabaseSection />
 
       {/* Reused subscription plans (url-driven CTA) */}
       <SubscriptionPlans url={url || undefined} />
 
-      <RelatedNewsSection articles={articleList} />
+      <DemoSection />
+      <StillNeedHelp />
       {/* Clients + Testimonials — Suspense-streamed (Fix 3, 2026-05-25). Each
           wrapper owns its own global fetch; this file never touches the
           clients / testimonials API. Fallbacks reserve the resolved sections'
@@ -520,7 +577,6 @@ const PriceTrendCleanPage = ({ data }: Props) => {
       <Suspense fallback={<TestimonialsFallback />}>
         <TestimonialsServer />
       </Suspense>
-      <WhyDatabaseSection />
 
       {/* Mobile top-fixed Enquire-strip — 2026-05-27 (replaces the
           bottom-anchored MobileCtaBar that was getting buried under the

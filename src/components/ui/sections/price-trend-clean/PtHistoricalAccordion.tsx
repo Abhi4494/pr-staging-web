@@ -25,7 +25,13 @@ import { isArrayValidAndNotEmpty, wrapTagWithContainer } from "@/utils/helpers";
 
 type HistoricalItem = { title?: string; sub_title?: string; description?: string };
 
-export default function PtHistoricalAccordion({ items }: { items: HistoricalItem[] }) {
+export default function PtHistoricalAccordion({
+  productName,
+  items,
+}: {
+  productName?: string;
+  items: HistoricalItem[];
+}) {
   // index 0 open by default → latest-year body is in the SSR payload (SEO),
   // older years stay collapsed and gated behind a click (kept out of SSR).
   const [openIndex, setOpenIndex] = React.useState(0);
@@ -63,8 +69,15 @@ export default function PtHistoricalAccordion({ items }: { items: HistoricalItem
   return (
     <section
       id="pt-historical"
-      className="w-full scroll-mt-[100px] space-y-10 bg-gray-1 py-8"
+      className="w-full scroll-mt-[100px] space-y-6 bg-gray-1 py-8"
     >
+      {/* Keyword-rich section heading (2026-09-15) — restates the product name
+          instead of a bare "Historical Price Trends" label, matching the
+          expertmarketresearch.com pattern of repeating the product name in
+          every H2 to cover more distinct query shapes. */}
+      <h2 className="stn-h2 stn-pad-x font-light text-purple-1">
+        {productName ? `${productName} ` : ""}Historical Price Trends
+      </h2>
       <div className="space-y-4 stn-pad-x">
         {items.map((data, index) => {
           const isOpen = openIndex === index;
