@@ -26,6 +26,7 @@ const NAV_OFFSET = 88;
 export default function PtSectionNav({ tabs }: { tabs: PtNavTab[] }) {
   const [active, setActive] = useState(tabs[0]?.targetId ?? "");
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const navListRef = useRef<HTMLUListElement | null>(null);
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
@@ -37,12 +38,31 @@ export default function PtSectionNav({ tabs }: { tabs: PtNavTab[] }) {
           entries.forEach((e) => {
             if (e.isIntersecting) {
               setActive(t.targetId);
-              // Keep the active tab visible in the horizontally-scrollable bar.
-              linkRefs.current[t.targetId]?.scrollIntoView({
-                inline: "center",
-                block: "nearest",
-                behavior: "smooth",
-              });
+              // Keep the active tab visible in the horizontally-scrollable
+              // bar. Deliberately NOT using link.scrollIntoView({inline:
+              // "center"}) here (bug found 2026-09-15 during review): when
+              // the bar's own scrollWidth <= clientWidth (all tabs already
+              // fit — the common case on wider viewports), scrollIntoView
+              // finds nothing to scroll WITHIN the bar and per spec walks up
+              // to the next scrollable ancestor to satisfy "center" —
+              // landing on the document itself and panning the whole page
+              // horizontally, which then stays shifted. Scrolling the bar's
+              // own container directly (scrollBy on navListRef) can never
+              // escape that one element, and no-ops harmlessly when the bar
+              // has no overflow to begin with.
+              const container = navListRef.current;
+              const link = linkRefs.current[t.targetId];
+              if (container && link) {
+                const containerRect = container.getBoundingClientRect();
+                const linkRect = link.getBoundingClientRect();
+                const delta =
+                  linkRect.left +
+                  linkRect.width / 2 -
+                  (containerRect.left + containerRect.width / 2);
+                if (delta !== 0) {
+                  container.scrollBy({ left: delta, behavior: "smooth" });
+                }
+              }
             }
           });
         },
@@ -95,7 +115,10 @@ export default function PtSectionNav({ tabs }: { tabs: PtNavTab[] }) {
         aria-label="On this page"
         className="sticky top-0 z-20 max-w-full bg-white shadow-[0px_9px_16.7px_0px_#DDD] stn-pad-x"
       >
-      <ul className="flex flex-nowrap items-center justify-between gap-4 overflow-x-auto pt-clean-noscrollbar">
+      <ul
+        ref={navListRef}
+        className="flex flex-nowrap items-center justify-between gap-4 overflow-x-auto pt-clean-noscrollbar"
+      >
         {tabs.map((t) => {
           const isActive = active === t.targetId;
           const isSchedule = t.label.toLowerCase().includes("schedule");
