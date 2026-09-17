@@ -1,9 +1,15 @@
-// Demo RD page: an EMR-informed (expertmarketresearch.com) rebuild of the
+// Demo RD page (v1): an EMR-informed (expertmarketresearch.com) rebuild of the
 // resource-center price-trend product page — many named, anchored sections +
 // a sticky TOC instead of one long scroll, real content front-loaded ahead of
 // the generic marketing tail. Sibling to /resource-center/[slug]-price-trends
 // (same backend payload), kept NOINDEX+NOFOLLOW since it duplicates that
 // page's content and isn't meant to compete with it in search.
+// Moved 2026-09-17 from /price-trends/[slug] to /resource-center/v1/[slug] so
+// future redesign attempts can live side-by-side as v2/[slug], v3/[slug], etc.
+// for easy comparison, instead of overwriting this one in place. Its
+// components live under sections/price-trend-demo/price-trend-v1/ — every
+// other version's components go in a sibling price-trend-vN/ folder under
+// that same price-trend-demo/ parent.
 import { cache } from "react";
 import { notFound } from "next/navigation";
 import {
@@ -24,7 +30,7 @@ import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
 import type { API_ProductFaqs } from "@/interfaces";
 import PriceTrendDemoPage, {
   type PriceTrendDemoData,
-} from "@/components/ui/sections/price-trend-demo/PriceTrendDemoPage";
+} from "@/components/ui/sections/price-trend-demo/price-trend-v1/PriceTrendDemoPage";
 
 export const revalidate = 300;
 
@@ -87,7 +93,7 @@ const PriceTrendsDemoRoute = async ({ params }: { params: Promise<{ slug: string
     detail = await getDetail(productSlug);
   } catch {
     try {
-      revalidatePath(`/price-trends/${slug}`);
+      revalidatePath(`/resource-center/v1/${slug}`);
     } catch {
       // best-effort
     }
@@ -133,10 +139,10 @@ const PriceTrendsDemoRoute = async ({ params }: { params: Promise<{ slug: string
     authors,
   };
 
-  const pageUrl = `${BASE_URL}/price-trends/${publicSlug}`;
+  const pageUrl = `${BASE_URL}/resource-center/v1/${publicSlug}`;
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Price Trends", url: "price-trends" },
-    { name: seoData.BreadCrumb || productName, url: publicSlug },
+    { name: "Resource Center", url: "resource-center" },
+    { name: seoData.BreadCrumb || productName, url: `v1/${publicSlug}` },
   ]);
   const authorPersonSchemas = generateAuthorsPersonSchemas(authors, BASE_URL);
   const authorRefs = authorPersonSchemas.map((p) => ({ id: p["@id"] }));
