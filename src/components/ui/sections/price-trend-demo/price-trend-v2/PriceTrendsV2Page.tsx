@@ -1,4 +1,3 @@
-import TopChrome from "./TopChrome";
 import Hero from "./Hero";
 import LatestNews from "./LatestNews";
 import PriceChart from "./PriceChart";
@@ -19,7 +18,7 @@ import Footer from "./Footer";
 export default function PriceTrendsV2Page() {
   return (
     <div className="ptv2-sans min-h-screen bg-white">
-      <TopChrome />
+      {/* see note 1 */}
       <Hero />
       <LatestNews />
 
@@ -58,3 +57,11 @@ export default function PriceTrendsV2Page() {
     </div>
   );
 }
+
+/* NOTES
+[1] TopChrome (dark utility strip + sticky header) removed 2026-09-17 when
+    this page moved from the standalone /price-trends-v2 route to
+    /resource-center/v2 (see that route's page.tsx note 1) — the real site
+    header now renders above it via PublicChrome, so TopChrome would have
+    doubled up. TopChrome.tsx is kept on disk, unused, as the rollback path.
+*/
