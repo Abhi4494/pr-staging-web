@@ -156,7 +156,6 @@ const SubscriptionPlans = ({
                   alt={icon.alt}
                   width={152}
                   height={77}
-                  layout="responsive"
                   // `priority` removed 2026-05-04. These payment icons are
                   // (a) below the fold and (b) inside a `hidden!` container —
                   // they're not even displayed. Each priority Image emitted
