@@ -72,12 +72,25 @@ function isRevalidateType(t: unknown): t is RevalidateType {
 
 // Basic path hygiene. We do NOT try to validate the path against the real
 // route table (Next.js has no public API for that, and a "wrong" path is
-// harmless — it just revalidates nothing). We only enforce that it's a
-// non-empty string beginning with "/" so an obvious mistake (empty box,
-// a full URL with protocol) fails fast with a clear message instead of
-// silently no-op'ing.
+// harmless — it just revalidates nothing). We enforce that it's a non-empty
+// string beginning with "/" so an obvious mistake (empty box, a full URL
+// with protocol) fails fast with a clear message instead of silently
+// no-op'ing.
+//
+// Also reject characters that can never appear in a real Next.js path
+// (quotes/braces) — real incident 2026-09-18: an external caller's `path`
+// value was an entire stringified row (`"/resource-center/x', 'url_status':
+// 'VALID', ...`) instead of just the URL, because whatever generated it
+// concatenated a dict/object instead of extracting the url field. Without
+// this check that garbage sailed through into revalidatePath(), which then
+// failed deep inside Next's incremental cache with a cryptic ENOENT — the
+// intended page was silently never revalidated. Now the bad caller gets an
+// immediate, clear 400 instead.
 function isValidPath(p: unknown): p is string {
-  return typeof p === "string" && p.length > 0 && p.startsWith("/");
+  if (typeof p !== "string" || p.length === 0 || !p.startsWith("/")) {
+    return false;
+  }
+  return !/['"{}]/.test(p);
 }
 
 // =========================================================================
@@ -119,7 +132,8 @@ export async function POST(request: NextRequest) {
       {
         revalidated: false,
         error:
-          "Missing or invalid `path`. Provide an absolute path starting with '/' (e.g. \"/blogs\" or \"/blog/my-post\").",
+          "Missing or invalid `path`. Provide an absolute path starting with '/' and containing no quote/brace characters (e.g. \"/blogs\" or \"/blog/my-post\") — got: " +
+          JSON.stringify(body.path),
       },
       { status: 400 },
     );
