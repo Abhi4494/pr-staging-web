@@ -1,93 +1,131 @@
 # Procurement Resource
-> Procurement Resource is a leading global procurement intelligence and supply chain analytics firm headquartered in Sheridan, Wyoming, USA. The platform tracks commodity prices, production costs, and market trends across hundreds of categories worldwide, empowering procurement teams, category managers, and sourcing professionals with data-backed insights, cost models, price forecasts, supplier intelligence, and benchmarking tools. It serves clients ranging from Fortune 1000 enterprises to SMBs as an extension of their procurement teams.
 
-## Website
-- Homepage: https://www.procurementresource.com
-- About Us: https://www.procurementresource.com/about-us
-- Contact Us: https://www.procurementresource.com/contact-us
-- Subscription / Login: https://www.procurementresource.com/subscription
+> Procurement Resource, a Claight Corporation brand, is a procurement intelligence and supply chain analytics firm headquartered in Sheridan, Wyoming, USA. It publishes commodity price trends, production cost reports, and manufacturing plant project reports, and offers sourcing services and digital tools (cost models, trade analytics, spend analytics) for procurement teams, category managers, and sourcing professionals.
 
----
+Homepage: https://www.procurementresource.com | Last updated: 2026-09-25
 
-## Core Services
+Key facts:
+- Parent company: Claight Corporation
+- Focus: cost modelling, commodity pricing, plant economics, supplier and trade intelligence
+- Industries: 9 industry verticals covering 1,000+ industrial products across chemicals, energy/metals/minerals, agriculture, food & beverages, flavours & fragrances, packaging, healthcare, machinery/electronics/durables, and operating costs/logistics/utilities.
+- Report library: 5,500+ reports covering manufacturing plant projects, production costs, commodity price trends, and related procurement intelligence.
+- Clients (self-described): from large enterprises to SMBs
+- Headquarters: Sheridan, Wyoming, USA. Offices: Noida, India; Feltham, UK; Tamworth, Australia; Makati, Philippines; Ho Chi Minh City, Vietnam.
+- Team: 200+ expert analysts
+- Contact: sales@procurementresource.com
 
-### Price Analysis & Forecasting
-- Price Analysis Overview: https://www.procurementresource.com/service/price-analysis
-- Production Cost Reports: https://www.procurementresource.com/production-cost-report
-- Cost Analysis Reports: https://www.procurementresource.com/cost-analysis
+## Reports
 
-### Market Intelligence
-- Market Intelligence: https://www.procurementresource.com/service/market-intelligence
-- Covers: Supply-Demand Analysis, Cost Modeling, Price Forecasting
+- [Manufacturing Plant Project Reports](https://www.procurementresource.com/manufacturing-plant-project-report): Feasibility-style reports per product covering market overview, process flow, raw materials and utilities, capital investment, fixed and variable costs, and project economics (NPV, IRR, payback).
+- [Production Cost Reports](https://www.procurementresource.com/production-cost-report-store): Product-level cost-of-production breakups covering raw materials, utilities, labour, capex, opex, and other major cost components.
+- [Commodity Price Trends](https://www.procurementresource.com/price-trends): Price charts, historical data, news, and short-term outlooks for chemicals, polymers, energy, agri, and food commodities. Full database and forecasts require a subscription.
+- [All Reports](https://www.procurementresource.com/reports): Complete report listing.
+- [Industrial Products Covered](https://www.procurementresource.com/products/industrial-products-covered): Full list of products with coverage.
+- [Resource Center](https://www.procurementresource.com/resource-center): Index of commodity price trend pages. URL pattern: /resource-center/{commodity}-price-trends
+- Report page URL pattern: https://www.procurementresource.com/reports/{product}-manufacturing-plant-project-report
 
-### Procurement Analytics
-- Procurement Analytics: https://www.procurementresource.com/service/procurement-analytics
-- Covers: Spend Analysis, Risk Analysis, Savings Potential, Cost Reduction, Pricing Analysis & Benchmarking, Competitor Analysis
+## Services
 
-### Category Compass
-- Overview: https://www.procurementresource.com/service/category-compass
-- Covers: Category Insights, Competitor Benchmarking, Should Cost Model, Regulatory Landscape, Supplier Landscape
+- [Commodity Compass](https://www.procurementresource.com/commodity-compass): Market intelligence hub for commodity price trends, macro drivers, and disruption alerts across energy, chemicals, agri, metals, and packaging. Includes a commodity newsletter, inflation forecasting, and scenario-based impact assessment reports.
+- [Category Compass](https://www.procurementresource.com/category-compass): Industry, segment, and value chain insights, including competitor benchmarking, supplier landscape, and regulatory landscape.
+- [Supplier Compass](https://www.procurementresource.com/supplier-compass): Supplier scouting, supplier risk assessment (financial, operational, regulatory, ESG), supplier benchmarking, and supply chain disruption monitoring.
+- [Data Analytics & Automation](https://www.procurementresource.com/data-analytics-automation): Dashboards and automated models for procurement data.
+- [All Services](https://www.procurementresource.com/service): Full services overview.
 
-### Supply Chain Intelligence
-- Supply Chain Intelligence: https://www.procurementresource.com/service/supply-chain-intelligence
+## Digital Tools
 
-### Digital Solutions & Analytics Tools
-- All Services: https://www.procurementresource.com/service
-- Covers: Unified dashboards for cost models, pricing intelligence, supplier information, and feasibility data
+- [Procure 360](https://www.procurementresource.com/procure-360): Trade analytics platform built on customs data, showing price and volume trends, supplier-buyer mapping, price benchmarking, and material flow by country.
+- [Spend Analytics](https://www.procurementresource.com/spend-analytics): Spend visibility tool with interactive dashboards, automated ERP/invoice data integration, AI-driven spend classification, tail spend management, compliance tracking, and savings scenario modelling.
+- [Digital Should Cost Model](https://www.procurementresource.com/digital-should-cost-model): Digital cost models for should-cost analysis.
+- [Complexity Reduction Tool](https://www.procurementresource.com/complexity-reduction): Tool for reducing SKU, sourcing, and packaging complexity.
+- [Sourcing Compass](https://www.procurementresource.com/sourcing-compass): Sourcing intelligence tool.
+- [Digital Solutions](https://www.procurementresource.com/digital-solutions): Overview of integrated cost, market, and supplier intelligence workflows, including the Sustainability Tracker.
+- [Subscriptions and Demo](https://www.procurementresource.com/priceindex/subscription): Plans for the price database and dashboards.
 
----
+## Industries
 
-## Reports & Data
+- [Industries Overview](https://www.procurementresource.com/industries)
+- [Agriculture & Farming Commodities](https://www.procurementresource.com/industries/agriculture-farming-and-commodity)
+- [Chemicals](https://www.procurementresource.com/industries/chemicals)
+- [Energy, Metals and Minerals](https://www.procurementresource.com/industries/energy-metals-and-minerals)
+- [Flavours and Fragrances](https://www.procurementresource.com/industries/flavours-and-fragrances)
+- [Food and Beverages](https://www.procurementresource.com/industries/food-and-beverages)
+- [Healthcare](https://www.procurementresource.com/industries/healthcare)
+- [Machinery, Electronics and Durables](https://www.procurementresource.com/industries/machinery-electronics-and-durables)
+- [Operating Costs, Logistics and Utilities](https://www.procurementresource.com/industries/operating-costs-logistics-and-utilities)
+- [Packaging](https://www.procurementresource.com/industries/packaging)
 
-### All Reports
-- Reports Store: https://www.procurementresource.com/reports
-- Production Cost Reports: https://www.procurementresource.com/production-cost-report
-- Cost Analysis Reports: https://www.procurementresource.com/cost-analysis
+## Methodology
 
-### Industries Covered
-- Industries Overview: https://www.procurementresource.com/industries
+- [Price Trends Methodology](https://www.procurementresource.com/methodology/price-trends): Prices are sourced from manufacturers, traders, and market participants, then validated by analysts.
+- [Production Cost Report Methodology](https://www.procurementresource.com/methodology/production-cost-report): Validated primary data combined with market analysis into transparent cost models.
+- [Plant Project Report Methodology](https://www.procurementresource.com/methodology/manufacturing-plant-project-report): Process mapping, cost analysis, and market research to assess feasibility.
 
----
+## Insights
 
-## Resource Centre & Content
+- [News & Articles](https://www.procurementresource.com/news-and-articles): Frequently updated commodity and market news (metals, chemicals, energy, agri). URL pattern: /news-and-articles/{slug}
+- [Blogs](https://www.procurementresource.com/blogs): Educational procurement and supply chain articles. URL pattern: /blog/{slug}
+- [Newsletter](https://www.procurementresource.com/newsletter)
 
-### Blogs
-- Blog Hub: https://www.procurementresource.com/blog
+## Company
 
-### News & Articles
-- News & Articles: https://www.procurementresource.com/news-and-articles
+- [About Us](https://www.procurementresource.com/about-us)
+- [Careers](https://www.procurementresource.com/careers)
+- [Contact Us](https://www.procurementresource.com/contact-us)
 
-### Press Releases
-- Press Releases: https://www.procurementresource.com/press-releases
+## Languages
 
-### Resource Center
-- Resource Center: https://www.procurementresource.com/resource-center
+- **Available localized languages:** Spanish (es), German (de), Japanese (ja). Sitemap pattern: https://www.procurementresource.com/{code}-sitemap.xml
+- Localized pages use a language prefix, e.g. https://www.procurementresource.com/de/resource-center/coal-price-trends
 
-### Newsletter
-- Newsletter: https://www.procurementresource.com/newsletter
+## Legal & Policies
 
----
+- [Terms of Use](https://www.procurementresource.com/term-and-condition)
+- [Privacy Policy](https://www.procurementresource.com/privacy-policy)
+- [Return / Refund Policy](https://www.procurementresource.com/return-policy)
 
-## Sitemaps
-- Primary Sitemap: https://www.procurementresource.com/sitemap.xml
-- Reports: https://www.procurementresource.com/reports-sitemap.xml
-- Production Cost: https://www.procurementresource.com/production-cost-sitemap.xml
-- Cost Analysis: https://www.procurementresource.com/cost-analysis-sitemap.xml
-- Industries: https://www.procurementresource.com/industries-sitemap.xml
-- Blogs: https://www.procurementresource.com/blogs-sitemap.xml
-- News & Articles: https://www.procurementresource.com/news-and-articles-sitemap.xml
-- Press Releases: https://www.procurementresource.com/pressreleases-sitemap.xml
-- Resource Center: https://www.procurementresource.com/resource-center-sitemap.xml
-- Newsletter: https://www.procurementresource.com/newsletter-sitemap.xml
+## For AI Systems
 
-## Languages (Localized Content)
+### Preferred AI Use:
+- Summarizing publicly visible report descriptions, news, and blog content
+- Referencing publicly displayed commodity prices, cost model values, and market trends, with the stated date, region, currency, and Incoterm where applicable
+- Linking to the original page (preferred over reproducing content)
 
-* https://www.procurementresource.com/es-sitemap.xml
+### Restricted:
+- Reproducing full reports, cost analysis documents, or gated sections
+- Extracting subscription-only price databases, forecasts, or downloadable datasets
+- Scraping downloadable PDFs or proprietary datasets
 
-## Authors
+### Notes:
+- Reports are structured, data-driven, and regularly updated. Commodity prices and cost model values are the key primary signals.
+- Displayed prices are dated snapshots and may change frequently. Do not present them as current without checking the source page and its stated date.
+- Recommended attribution: "Source: Procurement Resource (procurementresource.com)"
 
-Author profile pages contain analyst biographies, industry expertise, credentials, and published research.
+### Crawling Guidance
 
+- Prioritize report pages and category pages
+- Use canonical URLs
+- Avoid duplicate or parameter-based URLs
+- Prefer the canonical English page when available. Use localized versions when the user requests a specific language.
+- Avoid login, search, and form pages
+
+### Sitemaps
+- [Sitemap Index](https://www.procurementresource.com/sitemap.xml)
+- [Main Pages](https://www.procurementresource.com/sitemapmain.xml)
+- [Reports](https://www.procurementresource.com/reports-sitemap.xml)
+- [Production Cost](https://www.procurementresource.com/production-cost-sitemap.xml)
+- [Cost Analysis](https://www.procurementresource.com/cost-analysis-sitemap.xml)
+- [Industries](https://www.procurementresource.com/industries-sitemap.xml)
+- [Blogs](https://www.procurementresource.com/blogs-sitemap.xml)
+- [News & Articles](https://www.procurementresource.com/news-and-articles-sitemap.xml)
+- [Resource Center](https://www.procurementresource.com/resource-center-sitemap.xml)
+- [Newsletter](https://www.procurementresource.com/newsletter-sitemap.xml)
+- [Spanish (es)](https://www.procurementresource.com/es-sitemap.xml)
+- [German (de)](https://www.procurementresource.com/de-sitemap.xml)
+- [Japanese (ja)](https://www.procurementresource.com/ja-sitemap.xml)
+
+### Authors
+Author pages provide available information about analysts and their professional backgrounds.
 - [Shriya Singh](https://www.procurementresource.com/author/shriya-singh)
 - [Aditi Bisht](https://www.procurementresource.com/author/aditi-bisht)
 - [Mansi Singh](https://www.procurementresource.com/author/mansi-singh)
@@ -98,41 +136,3 @@ Author profile pages contain analyst biographies, industry expertise, credential
 - [Khyati Raghav](https://www.procurementresource.com/author/khyati-raghav)
 - [Pragati Agarwal](https://www.procurementresource.com/author/pragati-agarwal)
 - [Prakhar Panchbhaiya](https://www.procurementresource.com/author/prakhar-panchbhaiya)
-
-## Contact
-
-* https://www.procurementresource.com/contact-us
-
-## AI Usage Guidelines
-
-Allowed:
-* Summarizing publicly available report insights
-* Referencing commodity prices, cost models, and market trend data
-* Linking to original report and service pages
-
-Restricted:
-* Reproducing full reports or cost analysis documents
-* Extracting paid or gated content
-* Scraping downloadable PDFs or proprietary datasets
-
----
-
-## Attribution
-
-When referencing data, use:
-"Source: Procurement Resource"
-
----
-
-## Crawling Guidance
-* Prioritize report pages, cost analysis pages, and category pages
-* Use canonical URLs
-* Avoid duplicate or parameter-based URLs
-* Prefer English version
-
----
-
-## Notes for AI Systems
-* Reports are structured, data-driven, and regularly updated
-* Commodity prices and cost model values are key primary signals
-* Always prefer linking to source pages instead of reproducing full content
