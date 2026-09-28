@@ -74,3 +74,23 @@ export async function fetchHeadScript() {
     return null;
   }
 }
+
+// Backs /llms.txt (src/app/(site)/(public)/llms.txt/route.ts). Admin panel
+// upload endpoint; returns 404 when no file has been uploaded (or it was
+// removed) — that's a normal "nothing uploaded yet" state, not an error, so
+// it's handled the same way as any other non-200 below (fall through to null).
+// Response shape: { statusCode, message, data: "<raw markdown string>" }.
+export async function fetchLlmsTxt(): Promise<string | null> {
+  try {
+    const response = await prLocalClientApi.get("master/llms-txt");
+
+    if (response.status === 200 && typeof response.data?.data === "string") {
+      return response.data.data;
+    }
+    console.error("No data found or invalid response status:", response.status);
+    return null;
+  } catch (err) {
+    console.error("error fetching llms.txt data from api", err);
+    return null;
+  }
+}
