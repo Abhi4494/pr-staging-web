@@ -3,6 +3,7 @@ import RequestSample from "@/components/ui/sections/report-sample/RequestSample"
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import React from "react";
+import { normalizeLangCode, pathForCostAnalysis } from "@/lib/pcr/lang";
 
 // SEO (2026-06-02 — SEO team priority request):
 //   The "Request Sample" tab (e.g. /cost-analysis/<slug>/requestsample) is a
@@ -16,9 +17,31 @@ import React from "react";
 //   index/follow untouched. This route only ever serves tab === "requestsample"
 //   (anything else falls through to notFound() below), so this safely covers
 //   EVERY report's Request Sample tab, not just one slug.
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-};
+//
+// SEO (2026-09-29 — SEO team follow-up): canonical was ALSO missing an
+// override, so it inherited seoData.CanonicalUrl from the parent [slug]
+// layout — the base (localized) report page's URL, not this tab's own URL.
+// Mirrors the EN cost-analysis/[slug]/[tab]/page.tsx fix. `pathForCostAnalysis`
+// (same helper the parent layout uses for the nav tab href / hreflang) builds
+// the correct `/{lang}/cost-analysis/{slug}/requestsample` path, defaulting
+// to EN (no lang prefix) if `lang_code` doesn't resolve.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang_code: string; slug: string; tab: string }>;
+}): Promise<Metadata> {
+  const { lang_code, slug } = await params;
+  const langCode = normalizeLangCode(lang_code) || "EN";
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+
+  return {
+    alternates: {
+      canonical: `${baseUrl}${pathForCostAnalysis(slug, langCode, "requestsample")}`,
+    },
+    robots: { index: false, follow: false },
+  };
+}
 
 // ISR (2026-07-10 — Phase 4 localized-twin batch). Mirrors the EN
 // cost-analysis/[slug]/[tab]/page.tsx ISR config. The `[tab]` segment adds a new

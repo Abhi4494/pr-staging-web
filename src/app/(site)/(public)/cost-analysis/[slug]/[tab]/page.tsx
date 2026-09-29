@@ -16,9 +16,31 @@ import React from "react";
 //   index/follow untouched. This route only ever serves tab === "requestsample"
 //   (anything else falls through to notFound() below), so this safely covers
 //   EVERY report's Request Sample tab, not just one slug.
-export const metadata: Metadata = {
-  robots: { index: false, follow: false },
-};
+//
+// SEO (2026-09-29 — SEO team follow-up): canonical was ALSO missing an
+// override, so it inherited seoData.CanonicalUrl from the parent [slug]
+// layout — the base report page's URL, not this tab's own URL. Example
+// flagged by the SEO team: /cost-analysis/ammonium-oxide-production-via-oxidation/requestsample
+// was canonicalizing to /cost-analysis/ammonium-oxide-production-via-oxidation.
+// Fixed to self-reference by switching to generateMetadata (same per-field
+// override mechanism as robots above) and building the tab's own URL from
+// `slug`.
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; tab: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const baseUrl =
+    process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
+
+  return {
+    alternates: {
+      canonical: `${baseUrl}/cost-analysis/${slug}/requestsample`,
+    },
+    robots: { index: false, follow: false },
+  };
+}
 
 // ISR (2026-07-10 — Phase 2 request-sample batch). The cost-analysis request
 // sample tab (/cost-analysis/<slug>/requestsample) was rendering fully
