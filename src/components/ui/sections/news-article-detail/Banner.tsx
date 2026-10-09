@@ -75,9 +75,12 @@ const Banner = () => {
               row) + `text-left`, so "News and Articles" hugs the left edge on
               every screen, matching the breadcrumb below it. */}
           <div className="mx-auto flex flex-col md:flex-row justify-between items-start md:items-center">
-            <h1 className="stn-h1 text-left">
+            {/* <h1 className="stn-h1 text-left">
               News and Articles
-            </h1>
+            </h1> */}
+            <div className="stn-h1 text-left font-heading">
+              News and Articles
+            </div>
 
             {false && <div className="flex justify-center md:justify-start rounded-xl p-1 bg-black/10">
               <input

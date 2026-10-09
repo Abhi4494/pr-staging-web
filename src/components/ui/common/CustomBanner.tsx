@@ -18,6 +18,9 @@ type CustomBannerProps = {
   headClassName?: string; // The main heading class name
   paraText?: string; // The paragraph text
   paraclassName?: string; // The paragraph text
+  divText?: string; // The paragraph text
+  divClassName?: string; // The paragraph text
+  showHeadingSkeleton?: boolean; // Whether to show the heading skeleton
   rightSection?: React.ReactNode; // Optional right section content
   breadcrumbsList?: BreadCrumbProps[]; // Array of breadcrumb items // Array of breadcrumb names
   leftColProps?: ColPropsType;
@@ -40,6 +43,9 @@ function Banner({
   headClassName,
   paraText,
   paraclassName,
+  divText,
+  divClassName,
+  showHeadingSkeleton = true,
   rightSection,
   breadcrumbsList,
   breadcrumbsClassName,
@@ -47,7 +53,7 @@ function Banner({
   rightColProps,
   children,
   leftExtra,
-  rightExtra
+  rightExtra,
 }: CustomBannerProps) {
   const hasRight = Boolean(rightSection);
 
@@ -69,10 +75,15 @@ function Banner({
           {h1text ? (
             <h1 className={`stn-h1 ${headClassName ?? ""}`}>{h1text}</h1>
           ) : (
-            <HeadingSkeleton bg="bg-white/10" className="mr-4" />
+            showHeadingSkeleton && (
+              <HeadingSkeleton bg="bg-white/10" className="mr-4" />
+            )
           )}
           {paraText && (
             <p className={`leading-8 ${paraclassName ?? ""}`}>{paraText}</p>
+          )}
+          {divText && (
+            <div className={`${divClassName ?? ""}`}>{divText}</div>
           )}
           <BreadCrumbs className={`${breadcrumbsClassName ?? ""} capitalize`}>
             {breadcrumbsList &&

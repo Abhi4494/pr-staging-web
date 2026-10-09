@@ -148,7 +148,8 @@ const NewsletterPdf = async ({ params }: UrlParams) => {
       <section className="bg-gray-1 stn-pad-x md:py-[50px] py-[25px]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-6 lg:gap-12 xl:gap-24">
           <div className="col-span-7 mx-auto bg-white p-4 rounded-xl">
-            <h2 className="stn-h2 text-black-1 font-semibold mb-6">{title}</h2>
+            {/* <h2 className="stn-h2 text-black-1 font-semibold mb-6">{title}</h2> */}
+            <h1 className="stn-h2 text-black-1 font-semibold mb-6">{title}</h1>
             <div className="space-y-5">
               <p
                 className="text-black-2 space-y-5 md:text-lg text:base leading-relaxed"

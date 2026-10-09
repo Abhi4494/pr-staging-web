@@ -70,8 +70,11 @@ function BlogDetailBanner({ image, breadcrumb = "", authors }: Props) {
         sectionClassName="relative overflow-hidden bg-center bg-cover bg-no-repeat md:min-h-[412px] text-white md:absolute w-full"
         containerClassName="py-[25px] md:pb-0"
         defaultPadding={false}
-        h1text="Blogs"
-        headClassName="mb-0"
+        // h1text="Blogs"
+        divText="Blogs"
+        divClassName="stn-h1 font-heading mb-0"
+        showHeadingSkeleton={false}
+        // headClassName="mb-0"
         breadcrumbsList={breadcrumbs}
         // Renders directly under the breadcrumb trail inside CustomBanner's
         // left column (same slot the RD-page banners use). Null/empty

@@ -11,7 +11,8 @@ export const Banner = ({ breadCrumb }: Props) => {
     <section className="mb-0">
       <div className="stn-pad-x pr-gradient-1 py-[25px]">
         <div>
-          <h1 className="stn-h1 text-white">Newsletter</h1>
+          {/* <h1 className="stn-h1 text-white">Newsletter</h1> */}
+          <div className="stn-h1 text-white font-heading">Newsletter</div>
           <BreadCrumbs>
             <BreadCrumb
               name="Home"

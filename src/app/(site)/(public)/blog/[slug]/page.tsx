@@ -282,7 +282,8 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
       : null;
 
   // see note 18
-  const rawBlogDate = blogDetail?.ModifiedDate || blogDetail?.PublishedDate || "";
+  const rawBlogDate =
+    blogDetail?.ModifiedDate || blogDetail?.PublishedDate || "";
   const parsedBlogDate = new Date(rawBlogDate);
   const formattedDate = isNaN(parsedBlogDate.getTime())
     ? rawBlogDate
@@ -315,7 +316,10 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Blog", url: "blogs" },
-    { name: blogDetail.BreadCrumb || blogDetail.BlogTitle || slug, url: `${slug}` },
+    {
+      name: blogDetail.BreadCrumb || blogDetail.BlogTitle || slug,
+      url: `${slug}`,
+    },
   ]);
 
   // see note 20
@@ -342,7 +346,11 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
       <JsonLdHead
         data={{
           "@context": "https://schema.org",
-          "@graph": [breadcrumbSchema, blogArticleSchema, ...authorPersonSchemas],
+          "@graph": [
+            breadcrumbSchema,
+            blogArticleSchema,
+            ...authorPersonSchemas,
+          ],
         }}
       />
       <div className="relative">
@@ -353,45 +361,48 @@ async function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
           authors={authors}
         />
         <div className="stn-pad-x w-full relative z-11 mob-lg:mt-[25px]">
-          <h2 className="text-lg md:text-2xl max-md:mt-6 mb-4 md:text-white font-semibold capitalize">
-          {blogDetail?.BlogTitle}
-        </h2>
+          {/* <h2 className="text-lg md:text-2xl max-md:mt-6 mb-4 md:text-white font-semibold capitalize">
+            {blogDetail?.BlogTitle}
+          </h2> */}
+          <h1 className="text-lg md:text-2xl max-md:mt-6 mb-4 md:text-white font-semibold capitalize">
+            {blogDetail?.BlogTitle}
+          </h1>
           <section className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full">
             {/* see note 24 */}
             <div className="col-span-full xl:col-span-8 lg:col-span-8 w-full">
-            <div className="sticky top-0 space-y-4">
-              {/* see note 25 */}
-              <HeroBannerImage
-                src={blogDetail?.BannerImage}
-                alt={blogDetail?.BannerAltTag || ""}
-              />
-              <div className="flex  justify-between items-center">
-                <div className="flex flex-col md:flex-row gap-4 md:divide-x divide-gray-5 text-black-1">
-                  <div className="flex items-center gap-1 pr-4">
-                    <Icon name="clock1" />
-                    {formattedDate}
+              <div className="sticky top-0 space-y-4">
+                {/* see note 25 */}
+                <HeroBannerImage
+                  src={blogDetail?.BannerImage}
+                  alt={blogDetail?.BannerAltTag || ""}
+                />
+                <div className="flex  justify-between items-center">
+                  <div className="flex flex-col md:flex-row gap-4 md:divide-x divide-gray-5 text-black-1">
+                    <div className="flex items-center gap-1 pr-4">
+                      <Icon name="clock1" />
+                      {formattedDate}
+                    </div>
+                    <div className="flex items-center gap-1 pr-4">
+                      <Icon name="comment" />
+                      {/* {DUMMYBLOGDETAIL.comments.length} */}
+                      {COMMENTS.length}
+                    </div>
+                    <SharePrintActions />
                   </div>
-                  <div className="flex items-center gap-1 pr-4">
-                    <Icon name="comment" />
-                    {/* {DUMMYBLOGDETAIL.comments.length} */}
-                    {COMMENTS.length}
+                  <div className="flex flex-col md:flex-row gap-3">
+                    <SocialIcons size={24} />
                   </div>
-                  <SharePrintActions />
                 </div>
-                <div className="flex flex-col md:flex-row gap-3">
-                  <SocialIcons size={24} />
+                <div>
+                  <BLOGCONTENT content={blogDetail?.Description} />
                 </div>
+                {/* see note 26 */}
+                <AuthorsSection
+                  authors={authors}
+                  className="bg-transparent! py-0!"
+                  gridClassName="grid grid-cols-1 min-[1500px]:grid-cols-2 gap-6"
+                />
               </div>
-              <div>
-                <BLOGCONTENT content={blogDetail?.Description} />
-              </div>
-              {/* see note 26 */}
-              <AuthorsSection
-                authors={authors}
-                className="bg-transparent! py-0!"
-                gridClassName="grid grid-cols-1 min-[1500px]:grid-cols-2 gap-6"
-              />
-            </div>
             </div>
             <div className="col-span-full xl:col-span-4 lg:col-span-4">
               <div className="sticky top-0 space-y-4">

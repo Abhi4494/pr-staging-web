@@ -51,9 +51,12 @@ function NewsArticleDetailContainer(props: Props) {
           <div className="relative bg-gray-1">
             <Banner />
             <div className="stn-pad-x w-full relative z-11 max-md:mt-[25px]">
-              <h2 className="text-black-1 text-xl md:text-2xl md:text-white mb-4 font-medium xl:pr-4">
+              {/* <h2 className="text-black-1 text-xl md:text-2xl md:text-white mb-4 font-medium xl:pr-4">
                 {props.Title}
-              </h2>
+              </h2> */}
+              <h1 className="text-black-1 text-xl md:text-2xl md:text-white mb-4 font-medium xl:pr-4">
+                {props.Title}
+              </h1>
               <section className="grid grid-cols-1 md:grid-cols-12 gap-4 w-full ">
                 {/* see note 3 */}
                 <div className="col-span-full xl:col-span-8 lg:col-span-8 w-full">
