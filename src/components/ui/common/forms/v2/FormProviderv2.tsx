@@ -5,7 +5,7 @@ import useCountryData, {
 } from "@/hooks/useCountryData";
 import { OBJECT, SetState } from "@/types";
 import React, { createContext, useContext, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { Field } from "../type";
 import {
   generateCaptchaToken,
@@ -15,6 +15,7 @@ import {
   sanitizeNameInput,
   sanitizePhoneDigits,
 } from "@/utils/helpers";
+import { resolveLanguageCode } from "@/lib/lang/queryLanguage";
 
 // Default destination after a successful submit. Every multi-field form that
 // goes through FormProviderV2 (contact-us, request-sample, subscribe, etc.)
@@ -97,6 +98,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   additionalData,
 }) => {
   const router = useRouter();
+  const pathname = usePathname();
   const {
     selectedCountryCode,
     setSelectedCountryCode,
@@ -341,6 +343,20 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
       ? { ...apiBody, query_from_type: queryFromType }
       : apiBody;
 
+    // 2026-10-12 — SEO team ask (Ritesh Jha): the admin inquiries list can't
+    // tell a localized-page lead (/es/..., /ja/...) apart from an EN one.
+    // Sent as its OWN key — NOT appended to query_from_type — so the two stay
+    // independently filterable in the admin table (user spec). See
+    // resolveQueryLanguage for how the language is derived from the URL; it
+    // covers every localized route family with no per-page wiring, so this
+    // applies sitewide to every form that goes through FormProviderV2.
+    // 2026-10-13: now the language CODE under `language_code` (backend spec); was resolveQueryLanguage(pathname) -> `query_language` display name.
+    // Not endpoint-gated (user decision): only /{lang}/ URLs yield a code, EN yields "" -> key omitted.
+    const queryLanguage = resolveLanguageCode(pathname);
+    const apiBodyWithQueryLanguage = queryLanguage
+      ? { ...apiBodyWithQueryType, language_code: queryLanguage }
+      : apiBodyWithQueryType;
+
     setLoading(true);
     setError(null);
 
@@ -348,7 +364,8 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
       if (onSubmit) {
         // OLD (preserved per repo rule "never delete old code"):
         //   await onSubmit(apiBody);
-        await onSubmit(apiBodyWithQueryType);
+        //   await onSubmit(apiBodyWithQueryType);
+        await onSubmit(apiBodyWithQueryLanguage);
         // On success, redirect to the thank-you page (default behaviour). When a
         // redirect target is set we're navigating away, so the in-page success
         // toast + form clear below are skipped — the thank-you page is the

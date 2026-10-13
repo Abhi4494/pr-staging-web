@@ -1,7 +1,6 @@
 import { ApiBody, ApiParams } from "@/types";
 import prLocalClientApi from "../axios/prLocalClientApi";
 import prClientApiV2 from "../axios/prApiClientWithoutContent";
-import { resolveLanguageCode } from "../lang/queryLanguage";
 
 const APIFORMENDPOINTS = {
   pcrproduct: "form/request-sample/pcr/product",
@@ -21,19 +20,6 @@ const APIFORMENDPOINTS = {
   emailupdate: "form/request-sample/email-update",
 };
 
-// 2026-10-13 — backend spec (Abhishek): ONLY these four request-sample
-// endpoints accept `language_code` (the lang code of the /{lang}/ page the lead
-// came from). Gated here, on the resolved endpoint, so no other form's payload
-// (contact-us, newsletter, careers, email-update, ...) changes. Replaces the
-// 2026-10-12 `query_language` display-name key that FormProviderV2/PopupFormV2
-// used to inject for every form (see resolveLanguageCode).
-const LANGUAGE_CODE_ENDPOINTS = new Set<string>([
-  APIFORMENDPOINTS.requestmrr,
-  APIFORMENDPOINTS.pcrreport,
-  APIFORMENDPOINTS.pcrproduct,
-  APIFORMENDPOINTS.requestpt,
-]);
-
 export async function fetchQuickFormAPI(
   apiEndpoint: string,
   body?: ApiBody,
@@ -41,15 +27,6 @@ export async function fetchQuickFormAPI(
   signal?: AbortSignal
 ) {
   if (apiEndpoint.trim() === "") throw new Error("API endpoint is required");
-
-  const resolvedEndpoint =
-    APIFORMENDPOINTS[apiEndpoint as keyof typeof APIFORMENDPOINTS] || apiEndpoint;
-  // Client-only (browser submit); "" on the EN tree -> key omitted, payload unchanged.
-  const languageCode =
-    LANGUAGE_CODE_ENDPOINTS.has(resolvedEndpoint) && typeof window !== "undefined"
-      ? resolveLanguageCode(window.location.pathname)
-      : "";
-  if (languageCode) body = { ...(body ?? {}), language_code: languageCode } as ApiBody;
 
   try {
     const response = await prLocalClientApi.post(
