@@ -5,7 +5,7 @@ import useCountryData, {
 } from "@/hooks/useCountryData";
 import { OBJECT, SetState } from "@/types";
 import React, { createContext, useContext, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Field } from "../type";
 import {
   generateCaptchaToken,
@@ -15,7 +15,7 @@ import {
   sanitizeNameInput,
   sanitizePhoneDigits,
 } from "@/utils/helpers";
-import { resolveLanguageCode } from "@/lib/lang/queryLanguage";
+import { useLangCode } from "@/providers/LangCodeProvider";
 
 // Default destination after a successful submit. Every multi-field form that
 // goes through FormProviderV2 (contact-us, request-sample, subscribe, etc.)
@@ -98,7 +98,8 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
   additionalData,
 }) => {
   const router = useRouter();
-  const pathname = usePathname();
+  // 2026-10-13: lang code from the localized route tree's context ("" on EN) — replaces the pathname parsing (resolveLanguageCode).
+  const queryLanguage = useLangCode();
   const {
     selectedCountryCode,
     setSelectedCountryCode,
@@ -351,8 +352,7 @@ export const FormProviderV2: React.FC<FormProviderProps> = ({
     // covers every localized route family with no per-page wiring, so this
     // applies sitewide to every form that goes through FormProviderV2.
     // 2026-10-13: now the language CODE under `language_code` (backend spec); was resolveQueryLanguage(pathname) -> `query_language` display name.
-    // Not endpoint-gated (user decision): only /{lang}/ URLs yield a code, EN yields "" -> key omitted.
-    const queryLanguage = resolveLanguageCode(pathname);
+    // Gated by context, not endpoint: only the localized route tree provides a code; EN gets "" -> key omitted.
     const apiBodyWithQueryLanguage = queryLanguage
       ? { ...apiBodyWithQueryType, language_code: queryLanguage }
       : apiBodyWithQueryType;

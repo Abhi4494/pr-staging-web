@@ -60,8 +60,7 @@ import useCountryData, {
 } from "@/hooks/useCountryData";
 import { InputFields } from "@/data/Inputs";
 import useOutsideClick from "@/hooks/useOutsideClick";
-import { usePathname } from "next/navigation";
-import { resolveLanguageCode } from "@/lib/lang/queryLanguage";
+import { useLangCode } from "@/providers/LangCodeProvider";
 import ImageComp from "../../defaults/ImageComp";
 import LoaderV6 from "../../loader/LoaderV6";
 import Btn from "../../Btn";
@@ -394,10 +393,8 @@ function PopupFormV2({
   // the admin inquiries list. Same mechanism as FormProviderV2 (see
   // resolveQueryLanguage) — this popup posts its own apiBody independently of
   // FormProviderV2, so it needs the same wiring rather than inheriting it.
-  const pathname = usePathname();
   // 2026-10-13: now the language CODE under `language_code` (backend spec); was resolveQueryLanguage(pathname) -> `query_language` display name.
-  // Not endpoint-gated (user decision): only /{lang}/ URLs yield a code, EN yields "" -> key omitted.
-  const queryLanguage = resolveLanguageCode(pathname);
+  const queryLanguage = useLangCode(); // localized tree context ("" on EN); was pathname parsing
 
   // Field set mirrors the EMR modal exactly: Name, Business Email, Phone,
   // Company, Any Additional Requirements, Captcha. `Country` is hidden and
