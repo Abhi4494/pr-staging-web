@@ -1,3 +1,5 @@
+"use client";
+
 // 2026-08-25 — the CTA no longer navigates when a page wires the in-banner
 // popup: <BannerSampleTrigger/> renders the SAME `<Link href>` but intercepts a
 // plain left click and opens the request-sample popup instead. With no
@@ -6,6 +8,7 @@
 // OLD (preserved per repo rule "never delete old code"):
 //   import Link from "next/link";
 import { BannerSampleTrigger } from "./BannerSamplePopup";
+import { useLangCode } from "@/providers/LangCodeProvider";
 import { ArrowRight } from "lucide-react";
 
 // In-banner CTA designed to live INSIDE an RD-page banner, beneath the
@@ -82,10 +85,16 @@ function BannerCta({
   caption = "Trusted by 200+ Clients",
   className = "w-full",
   pulse = true,
-  dense = false,
+  dense: denseProp = false,
   showArrow = true,
   denseLabelSizeClass = "text-xs",
 }: Props) {
+  // 2026-10-13 — the one-line (`dense`) contract is tuned for the short English
+  // copy; localized labels ("Explore los costos de instalación de la planta")
+  // are longer and overflowed the pill. On the localized tree (LangCodeProvider
+  // gives a non-empty code) the label wraps normally instead. EN is untouched.
+  const isLocalized = useLangCode() !== "";
+  const dense = denseProp && !isLocalized;
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
       {/* OLD (preserved per repo rule "never delete old code") — plain
