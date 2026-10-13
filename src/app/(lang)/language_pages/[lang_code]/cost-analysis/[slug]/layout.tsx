@@ -423,6 +423,7 @@ export default async function Layout({
             slug={slug}
             requestSampleHref={pathForCostAnalysis(slug, langCode, "requestsample")}
             staticWords={staticWords}
+            allowCtaWrap
           />
         </BannerSamplePopupProvider>
         <ReportOverview

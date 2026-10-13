@@ -15,6 +15,9 @@ type Props = {
   slug?: string; // see note 3
   requestSampleHref?: string;
   staticWords?: Readonly<Partial<Record<PCRStaticKey, string>>>;
+  // 2026-10-13 — localized trees pass true: translated CTA copy is longer than
+  // the English one-liner, so the label may wrap instead of overflowing.
+  allowCtaWrap?: boolean;
 };
 
 function Banner({
@@ -24,6 +27,7 @@ function Banner({
   slug,
   requestSampleHref,
   staticWords,
+  allowCtaWrap = false,
 }: Props) {
   const plan = pricingDetails?.[0];
   if (false) console.log(plan); // see note 4
@@ -85,7 +89,7 @@ function Banner({
                       requestSampleHref ||
                       (slug ? `/cost-analysis/${slug}/requestsample` : "#")
                     }
-                    className="inline-flex items-center justify-center gap-2 bg-white text-red-500 border border-[#ff0000] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full whitespace-nowrap transition-colors"
+                    className={`inline-flex items-center justify-center gap-2 bg-white text-red-500 border border-[#ff0000] font-bold text-sm leading-normal text-center px-5 py-3 rounded-full ${allowCtaWrap ? "" : "whitespace-nowrap"} transition-colors`}
                   >
                     <PdfDownloadIcon className="w-4 h-4 shrink-0" />
                     {requestSampleText}
