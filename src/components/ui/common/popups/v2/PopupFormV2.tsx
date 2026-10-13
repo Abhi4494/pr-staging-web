@@ -60,6 +60,7 @@ import useCountryData, {
 } from "@/hooks/useCountryData";
 import { InputFields } from "@/data/Inputs";
 import useOutsideClick from "@/hooks/useOutsideClick";
+import { useLangCode } from "@/providers/LangCodeProvider";
 import ImageComp from "../../defaults/ImageComp";
 import LoaderV6 from "../../loader/LoaderV6";
 import Btn from "../../Btn";
@@ -388,6 +389,13 @@ function PopupFormV2({
     [config.queryType, config.queryTypePrefix, resourceCategory],
   );
 
+  // 2026-10-12 — SEO team ask (Ritesh Jha): identify localized-page leads in
+  // the admin inquiries list. Same mechanism as FormProviderV2 (see
+  // resolveQueryLanguage) — this popup posts its own apiBody independently of
+  // FormProviderV2, so it needs the same wiring rather than inheriting it.
+  // 2026-10-13: now the language CODE under `language_code` (backend spec); was resolveQueryLanguage(pathname) -> `query_language` display name.
+  const queryLanguage = useLangCode(); // localized tree context ("" on EN); was pathname parsing
+
   // Field set mirrors the EMR modal exactly: Name, Business Email, Phone,
   // Company, Any Additional Requirements, Captcha. `Country` is hidden and
   // auto-derived from the dial-code picker (same contract as ../PopupForm.tsx).
@@ -625,12 +633,16 @@ function PopupFormV2({
       //         ? { ...body, ReportId }
       //         : { ...body };
       const bodyWithQueryType = { ...body, query_from_type: resolvedQueryType };
+      // Separate key, not appended to query_from_type — user spec 2026-10-12.
+      const bodyWithQueryLanguage = queryLanguage
+        ? { ...bodyWithQueryType, language_code: queryLanguage }
+        : bodyWithQueryType;
       const apiBody =
         ProductId !== ""
-          ? { ...bodyWithQueryType, ProductId }
+          ? { ...bodyWithQueryLanguage, ProductId }
           : ReportId !== ""
-            ? { ...bodyWithQueryType, ReportId }
-            : { ...bodyWithQueryType };
+            ? { ...bodyWithQueryLanguage, ReportId }
+            : { ...bodyWithQueryLanguage };
 
       try {
         if (apiEndPoint === "") throw new Error("No End Point");
@@ -697,6 +709,8 @@ function PopupFormV2({
       apiEndPoint,
       // 2026-08-26 — added with the `query_from_type` payload key.
       resolvedQueryType,
+      // 2026-10-12 — added with the `query_language` payload key.
+      queryLanguage,
       validate,
       initialFormData,
       selectedCountryData?.dialCodePlus,

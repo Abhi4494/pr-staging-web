@@ -70,6 +70,7 @@ import { fontVariables } from "../../../fonts";
 
 import SiteShell from "@/components/layout/SiteShell";
 import PublicChrome from "@/components/layout/PublicChrome";
+import { LangCodeProvider } from "@/providers/LangCodeProvider";
 
 // normalizeLangCode returns null for anything that is not a known language
 // code. The next.config.ts rewrite regex already guarantees `lang_code` is one
@@ -117,9 +118,12 @@ export default async function LocalizedRootLayout({
 
   return (
     <html lang={htmlLang} dir={htmlDir} className={fontVariables}>
-      <SiteShell>
-        <PublicChrome>{children}</PublicChrome>
-      </SiteShell>
+      {/* 2026-10-13: forms/popups read this to send `language_code` (localized RD pages only). */}
+      <LangCodeProvider code={lang_code.toLowerCase()}>
+        <SiteShell>
+          <PublicChrome>{children}</PublicChrome>
+        </SiteShell>
+      </LangCodeProvider>
     </html>
   );
 }
