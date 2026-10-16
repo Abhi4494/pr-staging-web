@@ -270,7 +270,9 @@ export function requestSampleConfigV2(
     {
       // Kept for the fallback path only — `formId` below overrides it.
       formIdPrefix: "download-free-sample",
-      formId: crm.formId,
+      // 2026-10-16 — "-popup" marks the id as the banner popup's copy of the
+      // page form. OLD: formId: crm.formId,
+      formId: `${crm.formId}-popup`,
       headerIcon: PdfDownloadBadge,
       // headerGradient: V2_HEADER_GRADIENT,
       // submitGradient: V2_SUBMIT_GRADIENT,
