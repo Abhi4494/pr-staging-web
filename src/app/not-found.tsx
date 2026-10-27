@@ -29,7 +29,10 @@
 // here — they hit (site)/not-found.tsx and keep the full site chrome.
 //
 // Metadata is re-exported from (site)/not-found so SEO stays in one place.
-import "./globals.css";
+// 2026-10-27: was `import "./globals.css";` — de-duplicated away by the
+// bundler, so /a/b shipped with no CSS. See not-found.css.
+// import "./globals.css";
+import "./not-found.css";
 import { fontVariables } from "./fonts";
 import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
 

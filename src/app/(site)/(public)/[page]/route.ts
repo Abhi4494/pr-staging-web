@@ -99,9 +99,36 @@ export async function GET(req: Request) {
      * the diagnostic tell for this handler. The redirect middleware issues
      * 301, so any 307 to /error-404 in the wild came from HERE, not there.
      */
-    return NextResponse.redirect(new URL("/error-404", req.url), {
-      headers: MISS_NO_CACHE_HEADERS,
+    // 2026-10-27 (SEO request): a mistyped single-segment URL now keeps its
+    // address and answers a real HTTP 404 with the branded /error-404 page
+    // body, instead of 307 -> /error-404 (a soft 404 to crawlers). Same
+    // MISS_NO_CACHE_HEADERS. If the internal fetch fails we still return a
+    // bare 404 — never a redirect. OLD redirect kept below.
+    try {
+      const page = await fetch(new URL("/error-404", req.url), {
+        cache: "no-store",
+        redirect: "manual",
+      });
+      if (page.status === 200) {
+        return new NextResponse(await page.text(), {
+          status: 404,
+          headers: {
+            ...MISS_NO_CACHE_HEADERS,
+            "Content-Type": "text/html; charset=utf-8",
+          },
+        });
+      }
+    } catch (err) {
+      console.error("404 page fetch failed:", err);
+    }
+    return new NextResponse("Page Not Found", {
+      status: 404,
+      headers: { ...MISS_NO_CACHE_HEADERS, "Content-Type": "text/plain" },
     });
+    // OLD:
+    // return NextResponse.redirect(new URL("/error-404", req.url), {
+    //   headers: MISS_NO_CACHE_HEADERS,
+    // });
   }
 
   try {
