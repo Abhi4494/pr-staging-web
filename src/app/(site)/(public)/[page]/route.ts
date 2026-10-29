@@ -1,5 +1,6 @@
 // import { fetchRedirectUrl } from "@/lib/common/api";
 import { NextResponse } from "next/server";
+import { SEO } from "@/data/seoConstants";
 
 // =========================================================================
 // Cache-Control headers (2026-06-17) — "always fresh" posture for sitemaps.
@@ -104,22 +105,31 @@ export async function GET(req: Request) {
     // body, instead of 307 -> /error-404 (a soft 404 to crawlers). Same
     // MISS_NO_CACHE_HEADERS. If the internal fetch fails we still return a
     // bare 404 — never a redirect. OLD redirect kept below.
-    try {
-      const page = await fetch(new URL("/error-404", req.url), {
-        cache: "no-store",
-        redirect: "manual",
-      });
-      if (page.status === 200) {
-        return new NextResponse(await page.text(), {
-          status: 404,
-          headers: {
-            ...MISS_NO_CACHE_HEADERS,
-            "Content-Type": "text/html; charset=utf-8",
-          },
+    // 2026-10-29 FIX: on prod (IIS ARR -> Node) `req.url`'s origin is the
+    // INTERNAL address, so the self-fetch failed and every miss fell through
+    // to the bare "Page Not Found" text below. Try the request origin first
+    // (works locally + Vercel), then the public site URL (works behind ARR).
+    const origins = [temp.origin, SEO.BASE_URL];
+    for (const origin of origins) {
+      try {
+        const page = await fetch(new URL("/error-404", origin), {
+          cache: "no-store",
+          redirect: "manual",
+          signal: AbortSignal.timeout(5000),
         });
+        if (page.status === 200) {
+          return new NextResponse(await page.text(), {
+            status: 404,
+            headers: {
+              ...MISS_NO_CACHE_HEADERS,
+              "Content-Type": "text/html; charset=utf-8",
+            },
+          });
+        }
+        console.error("404 page fetch bad status:", origin, page.status);
+      } catch (err) {
+        console.error("404 page fetch failed:", origin, err);
       }
-    } catch (err) {
-      console.error("404 page fetch failed:", err);
     }
     return new NextResponse("Page Not Found", {
       status: 404,
