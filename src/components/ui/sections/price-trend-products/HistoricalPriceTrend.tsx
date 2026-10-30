@@ -4,6 +4,7 @@ import Btn from "../../common/Btn";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 import { cn, wrapTagWithContainer } from "@/utils/helpers";
+import { cleanCmsHtml } from "@/utils/cleanCmsHtml";
 
 // "Show only the last year, rest behind Show More" (2026-07-17, Akanksha's ask).
 // The "how many cards show before Show More" decision lives in
@@ -105,7 +106,7 @@ function HistoricalPriceTrend({ ref }: Props) {
             {visibleItems.map((data, index: number) => {
               const isOpen = openIndex === index;
               const newDescription = wrapTagWithContainer(
-                (!!data.description ? data.description : "") as string,
+                cleanCmsHtml(!!data.description ? data.description : "") as string,
                 "table",
               );
               return (
