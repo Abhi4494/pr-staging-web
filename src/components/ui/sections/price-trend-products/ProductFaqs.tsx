@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { API_ProductFaqs } from "@/interfaces";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import { cleanCmsHtml } from "@/utils/cleanCmsHtml";
 import { REF } from "@/types";
 import Btn from "@/components/ui/common/Btn";
 
@@ -236,7 +237,7 @@ function ProductFaqs({
                       {/* Answer — Inter 16/400, 160%, black-1 */}
                       <div
                         className="faq-content font-body pt-3 text-[16px] font-normal leading-[160%] text-black-1 md:pt-4"
-                        dangerouslySetInnerHTML={{ __html: faq.answer }}
+                        dangerouslySetInnerHTML={{ __html: cleanCmsHtml(faq.answer) }}
                       />
                     </div>
                   </div>

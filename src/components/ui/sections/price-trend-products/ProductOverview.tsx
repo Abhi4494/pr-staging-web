@@ -1,5 +1,6 @@
 // import { extractPlainTextMultipleTags } from "@/utils/helpers";
 import { isArrayValidAndNotEmpty } from "@/utils/helpers";
+import { cleanCmsHtml } from "@/utils/cleanCmsHtml";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 
 type Props = {
@@ -14,12 +15,12 @@ function ProductOverview({ ref }: Props) {
     return null;
   }
 
-  const upperContent = (otherDescription as string).split(
-    "{{PRICE_TREND_PRODUCT_DETAIL}}",
-  )[0];
-  const lowerContent = (otherDescription as string).split(
-    "{{PRICE_TREND_PRODUCT_DETAIL}}",
-  )[1];
+  const upperContent = cleanCmsHtml(
+    (otherDescription as string).split("{{PRICE_TREND_PRODUCT_DETAIL}}")[0],
+  );
+  const lowerContent = cleanCmsHtml(
+    (otherDescription as string).split("{{PRICE_TREND_PRODUCT_DETAIL}}")[1],
+  );
 
   if (!!priceTrendProductDetail) {
     const {

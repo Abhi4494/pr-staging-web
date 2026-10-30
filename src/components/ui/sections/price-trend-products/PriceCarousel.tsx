@@ -64,6 +64,7 @@ import { useCallback, useState } from "react";
 // Restore it together with the badge block + context read below.
 //   import { wrapTagWithContainer, formatDate } from "@/utils/helpers";
 import { wrapTagWithContainer } from "@/utils/helpers";
+import { cleanCmsHtml } from "@/utils/cleanCmsHtml";
 
 type Props = {
   description?: string | TrustedHTML;
@@ -185,7 +186,7 @@ const PriceCarousel = ({ description, ptTableData }: Props) => {
   const isEnglishRoute = !langCode || langCode === "EN";
 
   const newDescription = wrapTagWithContainer(
-    (!!description ? description : "") as string,
+    cleanCmsHtml((!!description ? description : "") as string) as string,
     "table",
   );
 
@@ -197,7 +198,7 @@ const PriceCarousel = ({ description, ptTableData }: Props) => {
   // when the param is null/absent → the render below skips the div entirely
   // (no empty `.price-trend-analytic-description` node, no CLS).
   const newPtTableData = wrapTagWithContainer(
-    (ptTableData ? ptTableData : "") as string,
+    cleanCmsHtml((ptTableData ? ptTableData : "") as string) as string,
     "table",
   );
 
