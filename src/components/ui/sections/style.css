@@ -1995,23 +1995,3 @@
 .btn-highlight {
   @apply text-white rounded-full border-none bg-gradient-to-r from-[#4908D9] to-[#FF6A2E];
 }
-
-/* CMS legacy table attrs (border / cellpadding / cellspacing) are rewritten to
-   data-* by src/utils/cleanCmsHtml.ts (W3C-invalid otherwise). These rules
-   reproduce the browser's presentational-hint look. Specificity is kept LOW so
-   existing scoped table rules above still win, exactly as the attributes did. */
-table[data-bordered] :is(th, td) {
-  border: 1px inset gray;
-}
-table[data-cellpadding="0"] :is(th, td) { padding: 0; }
-table[data-cellpadding="1"] :is(th, td) { padding: 1px; }
-table[data-cellpadding="2"] :is(th, td) { padding: 2px; }
-table[data-cellpadding="3"] :is(th, td) { padding: 3px; }
-table[data-cellpadding="4"] :is(th, td) { padding: 4px; }
-table[data-cellpadding="5"] :is(th, td) { padding: 5px; }
-table[data-cellspacing="0"] { border-spacing: 0; }
-table[data-cellspacing="1"] { border-spacing: 1px; }
-table[data-cellspacing="2"] { border-spacing: 2px; }
-table[data-cellspacing="3"] { border-spacing: 3px; }
-table[data-cellspacing="4"] { border-spacing: 4px; }
-table[data-cellspacing="5"] { border-spacing: 5px; }

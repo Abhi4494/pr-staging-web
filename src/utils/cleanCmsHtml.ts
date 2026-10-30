@@ -18,29 +18,12 @@ export function cleanCmsHtml(html: string | null | undefined): string {
 
   return html
     .replace(BIS_ATTR_RE, "")
-    .replace(TABLE_TAG_RE, (tag) =>
-      tag.replace(
-        TABLE_LEGACY_ATTR_RE,
-        (_m, name: string, dq?: string, sq?: string) => {
-          const value = (dq ?? sq ?? "").trim();
-          const attr = name.toLowerCase();
-          // border="0" / empty = no border, nothing to preserve.
-          if (attr === "border") {
-            return /^\d+$/.test(value) && Number(value) > 0
-              ? ` data-bordered="1"`
-              : "";
-          }
-          return /^\d+$/.test(value) ? ` data-${attr}="${value}"` : "";
-        },
-      ),
-    );
+    .replace(TABLE_TAG_RE, (tag) => tag.replace(TABLE_LEGACY_ATTR_RE, ""));
 }
 
 /*
- * NOTE 1 (2026-10-30): why data-* instead of plain deletion.
- *   `border`, `cellpadding`, `cellspacing` are obsolete (W3C error) but they are
- *   presentational hints the browser still honours. They are rewritten to
- *   data-bordered / data-cellpadding / data-cellspacing, and the matching CSS at
- *   the end of src/components/ui/sections/style.css reproduces the same look,
- *   so tables do not visibly change. Only <table> start tags are touched.
+ * NOTE 1 (2026-10-30): `border`, `cellpadding`, `cellspacing` are obsolete (W3C
+ *   error) and are now removed outright (no data-* replacement, per request).
+ *   Only <table> start tags are touched. The look they produced (cell borders)
+ *   is intentionally NOT reproduced in CSS for now (per request).
  */
