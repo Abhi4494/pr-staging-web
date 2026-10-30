@@ -1,5 +1,5 @@
 import React from "react";
-import Button from "../../common/Button";
+// import Button from "../../common/Button"; // unused since the accordion header moved to <h3><Btn> (W3C) — kept per repo rule
 import Btn from "../../common/Btn";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
@@ -121,49 +121,56 @@ function HistoricalPriceTrend({ ref }: Props) {
                       : "bg-white border shadow-[1px_2px_4px_0px_rgba(235,239,255,1.00)] border-[#E7E7FB] text-[#2B0064]"
                   }`}
                 >
-                  <Button
-                    onClick={() => handleAccordionClick(index)}
-                    classNames={`w-full text-left px-6 pt-3 pb-3  ${
-                      isOpen
-                        ? "bg-purple-dark-1 text-white"
-                        : "bg-white border-l-[10px] border-purple-dark-1 text-purple-dark-1"
-                    }`}
-                    label={
-                      <div className="w-full flex items-center justify-between relative">
-                        <div>
-                          <h3 className="text-[25px] md:text-3xl font-normal">
-                            <span
-                              className={`font-medium ${isOpen ? "text-white" : "text-purple-1"}`}
-                            >
-                              {data.sub_title}
-                            </span>
-                            {/* SEO (2026-05-28): keep this space as its OWN text
-                                node directly inside <h3>, not trailing inside the
-                                previous span. Heading scrapers that join child
-                                textContent without separators were producing
-                                "Q4 2025Ammonia Price Trend"; a top-level space
-                                node guarantees one space in the joined string. */}
-                            {" "}
-                            <span
-                              className={`block font-body text-lg font-normal mt-1 ${
-                                isOpen ? "text-gray-5" : "text-black-3-1"
-                              }`}
-                            >
-                              {" "}{data.title}
-                            </span>
-                          </h3>
-                        </div>
+                  {/* W3C: the shared <Button> wraps its label in a <span> inside
+                      a <button>, so the <div>/<h3> label was invalid in both.
+                      Same accordion pattern as ProductFaqs: <button> inside the
+                      <h3> (heading text/SEO unchanged), phrasing-only content
+                      inside the button. Classes are carried over 1:1.
+                      OLD (preserved per repo rule "never delete old code"):
+                        <Button onClick={...} classNames={...} label={<div …><div><h3>…</h3></div><div …>chevron</div></div>} /> */}
+                  <h3 className="w-full">
+                    <Btn
+                      type="button"
+                      onClick={() => handleAccordionClick(index)}
+                      className={`block w-full text-left px-6 pt-3 pb-3  ${
+                        isOpen
+                          ? "bg-purple-dark-1 text-white"
+                          : "bg-white border-l-[10px] border-purple-dark-1 text-purple-dark-1"
+                      }`}
+                    >
+                      <span className="w-full flex items-center justify-between relative">
+                        <span className="text-[25px] md:text-3xl font-normal">
+                          <span
+                            className={`font-medium ${isOpen ? "text-white" : "text-purple-1"}`}
+                          >
+                            {data.sub_title}
+                          </span>
+                          {/* SEO (2026-05-28): keep this space as its OWN text
+                              node directly inside the heading, not trailing
+                              inside the previous span. Heading scrapers that
+                              join child textContent without separators were
+                              producing "Q4 2025Ammonia Price Trend"; a
+                              top-level space node guarantees one space. */}
+                          {" "}
+                          <span
+                            className={`block font-body text-lg font-normal mt-1 ${
+                              isOpen ? "text-gray-5" : "text-black-3-1"
+                            }`}
+                          >
+                            {" "}{data.title}
+                          </span>
+                        </span>
 
-                        <div className="absolute  right-0">
+                        <span className="absolute  right-0">
                           {isOpen ? (
                             <ChevronUp className="w-7 h-7 rounded-full border border-white stroke-white" />
                           ) : (
                             <ChevronDown className="w-7 rounded-full h-7 border border-dark-purple-1 stroke-dark-purple-1" />
                           )}
-                        </div>
-                      </div>
-                    }
-                  />
+                        </span>
+                      </span>
+                    </Btn>
+                  </h3>
 
                   <div
                     className={`transition-all duration-300 ease-in-out overflow-hidden ${

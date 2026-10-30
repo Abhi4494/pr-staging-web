@@ -28,7 +28,9 @@ function ProductOverview({ ref }: Props) {
   // `</div>` and drops the orphan end tag ("Unclosed element h3", "End tag div
   // seen but there were open elements", "Stray end tag h3"). Drop BOTH halves
   // of the pair, and only when the tag names match, so no real markup is lost.
-  const danglingOpen = upperContent.match(/<(h[1-6])(?:\s[^>]*)?>\s*$/i);
+  // `<p>` is covered too (`<p>{{PRICE_TREND_PRODUCT_DETAIL}}</p>` → "No p
+  // element in scope but a p end tag seen", seen on acetone-price-trends).
+  const danglingOpen = upperContent.match(/<(h[1-6]|p)(?:\s[^>]*)?>\s*$/i);
   if (danglingOpen) {
     const closeTag = `</${danglingOpen[1].toLowerCase()}>`;
     const trimmedLower = lowerContent.trimStart();
