@@ -9,6 +9,7 @@ import "swiper/css/pagination";
 import { usePriceTrendProduct } from "./PriceTrendDetailPageContainer";
 // import { pathForPriceTrendProduct } from "@/lib/price-trends/lang";
 import ImageComp from "../../common/defaults/ImageComp";
+import Image from "next/image";
 import Btn from "../../common/Btn";
 // 2026-08-25 — EMR-parity popup for the "Download Free Sample" CTA below.
 // PriceRequestModal (the 2026-08-24 original) is untouched on disk at
@@ -732,13 +733,24 @@ const CustomCarouselProduct = ({ fullWidth }: { fullWidth: boolean }) => {
             className="flex items-center justify-center w-7 h-7 mob-lg:w-6 mob-lg:h-6 rounded-full bg-white shrink-0"
             aria-hidden="true"
           >
-            <ImageComp
+            {/* W3C: ImageComp wraps the <img> in a <div>, invalid inside this
+                <span> (and the <button> around it). Plain next/image emits a
+                bare <img>; same 20px width / contain fit as before.
+                OLD (preserved per repo rule "never delete old code"):
+                  <ImageComp
+                    src={"/price-trends/excel_download_green.webp"}
+                    alt="Excel download"
+                    width={50}
+                    height={50}
+                    customClassName="w-[20px]"
+                    defaultImageClassName = "object-contain w-full h-full"
+                  /> */}
+            <Image
               src={"/price-trends/excel_download_green.webp"}
               alt="Excel download"
               width={50}
               height={50}
-              customClassName="w-[20px]"
-              defaultImageClassName = "object-contain w-full h-full"
+              className="w-[20px] h-auto object-contain"
             />
           </span>
           {/* {unlockPriceInsightsNowText || "Unlock Price Insights Now"} */}

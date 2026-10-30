@@ -187,15 +187,20 @@ function CountryInputV2(props: Props) {
             // and keeps it out of the tab order. Otherwise stays a normal
             // text input so the picker chrome works for users who CAN see it.
             type={showField === false ? "hidden" : "text"}
-            placeholder={placeholder}
+            // W3C: type="hidden" must not carry placeholder / aria-* attrs.
+            placeholder={showField === false ? undefined : placeholder}
             className={`focus:outline-none ml-2 ${inputClass || ""}`}
             // value={selectedCountryData?.name}
             value={value}
             onChange={handleCountryInputChange}
             required={required}
             pattern={pattern}
-            aria-invalid={error ? "true" : "false"}
-            aria-describedby={error ? `${name}-error` : undefined}
+            aria-invalid={
+              showField === false ? undefined : error ? "true" : "false"
+            }
+            aria-describedby={
+              showField !== false && error ? `${name}-error` : undefined
+            }
           />
         </div>
         {isDropdownOpen && (
