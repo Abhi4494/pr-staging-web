@@ -347,10 +347,13 @@ export const ReportsCounterPrice = () => {
                 } flex flex-col items-center p-4 shadow-[0_1px_12px_0_#E5E3FF] bg-gray-1 border border-gray-4 rounded-2xl`}
               >
                 <div className="text-purple-3 font-bold main-inter text-[30px] md:text-[40px] ">
-                  <span className="flex items-center">
+                  {/* W3C: <Counter/> renders a <p>, which is not allowed
+                      inside <span>. Was <span className="flex items-center">
+                      — a div with the same `flex` class lays out identically. */}
+                  <div className="flex items-center">
                     <Counter target={count as number} duration={1000} />
                     <span>+</span>
-                  </span>
+                  </div>
                 </div>
                 <p className="text-black-2 text-lg md:text-2xl">{label}</p>
               </div>

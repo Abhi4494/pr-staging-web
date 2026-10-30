@@ -195,30 +195,38 @@ function ProductFaqs({
                     : "border-gray-4 bg-white"
                 }`}
               >
-                <Btn
-                  type="button"
-                  onClick={() => toggle(index)}
-                  aria-expanded={isOpen}
-                  pressScale={0.99}
-                  className="flex w-full items-center justify-between gap-4 p-4 text-left md:p-5"
-                >
-                  {/* Question — Inter 18/500, -0.36px, purple-3 */}
-                  {/* <span className="font-body text-[18px] font-medium leading-normal tracking-[-0.36px] text-purple-3">
+                {/* W3C: a heading is not allowed INSIDE a <button>. Standard
+                    accordion pattern is the reverse — the <button> lives inside
+                    the <h3> — so the FAQ question keeps its h3 semantics (SEO)
+                    and the markup is valid. Layout is unchanged: preflight
+                    zeroes heading margins/size, and the Btn keeps every class.
+                    OLD (preserved): <Btn …><h3>{faq.question}</h3>{toggle}</Btn> */}
+                <h3 className="w-full">
+                  <Btn
+                    type="button"
+                    onClick={() => toggle(index)}
+                    aria-expanded={isOpen}
+                    pressScale={0.99}
+                    className="flex w-full items-center justify-between gap-4 p-4 text-left md:p-5"
+                  >
+                    {/* Question — Inter 18/500, -0.36px, purple-3 */}
+                    {/* <span className="font-body text-[18px] font-medium leading-normal tracking-[-0.36px] text-purple-3">
                     {faq.question}
                   </span> */}
-                  <h3 className="font-body text-[18px] font-medium leading-normal tracking-[-0.36px] text-purple-3">
-                    {faq.question}
-                  </h3>
+                    <span className="font-body text-[18px] font-medium leading-normal tracking-[-0.36px] text-purple-3">
+                      {faq.question}
+                    </span>
 
-                  {/* Toggle — filled purple-1 (#7847DC) circle, white +/- */}
-                  <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-purple-1 text-white">
-                    {isOpen ? (
-                      <Minus className="h-4 w-4" strokeWidth={2.5} />
-                    ) : (
-                      <Plus className="h-4 w-4" strokeWidth={2.5} />
-                    )}
-                  </span>
-                </Btn>
+                    {/* Toggle — filled purple-1 (#7847DC) circle, white +/- */}
+                    <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-purple-1 text-white">
+                      {isOpen ? (
+                        <Minus className="h-4 w-4" strokeWidth={2.5} />
+                      ) : (
+                        <Plus className="h-4 w-4" strokeWidth={2.5} />
+                      )}
+                    </span>
+                  </Btn>
+                </h3>
 
                 {/* Grid-rows 0fr→1fr collapse: animates without a hard-coded
                     max-height, so tall answers never get clipped and the
@@ -237,7 +245,9 @@ function ProductFaqs({
                       {/* Answer — Inter 16/400, 160%, black-1 */}
                       <div
                         className="faq-content font-body pt-3 text-[16px] font-normal leading-[160%] text-black-1 md:pt-4"
-                        dangerouslySetInnerHTML={{ __html: cleanCmsHtml(faq.answer) }}
+                        dangerouslySetInnerHTML={{
+                          __html: cleanCmsHtml(faq.answer),
+                        }}
                       />
                     </div>
                   </div>

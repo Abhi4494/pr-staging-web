@@ -255,13 +255,18 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
         // Matches the same defense-in-depth pattern in CountryInputV2.
         type={showField === false ? "hidden" : htmlType}
         value={value ?? ""}
-        placeholder={placeholder}
+        // W3C: type="hidden" must not carry placeholder / aria-* attrs.
+        placeholder={showField === false ? undefined : placeholder}
         onChange={handleChange}
         required={required}
         pattern={pattern}
         maxLength={maxLength}
-        aria-invalid={error ? "true" : "false"}
-        aria-describedby={error ? `${name}-error` : undefined}
+        aria-invalid={
+          showField === false ? undefined : error ? "true" : "false"
+        }
+        aria-describedby={
+          showField !== false && error ? `${name}-error` : undefined
+        }
         className={className}
       />
     );

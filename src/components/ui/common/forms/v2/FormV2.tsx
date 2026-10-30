@@ -108,16 +108,22 @@ const FormV2: React.FC = (props: Props) => {
                       : containerClass || "tab-sm:col-span-full"
                   }`}
                 >
-                  <label
-                    htmlFor={field.name}
-                    className={` ${labelClass || "text-gray-700"}`}
-                  >
-                    {field.label}
-                    {field.required && (
-                      <span className="text-red-500">*</span>
-                    )}{" "}
-                    {/* Indicating required fields */}
-                  </label>
+                  {/* W3C: a `showField: false` field renders an inner
+                      <input type="hidden">; a <label for> pointing at a hidden
+                      input is invalid (and the wrapper is display:none anyway),
+                      so the label is skipped for hidden fields. */}
+                  {!hideContainer && (
+                    <label
+                      htmlFor={field.name}
+                      className={` ${labelClass || "text-gray-700"}`}
+                    >
+                      {field.label}
+                      {field.required && (
+                        <span className="text-red-500">*</span>
+                      )}{" "}
+                      {/* Indicating required fields */}
+                    </label>
+                  )}
                   <div
                     // ref={field.countryCodeRequired ? inputRef : null}
                     className="relative"
@@ -129,16 +135,24 @@ const FormV2: React.FC = (props: Props) => {
                       dropdown={field.dropdown}
                       acceptedFiles={field.acceptedFiles}
                       value={formData[field.name]}
-                      placeholder={field.placeholder || ""}
+                      placeholder={
+                        hideContainer ? undefined : field.placeholder || ""
+                      }
                       onChange={handleChange}
                       required={field.required}
                       pattern={field.pattern}
                       maxLength={field.maxLength}
+                      // W3C: type="hidden" inputs must not carry placeholder /
+                      // aria-* attributes, so they are dropped for hidden fields.
                       aria-invalid={
-                        validationErrors[field.name] ? "true" : "false"
+                        hideContainer
+                          ? undefined
+                          : validationErrors[field.name]
+                            ? "true"
+                            : "false"
                       }
                       aria-describedby={
-                        validationErrors[field.name]
+                        !hideContainer && validationErrors[field.name]
                           ? `${field.name}-error`
                           : undefined
                       }
@@ -220,9 +234,7 @@ const FormV2: React.FC = (props: Props) => {
             {(additionalData?.title as string) && (
               <input
                 type="hidden"
-                name={
-                  (additionalData?.cf_title as string) || "cf_title"
-                }
+                name={(additionalData?.cf_title as string) || "cf_title"}
                 id={(additionalData?.cf_title as string) || "cf_title"}
                 value={additionalData?.title as string}
               />

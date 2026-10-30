@@ -15,12 +15,31 @@ function ProductOverview({ ref }: Props) {
     return null;
   }
 
-  const upperContent = cleanCmsHtml(
+  let upperContent = cleanCmsHtml(
     (otherDescription as string).split("{{PRICE_TREND_PRODUCT_DETAIL}}")[0],
   );
-  const lowerContent = cleanCmsHtml(
+  let lowerContent = cleanCmsHtml(
     (otherDescription as string).split("{{PRICE_TREND_PRODUCT_DETAIL}}")[1],
   );
+  // W3C: some CMS entries wrap the placeholder itself in a heading
+  // (`<h3>{{PRICE_TREND_PRODUCT_DETAIL}}</h3>`). The split then leaves an
+  // unclosed `<h3>` at the end of the upper half and a stray `</h3>` at the
+  // start of the lower half — the browser auto-closes the h3 at our wrapper
+  // `</div>` and drops the orphan end tag ("Unclosed element h3", "End tag div
+  // seen but there were open elements", "Stray end tag h3"). Drop BOTH halves
+  // of the pair, and only when the tag names match, so no real markup is lost.
+  const danglingOpen = upperContent.match(/<(h[1-6])(?:\s[^>]*)?>\s*$/i);
+  if (danglingOpen) {
+    const closeTag = `</${danglingOpen[1].toLowerCase()}>`;
+    const trimmedLower = lowerContent.trimStart();
+    if (trimmedLower.toLowerCase().startsWith(closeTag)) {
+      upperContent = upperContent.slice(
+        0,
+        upperContent.length - danglingOpen[0].length,
+      );
+      lowerContent = trimmedLower.slice(closeTag.length);
+    }
+  }
 
   if (!!priceTrendProductDetail) {
     const {

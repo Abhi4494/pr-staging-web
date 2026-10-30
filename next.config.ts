@@ -165,7 +165,14 @@ const nextConfig: NextConfig = {
     // Custom device sizes to match actual carousel display sizes
     // 384 = mobile carousel, 768 = 384×2 for Retina, 430 = desktop carousel
     deviceSizes: [384, 430, 640, 750, 768, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 430],
+    // W3C: Next builds srcset widths from [...imageSizes, ...deviceSizes] with
+    // NO de-duplication, so 384 and 430 (present in BOTH lists) were emitted
+    // twice per srcset ("Width for image … is identical to width for image …").
+    // They stay available via deviceSizes, so the union of generated widths —
+    // and therefore every /_next/image URL and its cache entry — is unchanged.
+    // OLD (preserved per repo rule "never delete old code"):
+    //   imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 430],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256],
   },
 
   // Cache headers for static assets
