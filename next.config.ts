@@ -119,7 +119,7 @@ const nextConfig: NextConfig = {
   images: {
     // AVIF is ~50% smaller than WebP. Browsers that support AVIF get smaller images.
     // Falls back to WebP for older browsers automatically.
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
 
     // Cache optimized images for 1 year (31536000 seconds).
     // Default is 60 seconds — meaning images are re-optimized every minute.
