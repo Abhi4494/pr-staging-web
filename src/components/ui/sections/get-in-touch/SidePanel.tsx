@@ -20,8 +20,8 @@ import Btn from "../../common/Btn";
 const CONTACT_INFO = [
   {
     label: "Phone Support",
-    value: "+1-307-363-1045",
-    href: "tel:+13073631045",
+    value: "+1-254-254-1750",
+    href: "tel:+12542541750",
     /** Telephone handset icon (Heroicons outline style) */
     icon: (
       <svg

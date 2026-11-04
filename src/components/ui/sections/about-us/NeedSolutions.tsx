@@ -40,7 +40,7 @@ const offices = [
     country: "USA",
     flag: "/about/usa.webp",
     address: "30 North Gould Street, Sheridan, Wyoming, 82801 (US)",
-    phone: "+1-307-363-1045",
+    phone: "+1-254-254-1750",
   },
 
   {

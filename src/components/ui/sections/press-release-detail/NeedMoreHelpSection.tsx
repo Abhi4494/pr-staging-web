@@ -86,7 +86,7 @@ function NeedMoreHelpSection({
               <div className="flex flex-col md:flex-row gap-3 md:gap-6 md:items-center self-center tab-lg:pb-5 md:mr-8 mob-sm:text-sm">
                 <span className="flex gap-2 bg-indigo-9 p-3 rounded-lg items-center">
                   <Phone size={18} />
-                  +1 307 363 1045
+                  +1 254 254 1750
                 </span>
                 <span className="text-center md:text-left">Or</span>
                 <span className="flex gap-2 bg-indigo-9 p-3 rounded-lg">
@@ -114,7 +114,7 @@ function NeedMoreHelpSection({
                   <span className="flex gap-2">Europe & Africa</span>
                   <span className="flex gap-2">
                     <Phone size={18} />
-                    +1 307 363 1045
+                    +1 254 254 1750
                   </span>
                   <span className="flex gap-2 truncate">
                     <Icon name="mail" />
@@ -125,7 +125,7 @@ function NeedMoreHelpSection({
                   <span className="flex gap-2">USA & Canada</span>
                   <span className="flex gap-2">
                     <Phone size={18} />
-                    +1 307 363 1045
+                    +1 254 254 1750
                   </span>
                   <span className="flex gap-2 truncate">
                     <Icon name="mail" />
