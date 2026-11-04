@@ -8,7 +8,7 @@ export function generateOrganizationSchema() {
       "Procurement Resource provides procurement intelligence, price trend analysis, cost models, and market insights for commodities, chemicals, and industrial products to support sourcing and supply chain decisions.",
     url: `${SEO.BASE_URL}/`,
     logo: seoLogoFull(),
-    telephone: "+1-307-363-1045",
+    telephone: "+1-254-254-1750",
     email: "sales@procurementresource.com",
     parentOrganization: {
       "@type": "Organization",

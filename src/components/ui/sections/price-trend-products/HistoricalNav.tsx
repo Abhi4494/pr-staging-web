@@ -392,7 +392,7 @@ const HistoricalNav = () => {
                   },
                   {
                     region: "USA & Canada",
-                    phone: "+1 307 363 1045",
+                    phone: "+1 254 254 1750",
                     email: "Sales@procurementresource.com",
                   },
                   {

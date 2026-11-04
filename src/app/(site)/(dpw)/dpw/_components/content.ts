@@ -299,7 +299,7 @@ export const CONTACT = {
   title: "Unlock AI-Driven Savings, Stronger Supplier Relationships, And A Resilient Supply Chain",
   description:
     "Connect with our procurement experts and see the Compass suite, Procure360, and Claight HUB working on your own category data.",
-  phone: "+1-307-363-1045",
+  phone: "+1-254-254-1750",
   email: "sales@procurementresource.com",
   websites: [
     { label: "www.procurementresource.com", href: "https://www.procurementresource.com" },

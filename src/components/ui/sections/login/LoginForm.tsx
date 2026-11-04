@@ -38,7 +38,7 @@ const LoginForm: React.FC = () => {
           <address className="not-italic  flex items-center space-x-3 mb-3 md:mb-8">
             <Phone size={18} className="text-black-2" />
             <span className="text-black-2 md:text-lg text-base font-medium">
-              +1 307 363 1045
+              +1 254 254 1750
             </span>
           </address>
           <address className="not-italic flex items-center space-x-3">
