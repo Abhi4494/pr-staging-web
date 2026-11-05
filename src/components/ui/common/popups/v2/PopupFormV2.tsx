@@ -143,6 +143,13 @@ export interface PopupFormV2Config {
   submitGradient?: string;
   /** Trust line under the submit button. Pass "" to hide it entirely. */
   secureNote?: string;
+  /**
+   * 2026-11-05 — show an OPTIONAL Designation input (sent as `JobTitle`) between
+   * Company and Message. On only for the Request Sample presets (price-trend
+   * "Download Free Sample" + the MCR/PCR banner popups); the three legacy
+   * popups leave it off, so their payload stays byte-identical.
+   */
+  showDesignation?: boolean;
 }
 
 export interface PopupFormV2Props {
@@ -408,6 +415,7 @@ function PopupFormV2({
       Country: "",
       MobileNumber: "",
       CompanyName: "",
+      JobTitle: "",
       SpecificRequest: "",
       captcha: "",
     }),
@@ -607,10 +615,16 @@ function PopupFormV2({
 
       // Local-only keys (captcha + the name mirrors) are stripped; `Name` is the
       // field the backend actually expects.
+      // 2026-11-05 — `JobTitle` (Designation) only rides along on popups that
+      // show the field (config.showDesignation); elsewhere it is stripped so the
+      // legacy popups' payload is unchanged.
+      const baseFormData = config.showDesignation
+        ? formData
+        : removeKey(formData, "JobTitle");
       const body = {
         ...removeKey(
           removeKey(
-            removeKey(removeKey(formData, "captcha"), "firstName"),
+            removeKey(removeKey(baseFormData, "captcha"), "firstName"),
             "lastName",
           ),
           "fullName",
@@ -702,6 +716,7 @@ function PopupFormV2({
     },
     [
       formData,
+      config.showDesignation,
       captcha,
       selectedCountryCode,
       ProductId,
@@ -1195,6 +1210,25 @@ function PopupFormV2({
             </span>
           )}
         </div>
+
+        {/* Designation — optional (2026-11-05), Request Sample popups only. */}
+        {config.showDesignation && (
+          <div className="relative">
+            <label htmlFor="v2-designation" className={LABEL_CLASS}>
+              {InputFields.designation.label}
+            </label>
+            <input
+              type="text"
+              id="v2-designation"
+              name="JobTitle"
+              placeholder={InputFields.designation.placeholder}
+              className={INPUT_CLASS}
+              value={formData.JobTitle}
+              onChange={handleChange}
+              maxLength={COMPANY_NAME_MAX_LENGTH}
+            />
+          </div>
+        )}
 
         {/* Country: hidden, auto-derived from the dial-code picker above. Kept as
             a plain hidden input (not CommonCountryInput) because this component

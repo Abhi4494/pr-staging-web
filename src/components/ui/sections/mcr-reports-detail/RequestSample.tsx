@@ -227,6 +227,22 @@ function RequestSample({ className }: Props) {
     //   required: true,
     //   style: defaultInputStyle,
     // },
+    // 2026-11-05 — Designation re-added as an OPTIONAL field on every Request
+    // Sample form (Ritesh Jha / Vishal request). Placed between
+    // Company and Message; apiField "JobTitle" is the original backend key
+    // (see the commented 2026-05-29 entry above). NOT required — no validator.
+    {
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      placeholder: InputFields.designation.placeholder,
+      apiField: "JobTitle",
+      type: "text",
+      value: "",
+      required: false,
+      // 2026-11-05 — default width (same as the other fields), not full row.
+      // OLD: style: { ...defaultInputStyle, containerClass: "col-span-full" },
+      style: defaultInputStyle,
+    },
     {
       name: message.name,
       label: message.label,

@@ -225,6 +225,18 @@ function SubscribeForm({ className }: Props) {
         ...defaultInputStyle,
       },
     },
+    // 2026-11-05 — Designation re-added as an OPTIONAL field (same change as the
+    // Request Sample forms). apiField "JobTitle" = original backend key.
+    {
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      placeholder: InputFields.designation.placeholder,
+      apiField: "JobTitle",
+      type: "text",
+      value: "",
+      required: false,
+      style: defaultInputStyle,
+    },
     {
       name: InputFields.message.name,
       label: InputFields.message.label,
