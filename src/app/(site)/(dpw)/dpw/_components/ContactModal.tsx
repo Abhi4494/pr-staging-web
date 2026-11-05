@@ -108,6 +108,18 @@ const MODAL_FIELDS: Field[] = [
     placeholder: "Acme Corp",
     required: false,
   },
+  // 2026-11-05 — Designation added (optional), same field the sibling
+  // ContactForm.tsx already carries. apiField "Designation" is what
+  // mapDpwFormBody reads for the dedicated DPW endpoint (NOT "JobTitle").
+  {
+    name: "designation",
+    label: "Designation",
+    apiField: "Designation",
+    type: "text",
+    value: "",
+    placeholder: "Your role",
+    required: false,
+  },
   {
     name: "message",
     label: "Message",

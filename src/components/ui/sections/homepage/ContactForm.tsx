@@ -125,6 +125,24 @@ function ContactForm() {
         labelClass: "text-gray-5 mb-1",
       },
     },
+    // 2026-11-05 — Designation re-added as an OPTIONAL field on every form
+    // (Ritesh Jha / Vishal request). apiField "designation" = the key the live
+    // /contact-us form sends to the same "contact" endpoint. Same styling as Company above.
+    {
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      apiField: "designation",
+      type: "text",
+      placeholder: InputFields.designation.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "w-full px-4 py-2 rounded-[2px] bg-transparent border border-contact-form-border focus:outline-none focus:ring-2 focus:opacity-100",
+        labelClass: "text-gray-5 mb-1",
+      },
+    },
     // 2026-06-19 — Designation/JobTitle dropped (kept only on /contact-us page).
     {
       name: InputFields.message.name,

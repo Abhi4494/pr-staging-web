@@ -325,6 +325,7 @@ export function requestCustomisationConfigV2(
       submitGradient: V2_REQUEST_CUSTOMISATION_GRADIENT,
       subtitle: "Request Customisation",
       queryTypePrefix: "Request Customisation",
+      showDesignation: true, // 2026-11-05
       submitText: submitButtonText,
       secureNote: V2_SECURE_NOTE,
     },
@@ -353,6 +354,7 @@ export function askOurAnalystConfigV2(
       submitGradient: V2_REQUEST_CUSTOMISATION_GRADIENT,
       subtitle: "Ask Our Analyst",
       queryTypePrefix: "Ask Our Analyst",
+      showDesignation: true, // 2026-11-05
       submitText: submitButtonText,
       secureNote: V2_SECURE_NOTE,
     },
@@ -381,6 +383,7 @@ export function inquiryBeforeBuyingConfigV2(
       submitGradient: V2_REQUEST_CUSTOMISATION_GRADIENT,
       subtitle: "Inquiry Before Buying",
       queryTypePrefix: "Inquiry Before Buying",
+      showDesignation: true, // 2026-11-05
       submitText: submitButtonText,
       secureNote: V2_SECURE_NOTE,
     },
