@@ -263,6 +263,25 @@ function PriceTrenForm() {
     //       "w-full text-white font-light px-4 py-2 border border-[#4E4E4E] rounded-md focus:outline-none focus:ring-1 focus:ring-gray-200 placeholder:text-sm placeholder:text-white placeholder:font-light placeholder:opacity-40",
     //   },
     // },
+    // 2026-11-05 — Designation re-added as an OPTIONAL field (this is the
+    // "Schedule A Demo" form on /resource-center/<slug>, posting to /requestpt,
+    // so the key is "JobTitle" like the other request-sample forms). Same
+    // styling as Company above.
+    {
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      apiField: "JobTitle",
+      type: "text",
+      placeholder: InputFields.designation.placeholder,
+      value: "",
+      required: false,
+      style: {
+        containerClass: "col-span-1",
+        inputClass:
+          "w-full bg-white px-4 py-3 border-1 border-gray-4 rounded-md focus:outline-none focus:ring-1 focus:ring-gray-2 placeholder:text-sm placeholder:text-gray-black-3",
+        labelClass: "block text-black-1 text-base mb-1",
+      },
+    },
     {
       name: InputFields.message.name,
       label: InputFields.message.label,
