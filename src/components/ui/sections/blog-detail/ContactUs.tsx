@@ -157,6 +157,22 @@ function ContactUs(props: Props) {
         containerClass: "gap-1",
       },
     },
+    // 2026-11-05 — Designation re-added as an OPTIONAL field on every form
+    // (Ritesh Jha / Vishal request). apiField "designation" = the key the live
+    // /contact-us form sends to the same "contact" endpoint. Same styling as Company above.
+    {
+      name: InputFields.designation.name,
+      label: InputFields.designation.label,
+      apiField: "designation",
+      type: "text",
+      placeholder: InputFields.designation.placeholder,
+      value: "",
+      required: false,
+      style: {
+        ...defaultInputStyle,
+        containerClass: "gap-1",
+      },
+    },
     // 2026-06-19 — Designation/JobTitle dropped (kept only on /contact-us page).
     {
       name: InputFields.message.name,
