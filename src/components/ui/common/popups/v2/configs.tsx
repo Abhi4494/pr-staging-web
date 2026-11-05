@@ -233,6 +233,7 @@ export function downloadFreeSampleConfig(
       submitGradient: V2_REQUEST_CUSTOMISATION_GRADIENT,
       subtitle: "Download Free Sample",
       queryTypePrefix: "Download Free Sample",
+      showDesignation: true, // 2026-11-05
       submitText: submitButtonText,
       secureNote: V2_SECURE_NOTE,
     },
@@ -282,6 +283,7 @@ export function requestSampleConfigV2(
       // Kept for the fallback path only — `queryType` below overrides it.
       queryTypePrefix: "Download Free Sample",
       queryType: crm.queryType,
+      showDesignation: true, // 2026-11-05
       submitText: submitButtonText,
       secureNote: V2_SECURE_NOTE,
     },
