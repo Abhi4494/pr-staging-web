@@ -170,7 +170,11 @@ function Report({ productName, faqs, reportList, authors, staticWords }: props) 
                       <h3 className="font-medium text-black-1 text-lg">
                         {String(report.title)}
                       </h3>
-                      <p className="text-black-2 mt-1 line-clamp-3 xl:pr-4">
+                      {/* SEO request 2026-11-17: description clamped to ONE line, overflow shown as "…". Old: line-clamp-3 */}
+                      <p
+                        className="text-black-2 mt-1 line-clamp-1 xl:pr-4"
+                        title={String(report.description)}
+                      >
                         {String(report.description)}
                       </p>
                       <div className="flex flex-col lg:flex-row justify-between gap-4 mt-2 pr-4">
