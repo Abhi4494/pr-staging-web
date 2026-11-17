@@ -70,7 +70,11 @@ function RelatedReports({ ref }: Props) {
                       </h3>
                     </div>
                     <div className="px-6 pb-6">
-                      <p className="text-black-1 my-4 text-base leading-relaxed">
+                      {/* SEO request 2026-11-17: description clamped to ONE line, overflow shown as "…". Old: className="text-black-1 my-4 text-base leading-relaxed" (no clamp) */}
+                      <p
+                        className="text-black-1 my-4 text-base leading-relaxed line-clamp-1"
+                        title={report.ShortDescription || undefined}
+                      >
                         {report.ShortDescription}
                       </p>
 
