@@ -1,0 +1,54 @@
+.blog-content table td {
+  border: 1px solid;
+  padding: 10px;
+}
+
+.blog-content .table-container {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.blog-content table td p:not(:last-child) {
+  margin-bottom: 10px;
+}
+
+.blog-content a {
+  color: #0000ee;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.blog-content h1,
+.blog-content h2,
+.blog-content h3,
+.blog-content h4,
+.blog-content h5,
+.blog-content h6 {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.blog-content ol {
+  list-style-type: decimal;
+  padding-left: 16px;
+}
+
+.blog-content ul {
+  list-style-type: decimal;
+  padding-left: 16px;
+}
+
+.blog-content h2 {
+  background-color: var(--gray-4);
+  padding: 8px;
+  color: var(--purple-1);
+  @media (min-width: 768px) {
+    font-size: 24px;
+  }
+}
+.blog-content h3 {
+  background-color: var(--gray-4);
+  padding: 8px;
+  color: var(--purple-1);
+}

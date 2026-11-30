@@ -1,0 +1,126 @@
+/**
+ * PCR language code and static-word type definitions.
+ *
+ * This file is intentionally small and type-only so route-specific wrappers
+ * can use the correct shape without pulling in large translation tables.
+ */
+export type PCRLangCode =
+  | "EN"
+  | "AR"
+  | "BG"
+  | "CS"
+  | "DA"
+  | "DE"
+  | "EL"
+  | "ES"
+  | "ET"
+  | "FI"
+  | "FR"
+  | "HE"
+  | "HU"
+  | "ID"
+  | "IT"
+  | "JA"
+  | "KO"
+  | "LT"
+  | "LV"
+  | "NB"
+  | "NL"
+  | "PL"
+  | "RO"
+  | "RU"
+  | "SK"
+  | "SL"
+  | "SV"
+  | "TH"
+  | "TR"
+  | "UK"
+  | "VI"
+  | "MS"
+  | "ZH"
+  | "ZH-HANS";
+
+export type PCRStaticKey =
+  | "report_summary"
+  | "last_updated"
+  | "request_sample"
+  | "view_full_comparison"
+  | "pay_via"
+  | "buy_now"
+  | "off"
+  | "choose_whats_right_for_you"
+  | "compare_choose_report"
+  | "how_to_order_your_report"
+  | "select_license_type"
+  | "review_license_options"
+  | "unsure_license_contact"
+  | "click_buy_now"
+  | "buy_now_registration"
+  | "review_order_adjustments"
+  | "complete_registration"
+  | "enter_registration_details"
+  | "existing_account_login"
+  | "choose_payment_method"
+  | "secure_payment_options"
+  | "secure_checkout_redirect"
+  | "confirm_purchase"
+  | "order_confirmation_email"
+  | "access_your_report"
+  | "report_delivery_timeline"
+  | "post_purchase_support"
+  | "newsletter_section"
+  | "newsletter_subscribe_text"
+  | "enter_email_address"
+  | "subscribe_button"
+  | "trusted_by_clients"
+  | "latest_developments"
+  | "read_more"
+  | "news_regulation_operational_updates"
+  | "frequently_asked_questions"
+  | "written_by"
+  | "read_full_bio"
+  | "report_title"
+  | "multi_regional_cost_analyses"
+  | "compare_plant_and_operation_costs"
+  | "feasibility_studies"
+  | "validate_project_viability"
+  | "investment_analyses"
+  | "prioritize_projects_with_metrics"
+  | "techno_economic_evaluations"
+  | "link_process_engineering_data"
+  | "our_customized_rigorous_reports_help_you_decide_on"
+  // 2026-06-11 — second batch of PCR-product static words (backend added these
+  // keys to `static_words` on `product/production-cost-report`). English
+  // defaults below in each component (`staticWords?.<key> || "<EN literal>"`),
+  // so EN / untranslated products render byte-identical and only a localized
+  // payload swaps them. Probe: EN content supplied by backend on the no-code
+  // call to slug "ammonia".
+  | "how_to_order_report"
+  | "need_more_help"
+  | "plant_level_economics"
+  | "interactive_excel_models"
+  | "analyst_insights"
+  | "strengthen_competitive_position"
+  | "further_assistance"
+  | "methodology"
+  | "inquiry_before_buying"
+  | "request_customization"
+  | "product_overview"
+  | "reports"
+  | "pricing_details"
+  | "product_details"
+  | "request_free_sample"
+  | "view_more"
+  | "basic_report_from"
+  | "still_need_help"
+  | "get_production_cost_insights"
+  // 2026-06-12 — two more PCR-product static words wired live. Backend added
+  // these to `static_words` on `product/production-cost-report`:
+  //   • production_cost_report                       → "Production Cost Report"
+  //     (ProductOverview report-cover caption "{name} Production Cost Report")
+  //   • production_cost_processes_with_cost_analysis → "Production Cost Processes
+  //     with Cost Analysis" (Report-section descriptor line under the heading)
+  // EN / untranslated products render byte-identical via the inline
+  // `staticWords?.<key> || "<EN literal>"` fallback at each call site.
+  | "production_cost_report"
+  | "production_cost_processes_with_cost_analysis";

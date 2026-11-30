@@ -1,0 +1,1997 @@
+.pr-homepage-banner-section {
+  /* display: none; */
+  /* background-image: url(../../../../public/homepage-banner.webp);
+  background-size: cover; */
+  color: #fff;
+}
+.banner-wrapper {
+  padding: 25px 0 0;
+}
+
+/* .banner-wrapper .left-section p{
+    opacity
+} */
+
+.stn-banner-heading {
+  @apply text-[43px] font-medium desk-sm:text-[30px] tab-sm:text-[25px];
+}
+
+.var-banner-heading {
+  @apply text-[56px]/15 font-semibold desk-sm:text-[30px] tab-sm:text-[25px];
+}
+
+.stn-h1 {
+  @apply text-[43px] font-medium desk-sm:text-[30px] tab-sm:text-[25px];
+}
+
+.stn-h2 {
+  @apply text-[41px] font-medium desk-sm:text-[30px] tab-sm:text-[25px];
+}
+
+.stn-h2-v2 {
+  @apply xl:text-[41px] lg:text-[30px] text-[25px] font-medium;
+}
+
+.var-h2 {
+  @apply text-[38px] desk-sm:text-[30px] tab-sm:text-[25px];
+}
+
+.stn-h3 {
+  @apply text-[38px] desk-sm:text-[30px] tab-sm:text-[25px];
+}
+
+.var-fsize {
+  @apply text-[30px] desk-sm:text-[25px] tab-sm:text-[18px];
+}
+
+.stn-span {
+  @apply text-[15px];
+}
+
+.stn-pad-x {
+  @apply px-[36px] tab-sm:px-4;
+}
+
+.stn-section {
+  @apply my-[50px];
+}
+
+.cu-left-section {
+  border-radius: 4px;
+}
+
+.cu-right-section {
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 16, 94, 0.1);
+  backdrop-filter: blur(2px);
+}
+
+.left-blur-effect {
+  background: linear-gradient(98deg, #7847dc 0%, #7f60f9 100%);
+  filter: blur(105px);
+  width: 55%;
+  height: 80%;
+  bottom: 57px;
+  transform: rotate(-54deg);
+  left: 120px;
+}
+.right-blur-effect {
+  background: rgba(255, 255, 255, 0.17);
+  filter: blur(50px);
+  width: 100%;
+  height: 55%;
+  top: 20%;
+  /* bottom: 57px; */
+  /* transform: rotate(-54deg); */
+  /* left: 120px; */
+}
+
+.cd-tabs-header {
+  border-radius: 8px 8px 0px 0px;
+  background: linear-gradient(0deg, #f7f8fc 0%, #cfb8ff 100%);
+}
+
+.cd-price-container {
+  border-radius: 8px;
+  border: 1px solid var(--Grey-4, #eaeefe);
+}
+
+.cd-report-container {
+  border-radius: 8px;
+  border: 1px solid var(--Grey-4, #eaeefe);
+}
+
+.bg-os-right {
+  background: linear-gradient(270deg, #eaeefe 42.54%, #f7f8fc 100%);
+}
+
+/* .custom-card {
+  @apply absolute w-full max-w-7xl grid grid-cols-2 transition-all duration-500;
+} */
+
+.top-card {
+  @apply z-10 xl:scale-100 xl:translate-x-[0] opacity-100;
+}
+
+.bottom-card-1 {
+  @apply z-2 xl:scale-80 xl:translate-x-[-18%] opacity-80;
+}
+.bottom-card-2 {
+  @apply z-1 xl:scale-70 xl:translate-x-[-32%] opacity-50;
+}
+.bottom-card-3 {
+  @apply z-0 xl:scale-60 xl:translate-x-[-42%] opacity-20;
+}
+.bottom-card-4 {
+  @apply z-0 xl:scale-50 xl:translate-x-[-50%] opacity-10;
+}
+
+.pr-homepage-banner-section {
+  overflow: hidden;
+}
+
+.pr-homepage-banner-section .swiper {
+  overflow: visible;
+}
+
+@media (min-width: 768px) {
+  .pr-homepage-banner-section .caro-nav-cont {
+    transform: translate(160px, 0px);
+    z-index: 10;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pr-homepage-banner-section .caro-nav-cont {
+    transform: translate(0px, 0px);
+    z-index: 10;
+  }
+}
+
+@media (min-width: 1280px) {
+  .pr-homepage-banner-section .caro-nav-cont {
+    transform: translate(-40px, 0px);
+    z-index: 10;
+  }
+}
+
+@media (min-width: 1367px) {
+  .pr-homepage-banner-section .caro-nav-cont {
+    transform: translate(-60px, 0px);
+    z-index: 10;
+  }
+}
+
+@media (min-width: 768px) {
+  .pr-homepage-banner-section .swiper-slide {
+    opacity: 0.2;
+    transform: translateY(60px) !important;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .pr-homepage-banner-section .swiper-slide-active {
+    opacity: 1;
+    transform: translateY(-0px) !important;
+  }
+}
+
+.pr-homepage-banner-section .swiper-slide {
+  pointer-events: none;
+}
+
+.pr-homepage-banner-section .swiper-slide-active {
+  pointer-events: auto;
+}
+
+.clients-bg {
+  background: var(
+    --Test-theme-3,
+    linear-gradient(90deg, #201732 0%, #440084 100%)
+  );
+}
+
+.our-clients-section .swiper-slide-active {
+  justify-content: flex-start;
+}
+
+.testimonial-section .custom-bullet {
+  @apply w-[70px] h-[6px] rounded-[0px] bg-purple-2  inline-block transition-all duration-300;
+}
+.testimonial-section .swiper-pagination-bullet-active {
+  @apply bg-blue-4;
+}
+
+.update-center-section .custom-bullet {
+  @apply w-[70px] h-[6px] rounded-[0px] bg-purple-2 inline-block transition-all duration-300;
+}
+.update-center-section .swiper-pagination-bullet-active {
+  @apply bg-blue-4;
+}
+
+@media (max-width: 1366px) {
+  .screen-1366 {
+    @apply max-w-6xl;
+  }
+}
+
+/* animations */
+
+@keyframes smooth-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (min-width: 768px) {
+  .tranform-cost {
+    background: linear-gradient(
+      90deg,
+      #320967 15.92%,
+      rgba(217, 217, 217, 0) 71.97%
+    );
+  }
+}
+@media (max-width: 767px) {
+  .tranform-cost {
+    background: #320967;
+  }
+}
+
+.methodology-cost {
+  border-radius: 4px 4px 4px 0;
+  border-top: 1px solid rgba(153, 153, 153, 0);
+  border-right: 1px solid rgba(153, 153, 153, 0);
+  border-bottom: 1px solid rgba(153, 153, 153, 0);
+  background: rgba(7, 1, 16, 0.24);
+}
+
+.my-swiper .swiper-wrapper {
+  animation: smooth-scroll 30s linear infinite;
+}
+.my-swiper:hover .swiper-wrapper {
+  animation-play-state: paused;
+}
+
+/* Preseability */
+.sec-nav-gradient {
+  background: linear-gradient(180deg, #f7f8fc 0%, #fff 100%);
+}
+
+.gradient-border {
+  border-bottom: 4px solid transparent;
+}
+.gradient-border-active {
+  border-image: linear-gradient(
+    90deg,
+    #8746e9 0.85%,
+    #6d0a7b 50.42%,
+    #5d01d4 100%
+  );
+  border-image-slice: 1;
+}
+
+.pricing-side-card-header {
+  background: var(
+    --grDIENT,
+    linear-gradient(180deg, #000 17.6%, #2c0065 97.83%)
+  );
+  backdrop-filter: blur(20px);
+}
+/* 2026-09-03 — restyled per Figma handoff for the MCR/PCR report +
+   product "Choose What's Right for You" pricing card (screenshot +
+   exact CSS values supplied by the user). RETIRED gradients kept per
+   repo convention:
+     .pricing-side-card-1 {
+       border-radius: 8px;
+       background: linear-gradient(278deg, #35007a 3.93%, #5b00d2 98.04%);
+     }
+     .pricing-side-card-2 {
+       border-radius: 8px;
+       background:
+         linear-gradient(
+             -20deg,
+             #22083b 30%,
+             #2f1b58 47%,
+             #ca2a92 80%,
+             #3d286b 84%,
+             #26134b 100%
+           )
+           bottom right / 100% 50% no-repeat,
+         linear-gradient(
+             65deg,
+             #22083b 10%,
+             #2f1b58 24%,
+             #ca2a92 44%,
+             #3d286b 64%,
+             #26134b 80%
+           )
+           top right / 100% 50% no-repeat;
+     }
+     .pricing-side-card-3 {
+       background: linear-gradient(
+         45deg,
+         #c20606 1%,
+         #3d286b 40%,
+         #26134b 70%,
+         #22083b 90%,
+         #6082e1
+       );
+     }
+*/
+.pricing-side-card-1 {
+  border-radius: 8px;
+  background: #3b0764;
+}
+/* Premium/Enterprise are actually TWO stacked Figma frames of identical
+   size — an OUTER solid-colour frame and an INNER translucent glass
+   frame on top of it (clarified by the user 2026-09-03 after the first
+   pass only had the inner frame's CSS). NO gradient trick this round —
+   that's exactly what the user flagged: two REAL nested elements, each
+   a plain solid colour, matching the two real Figma frames. The outer
+   class below is the card's own background; `-inner` is a separate
+   absolutely-positioned child the JSX renders on top of it (see
+   MCRPricingCard.tsx / PCRPricingCard.tsx PlanCard — id 2/3 only). */
+.pricing-side-card-2 {
+  border-radius: 8px;
+  background: #4c1d95;
+}
+.pricing-side-card-2-inner,
+.pricing-side-card-3-inner {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(4.900000095367432px);
+}
+.pricing-side-card-3 {
+  border-radius: 8px;
+  background: #5b21b6;
+}
+.pricing-side-card-4 {
+  background: linear-gradient(
+    45deg,
+    #c20606 1%,
+    #3d286b 40%,
+    #26134b 70%,
+    #22083b 90%,
+    #6082e1
+  );
+}
+
+.pricing-side-card-footer {
+  background: rgba(0, 0, 0, 0.39);
+  backdrop-filter: blur(4.900000095367432px);
+}
+/* Per-plan "Buy Now" footer fill (Figma handoff 2026-09-03) — applied
+   ALONGSIDE `.pricing-side-card-footer` above (same specificity,
+   declared after it, so only `background` is overridden; the blur +
+   `rounded-b-lg` from the JSX still apply). */
+.pricing-side-card-footer-1 {
+  background: #1e0338;
+}
+.pricing-side-card-footer-2 {
+  background: #2e1065;
+}
+.pricing-side-card-footer-3 {
+  background: #3b0764;
+}
+
+.pricing-discount-badge {
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.59);
+  color: #fff;
+  font-family: Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.cost-new-btn-v2 {
+  border-radius: 80px;
+  background: var(--linear-1, linear-gradient(90deg, #2100ff 0%, #ae0dff 100%));
+  box-shadow: 0 32px 64px -12px rgba(16, 24, 40, 0.14);
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.cost-new-btn-v2:hover {
+  background: linear-gradient(90deg, #ae0dff 0%, #2100ff 100%);
+}
+
+.vc {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(4.900000095367432px);
+}
+
+.report-gradient {
+  border-radius: 12px;
+  border: 1px solid var(--Grey-4, #eaeefe);
+  background: linear-gradient(180deg, #dde7ff 1.4%, #fff 78.14%);
+}
+
+.faq-gradient {
+  background: var(
+    --grDIENT,
+    linear-gradient(180deg, #000 17.6%, #2c0065 97.83%)
+  );
+}
+
+.shadow-prem {
+  box-shadow: 0px 10px 25px 0px #ccd9ff;
+}
+.shadow-prem-btn {
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.prem-card-header {
+  background: linear-gradient(90deg, #1e0047 0%, #4024a5 100%);
+}
+
+.order-rep-gradient {
+  border-radius: 0px 0px 80px 0px;
+  border: 1px solid var(--Grey-4, #eaeefe);
+  background: linear-gradient(90deg, #eaeefe 0%, #fff 112.03%);
+}
+
+@media (min-width: 768px) {
+  .pd-back-img {
+    background-image: url(../../../../public/product-detail-img.webp);
+    background-repeat: no-repeat;
+    background-position: right;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background: linear-gradient(92deg, #2100ff 1.48%, #ff7039 74.21%);
+  }
+  100% {
+    background: linear-gradient(272deg, #2100ff 0.21%, #ff7039 74.91%);
+  }
+}
+
+.animated-gradient {
+  animation: gradientShift 3s ease-in-out infinite;
+  /* background-size: 200% 200%; */
+  transition: background 1s ease-in-out;
+}
+
+/* 2026-09-03 (round 1, commit b69ddc6d) — Price Trend "Download Free
+   Sample" CTA (PriceCarousel.tsx): pulsing amber ring, matching
+   price-watch.ai's buy-now buttons (`.subsPlan { border: 2px solid
+   #ffbc00; animation: 1.5s infinite pulse-border; }` — keyframes
+   extracted from price-watch.ai/buy-now/ devtools by the user).
+   RETIRED round 2 same day — team review: this ripple-once-then-fade
+   ring read as "near invisible" at normal viewing distance. Superseded
+   by the unified `.btn-highlighted` glow below, wired onto every
+   Request-Sample/CTA button site-wide, not just this one. Kept per
+   repo convention:
+
+   @keyframes pulse-border {
+     0% {
+       box-shadow:
+         0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+         0 8px 24px -6px rgba(61, 39, 0, 0.8),
+         0 0 28px 0 rgba(61, 39, 0, 0.5),
+         0 0 0 0 rgba(255, 209, 102, 0.7);
+     }
+     70% {
+       box-shadow:
+         0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+         0 8px 24px -6px rgba(61, 39, 0, 0.8),
+         0 0 28px 0 rgba(61, 39, 0, 0.5),
+         0 0 0 10px rgba(255, 209, 102, 0);
+     }
+     100% {
+       box-shadow:
+         0 0 0 1px rgba(255, 255, 255, 0.4) inset,
+         0 8px 24px -6px rgba(61, 39, 0, 0.8),
+         0 0 28px 0 rgba(61, 39, 0, 0.5),
+         0 0 0 0 rgba(255, 209, 102, 0);
+     }
+   }
+   .pt-pulse-border {
+     border: 2px solid #ffbc00;
+     animation: 1.5s infinite pulse-border;
+   }
+   @media (prefers-reduced-motion: reduce) {
+     .pt-pulse-border {
+       animation: none;
+     }
+   }
+*/
+
+/* 2026-09-03 (round 2) — UNIFIED "highlighted" CTA glow (`.btn-highlighted`).
+   `btn-highlighted` was already sprinkled on BannerCta.tsx and
+   report-sample/banner.tsx by round 1 with NO matching CSS anywhere —
+   a dead class name, pure no-op. Team feedback: the goal was never a
+   single button's ring, it's "highlight the button as much as
+   possible" on every Request-Sample/primary-CTA button site-wide, with
+   a reference screenshot of price-watch.ai-style neon halo buttons.
+   This is a persistent multi-layer blurred amber HALO that breathes in
+   size/intensity (rather than rippling once and vanishing like round
+   1's `pulse-border`) — box-shadow automatically follows the element's
+   own border-radius, so the same class works on pills, rounded-xl
+   cards and rounded-sm tabs alike. Colour is the shared `#ffbc00` CTA
+   token so the glow always reads as part of the button, not a
+   mismatched effect layered on top.
+
+   2026-09-03 (round 3) — two real bugs found in the wild (screenshot,
+   production-cost-report-store/[slug]): (1) the banner CTA's glow got
+   flat-CLIPPED because BannerCta.tsx sits inside
+   preseability-report/Banner.tsx's `<section ... overflow-hidden>`
+   (there for the decorative background pattern) — an outer box-shadow
+   glow can NEVER escape an `overflow:hidden` ancestor, no matter how
+   small; (2) the nav-strip "Request Sample" pill's glow was wide enough
+   to visibly wash over "Methodology" next to it (only `gap-3`/12px
+   between pills). Fixes: BannerCta.tsx now uses `.btn-highlighted-
+   contained` (inset, below) instead of the outer glow — same fix
+   pattern as ReportOverview.tsx's tab bar. The outer glow's own default
+   radius was also shrunk (was blur 16/32px + spread 4/12px, peaking at
+   28/56px + 8/20px — now 10/20px + 2/6px, peaking ~18/36 + 4/10) so it
+   reads as a tight halo hugging the button instead of a wide floodlight
+   bleeding into neighbours.
+
+   TO EXPERIMENT: every number that shapes the glow is a CSS custom
+   property with a default on `.btn-highlighted` below — override just
+   the ones you want to change, either in another CSS rule (more
+   specific selector or declared later) or inline via a Tailwind
+   arbitrary-property class, e.g.
+     className="btn-highlighted [--btn-glow-blur-2:40px] [--btn-glow-spread-2:14px]"
+   to make ONE instance bigger without touching every other button using
+   the class. The `50%` (brightest) keyframe below derives from these
+   same variables via `calc()`, so you only ever tune ONE set of
+   numbers, not two:
+     --btn-glow-color    "R, G, B" triplet (no rgba() wrapper) — default
+                          amber "255, 188, 0" to match the `#ffbc00` CTA
+                          fill. Swap for a different theme colour here.
+     --btn-glow-ring      solid ring width hugging the button edge.
+     --btn-glow-blur-1 /
+     --btn-glow-spread-1  the tight INNER soft layer — this is what
+                          reads as "the button is glowing" at a glance;
+                          shrink these first if a glow bleeds into
+                          neighbours.
+     --btn-glow-blur-2 /
+     --btn-glow-spread-2  the wider OUTER soft layer — the diffuse
+                          "halo" people notice from a distance; this is
+                          the one most likely to get clipped by an
+                          overflow:hidden ancestor, so shrink THIS first
+                          if you see a flat-cut edge like the banner bug
+                          above, or switch that instance to
+                          `.btn-highlighted-contained` instead (inset,
+                          can never clip, but reads as a dimmer effect
+                          since it can't extend past the button).
+   Wired onto: BannerCta.tsx (MCR/PCR-product in-banner CTA, now
+   `-contained`), report-sample/banner.tsx (PCR report banner CTA),
+   ExtLinks.tsx + AdditionalLinks.tsx (PCR/MCR nav-strip "Request
+   Sample" pill), PriceCarousel.tsx (Price Trend "Download Free Sample"
+   — replaces `.pt-pulse-border` above). */
+.btn-highlighted {
+  --btn-glow-color: 255, 188, 0;
+  --btn-glow-ring: 0.5px;
+  --btn-glow-blur-1: 3px;
+  --btn-glow-spread-1: 2px;
+  --btn-glow-blur-2: 6px;
+  --btn-glow-spread-2: 1px;
+  animation: btn-highlight-glow 1.6s ease-in-out infinite;
+}
+
+@keyframes btn-highlight-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 var(--btn-glow-ring) rgba(var(--btn-glow-color), 0.9),
+      0 0 var(--btn-glow-blur-1) var(--btn-glow-spread-1)
+        rgba(var(--btn-glow-color), 0.65),
+      0 0 var(--btn-glow-blur-2) var(--btn-glow-spread-2)
+        rgba(var(--btn-glow-color), 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 var(--btn-glow-ring) rgba(var(--btn-glow-color), 1),
+      0 0 calc(var(--btn-glow-blur-1) * 1.8) calc(var(--btn-glow-spread-1) * 2)
+        rgba(var(--btn-glow-color), 0.9),
+      0 0 calc(var(--btn-glow-blur-2) * 1.8)
+        calc(var(--btn-glow-spread-2) * 1.7) rgba(var(--btn-glow-color), 0.55);
+  }
+}
+
+/* Contained variant — same colour/rhythm, but INSET so it survives an
+   `overflow: hidden` ancestor that would clip an outer glow no matter
+   how small (the joined "Report summary | Request sample" tab bar in
+   report-sample/ReportOverview.tsx; BannerCta.tsx inside
+   preseability-report/Banner.tsx's decorative-pattern section). Tunable
+   the same way — override `--btn-glow-color` (used here for the inner
+   amber wash only; the ring itself stays white for contrast against
+   whatever fill the button already has) or `--btn-glow-ring-inset`. */
+.btn-highlighted-contained {
+  --btn-glow-color: 255, 188, 0;
+  --btn-glow-ring-inset: 2px;
+  animation: btn-highlight-glow-contained 1.6s ease-in-out infinite;
+}
+
+/* 2026-09-08 — Request-Sample white/red buttons (ExtLinks.tsx / AdditionalLinks.tsx
+   / report-sample/ReportOverview.tsx) tried to retint the pulse above via a
+   Tailwind arbitrary-property utility on the element itself, e.g.
+   `[--btn-glow-color:185,28,28]`. That silently lost to the default amber
+   `--btn-glow-color: 255, 188, 0` set on `.btn-highlighted-contained` right
+   above — Tailwind v4 emits its utilities inside `@layer utilities`, and this
+   file's rules are unlayered; unlayered ALWAYS beats layered regardless of
+   source order or specificity (see the identical note further down this
+   file, "WHY THESE SELECTORS WORK"), so the two declarations of the SAME
+   custom property on the SAME element resolved to this file's amber every
+   time. It read as a subtle amber wash on the old red backgrounds (easy to
+   miss) but showed up clearly as yellow once those buttons flipped to a
+   white background. Fix: declare the override HERE too — unlayered, same
+   specificity, declared AFTER `.btn-highlighted-contained`, so plain CSS
+   source order decides and this wins. */
+.btn-glow-red {
+  --btn-glow-color: 185, 28, 28;
+}
+
+/* 2026-09-08 — user request: pulse the "Request Sample" LABEL itself
+   between a dark red and a lighter red, back and forth, on top of the
+   existing white-bg/red-border/red-glow treatment above. Scoped to a span
+   around just the label text (not the whole button) so it never fights the
+   `.btn-fill-hover-invert` hover state, which flips the WHOLE button's text
+   to white once the red sweep lands — see the `:hover`/`:focus-visible`
+   overrides below, which cancel the pulse and fall back to `color: inherit`
+   so the label correctly turns solid white on hover instead of continuing
+   to cycle red shades on top of a now-red fill.
+   `#7a0000` (dark) is the same deep red already used as the "off" frame of
+   the price-trend Enquire-strip blink above — reused here for one
+   consistent dark-red token across the site rather than inventing a new one.
+   2026-09-08 (round 2) — user feedback: the light end (`#fca5a5`, pastel
+   pink) read as "too light". Swapped for `#c62828` (Material red-800) —
+   still a clearly dark, saturated red; the pulse now moves within a
+   dark-to-medium-dark range instead of reaching a pale tint.
+   Wired onto: ExtLinks.tsx (PCR product), AdditionalLinks.tsx (MCR),
+   report-sample/ReportOverview.tsx (PCR report) — the "Request Sample"
+   label text only. */
+@keyframes btnTextPulseRed {
+  0%,
+  100% {
+    color: #7a0000; /* dark red */
+  }
+  50% {
+    color: #c62828; /* still-dark red, only a little lighter */
+  }
+}
+.btn-text-pulse-red {
+  animation: btnTextPulseRed 1.6s ease-in-out infinite;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-fill-hover:hover .btn-text-pulse-red {
+    animation: none;
+    color: inherit;
+  }
+}
+.btn-fill-hover:focus-visible .btn-text-pulse-red {
+  animation: none;
+  color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-text-pulse-red {
+    animation: none;
+    color: #b91c1c;
+  }
+}
+
+/* 2026-09-08 (round 2) — user feedback: the pulsing INSET glow
+   (`.btn-highlighted-contained` + `.btn-glow-red` above) "is not looking
+   good" as a box-shadow on the new white-bg Request-Sample buttons.
+   ROUND 2 ATTEMPT (retired same day, preserved per repo rule "never delete
+   old code") — a THIN ring via the classic padding+mask "conic-gradient
+   ring" trick (`::after` pseudo, `mask-composite` punching out everything
+   except a padding-wide band). Looked correct on paper but rendered as a
+   raw diagonal WEDGE across the whole button in the browser instead of a
+   ring — `mask`/`mask-composite` silently failed to apply (a known
+   cross-engine fragility with this exact trick; screenshot evidence). Never
+   re-attempt the mask route for this effect without verifying render first:
+     .btn-border-loader { position: relative; isolation: isolate; }
+     .btn-border-loader::after {
+       content: ""; position: absolute; inset: 0; z-index: -1;
+       border-radius: inherit; padding: 2px;
+       background: conic-gradient(from 0deg, transparent 0deg, #7a0000 25deg, #b91c1c 55deg, transparent 90deg, transparent 360deg);
+       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+       -webkit-mask-composite: xor; mask-composite: exclude;
+       animation: btnBorderLoaderSpin 1.4s linear infinite;
+     }
+
+   ROUND 3 ATTEMPT (retired same day, preserved) — mask-FREE "double box":
+   an extra wrapper `<span>` around the button, whose own background was the
+   rotating gradient, the button inset by the wrapper's `padding`. Worked
+   geometrically but got dropped at user request — it needed a SEPARATE
+   radius decision on the new wrapper element, which the user explicitly
+   didn't want ("don't need to introduce radius ... use the current radius
+   only"), and it rotated the WRAPPER itself via `transform`, which (wrongly)
+   spins the ENTIRE box including the button's own text/icon if that
+   rotation is ever applied one level too high — exactly the tilted-pill bug
+   a live screenshot caught. Not reused.
+
+   ROUND 4 (current) — ZERO extra elements, ZERO masks, SOLID colours (user
+   request: no gradient blending for either the base ring or the moving
+   patch — hard-edged colour segments only). Uses the classic
+   `border: transparent` + two `background-clip`-scoped layers, entirely
+   inside the box's own background/border PAINT step — which happens before
+   `overflow` even applies, so it can never fight `.btn-fill-hover`'s
+   `overflow: hidden` (unlike the mask/wrapper attempts above, this needs no
+   inset math and no extra clipping region):
+     - layer 1: a flat white fill, clipped to `padding-box` (stops exactly
+       at the inner edge of the transparent border) — this is the button's
+       own background now, so the Tailwind `bg-white` utility on the caller
+       is redundant-but-harmless (this unlayered rule already wins the
+       colour regardless — same cascade-layers rule documented on
+       `.btn-glow-red` above).
+     - layer 2: a conic-gradient with HARD stops (no fade — two flat
+       colours, dark red `#7a0000` for most of the ring, brighter `#ef4444`
+       for one wider arc = the "moving patch"), clipped to `border-box` —
+       since the padding-box layer never reaches the border area, this is
+       ALL that shows there: a solid-colour ring with one solid-colour
+       patch on it.
+   Rotation: `conic-gradient(from var(--btn-border-angle), ...)` where
+   `--btn-border-angle` is a registered `@property` (below) animated
+   0deg→360deg — `@property` is what makes a custom property SMOOTHLY
+   interpolable across a `@keyframes` animation (an unregistered custom
+   property only jumps between keyframe values, it doesn't tween); this is
+   the standard modern technique for an animated gradient angle, no JS.
+   `border-radius` is NOT set here — the button's own existing Tailwind
+   radius class (`rounded-sm` / `rounded-tr-xl`) already governs it, and
+   both background layers automatically clip to whatever that radius is.
+   `.btn-highlighted-contained` / `.btn-glow-red` are left defined above,
+   UNUSED by these three buttons now but still wired onto BannerCta.tsx —
+   do not remove.
+   NOT verified in a live browser (user asked not to open one this round —
+   test on your end before relying on it further).
+   Wired onto: ExtLinks.tsx (PCR product), AdditionalLinks.tsx (MCR),
+   report-sample/ReportOverview.tsx (PCR report) — applied directly to the
+   button element itself, no wrapper. */
+@property --btn-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.btn-border-loader {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(
+        from var(--btn-border-angle),
+        #7a0000 0deg,
+        #7a0000 300deg,
+        #ef4444 300deg,
+        #ef4444 360deg
+      )
+      border-box;
+  animation: btnBorderLoaderSpin 1.6s linear infinite;
+}
+@keyframes btnBorderLoaderSpin {
+  to {
+    --btn-border-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-border-loader {
+    animation: none;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      #7a0000 border-box;
+  }
+}
+
+@keyframes btn-highlight-glow-contained {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 var(--btn-glow-ring-inset) rgba(255, 255, 255, 0.5);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow:
+      inset 0 0 0 var(--btn-glow-ring-inset) rgba(255, 255, 255, 0.95),
+      inset 0 0 20px 4px rgba(var(--btn-glow-color), 0.55);
+    filter: brightness(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-highlighted {
+    animation: none;
+    box-shadow:
+      0 0 0 var(--btn-glow-ring) rgba(var(--btn-glow-color), 0.9),
+      0 0 calc(var(--btn-glow-blur-2) * 1.2) calc(var(--btn-glow-spread-2) * 1.2)
+        rgba(var(--btn-glow-color), 0.6);
+  }
+  .btn-highlighted-contained {
+    animation: none;
+    box-shadow: inset 0 0 0 var(--btn-glow-ring-inset) rgba(255, 255, 255, 0.7);
+    filter: none;
+  }
+}
+
+/* 2026-09-03 (round 2, rebuilt after user review) — "gradually filling"
+   hover for every Request-Sample / primary-CTA pill. ROUND 1 (kept below
+   per repo rule "never delete old code") animated `background-size`
+   0%→100%, which is a PAINT-triggering property — the browser has to
+   repaint on every frame, so the sweep read as sluggish/half-hearted
+   ("laziest hover effect", user feedback 2026-09-03) instead of a crisp
+   wipe. This round switches to the well-known "sweep" technique (the one
+   behind Ian Lunn's Hover.css `hvr-sweep-to-right` and the reference
+   CodePen the user linked): a `::before` pseudo-element the same size as
+   the button, animated with `transform: scaleX()` — transform is
+   compositor-only (GPU), so the wipe is actually smooth, and
+   `transform-origin: 0 50%` makes it grow from the left edge exactly
+   like a colour flooding in from that side.
+
+   ROUND 1 (preserved per repo rule "never delete old code"):
+     .btn-fill-hover {
+       position: relative;
+       background-image: linear-gradient(
+         var(--btn-fill-color, currentColor),
+         var(--btn-fill-color, currentColor)
+       );
+       background-repeat: no-repeat;
+       background-position: left center;
+       background-size: 0% 100%;
+       transition:
+         background-size 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+         color 0.2s ease 0.25s;
+     }
+     .btn-fill-hover:hover,
+     .btn-fill-hover:focus-visible {
+       background-size: 100% 100%;
+       color: var(--btn-fill-text, inherit);
+     }
+
+   Why the pseudo-element doesn't cover the text (no z-index bump needed
+   on the text/icons themselves, so zero JSX changes): per the CSS2.1
+   painting-order spec, a stacking context paints (back→front) (1) the
+   element's own background, (2) NEGATIVE z-index descendants, (3) in-flow
+   block content, (4) floats, (5) in-flow inline content — i.e. the
+   button's own text — (6) z-index:auto/0 positioned descendants. Setting
+   `z-index: -1` on the pseudo puts it in bucket (2): still above the
+   button's flat background-color (bucket 1), but below every bit of
+   actual content (buckets 3-5) — a plain SOLID BAND that slides in behind
+   the label but in front of the fill colour, never needing the text/icon
+   to be manually re-stacked.
+
+   `isolation: isolate` on the button is the part ROUND 1 didn't need but
+   this one does: a bare `z-index:-1` searches up to the NEAREST ancestor
+   stacking context, which for these buttons could be several parents
+   away (a banner section, a sticky pricing card, a coloured tab strip) —
+   without `isolation: isolate` the pseudo could paint BEHIND that
+   ancestor's own opaque background and vanish entirely. `isolation:
+   isolate` forces the button itself to be that nearest stacking context,
+   so `z-index: -1` only ever escapes as far as this one button.
+
+   `border-radius: inherit` on the pseudo copies the button's own
+   radius — pseudo-elements don't inherit non-inherited properties by
+   default, but the `inherit` KEYWORD always copies the parent's computed
+   value regardless, so a pill button gets a pill-shaped sweep and a
+   square tab gets a square one, with no per-instance radius override
+   needed.
+
+   Same two tunables as round 1, set PER INSTANCE (Tailwind
+   arbitrary-property class, e.g. `[--btn-fill-color:#FFCA33]`, or in the
+   element's own inline `style` for JS-driven buttons):
+     --btn-fill-color  the solid colour that sweeps in (defaults to
+                        currentColor if unset — always override this).
+     --btn-fill-text   text colour once the fill completes (defaults to
+                        `inherit`) — set this on buttons whose idle text
+                        colour wouldn't read against the fill (e.g. the
+                        green-outline Price Trend CTA, which flips to
+                        white).
+
+   IMPORTANT for callers using inline `style`: set the base fill via
+   `backgroundColor`, never the `background` SHORTHAND — a shorthand
+   inline value resets `background-image`/`background-color` layering in
+   ways that can fight this class, and inline styles always beat a
+   stylesheet rule for the same longhand. (PriceCarousel.tsx's
+   `enquireCtaStyle` was fixed to `backgroundColor` for exactly this in
+   round 1 and stays that way.)
+
+   Wired onto: BannerCta.tsx, ExtLinks.tsx + AdditionalLinks.tsx
+   (Request Sample pill), report-sample/banner.tsx (PCR report banner
+   pill), report-sample/ReportOverview.tsx (Request-sample tab),
+   PriceCarousel.tsx (Price Trend "Download Free Sample").
+
+   `.btn-fill-hover-invert` is a SEPARATE opt-in modifier (add it
+   alongside `.btn-fill-hover`, don't rely on `.btn-fill-hover` alone) for
+   the one button whose text needs to flip once the fill lands —
+   PriceCarousel.tsx's green Price Trend CTA, whose idle green text would
+   otherwise disappear into its own green fill. Why not just fold this
+   into `.btn-fill-hover` unconditionally: the other five buttons keep
+   their idle text colour set via a plain Tailwind class (`text-[#06243A]`
+   — a normal class, no `!important`), and `.btn-fill-hover:hover` (a
+   class + pseudo-class, higher specificity) WOULD win over it — so a
+   blanket rule would have silently flipped their text to `inherit` on
+   hover too (the ambient section colour happens to be dark enough that
+   this went unnoticed in a screenshot, which is exactly the kind of
+   coincidental-not-correct behaviour worth not shipping). Scoping the
+   swap to only the button that actually declares `--btn-fill-text`
+   removes that risk instead of relying on the fallback never mattering. */
+/* 2026-09-03 (round 5) — `overflow: hidden` folded into the shared class
+   itself instead of being bolted onto individual call sites (BannerCta.tsx
+   and PriceCarousel.tsx had each grown their own ad-hoc `overflow-hidden`
+   Tailwind class to stop the sweep `::before` from visibly poking past a
+   rounded corner mid-transition). Centralising it here means every current
+   AND future `.btn-fill-hover` button gets the clip for free — no need to
+   remember to add it per instance again. This is safe precisely because
+   `overflow` only clips a box's DESCENDANTS (the `::before` pseudo counts
+   as one); it never clips the box's OWN `box-shadow` (used by the static
+   drop shadow and by `.btn-highlighted`'s glow on the same element) — that
+   only happens when an ANCESTOR has `overflow: hidden` and the shadow
+   bleeds past ITS bounds (see the `.btn-highlighted-contained` note above
+   for that separate, real bug). So folding it in here costs nothing.
+   OLD per-instance workaround (preserved per repo rule "never delete old
+   code" — now redundant, safe to leave or strip next time either file is
+   touched):
+     BannerCta.tsx      className="group overflow-hidden flex ..."
+     PriceCarousel.tsx  className="btn-highlighted overflow-hidden ..." */
+.btn-fill-hover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-fill-hover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--btn-fill-color, currentColor);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+}
+/* 2026-09-03 (round 5) — `:hover` split out from `:focus-visible` and
+   gated behind `(hover: hover) and (pointer: fine)` so the sweep only
+   fires on devices that can actually hover (mouse/trackpad). Without this,
+   `:hover` on a touchscreen applies on tap and then STAYS applied (there's
+   no pointer to move away and un-hover), so the fill looked "stuck" filled
+   in until the user tapped elsewhere. `:focus-visible` is left ungated —
+   that's keyboard-driven (Tab), not a hover state, and touch devices don't
+   produce it, so there's nothing to gate there. */
+@media (hover: hover) and (pointer: fine) {
+  .btn-fill-hover:hover::before {
+    transform: scaleX(1);
+  }
+  .btn-fill-hover-invert:hover {
+    color: var(--btn-fill-text, inherit);
+    transition: color 0.25s ease 0.1s;
+  }
+}
+.btn-fill-hover:focus-visible::before {
+  transform: scaleX(1);
+}
+.btn-fill-hover-invert:focus-visible {
+  color: var(--btn-fill-text, inherit);
+  transition: color 0.25s ease 0.1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-fill-hover::before {
+    transition: none;
+  }
+  .btn-fill-hover-invert:hover,
+  .btn-fill-hover-invert:focus-visible {
+    transition: none;
+  }
+}
+
+.pcr-banner-gradient {
+  background: var(
+    --PR-gradient,
+    linear-gradient(90deg, rgba(120, 71, 220, 0) -5.62%, #5526b7 126.61%),
+    #000
+  );
+}
+
+.pr-gradient-1 {
+  background: var(
+    --PR-gradient,
+    linear-gradient(90deg, rgba(120, 71, 220, 0) -5.62%, #5526b7 126.61%),
+    #000
+  );
+}
+/* @media (max-width: 767px) {
+} */
+/* @media (min-width: 768px) {
+  .pcr-banner-img {
+    background-image: url(../../../../public/pcr-banner-bg.webp);
+    background-size: cover;
+  }
+} */
+.nav-links-gradients {
+  background: linear-gradient(180deg, #f7f8fc 0%, #fff 100%);
+}
+
+/* .banner-left-img {
+  background-image: url(../../../../public/banner-left-img.png);
+} */
+
+.sourcing-compass-banner {
+  @media (max-width: 767px) {
+    background:
+      linear-gradient(90deg, rgba(120, 71, 220, 0) 2.99%, #804fe3 100%), #000;
+  }
+}
+
+.sourcing-compass-key {
+  background: url("/sourcing-compass/key.webp");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.sourcing-compass-key-active-caro {
+  border-radius: 8px;
+  border-top: 8px solid var(--light-purple, #ba99ff);
+  background: rgba(27, 27, 27, 0.42);
+  backdrop-filter: blur(7.699999809265137px);
+}
+.sourcing-compass-key-caro {
+  border-radius: 8px;
+  border-top: 8px solid transparent;
+  background: rgba(27, 27, 27, 0.42);
+  backdrop-filter: blur(7.699999809265137px);
+}
+
+.sourcing-compass-features {
+  background: url("/sourcing-compass/our-feature-bg-blend.webp") no-repeat;
+  background-size: cover;
+  mix-blend-mode: overlay;
+  /* background: url('/sourcing-compass/our-feature-bg.webp'); */
+  /* mix-blend-mode:overlay; */
+}
+
+.sourcing-compass-methodology {
+  background: url("/sourcing-compass/methodology.webp") no-repeat;
+  background-size: contain;
+  background-position: center bottom;
+  /* background: url('/sourcing-compass/our-feature-bg.webp'); */
+  /* mix-blend-mode:overlay; */
+}
+
+.internal-nav-links {
+  filter: drop-shadow(0px 4px 12px #cfcfcf);
+}
+
+.faq-box-shadow {
+  box-shadow: 1px 2px 8px 0px rgba(218, 218, 218, 0.25);
+}
+
+.industrial-product-list-gradient {
+  background: linear-gradient(67deg, #e5eff8 0%, #ebe1ff 100%);
+}
+
+.industrial-product-card:hover {
+  background: var(--purple-1, #7847dc);
+  /* box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.25); */
+  box-shadow: 0px 2px 4px 0px rgba(120, 71, 220, 0.25);
+  color: white;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.mcr-case-study-gradient {
+  background: var(
+    --grDIENT,
+    linear-gradient(180deg, #000 17.6%, #2c0065 97.83%)
+  );
+}
+
+.mcr-custom-pagination .swiper-pagination-bullet {
+  /* background-color: var(--gray-iv) !important; */
+  @apply sm:w-8 w-4 h-1 md:w-12 md:h-1.5 rounded-none;
+}
+.mcr-custom-pagination .swiper-pagination-bullet-active {
+  background-color: var(--blue-4);
+}
+
+/* common css for Report detail of pcr */
+.report-detail table {
+  @apply w-full border border-collapse;
+}
+.report-detail table td {
+  @apply w-fit p-2 border border-collapse;
+}
+
+/* PCR Reports Summary */
+.pcr-reports-summary p {
+  @apply text-black-2 leading-8 mb-4;
+}
+.pcr-reports-summary p:first-child {
+  @apply text-black-2 leading-8 mb-4;
+}
+
+.pcr-reports-summary p strong {
+  @apply font-medium! text-black-1;
+}
+
+/* .pcr-reports-summary p:nth-child(2) {
+  @apply mb-4 font-medium text-black-1;
+} */
+
+.pcr-reports-summary > h3 {
+  @apply text-lg leading-7 font-medium my-4 mb-2;
+}
+
+/* UL without nested UL */
+.pcr-reports-summary > ul:not(:has(ul)) {
+  @apply text-base leading-7 font-normal list-disc pl-8;
+}
+/* UL with nested UL */
+.pcr-reports-summary > ul:has(ul) {
+  @apply text-lg leading-7 font-medium text-purple-1;
+}
+
+.pcr-reports-summary > ul:has(ul) > li {
+  @apply mb-6;
+}
+.pcr-reports-summary > ul:has(ul) > li:last-child {
+  @apply mb-0;
+}
+
+.pcr-reports-summary > ul:has(ul) > li > ul {
+  @apply list-disc text-base leading-6 font-normal flex flex-col gap-2 mt-1 ml-8 text-black-1;
+}
+
+/* .reverse-swiper {
+  @apply rotate-180;
+} */
+
+.reverse-swiper .swiper-wrapper {
+  @apply rotate-180;
+}
+.reverse-swiper .swiper-wrapper .swiper-slide {
+  @apply rotate-180;
+}
+
+.category-compass-carousel .my-swiper:hover .swiper-wrapper {
+  animation-play-state: paused;
+}
+.category-compass-carousel .my-swiper .swiper-wrapper {
+  animation: smooth-scroll 30s linear infinite;
+}
+
+/* MCR Reports Detail Page */
+.mcr-report-summary div:first-child {
+  @apply space-y-4;
+}
+
+.mcr-report-summary h2 {
+  @apply xl:text-[38px] lg:text-[30px] text-[25px] font-medium! text-purple-1 bg-gray-4 p-2;
+}
+
+.mcr-report-summary p {
+  @apply text-black-2 leading-8;
+}
+
+.mcr-report-summary a {
+  @apply text-blue-1 underline;
+}
+
+.mcr-report-summary ul {
+  @apply list-disc list-outside pl-8 leading-6 text-black-2;
+}
+
+.mcr-report-summary ol {
+  @apply list-disc list-outside pl-8 leading-6 text-black-2;
+}
+
+.mcr-report-summary ul strong {
+  @apply text-black-1;
+}
+
+.mcr-report-summary ol strong {
+  @apply text-black-1;
+}
+.mcr-report-summary h3 {
+  @apply text-purple-1 bg-gray-4 p-2 xl:text-[30px] lg:text-[24px] text-[18px] font-medium;
+}
+.mcr-report-summary br {
+  @apply hidden;
+}
+
+/* Force every heading coming from the report summary API to be left-aligned.
+   The summary wrapper is text-justify, so headings would otherwise inherit
+   justified alignment — only the headings get text-left, body text unchanged. */
+.mcr-report-summary h1,
+.mcr-report-summary h2,
+.mcr-report-summary h3,
+.mcr-report-summary h4,
+.mcr-report-summary h5,
+.mcr-report-summary h6 {
+  @apply text-left;
+}
+
+.mcr-report-summary table,
+.mcr-report-summary table td,
+.mcr-report-summary table th {
+  @apply border border-collapse p-2 text-left;
+}
+
+@media only screen and (min-width: 1200px) {
+  /* Height cap removed 2026-05-26 — mirrors the PCR fix at
+     `.pcr-key-insights-table .stn-pad-x` further down this file
+     (production-cost-report-store/[slug] reference, see "pcr pages" band).
+     The 1260px clamp was forcing tall MCR key-insights tables to overflow
+     into the section below; let it grow with content instead. */
+  /* .mcr-key-insights-table .stn-pad-x {
+    height: 1260px;
+  } */
+}
+/* .mcr-key-insights-table h3 {
+  font-size: 38px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+@media only screen and (max-width: 1200px) {
+  .mcr-key-insights-table h3 {
+    font-size: 30px;
+    font-weight: 500;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .mcr-key-insights-table h3 {
+    font-size: 22px;
+    font-weight: 500;
+  }
+} */
+.mcr-key-insights-table .report-title-head {
+  font-size: 38px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+@media only screen and (max-width: 1200px) {
+  .mcr-key-insights-table .report-title-head {
+    font-size: 30px;
+    font-weight: 500;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .mcr-key-insights-table .report-title-head {
+    font-size: 22px;
+    font-weight: 500;
+  }
+}
+.mcr-key-insights-table p {
+  font-size: 18px;
+  color: #fff;
+}
+.mcr-key-insights-table .key-in-image-area {
+  position: relative;
+}
+@media only screen and (min-width: 1200px) {
+  /* Container height removed 2026-05-26 — same rationale as the PCR mirror at
+     `.pcr-key-insights-table .key-in-image-area` further down this file.
+     A fixed 372px on the WRAPPER was capping the section and forcing tall
+     tables to overflow into the next section; pin the decorative bg <Image>
+     to Figma's 372px on the `> img` instead. The image is position:absolute
+     (Tailwind), so it stays anchored to the top of .key-in-image-area while
+     the wrapper grows with the table, and content past 372px lands on
+     .table-area's own gradient (see below) with no visual seam. */
+  /* .mcr-key-insights-table .key-in-image-area {
+    height: 372px;
+  } */
+  .mcr-key-insights-table .key-in-image-area > img {
+    height: 372px;
+  }
+}
+.mcr-key-insights-table .table-area {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff 0%, #deeaff 100%);
+  width: 100%;
+  max-width: 100vw;
+  margin-top: 12px;
+}
+
+.mcr-key-insights-table .table-area h2 {
+  @apply hidden;
+}
+.mcr-key-insights-table .table-area table th {
+  @apply hidden;
+}
+.mcr-key-insights-table .table-area table a {
+  @apply text-blue-1;
+}
+/* First-row hide commented out 2026-05-26 — mirrors the PCR fix at
+   `.pcr-key-insights-table .table-area table tr:first-child`. The backend
+   now ships meaningful first-row content (no separate banner row), so
+   hiding it lost real data. Keep the rule as a comment for revert traceability. */
+/* .mcr-key-insights-table .table-area table tr:first-child {
+  @apply hidden;
+} */
+.mcr-key-insights-table .table-area strong {
+  font-family: "Lora", serif;
+  /* display: block; */
+  color: #141414;
+  font-size: 16px;
+}
+.mcr-key-insights-table .table-area table {
+  width: 100%;
+  min-width: 320px;
+  border-collapse: collapse;
+}
+.mcr-key-insights-table .table-area table td:first-child strong {
+  color: #000;
+  font-weight: 700;
+  width: 200px;
+  display: block;
+}
+@media screen and (max-width: 567px) {
+  .mcr-key-insights-table .table-area table td:first-child strong {
+    width: 120px;
+  }
+}
+.mcr-key-insights-table .table-area table td:not(:first-child) {
+  color: #545454;
+  font-weight: 400;
+}
+.mcr-key-insights-table .table-area table td {
+  padding: 14px 16px;
+  font-size: 16px;
+}
+@media only screen and (max-width: 767px) {
+  .mcr-key-insights-table .table-area table td {
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+}
+
+/* toc */
+.mcr-report-toc > div > p {
+  @apply leading-10;
+}
+.mcr-report-toc strong {
+  @apply text-purple-1 font-medium text-2xl leading-12;
+}
+.mcr-report-toc strong {
+  font-family: "Lora", serif;
+}
+
+/* price trend product detail */
+
+.price-trend-analytic-description a {
+  @apply text-blue-1 font-medium underline;
+}
+
+.price-trend-analytic-description h2 {
+  @apply text-purple-1 text-[38px] font-medium desk-sm:text-[30px] tab-sm:text-[25px] mb-4;
+}
+
+.price-trend-analytic-description p {
+  @apply text-black-2 my-2 leading-relaxed text-justify;
+}
+
+/* .price-trend-analytic-description p br {
+  @apply hidden;
+} */
+
+.price-trend-analytic-description blockquote + p {
+  @apply mb-0;
+}
+
+.price-trend-analytic-description p + table {
+  @apply bg-white border border-gray-4 rounded-md md:min-w-[600px] w-full text-left border-collapse my-4;
+}
+
+.price-trend-analytic-description p + table tbody tr:first-child {
+  @apply bg-gray-4 text-purple-2;
+}
+
+.price-trend-analytic-description p + table tbody tr:first-child td {
+  @apply px-4 py-2 font-medium whitespace-nowrap;
+}
+
+.price-trend-analytic-description p + table tbody tr:first-child td strong {
+  @apply font-medium;
+}
+
+.price-trend-analytic-description p + table tbody {
+  @apply text-black;
+}
+
+.price-trend-analytic-description p + table tbody tr td {
+  @apply px-4 py-2 whitespace-nowrap;
+}
+
+/* dynamic price analytic html change */
+.price-trend-analytic-description .table-container {
+  @apply w-full overflow-x-auto mb-2 max-h-[200px];
+}
+
+.price-trend-analytic-description .table-container table {
+  @apply bg-white border border-gray-4 rounded-md md:min-w-[600px] w-full text-left border-collapse my-4;
+}
+
+.price-trend-analytic-description .table-container table th {
+  @apply px-4 py-2 font-medium;
+}
+
+.price-trend-analytic-description .table-container table tbody tr:first-child {
+  @apply bg-gray-4 text-purple-2 sticky -top-1;
+}
+
+.price-trend-analytic-description
+  .table-container
+  table
+  tbody
+  tr:first-child
+  td {
+  @apply px-4 py-2 font-medium whitespace-nowrap;
+}
+
+.price-trend-analytic-description
+  .table-container
+  table
+  tbody
+  tr:first-child
+  td
+  strong {
+  @apply font-medium;
+}
+
+.price-trend-analytic-description .table-container table tbody {
+  @apply text-black;
+}
+.price-trend-analytic-description .table-container table tbody tr td {
+  @apply px-4 py-2 whitespace-nowrap;
+}
+
+.price-trend-analytic-description .table-container + p {
+  @apply mb-4!;
+}
+.price-trend-analytic-description .table-container + p strong {
+  @apply font-["Inter",sans-serif] text-black-1 text-base;
+}
+
+.price-trend-analytic-description p:not(:first-child) {
+  @apply mb-2;
+}
+
+.price-trend-analytic-description p strong {
+  @apply text-lg md:text-2xl text-purple-2 font-medium font-["Lora",serif];
+}
+.price-trend-analytic-description p span u strong,
+.price-trend-analytic-description p u span strong,
+.price-trend-analytic-description p span strong u,
+.price-trend-analytic-description p u strong span,
+.price-trend-analytic-description p strong span u,
+.price-trend-analytic-description p strong u span {
+  @apply text-lg md:text-2xl text-purple-2 font-medium;
+}
+
+.price-trend-analytic-description ul {
+  @apply list-disc list-outside text-base font-normal flex flex-col gap-2 my-2 ml-8 text-justify text-black-2;
+}
+.price-trend-analytic-description ul li strong {
+  @apply text-black-1;
+}
+
+.price-trend-product-overview a {
+  @apply mt-6 text-[var(--blue-1)];
+}
+
+.price-trend-product-overview .data-container h3 {
+  @apply relative bg-gray-4 px-4 md:px-[36px] py-3 text-lg md:text-4xl font-normal! text-purple-2 text-left;
+}
+
+.price-trend-product-overview .data-container h3 strong {
+  @apply font-medium!;
+}
+.price-trend-product-overview .data-container h2 {
+  @apply relative bg-gray-4 px-4 md:px-[36px] py-3 text-lg md:text-4xl text-purple-2 text-left font-medium;
+}
+
+.price-trend-product-overview .data-container h2 strong {
+  @apply font-medium!;
+}
+
+.price-trend-product-overview .upper-data-container-1 h3:last-child {
+  @apply hidden;
+}
+
+.price-trend-product-overview .data-container p {
+  @apply my-6 px-4 md:px-[36px] text-base text-black-2 leading-relaxed;
+}
+
+.price-trend-product-overview .data-container > ul {
+  @apply px-4 md:px-[36px] list-disc ml-4 mt-6 text-black-2 space-y-2;
+}
+
+.price-trend-product-overview .data-container-2 {
+  @apply relative;
+}
+
+.price-trend-product-overview .data-container-2 > * {
+  @apply px-4 md:px-[36px];
+}
+
+.price-trend-product-overview .data-container-2 h2 {
+  @apply relative px-4 md:px-[36px] bg-gray-4 py-3 text-[25px] md:text-[38px] font-normal! text-purple-2 text-left;
+}
+
+.price-trend-product-overview .data-container-2 h2 strong {
+  @apply font-medium!;
+}
+/* .price-trend-product-overview .data-container-2 h3 {
+  @apply relative px-4 md:px-[36px] bg-gray-4 py-3 text-[25px] md:text-[38px] font-normal! text-purple-2 text-left;
+}
+
+.price-trend-product-overview .data-container-2 h3 strong {
+  @apply font-medium!;
+} */
+
+/* .price-trend-product-overview .data-container-2 ul {
+  @apply list-disc ml-4 mt-6 text-black-2 space-y-2;
+} */
+
+/* .price-trend-product-overview .data-container-2 h3:last-child {
+  @apply hidden;
+} */
+
+.price-trend-product-overview .data-container-2 p {
+  @apply my-6 px-4 md:px-[36px] text-base md:text-lg text-black-2 leading-relaxed;
+}
+
+.price-trend-product-overview .data-container-2 table {
+  @apply my-6 mx-4 md:mx-[36px] text-base md:text-lg leading-relaxed border;
+}
+.price-trend-product-overview .data-container-2 table td {
+  @apply border border-collapse p-2;
+}
+
+/* Historical Price Trend CSS */
+.historical-price-trend-container p {
+  @apply text-black-2 leading-relaxed my-4;
+}
+.historical-price-trend-container p:has(a) {
+  @apply mb-0;
+}
+
+.historical-price-trend-container p strong {
+  @apply block text-lg md:text-[30px] text-purple-1 py-2 border-b border-gray-5 my-2 font-medium font-["Lora",serif];
+}
+
+.historical-price-trend-container .table-container {
+  @apply w-full overflow-x-auto mt-4;
+}
+
+.historical-price-trend-container .table-container table {
+  @apply bg-white border border-gray-4 rounded-md md:min-w-[600px] w-full text-left border-collapse my-4;
+}
+
+.historical-price-trend-container .table-container table tbody tr:first-child {
+  @apply bg-gray-4 text-purple-2;
+}
+
+.historical-price-trend-container
+  .table-container
+  table
+  tbody
+  tr:first-child
+  td {
+  @apply px-4 py-2 font-medium whitespace-nowrap;
+}
+
+.historical-price-trend-container
+  .table-container
+  table
+  tbody
+  tr:first-child
+  td
+  strong {
+  @apply font-medium;
+}
+
+.historical-price-trend-container .table-container table tbody {
+  @apply text-black;
+}
+.historical-price-trend-container .table-container table tbody tr td {
+  @apply px-4 py-2 whitespace-nowrap;
+}
+
+.historical-price-trend-container .table-container + p strong {
+  @apply text-black-1 text-base m-0 p-0 border-b-0;
+}
+.historical-price-trend-container .table-container + p br {
+  @apply hidden;
+}
+.historical-price-trend-container a {
+  @apply text-blue-1 underline;
+}
+
+/* Bullet / numbered lists from the API description (added 2026-07-08).
+   Some price-trend products (e.g. styrene-butadiene-rubber-price-trends) send
+   <ul>/<ol>/<li> inside the historical description HTML. Tailwind's preflight
+   resets list-style + indentation to none, so without these rules the bullets
+   render as flat, marker-less lines. Every selector below is scoped to
+   .historical-price-trend-container, so no global <ul>/<ol> styling leaks to
+   the rest of the site — this only affects the historical accordion body
+   (HistoricalPriceTrend.tsx + the price-trend-clean PtHistoricalAccordion.tsx,
+   the only two consumers of this container class). Text sizing/colour mirrors
+   the sibling `p` rule above so list items read identically to paragraphs. */
+.historical-price-trend-container ul {
+  @apply list-disc pl-6 md:pl-8 my-4 space-y-2;
+}
+.historical-price-trend-container ol {
+  @apply list-decimal pl-6 md:pl-8 my-4 space-y-2;
+}
+.historical-price-trend-container li {
+  @apply text-base text-black-2 leading-relaxed;
+}
+/* Nested lists: tighten the vertical gap and switch the marker glyph so the
+   hierarchy stays legible when the API nests a <ul>/<ol> inside an <li>. */
+.historical-price-trend-container ul ul {
+  @apply list-[circle] my-2;
+}
+.historical-price-trend-container ol ol {
+  @apply list-[lower-alpha] my-2;
+}
+
+/* .price-trend-product-overview .data-container-1 h3:first-child::before {
+  content: "";
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 10px;
+  height: 70%;
+  width: 2px;
+  background-color: var(--purple-2);
+} */
+
+/* pcr pages */
+
+@media only screen and (min-width: 1200px) {
+  /* .pcr-key-insights-table .stn-pad-x {
+    height: 920px;
+  } */
+}
+.pcr-key-insights-table h3 {
+  font-size: 38px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+@media only screen and (max-width: 1200px) {
+  .pcr-key-insights-table h3 {
+    font-size: 30px;
+    font-weight: 500;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .pcr-key-insights-table h3 {
+    font-size: 22px;
+    font-weight: 500;
+  }
+}
+.pcr-key-insights-table p {
+  font-size: 18px;
+  color: #fff;
+}
+.pcr-key-insights-table .key-in-image-area {
+  position: relative;
+}
+@media only screen and (min-width: 1200px) {
+  /* .pcr-key-insights-table .key-in-image-area {
+    height: 372px;
+  } */
+  /* Container height removed above so it grows with the table (was capping the
+     section and causing tall tables to overflow into the Reports section below).
+     Pin the decorative bg <Image> to Figma's 372px instead — it's position:absolute
+     (Tailwind), so it stays at the top of .key-in-image-area and the table content
+     past 372px lands on .table-area's own gradient (see below) with no visual break. */
+  .pcr-key-insights-table .key-in-image-area > img {
+    height: 372px;
+  }
+}
+.pcr-key-insights-table .table-area {
+  overflow-x: auto;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff 0%, #deeaff 100%);
+  width: 100%;
+  max-width: 100vw;
+  margin-top: 12px;
+}
+
+.pcr-key-insights-table .table-area h2 {
+  @apply hidden;
+}
+.pcr-key-insights-table .table-area table th {
+  @apply hidden;
+}
+/* .pcr-key-insights-table .table-area table tr:first-child {
+  @apply hidden;
+} */
+.pcr-key-insights-table .table-area strong {
+  font-family: "Lora", serif;
+  /* display: block; */
+  color: #141414;
+  font-size: 16px;
+}
+.pcr-key-insights-table .table-area table {
+  width: 100%;
+  min-width: 320px;
+  border-collapse: collapse;
+}
+.pcr-key-insights-table .table-area table td:first-child strong {
+  color: #000;
+  font-weight: 700;
+  width: 200px;
+  display: block;
+}
+@media screen and (max-width: 567px) {
+  .pcr-key-insights-table .table-area table td:first-child strong {
+    width: 120px;
+  }
+}
+.pcr-key-insights-table .table-area table td:not(:first-child) {
+  color: #545454;
+  font-weight: 400;
+}
+.pcr-key-insights-table .table-area table td {
+  padding: 14px 16px;
+  font-size: 16px;
+}
+@media only screen and (max-width: 767px) {
+  .pcr-key-insights-table .table-area table td {
+    padding: 8px 6px;
+    font-size: 14px;
+  }
+}
+
+.pcr-product-report-detail h2 {
+  @apply hidden;
+}
+
+.pcr-product-report-detail table {
+  @apply border border-collapse border-purple-1 shadow-sm;
+}
+
+.pcr-product-report-detail table td strong {
+  @apply text-purple-1 font-medium;
+}
+
+.pcr-product-report-detail table th {
+  @apply border border-purple-1 md:p-4 bg-gray-4 text-purple-2 font-medium text-left text-base;
+}
+.pcr-product-report-detail table td {
+  @apply border border-purple-1 md:p-4 bg-white;
+}
+/* pcr-product-overview */
+.pcr-product-overview {
+  @apply space-y-4;
+}
+.pcr-product-overview a{
+  @apply text-blue-1 hover:underline;
+}
+.pcr-product-overview ul {
+  @apply list-disc pl-4;
+}
+.pcr-product-overview h2 {
+  @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[38px] lg:text-[30px] text-[25px] font-medium xl:leading-normal text-left;
+}
+.pcr-product-overview h2 strong {
+  @apply font-medium;
+}
+.pcr-product-overview h3 strong {
+  @apply font-medium leading-normal;
+}
+.pcr-product-overview h3 {
+  @apply py-4 px-2 text-purple-2 bg-gray-4 xl:text-[30px] lg:text-[25px] text-[18px] text-left font-medium leading-normal;
+}
+
+/* News and Articel */
+
+.custom-pagination-news
+  .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  @apply bg-blue-4;
+}
+
+.custom-pagination-blog
+  .swiper-pagination-bullet.swiper-pagination-bullet-active {
+  @apply bg-blue-4;
+}
+
+.article-description .table-container {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.article-description h1,
+.article-description h2,
+.article-description h3,
+.article-description h4,
+.article-description h5,
+.article-description h6 {
+  font-weight: 500;
+  font-size: 18px;
+}
+.article-description h2 {
+  @apply text-purple-1 bg-gray-4 p-2 md:text-2xl;
+}
+.article-description h3 {
+  @apply text-purple-1 bg-gray-4 p-2;
+}
+
+.article-description a {
+  @apply text-blue-1 font-medium underline;
+}
+
+.article-description ul {
+  @apply list-disc pl-4 ml-4;
+}
+
+.article-description table,
+.article-description table td,
+.article-description table th {
+  @apply border border-collapse p-2 text-left;
+}
+
+/* press release detail  */
+.press-release-report-description {
+}
+.press-release-report-description strong {
+  @apply font-medium text-lg text-black-1 wrap-anywhere;
+}
+
+.press-release-report-description p {
+  @apply font-normal text-base text-black-2;
+}
+
+.press-release-report-description ul {
+  @apply font-normal text-base text-black-2 list-disc ml-5;
+}
+
+.faq-content p a {
+  @apply text-blue-1 capitalize;
+}
+
+/* forms */
+/* default/captcha */
+.captcha-default .child-wrapper {
+  @apply border border-gray-5 bg-transparent;
+}
+
+.captcha-default > div {
+  @apply flex-wrap lg:flex-nowrap;
+}
+
+.captcha-default .input-container {
+  @apply bg-white border border-gray-4;
+}
+
+/* priceindex/subscription */
+.captcha-priceindex-subscription > div {
+  @apply flex-wrap sm:flex-nowrap;
+}
+
+.captcha-priceindex-subscription .child-wrapper {
+  @apply border border-gray-4 bg-gray-4;
+}
+
+.captcha-priceindex-subscription .input-container {
+  @apply bg-gray-1 border border-gray-4;
+}
+
+/*price-trend-products/PriceTrendForm/ */
+.captcha-price-trend-form > div {
+  @apply flex-wrap lg:flex-nowrap;
+}
+.captcha-price-trend-form .child-wrapper {
+  @apply bg-transparent text-white border border-[#4E4E4E];
+}
+.captcha-price-trend-form .input-container {
+  @apply bg-transparent border border-[#4E4E4E] text-white;
+}
+.captcha-price-trend-form button svg {
+  color: white;
+}
+
+/* /contact-us/GetinTouch/ContactForm */
+.captcha-contact-us > div {
+  @apply flex-wrap lg:flex-nowrap;
+}
+.captcha-contact-us .child-wrapper {
+  @apply bg-gray-4 border border-gray-4;
+}
+.captcha-contact-us .input-container {
+  @apply bg-gray-1 border border-gray-4;
+}
+
+/* /cost-analysis/[[slug]]/requestsample */
+.captcha-requestsample > div {
+  @apply flex-wrap sm:flex-nowrap;
+}
+.captcha-requestsample .child-wrapper {
+  @apply bg-gray-4 border border-gray-4;
+}
+.captcha-requestsample .input-container {
+  @apply bg-gray-1 border border-gray-4;
+}
+
+/* /homepage/contact-form */
+.captcha-hompage-contact-form > div {
+  @apply flex-wrap sm:flex-nowrap;
+}
+.captcha-hompage-contact-form .child-wrapper {
+  @apply bg-transparent text-white border border-contact-form-border;
+}
+.captcha-hompage-contact-form .input-container {
+  @apply bg-transparent border border-contact-form-border;
+}
+.captcha-hompage-contact-form button svg {
+  color: white;
+}
+
+/* /homepage/contact-form */
+.captcha-blog-and-news > div {
+  /* 2026-06-19 — Keep the captcha canvas + "Enter Captcha Code" input on the
+     SAME row at the same breakpoint the form fields go 2-col. This rule used to
+     be viewport-based (`flex-wrap md:flex-nowrap lg:flex-wrap`): no-wrap only in
+     the md viewport range, then wrapping AGAIN at `lg:` — which pushed the input
+     below the canvas in the blog/news sidebar on screens ≥1024px. The
+     `.captcha-blog-and-news` root sits inside the form's `@container`
+     (ContactUs.tsx), so we now key off the FORM's own width via `@sm` — the same
+     breakpoint the grid uses for 2-col (ContactUs.tsx `defaultGridClass`). So the
+     canvas + input share a row exactly when the form is wide enough, and wrap
+     only on a genuinely narrow form. Used ONLY by the blog/news ContactUs form.
+
+     2026-06-22 — Keyed to the SAME non-monotonic md/lg/1280 VIEWPORT chain as
+     the grid (ContactUs.tsx defaultGridClass), so the captcha row breaks in step
+     with the 1↔2 col switch. The canvas + input share one row (`flex-nowrap`)
+     exactly when the form is WIDE — the md full-width band (768–1023) and the
+     ≥1280 sidebar 2-col band — and stack (`flex-wrap`: canvas + refresh on row 1,
+     the `w-full` "Enter Captcha Code" input dropping to row 2) when the form is
+     narrow — mobile (<768) and the lg sidebar (1024–1279):
+       • base  (<768)      → flex-wrap     (narrow, stacked)
+       • md    (768–1023)  → flex-nowrap   (full-width form, one row)
+       • lg    (1024–1279) → flex-wrap     (narrow sidebar, stacked)
+       • ≥1280 (xl)        → flex-nowrap   (sidebar 2-col, one row)
+     `gap-y-2` tightens the wrapped row-gap (was the flex `gap-3` / 12px in both
+     axes) so the 2-line captcha isn't over-spaced vertically while keeping the
+     12px horizontal gap between canvas and button.
+     Why viewport not container: see the ContactUs.tsx defaultGridClass note —
+     the lg/xl sidebar widths overlap, so only the viewport can tell the bands
+     apart. History: `flex-wrap md:flex-nowrap lg:flex-wrap` (no 1280 re-enable →
+     ≥1280 stayed wrapped) → container detour (`@sm`/`@min-[388px]`/`@min-[354px]`/
+     `min-[1280px]`, which dropped the md/lg chain → md full-width form wrapped
+     wrong). This restores md/lg AND adds the missing `min-[1280px]:flex-nowrap`.
+     OLD (preserved per repo rule "never delete old code"):
+       @apply flex-wrap md:flex-nowrap lg:flex-wrap;
+       @apply flex-wrap @sm:flex-nowrap;
+       @apply flex-wrap gap-y-2 @min-[388px]:flex-nowrap;
+       @apply flex-wrap gap-y-2 @min-[354px]:flex-nowrap;
+       @apply flex-wrap gap-y-2 min-[1280px]:flex-nowrap;
+       (min-[1280px] lost cascade to lg) @apply ... min-[1280px]:flex-nowrap; */
+  @apply flex-wrap gap-y-2 md:flex-nowrap lg:flex-wrap xl:flex-nowrap;
+}
+.captcha-blog-and-news .child-wrapper {
+  @apply bg-transparent text-white border border-contact-form-border;
+}
+.captcha-blog-and-news .input-container {
+  @apply bg-white/13 text-white border border-contact-form-border;
+}
+.captcha-blog-and-news button svg {
+  color: white;
+}
+
+.procure-counter {
+  opacity: 0.89;
+  background: var(--linear-1, linear-gradient(90deg, #2100ff 0%, #ae0dff 100%));
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn-highlight {
+  @apply text-white rounded-full border-none bg-gradient-to-r from-[#4908D9] to-[#FF6A2E];
+}

@@ -1,0 +1,13 @@
+import { Children } from "@/types";
+
+interface Props {
+  children: Children;
+}
+
+function BlogListingLayout(props: Props) {
+  const { children } = props;
+
+  return <>{children}</>;
+}
+
+export default BlogListingLayout;

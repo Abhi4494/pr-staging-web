@@ -1,0 +1,398 @@
+import React from 'react'
+import Link from 'next/link'
+import { FileText, ChevronRight } from 'lucide-react'
+
+const reportsData = [
+  {
+    id: 1,
+    title: 'Indium Acetate Manufacturing Plant - Cost Analysis & ROI 2025',
+    description: 'Complete breakdown of manufacturing costs, ROI analysis, and market feasibility assessment.',
+    link: '/reports/indium-acetate-manufacturing'
+  },
+  {
+    id: 2,
+    title: 'Ammonium Oxide Production Cost Breakup via Oxidation',
+    description: 'Complete breakdown of manufacturing costs, ROI analysis, and market feasibility assessment.',
+    link: '/reports/ammonium-oxide-production'
+  },
+  {
+    id: 3,
+    title: 'Advanced Chemical Manufacturing Analysis 2025',
+    description: 'Complete breakdown of manufacturing costs, ROI analysis, and market feasibility assessment.',
+    link: '/reports/advanced-chemical-manufacturing'
+  },
+  {
+    id: 4,
+    title: 'Industrial Production Cost Assessment Report',
+    description: 'Complete breakdown of manufacturing costs, ROI analysis, and market feasibility assessment.',
+    link: '/reports/industrial-production-cost'
+  },
+  {
+    id: 5,
+    title: 'Chemical Process Optimization Study',
+    description: 'Complete breakdown of manufacturing costs, ROI analysis, and market feasibility assessment.',
+    link: '/reports/chemical-process-optimization'
+  },
+  {
+    id: 6,
+    title: 'Specialty Chemicals Manufacturing Feasibility',
+    description: 'Complete breakdown of manufacturing costs, ROI analysis, and market feasibility assessment.',
+    link: '/reports/specialty-chemicals-manufacturing'
+  }
+];
+
+
+const priceTrendsData = [
+  {
+    id: 1,
+    name: 'Acetonitrile',
+    link: '/price-trends/acetonitrile'
+  },
+  {
+    id: 2,
+    name: 'Benzene',
+    link: '/price-trends/benzene'
+  },
+  {
+    id: 3,
+    name: 'Chloroform',
+    link: '/price-trends/chloroform'
+  },
+  {
+    id: 4,
+    name: 'Dichloromethane',
+    link: '/price-trends/dichloromethane'
+  },
+  {
+    id: 5,
+    name: 'Ethanol',
+    link: '/price-trends/ethanol'
+  },
+  {
+    id: 6,
+    name: 'Acetonitrile',
+    link: '/price-trends/acetonitrile-2'
+  },
+  {
+    id: 7,
+    name: 'Benzene',
+    link: '/price-trends/benzene-2'
+  },
+  {
+    id: 8,
+    name: 'Chloroform',
+    link: '/price-trends/chloroform-2'
+  },
+  {
+    id: 9,
+    name: 'Dichloromethane',
+    link: '/price-trends/dichloromethane-2'
+  },
+  {
+    id: 10,
+    name: 'Ethanol',
+    link: '/price-trends/ethanol-2'
+  },
+  {
+    id: 11,
+    name: 'Acetonitrile',
+    link: '/price-trends/acetonitrile-3'
+  },
+  {
+    id: 12,
+    name: 'Benzene',
+    link: '/price-trends/benzene-3'
+  },
+  {
+    id: 13,
+    name: 'Chloroform',
+    link: '/price-trends/chloroform-3'
+  },
+  {
+    id: 14,
+    name: 'Dichloromethane',
+    link: '/price-trends/dichloromethane-3'
+  },
+  {
+    id: 15,
+    name: 'Ethanol',
+    link: '/price-trends/ethanol-3'
+  }
+];
+
+
+
+const MarketWeServe = () => {
+  return (
+    <section className="pb-6 md:pb-12 space-y-6 md:space-y-10">
+      <div className="stn-pad-x">
+        <h2 className="stn-h2 text-purple-1 mb-6 md:mb-4">
+          Reports we Provide
+        </h2>
+
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 md:mb-6">
+          {/* Title */}
+          <h3 className="text-xl md:text-2xl  font-medium text-black">
+            Manufacturing Plant Project Reports
+          </h3>
+
+          {/* View All Button */}
+          <Link href="/reports" className="inline-flex items-center justify-center">
+            <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
+              View All
+            </button>
+          </Link>
+        </div>
+
+        <div className="cards-new grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          {reportsData.map((report) => (
+            <Link
+              key={report.id}
+              href={report.link}
+              className="group block"
+            >
+              <div className="relative flex items-start gap-4 p-5 md:p-6 bg-white border border-gray-4 rounded-xl hover:border-purple-1/20 hover:shadow-md transition-all duration-200 cursor-pointer h-full">
+                {/* Icon Container */}
+                <div className="flex-shrink-0">
+                  <div className="w-12 h-12 rounded-xl ind-bg flex items-center justify-center">
+                    <FileText className="w-5 h-5 text-purple-1" strokeWidth={2} />
+                  </div>
+                </div>
+
+                {/* Content Container */}
+                <div className="flex-1 min-w-0">
+                  {/* Title */}
+                  <h4 className="text-base main-inter md:text-lg font-medium text-black-1 mb-2 group-hover:text-purple-1 transition-colors duration-200 line-clamp-2">
+                    {report.title}
+                  </h4>
+
+                  {/* Description */}
+                  <p className="text-sm md:text-base text-black-2 leading-relaxed line-clamp-2">
+                    {report.description}
+                  </p>
+                </div>
+
+                {/* Arrow Icon */}
+                <div className="flex-shrink-0 self-start mt-1">
+                  <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-purple-1 group-hover:text-purple-2 group-hover:translate-x-1 transition-all duration-200" strokeWidth={2} />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* redirection report ===== */}
+
+      <div className="stn-pad-x ind-gr py-4 md:py-6">
+
+        <div className="container mx-auto">
+          {/* Header Section */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+            {/* Title */}
+            <h4 className="text-xl md:text-2xl  font-medium text-black">
+              Price Trends
+            </h4>
+
+            {/* View All Button */}
+            <Link href="/reports" className="inline-flex items-center justify-center">
+              <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-white border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
+                View All
+              </button>
+            </Link>
+          </div>
+
+          {/* Price Trends Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
+            {priceTrendsData.map((item) => (
+              <Link
+                key={item.id}
+                href={item.link}
+                className="block"
+              >
+                <div className="px-4 py-3  bg-white ind-box-con border border-gray-4 hover:border-purple-1/50 hover:shadow-md transition-all duration-200 cursor-pointer text-center">
+                  <span className="text-sm md:text-base font-normal text-black-1 hover:text-purple-1 transition-colors duration-200">
+                    {item.name}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+
+      <div className="stn-pad-x">
+
+
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 md:mb-6">
+          {/* Title */}
+          <h3 className="text-xl md:text-2xl  font-medium text-black">
+            Production Cost Reports
+          </h3>
+
+          {/* View All Button */}
+          <Link href="/reports" className="inline-flex items-center justify-center">
+            <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
+              View All
+            </button>
+          </Link>
+        </div>
+
+        <div className="cards-new grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          {reportsData.map((report) => (
+            <Link
+              key={report.id}
+              href={report.link}
+              className="group block"
+            >
+              <div className="relative flex items-start gap-4 p-5 md:p-6 bg-white border border-gray-4 rounded-xl hover:border-purple-1/20 hover:shadow-md transition-all duration-200 cursor-pointer h-full">
+                {/* Icon Container */}
+                <div className="flex-shrink-0">
+                  <div className="w-12 h-12 rounded-xl ind-bg flex items-center justify-center">
+                    <FileText className="w-5 h-5 text-purple-1" strokeWidth={2} />
+                  </div>
+                </div>
+
+                {/* Content Container */}
+                <div className="flex-1 min-w-0">
+                  {/* Title */}
+                  <h4 className="text-base main-inter md:text-lg font-medium text-black-1 mb-2 group-hover:text-purple-1 transition-colors duration-200 line-clamp-2">
+                    {report.title}
+                  </h4>
+
+                  {/* Description */}
+                  <p className="text-sm md:text-base text-black-2 leading-relaxed line-clamp-2">
+                    {report.description}
+                  </p>
+                </div>
+
+                {/* Arrow Icon */}
+                <div className="flex-shrink-0 self-start mt-1">
+                  <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-purple-1 group-hover:text-purple-2 group-hover:translate-x-1 transition-all duration-200" strokeWidth={2} />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+
+
+         <div className="stn-pad-x">
+
+
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 md:mb-6">
+          {/* Title */}
+          <h3 className="text-xl md:text-2xl  font-medium text-black">
+           Category Reports
+          </h3>
+
+          {/* View All Button */}
+          <Link href="/reports" className="inline-flex items-center justify-center">
+            <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
+              View All
+            </button>
+          </Link>
+        </div>
+
+        <div className="cards-new grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          {reportsData.map((report) => (
+            <Link
+              key={report.id}
+              href={report.link}
+              className="group block"
+            >
+              <div className="relative flex items-start gap-4 p-5 md:p-6 bg-white border border-gray-4 rounded-xl hover:border-purple-1/20 hover:shadow-md transition-all duration-200 cursor-pointer h-full">
+                {/* Icon Container */}
+                <div className="flex-shrink-0">
+                  <div className="w-12 h-12 rounded-xl ind-bg flex items-center justify-center">
+                    <FileText className="w-5 h-5 text-purple-1" strokeWidth={2} />
+                  </div>
+                </div>
+
+                {/* Content Container */}
+                <div className="flex-1 min-w-0">
+                  {/* Title */}
+                  <h4 className="text-base main-inter md:text-lg font-medium text-black-1 mb-2 group-hover:text-purple-1 transition-colors duration-200 line-clamp-2">
+                    {report.title}
+                  </h4>
+
+                  {/* Description */}
+                  <p className="text-sm md:text-base text-black-2 leading-relaxed line-clamp-2">
+                    {report.description}
+                  </p>
+                </div>
+
+                {/* Arrow Icon */}
+                <div className="flex-shrink-0 self-start mt-1">
+                  <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-purple-1 group-hover:text-purple-2 group-hover:translate-x-1 transition-all duration-200" strokeWidth={2} />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+
+
+         <div className="stn-pad-x">
+
+
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4 md:mb-6">
+          {/* Title */}
+          <h3 className="text-xl md:text-2xl  font-medium text-black">
+            Forecasting Reports
+          </h3>
+
+          {/* View All Button */}
+          <Link href="/reports" className="inline-flex items-center justify-center">
+            <button className="px-5 py-2 text-sm md:text-base font-normal text-purple-1 bg-gray-1 border border-gray-4 rounded-lg hover:bg-purple-1 hover:text-white hover:border-purple-1 transition-all duration-200 whitespace-nowrap">
+              View All
+            </button>
+          </Link>
+        </div>
+
+        <div className="cards-new grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          {reportsData.map((report) => (
+            <Link
+              key={report.id}
+              href={report.link}
+              className="group block"
+            >
+              <div className="relative flex items-start gap-4 p-5 md:p-6 bg-white border border-gray-4 rounded-xl hover:border-purple-1/20 hover:shadow-md transition-all duration-200 cursor-pointer h-full">
+                {/* Icon Container */}
+                <div className="flex-shrink-0">
+                  <div className="w-12 h-12 rounded-xl ind-bg flex items-center justify-center">
+                    <FileText className="w-5 h-5 text-purple-1" strokeWidth={2} />
+                  </div>
+                </div>
+
+                {/* Content Container */}
+                <div className="flex-1 min-w-0">
+                  {/* Title */}
+                  <h4 className="text-base main-inter md:text-lg font-medium text-black-1 mb-2 group-hover:text-purple-1 transition-colors duration-200 line-clamp-2">
+                    {report.title}
+                  </h4>
+
+                  {/* Description */}
+                  <p className="text-sm md:text-base text-black-2 leading-relaxed line-clamp-2">
+                    {report.description}
+                  </p>
+                </div>
+
+                {/* Arrow Icon */}
+                <div className="flex-shrink-0 self-start mt-1">
+                  <ChevronRight className="w-5 h-5 md:w-6 md:h-6 text-purple-1 group-hover:text-purple-2 group-hover:translate-x-1 transition-all duration-200" strokeWidth={2} />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default MarketWeServe;

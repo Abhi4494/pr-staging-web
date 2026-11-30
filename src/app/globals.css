@@ -1,0 +1,836 @@
+@import "tailwindcss";
+
+/* app/globals.css */
+/* @tailwind base;
+@tailwind components; */
+@tailwind utilities;
+
+/* react-toastify CSS moved OUT of the global render-blocking bundle (2026-07-01).
+   It was ~17.3 KB raw of Toastify__* rules baked into the site-wide 254 KB sheet
+   on EVERY page, yet toasts only ever render via the deferred, ssr:false
+   <Toastify/> widget (ClientOnlyWidgets, mounted after requestIdleCallback). The
+   import now lives in `src/components/ui/common/toaster/v1/Toast.tsx`, so its CSS
+   code-splits into the Toast chunk and loads post-paint with that widget instead
+   of blocking first render. Namespaced Toastify__* classes → zero cascade risk.
+   CWV: LCP/FCP ⬇ tiny (smaller render-blocking sheet) · CLS/INP/TTFB unchanged.
+   Kept (commented) for traceability — do NOT re-add here; see Toast.tsx. */
+/* @import "react-toastify/dist/ReactToastify.css"; */
+
+/* Old global header stylesheet — intentionally commented out, not deleted.
+   Replaced by the scoped CSS module at `src/components/ui/pr_header/header.module.css`,
+   which co-locates styles with the redesigned header component and avoids polluting the
+   global namespace. Keep this line so the change is traceable in the file history. */
+/* @import "../components/ui/pr_header/style.css"; */
+@import "../components/ui/pr_footer/style.css";
+@import "../components/ui/sections/style.css";
+@import "../components/ui/common/gradients/style.css";
+@import "../components/ui/sections/new-style.css";
+/* 2026-07-10 — /price-trends/[slug] clean-room experiment removed; its dedicated
+   stylesheet was moved to dummy/old-code/2026-07-10/price-trends-slug-experiment,
+   so the import is retired to keep it out of the build.
+   OLD (preserved per never-delete-old-code rule):
+   @import "../components/ui/sections/price-trend-clean.css"; */
+
+/* Custom breakpoints */
+@custom-variant desk-xl (@media (min-width: 1536px));
+@custom-variant desk-lg (@media (max-width: 1440px));
+@custom-variant desk-md (@media (max-width: 1279px));
+@custom-variant desk-sm (@media (max-width: 1199px));
+@custom-variant tab-lg (@media (max-width: 1023px));
+@custom-variant tab-md (@media (max-width: 991px));
+@custom-variant tab-sm (@media (max-width: 767px));
+@custom-variant mob-lg (@media (max-width: 575px));
+@custom-variant mob-md (@media (max-width: 480px));
+@custom-variant mob-sm (@media (max-width: 375px));
+@custom-variant mob-xs (@media (max-width: 350px));
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* Custom color Variables */
+  --light-purple: #ba99ff;
+  --purple-1: #7847dc;
+  --purple-2: #5000b8;
+  --purple-3: #5e49ec;
+  --purple-4: #6c63ff;
+  --dark-purple-1: #2c0065;
+  --dark-purple-2: #1E0143;
+  --white-1: rgba(217, 217, 217, 0.01);
+  --gray-0: #f6f6f6;
+  --gray-01: #f2f2f2;
+  --gray-1: #f7f8fc;
+  --gray-2: #ebebeb;
+  --gray-4: #eaeefe;
+  --gray-iv: #e9e9e9;
+  --gray-5: #dfdfdf;
+  --gray-6: #64748b;
+  --green-1: #22c527;
+  --green-2: #00b63a;
+  --footer-input: rgba(247, 248, 252, 0.13);
+  --black-1: #141414;
+  --black-2: #545454;
+  --black-3: rgba(255, 255, 255, 0.09);
+  --black-3-1: #818181;
+  --black-4: rgba(0, 0, 0, 0.4);
+  --black-5: #010101;
+  --black-6: rgba(153, 169, 255, 0.13);
+  --neutral-800: #191d23;
+  --black-i: #010006;
+  --blue-1: #0029ff;
+  --blue-2: #3b82f6;
+  --blue-4: #05014a;
+  --blue-5: #30016e;
+  --indigo-9: #2d2a67;
+  /* --red-1: #E40004; */
+  --yellow-1: #facc15;
+  --new-1: #eaeefe33;
+
+  --purple-header-span-1: #9f70ff;
+  --purple-method: #a5a2e5;
+
+  --active-report-caro: #f9f6ff;
+
+  --trend-up: #32c08b;
+  --trend-down: #e40004;
+  --red-badge: #d90000;
+
+  --contact-us: #0b021e;
+  --contact-form-border: #5d5a6e;
+  --test-date: #1f2f46;
+
+  --nav-active: #282142;
+  --nav-item: #0f0f0f;
+  --active-tab: #080026;
+  --key-feature-card: rgba(62, 56, 56, 0.1);
+  --popover: rgba(0, 2, 13, 0.74);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono); */
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-lora);
+  /* Custom colors */
+  --border-new-1: var(--new-1);
+  --color-white-1: var(--white-1);
+  --color-gray-0: var(--gray-0);
+  --color-gray-01: var(--gray-01);
+  --color-gray-1: var(--gray-1);
+  --color-gray-2: var(--gray-2);
+  --color-gray-4: var(--gray-4);
+  --color-gray-iv: var(--gray-iv);
+  --color-gray-5: var(--gray-5);
+  --color-gray-6: var(--gray-6);
+  --color-green-1: var(--green-1);
+  --color-green-2: var(--green-2);
+  --color-footer-input: var(--footer-input);
+  --color-dark-purple-1: var(--dark-purple-1);
+  --color-dark-purple-2: var(--dark-purple-2);
+  --color-purple-lg: var(--light-purple);
+  --color-purple-1: var(--purple-1);
+  --color-purple-2: var(--purple-2);
+  --color-purple-3: var(--purple-3);
+  --color-purple-4: var(--purple-4);
+  --color-black-i: var(--black-i);
+  --color-black-1: var(--black-1);
+  --color-black-2: var(--black-2);
+  --color-black-3: var(--black-3);
+  --color-black-3-1: var(--black-3-1);
+  --color-black-4: var(--black-4);
+  --color-black-5: var(--black-5);
+  --color-black-6: var(--black-6);
+  --color-neutral-800: var(--neutral-800);
+  --color-blue-1: var(--blue-1);
+  --color-blue-2: var(--blue-2);
+  --color-blue-4: var(--blue-4);
+  --color-blue-5: var(--blue-5);
+  --color-indigo-9: var(--indigo-9);
+  --color-yellow-1: var(--yellow-1);
+  --color-purple-header-span-1: var(--purple-header-span-1);
+  --color-purple-method: var(--purple-method);
+  --color-nav-active: var(--nav-active);
+  /* --color-nav-hover: var(--nav-hover); */
+  --color-nav-item: var(--nav-item);
+  --color-active-tab: var(--active-tab);
+  --color-trend-up: var(--trend-up);
+  --color-trend-down: var(--trend-down);
+  --color-red-badge: var(--red-badge);
+  --color-contact-us: var(--contact-us);
+  --color-contact-form-border: var(--contact-form-border);
+  --color-test-date: var(--test-date);
+  --color-active-report-caro: var(--active-report-caro);
+  --color-popover: var(--popover);
+  /* custom shadows */
+  --shadow-banner-caro: 0px -2px 12px 0px rgba(75, 75, 75, 0.25);
+  --shadow-nav-item-menu: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-login-btn: (1px 2px 4px 0px #ebefff);
+  --shadow-footer-form: 0px -1px 7.5px 0px rgba(198, 212, 255, 0.61);
+  --shadow-prem: (0px 10px 25px 0px #ccd9ff);
+  --shadow-prem-btn: (0px 4px 4px 0px rgba(0, 0, 0, 0.25));
+  --shadow-product-list: (1px 2px 8px 0px rgba(218, 218, 218, 0.25));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground: #0a0a0a;
+    --background: #ededed;
+    /* Custom Varuables */
+    --gray-6: #64748b;
+  }
+}
+
+body {
+  /* background: #fff; */
+  color: var(--foreground);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+  /* font-family: Arial, Helvetica, sans-serif; */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Lora", serif;
+}
+
+.font-heading {
+  font-family: "Lora", serif;
+}
+
+.font-body {
+  font-family: "Inter", sans-serif;
+}
+
+.link-btn:hover span {
+  @apply translate-x-[10px];
+}
+
+.rd-gradient-1 {
+  background:
+    linear-gradient(90deg, rgba(120, 71, 220, 0) -5.62%, #5526b7 126.61%), #000;
+}
+
+/* .pcr-banner-img {
+  background-image: url(../../public/pcr-banner-bg.webp);
+  background-size: cover;
+} */
+
+button {
+  cursor: pointer;
+}
+
+.skeleton > div {
+  @apply bg-gray-5;
+}
+
+@media (min-width: 1920px) and (min-device-pixel-ratio: 1.5) {
+  body {
+    transform: scale(0.8); /* Scale the body to 80% */
+    transform-origin: top left; /* Ensure the scale starts from the top-left corner */
+    width: 125%; /* Compensate for the scaling effect by increasing the width */
+  }
+}
+
+.disabled-class {
+  @apply disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed;
+}
+
+.reverse-spin {
+  animation-direction: reverse;
+}
+
+/* =============================================
+   Fade-up entrance animation (Get in Touch page)
+   ============================================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.a1 {
+  animation: fadeUp 0.55s ease both;
+  animation-delay: 0s;
+}
+
+.a2 {
+  animation: fadeUp 0.55s ease both;
+  animation-delay: 0.08s;
+}
+
+.a3 {
+  animation: fadeUp 0.55s ease both;
+  animation-delay: 0.16s;
+}
+/* =========================================================================
+   Sticky "Enquire" strip — resource-center RD page, mobile only
+   (2026-08-25, user spec)
+   -------------------------------------------------------------------------
+   The whole strip is now one red button, and it BLINKS so it reads as an
+   action rather than a banner (the EMR reference the user shared alternates
+   a light frame with a dark one).
+
+   The animation is attached via the extra `.is-blinking` class, which the
+   component only adds while the strip is actually on screen — so no frames
+   are spent animating an `opacity-0` element for the length of the page.
+
+   `background-color` (not `opacity`) is animated on purpose: opacity would
+   fight the strip's own show/hide opacity transition, and a compositor-only
+   background-color pulse costs no layout and no paint of the text.
+   ========================================================================= */
+@keyframes prEnquireBlink {
+  0%,
+  100% {
+    background-color: #d50000; /* bright red — the "on" frame */
+  }
+  50% {
+    background-color: #7a0000; /* deep red — the "off" frame */
+  }
+}
+
+.pr-enquire-blink.is-blinking {
+  animation: prEnquireBlink 1.2s steps(1, end) infinite;
+}
+
+/* Accessibility: users who ask for reduced motion get a solid red strip with
+   no flashing at all (a blinking full-width bar is exactly the kind of thing
+   this media query exists for). */
+@media (prefers-reduced-motion: reduce) {
+  .pr-enquire-blink.is-blinking {
+    animation: none;
+  }
+}
+
+/* =========================================================================
+   Popup form v2 — "submit button must be inside the viewport" compaction
+   (2026-08-25, user feedback)
+   -------------------------------------------------------------------------
+   THE PROBLEM
+   At its natural size the v2 popup card (gradient header + 6 fields + captcha
+   + submit + trust line) measures ~810px tall including the overlay's p-4
+   gutter. Any viewport shorter than that pushes the SUBMIT button below the
+   fold, so the user sees a form with no visible way to send it — they have to
+   discover the scroll first. Common real viewports that fail: a 1366x768
+   laptop (~640px of content area), most phones in portrait, and every phone in
+   landscape.
+
+   THE RULE (user spec)
+   Everything UP TO AND INCLUDING the submit button must fit on screen. Scroll
+   below that point (the trust line) is fine.
+
+   THE FIX
+   Height-tiered compaction, applied purely in CSS so it costs no JS, no
+   measurement pass and no layout thrash (a JS "measure then scale" loop would
+   have been a CLS + INP regression on the very screens this targets).
+   Each tier trims the same three levers the user named — heading font size,
+   paddings, and the gaps between fields — progressively harder as the viewport
+   gets shorter. Nothing is hidden and no field is removed at any tier except
+   the optional trust line on the very shortest screens.
+
+   WHY THESE SELECTORS WORK
+   The markers (.pv-*) are plain classes on the same elements that carry the
+   Tailwind utilities. Tailwind v4 emits its utilities inside `@layer utilities`
+   while the rules below sit OUTSIDE any layer — unlayered rules always beat
+   layered ones in the cascade, so these win over `py-4`, `gap-4`, `md:text-lg`
+   etc. without a single `!important`.
+
+   Height budget per tier (card at its max-width, 2-line heading):
+     no tier   ~810px   ·  T1 ≤900px  ~700px
+     T2 ≤780px ~630px   ·  T3 ≤680px  ~545px  ·  T4 ≤560px  ~500px
+
+   CWV: LCP/TTFB/FCP unaffected (CSS-only, no new render-blocking bytes beyond
+   ~1KB). CLS unaffected — the popup is not in the initial paint and the rules
+   resolve before it is ever painted. INP unaffected (no JS added).
+   ========================================================================= */
+
+/* ── Tier 1 — laptop screens (≤900px tall) ────────────────────────────────
+   Gentle trim: this alone brings the card back under the fold on a 1366x768
+   laptop, which is the single most common failing screen. */
+@media (max-height: 900px) {
+  .pr-popup-v2 .pv-header {
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+  .pr-popup-v2 .pv-title {
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.875rem;
+    padding-top: 1.125rem;
+    padding-bottom: 1.125rem;
+  }
+  .pr-popup-v2 .pv-label {
+    margin-bottom: 0.3125rem;
+  }
+  .pr-popup-v2 .pv-input {
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+  }
+  /* The dial-code pill carries its own py-2.5; without this it would set
+     the phone row's height and cancel the input's saving. */
+  .pr-popup-v2 .pv-dial {
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 4.75rem;
+    min-height: 4.75rem;
+  }
+  .pr-popup-v2 .pv-submit {
+    padding-top: 0.8125rem;
+    padding-bottom: 0.8125rem;
+  }
+  .pr-popup-v2 .pv-thanks {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+}
+
+/* ── Tier 2 — short laptops / tall phones (≤780px tall) ─────────────────── */
+@media (max-height: 780px) {
+  .pv-overlay-pad {
+    padding: 0.75rem;
+  }
+  .pr-popup-v2 .pv-header {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .pr-popup-v2 .pv-title {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .pr-popup-v2 .pv-subtitle {
+    font-size: 0.75rem;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.75rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+  .pr-popup-v2 .pv-label {
+    margin-bottom: 0.25rem;
+    font-size: 0.8125rem;
+  }
+  .pr-popup-v2 .pv-input {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  /* The dial-code pill carries its own py-2.5; without this it would set
+     the phone row's height and cancel the input's saving. */
+  .pr-popup-v2 .pv-dial {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 4rem;
+    min-height: 4rem;
+  }
+  /* The captcha canvas is drawn at CAPTCHA_CANVAS_HEIGHT (42px) and simply
+     scaled down by CSS — the bitmap keeps its own resolution, so the digits
+     stay crisp and `drawCaptcha` needs no change. */
+  .pr-popup-v2 .pv-captcha {
+    height: 38px;
+  }
+  .pr-popup-v2 .pv-submit {
+    padding-top: 0.6875rem;
+    padding-bottom: 0.6875rem;
+    font-size: 0.9375rem;
+  }
+  .pr-popup-v2 .pv-note {
+    font-size: 0.6875rem;
+  }
+}
+
+/* ── Tier 3 — small phones portrait (≤680px tall) ───────────────────────── */
+@media (max-height: 680px) {
+  .pv-overlay-pad {
+    padding: 0.5rem;
+  }
+  .pr-popup-v2 .pv-header {
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+    gap: 0.625rem;
+  }
+  .pr-popup-v2 .pv-title {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+  .pr-popup-v2 .pv-subtitle {
+    margin-top: 0;
+    font-size: 0.6875rem;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .pr-popup-v2 .pv-label {
+    margin-bottom: 0.125rem;
+    font-size: 0.75rem;
+  }
+  .pr-popup-v2 .pv-input {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    font-size: 0.8125rem;
+  }
+  /* The dial-code pill carries its own py-2.5; without this it would set
+     the phone row's height and cancel the input's saving. */
+  .pr-popup-v2 .pv-dial {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 3rem;
+    min-height: 3rem;
+  }
+  .pr-popup-v2 .pv-captcha {
+    height: 34px;
+  }
+  .pr-popup-v2 .pv-submit {
+    margin-top: 0;
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+    font-size: 0.875rem;
+  }
+  .pr-popup-v2 .pv-note {
+    font-size: 0.625rem;
+  }
+  .pr-popup-v2 .pv-thanks {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    gap: 0.5rem;
+  }
+}
+
+/* ── Tier 4 — phones in landscape / very short windows (≤560px tall) ──────
+   Last resort. The trust line is the ONLY thing dropped: it is decorative,
+   it sits BELOW the submit button, and losing it buys the ~22px that keeps
+   the button itself on screen. Every input stays. */
+@media (max-height: 560px) {
+  .pr-popup-v2 .pv-header {
+    padding-top: 0.4375rem;
+    padding-bottom: 0.4375rem;
+  }
+  .pr-popup-v2 .pv-title {
+    font-size: 0.875rem;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.4375rem;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 2.5rem;
+    min-height: 2.5rem;
+  }
+  .pr-popup-v2 .pv-note {
+    display: none;
+  }
+}
+
+/* ── Tier 5 — REMOVED 2026-08-25 (user feedback) ──────────────────────────
+   This tier used to reflow the fields into TWO COLUMNS on short-and-wide
+   viewports (a phone in landscape). It is off because the same media query
+   also matches an ordinary desktop window at 200% browser zoom — where the
+   user saw Name|Business Email and Phone|Company sitting side by side and
+   asked for the opposite: EVERY field keeps its own row, at every size, and
+   the card never gets wider than its 520px max.
+
+   The trade-off accepted with it: on a viewport shorter than ~430px the
+   single-column card can no longer fit end-to-end, so the overlay scrolls.
+   Tier 6 below (now width-agnostic) keeps that overflow to a minimum.
+
+   OLD (preserved per repo rule "never delete old code") — do NOT re-enable
+   without re-checking the zoom case above:
+   @media (max-height: 500px) and (min-width: 640px) {
+     .pr-popup-v2 .pv-form {
+       display: grid;
+       grid-template-columns: 0.85fr 1.15fr;
+       column-gap: 0.875rem;
+       row-gap: 0.4375rem;
+     }
+     .pr-popup-v2 .pv-form > input[type="hidden"] { display: none; }
+     .pr-popup-v2 .pv-submit { grid-column: 1 / -1; }
+     .pr-popup-v2 .pv-textarea { height: 3.25rem; min-height: 3.25rem; }
+     .pr-popup-v2 .pv-captcha { width: 108px; height: 30px; }
+   }
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── Tier 6 — very short viewports, ANY width (≤520px tall) ───────────────
+   The floor of the single-column ladder: a small old phone (320x480-class), a
+   phone in landscape, or a desktop window zoomed to 200%. It spends the last
+   remaining fat: label / field metrics drop to their minimum readable size,
+   while every field keeps its own full-width row.
+   2026-08-26 — the heading no longer needs a clamp here at all; it is one line
+   everywhere by construction (PopupFormV2 renders name + suffix as a flex row,
+   suffix ellipsising first) and carries its own `title` attribute for the full
+   text. The full name is also the page's H1 behind the modal. */
+@media (max-height: 520px) {
+  /* 2026-08-26 — the 2-line clamp is GONE: the heading is now a single line at
+     every viewport (user spec), built as a flex row of name + suffix in
+     PopupFormV2 with the suffix ellipsising first. `display: -webkit-box` here
+     would override that flex row and re-introduce wrapping, so the whole rule
+     is retired rather than edited.
+     OLD (preserved per repo rule "never delete old code"):
+       .pr-popup-v2 .pv-title {
+         display: -webkit-box;
+         -webkit-box-orient: vertical;
+         -webkit-line-clamp: 2;
+         overflow: hidden;
+       } */
+  .pr-popup-v2 .pv-form {
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  .pr-popup-v2 .pv-label {
+    margin-bottom: 0;
+    font-size: 0.6875rem;
+  }
+  .pr-popup-v2 .pv-input {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    font-size: 0.75rem;
+  }
+  /* The dial-code pill carries its own py-2.5; without this it would set
+     the phone row's height and cancel the input's saving. */
+  .pr-popup-v2 .pv-dial {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 2rem;
+    min-height: 2rem;
+  }
+  .pr-popup-v2 .pv-captcha {
+    height: 30px;
+  }
+  .pr-popup-v2 .pv-submit {
+    padding-top: 0.4375rem;
+    padding-bottom: 0.4375rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ── Tier 7 — the floor: ≤440px tall, ANY width ───────────────────────────
+   Phones in landscape (740x360 … 915x412) and desktop windows zoomed past
+   200%. Two columns are NOT an option here (user spec 2026-08-25: one field
+   per row, always), so this tier buys the last ~60px by shrinking type and
+   collapsing the spacing to its minimum — the same three levers as every tier
+   above, just at the end of their range. Every field is still present, still
+   full-width, still labelled.
+
+   The heading drops to a SINGLE clamped line: on a narrow card a long report
+   name is the biggest single block of header height, and the name is already
+   visible as the page H1 behind the modal. */
+@media (max-height: 440px) {
+  .pv-overlay-pad {
+    padding: 0.375rem;
+  }
+  /* Below this height the 34x38 PDF badge — not the heading — is what sets the
+     header's height, so it scales down with everything else. */
+  .pr-popup-v2 .pv-icon > svg {
+    width: 26px;
+    height: 29px;
+  }
+  .pr-popup-v2 .pv-header {
+    padding-top: 0.3125rem;
+    padding-bottom: 0.3125rem;
+    gap: 0.5rem;
+  }
+  .pr-popup-v2 .pv-title {
+    /* 2026-08-26 — clamp dropped, the heading is single-line by construction
+       now (see the note in the max-height:520px tier above). Only the type
+       scale is still tier-specific here.
+       OLD: -webkit-line-clamp: 1; */
+    font-size: 0.8125rem;
+  }
+  .pr-popup-v2 .pv-subtitle {
+    font-size: 0.625rem;
+  }
+  .pr-popup-v2 .pv-form {
+    gap: 0.1875rem;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+  .pr-popup-v2 .pv-label {
+    font-size: 0.625rem;
+  }
+  .pr-popup-v2 .pv-input {
+    padding-top: 0.1875rem;
+    padding-bottom: 0.1875rem;
+  }
+  /* The dial-code pill carries its own py-2.5; without this it would set
+     the phone row's height and cancel the input's saving. */
+  .pr-popup-v2 .pv-dial {
+    padding-top: 0.1875rem;
+    padding-bottom: 0.1875rem;
+  }
+  .pr-popup-v2 .pv-textarea {
+    height: 1.75rem;
+    min-height: 1.75rem;
+  }
+  .pr-popup-v2 .pv-captcha {
+    height: 26px;
+  }
+  .pr-popup-v2 .pv-submit {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* ── Tier 8 — ≤380px tall (e.g. a 740x360 phone in landscape) ─────────────
+   The shortest viewport in the wild. Everything above has already been spent,
+   so the last ~17px comes from the header's SUBTITLE ("Download Free Sample" /
+   "Ask Our Analyst" …) and the overlay gutter. The subtitle is the only piece
+   of the popup that is pure repetition — the CTA the user just tapped said the
+   same words — so it is the right thing to drop last. All six fields, their
+   labels and the submit button survive at full width, one per row. */
+@media (max-height: 380px) {
+  .pv-overlay-pad {
+    padding: 0.25rem;
+  }
+  .pr-popup-v2 .pv-icon > svg {
+    width: 22px;
+    height: 25px;
+  }
+  .pr-popup-v2 .pv-subtitle {
+    display: none;
+  }
+}
+
+/* ── Link click-feedback progress indicator (2026-08-31) — RETIRED
+   2026-09-01, underline included this time (it had been the one survivor
+   through the earlier rounds — see LinkPendingIndicator.tsx). Current
+   click-feedback answer is just the press effect (`active:scale-*`,
+   untouched, on every Link/button's own className) plus the global
+   top-of-viewport bar (NavigationProgressBar.tsx, `position: fixed`). Full
+   implementation kept per repo convention:
+
+   @property --link-progress {
+     syntax: "<percentage>";
+     inherits: true;
+     initial-value: 0%;
+   }
+
+   .link-progress-underline {
+     position: absolute;
+     left: 0;
+     right: 0;
+     bottom: -2px;
+     height: 2px;
+     overflow: hidden;
+     border-radius: 1px;
+     pointer-events: none;
+   }
+   .link-progress-underline > span {
+     display: block;
+     height: 100%;
+     width: var(--link-progress, 0%);
+     background: currentColor;
+     transition: width 200ms ease-out;
+   }
+
+   2026-08-31 — RETIRED same day: a conic-gradient sweep masked into a ring
+   (inset:0, i.e. drawn INSIDE the button's own edge) read poorly — it sat on
+   top of/overlapped the button's real background right at the corner instead
+   of sitting cleanly outside it like a real button "loading" affordance
+   should. Replaced by .link-progress-outline below, kept per repo
+   convention:
+
+     .link-progress-border {
+       position: absolute;
+       inset: 0;
+       border-radius: inherit;
+       padding: 2px;
+       pointer-events: none;
+       transition: --link-progress 200ms ease-out;
+       background: conic-gradient(
+         currentColor var(--link-progress, 0%),
+         transparent 0
+       );
+       -webkit-mask:
+         linear-gradient(#fff 0 0) content-box,
+         linear-gradient(#fff 0 0);
+       -webkit-mask-composite: xor;
+       mask-composite: exclude;
+     }
+
+   2026-09-01 — RETIRED the next day: a CSS `outline` ring OUTSIDE the
+   button (fixing the overlap problem above) with a slow pulse while
+   pending, styled after the Google "AI Mode" pill's gradient glow. Still
+   didn't read right per user review. Kept per repo convention:
+
+     @keyframes link-outline-pulse {
+       0%, 100% { opacity: 0.55; }
+       50% { opacity: 1; }
+     }
+     .link-progress-outline {
+       position: absolute;
+       inset: 0;
+       border-radius: inherit;
+       pointer-events: none;
+       outline: 2px solid #7847dc;
+       outline-offset: 3px;
+       animation: link-outline-pulse 900ms ease-in-out infinite;
+     }
+*/
+
+/* ── Global nav corner loader (2026-09-01) — RETIRED same day, dropped in
+   favor of NavigationProgressBar (a top-of-viewport bar again, this time
+   `position: fixed`). Was a small fixed bottom-right badge rendered by
+   NavCornerLoader (now a no-op, see that file). Kept per repo convention:
+
+     .nav-corner-spinner {
+       width: 16px;
+       height: 16px;
+       border: 2px solid rgba(255, 255, 255, 0.35);
+       border-top-color: #fff;
+       border-radius: 50%;
+       animation: nav-corner-spin 0.7s linear infinite;
+     }
+     @keyframes nav-corner-spin {
+       to {
+         transform: rotate(360deg);
+       }
+     }
+*/
+
+/* ── Shared press effect (2026-09-01) ────────────────────────────────────────
+   Backing CSS for `Btn` (src/components/ui/common/Btn.tsx), the common
+   button/link wrapper being rolled out page-by-page (homepage done; RD pages
+   next, starting with MCR) to replace one-off `active:scale-[0.97]
+   transition-transform duration-100` classes copy-pasted at every call site.
+   Goal: change the mechanism or the default feel ONCE, here, instead of
+   hunting through ~180 files of ad-hoc Tailwind classes.
+
+   `Btn` always adds `.press-fx`; the per-instance intensity comes from the
+   `pressScale` prop (falls back to the CSS default below when omitted) via
+   the inline custom property `--press-scale`, so a handful of elements that
+   genuinely need a different feel (e.g. a large icon-only button vs. a
+   small text link) can still say so without duplicating the transition
+   timing/easing everywhere. `.press-fx-dim` adds the extra opacity dip used
+   by ghost dropdown rows (the old `active:scale-[0.98] active:opacity-75`
+   combo). */
+.press-fx {
+  transition: transform 100ms ease;
+}
+.press-fx:active {
+  transform: scale(var(--press-scale, 0.97));
+}
+.press-fx-dim:active {
+  opacity: 0.75;
+}

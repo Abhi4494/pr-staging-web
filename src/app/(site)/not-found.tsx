@@ -1,0 +1,47 @@
+import { fetchSeoData } from "@/lib/seo-data/api";
+// import ErrorSec from "./error-404/page";
+import ErrorPage from "@/components/ui/sections/error-404/ErrorPage";
+
+async function NotFound() {
+
+  return (
+    <>
+      <ErrorPage />
+    </>
+  );
+}
+
+export default NotFound;
+
+
+export async function generateMetadata() {
+  const apiBody = {
+    slug: "pagenotfound",
+  };
+
+  const response = await fetchSeoData(apiBody);
+
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
+
+  const seoData = response.data;
+
+  if (!seoData) return;
+
+  return {
+    title: seoData.MetaTitle || "Page Not Found",
+    description: seoData.MetaDescription || "Page Not Found",
+    alternates: {
+      canonical: seoData.CanonicalUrl || "/pagenotfound",
+    },
+    keywords: seoData.MetaKeywords || "Page Not Found",
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags || null,
+      breadcrumb: seoData.BreadCrumb || "Page Not Found",
+    },
+  };
+}

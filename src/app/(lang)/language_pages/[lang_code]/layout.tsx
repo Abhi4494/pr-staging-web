@@ -1,0 +1,129 @@
+// ============================================================================
+// ROOT LAYOUT for the localized tree — the ONE place that renders <html> for
+// every `/{lang}/...` URL, and therefore the one place that can put the real
+// language on it.
+//
+// WHY IT LIVES HERE, AT THE [lang_code] SEGMENT (2026-08-26 root-layout split)
+// ---------------------------------------------------------------------------
+// In the App Router <html> may only be rendered by a ROOT layout — the topmost
+// layout of a branch. Before this split there was a single root layout
+// (src/app/layout.tsx) shared by every route group, sitting ABOVE [lang_code],
+// so it had no way to know the request language and hardcoded `lang="en"`.
+// Every localized page therefore shipped `<html lang="en">` in view-source.
+//
+// Two other fixes were considered and rejected:
+//
+//   (a) Read the pathname from `headers()` inside the shared root layout.
+//       Correct output, but calling headers() in the ROOT layout opts the
+//       ENTIRE app out of static rendering — every ISR page on the site goes
+//       dynamic. Non-starter given the CrUX/TTFB work. DO NOT re-propose.
+//
+//   (b) A DOM patch: an inline script assigning document.documentElement.lang.
+//       Built 2026-08-26, reverted the same day (backup lives at
+//       dummy/old-code/2026-08-26/html-lang-dom-patch/). It fixed screen
+//       readers / Lighthouse / :lang() but view-source still said "en".
+//
+// This file is (c): the real fix. `src/app/layout.tsx` was deleted and each
+// top-level group now owns its own root layout, so this branch's root layout
+// can sit UNDER [lang_code] and read the param. Next.js treats the topmost
+// layout of each branch as that branch's root — `(lang)` and `language_pages`
+// intentionally have no layout of their own, which is what pushes root-layout
+// duty down to this segment.
+//
+// The tree it covers (all four localized subtrees, one file):
+//   /{lang}/reports/{slug}                        (+ /{tab})
+//   /{lang}/cost-analysis/{slug}                  (+ /{tab})
+//   /{lang}/production-cost-report-store/{slug}   (+ /request-sample)
+//   /{lang}/resource-center/{slug}                (+ /pricerequest)
+//
+// (Public URLs are `/{lang}/...`; next.config.ts rewrites them to
+// `/language_pages/{lang}/...`. The rewrite destinations are UNCHANGED by this
+// split — `(lang)` is a route group, so it contributes nothing to the URL.)
+//
+// CHROME PARITY: this tree used to inherit (site)/layout.tsx and
+// (site)/(public)/layout.tsx. Both were extracted into <SiteShell> and
+// <PublicChrome> so the localized pages render the byte-identical head, body,
+// analytics, widgets, header and footer they did before the move — no fork, no
+// duplication.
+//
+// CWV: no `headers()`, no `cookies()`, no fetch added here. Every child route
+// keeps its existing `revalidate` + `generateStaticParams` ISR posture.
+//
+// KNOWN TRADE-OFF: a link between the EN tree and this tree now crosses a root
+// layout boundary, so Next does a hard MPA navigation instead of an RSC hop.
+// Accepted — localized traffic is ~0% today and the correct `lang` matters
+// more than a soft nav on those pages.
+// ============================================================================
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+
+// globals.css must be imported by a root layout for this branch to get the
+// critical stylesheet. Importing it in more than one root layout is fine —
+// webpack emits one shared CSS chunk.
+import "../../../globals.css";
+
+// Shared next/font instances (see src/app/fonts.ts for why they moved out of
+// the old root layout). `fontVariables` is the exact className the EN root
+// layout puts on <html>, so both trees resolve var(--font-inter)/(--font-lora)
+// identically.
+import { fontVariables } from "../../../fonts";
+
+import SiteShell from "@/components/layout/SiteShell";
+import PublicChrome from "@/components/layout/PublicChrome";
+import { LangCodeProvider } from "@/providers/LangCodeProvider";
+
+// normalizeLangCode returns null for anything that is not a known language
+// code. The next.config.ts rewrite regex already guarantees `lang_code` is one
+// of the accepted codes, but validating again keeps an arbitrary path segment
+// from ever being written into the rendered `lang` attribute if the rewrite is
+// ever loosened — and 404s direct hits on /language_pages/... that bypass it.
+// (Type-only import chain — the ~200 KB static-translations table is NOT
+// pulled in. See the note at the top of src/lib/mcr/lang.ts.)
+import { normalizeLangCode } from "@/lib/mcr/lang";
+import { toBcp47, dirForLang } from "@/lib/lang/htmlLang";
+
+// Defaults, mirroring the EN root layout. Child layouts (reports/[slug],
+// cost-analysis/[slug], …) override title/description/canonical/hreflang via
+// their own generateMetadata.
+export const metadata: Metadata = {
+  title: "Procurement Resource",
+  description: "Generated by create next app",
+  icons: { icon: "/fav.svg" },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1.0,
+};
+
+export default async function LocalizedRootLayout({
+  children,
+  params,
+}: Readonly<{
+  children: React.ReactNode;
+  params: Promise<{ lang_code: string }>;
+}>) {
+  const { lang_code } = await params;
+
+  // Uppercase MCRLangCode ('ES') or null when the segment isn't a lang code.
+  // Anything that isn't a real language should never have been rewritten into
+  // this tree, so 404 rather than guessing a language for <html lang>.
+  const langCode = normalizeLangCode(lang_code);
+  if (!langCode) notFound();
+
+  // BCP-47 tag for the attribute ('zh-hans' → 'zh-Hans'); `dir` is currently
+  // always "ltr" — see the ENABLE_RTL_DIR note in src/lib/lang/htmlLang.ts.
+  const htmlLang = toBcp47(langCode);
+  const htmlDir = dirForLang(langCode);
+
+  return (
+    <html lang={htmlLang} dir={htmlDir} className={fontVariables}>
+      {/* 2026-10-13: forms/popups read this to send `language_code` (localized RD pages only). */}
+      <LangCodeProvider code={lang_code.toLowerCase()}>
+        <SiteShell>
+          <PublicChrome>{children}</PublicChrome>
+        </SiteShell>
+      </LangCodeProvider>
+    </html>
+  );
+}

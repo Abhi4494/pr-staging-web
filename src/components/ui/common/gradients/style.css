@@ -1,0 +1,27 @@
+@media (max-width: 1023px) {
+  .mcr-banner-gradient {
+    background: linear-gradient(
+        90deg,
+        rgba(120, 71, 220, 0) 2.99%,
+        #804fe3 100%
+      ),
+      #000;
+  }
+  .spend-analytics-methodology {
+    background: var(--grDIENT, linear-gradient(180deg, #000 17.6%, #2C0065 97.83%));
+  }
+}
+
+.mcr-key-feature-gradient {
+  background: var(
+    --grDIENT,
+    linear-gradient(180deg, #000 1.6%, #2c0065 97.83%)
+  );
+}
+
+.category-compass-industry-we-server-gradient {
+  background: var(
+    --grDIENT,
+    linear-gradient(180deg, #000 17.6%, #2c0065 97.83%)
+  );
+}

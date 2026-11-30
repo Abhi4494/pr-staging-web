@@ -1,0 +1,63 @@
+import { Children } from "@/types";
+import { pageSeoData } from "@/utils/api.helpers";
+import { seoImage, seoImageObj } from "@/utils/helpers";
+
+interface Props {
+  children: Children;
+}
+
+export async function generateMetadata() {
+  const apiBody = {
+    slug: "mrrsearch",
+  };
+
+  const response = await pageSeoData(apiBody);
+
+  if (response === null) return;
+  if (response.statusCode !== 200) return;
+
+  const seoData = response.data;
+
+  if (seoData === undefined) return;
+  if (!seoData) return;
+
+  return {
+    title: seoData.MetaTitle || "Procurement Resource",
+    description: seoData.MetaDescription,
+    alternates: {
+      canonical: seoData.CanonicalUrl,
+    },
+    keywords: seoData.MetaKeywords,
+    robots: {
+      index: !!seoData.IsIndex,
+      follow: !!seoData.IsFollow,
+    },
+    other: {
+      "meta-tags": seoData.MetaTags,
+      breadcrumb: seoData.BreadCrumb,
+    },
+    openGraph: {
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      url: seoData.CanonicalUrl,
+      siteName: "Procurement Resource",
+      type: "website",
+      images: [seoImageObj],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoData.MetaTitle || "Procurement Resource",
+      description: seoData.MetaDescription,
+      images: [seoImage],
+      site: "@cliqtax",
+    },
+  };
+}
+
+function MRRSearchLayout(props: Props) {
+  const { children } = props;
+
+  return <>{children}</>;
+}
+
+export default MRRSearchLayout;

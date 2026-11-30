@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Header — CSS Module
+   Scoped styles for the site header / navigation bar.
+   Only loaded when the header renders (every page, but tree-shaken per class).
+   All @apply directives replaced with plain CSS for faster dev rebuilds.
+   ========================================================================== */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 36px;
+  padding-right: 36px;
+  color: #64748b;
+  gap: 1rem;
+}
+
+.navbar :global(.left-side-container) :global(.logo) {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.nav-links {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  /* gap: 1rem; */
+  align-items: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.login-button {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  color: #fff;
+  border-radius: 0.75rem;
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: 150ms;
+  background-color: #7847dc;
+  box-shadow: 1px 2px 4px 0px #ebefff;
+  display: inline-block;
+  position: relative;
+}
+
+.login-button:hover {
+  background-color: #5000b8;
+}
+
+/* "Pressed button" feedback — old-school tactile press, no color/border change
+   so the existing look is untouched, just a brief inward scale on click. */
+.login-button:active {
+  transform: scale(0.95);
+}
+
+/* xl: min-width 1280px */
+@media (min-width: 1280px) {
+  .login-button {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  min-height: 79px;
+  border-bottom-width: 3px;
+  border-bottom-style: solid;
+  border-color: transparent;
+  padding: 0 0.5rem;
+}
+
+/* OLD — purple bottom border only when a nav item is active (dropdown open):
+.nav-item.active {
+  border-color: #7847dc;
+}
+*/
+/* NEW — also paints a subtle gray background so the active nav item visually "holds"
+   its open dropdown below. The dropdown menus (`.nav-item-menu-narrow.dropdown-open`,
+   `.nav-item-menu-wide.dropdown-open`) use the same bg — see rules further down. */
+.nav-item.active {
+  border-color: #7847dc;
+  background-color: #f6f6f6; /* --gray-0 */
+}
+
+.nav-item-btn {
+  border-width: 0;
+  color: #545454;
+  transition: transform 100ms ease;
+  position: relative;
+}
+
+.nav-item-btn:active {
+  transform: scale(0.96);
+}
+
+.nav-item-menu {
+  position: absolute;
+  min-width: 100%;
+  top: 80px;
+  left: 0;
+  background-color: #fff;
+  margin: 0;
+  list-style: none;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.nav-sub-item {
+  cursor: pointer;
+  white-space: nowrap;
+  color: #141414;
+}
+
+/* xl: min-width 1280px */
+@media (min-width: 1280px) {
+  .nav-sub-item {
+    width: 20%;
+    text-align: left;
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+  }
+}
+
+.nav-first-sub-item {
+  cursor: pointer;
+  white-space: nowrap;
+  color: #141414;
+  width: max-content;
+}
+
+/* xl: min-width 1280px */
+@media (min-width: 1280px) {
+  .nav-first-sub-item {
+    text-align: left;
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+  }
+}
+
+.nav-sub-item-2 {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  border: 1px solid #7847dc;
+  color: #7847dc;
+}
+
+/* --- Responsive overrides ------------------------------------------------ */
+
+/* tab-sm: max-width 767px */
+@media (max-width: 767px) {
+  .navbar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* desk-sm: max-width 1199px */
+@media (max-width: 1199px) {
+  .navbar :global(.left-side-container) {
+    gap: 1.5rem;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-item {
+    min-height: 50px;
+  }
+
+  .hamburger-menu-dd {
+    background-color: #fff;
+  }
+
+  .hamburger-menu-dd .nav-links {
+    display: block;
+  }
+
+  .hamburger-menu-dd .nav-item {
+    align-items: flex-start;
+    flex-direction: column;
+    border: none;
+    justify-content: center;
+  }
+
+  .hamburger-menu-dd .nav-item.active {
+    border: none;
+  }
+
+  .hamburger-menu-dd .nav-item-menu {
+    position: unset;
+    display: flex;
+  }
+
+  .pr-logo {
+    width: 123px;
+  }
+}
+
+/* mob-md: max-width 480px */
+@media (max-width: 480px) {
+  .navbar :global(.left-side-container) {
+    gap: 0;
+  }
+}
+
+/* --- Dropdown: narrow vertical (≤6 items) -------------------------------- */
+.nav-item-menu-narrow {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 260px;
+  background-color: #fff;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  z-index: 10;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Dropdown: wide mega-menu grid (>6 items, e.g. Industries) ----------- */
+.nav-item-menu-wide {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  background-color: #fff;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  list-style: none;
+  z-index: 10;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+/* @media (min-width: 1440px) {
+  .nav-item-menu-wide {
+    grid-template-columns: repeat(3, 1fr);
+  }
+} */
+
+/* --- Dropdown item ------------------------------------------------------- */
+.dropdown-item {
+  cursor: pointer;
+  white-space: nowrap;
+  color: #141414;
+  font-size: 0.875rem;
+}
+
+/* --- Dropdown open/closed states (desktop) ------------------------------- */
+.dropdown-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dropdown-closed {
+  opacity: 0;
+  visibility: hidden;
+  height: 0;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+/* On mobile, dropdowns inside the drawer use accordion behavior */
+@media (max-width: 1199px) {
+  .nav-item-menu-narrow,
+  .nav-item-menu-wide {
+    position: static;
+    min-width: auto;
+    width: 100%;
+    max-width: none;
+    transform: none;
+    box-shadow: none;
+    border-radius: 0;
+    display: block;
+    background-color: #f9fafb;
+  }
+
+  .dropdown-open {
+    height: auto;
+    max-height: 800px;
+    padding: 0.5rem 0 !important;
+  }
+
+  .dropdown-closed {
+    max-height: 0;
+  }
+
+  .dropdown-item {
+    white-space: normal;
+  }
+}
+
+/* --- Header (not sticky — FAB replaces sticky behavior) ------------------ */
+.header {
+  position: relative;
+  z-index: 100;
+  background-color: #fff;
+}
+
+/* --- Shared background between the active nav item and its open dropdown ---
+   These selectors are deliberately placed near the bottom of the file so they win
+   the cascade over the earlier `.nav-item-menu-narrow { background-color: #fff }`
+   rule without needing `!important`. Only applies when BOTH the menu class AND
+   `.dropdown-open` are present, i.e. when the dropdown is actually visible.    */
+.nav-item-menu-narrow.dropdown-open,
+.nav-item-menu-wide.dropdown-open {
+  background-color: #f6f6f6; /* --gray-0 — matches `.nav-item.active` */
+}

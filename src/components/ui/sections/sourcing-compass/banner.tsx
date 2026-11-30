@@ -1,0 +1,28 @@
+import { StaticPageData } from "@/interfaces";
+import Banner from "../../common/CustomBanner";
+
+function SourcingCompassBanner({
+  h1Text = "Sourcing Compass",
+  breadCrumb = "Sourcing Compass",
+}: StaticPageData) {
+  const breadCrumbs = [
+    { id: 1, name: "Home", href: "/", isCurrent: false },
+    { id: 2, name: breadCrumb || "Sourcing Compass", isCurrent: true },
+  ];
+
+  return (
+    <>
+      <Banner
+        sectionClassName={`mb-0 sourcing-compass-banner md:bg-[url('/sourcing-compass/banner.webp')] bg-cover bg-no-repeat text-white`}
+        containerClassName={`lg:pb-[150px]`}
+        h1text={h1Text || "Sourcing Compass"}
+        paraText="Global trade is becoming increasingly complex, driven by constantly evolving tariff regimes, volatile freight markets and diverse tax structures. What may appear to be a cost-effective sourcing option at first glance often conceals hidden cost drivers that significantly impact true landed cost. As supply chains span multiple geographies and regulatory environments, gaining clear, end-to-end cost visibility has become essential for informed sourcing decisions."
+        breadcrumbsList={breadCrumbs}
+        leftColClassName="md:w-2/3 xl:w-1/2"
+        paraclassName="md:max-lg:w-[600px] md:pr-8"
+      />
+    </>
+  );
+}
+
+export default SourcingCompassBanner;

@@ -1,0 +1,64 @@
+/**
+ * /dpw route-local styles — kept to the bare minimum (Tailwind covers the
+ * rest, per the build brief).
+ *
+ * Why this file exists at all: globals.css ships an UNLAYERED element rule
+ *   h1, h2, h3, h4, h5, h6 { font-family: Lora, serif; }
+ * Unlayered rules beat ANY @layer utilities rule regardless of specificity,
+ * so no Tailwind font utility can put Poppins on this page's headings.
+ * The .font-poppins class below is also unlayered → same cascade tier →
+ * later in source order + higher specificity, so it wins.
+ *
+ * --font-poppins is defined by the (dpw) layout via next/font (scoped to
+ * this surface only).
+ */
+.font-poppins {
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+/**
+ * ContactModal — Name + Email share one row on every screen wide enough to
+ * take it (2026-08-19, user: "in dpw route form model can we for screens 1366
+ * make just the fields name and email in same row other fields will be same
+ * as before", then: "for bigger screens as well name and email can come in
+ * one row").
+ *
+ * Only these two pair up; Phone, Company and Message stay full width exactly
+ * as before.
+ *
+ * The one remaining breakpoint is the MOBILE floor, not a desktop ceiling:
+ *   min-width 577px — one past the mob-lg breakpoint (max-width: 576px). The
+ *     modal card is a fixed max-w-[420px], so above this it is always the
+ *     full 420px and two ~178px columns are comfortable. Below it the card
+ *     starts shrinking with the viewport and the pair would cramp — a 375px
+ *     phone leaves ~140px per column, too tight for "Email Address" over a
+ *     "john@example.com" placeholder.
+ *
+ * ORIGINAL SCOPE (2026-08-19, superseded within the hour): this was first
+ * written as a band, `(min-width: 577px) and (max-width: 1440px)`, targeting
+ * only the laptop class the issue was reported on. The reasoning was that the
+ * driver is viewport HEIGHT rather than width — the card is the same 420px
+ * everywhere, but at 1366x768 its max-h-[90vh] gives ~691px against ~662px of
+ * content, so with browser chrome it scrolls, while a 1920x1080 desktop has
+ * ~972px and never did. The user opted for one consistent layout across all
+ * desktop sizes instead, so the 1440px ceiling is gone. To restore the band,
+ * add `and (max-width: 1440px)` back to the query below.
+ *
+ * Written as plain CSS rather than a Tailwind arbitrary variant because
+ * Tailwind's custom variants in globals.css are all max-width; this needs a
+ * min-width, and [@media(min-width:577px)]: in a className reads worse than
+ * the rule below. Scoped to this file, which only the (dpw) layout imports.
+ *
+ * To revert entirely: delete both rules and drop the "half" markers on the
+ * name/email fields in ContactModal.tsx.
+ */
+.dpw-modal-half {
+  /* Mobile default: full width, unchanged from before. */
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 577px) {
+  .dpw-modal-half {
+    grid-column: span 1 / span 1;
+  }
+}

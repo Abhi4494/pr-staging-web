@@ -1,0 +1,6 @@
+/* 2026-10-27 — dedicated CSS entry for src/app/not-found.tsx.
+   Importing "./globals.css" directly from not-found.tsx got de-duplicated by
+   the bundler (it is already attached to (site)/layout), leaving the global
+   404 (/a/b, /a/b/c) with NO stylesheet. Importing this wrapper gives the
+   not-found entry its own CSS chunk. Content is identical to globals.css. */
+@import "./globals.css";

@@ -1,0 +1,34 @@
+name: Sync main into test-api
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    # Repo guard: only run on imarcvinayak fork.
+    # If this file ever lands on IMARC-Group/main via a ship PR, the job
+    # is skipped (not failed) - keeps org main quiet.
+    if: github.repository == 'imarcvinayak/Procurement_Resource'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: test-api
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Merge main into test-api
+        run: |
+          git fetch origin main
+          git merge origin/main --no-edit -m "auto: sync main into test-api"
+          git push origin test-api
