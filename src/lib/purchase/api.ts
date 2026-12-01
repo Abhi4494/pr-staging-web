@@ -69,6 +69,8 @@ export async function fetchBuyMrrReportForm(
           ...params,
         },
         signal,
+        // send the pr_access login cookie so the API can tie the order to the buyer
+        withCredentials: true,
       }
     );
     // return response.data;
@@ -164,6 +166,8 @@ export async function fetchBuyPcrReportForm(
           ...params,
         },
         signal,
+        // send the pr_access login cookie so the API can tie the order to the buyer
+        withCredentials: true,
       }
     );
     // return response.data;
