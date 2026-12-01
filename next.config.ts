@@ -39,6 +39,11 @@ const PANEL_SEGMENTS = ["account", "accounts", "dashboard", "costmodel", "price-
 const panelApiRewrites = [
   // Panel API + uploaded files -> the user-panel Node API
   { source: "/api/v1/user-panel/:path*", destination: `${PANEL_API_URL}/api/v1/user-panel/:path*` },
+  // Checkout intents: reached same-origin so the panel's first-party login cookie (pr_access)
+  // is sent along and the order can be tied to the buyer. Only used by the client when
+  // NEXT_PUBLIC_CHECKOUT_API_BASE is set (staging); see src/lib/purchase/api.ts.
+  { source: "/api/v1/report/mrr/generate-report-stripe-intent", destination: `${PANEL_API_URL}/api/v1/report/mrr/generate-report-stripe-intent` },
+  { source: "/api/v1/report/pcr/generate-report-stripe-intent", destination: `${PANEL_API_URL}/api/v1/report/pcr/generate-report-stripe-intent` },
   { source: "/uploaded-files/:path*", destination: `${PANEL_API_URL}/uploaded-files/:path*` },
   { source: "/newsarticles/files/:path*", destination: `${PANEL_API_URL}/newsarticles/files/:path*` },
 ];

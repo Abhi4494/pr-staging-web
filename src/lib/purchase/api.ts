@@ -5,6 +5,12 @@ import { isTransientApiError } from "@/utils/apiErrorClassification";
 //mrr purchase report
 const msg = "Error fetching Data";
 
+// Staging only: when the API lives on another host than the website, the panel's login
+// cookie (set on the website's host) can't reach it. Setting NEXT_PUBLIC_CHECKOUT_API_BASE=/api/v1/
+// sends the checkout-intent calls same-origin (next.config.ts rewrites them to the API).
+// Unset (production / local) => unchanged behaviour (the default API base URL).
+const checkoutBaseURL = process.env.NEXT_PUBLIC_CHECKOUT_API_BASE || undefined;
+
 export async function fetchBuyMrrReport(
   body?: ApiBody,
   params?: ApiParams,
@@ -71,6 +77,7 @@ export async function fetchBuyMrrReportForm(
         signal,
         // send the pr_access login cookie so the API can tie the order to the buyer
         withCredentials: true,
+        ...(checkoutBaseURL ? { baseURL: checkoutBaseURL } : {}),
       }
     );
     // return response.data;
@@ -168,6 +175,7 @@ export async function fetchBuyPcrReportForm(
         signal,
         // send the pr_access login cookie so the API can tie the order to the buyer
         withCredentials: true,
+        ...(checkoutBaseURL ? { baseURL: checkoutBaseURL } : {}),
       }
     );
     // return response.data;
