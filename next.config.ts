@@ -355,6 +355,28 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: false,
       },
+
+      // ── /dpw → claight.com (2026-12-02) ─────────────────────────────────
+      // The /dpw landing page now lives on claight.com. Hardcoded here (not in
+      // the admin-panel redirect table) because on production the admin-panel
+      // entry `https://www.procurementresource.com/dpw` →
+      // `https://claight.com/reach-out-to-us` was answered with a 301 to
+      // https://www.procurementresource.com/reach-out-to-us (404), even though
+      // the live API returns the correct NewUrl and the same middleware code
+      // redirects correctly on Vercel — the bad hop is outside this repo
+      // (Cloudflare / IIS / prod build; see dummy/dpw-redirect/). next.config
+      // redirects run BEFORE src/middleware.ts, so this wins regardless.
+      // EXACT match only: `/dpw-2026-procurement-resource-claight` (campaign
+      // page) is a different path and is NOT affected.
+      // 307 (permanent: false) on purpose — "for now"; flip to true only when
+      // the move is confirmed final. To bring the page back, delete this rule
+      // (the route files under (site)/(dpw)/dpw/ are untouched).
+      // CWV impact: NONE — only /dpw itself is affected.
+      {
+        source: "/dpw",
+        destination: "https://claight.com/reach-out-to-us",
+        permanent: false,
+      },
     ];
   },
 
