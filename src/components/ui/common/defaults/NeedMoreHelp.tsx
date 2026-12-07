@@ -86,7 +86,8 @@ function NeedMoreHelpSection({
     "Work directly with expert Procurement Resource analysts for insights on recent market trends, technology shifts, best practices, key risks, pricing, margins, ROI, and relevant standards and regulations.";
   const resolvedStrengthenPosition =
     strengthenPositionLabel ||
-    "Strengthen your competitive position by using these insights to optimise operations, sharpen sourcing strategies, and maximise profitability.";
+    // was: "Strengthen your competitive position by using these insights to optimise operations, sharpen sourcing strategies, and maximise profitability."
+    "Strengthen your competitive position by using these insights to optimize operations, refine sourcing strategies, and maximize profitability.";
   const resolvedFurtherAssistance =
     furtherAssistanceLabel ||
     "For further assistance, share your requirements with our analysts using the options below, and we will quickly come back with tailored solutions and recommended next steps.";

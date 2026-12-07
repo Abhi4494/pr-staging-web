@@ -241,7 +241,7 @@ export const MCR_STATIC: Partial<Record<MCRStaticKey, Entry>> = {
     'ZH-HANS': '方法论',
   },
   request_customisation: {
-    'EN': 'Request Customisation',
+    'EN': 'Request Customization', // was: Request Customisation
     'AR': 'طلب التخصيص',
     'BG': 'Заявка за персонализиране',
     'CS': 'Požadavek na přizpůsobení',
@@ -933,7 +933,7 @@ export const MCR_STATIC: Partial<Record<MCRStaticKey, Entry>> = {
     'ZH-HANS': '直接与 Procurement Resource 专家分析师合作，获取有关最新市场趋势、技术变化、最佳实践、关键风险、定价、利润率、投资回报率以及相关标准和法规的洞察。',
   },
   strengthen_competitive_position: {
-    'EN': 'Strengthen your competitive position by using these insights to optimise operations, sharpen sourcing strategies, and maximise profitability.',
+    'EN': 'Strengthen your competitive position by using these insights to optimize operations, refine sourcing strategies, and maximize profitability.', // was: optimise/sharpen/maximise,
     'AR': 'عزز موقعك التنافسي من خلال استخدام هذه الرؤى لتحسين العمليات، وتطوير استراتيجيات التوريد، وزيادة الربحية إلى أقصى حد.',
     'BG': 'Укрепете конкурентната си позиция, като използвате тези прозрения за оптимизиране на операциите, усъвършенстване на стратегиите за снабдяване и максимизиране на рентабилността.',
     'CS': 'Posilte svou konkurenční pozici využitím těchto poznatků k optimalizaci provozu, zdokonalení strategií nákupu a maximalizaci ziskovosti.',
