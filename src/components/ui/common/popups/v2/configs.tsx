@@ -323,7 +323,7 @@ export function requestCustomisationConfigV2(
       // OLD: headerGradient: V2_HEADER_GRADIENT,
       headerGradient: V2_REQUEST_CUSTOMISATION_GRADIENT,
       submitGradient: V2_REQUEST_CUSTOMISATION_GRADIENT,
-      subtitle: "Request Customisation",
+      subtitle: "Request Customization", // was: "Request Customisation"
       queryTypePrefix: "Request Customisation",
       showDesignation: true, // 2026-11-05
       submitText: submitButtonText,

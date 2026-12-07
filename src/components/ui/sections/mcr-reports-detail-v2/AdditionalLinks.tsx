@@ -27,7 +27,7 @@ const links = [
   },
   {
     idx: 3,
-    label: "Request Customisation",
+    label: "Request Customization", // was: "Request Customisation"
     popUpName: "request-customisation",
     // href: "/",
     type: "button",
