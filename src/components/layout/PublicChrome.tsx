@@ -76,7 +76,7 @@ import NavigationProgressBar from "@/components/ui/common/NavigationProgressBar"
 //   fetchCounterValuesCached,
 // } from "@/lib/common/api.cached";
 // import { API_COUNTER_TYPE } from "@/types";
-
+ 
 export default function PublicChrome({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
