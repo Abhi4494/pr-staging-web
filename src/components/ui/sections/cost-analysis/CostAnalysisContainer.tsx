@@ -131,11 +131,16 @@ function CostAnalysisContainer({ slug = "" }: Props) {
       setPCRReportList(modifiedReportListData);
       setIsLoading(false);
     } catch (error) {
+      // A newer search aborted this request on purpose (axios reports it as
+      // CanceledError / ERR_CANCELED, fetch as AbortError) - not a real failure.
       if (
-        typeof error === "object" &&
-        error !== null &&
-        "name" in error &&
-        (error as { name?: string }).name !== "AbortError"
+        controller.signal.aborted ||
+        (typeof error === "object" &&
+          error !== null &&
+          (["AbortError", "CanceledError"].includes(
+            (error as { name?: string }).name ?? ""
+          ) ||
+            (error as { code?: string }).code === "ERR_CANCELED"))
       ) {
         return;
       }
