@@ -9,6 +9,7 @@
 // NOTE (2026-06-10): PriceTrendDetailContainer does not yet accept
 // `staticWords` — those props will be threaded in a follow-up pass once the
 // component is updated to consume localized UI strings.
+import { localizeMonths } from "@/lib/rc/tr";
 import { TestimonialApiData } from "@/components/ui/sections/homepage/TestimonialCarousel";
 import { ClientLogos } from "@/components/ui/sections/pcr/OurClientsPcr";
 import PriceTrendDetailContainer from "@/components/ui/sections/price-trend-products/PriceTrendDetailPageContainer";
@@ -18,7 +19,7 @@ import {
   fetchTestimonials,
 } from "@/lib/common/api";
 import {
-  fetchPostServerPriceTrendsProductDetail,
+  // fetchPostServerPriceTrendsProductDetail, // 2026-12-01: replaced by the shared getRcDetail(slug, langCode)
   // "Latest Developments" is EN-ONLY (2026-07-24) — removed from localized RD
   // pages so the news endpoint is never called here. OLD import kept per repo
   // rule "never delete old code":
@@ -32,6 +33,11 @@ import {
 } from "@/lib/price-trends/lang";
 import type { LanguageVersion } from "@/lib/localization/types";
 import type { PriceTrendsLangCode } from "@/lib/price-trends/static-translations";
+// Design switch (2026-12-01): same is_ui_b rule as the EN page (src/lib/rc/resolveDesign.ts).
+import { getRcDetail } from "@/lib/rc/detail";
+import { resolveDesign } from "@/lib/rc/resolveDesign";
+import Rc6DPage from "@/components/rc6/dynamic/Rc6DPage";
+import Rc6DShell from "@/components/rc6/dynamic/Rc6DShell";
 import { API_COUNTER_TYPE } from "@/types";
 import { containsString, seoImage, seoImageObj, pageTemporarilyUnavailable } from "@/utils/helpers";
 import { notFound } from "next/navigation";
@@ -89,12 +95,9 @@ export async function generateStaticParams() {
 // component within the same SSR pass. Key = (slug, langCode).
 const getLocalizedPriceTrendDetail = cache(
   async (slug: string, langCode: PriceTrendsLangCode) => {
-    const apiBody = { url: slug };
-    const response = await fetchPostServerPriceTrendsProductDetail(
-      apiBody,
-      undefined,
-      langCode,
-    );
+    // 2026-12-01: shared cached getter so Rc6DPage (is_ui_b = 1) reuses this exact fetch.
+    // Old: fetchPostServerPriceTrendsProductDetail({ url: slug }, undefined, langCode)
+    const response = await getRcDetail(slug, langCode);
     if (typeof response !== "object" || response?.statusCode !== 200) {
       return null;
     }
@@ -293,7 +296,7 @@ const LocalizedPriceTrendProduct = async ({
     articleList,
     productFaqs,
     seoData,
-    modifiedDate,
+    modifiedDate: localizeMonths(staticWords, modifiedDate), // 2026-12-03: translated month (display only); Old: modifiedDate,
   };
 
   // Crash-hardening (2026-07-29): require an actual array before handing the
@@ -400,8 +403,7 @@ const LocalizedPriceTrendProduct = async ({
     productFaqs as API_ProductFaqs[] | null | undefined,
   );
 
-  return (
-    <>
+  const jsonLdNode = (
       <JsonLdHead
         data={{
           "@context": "https://schema.org",
@@ -416,6 +418,23 @@ const LocalizedPriceTrendProduct = async ({
           ],
         }}
       />
+  );
+
+  // is_ui_b = 1 -> v6 design in this language (2026-12-01); else the old layout below, untouched. Same JSON-LD + metadata for both.
+  if (resolveDesign(data) === "new") {
+    return (
+      <>
+        {jsonLdNode}
+        <Rc6DShell>
+          <Rc6DPage slug={slug} liveRoutes langCode={langCode} />
+        </Rc6DShell>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {jsonLdNode}
       <div>
         <PriceTrendDetailContainer
           {...pageData}

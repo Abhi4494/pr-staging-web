@@ -263,8 +263,10 @@ function PR_Header(props: Props) {
                   // width/height match the natural asset — the SSR-reserved
                   // box equals the final rendered box, so the browser does
                   // not have to reflow when the image finishes loading.
-                  width={256}
-                  height={45}
+                  // 2026-12-04: slimmer header — logo 45px -> 40px (asset is
+                  // 1172x212, so 40px tall = 221px wide). Old: 256x45 / h-[45px].
+                  width={221}
+                  height={40}
                   // Previous declared dimensions — kept commented for the
                   // audit trail. Safe to remove once this fix has been in
                   // production a few releases.
@@ -277,7 +279,8 @@ function PR_Header(props: Props) {
                   //   1. the image-load pop from the original `h-full`
                   //   2. the cross-breakpoint variance from `w-full`
                   // `object-contain` kept defensively for future asset swaps.
-                  className="h-[45px] w-auto object-contain"
+                  className="h-[40px] w-auto object-contain"
+                  // OLD: className="h-[45px] w-auto object-contain"
                 />
               </Link>
             </div>

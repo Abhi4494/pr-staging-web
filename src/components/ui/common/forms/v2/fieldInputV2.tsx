@@ -8,6 +8,7 @@ import CaptchaInput from "./special-input-types/CaptchaInput";
 import CaptchaInputV2 from "./special-input-types/CaptchaInputV2";
 import UploadFileInput from "./input-types/UploadFileInput";
 import SingleSelectIdInput from "./input-types/SingleSelectIdInput";
+import MultiSelectInput from "./input-types/MultiSelectInput";
 
 const FieldInputV2: React.FC<FieldInputProps> = (props) => {
   {
@@ -78,6 +79,20 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
           name={name}
           value={value ?? ""}
           readOnly
+        />
+      );
+    }
+    // `multi-select` — tick-box dropdown; options in `dropdown`, value = ticked values joined with ", " (see MultiSelectInput).
+    if (type === "multi-select") {
+      return (
+        <MultiSelectInput
+          id={id}
+          name={name}
+          value={value}
+          dropdown={dropdown}
+          placeholder={placeholder}
+          onChange={handleChange}
+          error={error}
         />
       );
     }

@@ -16,8 +16,9 @@
 }
 
 .navbar :global(.left-side-container) :global(.logo) {
-  padding-top: 18px;
-  padding-bottom: 18px;
+  /* 2026-12-04: slimmer header (sample design = 60px). Logo 40px + 10px x2 = 60px. Old: 18px each side with a 45px logo (81px). */
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .nav-links {
@@ -70,7 +71,8 @@
 .nav-item {
   position: relative;
   display: flex;
-  min-height: 79px;
+  /* 2026-12-04: 57px + 3px border = 60px, matches the slimmer header. Old: 79px (+3px = 82px). */
+  min-height: 57px;
   border-bottom-width: 3px;
   border-bottom-style: solid;
   border-color: transparent;
@@ -104,7 +106,7 @@
 .nav-item-menu {
   position: absolute;
   min-width: 100%;
-  top: 80px;
+  top: 60px; /* 2026-12-04: was 80px; header is now 60px tall */
   left: 0;
   background-color: #fff;
   margin: 0;

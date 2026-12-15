@@ -126,13 +126,15 @@ const useCountryData = (isNeeded = true) => {
             // after `iti = intlTelInput(...)` has been assigned synchronously
             // above. Optional-chained because TS widens `iti` back to
             // `Iti | null` inside this deferred closure (2026-06-30).
-            iti?.setCountry(countryCode);
+            // 2026-11-25: this resolves asynchronously; if the form unmounted meanwhile, intl-tel-input has already torn down its
+            // selected-country node and setCountry throws "Cannot set properties of null (setting 'textContent')". Harmless -> swallow.
+            try { iti?.setCountry(countryCode); } catch {}
           })
           .catch(() => {
             // Network/parse failure → fall back to US (+1), same as before,
             // but still force-select so the listener fires and the code shows.
             callback("us");
-            iti?.setCountry("us");
+            try { iti?.setCountry("us"); } catch {} // see the note above (unmounted before the lookup resolved)
             // 2026-08-25: removed `console.log(countryCode, "debug 2")` —
             // `countryCode` is scoped to the `.then` above, so that line threw
             // a ReferenceError inside the very handler meant to recover from a

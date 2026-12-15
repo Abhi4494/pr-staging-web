@@ -18,6 +18,9 @@ const APIFORMENDPOINTS = {
   // Body: { ReportId: <RequestSampleId>, company_email, TypeId }
   // Returns: { statusCode, message, isPersonalEmail: boolean, data: [] }
   emailupdate: "form/request-sample/email-update",
+  // 2026-12-11 — "Any Additional Requirements" step of the price-trend hero post-submit popup.
+  // Body: { ReportId: <RequestSampleId>, Message } (price-trend only, so no TypeId).
+  messageupdate: "form/request-sample/price-trend/message-update",
 };
 
 export async function fetchQuickFormAPI(
