@@ -3046,6 +3046,12 @@ html:has(.rc6d) {
   color: var(--slate);
   font-size: 0.95rem;
 }
+/* 2026-12-16: FAQ answers come from the API as a <div> (sample used <p>), so the sample's 10px gap under the question was missing. Same spacing/colour/size as the sample's "details p". */
+.rc6d details > div {
+  margin-top: 10px;
+  color: var(--slate);
+  font-size: 0.95rem;
+}
 .rc6d details a {
   color: var(--purple);
   font-weight: 600;

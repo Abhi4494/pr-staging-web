@@ -44,6 +44,7 @@ function PriceTrendProductsInput(props: Props) {
     required = false,
     pattern,
     error = "",
+    dropdown,
   } = props;
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -127,6 +128,17 @@ function PriceTrendProductsInput(props: Props) {
   useEffect(() => {
     if (value === "") setDisplayValue("");
   }, [value]);
+
+  // 2026-12-16: preselect. A caller that already knows the product (e.g. /priceindex/subscription?purl=...) sets the field value to
+  // the product id and passes that one product as `dropdown`; show its name here. No-op for every other form (dropdown unused before).
+  useEffect(() => {
+    if (!value || displayValue) return;
+    const pre = dropdown?.find((o) => String(o.id) === String(value));
+    if (pre) {
+      setDisplayValue(pre.label);
+      setSelectedProduct(pre.value);
+    }
+  }, [value, dropdown, displayValue]);
 
   // This function is triggered when the element loses focus (blur)
   const handleBlur = (event: React.FocusEvent<HTMLInputElement, Element>) => {

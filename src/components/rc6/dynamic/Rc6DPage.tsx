@@ -131,7 +131,12 @@ export default async function Rc6DPage({ slug: SLUG, liveRoutes = false, langCod
       const list = resp?.statusCode === 200 && Array.isArray(resp.data) ? (resp.data as Array<Record<string, unknown>>) : [];
       const pool = list
         .filter((p) => p?.Url && p?.Name && String(p.ProductID) !== String(data.ProductID) && (p.CategoryID == null || Number(p.CategoryID) === catId))
-        .map((p) => ({ id: String(p.ProductID), name: text(p.Name as string), url: liveRoutes ? `/resource-center/${p.Url}` : `/resource-center/v6/${p.Url}`, sampleUrl: `/resource-center/${p.Url}/pricerequest` }));
+        .map((p) => {
+          // 2026-12-16 fix: the list API returns the BARE url ("cryolite"); the live page slug needs "-price-trends" (links were 404ing).
+          const slug = String(p.Url).endsWith("-price-trends") ? String(p.Url) : `${p.Url}-price-trends`;
+          return { id: String(p.ProductID), name: text(p.Name as string), url: liveRoutes ? `/resource-center/${slug}` : `/resource-center/v6/${slug}`, sampleUrl: `/resource-center/${slug}/pricerequest`, dashboardUrl: `/price-trend-dashboard/${slug.replace(/-price-trends$/, "")}` };
+        });
+      // Old: .map((p) => ({ ..., url: liveRoutes ? `/resource-center/${p.Url}` : `/resource-center/v6/${p.Url}`, sampleUrl: `/resource-center/${p.Url}/pricerequest` }));
       for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
       return pool.slice(0, 4);
     } catch {
@@ -198,7 +203,7 @@ export default async function Rc6DPage({ slug: SLUG, liveRoutes = false, langCod
   return (
     <>
       <Rc6DIcons />
-      <Rc6DHero productId={Number(data.ProductID ?? 0)} name={name} modifiedDate={modifiedDate} authors={authors.map((a) => ({ name: a.author_name, slug: a.author_slug }))} crumbName={crumbName} heading={(data.Heading as string) || null} w={w} />
+      <Rc6DHero productId={Number(data.ProductID ?? 0)} name={name} modifiedDate={modifiedDate} authors={authors.map((a) => ({ name: a.author_name, slug: a.author_slug }))} crumbName={crumbName} heading={(data.Heading as string) || null} w={w} slug={SLUG} />
       <div className="container layout">
         <Rc6DToc hidden={hidden} w={w} />
         <div className="content">

@@ -5,7 +5,7 @@ import { tr, trAround, monthName, type RcWords } from "@/lib/rc/tr";
 import { Fragment } from "react";
 import Rc6DHeroForm from "./Rc6DHeroForm";
 
-type Props = { productId: number; name: string; modifiedDate?: string | null; authors?: { name: string; slug?: string | null }[]; crumbName?: string; w?: RcWords; heading?: string | null; monthPrices?: Record<string, { value: string; note?: string; tone?: "up" | "down" | "flat" }> };
+type Props = { productId: number; name: string; modifiedDate?: string | null; authors?: { name: string; slug?: string | null }[]; crumbName?: string; w?: RcWords; heading?: string | null; slug?: string; monthPrices?: Record<string, { value: string; note?: string; tone?: "up" | "down" | "flat" }> };
 
 const FALLBACK_SUB = "Price Drivers, Supply Demand Analysis, Latest News, Historical Prices & Market Insights";
 /** API Heading (text AFTER the product name, e.g. "Price Trend Analysis 2026: Market Insights, ...") -> line 1 = name + text up to and incl. the first ":", line 2 = the rest. No usable ":" -> the old hardcoded headline. */
@@ -28,7 +28,10 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
  * Dynamic hero. Only the LEFT column changes (last-updated badge, H1 product name, author byline).
  * The KPI cards stay the design's static dummy (no API source yet) and the form card is UNTOUCHED (forms are still pending discussion).
  */
-export default function Rc6DHero({ productId, name, modifiedDate, authors = [], crumbName, w, monthPrices, heading }: Props) {
+export default function Rc6DHero({ productId, name, modifiedDate, authors = [], crumbName, w, monthPrices, heading, slug }: Props) {
+  // 2026-12-16: Subscribe Now opens the subscription form with this product preselected (?purl=<product url slug>; see SubscribeForm PurlPreselect). No slug -> plain link as before.
+  // Old (absolute): `https://www.procurementresource.com/priceindex/subscription...` - relative now so dev/preview open their own form
+  const subscribeHref = `/priceindex/subscription${slug ? `?purl=${encodeURIComponent(slug)}` : ""}`;
   const now = new Date();
   const year = now.getFullYear();
   const h1 = splitHeading(name, heading, year);
@@ -89,7 +92,8 @@ export default function Rc6DHero({ productId, name, modifiedDate, authors = [], 
           {/* No-price banner (see hasPrices above). Download Price Sample + Ask an Analyst open the lead popup (same mechanism as the KPI cards); Subscribe + Methodology are plain links. */}
           <ul className="qa" aria-label="Quick actions">
             <li><a href="#get-report" data-open-popup data-cta="hero-sample" data-popup-title={`${name} Price Trend: Free Sample`} data-btn="Download price sample"><svg className="ic" aria-hidden="true"><use href="#i-download" /></svg>{tr(w, "download_price_sample", "Download Price Sample")}</a></li>
-            <li><a href="https://www.procurementresource.com/priceindex/subscription" target="_blank" rel="noopener" data-cta="hero-subscribe"><svg className="ic" aria-hidden="true"><use href="#i-trend" /></svg>{tr(w, "subscribe_now", "Subscribe Now")}</a></li>
+            {/* Old: href="https://www.procurementresource.com/priceindex/subscription" (no product) */}
+            <li><a href={subscribeHref} target="_blank" rel="noopener" data-cta="hero-subscribe"><svg className="ic" aria-hidden="true"><use href="#i-trend" /></svg>{tr(w, "subscribe_now", "Subscribe Now")}</a></li>
             <li><a href="#get-report" data-open-popup data-cta="hero-analyst" data-popup-title={`${name} Price Trend: Ask an Analyst`} data-btn="Ask an analyst"><svg className="ic" aria-hidden="true"><use href="#i-users" /></svg>{tr(w, "ask_an_analyst", "Ask an Analyst")}</a></li>
             <li><a href="https://www.procurementresource.com/methodology/price-trends" target="_blank" rel="noopener" data-cta="hero-method"><svg className="ic" aria-hidden="true"><use href="#i-file" /></svg>{tr(w, "methodology", "Methodology")}</a></li>
           </ul>

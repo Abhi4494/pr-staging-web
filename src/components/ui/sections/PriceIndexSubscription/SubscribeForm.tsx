@@ -1,6 +1,8 @@
 "use client";
 
-import { OBJECT } from "@/types";
+import { OBJECT, Option } from "@/types";
+import { fetchPostPriceTrendsProductDetail } from "@/lib/price-trends/api";
+import { useFormContextV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import { fetchQuickFormAPI } from "@/lib/forms/api";
 import { FormProviderV2 } from "@/components/ui/common/forms/v2/FormProviderv2";
 import FormV2 from "@/components/ui/common/forms/v2/FormV2";
@@ -25,7 +27,35 @@ const defaultInputStyle = {
   showClearButton: false,
 };
 
+// 2026-12-16: /priceindex/subscription?purl=<product url> (sent by the v6 resource-center "Subscribe Now" button) preselects the product.
+// Client-side on purpose: reading searchParams on the server page would make the whole route dynamic (kills ISR). Accepts the full
+// slug ("soda-ash-price-trends") or the bare one ("soda-ash"). Unknown/invalid purl -> the dropdown stays empty, nothing breaks.
+function PurlPreselect({ onResolved }: { onResolved: (o: Option) => void }) {
+  const { setFormData } = useFormContextV2();
+  React.useEffect(() => {
+    let purl = new URLSearchParams(window.location.search).get("purl")?.trim().toLowerCase() || "";
+    if (!purl || !/^[a-z0-9-]+$/.test(purl)) return;
+    if (!purl.endsWith("-price-trends")) purl = `${purl}-price-trends`;
+    let alive = true;
+    fetchPostPriceTrendsProductDetail({ url: purl })
+      .then((res) => {
+        const d = res?.statusCode === 200 ? res.data : null;
+        const id = Number(d?.ProductID);
+        if (!alive || !id || !d?.Name) return;
+        onResolved({ id, label: d.Name, value: d.Name });
+        setFormData((prev) => ({ ...prev, ProductId: String(id) }));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once on mount
+  }, []);
+  return null;
+}
+
 function SubscribeForm({ className }: Props) {
+  const [preselected, setPreselected] = React.useState<Option | null>(null);
   // Split a "Full Name" string into a first / last pair for the hidden
   // first_name + last_name fields below.
   //   - 0 words  → { first: "", last: "" }
@@ -216,6 +246,7 @@ function SubscribeForm({ className }: Props) {
       apiField: "ProductId",
       type: "price-trend-products",
       value: "",
+      dropdown: preselected ? [preselected] : undefined, // PurlPreselect: shows the preselected product's name
       required: true,
       customValidator: (value: string) =>
         value.trim() === ""
@@ -297,6 +328,7 @@ function SubscribeForm({ className }: Props) {
                 "w-full bg-purple-3 text-white py-3 rounded hover:bg-purple-43 transition",
             }}
           >
+            <PurlPreselect onResolved={setPreselected} />
             <FormV2 />
           </FormProviderV2>
         </div>
