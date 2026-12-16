@@ -5,7 +5,7 @@
  * (`redirectTo={null}`) and this popup runs first:
  *   a) "Business email" field — ONLY when the submit response said showCorporateStep (personal address). Own endpoint: `emailupdate`.
  *   b) "Any Additional Requirements" textarea — ALWAYS shown. Own endpoint: `messageupdate` (body { ReportId: RequestSampleId, Message }).
- * Both are optional. ONE "Submit" sends whichever are filled, email FIRST then message, then redirects to /thank-you. Skip / backdrop click /
+ * Everything here is optional (2026-12-16: the popup no longer says so in its text; old lines: "Both fields below are optional." -> "This step is optional."). ONE "Submit" sends whichever are filled, email FIRST then message, then redirects to /thank-you. Skip / backdrop click /
  * Close redirect straight away (the lead is already saved; the thank-you page is where conversion tracking lives). A failed call shows an
  * alert and keeps the popup open so the user can retry or skip. A generic email left in place is NOT blocking (only a corporate one is asked for).
  * Self-contained so a future form can reuse the same flow: pass the parsed submit response + a `onDone` that does the redirect.
@@ -69,7 +69,7 @@ export default function Rc6DPostSubmitPopup({ info, emailOnRecord, onDone }: { i
             <div className="pop-thanks">
               <div className="tick">✓</div>
               <h3>We have received your request.</h3>
-              <p>Anything else you would like us to know? Both fields below are optional.</p>
+              <p>Anything else you would like us to know?</p>
               <form onSubmit={handleSubmit} noValidate className="cs-form">
                 {info.corporateStep && (
                   <div style={{ marginBottom: "12px" }}>
