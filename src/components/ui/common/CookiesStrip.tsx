@@ -59,11 +59,12 @@ function CookiesStrip() {
     >
       <div
         style={{ boxShadow: "0 -10px 42px 12px rgba(0, 0, 0, 0.41)" }}
-        className="@container bg-white stn-pad-x py-4 md:py-6"
+        className="@container bg-white stn-pad-x py-3" /* Old: py-4 md:py-6 */
       >
-        <div className="flex flex-wrap xl:justify-center gap-6 lg:gap-10 xl:gap-20">
-          <div className="space-y-3 flex">
-            <p className="text-black-2 my-auto">
+        {/* 2026-12-16 (see note 2): everything is LEFT-aligned and compact so nothing reaches the LiveChat bubble (bottom-right). Old: <div className="flex flex-wrap xl:justify-center gap-6 lg:gap-10 xl:gap-20"> (a 250px right-padding attempt was dropped: not responsive) */}
+        <div className="flex flex-wrap items-center justify-start gap-3 sm:gap-6">
+          <div className="flex">
+            <p className="text-black-2 my-auto text-sm md:text-base">
               This website uses cookies to improve your experience. By clicking
               “Accept” you are agreeing to our{" "}
               <Link href={"/privacy-policy"} className="text-blue-1 underline capitalize">
@@ -71,15 +72,15 @@ function CookiesStrip() {
               </Link>
             </p>
           </div>
-          <div className="h-fit flex flex-row min-w-54 gap-4 font-semibold">
+          <div className="h-fit flex flex-col sm:flex-row gap-2 sm:gap-3 font-semibold text-sm">
             <button
-              className="bg-purple-1 hover:bg-purple-2 text-white rounded-[10px] px-5 py-3"
+              className="bg-purple-1 hover:bg-purple-2 text-white rounded-lg px-4 py-1.5"
               onClick={handleAcceptCookies}
             >
               Accept
             </button>
             <button
-              className="border border-gray-2 hover:border-purple-2 text-black-2 hover:text-purple-1 rounded-[10px] px-5 py-3"
+              className="border border-gray-2 hover:border-purple-2 text-black-2 hover:text-purple-1 rounded-lg px-4 py-1.5"
               onClick={handleRejectCookies}
             >
               Reject All
@@ -100,4 +101,8 @@ export default CookiesStrip;
     paints on top of the "Accept" button (see FloatingNav.tsx note 1). This
     fires on mount and on every isVisible change (init check, accept, reject)
     so FloatingNav can hide itself while the banner is actually showing.
+[2] LiveChat overlap (2026-12-16): the third-party chat bubble (fixed, bottom-right, stacked above this strip) painted over
+    Reject All / Accept on wide screens and tiny phones. Fix = layout only: text + buttons are left-aligned (no centring), the
+    strip is compact (py-3, small buttons), and below `sm` the two buttons stack vertically at the left. The right side is left
+    free for the bubble at every width. Old sizes: py-4 md:py-6, px-5 py-3 buttons, xl:justify-center.
 */
