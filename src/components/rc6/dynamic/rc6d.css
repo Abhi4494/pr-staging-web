@@ -6233,3 +6233,16 @@ body.modal-open {
 .rc6d .hero .hf-share svg{width:15px;height:15px}
 @media(max-width:560px){.rc6d .hero .hero-foot{padding-top:16px;gap:12px 16px}.rc6d .hero .hf-browse{font-size:.92rem}.rc6d .hero .hf-share a{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.rc6d .hero .hf-browse .arr,.rc6d .hero .hf-share a{transition:none}.rc6d .hero .hf-browse:hover .arr,.rc6d .hero .hf-share a:hover{transform:none}}
+
+/* 2026-12-16: translated pages (ES/DE/JA...) - the four quick-action buttons have longer labels, and nowrap + min-width:0 made them squash into each other
+   (text overflowing the pills). From 561px up the row may now WRAP: each button keeps its own text width (min-width:max-content) and a button that
+   does not fit drops to the next line, growing to fill it. English fits on one row as before. <=560px keeps the 2-column grid (min-width:0 restored there).
+   Old: .rc6d .hero .qa{flex-wrap:nowrap} + li{min-width:0} (rules above, left in place). */
+@media (min-width: 561px) {
+  .rc6d .hero .qa { flex-wrap: wrap; }
+  .rc6d .hero .qa li { min-width: max-content; }
+}
+@media (max-width: 560px) {
+  .rc6d .hero .qa li { min-width: 0; }
+  .rc6d .hero .qa a { white-space: normal; text-align: center; }
+}
