@@ -6211,3 +6211,19 @@ body.modal-open {
 /* Subscribe Now (2nd quick action) is purple in the Oxygen design sample (2026-12-15) */
 .rc6d .hero .qa li:nth-child(2) a{background:var(--purple);border-color:#a78bfa;color:#fff;box-shadow:0 10px 22px -12px rgba(116,71,216,.9)}
 .rc6d .hero .qa li:nth-child(2) a:hover{background:#8a5ee8;border-color:#c4b0ff}
+
+/* ===== 2026-12-16 (design "Stars in Forecast Version"): hero footer row in the no-price banner = Browse All Commodities (left) + share icons (right), under a thin rule.
+   Copied from the design HTML, selectors scoped under .rc6d. The four highlights are back in the .strip below the hero (rule above). ===== */
+.rc6d .hero .hero-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;margin:0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+.rc6d .hero .hf-browse{display:inline-flex;align-items:center;gap:10px;color:#fff;font-size:.95rem;font-weight:700;line-height:1.2;transition:opacity .15s}
+.rc6d .hero .hf-browse .arr{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#fff;color:var(--purple);transition:transform .15s}
+.rc6d .hero .hf-browse .arr svg{width:14px;height:14px}
+.rc6d .hero .hf-browse:hover .arr{transform:translateX(3px)}
+.rc6d .hero .hf-browse:focus-visible,.rc6d .hero .hf-share a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.rc6d .hero .hf-share{display:flex;align-items:center;gap:8px;margin:0;padding:0;list-style:none}
+.rc6d .hero .hf-share .lb{margin-right:4px;color:rgba(255,255,255,.78);font-size:.84rem;font-weight:600}
+.rc6d .hero .hf-share a{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;transition:background .15s,transform .15s}
+.rc6d .hero .hf-share a:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
+.rc6d .hero .hf-share svg{width:15px;height:15px}
+@media(max-width:560px){.rc6d .hero .hero-foot{padding-top:16px;gap:12px 16px}.rc6d .hero .hf-browse{font-size:.92rem}.rc6d .hero .hf-share a{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.rc6d .hero .hf-browse .arr,.rc6d .hero .hf-share a{transition:none}.rc6d .hero .hf-browse:hover .arr,.rc6d .hero .hf-share a:hover{transform:none}}

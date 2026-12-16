@@ -692,6 +692,22 @@ export default function initRc6d() {
     });
   });
   
+  // 2026-12-16 hero share links: canonical URL + page title go into each network's share link (hrefs in the markup are the no-script fallback)
+  (function(){
+    const c = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    const url = (c && c.href) || location.href.split('#')[0];
+    const title = document.title || '';
+    const u = encodeURIComponent(url), t = encodeURIComponent(title);
+    const map: Record<string, string> = {
+      facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + u,
+      linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + u,
+      whatsapp: 'https://wa.me/?text=' + t + '%20' + u,
+      x: 'https://x.com/intent/post?url=' + u + '&text=' + t,
+      email: 'mailto:?subject=' + t + '&body=' + u
+    };
+    document.querySelectorAll('[data-share]').forEach(a => { const h = map[a.getAttribute('data-share') || '']; if (h) a.setAttribute('href', h); });
+  })();
+
   document.querySelectorAll('[data-cta]').forEach(el => el.addEventListener('click', () => {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({event:'cta_click', cta_location: el.dataset.cta, cta_label: (el.dataset.btn || el.textContent || '').replace(/\s+/g,' ').replace(/\s*[\u2192\u203A\u00BB>]+\s*$/,'').trim()});
