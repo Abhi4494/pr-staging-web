@@ -86,6 +86,8 @@ export type PriceTrendsStaticKey =
   | "subscribe_now"
   | "download_price_sample" // 2026-12-15: no-price hero banner (not on the API yet -> English fallback)
   | "ask_an_analyst" // 2026-12-15: same
+  | "browse_all_commodities" // 2026-12-16: hero footer row (no-price banner); API key expected, English fallback until then
+  | "share" // 2026-12-16: hero footer "Share:" label; same
   | "need_latest"
   | "prices"
   | "priceInsights"
