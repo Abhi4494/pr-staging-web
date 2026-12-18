@@ -45,9 +45,8 @@ export default function initRc6d() {
   
   
   /* ============ CLIENT LOGOS (2 auto-scrolling rows) ============
-     Each logo tries: 1) site image optimizer  2) direct image URL  3) company name as text.
-     For guaranteed logos, download the images into a /logos folder and set LOCAL_DIR = 'logos/'
-     (file names must match the 2nd value below). */
+     Load original images directly so transparent logos are not flattened by the site optimizer.
+     To prefer local copies, set LOCAL_DIR to 'logos/' (file names must match the 2nd value below). */
   (function(){
     const LOCAL_DIR = '';   // e.g. 'logos/'
     const BASE = 'https://adminportal-new.procurementresource.com/uploaded-files/client/';
@@ -90,7 +89,6 @@ export default function initRc6d() {
       const sources = [];
       const abs = /^https?:/i.test(file);   // dynamic page passes absolute URLs from the API
       if (LOCAL_DIR) sources.push(LOCAL_DIR + file);
-      sources.push('https://www.procurementresource.com/_next/image?url=' + encodeURIComponent(abs ? file : BASE + file) + '&w=384&q=75');
       sources.push(abs ? file : BASE + file);
       let i = 0;
       img.onerror = () => {

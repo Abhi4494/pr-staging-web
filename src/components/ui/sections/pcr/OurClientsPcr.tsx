@@ -62,6 +62,7 @@ const OurClientsPcr = ({
               alt={client.Name || "Client Logo"}
               width={500}
               height={500}
+              unoptimized
               className="w-full h-full object-contain"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
