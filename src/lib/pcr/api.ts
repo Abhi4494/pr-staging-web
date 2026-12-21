@@ -109,12 +109,16 @@ export async function fetchPostProductsDetail(
       // `static_words` feeds asStaticWords() in the localized layout.
       language_versions: languageVersions,
       static_words: staticWords,
+      // 2026-12-22 (PCR v6 design switch): API flag that picks the new design for this product. Same field + semantics as MCR / RC
+      // (1 = new design). Must be destructured AND returned here because this function whitelist-rebuilds its result. See note 1 at the bottom.
+      is_ui_b,
     } = data;
 
     return {
       id,
       name,
       titleSuffix,
+      is_ui_b,
       industry,
       category,
       url,
@@ -366,3 +370,9 @@ export async function fetchPCRReportsList(
     return null;
   }
 }
+
+/*
+ * NOTE 1 (2026-12-22, PCR v6 design): fetchPostProductsDetail whitelists its return object, so `is_ui_b` had to be added to BOTH the
+ * destructure and the return for resolvePcrDesign() (src/lib/pcr/resolveDesign.ts) to see it. Absent on the API today -> undefined -> the
+ * switch falls through to the PCR_NEW_DESIGN_SLUGS env rule, then to "legacy". Every other field is unchanged.
+ */
