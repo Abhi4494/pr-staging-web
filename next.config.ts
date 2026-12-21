@@ -17,7 +17,17 @@ import { MCR_LANG_REGEX_SOURCE } from "./src/lib/mcr/lang";
 // diverge, expose a self-contained PCR regex (no `@/` chain) rather than
 // importing pcr/lang.ts here. See the localized cost-analysis rewrites below.
 
+// 2026-12-21: build stamp, evaluated when `next build` loads this config. Used for BOTH the fixed build id and the
+// `x-build-id` response header, so any response can be traced to the build that rendered it (diagnosing RC pages that
+// flip between old/new design across instances / stale caches). A response WITHOUT this header = rendered by a build
+// older than this change. Header values are baked into routes-manifest at build time, so `next start` re-evaluating
+// this file does not change them (verified: two `next start` instances of one build report the same id as .next/BUILD_ID).
+const BUILD_STAMP = `b${Date.now().toString(36)}`;
+
 const nextConfig: NextConfig = {
+  // 2026-12-21: same value as the x-build-id header (Old: default random build id).
+  generateBuildId: async () => BUILD_STAMP,
+
   // Extend prerendering timeout from 60s to 120s for slow API responses during build
   staticPageGenerationTimeout: 120,
 
@@ -178,6 +188,11 @@ const nextConfig: NextConfig = {
   // Cache headers for static assets
   async headers() {
     return [
+      {
+        // 2026-12-21: build traceability header on every response (see BUILD_STAMP at top of file).
+        source: "/:path*",
+        headers: [{ key: "x-build-id", value: BUILD_STAMP }],
+      },
       {
         source: "/:all*(svg|jpg|jpeg|png|gif|webp|avif|ico|woff|woff2)",
         headers: [
