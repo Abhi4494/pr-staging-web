@@ -140,7 +140,8 @@ type Props = {
   // reportSummarytableData: TrustedHTML;
 };
 
-type MCRReportContext = {
+// 2026-12-17: exported so the v6 container (components/mcr6/Mcr6Container) can provide the SAME context to the shared child routes.
+export type MCRReportContext = {
   id: string;
   reportName: string;
   // tocContent?: TrustedHTML;
