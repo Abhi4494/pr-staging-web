@@ -1,4 +1,10 @@
 import PCRPageContainer from "@/components/ui/sections/preseability-report/PCRPageContainer";
+// New (v6) product-detail design, switched per product by resolvePcrDesign() (API `is_ui_b`, env fallback PCR_NEW_DESIGN_SLUGS, kill switch
+// PCR_FORCE_LEGACY_DESIGN=1). Both designs share this layout's ISR, metadata and JSON-LD; the old container stays the default. 2026-12-22.
+import Pcr6Container from "@/components/pcr6/Pcr6Container";
+import Pcr6Shell from "@/components/pcr6/Pcr6Shell";
+import { resolvePcrDesign } from "@/lib/pcr/resolveDesign";
+import { asStaticWords } from "@/lib/pcr/lang";
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
 // Lang-conversion (2026-06-11): the EN route emits hreflang alternates too, so
 // that once the backend publishes a translation the English page advertises its
@@ -51,6 +57,18 @@ import {
 //   into the @graph; their stable `@id`s are referenced from the Report
 //   schema's `author` field via `authorRefs` for E-E-A-T attribution.
 import { generateAuthorsPersonSchemas } from "@/lib/seo-data/authorSchema";
+
+// 2026-12-22 (PCR v6): optional "Explore Other Production Cost Reports" list. The API has no such field yet (the sample shows one), so this
+// only maps a `relatedProducts` array of {name|Name, url|Url} if the backend ever adds it; anything else -> [] and the section hides.
+function relatedFrom(raw: unknown): { name: string; url: string }[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((r) => {
+      const o = (r ?? {}) as Record<string, unknown>;
+      return { name: String(o.name ?? o.Name ?? ""), url: String(o.url ?? o.Url ?? "") };
+    })
+    .filter((r) => r.name && r.url);
+}
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
@@ -247,11 +265,14 @@ export default async function Layout({
   // SSR "Latest Developments" first page (owner_type="pcr-product"). Fail-soft
   // to [] (the helper guards a missing/blank owner_id and any error). Threaded
   // into LayoutPropsProvider below so the client page can hand it to the card.
-  const latestNews = await fetchServerLatestNewsFirstPage(
-    "pcr-product",
-    typedResp.id as string,
-    4
-  );
+  // 2026-12-22: which design renders (see resolvePcrDesign). The v6 design has no Latest Developments card -> skip that fetch for it.
+  const design = resolvePcrDesign(resp, slug);
+  // OLD (preserved per repo rule "never delete old code"):
+  //   const latestNews = await fetchServerLatestNewsFirstPage("pcr-product", typedResp.id as string, 4);
+  const latestNews =
+    design === "new"
+      ? ([] as Awaited<ReturnType<typeof fetchServerLatestNewsFirstPage>>)
+      : await fetchServerLatestNewsFirstPage("pcr-product", typedResp.id as string, 4);
 
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
@@ -358,7 +379,32 @@ export default async function Layout({
           authors,
         }}
       >
-        <PCRPageContainer slug={slug}>{children}</PCRPageContainer>
+        {design === "new" ? (
+          <Pcr6Shell>
+            <Pcr6Container
+              id={String(typedResp.id ?? "")}
+              slug={slug}
+              productName={productName}
+              titleSuffix={(typedResp.titleSuffix as string) || ""}
+              breadcrumb={seoData?.BreadCrumb || productName}
+              overviewHtml={(typedResp.productOverview as string) || null}
+              tableHtml={(typedResp.reportDetails as string) || null}
+              keyQuestionHtml={(typedResp.keyQuestions as string) || null}
+              reportList={typedResp.reportList as Record<string, unknown>[] | undefined}
+              pricingData={typedResp.pricingDetails as never}
+              authors={authors}
+              faqs={typedResp.productFaqs as API_ProductFaqs[] | undefined}
+              lastUpdated={(typedResp.lastUpdated as string) || null}
+              staticWords={asStaticWords(typedResp.staticWords)}
+              related={relatedFrom(typedResp.relatedProducts)}
+            >
+              {children}
+            </Pcr6Container>
+          </Pcr6Shell>
+        ) : (
+          <PCRPageContainer slug={slug}>{children}</PCRPageContainer>
+        )}
+        {/* OLD (kept): <PCRPageContainer slug={slug}>{children}</PCRPageContainer> — now the "legacy" branch above */}
       </LayoutPropsProvider>
       {/* {children} */}
     </>
