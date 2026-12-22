@@ -4,7 +4,7 @@
  *
  * Order of precedence (first match wins):
  *   1. KILL SWITCH   — PCR_FORCE_LEGACY_DESIGN=1 (env) or FORCE_LEGACY below -> "legacy" everywhere, no matter what the API says.
- *   2. API           — `is_ui_b` on the product-detail payload: 1 / "1" / true -> "new". Anything else (missing, null, 0, "") falls through to 3.
+ *   2. API           — `is_pcr_ui_b` (PCR-specific name; MCR/RC use `is_ui_b`) on the product-detail payload: 1 / "1" / true -> "new". Anything else (missing, null, 0, "") falls through to 3.
  *   3. ENV FALLBACK  — used until the backend ships `is_ui_b`:
  *                        PCR_NEW_DESIGN_SLUGS=slug-a,slug-b   -> only those product slugs get the new design
  *                        PCR_NEW_DESIGN_SLUGS=*               -> every product gets the new design
@@ -34,6 +34,6 @@ function envSlugRule(slug: string): boolean {
 
 export function resolvePcrDesign(data: unknown, slug: string): PcrDesign {
   if (FORCE_LEGACY || process.env.PCR_FORCE_LEGACY_DESIGN === "1") return "legacy";
-  if (data && typeof data === "object" && isUiB((data as Record<string, unknown>).is_ui_b)) return "new";
+  if (data && typeof data === "object" && isUiB((data as Record<string, unknown>).is_pcr_ui_b)) return "new";
   return envSlugRule(slug) ? "new" : "legacy";
 }

@@ -46,7 +46,7 @@ export default function Mcr6PostSubmitPopup({ info, emailOnRecord, onDone, w }: 
       if (nextEmail && nextEmail.toLowerCase() !== emailOnRecord.trim().toLowerCase()) {
         await fetchQuickFormAPI("emailupdate", { ReportId: info.requestSampleId, company_email: nextEmail, TypeId: info.typeId ?? MCR_TYPE_ID });
       }
-      if (nextMessage) await fetchQuickFormAPI("messageupdate", { ReportId: info.requestSampleId, Message: nextMessage });
+      if (nextMessage) await fetchQuickFormAPI("messageupdate", { ReportId: info.requestSampleId, Message: nextMessage, TypeId: info.typeId ?? MCR_TYPE_ID });
       onDone();
     } catch (err) {
       setAlert(err instanceof Error && err.message ? err.message : "Could not save. Please try again or skip.");
