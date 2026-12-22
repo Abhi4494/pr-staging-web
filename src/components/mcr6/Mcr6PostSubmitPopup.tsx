@@ -55,24 +55,24 @@ export default function Mcr6PostSubmitPopup({ info, emailOnRecord, onDone, w }: 
   };
 
   return (
-    <div className="modal open" role="dialog" aria-modal="true" aria-label={tr(w, "request_received", "Request received")} onClick={(e) => { if (e.target === e.currentTarget) onDone(); }}>
+    <div className="modal open" role="dialog" aria-modal="true" aria-label={tr(w, "request_received_2", "Request received")} onClick={(e) => { if (e.target === e.currentTarget) onDone(); }}>
       <div className="form-card modal-box">
         <div className="form-wrap">
           <div className="modal-body">
             <div className="pop-thanks">
               <div className="tick">✓</div>
-              <h3>{tr(w, "we_have_received_your_request", "We have received your request.")}</h3>
-              <p>{tr(w, "anything_else_to_know", "Anything else you would like us to know?")}</p>
+              <h3>{tr(w, "request_received", "We have received your request.")}</h3>
+              <p>{tr(w, "tell_us_what_you_need_optional", "Anything else you would like us to know?")}</p>
               <form onSubmit={handleSubmit} noValidate className="cs-form">
                 {info.corporateStep && (
                   <div style={{ marginBottom: "12px" }}>
                     <label htmlFor="mcr6-post-email">{tr(w, "use_business_email", "For a faster response, kindly use your business email")}</label>
-                    <input type="email" id="mcr6-post-email" name="UpdateEmail" placeholder="Business email" value={email} maxLength={EMAIL_MAX_LENGTH}
+                    <input type="email" id="mcr6-post-email" name="UpdateEmail" placeholder={tr(w, "business_email", "Business email")} value={email} maxLength={EMAIL_MAX_LENGTH}
                       onChange={(e) => { setEmail(sanitizeEmailCharacters(e.target.value)); if (alert) setAlert(""); }} />
                   </div>
                 )}
                 <label htmlFor="mcr6-post-message">{tr(w, "any_additional_requirements", "Any Additional Requirements")}</label>
-                <textarea id="mcr6-post-message" name="Message" rows={3} placeholder="Tell us anything extra you need" value={message} maxLength={1000}
+                <textarea id="mcr6-post-message" name="Message" rows={3} placeholder={tr(w, "tell_us_what_you_d_like_to_know", "Tell us anything extra you need")} value={message} maxLength={1000}
                   style={{ height: "auto", minHeight: "84px" }}
                   onChange={(e) => { setMessage(e.target.value); if (alert) setAlert(""); }} />
                 {alert && <p className="cs-alert"><b>Alert!</b> {alert}</p>}
@@ -104,3 +104,7 @@ export default function Mcr6PostSubmitPopup({ info, emailOnRecord, onDone, w }: 
  * CSS gotcha: this popup is rendered INSIDE the hero form card, so the hero grid rules would also match its <form class="cs-form">.
  * mcr6.css resets `.hero .form-card .pop-thanks form.cs-form` back to a plain block — keep that reset below the grid rules.
  */
+// NOTE (2026-12-22): popup strings read the backend static_words keys: request_received_2 (aria-label), request_received (heading),
+// tell_us_what_you_need_optional (sub-line), business_email (placeholder), tell_us_what_you_d_like_to_know (textarea placeholder),
+// any_additional_requirements, skip. Old keys (we_have_received_your_request, anything_else_to_know) were never sent by the API. No API key yet for the
+// "use your business email" label, "Submit"/"Submitting..." and "Alert!" -> English fallbacks. `thank_you_noted` / `thank_you_request_received` are sent but unused here.
