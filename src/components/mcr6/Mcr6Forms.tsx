@@ -219,7 +219,7 @@ export function Mcr6HeroForm({
           </svg>
           {tr(
             w,
-            "secure_reply_no_spam",
+            "secure_reply_within_a_few_minutes_no_spam",
             "Secure · Reply within a few minutes · No spam. By submitting you agree to be contacted.",
           )}
         </p>
@@ -363,7 +363,7 @@ export function Mcr6FinalForm({
         <p className="consent">
           {tr(
             w,
-            "details_used_only",
+            "your_details_are_used_only_to_respond_to",
             "Your details are used only to respond to this request.",
           )}
         </p>

@@ -47,8 +47,8 @@ export function Mcr6Overview({ html, loading, reportName, w }: { html: string | 
           {topics.map((t, i) => (
             <React.Fragment key={i}>
               <article className="ov-topic" dangerouslySetInnerHTML={{ __html: t.html }} />
-              {i === slots.sample && <Cta label="Free sample" title={tr(w, "see_report_before_buy", "See the report before you buy")} text={tr(w, "get_sample_check_structure", "Get a free sample to check the structure, depth and format.")} btn={tr(w, "get_free_sample", "Get Free Sample")} kind="sample" />}
-              {i === slots.custom && <Cta label="Customization" title={tr(w, "need_model_own_plant", "Need the model for your own plant?")} text={tr(w, "share_capacity_location", "Share your capacity and location and our analysts will tailor the cost model.")} btn={tr(w, "request_customization", "Request customization")} kind="request-customisation" outline />}
+              {i === slots.sample && <Cta label="Free sample" title={tr(w, "see_the_report_before_you_buy", "See the report before you buy")} text={tr(w, "get_a_free_sample_to_check_the_structure", "Get a free sample to check the structure, depth and format.")} btn={tr(w, "get_free_sample", "Get Free Sample")} kind="sample" />}
+              {i === slots.custom && <Cta label="Customization" title={tr(w, "need_the_model_for_your_own_plant", "Need the model for your own plant?")} text={tr(w, "share_your_capacity_and_location_and_our_analysts", "Share your capacity and location and our analysts will tailor the cost model.")} btn={tr(w, "request_customization", "Request customization")} kind="request-customisation" outline />}
             </React.Fragment>
           ))}
           {closing ? <div className="ov-closing" dangerouslySetInnerHTML={{ __html: closing }} /> : null}
@@ -87,7 +87,7 @@ export function Mcr6KeyInsights({ tableHtml, reportName, w }: { tableHtml: strin
           </tbody>
         </table>
       </div>
-      <Cta label="Talk to an analyst" title={tr(w, "questions_on_scope", "Questions on scope or coverage?")} text={tr(w, "analyst_explain_coverage", "An analyst can explain what the report covers and how it fits your plant.")} btn={tr(w, "talk_to_an_analyst", "Talk to an analyst")} kind="ask-an-analyst" analyst />
+      <Cta label="Talk to an analyst" title={tr(w, "questions_on_scope_or_coverage", "Questions on scope or coverage?")} text={tr(w, "an_analyst_can_explain_what_the_report_covers", "An analyst can explain what the report covers and how it fits your plant.")} btn={tr(w, "talk_to_an_analyst", "Talk to an analyst")} kind="ask-an-analyst" analyst />
     </section>
   );
 }

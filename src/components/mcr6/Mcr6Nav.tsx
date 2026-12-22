@@ -67,7 +67,7 @@ export function Mcr6Sidebar({ d, items }: { d: Mcr6Data; items: TocItem[] }) {
         <div className="side-card">
           <div className="side-price"><small>{tr(w, "basic_report_starts_from", "Basic report starts from")}</small><b>{usd(low.ClusterPrice)}</b></div>
           <a className="btn btn-primary" href="#get-report" data-open-popup data-popup-kind="inquiry-before-buying">{tr(w, "inquiry_before_buying", "Inquiry before buying")}</a>
-          <a className="btn btn-outline" href="#pricing">{tr(w, "compare_licenses_title", "Compare Licenses")}</a>
+          <a className="btn btn-outline" href="#pricing">{tr(w, "compare_licenses", "Compare Licenses")}</a>
         </div>
       ) : null}
     </aside>

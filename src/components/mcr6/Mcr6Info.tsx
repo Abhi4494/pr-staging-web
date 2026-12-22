@@ -28,7 +28,7 @@ export function Mcr6Order({ d }: { d: Mcr6Data }) {
   ];
   return (
     <section id="order">
-      <Head eyebrow={tr(w, "how_to_order", "How to Order")} title={tr(w, "how_to_order_your_report", "How to Order Your Report")} lead={tr(w, "order_lead", "Six steps from license selection to report delivery.")} />
+      <Head eyebrow={tr(w, "how_to_order", "How to Order")} title={tr(w, "how_to_order_your_report", "How to Order Your Report")} lead={tr(w, "six_steps_from_license_selection_to_report_delivery", "Six steps from license selection to report delivery.")} />
       <ol className="osteps">
         {steps.map(([t, p], i) => <li key={i}><h3 className="font-bold font-body">{t}</h3><p>{p}</p></li>)}
       </ol>
@@ -53,7 +53,7 @@ export function Mcr6Faq({ d }: { d: Mcr6Data }) {
       <div className="hb" role="region" aria-labelledby="hb-title">
         <div className="hb-tx">
           <h3 id="hb-title">{tr(w, "need_more_help", "Need more help?")}</h3>
-          <p>{tr(w, "need_more_help_text", "Share your capacity, location and technology route. An analyst will come back with a tailored cost view.")}</p>
+          <p>{tr(w, "share_your_capacity_location_and_technology_route_an", "Share your capacity, location and technology route. An analyst will come back with a tailored cost view.")}</p>
         </div>
         <div className="hb-act">
           <a className="btn btn-primary" href="#get-report" data-open-popup data-popup-kind="ask-an-analyst">{tr(w, "talk_to_an_analyst", "Talk to an analyst")}</a>
@@ -102,10 +102,10 @@ export function Mcr6Author({ d }: { d: Mcr6Data }) {
 export function Mcr6Why({ d }: { d: Mcr6Data }) {
   const w = d.w;
   const cards: [string, string, string][] = [
-    ["i-calc", tr(w, "why_cost_model", "Comprehensive Cost Model"), tr(w, "why_cost_model_text", "Expenses on raw materials, labor and technology are broken down, with clear pathways to savings.")],
-    ["i-bars", tr(w, "why_benchmarks", "Capex and Opex Benchmarks"), tr(w, "why_benchmarks_text", "Capital and operating expenses are measured per unit of production against industry benchmarks.")],
-    ["i-db", tr(w, "why_supplier", "Supplier Insights"), tr(w, "why_supplier_text", "An in-depth supplier database and leading manufacturers support better sourcing decisions.")],
-    ["i-factory", tr(w, "why_layout", "Feasible Plant Layout"), tr(w, "why_layout_text", "A practical layout for your production needs keeps the process smooth and the cash cost of production low.")],
+    ["i-calc", tr(w, "comprehensive_cost_model", "Comprehensive Cost Model"), tr(w, "expenses_on_raw_materials_labor_and_technology_are", "Expenses on raw materials, labor and technology are broken down, with clear pathways to savings.")],
+    ["i-bars", tr(w, "capex_and_opex_benchmarks", "Capex and Opex Benchmarks"), tr(w, "capital_and_operating_expenses_are_measured_per_unit", "Capital and operating expenses are measured per unit of production against industry benchmarks.")],
+    ["i-db", tr(w, "supplier_insights", "Supplier Insights"), tr(w, "an_in_depth_supplier_database_and_leading_manufacturers", "An in-depth supplier database and leading manufacturers support better sourcing decisions.")],
+    ["i-factory", tr(w, "feasible_plant_layout", "Feasible Plant Layout"), tr(w, "a_practical_layout_for_your_production_needs_keeps", "A practical layout for your production needs keeps the process smooth and the cash cost of production low.")],
   ];
   return (
     <section id="why">
@@ -119,7 +119,7 @@ export function Mcr6Why({ d }: { d: Mcr6Data }) {
         {cards.map(([ic, t, p], i) => <div className="card" key={i}><div className="ico"><Ic id={ic} /></div><h3 className="font-bold font-body">{t}</h3><p>{p}</p></div>)}
       </div>
       <div className="why-cta">
-        <a href="#get-report" data-open-popup data-popup-kind="ask-an-analyst" className="btn btn-primary">{tr(w, "talk_to_an_analyst_cap", "Talk to an Analyst")}</a>
+        <a href="#get-report" data-open-popup data-popup-kind="ask-an-analyst" className="btn btn-primary">{tr(w, "talk_to_an_analyst_2", "Talk to an Analyst")}</a>
         <a href="/methodology" target="_blank" rel="noopener" className="btn btn-outline">{tr(w, "see_our_methodology", "See Our Methodology")} ↗</a>
       </div>
     </section>
@@ -173,7 +173,7 @@ export function Mcr6Clients({ d }: { d: Mcr6Data }) {
       <div className="clients-panel">
         <div className="clients-head">
           <h2>{tr(w, "our_clients", "Our Clients")}</h2>
-          <p>{tr(w, "trusted_by_leading_companies", "Trusted by leading companies across chemicals, energy, mining, FMCG and more")}</p>
+          <p>{tr(w, "trusted_by_leading_companies_across_chemicals_energy_mining", "Trusted by leading companies across chemicals, energy, mining, FMCG and more")}</p>
         </div>
         {rows.map((list, ri) => (
           <div className={"marquee" + (ri === 1 ? " rev" : "")} key={ri}>
@@ -201,9 +201,9 @@ export function Mcr6Clients({ d }: { d: Mcr6Data }) {
 export function Mcr6Method({ d }: { d: Mcr6Data }) {
   const w = d.w;
   const cards: [string, string, string][] = [
-    ["i-calc", tr(w, "method_how_built", "How the project model is built"), tr(w, "method_how_built_text", "Capex and opex are built from the process flow, machinery list and material balance, then priced with raw material, utility, labor and equipment inputs for the selected location and quarter.")],
-    ["i-sliders", tr(w, "method_assumptions", "Assumptions and customization"), tr(w, "method_assumptions_text", "Capacity, location, input prices and financing assumptions are stated in the report and can be adjusted on request.")],
-    ["i-alert", tr(w, "disclaimer", "Disclaimer"), tr(w, "disclaimer_text", "Figures are indicative estimates for planning and benchmarking. Actual capital and operating costs vary with capacity, location, technology and market conditions, so investment decisions benefit from independent advice.")],
+    ["i-calc", tr(w, "how_the_project_model_is_built", "How the project model is built"), tr(w, "capex_and_opex_are_built_from_the_process", "Capex and opex are built from the process flow, machinery list and material balance, then priced with raw material, utility, labor and equipment inputs for the selected location and quarter.")],
+    ["i-sliders", tr(w, "assumptions_and_customization", "Assumptions and customization"), tr(w, "capacity_location_input_prices_and_financing_assumptions_are", "Capacity, location, input prices and financing assumptions are stated in the report and can be adjusted on request.")],
+    ["i-alert", tr(w, "disclaimer", "Disclaimer"), tr(w, "figures_are_indicative_estimates_for_planning_and_benchmarking_2", "Figures are indicative estimates for planning and benchmarking. Actual capital and operating costs vary with capacity, location, technology and market conditions, so investment decisions benefit from independent advice.")],
   ];
   return (
     <section id="method-info">
@@ -211,7 +211,7 @@ export function Mcr6Method({ d }: { d: Mcr6Data }) {
       <div className="cards mcards">
         {cards.map(([ic, t, p], i) => <div className="card" key={i}><div className="ico"><Ic id={ic} /></div><h3 className="font-bold font-body">{t}</h3><p>{p}</p></div>)}
       </div>
-      <a className="pd-link" style={{ marginTop: 14 }} href="/methodology/manufacturing-plant-project-report" target="_blank" rel="noopener">{tr(w, "read_full_methodology", "Read the full methodology")} ↗</a>
+      <a className="pd-link" style={{ marginTop: 14 }} href="/methodology/manufacturing-plant-project-report" target="_blank" rel="noopener">{tr(w, "read_the_full_methodology", "Read the full methodology")} ↗</a>
     </section>
   );
 }
@@ -223,18 +223,18 @@ export function Mcr6FinalCta({ d }: { d: Mcr6Data }) {
     <section className="final" id="final-cta">
       <div className="container final-grid">
         <div>
-          <h2>{tr(w, "final_title_before", "Plan Your")} {d.productName} {tr(w, "final_title_after", "Plant on Facts. Get the Project Report First.")}</h2>
+          <h2>{tr(w, "plan_your", "Plan Your")} {d.productName} {tr(w, "plant_on_facts_get_the_project_report_first", "Plant on Facts. Get the Project Report First.")}</h2>
           <p>{tr(w, "final_lead", "Get process flow, machinery, capex, opex and returns for the plant before your next investment decision.")}</p>
           <ul className="checks">
-            <li>{tr(w, "final_check_1", "Free sample on request")}</li>
-            <li>{tr(w, "final_check_2", "Tailored to your capacity and location")}</li>
-            <li>{tr(w, "final_check_3", "Analyst support after delivery")}</li>
+            <li>{tr(w, "free_sample_on_request", "Free sample on request")}</li>
+            <li>{tr(w, "tailored_to_your_capacity_and_location", "Tailored to your capacity and location")}</li>
+            <li>{tr(w, "analyst_support_after_delivery", "Analyst support after delivery")}</li>
           </ul>
         </div>
         <div className="form-card">
           <div className="form-wrap">
             <p className="fh" id="callback-form-title">{tr(w, "request_a_callback", "Request a Callback")}</p>
-            <p className="fsub">{tr(w, "quick_form", "Quick form. We will reach out shortly.")}</p>
+            <p className="fsub">{tr(w, "quick_form_we_will_reach_out_shortly", "Quick form. We will reach out shortly.")}</p>
             <Mcr6FinalForm reportId={d.id} reportName={d.reportName} w={w} />
           </div>
         </div>

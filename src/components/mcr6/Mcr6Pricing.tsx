@@ -34,7 +34,7 @@ export default function Mcr6Pricing({ d }: { d: Mcr6Data }) {
       <div className="section-head">
         <span className="eyebrow">{tr(w, "pricing", "Pricing")}</span>
         <h2>{tr(w, "compare_choose_report", "Compare and Choose the Right Report Version for You")}</h2>
-        <p className="lead">{tr(w, "pricing_lead", "One report, three levels of cost detail. Every license is a one-time purchase in USD.")}</p>
+        <p className="lead">{tr(w, "one_report_three_levels_of_cost_detail_every", "One report, three levels of cost detail. Every license is a one-time purchase in USD.")}</p>
       </div>
       <div className="plans">
         {plans.map((p, pi) => {
@@ -81,7 +81,7 @@ export default function Mcr6Pricing({ d }: { d: Mcr6Data }) {
         <span className="lk"><svg className="ic" aria-hidden="true"><use href="#i-lock" /></svg>{tr(w, "secure_checkout", "Secure checkout")}</span>
         <span className="p">Visa</span><span className="p">Mastercard</span><span className="p">Wire transfer</span><span className="p">Stripe</span>
         <span className="pay-cta">
-          <span className="pay-q">{tr(w, "not_sure_which_version", "Not sure which version fits?")}</span>
+          <span className="pay-q">{tr(w, "not_sure_which_version_fits", "Not sure which version fits?")}</span>
           <a className="pay-help" href="#get-report" data-open-popup data-popup-kind="ask-an-analyst"><svg className="ic" aria-hidden="true"><use href="#i-users" /></svg>{tr(w, "talk_to_an_analyst", "Talk to an analyst")}</a>
         </span>
       </div>
