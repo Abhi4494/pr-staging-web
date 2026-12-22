@@ -56,7 +56,7 @@ type Props = {
 };
 
 export default function Mcr6Container({ id, reportName, bannerData, tabsData, children, pricingData, slug, authors, reportFaqs, lastUpdated, staticWords, requestSampleHref, isEN = true, langCode }: Props) {
-  const pathName = usePathname();
+  const pathName = usePathname().replace(/^\/language_pages(?=\/)/, ""); // see note 1 at bottom of file
   const activeTabPath = pathName.split("/").splice(-1)[0];
   const isSummary = activeTabPath === slug;
   const isToc = activeTabPath === "toc";
@@ -223,4 +223,13 @@ export default function Mcr6Container({ id, reportName, bannerData, tabsData, ch
  *
  * 7. Render order = page order: Hero -> [Sidebar | Content column] -> Final CTA -> Popup host. Common sections (pricing … method) show
  *    under every tab.
+ */
+
+/*
+ * NOTES (2026-12-22)
+ * 1. usePathname() is normalised with .replace(/^\/language_pages(?=\/)/, ""). /{lang}/reports/... is a rewrite of
+ *    /language_pages/{lang}/reports/...; on the ISR prerender usePathname() can return the INTERNAL path, so the tab-href guard
+ *    (`return <ErrorSec />`) failed on the server and baked "Page Not Found" into the HTML, while the browser (real URL) rendered the
+ *    report -> React error #418 on /es|fr/reports/<is_ui_b=1 slug>. Public paths (EN, no prefix) are untouched by the replace.
+ *    Original line: const pathName = usePathname();
  */
