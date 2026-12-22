@@ -62,20 +62,7 @@ export default async function SiteShell({
             after the 2026-08-26 root-layout split because both root layouts
             import the SAME loader instances from src/app/fonts.ts.
             ============================================= */}
-        <link
-          rel="preload"
-          as="font"
-          type="font/woff2"
-          href="/_next/static/media/5c0c2bcbaa4149ca-s.p.woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          as="font"
-          type="font/woff2"
-          href="/_next/static/media/e4af272ccee01ff0-s.p.woff2"
-          crossOrigin="anonymous"
-        />
+        {/* Hardcoded Lora + Inter font preloads removed 2026-12-22 — next/font emits its own; restore from note 1 at bottom of file. */}
 
         {/* =============================================
             IMAGE PRELOADS — moved out of the site shell 2026-05-04.
@@ -131,3 +118,16 @@ export default async function SiteShell({
     </>
   );
 }
+
+/*
+ * NOTES
+ * 1. (2026-12-22) REMOVED the two hardcoded font preloads (Lora + Inter). next/font already emits correct preloads for both in <head>
+ *    (verified in served HTML). The Inter hash had gone stale (e4af272ccee01ff0 -> 404 on every page), and hardcoded content hashes
+ *    break again whenever next/font's files change. ROLLBACK = paste these two links back where the marker comment is (hashes valid
+ *    as of 2026-12-22; if they 404, re-read them from the `src:url(/_next/static/media/...p.woff2)` lines in the built CSS):
+ *
+ *        <link rel="preload" as="font" type="font/woff2"
+ *          href="/_next/static/media/5c0c2bcbaa4149ca-s.p.woff2" crossOrigin="anonymous" />   // Lora
+ *        <link rel="preload" as="font" type="font/woff2"
+ *          href="/_next/static/media/586e57b3d60ee73a-s.p.woff2" crossOrigin="anonymous" />   // Inter
+ */
