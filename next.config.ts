@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
   // 2026-12-21: same value as the x-build-id header (Old: default random build id).
   generateBuildId: async () => BUILD_STAMP,
 
+  // 2026-12-22: expose the same stamp to app code (inlined at build time, server + client) so /api/build-info can report it
+  // (reliable per-instance check; the x-build-id header is lost on some responses). See dummy/docs/BUILD_ID_TRACE.md.
+  env: { NEXT_PUBLIC_BUILD_ID: BUILD_STAMP },
+
   // Extend prerendering timeout from 60s to 120s for slow API responses during build
   staticPageGenerationTimeout: 120,
 
