@@ -112,6 +112,8 @@ export async function fetchPostProductsDetail(
       // 2026-12-22 (PCR v6 design switch): API flag that picks the new design for this product. Same field + semantics as MCR / RC
       // (1 = new design). Must be destructured AND returned here because this function whitelist-rebuilds its result. See note 1 at the bottom.
       is_pcr_ui_b,
+      // 2026-12-22: top-level CategoryID of the product, used to pick same-category "Explore Other Production Cost Reports" (src/lib/pcr/related.ts)
+      CategoryID: categoryId,
     } = data;
 
     return {
@@ -119,6 +121,7 @@ export async function fetchPostProductsDetail(
       name,
       titleSuffix,
       is_pcr_ui_b,
+      categoryId,
       industry,
       category,
       url,

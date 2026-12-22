@@ -276,7 +276,7 @@ export default async function Layout({
       : await fetchServerLatestNewsFirstPage("pcr-product", typedResp.id as string, 4);
 
   // 2026-12-22: "Explore Other Production Cost Reports" = 4 random other PCR products (v6 only). OLD: related={relatedFrom(typedResp.relatedProducts)} (API list that never shipped; kept as the fallback).
-  const related = design === "new" ? await fetchPcrRelated(String(typedResp.id ?? "")) : [];
+  const related = design === "new" ? await fetchPcrRelated(String(typedResp.id ?? ""), typedResp.categoryId) : [];
 
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
