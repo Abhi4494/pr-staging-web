@@ -61,7 +61,7 @@ export default function Mcr6PostSubmitPopup({ info, emailOnRecord, onDone, w }: 
           <div className="modal-body">
             <div className="pop-thanks">
               <div className="tick">✓</div>
-              <h3>{tr(w, "request_received", "We have received your request.")}</h3>
+              <h3>{tr(w, "request_received_2", "We have received your request.")}</h3>
               <p>{tr(w, "tell_us_what_you_need_optional", "Anything else you would like us to know?")}</p>
               <form onSubmit={handleSubmit} noValidate className="cs-form">
                 {info.corporateStep && (
@@ -104,7 +104,7 @@ export default function Mcr6PostSubmitPopup({ info, emailOnRecord, onDone, w }: 
  * CSS gotcha: this popup is rendered INSIDE the hero form card, so the hero grid rules would also match its <form class="cs-form">.
  * mcr6.css resets `.hero .form-card .pop-thanks form.cs-form` back to a plain block — keep that reset below the grid rules.
  */
-// NOTE (2026-12-22): popup strings read the backend static_words keys: request_received_2 (aria-label), request_received (heading),
+// NOTE (2026-12-22): popup strings read the backend static_words keys: request_received_2 (aria-label + heading, = the sample popup's "Request received" title; `request_received` "Request received!" is the callback-form success title),
 // tell_us_what_you_need_optional (sub-line), business_email (placeholder), tell_us_what_you_d_like_to_know (textarea placeholder),
 // any_additional_requirements, skip. Old keys (we_have_received_your_request, anything_else_to_know) were never sent by the API. No API key yet for the
 // "use your business email" label, "Submit"/"Submitting..." and "Alert!" -> English fallbacks. `thank_you_noted` / `thank_you_request_received` are sent but unused here.
