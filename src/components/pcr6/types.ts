@@ -11,7 +11,7 @@ export type Pcr6Tab = { label: string; href: string; tab: string };
 export type Pcr6ProcessReport = { id: string; name: string; url: string; country: string; quarter: string; price: number; strike: number; discount: number };
 
 /** One "Explore Other Production Cost Reports" card. */
-export type Pcr6Related = { name: string; url: string };
+export type Pcr6Related = { name: string; url: string; /** ProductID — lets "Request sample" open the popup for THIS product */ id?: string };
 
 /** Everything the v6 sections need, assembled once in Pcr6Container from the layout's props (so sections never read the old context shape). */
 export type Pcr6Data = {

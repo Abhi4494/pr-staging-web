@@ -24,6 +24,8 @@ export default function Pcr6Popup({ productId, productName, titleSuffix }: { pro
   const [kind, setKind] = useState<string | null>(null);
   const [report, setReport] = useState<{ id: string; name: string } | null>(null);
   const [legacyOpen, setLegacyOpen] = useState(false);
+  // "Explore Other Production Cost Reports" buttons carry data-product-id/-name: the sample popup is then for THAT product (2026-12-22).
+  const [other, setOther] = useState<{ id: string; name: string } | null>(null);
   const closeSample = useCallback(() => setKind(null), []);
 
   useEffect(() => {
@@ -32,6 +34,7 @@ export default function Pcr6Popup({ productId, productName, titleSuffix }: { pro
       if (!t) return;
       e.preventDefault();
       const k = t.dataset.popupKind || "sample";
+      setOther(k === "sample" && t.dataset.productId ? { id: t.dataset.productId, name: t.dataset.productName || "" } : null);
       if (k === "report-sample") setReport({ id: t.dataset.reportId || "", name: t.dataset.reportName || "" });
       setKind(k);
       if (LEGACY.includes(k)) setLegacyOpen(true);
@@ -40,7 +43,7 @@ export default function Pcr6Popup({ productId, productName, titleSuffix }: { pro
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const productConfig = useMemo(() => requestSampleConfigV2(productName, titleSuffix, { formId: PCR6_HERO_FORM_ID, queryType: PCR6_HERO_QUERY_TYPE }), [productName, titleSuffix]);
+  const productConfig = useMemo(() => requestSampleConfigV2(other?.name || productName, other ? undefined : titleSuffix, { formId: PCR6_HERO_FORM_ID, queryType: PCR6_HERO_QUERY_TYPE }), [productName, titleSuffix, other]);
   const reportConfig = useMemo(() => requestSampleConfigV2(report?.name || productName, undefined, { formId: REPORT_FORM_ID, queryType: REPORT_QUERY_TYPE }), [report, productName]);
 
   return (
@@ -50,8 +53,8 @@ export default function Pcr6Popup({ productId, productName, titleSuffix }: { pro
         onClose={closeSample}
         config={productConfig}
         apiEndPoint="pcrproduct"
-        ProductId={String(productId ?? "")}
-        resourceName={productName}
+        ProductId={String(other?.id || productId || "")}
+        resourceName={other?.name || productName}
         resourceCategory={PCR6_RESOURCE_CATEGORY}
       />
       <PopupModalV2

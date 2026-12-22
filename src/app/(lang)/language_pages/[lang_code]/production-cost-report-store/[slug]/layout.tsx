@@ -22,6 +22,11 @@
 // staticWords resolve to undefined and the page renders the (English) base
 // content under the /{lang}/ URL — no crash, no blank screen.
 import PCRPageContainer from "@/components/ui/sections/preseability-report/PCRPageContainer";
+// New (v6) design on the localized tree too (2026-12-22): same switch as the EN layout (resolvePcrDesign: API `is_pcr_ui_b`, env fallback, kill switch).
+// "Explore Other Production Cost Reports" is deliberately NOT rendered here (user spec): `related` is not passed.
+import Pcr6Container from "@/components/pcr6/Pcr6Container";
+import Pcr6Shell from "@/components/pcr6/Pcr6Shell";
+import { resolvePcrDesign } from "@/lib/pcr/resolveDesign";
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
 import {
   normalizeLangCode,
@@ -337,7 +342,30 @@ export default async function Layout({
           requestSampleHref,
         }}
       >
-        <PCRPageContainer slug={slug}>{children}</PCRPageContainer>
+        {resolvePcrDesign(resp, slug) === "new" ? (
+          <Pcr6Shell>
+            <Pcr6Container
+              id={String(typedResp.id ?? "")}
+              slug={slug}
+              productName={productName}
+              titleSuffix={(typedResp.titleSuffix as string) || ""}
+              breadcrumb={seoData?.BreadCrumb || productName}
+              overviewHtml={(typedResp.productOverview as string) || null}
+              tableHtml={(typedResp.reportDetails as string) || null}
+              keyQuestionHtml={(typedResp.keyQuestions as string) || null}
+              reportList={typedResp.reportList as Record<string, unknown>[] | undefined}
+              pricingData={typedResp.pricingDetails as never}
+              authors={authors}
+              faqs={typedResp.productFaqs as API_ProductFaqs[] | undefined}
+              lastUpdated={(typedResp.lastUpdated as string) || null}
+              staticWords={staticWords}
+            >
+              {children}
+            </Pcr6Container>
+          </Pcr6Shell>
+        ) : (
+          <PCRPageContainer slug={slug}>{children}</PCRPageContainer>
+        )}
       </LayoutPropsProvider>
     </>
   );

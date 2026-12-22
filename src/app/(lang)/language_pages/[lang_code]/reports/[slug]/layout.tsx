@@ -27,6 +27,10 @@
 //   - localized listing page at /reports/[lang_code]
 // ============================================================================
 import MCRReportsContainer from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
+// New (v6) design on the localized tree too (2026-12-22): same switch as the EN layout (resolveMcrDesign: API `is_ui_b`, env fallback, kill switch).
+import Mcr6Container from "@/components/mcr6/Mcr6Container";
+import Mcr6Shell from "@/components/mcr6/Mcr6Shell";
+import { resolveMcrDesign } from "@/lib/mcr/resolveDesign";
 import { fetchPostPricingDetails } from "@/lib/common/api";
 // "Latest Developments" card is EN-ONLY (2026-07-24) — removed from every
 // localized RD page so the news endpoint is never called on /{lang}/ routes.
@@ -556,9 +560,17 @@ export default async function LocalizedMCRReportDetailLayout({
         }}
       />
       <ScrollToTop slug={slug} />
-      <MCRReportsContainer {...pageData} slug={slug}>
-        {children}
-      </MCRReportsContainer>
+      {resolveMcrDesign(data, slug) === "new" ? (
+        <Mcr6Shell>
+          <Mcr6Container {...pageData} slug={slug} langCode={langCode ?? undefined}>
+            {children}
+          </Mcr6Container>
+        </Mcr6Shell>
+      ) : (
+        <MCRReportsContainer {...pageData} slug={slug}>
+          {children}
+        </MCRReportsContainer>
+      )}
     </>
   );
 }

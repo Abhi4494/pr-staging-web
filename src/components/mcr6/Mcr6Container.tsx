@@ -26,6 +26,7 @@ import type { Author } from "@/lib/author/api";
 import type { API_ProductFaqs, CommonPricingPlan } from "@/interfaces";
 import type { Children } from "@/types";
 import type { StaticWords } from "@/lib/mcr/lang";
+import type { MCRLangCode } from "@/lib/mcr/static-translations";
 import Mcr6Hero from "@/components/mcr6/Mcr6Hero";
 import Mcr6Popup from "@/components/mcr6/Mcr6Popup";
 import Mcr6Pricing from "@/components/mcr6/Mcr6Pricing";
@@ -50,9 +51,11 @@ type Props = {
   latestNews?: unknown;
   requestSampleHref?: string;
   isEN?: boolean;
+  /** localized tree only (2026-12-22): sent as language_code on the summary / TOC fetches below; undefined = English */
+  langCode?: MCRLangCode;
 };
 
-export default function Mcr6Container({ id, reportName, bannerData, tabsData, children, pricingData, slug, authors, reportFaqs, lastUpdated, staticWords, requestSampleHref, isEN = true }: Props) {
+export default function Mcr6Container({ id, reportName, bannerData, tabsData, children, pricingData, slug, authors, reportFaqs, lastUpdated, staticWords, requestSampleHref, isEN = true, langCode }: Props) {
   const pathName = usePathname();
   const activeTabPath = pathName.split("/").splice(-1)[0];
   const isSummary = activeTabPath === slug;
@@ -74,7 +77,7 @@ export default function Mcr6Container({ id, reportName, bannerData, tabsData, ch
     (async () => {
       try {
         setSummaryLoading(true);
-        const response = await fetchMCRReportSummary({ url: slug });
+        const response = await fetchMCRReportSummary({ url: slug }, undefined, langCode);
         if (!alive) return;
         if (response && response.statusCode === 200) {
           const { data } = response;
@@ -87,7 +90,7 @@ export default function Mcr6Container({ id, reportName, bannerData, tabsData, ch
       finally { if (alive) setSummaryLoading(false); }
     })();
     return () => { alive = false; };
-  }, [isSummary, slug, reportSummary]);
+  }, [isSummary, slug, reportSummary, langCode]);
 
   React.useEffect(() => {
     if (!isToc || reportToc !== null) return;
@@ -95,7 +98,7 @@ export default function Mcr6Container({ id, reportName, bannerData, tabsData, ch
     (async () => {
       try {
         setTocLoading(true);
-        const response = await fetchMCRReportTOC({ url: slug });
+        const response = await fetchMCRReportTOC({ url: slug }, undefined, langCode);
         if (!alive) return;
         if (response && response.statusCode === 200) setReportToc(response.data.TableOfContent);
         else setReportToc(null);
@@ -103,7 +106,7 @@ export default function Mcr6Container({ id, reportName, bannerData, tabsData, ch
       finally { if (alive) setTocLoading(false); }
     })();
     return () => { alive = false; };
-  }, [isToc, slug, reportToc]);
+  }, [isToc, slug, reportToc, langCode]);
 
   const w = React.useMemo(() => toMcrWords(staticWords), [staticWords]);
   const pricing = React.useMemo(() => (Array.isArray(pricingData) ? pricingData : []), [pricingData]);

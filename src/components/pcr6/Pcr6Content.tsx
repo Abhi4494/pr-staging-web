@@ -170,7 +170,7 @@ export function Pcr6Related({ d }: { d: Pcr6Data }) {
         {d.related.map((r, i) => (
           <div className="rr" key={r.url || i}>
             <b><Link href={`/production-cost-report-store/${r.url}`} target="_blank" rel="noopener">{r.name}</Link></b>
-            <button type="button" className="rr-btn" data-open-popup data-popup-kind="sample">{tr(w, "request_sample_arrow", "Request sample →")}</button>
+            <button type="button" className="rr-btn" data-open-popup data-popup-kind="sample" data-product-id={r.id} data-product-name={r.name}>{tr(w, "request_sample_arrow", "Request sample →")}</button>
           </div>
         ))}
       </div>

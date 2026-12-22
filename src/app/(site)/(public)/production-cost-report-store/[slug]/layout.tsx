@@ -4,6 +4,7 @@ import PCRPageContainer from "@/components/ui/sections/preseability-report/PCRPa
 import Pcr6Container from "@/components/pcr6/Pcr6Container";
 import Pcr6Shell from "@/components/pcr6/Pcr6Shell";
 import { resolvePcrDesign } from "@/lib/pcr/resolveDesign";
+import { fetchPcrRelated } from "@/lib/pcr/related";
 import { asStaticWords } from "@/lib/pcr/lang";
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
 // Lang-conversion (2026-06-11): the EN route emits hreflang alternates too, so
@@ -274,6 +275,9 @@ export default async function Layout({
       ? ([] as Awaited<ReturnType<typeof fetchServerLatestNewsFirstPage>>)
       : await fetchServerLatestNewsFirstPage("pcr-product", typedResp.id as string, 4);
 
+  // 2026-12-22: "Explore Other Production Cost Reports" = 4 random other PCR products (v6 only). OLD: related={relatedFrom(typedResp.relatedProducts)} (API list that never shipped; kept as the fallback).
+  const related = design === "new" ? await fetchPcrRelated(String(typedResp.id ?? "")) : [];
+
   const baseUrl =
     process.env.NEXT_PUBLIC_APP_URL || "https://www.procurementresource.com";
   const pageUrl = `${baseUrl}/production-cost-report-store/${slug}`;
@@ -396,7 +400,7 @@ export default async function Layout({
               faqs={typedResp.productFaqs as API_ProductFaqs[] | undefined}
               lastUpdated={(typedResp.lastUpdated as string) || null}
               staticWords={asStaticWords(typedResp.staticWords)}
-              related={relatedFrom(typedResp.relatedProducts)}
+              related={related.length ? related : relatedFrom(typedResp.relatedProducts)}
             >
               {children}
             </Pcr6Container>
