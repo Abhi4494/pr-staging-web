@@ -29,7 +29,9 @@ import {
   sanitizeEmailCharacters,
 } from "@/utils/helpers";
 import type { OBJECT } from "@/types";
-import { tr, type PcrWords } from "@/lib/pcr/tr";
+import { type PcrWords } from "@/lib/pcr/tr";
+// User spec 2026-12-23: form fields / form copy stay ENGLISH on every language. Local stand-in for tr(): always the English text (see note at bottom).
+const tr = (_w: PcrWords, _key: string, fallback: string): string => fallback;
 
 export const PCR6_HERO_FORM_ID = "pcr-product-request-sample-form";
 export const PCR6_HERO_QUERY_TYPE = "Request Sample - Product";
@@ -499,3 +501,5 @@ export function Pcr6FinalForm({
  */
 
 /* NOTE (2026-12-23): key remaps to real API keys: secure_reply_no_spam -> secure_reply_within_a_few_minutes_no_spam; details_used_only -> your_details_are_used_only_to_respond_to */
+
+/* NOTE (2026-12-23): forms stay English by user spec. Old code: import { tr, type PcrWords } from "@/lib/pcr/tr"; — i.e. labels/placeholders/buttons/messages read API static_words. To translate again, restore that import and delete the local tr(). */

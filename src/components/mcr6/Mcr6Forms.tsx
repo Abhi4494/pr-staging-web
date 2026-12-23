@@ -29,7 +29,9 @@ import {
   sanitizeEmailCharacters,
 } from "@/utils/helpers";
 import type { OBJECT } from "@/types";
-import { tr, type McrWords } from "@/lib/mcr/tr";
+import { type McrWords } from "@/lib/mcr/tr";
+// User spec 2026-12-23: form fields / form copy stay ENGLISH on every language. Local stand-in for tr(): always the English text (see note at bottom).
+const tr = (_w: McrWords, _key: string, fallback: string): string => fallback;
 
 export const MCR6_HERO_FORM_ID = "mcr-report-request-sample-form";
 export const MCR6_HERO_QUERY_TYPE = "Request Sample - Manufacturing Report";
@@ -487,3 +489,5 @@ export function Mcr6FinalForm({
  *   address again, calls `emailupdate`, and if the backend says the new address is STILL personal keeps the step open with a message).
  *   close() bumps `nonce`, used as the FormProviderV2 `key`, which remounts the form and so clears it for the next lead.
  */
+
+/* NOTE (2026-12-23): forms stay English by user spec. Old code: import { tr, type McrWords } from "@/lib/mcr/tr"; — i.e. labels/placeholders/buttons/messages read API static_words. To translate again, restore that import and delete the local tr(). */

@@ -9,7 +9,9 @@
 import React, { useState } from "react";
 import { fetchQuickFormAPI } from "@/lib/forms/api";
 import { EMAIL_MAX_LENGTH, EMAIL_PATTERN, sanitizeEmailCharacters } from "@/utils/helpers";
-import { tr, type McrWords } from "@/lib/mcr/tr";
+import { type McrWords } from "@/lib/mcr/tr";
+// User spec 2026-12-23: form fields / form copy stay ENGLISH on every language. Local stand-in for tr(): always the English text (see note at bottom).
+const tr = (_w: McrWords, _key: string, fallback: string): string => fallback;
 
 const MCR_TYPE_ID = "1";
 
@@ -108,3 +110,5 @@ export default function Mcr6PostSubmitPopup({ info, emailOnRecord, onDone, w }: 
 // tell_us_what_you_need_optional (sub-line), business_email (placeholder), tell_us_what_you_d_like_to_know (textarea placeholder),
 // any_additional_requirements, skip. Old keys (we_have_received_your_request, anything_else_to_know) were never sent by the API. No API key yet for the
 // "use your business email" label, "Submit"/"Submitting..." and "Alert!" -> English fallbacks. `thank_you_noted` / `thank_you_request_received` are sent but unused here.
+
+/* NOTE (2026-12-23): forms stay English by user spec. Old code: import { tr, type McrWords } from "@/lib/mcr/tr"; — i.e. labels/placeholders/buttons/messages read API static_words. To translate again, restore that import and delete the local tr(). */
