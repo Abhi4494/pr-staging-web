@@ -12,18 +12,17 @@
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import PopupModalV2 from "@/components/ui/common/popups/v2/PopupModalV2";
-import { requestSampleConfigV2 } from "@/components/ui/common/popups/v2/configs";
-import RenderPopUp from "@/components/ui/common/popups";
+import { requestSampleConfigV2, requestCustomisationConfigV2, askOurAnalystConfigV2, inquiryBeforeBuyingConfigV2 } from "@/components/ui/common/popups/v2/configs";
+// 2026-12-22 OLD (see note at bottom of file): import RenderPopUp from "@/components/ui/common/popups";
+import { tr, type PcrWords } from "@/lib/pcr/tr";
 import { PCR6_HERO_FORM_ID, PCR6_HERO_QUERY_TYPE, PCR6_RESOURCE_CATEGORY } from "@/components/pcr6/Pcr6Forms";
 
-const LEGACY = ["request-customisation", "ask-an-analyst", "inquiry-before-buying"];
 const REPORT_FORM_ID = "pcr-report-request-sample-form";
 const REPORT_QUERY_TYPE = "Request Sample - Production Cost Report";
 
-export default function Pcr6Popup({ productId, productName, titleSuffix }: { productId: string; productName: string; titleSuffix?: string }) {
+export default function Pcr6Popup({ productId, productName, titleSuffix, w }: { productId: string; productName: string; titleSuffix?: string; w?: PcrWords }) {
   const [kind, setKind] = useState<string | null>(null);
   const [report, setReport] = useState<{ id: string; name: string } | null>(null);
-  const [legacyOpen, setLegacyOpen] = useState(false);
   // "Explore Other Production Cost Reports" buttons carry data-product-id/-name: the sample popup is then for THAT product (2026-12-22).
   const [other, setOther] = useState<{ id: string; name: string } | null>(null);
   const closeSample = useCallback(() => setKind(null), []);
@@ -37,14 +36,25 @@ export default function Pcr6Popup({ productId, productName, titleSuffix }: { pro
       setOther(k === "sample" && t.dataset.productId ? { id: t.dataset.productId, name: t.dataset.productName || "" } : null);
       if (k === "report-sample") setReport({ id: t.dataset.reportId || "", name: t.dataset.reportName || "" });
       setKind(k);
-      if (LEGACY.includes(k)) setLegacyOpen(true);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const productConfig = useMemo(() => requestSampleConfigV2(other?.name || productName, other ? undefined : titleSuffix, { formId: PCR6_HERO_FORM_ID, queryType: PCR6_HERO_QUERY_TYPE }), [productName, titleSuffix, other]);
-  const reportConfig = useMemo(() => requestSampleConfigV2(report?.name || productName, undefined, { formId: REPORT_FORM_ID, queryType: REPORT_QUERY_TYPE }), [report, productName]);
+  // 2026-12-22 (same approach as Rc6DPopup / Mcr6Popup): the preset's English subline is overridden with the API static word; blank/missing key -> the preset's English.
+  const sampleSub = tr(w, "download_free_sample_2", "Download Free Sample");
+  const productConfig = useMemo(() => ({ ...requestSampleConfigV2(other?.name || productName, other ? undefined : titleSuffix, { formId: PCR6_HERO_FORM_ID, queryType: PCR6_HERO_QUERY_TYPE }), subtitle: sampleSub }), [productName, titleSuffix, other, sampleSub]);
+  const reportConfig = useMemo(() => ({ ...requestSampleConfigV2(report?.name || productName, undefined, { formId: REPORT_FORM_ID, queryType: REPORT_QUERY_TYPE }), subtitle: sampleSub }), [report, productName, sampleSub]);
+  // The three legacy kinds, now one PopupModalV2 (was RenderPopUp). Presets keep their own formId/queryType -> Freshworks payload unchanged.
+  const legacyConfig = useMemo(() => {
+    const t = titleSuffix || "";
+    switch (kind) {
+      case "request-customisation": { const c = requestCustomisationConfigV2(productName, t); return { ...c, subtitle: tr(w, "customization_request", c.subtitle) }; }
+      case "ask-an-analyst": { const c = askOurAnalystConfigV2(productName, t); return { ...c, subtitle: tr(w, "ask_an_analyst", c.subtitle) }; }
+      case "inquiry-before-buying": { const c = inquiryBeforeBuyingConfigV2(productName, t); return { ...c, subtitle: tr(w, "inquiry_before_buying_2", c.subtitle) }; }
+      default: return null;
+    }
+  }, [kind, productName, titleSuffix, w]);
 
   return (
     <>
@@ -66,16 +76,15 @@ export default function Pcr6Popup({ productId, productName, titleSuffix }: { pro
         resourceName={report?.name || ""}
         resourceCategory="PCR Report"
       />
-      {kind && LEGACY.includes(kind) && (
-        <RenderPopUp
-          popUpName={kind}
-          isOpen={legacyOpen}
-          setIsOpen={(v) => { setLegacyOpen(!!(typeof v === "function" ? (v as (p: boolean) => boolean)(legacyOpen) : v)); if (!v) setKind(null); }}
+      {legacyConfig && (
+        <PopupModalV2
+          isOpen
+          onClose={closeSample}
+          config={legacyConfig}
           apiEndPoint="pcrproduct"
-          productId={productId}
+          ProductId={String(productId || "")}
           resourceName={productName}
           resourceCategory={PCR6_RESOURCE_CATEGORY}
-          titleSuffix={titleSuffix || ""}
         />
       )}
     </>
@@ -101,4 +110,21 @@ export default function Pcr6Popup({ productId, productName, titleSuffix }: { pro
  * endpoint pcrproduct + ProductId, "report-sample" (process-wise report rows; button carries data-report-id / data-report-name) -> endpoint
  * pcrreport + ReportId with the cost-analysis banner's formId/queryType, the three legacy popups -> pcrproduct + productId + category "Product"
  * (as PCRPageContainer opens them). resourceName is the PRODUCT name (old behaviour), the popup heading is "<name> <titleSuffix>".
+ */
+
+/* 2026-12-22 OLD (kept per repo rule) — the three legacy kinds opened through RenderPopUp (which added a portal shell + "discard unsaved input?" confirm on close):
+ *       {kind && LEGACY.includes(kind) && (
+ *         <RenderPopUp
+ *           popUpName={kind}
+ *           isOpen={legacyOpen}
+ *           setIsOpen={(v) => { setLegacyOpen(!!(typeof v === "function" ? (v as (p: boolean) => boolean)(legacyOpen) : v)); if (!v) setKind(null); }}
+ *           apiEndPoint="pcrproduct"
+ *           productId={productId}
+ *           resourceName={productName}
+ *           resourceCategory={PCR6_RESOURCE_CATEGORY}
+ *           titleSuffix={titleSuffix || ""}
+ *         />
+ *       )}
+ * 
+ * RenderPopUp's wrappers passed the same requestCustomisationConfigV2 / askOurAnalystConfigV2 / inquiryBeforeBuyingConfigV2(productName, titleSuffix) presets to PopupFormV2.
  */

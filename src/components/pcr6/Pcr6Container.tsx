@@ -135,7 +135,7 @@ export default function Pcr6Container({ id, slug, productName, titleSuffix, brea
         </div>
       </div>
       <Pcr6FinalCta d={data} />
-      <Pcr6Popup productId={String(id ?? "")} productName={productName} titleSuffix={titleSuffix} />
+      <Pcr6Popup productId={String(id ?? "")} productName={productName} titleSuffix={titleSuffix} w={w} />
     </>
   );
 }

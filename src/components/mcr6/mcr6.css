@@ -7279,3 +7279,20 @@ body.mcr6-modal-open {
    <form class="space-y-4"> markup, so the generic 9px field margin won -> same 7px, scoped via `form .field`; its Send button was 48.3px vs the
    sample's 44.8px -> 10.25px vertical padding. The final form's inputs are 42px in the sample too, so phone/captcha are NOT trimmed there.
    All scoped under `.mcr6 .hero|.final .form-card`: popups and the old design are untouched. */
+
+/* 2026-12-22: site header sticks on the new mcr6 design, xl (>=1280px, the header's own desktop breakpoint) only — same recipe as rc6d.css (commit c6b0317a). Scoped via body:has(.mcr6) so any other page that loads this file is untouched. --hdr (0px by default; the prototype had no site header) becomes the header height (79px nav + 3px item border) so the TOC, quarter nav, report tabs and scroll-margin anchors dock UNDER it instead of behind it. z-index 60 keeps the header's dropdown menus above page content and below the popups (100). Below xl the header scrolls away as before. Old: header not sticky (position: relative, inline style on #root-header in PublicChrome.tsx). Revert = delete this block. */
+@media (min-width: 1280px) {
+  body:has(.mcr6) #root-header {
+    position: sticky !important; /* inline style="position: relative" in PublicChrome.tsx */
+    top: 0;
+    z-index: 60;
+    background: #fff;
+  }
+  body:has(.mcr6) .mcr6 {
+    --hdr: 82px;
+  }
+  .mcr6 .toc {
+    top: calc(76px + var(--hdr));
+    max-height: calc(100vh - 92px - var(--hdr));
+  }
+}

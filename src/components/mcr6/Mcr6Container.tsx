@@ -184,7 +184,7 @@ export default function Mcr6Container({ id, reportName, bannerData, tabsData, ch
             </div>
           </div>
           <Mcr6FinalCta d={data} />
-        <Mcr6Popup reportId={String(id ?? "")} reportName={reportName} />
+        <Mcr6Popup reportId={String(id ?? "")} reportName={reportName} w={w} />
       </>
     </ReportDetails.Provider>
   );

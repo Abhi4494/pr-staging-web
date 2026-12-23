@@ -10,15 +10,14 @@
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import PopupModalV2 from "@/components/ui/common/popups/v2/PopupModalV2";
-import { requestSampleConfigV2 } from "@/components/ui/common/popups/v2/configs";
-import RenderPopUp from "@/components/ui/common/popups";
+import { requestSampleConfigV2, requestCustomisationConfigV2, askOurAnalystConfigV2, inquiryBeforeBuyingConfigV2 } from "@/components/ui/common/popups/v2/configs";
+import { tr, type McrWords } from "@/lib/mcr/tr";
+// 2026-12-22 OLD (see note at bottom of file): import RenderPopUp from "@/components/ui/common/popups";
 import { MCR6_HERO_FORM_ID, MCR6_HERO_QUERY_TYPE } from "@/components/mcr6/Mcr6Forms";
 
-const LEGACY = ["request-customisation", "ask-an-analyst", "inquiry-before-buying"];
 
-export default function Mcr6Popup({ reportId, reportName }: { reportId: string; reportName: string }) {
+export default function Mcr6Popup({ reportId, reportName, w }: { reportId: string; reportName: string; w?: McrWords }) {
   const [kind, setKind] = useState<string | null>(null);
-  const [legacyOpen, setLegacyOpen] = useState(false);
   const closeSample = useCallback(() => setKind(null), []);
 
   useEffect(() => {
@@ -28,50 +27,45 @@ export default function Mcr6Popup({ reportId, reportName }: { reportId: string; 
       e.preventDefault();
       const k = t.dataset.popupKind || "sample";
       setKind(k);
-      if (LEGACY.includes(k)) setLegacyOpen(true);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const config = useMemo(() => requestSampleConfigV2(reportName, undefined, { formId: MCR6_HERO_FORM_ID, queryType: MCR6_HERO_QUERY_TYPE }), [reportName]);
+  // 2026-12-22 (same approach as Rc6DPopup): ONE PopupModalV2 for all four kinds; the preset's English subline is overridden with the API
+  // static word (blank/missing key -> the preset's own English). Presets keep their own formId/queryType, so the Freshworks payload is unchanged.
+  const config = useMemo(() => {
+    const sample = requestSampleConfigV2(reportName, undefined, { formId: MCR6_HERO_FORM_ID, queryType: MCR6_HERO_QUERY_TYPE });
+    switch (kind) {
+      case "request-customisation": { const c = requestCustomisationConfigV2(reportName); return { ...c, subtitle: tr(w, "customization_request", c.subtitle) }; }
+      case "ask-an-analyst": { const c = askOurAnalystConfigV2(reportName); return { ...c, subtitle: tr(w, "ask_an_analyst", c.subtitle) }; }
+      case "inquiry-before-buying": { const c = inquiryBeforeBuyingConfigV2(reportName); return { ...c, subtitle: tr(w, "inquiry_before_buying_2", c.subtitle) }; }
+      default: return { ...sample, subtitle: tr(w, "download_free_sample_2", sample.subtitle) };
+    }
+  }, [reportName, kind, w]);
 
   return (
-    <>
-      <PopupModalV2
-        isOpen={kind === "sample"}
-        onClose={closeSample}
-        config={config}
-        apiEndPoint="requestmrr"
-        ReportId={String(reportId ?? "")}
-        resourceName={reportName}
-        resourceCategory="Manufacturing Report"
-      />
-      {kind && LEGACY.includes(kind) && (
-        <RenderPopUp
-          popUpName={kind}
-          isOpen={legacyOpen}
-          setIsOpen={(v) => { setLegacyOpen(!!(typeof v === "function" ? (v as (p: boolean) => boolean)(legacyOpen) : v)); if (!v) setKind(null); }}
-          apiEndPoint="requestmrr"
-          reportId={reportId}
-          resourceName={reportName}
-          resourceCategory="Manufacturing Report"
-        />
-      )}
-    </>
+    <PopupModalV2
+      isOpen={!!kind}
+      onClose={closeSample}
+      config={config}
+      apiEndPoint="requestmrr"
+      ReportId={String(reportId ?? "")}
+      resourceName={reportName}
+      resourceCategory="Manufacturing Report"
+    />
   );
 }
 
-/*
- * ───────────────────────────── NOTES (added 2026-12-18) ─────────────────────────────
- * Event delegation instead of per-button handlers: ONE `click` listener on `document` looks for the nearest ancestor with
- * `[data-open-popup]`. That is why the server-rendered sections (hero, pricing, FAQ…) can open popups without being client components.
- * `e.preventDefault()` stops the "#get-report" anchor jump. `data-popup-kind` picks the popup (default "sample").
- *
- * Two popup systems coexist on purpose:
- *   - "sample"  -> PopupModalV2 (new popup stack), config from requestSampleConfigV2 with the SAME formId/queryType as the hero form,
- *                  so Freshworks sees an identical lead no matter which button was clicked.
- *   - the other three -> RenderPopUp (legacy popups, exactly like the old container). `legacyOpen` is separate state because RenderPopUp
- *     wants a setIsOpen that may receive a boolean OR an updater function; the inline setIsOpen normalises both and clears `kind` on close.
- * All four post to endpoint `requestmrr` with the report id, so every lead lands in the same place.
+/* 2026-12-22 OLD (kept per repo rule) — the three legacy kinds opened through RenderPopUp:
+ *   {kind && LEGACY.includes(kind) && (
+ *     <RenderPopUp popUpName={kind} isOpen={legacyOpen}
+ *       setIsOpen={(v) => { setLegacyOpen(!!(typeof v === "function" ? (v as (p: boolean) => boolean)(legacyOpen) : v)); if (!v) setKind(null); }}
+ *       apiEndPoint="requestmrr" reportId={reportId} resourceName={reportName} resourceCategory="Manufacturing Report" />
+ *   )}
+ * RenderPopUp only added a portal shell + "discard unsaved input?" confirm on close around the same preset; its wrappers just passed
+ * requestCustomisationConfigV2 / askOurAnalystConfigV2 / inquiryBeforeBuyingConfigV2(reportName) to PopupFormV2, which is what PopupModalV2 renders now.
+ * The single <PopupModalV2> above replaced the separate "sample" modal + RenderPopUp so the sublines can be localized without touching shared popup files.
  */
+
+
