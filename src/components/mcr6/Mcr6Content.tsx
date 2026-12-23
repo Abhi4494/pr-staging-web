@@ -100,7 +100,7 @@ export function Mcr6Contents({ html, loading, reportName, w }: { html: string | 
     <section id="contents">
       <div className="section-head">
         <h2>{reportName} {tr(w, "table_of_contents", "Table of Contents")}</h2>
-        <p className="lead">{tr(w, "chapter_wise_structure", "Chapter-wise structure of the full report.")}</p>
+        <p className="lead">{tr(w, "chapter_wise_structure_of_the_full_report", "Chapter-wise structure of the full report.")}</p>
       </div>
       {loading ? <Skeleton /> : !html ? <p className="lead">{tr(w, "no_toc_found", "No Report table of content found for given criteria.")}</p> : chapters.length === 0 ? (
         <div className="ct-card" dangerouslySetInnerHTML={{ __html: html }} />

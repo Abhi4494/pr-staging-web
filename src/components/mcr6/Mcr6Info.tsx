@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useState } from "react";
 import { Mcr6FinalForm } from "@/components/mcr6/Mcr6Forms";
-import { tr } from "@/lib/mcr/tr";
+import { tr, trName } from "@/lib/mcr/tr";
 import type { Mcr6Data } from "@/components/mcr6/types";
 
 const Ic = ({ id }: { id: string }) => <svg className="ic" aria-hidden="true"><use href={`#${id}`} /></svg>;
@@ -18,13 +18,15 @@ const Head = ({ eyebrow, title, lead }: { eyebrow?: string; title: string; lead?
 export function Mcr6Order({ d }: { d: Mcr6Data }) {
   const w = d.w;
   // titles reuse the keys the old OrderReport already reads; the one-line descriptions are v6-only keys (English fallback until the API has them)
+  // API titles may carry their own leading number ("1 Select Your License Type"); the list already numbers itself with a CSS counter, so strip it (note at bottom)
+  const noNum = (s: string) => s.replace(/^\s*\d+[.)]?\s+/, "");
   const steps: [string, string][] = [
-    [tr(w, "select_license_type", "Select Your License Type"), tr(w, "order_step_1_desc", "Review the Basic, Premium and Enterprise options and pick the one that fits your needs. Contact us for help choosing.")],
-    [tr(w, "click_buy_now", "Click Buy Now"), tr(w, "order_step_2_desc", "Add the report and license to your cart, then review the order and adjust the license or quantity if needed.")],
-    [tr(w, "complete_registration", "Complete Registration"), tr(w, "order_step_3_desc", "Enter your name, email and other details. If you already have an account, log in to speed things up.")],
-    [tr(w, "choose_payment_method", "Choose Your Payment Method"), tr(w, "order_step_4_desc", "Select a secure payment option and finish the transaction on the encrypted checkout page.")],
-    [tr(w, "confirm_purchase", "Confirm Your Purchase"), tr(w, "order_step_5_desc", "An order confirmation email from sales@procurementresource.com names your dedicated project manager and the delivery timeline.")],
-    [tr(w, "access_your_report", "Access Your Report"), tr(w, "order_step_6_desc", "Your project manager delivers the report within the timeline and stays in touch for post-purchase analyst support.")],
+    [noNum(tr(w, "select_license_type", "Select Your License Type")), tr(w, "license_type_step_description", "Review the Basic, Premium and Enterprise options and pick the one that fits your needs. Contact us for help choosing.")],
+    [noNum(tr(w, "click_buy_now", "Click Buy Now")), tr(w, "buy_now_step_description", "Add the report and license to your cart, then review the order and adjust the license or quantity if needed.")],
+    [noNum(tr(w, "complete_registration", "Complete Registration")), tr(w, "registration_step_description", "Enter your name, email and other details. If you already have an account, log in to speed things up.")],
+    [noNum(tr(w, "choose_payment_method", "Choose Your Payment Method")), tr(w, "payment_step_description", "Select a secure payment option and finish the transaction on the encrypted checkout page.")],
+    [noNum(tr(w, "confirm_purchase", "Confirm Your Purchase")), tr(w, "confirmation_step_description", "An order confirmation email from sales@procurementresource.com names your dedicated project manager and the delivery timeline.")],
+    [noNum(tr(w, "access_your_report", "Access Your Report")), tr(w, "access_report_step_description", "Your project manager delivers the report within the timeline and stays in touch for post-purchase analyst support.")],
   ];
   return (
     <section id="order">
@@ -109,10 +111,10 @@ export function Mcr6Why({ d }: { d: Mcr6Data }) {
   ];
   return (
     <section id="why">
-      <Head eyebrow={tr(w, "why_us", "Why Us")} title={tr(w, "why_procurement_resource", "Why Procurement Resource?")} lead={`${tr(w, "why_lead_before", "Beyond the plant cost of")} ${d.productName}${tr(w, "why_lead_after", ", you get detailed intelligence on every stage of setting up and running the plant.")}`} />
+      <Head eyebrow={tr(w, "why_us", "Why Us")} title={tr(w, "why_procurement_resource", "Why Procurement Resource?")} lead={trName(w, "beyond_the_plant_cost_of_product_name_you", `Beyond the plant cost of ${d.productName}, you get detailed intelligence on every stage of setting up and running the plant.`, d.productName)} />
       <div className="stats">
         <div className="stat"><b>1000+</b><small>{tr(w, "price_trends_tracked", "Price trends tracked")}</small></div>
-        <div className="stat"><b>2000+</b><small>{tr(w, "production_cost_reports", "Production cost reports")}</small></div>
+        <div className="stat"><b>2000+</b><small>{tr(w, "production_cost_reports_2", "Production cost reports")}</small></div>
         <div className="stat"><b>3000+</b><small>{tr(w, "plant_project_reports", "Plant project reports")}</small></div>
       </div>
       <div className="cards">
@@ -224,7 +226,7 @@ export function Mcr6FinalCta({ d }: { d: Mcr6Data }) {
       <div className="container final-grid">
         <div>
           <h2>{tr(w, "plan_your", "Plan Your")} {d.productName} {tr(w, "plant_on_facts_get_the_project_report_first", "Plant on Facts. Get the Project Report First.")}</h2>
-          <p>{tr(w, "final_lead", "Get process flow, machinery, capex, opex and returns for the plant before your next investment decision.")}</p>
+          <p>{trName(w, "get_process_flow_machinery_capex_opex_and_returns", `Get process flow, machinery, capex, opex and returns for a ${d.productName} plant before your next investment decision.`, d.productName)}</p>
           <ul className="checks">
             <li>{tr(w, "free_sample_on_request", "Free sample on request")}</li>
             <li>{tr(w, "tailored_to_your_capacity_and_location", "Tailored to your capacity and location")}</li>
@@ -259,3 +261,11 @@ export function Mcr6FinalCta({ d }: { d: Mcr6Data }) {
  * - Mcr6FinalCta: hosts Mcr6FinalForm ("Request a Callback"); the heading is built from before/after keys around the product name
  *   (word order differs between languages, so the product name is inserted between two translatable parts).
  */
+
+/* NOTE (2026-12-23): why_lead_before/why_lead_after and final_lead(_before/_after) replaced by the API's whole-sentence keys (product name already substituted) via trName(). Old code: lead={`${tr(w,"why_lead_before",...)} ${d.productName}${tr(w,"why_lead_after",...)}`}; final lead split around {d.productName}. */
+
+/* NOTE (2026-12-23): order_step_N_desc (N=1..6) -> license_type/buy_now/registration/payment/confirmation/access_report _step_description (new API keys, same English). */
+
+/* NOTE (2026-12-23): chapter_wise_structure -> chapter_wise_structure_of_the_full_report (Mcr6Content.tsx); production_cost_reports -> production_cost_reports_2 (Mcr6Info.tsx, case-exact match). */
+
+/* NOTE (2026-12-23): noNum() strips a leading step number from the order-step titles (MCR API sends "1 Select Your License Type"); the .osteps CSS counter already numbers them. */

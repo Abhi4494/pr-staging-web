@@ -76,7 +76,7 @@ export default function Pcr6Container({ id, slug, productName, titleSuffix, brea
       h1: `${productName} ${titleSuffix || tr(w, "production_cost_reports", "Production Cost Reports")}`.trim(),
       crumbs: [
         { name: tr(w, "home", "Home"), href: "/" },
-        { name: tr(w, "production_cost_reports_crumb", "Production Cost Reports"), href: "/production-cost-report-store" },
+        { name: tr(w, "production_cost_reports", "Production Cost Reports"), href: "/production-cost-report-store" },
         { name: breadcrumb || productName, isCurrent: true },
       ],
       lastUpdated,
@@ -92,8 +92,8 @@ export default function Pcr6Container({ id, slug, productName, titleSuffix, brea
   const items: TocItem[] = [
     ...(!isRequestSample
       ? [
-          ...(overviewHtml ? [{ id: "overview", label: tr(w, "overview_nav", "Overview") }] : []),
-          ...(tableHtml ? [{ id: "details", label: tr(w, "scope_and_details_nav", "Scope and Details") }] : []),
+          ...(overviewHtml ? [{ id: "overview", label: tr(w, "overview", "Overview") }] : []),
+          ...(tableHtml ? [{ id: "details", label: tr(w, "scope_and_details", "Scope and Details") }] : []),
           ...(reports.length ? [{ id: "process", label: tr(w, "process_wise_reports", "Process-wise Reports") }] : []),
           ...(keyQuestionHtml ? [{ id: "depth", label: tr(w, "cost_model_approach", "Cost Model Approach") }] : []),
         ]
@@ -153,4 +153,11 @@ export default function Pcr6Container({ id, slug, productName, titleSuffix, brea
  * 4. Sections hide themselves when their data is empty (overview, details, process list, depth, pricing, faq, author, related), and so does the
  *    matching sidebar entry.
  * 5. Request-sample route: hero + sidebar + the old form (children) + the common sections; the page-specific sections are skipped.
+ */
+
+
+/* NOTE (2026-12-23): PCR static-word keys remapped to the real API keys (same English text). Old key -> new key:
+ *   production_cost_reports_crumb -> production_cost_reports
+ *   overview_nav -> overview
+ *   scope_and_details_nav -> scope_and_details
  */

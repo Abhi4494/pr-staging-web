@@ -34,8 +34,8 @@ export default function Pcr6Pricing({ d }: { d: Pcr6Data }) {
     <section id="pricing">
       <div className="section-head">
         <span className="eyebrow">{tr(w, "pricing", "Pricing")}</span>
-        <h2>{tr(w, "compare_and_choose_report", "Compare and Choose the Right Report Version for You")}</h2>
-        <p className="lead">{tr(w, "pricing_lead", "One report, three levels of cost detail. Every license is a one-time purchase in USD.")}</p>
+        <h2>{tr(w, "compare_and_choose_the_right_report_version_for", "Compare and Choose the Right Report Version for You")}</h2>
+        <p className="lead">{tr(w, "one_report_three_levels_of_cost_detail_every", "One report, three levels of cost detail. Every license is a one-time purchase in USD.")}</p>
       </div>
       <div className="plans">
         {plans.map((p, pi) => {
@@ -97,7 +97,7 @@ export default function Pcr6Pricing({ d }: { d: Pcr6Data }) {
         <span className="lk"><svg className="ic" aria-hidden="true"><use href="#i-lock" /></svg>{tr(w, "secure_checkout", "Secure checkout")}</span>
         <span className="p">Visa</span><span className="p">Mastercard</span><span className="p">Wire transfer</span><span className="p">Stripe</span>
         <span className="pay-cta">
-          <span className="pay-q">{tr(w, "not_sure_which_version", "Not sure which version fits?")}</span>
+          <span className="pay-q">{tr(w, "not_sure_which_version_fits", "Not sure which version fits?")}</span>
           <a className="pay-help" href="#get-report" data-open-popup data-popup-kind="ask-an-analyst"><svg className="ic" aria-hidden="true"><use href="#i-users" /></svg>{tr(w, "talk_to_an_analyst", "Talk to an analyst")}</a>
         </span>
       </div>
@@ -126,4 +126,11 @@ export default function Pcr6Pricing({ d }: { d: Pcr6Data }) {
  * Features keep the API order (the sample lists them in that order; sortRules/ORDER above are the MCR leftovers and unused here).
  * Buy Now -> /purchase/BuyProduct?ProductId=<ProductID>&LicenseId=<license> — same URL as the old PCR pricing card (`ProductId` casing included).
  * Sample shows the discount badge / strike price / "You save" exactly like MCR; those come from DiscountPercent / StrikePrice, unchanged.
+ */
+
+
+/* NOTE (2026-12-23): PCR static-word keys remapped to the real API keys (same English text). Old key -> new key:
+ *   compare_and_choose_report -> compare_and_choose_the_right_report_version_for
+ *   pricing_lead -> one_report_three_levels_of_cost_detail_every
+ *   not_sure_which_version -> not_sure_which_version_fits
  */

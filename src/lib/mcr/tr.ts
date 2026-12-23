@@ -16,3 +16,12 @@ export function tr(words: McrWords, key: string, fallback: string): string {
 export function toMcrWords(raw: unknown): McrWords {
   return raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, string>) : undefined;
 }
+
+/**
+ * Whole-sentence variant for strings that contain the product name (2026-12-23). The API now sends these with the real product name already
+ * substituted (keys like `beyond_the_*_of_product_name_you`); a `[product name]` token that an older response still carries is swapped here
+ * so it can never reach the screen. Blank/missing -> the English fallback (already built with the name by the caller).
+ */
+export function trName(words: Parameters<typeof tr>[0], key: string, fallback: string, name: string): string {
+  return tr(words, key, fallback).replace(/\[\s*product\s*name\s*\]/gi, name);
+}

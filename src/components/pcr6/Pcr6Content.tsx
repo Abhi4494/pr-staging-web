@@ -45,8 +45,8 @@ export function Pcr6Overview({ html, productName, w }: { html: string | null; pr
             {topics.map((t, i) => (
               <React.Fragment key={i}>
                 <article className="ov-topic" dangerouslySetInnerHTML={{ __html: t.html }} />
-                {i === slots.sample && <Cta label="Free sample" title={tr(w, "see_report_before_buy", "See the report before you buy")} text={tr(w, "get_sample_check_structure", "Get a free sample to check the structure, depth and format.")} btn={tr(w, "get_free_sample", "Get Free Sample")} kind="sample" />}
-                {i === slots.custom && <Cta label="Customization" title={tr(w, "need_model_own_plant", "Need the model for your own plant?")} text={tr(w, "share_capacity_location", "Share your capacity and location and our analysts will tailor the cost model.")} btn={tr(w, "request_customization", "Request customization")} kind="request-customisation" outline />}
+                {i === slots.sample && <Cta label="Free sample" title={tr(w, "see_the_report_before_you_buy", "See the report before you buy")} text={tr(w, "get_a_free_sample_to_check_the_structure", "Get a free sample to check the structure, depth and format.")} btn={tr(w, "get_free_sample", "Get Free Sample")} kind="sample" />}
+                {i === slots.custom && <Cta label="Customization" title={tr(w, "need_the_model_for_your_own_plant", "Need the model for your own plant?")} text={tr(w, "share_your_capacity_and_location_and_our_analysts", "Share your capacity and location and our analysts will tailor the cost model.")} btn={tr(w, "request_customization", "Request customization")} kind="request-customisation" outline />}
               </React.Fragment>
             ))}
             {closing ? <div className="ov-closing" dangerouslySetInnerHTML={{ __html: closing }} /> : null}
@@ -96,7 +96,7 @@ export function Pcr6Details({ tableHtml, d }: { tableHtml: string | null; d: Pcr
           </tbody>
         </table>
       </div>
-      <Cta label="Talk to an analyst" title={tr(w, "questions_on_scope", "Questions on scope or coverage?")} text={tr(w, "analyst_explain_coverage", "An analyst can explain what the report covers and how it fits your plant.")} btn={tr(w, "talk_to_an_analyst", "Talk to an analyst")} kind="ask-an-analyst" analyst />
+      <Cta label="Talk to an analyst" title={tr(w, "questions_on_scope_or_coverage", "Questions on scope or coverage?")} text={tr(w, "an_analyst_can_explain_what_the_report_covers", "An analyst can explain what the report covers and how it fits your plant.")} btn={tr(w, "talk_to_an_analyst", "Talk to an analyst")} kind="ask-an-analyst" analyst />
     </section>
   );
 }
@@ -117,7 +117,7 @@ export function Pcr6Process({ d }: { d: Pcr6Data }) {
         <span className="eyebrow">{tr(w, "process_wise_reports", "Process-wise Reports")}</span>
         <h2 id="process-h">{tr(w, "production_cost_reports_by_process", `${d.productName} Production Cost Reports by Process`)}</h2>
       </div>
-      <p className="pr-lead">{tr(w, "process_lead", "Pick the manufacturing route that matches your plant and request a free sample of its cost model.")}</p>
+      <p className="pr-lead">{tr(w, "pick_the_manufacturing_route_that_matches_your_plant", "Pick the manufacturing route that matches your plant and request a free sample of its cost model.")}</p>
       <div className="prl-list">
         {d.reports.map((r, i) => (
           <article className="prl-row" key={r.id || i}>
@@ -135,7 +135,7 @@ export function Pcr6Process({ d }: { d: Pcr6Data }) {
                 <div><b>{usd(r.price)}</b>{r.strike > r.price ? <s>{usd(r.strike)}</s> : null}{r.discount > 0 ? <em className="prl-off">{r.discount}% {tr(w, "off", "OFF")}</em> : null}</div>
               </div>
             ) : <div className="prl-p" />}
-            <button type="button" className="btn btn-primary prl-btn" data-open-popup data-popup-kind="report-sample" data-report-id={r.id} data-report-name={r.name}><Ic id="i-download" />{tr(w, "download_free_sample_cap", "Download Free Sample")}</button>
+            <button type="button" className="btn btn-primary prl-btn" data-open-popup data-popup-kind="report-sample" data-report-id={r.id} data-report-name={r.name}><Ic id="i-download" />{tr(w, "download_free_sample_2", "Download Free Sample")}</button>
           </article>
         ))}
       </div>
@@ -162,7 +162,7 @@ export function Pcr6Related({ d }: { d: Pcr6Data }) {
       <div className="sec-head-row">
         <div className="section-head">
           <span className="eyebrow">{tr(w, "related_reports", "Related Reports")}</span>
-          <h2>{tr(w, "explore_other_pcr", "Explore Other Production Cost Reports")}</h2>
+          <h2>{tr(w, "explore_other_production_cost_reports", "Explore Other Production Cost Reports")}</h2>
         </div>
         <Link className="btn btn-outline" style={{ padding: "9px 18px", fontSize: ".85rem" }} href="/production-cost-report-store" target="_blank" rel="noopener">{tr(w, "view_all", "View All")} ↗</Link>
       </div>
@@ -189,4 +189,17 @@ export function Pcr6Related({ d }: { d: Pcr6Data }) {
  *   opens the PCR-REPORT sample popup (see Pcr6Popup, kind "report-sample"). OLD design used a /cost-analysis/<Url>/requestsample link.
  * - Pcr6Related: needs an API list that does not exist yet (see Pcr6Container note 3); renders nothing for an empty list.
  * - MCR-only Pcr6KeyInsights / Pcr6Contents (TOC) are not part of the PCR page and are not copied.
+ */
+
+
+/* NOTE (2026-12-23): PCR static-word keys remapped to the real API keys (same English text). Old key -> new key:
+ *   see_report_before_buy -> see_the_report_before_you_buy
+ *   get_sample_check_structure -> get_a_free_sample_to_check_the_structure
+ *   need_model_own_plant -> need_the_model_for_your_own_plant
+ *   share_capacity_location -> share_your_capacity_and_location_and_our_analysts
+ *   questions_on_scope -> questions_on_scope_or_coverage
+ *   analyst_explain_coverage -> an_analyst_can_explain_what_the_report_covers
+ *   process_lead -> pick_the_manufacturing_route_that_matches_your_plant
+ *   download_free_sample_cap -> download_free_sample_2
+ *   explore_other_pcr -> explore_other_production_cost_reports
  */

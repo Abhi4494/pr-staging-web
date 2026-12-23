@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useState } from "react";
 import { Pcr6FinalForm } from "@/components/pcr6/Pcr6Forms";
-import { tr } from "@/lib/pcr/tr";
+import { tr, trName } from "@/lib/pcr/tr";
 import type { Pcr6Data } from "@/components/pcr6/types";
 
 const Ic = ({ id }: { id: string }) => <svg className="ic" aria-hidden="true"><use href={`#${id}`} /></svg>;
@@ -18,17 +18,19 @@ const Head = ({ eyebrow, title, lead }: { eyebrow?: string; title: string; lead?
 export function Pcr6Order({ d }: { d: Pcr6Data }) {
   const w = d.w;
   // titles reuse the keys the old OrderReport already reads; the one-line descriptions are v6-only keys (English fallback until the API has them)
+  // API titles may carry their own leading number ("1 Select Your License Type"); the list already numbers itself with a CSS counter, so strip it (note at bottom)
+  const noNum = (s: string) => s.replace(/^\s*\d+[.)]?\s+/, "");
   const steps: [string, string][] = [
-    [tr(w, "select_license_type", "Select Your License Type"), tr(w, "order_step_1_desc", "Review the Basic, Premium and Enterprise options and pick the one that fits your needs. Contact us for help choosing.")],
-    [tr(w, "click_buy_now", "Click Buy Now"), tr(w, "order_step_2_desc", "Add the report and license to your cart, then review the order and adjust the license or quantity if needed.")],
-    [tr(w, "complete_registration", "Complete Registration"), tr(w, "order_step_3_desc", "Enter your name, email and other details. If you already have an account, log in to speed things up.")],
-    [tr(w, "choose_payment_method", "Choose Your Payment Method"), tr(w, "order_step_4_desc", "Select a secure payment option and finish the transaction on the encrypted checkout page.")],
-    [tr(w, "confirm_purchase", "Confirm Your Purchase"), tr(w, "order_step_5_desc", "An order confirmation email from sales@procurementresource.com names your dedicated project manager and the delivery timeline.")],
-    [tr(w, "access_your_report", "Access Your Report"), tr(w, "order_step_6_desc", "Your project manager delivers the report within the timeline and stays in touch for post-purchase analyst support.")],
+    [noNum(tr(w, "select_license_type", "Select Your License Type")), tr(w, "license_type_step_description", "Review the Basic, Premium and Enterprise options and pick the one that fits your needs. Contact us for help choosing.")],
+    [noNum(tr(w, "click_buy_now", "Click Buy Now")), tr(w, "buy_now_step_description", "Add the report and license to your cart, then review the order and adjust the license or quantity if needed.")],
+    [noNum(tr(w, "complete_registration", "Complete Registration")), tr(w, "registration_step_description", "Enter your name, email and other details. If you already have an account, log in to speed things up.")],
+    [noNum(tr(w, "choose_payment_method", "Choose Your Payment Method")), tr(w, "payment_step_description", "Select a secure payment option and finish the transaction on the encrypted checkout page.")],
+    [noNum(tr(w, "confirm_purchase", "Confirm Your Purchase")), tr(w, "confirmation_step_description", "An order confirmation email from sales@procurementresource.com names your dedicated project manager and the delivery timeline.")],
+    [noNum(tr(w, "access_your_report", "Access Your Report")), tr(w, "access_report_step_description", "Your project manager delivers the report within the timeline and stays in touch for post-purchase analyst support.")],
   ];
   return (
     <section id="order">
-      <Head eyebrow={tr(w, "how_to_order", "How to Order")} title={tr(w, "how_to_order_your_report", "How to Order Your Report")} lead={tr(w, "order_lead", "Six steps from license selection to report delivery.")} />
+      <Head eyebrow={tr(w, "how_to_order", "How to Order")} title={tr(w, "how_to_order_your_report", "How to Order Your Report")} lead={tr(w, "six_steps_from_license_selection_to_report_delivery", "Six steps from license selection to report delivery.")} />
       <ol className="osteps">
         {steps.map(([t, p], i) => <li key={i}><h3 className="font-bold font-body">{t}</h3><p>{p}</p></li>)}
       </ol>
@@ -53,7 +55,7 @@ export function Pcr6Faq({ d }: { d: Pcr6Data }) {
       <div className="hb" role="region" aria-labelledby="hb-title">
         <div className="hb-tx">
           <h3 id="hb-title">{tr(w, "need_more_help", "Need more help?")}</h3>
-          <p>{tr(w, "need_more_help_text", "Share your capacity, location and technology route. An analyst will come back with a tailored cost view.")}</p>
+          <p>{tr(w, "share_your_capacity_location_and_technology_route_an", "Share your capacity, location and technology route. An analyst will come back with a tailored cost view.")}</p>
         </div>
         <div className="hb-act">
           <a className="btn btn-primary" href="#get-report" data-open-popup data-popup-kind="ask-an-analyst">{tr(w, "talk_to_an_analyst", "Talk to an analyst")}</a>
@@ -102,14 +104,14 @@ export function Pcr6Author({ d }: { d: Pcr6Data }) {
 export function Pcr6Why({ d }: { d: Pcr6Data }) {
   const w = d.w;
   const cards: [string, string, string][] = [
-    ["i-calc", tr(w, "why_cost_model", "Comprehensive Cost Model"), tr(w, "why_cost_model_text", "Expenses on raw materials, labor and technology are broken down, with clear pathways to savings.")],
-    ["i-bars", tr(w, "why_benchmarks", "Capex and Opex Benchmarks"), tr(w, "why_benchmarks_text", "Capital and operating expenses are measured per unit of production against industry benchmarks.")],
-    ["i-db", tr(w, "why_supplier", "Supplier Insights"), tr(w, "why_supplier_text", "An in-depth supplier database and leading manufacturers support better sourcing decisions.")],
-    ["i-factory", tr(w, "why_layout", "Feasible Plant Layout"), tr(w, "why_layout_text", "A practical layout for your production needs keeps the process smooth and the cash cost of production low.")],
+    ["i-calc", tr(w, "comprehensive_cost_model", "Comprehensive Cost Model"), tr(w, "expenses_on_raw_materials_labor_and_technology_are", "Expenses on raw materials, labor and technology are broken down, with clear pathways to savings.")],
+    ["i-bars", tr(w, "capex_and_opex_benchmarks", "Capex and Opex Benchmarks"), tr(w, "capital_and_operating_expenses_are_measured_per_unit", "Capital and operating expenses are measured per unit of production against industry benchmarks.")],
+    ["i-db", tr(w, "supplier_insights", "Supplier Insights"), tr(w, "an_in_depth_supplier_database_and_leading_manufacturers", "An in-depth supplier database and leading manufacturers support better sourcing decisions.")],
+    ["i-factory", tr(w, "feasible_plant_layout", "Feasible Plant Layout"), tr(w, "a_practical_layout_for_your_production_needs_keeps", "A practical layout for your production needs keeps the process smooth and the cash cost of production low.")],
   ];
   return (
     <section id="why">
-      <Head eyebrow={tr(w, "why_us", "Why Us")} title={tr(w, "why_procurement_resource", "Why Procurement Resource?")} lead={`${tr(w, "why_lead_before", "Beyond the should-cost of")} ${d.productName}${tr(w, "why_lead_after", ", you get detailed intelligence on every aspect of the production process.")}`} />
+      <Head eyebrow={tr(w, "why_us", "Why Us")} title={tr(w, "why_procurement_resource", "Why Procurement Resource?")} lead={trName(w, "beyond_the_should_cost_of_product_name_you", `Beyond the should-cost of ${d.productName}, you get detailed intelligence on every aspect of the production process.`, d.productName)} />
       <div className="stats">
         <div className="stat"><b>1000+</b><small>{tr(w, "price_trends_tracked", "Price trends tracked")}</small></div>
         <div className="stat"><b>2000+</b><small>{tr(w, "production_cost_reports", "Production cost reports")}</small></div>
@@ -119,7 +121,7 @@ export function Pcr6Why({ d }: { d: Pcr6Data }) {
         {cards.map(([ic, t, p], i) => <div className="card" key={i}><div className="ico"><Ic id={ic} /></div><h3 className="font-bold font-body">{t}</h3><p>{p}</p></div>)}
       </div>
       <div className="why-cta">
-        <a href="#get-report" data-open-popup data-popup-kind="ask-an-analyst" className="btn btn-primary">{tr(w, "talk_to_an_analyst_cap", "Talk to an Analyst")}</a>
+        <a href="#get-report" data-open-popup data-popup-kind="ask-an-analyst" className="btn btn-primary">{tr(w, "talk_to_an_analyst_2", "Talk to an Analyst")}</a>
         <a href="/methodology" target="_blank" rel="noopener" className="btn btn-outline">{tr(w, "see_our_methodology", "See Our Methodology")} ↗</a>
       </div>
     </section>
@@ -173,7 +175,7 @@ export function Pcr6Clients({ d }: { d: Pcr6Data }) {
       <div className="clients-panel">
         <div className="clients-head">
           <h2>{tr(w, "our_clients", "Our Clients")}</h2>
-          <p>{tr(w, "trusted_by_leading_companies", "Trusted by leading companies across chemicals, energy, mining, FMCG and more")}</p>
+          <p>{tr(w, "trusted_by_leading_companies_across_chemicals_energy_mining", "Trusted by leading companies across chemicals, energy, mining, FMCG and more")}</p>
         </div>
         {rows.map((list, ri) => (
           <div className={"marquee" + (ri === 1 ? " rev" : "")} key={ri}>
@@ -201,9 +203,9 @@ export function Pcr6Clients({ d }: { d: Pcr6Data }) {
 export function Pcr6Method({ d }: { d: Pcr6Data }) {
   const w = d.w;
   const cards: [string, string, string][] = [
-    ["i-calc", tr(w, "method_how_built", "How the cost model is built"), tr(w, "method_how_built_text", "Costs are built from the process flow and material balance, then priced with raw material, utility, labor and equipment inputs for the selected location and quarter.")],
-    ["i-sliders", tr(w, "method_assumptions", "Assumptions and customization"), tr(w, "method_assumptions_text", "Capacity, location, input prices and financing assumptions are stated in the report and can be adjusted on request.")],
-    ["i-alert", tr(w, "disclaimer", "Disclaimer"), tr(w, "disclaimer_text", "Figures are indicative estimates for planning and benchmarking. Actual costs vary with capacity, location, technology and market conditions, so investment decisions benefit from independent advice.")],
+    ["i-calc", tr(w, "how_the_cost_model_is_built", "How the cost model is built"), tr(w, "costs_are_built_from_the_process_flow_and", "Costs are built from the process flow and material balance, then priced with raw material, utility, labor and equipment inputs for the selected location and quarter.")],
+    ["i-sliders", tr(w, "assumptions_and_customization", "Assumptions and customization"), tr(w, "capacity_location_input_prices_and_financing_assumptions_are", "Capacity, location, input prices and financing assumptions are stated in the report and can be adjusted on request.")],
+    ["i-alert", tr(w, "disclaimer", "Disclaimer"), tr(w, "figures_are_indicative_estimates_for_planning_and_benchmarking", "Figures are indicative estimates for planning and benchmarking. Actual costs vary with capacity, location, technology and market conditions, so investment decisions benefit from independent advice.")],
   ];
   return (
     <section id="method-info">
@@ -211,7 +213,7 @@ export function Pcr6Method({ d }: { d: Pcr6Data }) {
       <div className="cards mcards">
         {cards.map(([ic, t, p], i) => <div className="card" key={i}><div className="ico"><Ic id={ic} /></div><h3 className="font-bold font-body">{t}</h3><p>{p}</p></div>)}
       </div>
-      <a className="pd-link" style={{ marginTop: 14 }} href="/methodology/production-cost-report" target="_blank" rel="noopener">{tr(w, "read_full_methodology", "Read the full methodology")} ↗</a>
+      <a className="pd-link" style={{ marginTop: 14 }} href="/methodology/production-cost-report" target="_blank" rel="noopener">{tr(w, "read_the_full_methodology", "Read the full methodology")} ↗</a>
     </section>
   );
 }
@@ -223,18 +225,18 @@ export function Pcr6FinalCta({ d }: { d: Pcr6Data }) {
     <section className="final" id="final-cta">
       <div className="container final-grid">
         <div>
-          <h2>{tr(w, "final_title_before", "Plan Your")} {d.productName} {tr(w, "final_title_after", "Plant on Facts. Get the Cost Report First.")}</h2>
-          <p>{tr(w, "final_lead_before", "Get process-level costs, capex, opex and analyst insight on")} {d.productName} {tr(w, "final_lead_after", "production before your next investment or sourcing decision.")}</p>
+          <h2>{tr(w, "plan_your", "Plan Your")} {d.productName} {tr(w, "plant_on_facts_get_the_cost_report_first", "Plant on Facts. Get the Cost Report First.")}</h2>
+          <p>{trName(w, "get_process_level_costs_capex_opex_and_analyst", `Get process-level costs, capex, opex and analyst insight on ${d.productName} production before your next investment or sourcing decision.`, d.productName)}</p>
           <ul className="checks">
-            <li>{tr(w, "final_check_1", "Free sample on request")}</li>
-            <li>{tr(w, "final_check_2", "Tailored to your capacity and location")}</li>
-            <li>{tr(w, "final_check_3", "Analyst support after delivery")}</li>
+            <li>{tr(w, "free_sample_on_request", "Free sample on request")}</li>
+            <li>{tr(w, "tailored_to_your_capacity_and_location", "Tailored to your capacity and location")}</li>
+            <li>{tr(w, "analyst_support_after_delivery", "Analyst support after delivery")}</li>
           </ul>
         </div>
         <div className="form-card">
           <div className="form-wrap">
             <p className="fh" id="callback-form-title">{tr(w, "request_a_callback", "Request a Callback")}</p>
-            <p className="fsub">{tr(w, "quick_form", "Quick form. We will reach out shortly.")}</p>
+            <p className="fsub">{tr(w, "quick_form_we_will_reach_out_shortly", "Quick form. We will reach out shortly.")}</p>
             <Pcr6FinalForm reportId={d.id} reportName={d.productName} w={w} />
           </div>
         </div>
@@ -267,3 +269,40 @@ export function Pcr6FinalCta({ d }: { d: Pcr6Data }) {
  * Report First" and its lead is split around the product name (final_lead_before / final_lead_after — word order differs per language).
  * Order / FAQ / Author / Clients / the Why stat+card text are identical in the sample and unchanged. Forms get the PRODUCT name as CRM resource name.
  */
+
+
+/* NOTE (2026-12-23): PCR static-word keys remapped to the real API keys (same English text). Old key -> new key:
+ *   order_step_1_desc -> license_type_step_description
+ *   order_step_2_desc -> buy_now_step_description
+ *   order_step_3_desc -> registration_step_description
+ *   order_step_4_desc -> payment_step_description
+ *   order_step_5_desc -> confirmation_step_description
+ *   order_step_6_desc -> access_report_step_description
+ *   order_lead -> six_steps_from_license_selection_to_report_delivery
+ *   need_more_help_text -> share_your_capacity_location_and_technology_route_an
+ *   why_cost_model -> comprehensive_cost_model
+ *   why_cost_model_text -> expenses_on_raw_materials_labor_and_technology_are
+ *   why_benchmarks -> capex_and_opex_benchmarks
+ *   why_benchmarks_text -> capital_and_operating_expenses_are_measured_per_unit
+ *   why_supplier -> supplier_insights
+ *   why_supplier_text -> an_in_depth_supplier_database_and_leading_manufacturers
+ *   why_layout -> feasible_plant_layout
+ *   why_layout_text -> a_practical_layout_for_your_production_needs_keeps
+ *   talk_to_an_analyst_cap -> talk_to_an_analyst_2
+ *   trusted_by_leading_companies -> trusted_by_leading_companies_across_chemicals_energy_mining
+ *   method_how_built -> how_the_cost_model_is_built
+ *   method_how_built_text -> costs_are_built_from_the_process_flow_and
+ *   method_assumptions -> assumptions_and_customization
+ *   method_assumptions_text -> capacity_location_input_prices_and_financing_assumptions_are
+ *   disclaimer_text -> figures_are_indicative_estimates_for_planning_and_benchmarking
+ *   read_full_methodology -> read_the_full_methodology
+ *   final_title_before -> plan_your
+ *   final_title_after -> plant_on_facts_get_the_cost_report_first
+ *   final_check_1 -> free_sample_on_request
+ *   final_check_2 -> tailored_to_your_capacity_and_location
+ *   final_check_3 -> analyst_support_after_delivery
+ *   quick_form -> quick_form_we_will_reach_out_shortly
+ */
+/* NOTE (2026-12-23): why_lead_before/why_lead_after and final_lead(_before/_after) replaced by the API's whole-sentence keys (product name already substituted) via trName(). Old code: lead={`${tr(w,"why_lead_before",...)} ${d.productName}${tr(w,"why_lead_after",...)}`}; final lead split around {d.productName}. */
+
+/* NOTE (2026-12-23): noNum() strips a leading step number from the order-step titles (MCR API sends "1 Select Your License Type"); the .osteps CSS counter already numbers them. */

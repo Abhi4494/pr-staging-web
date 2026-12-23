@@ -220,7 +220,7 @@ export function Pcr6HeroForm({
           </svg>
           {tr(
             w,
-            "secure_reply_no_spam",
+            "secure_reply_within_a_few_minutes_no_spam",
             "Secure · Reply within a few minutes · No spam. By submitting you agree to be contacted.",
           )}
         </p>
@@ -364,7 +364,7 @@ export function Pcr6FinalForm({
         <p className="consent">
           {tr(
             w,
-            "details_used_only",
+            "your_details_are_used_only_to_respond_to",
             "Your details are used only to respond to this request.",
           )}
         </p>
@@ -497,3 +497,5 @@ export function Pcr6FinalForm({
  * because the PCR sample puts it alone on its row. The callback form's formId "pcr6-callback-form" mirrors MCR's "mcr6-callback-form" (a NEW
  * Freshworks form identity — confirm with the CRM owner if it has to be registered).
  */
+
+/* NOTE (2026-12-23): key remaps to real API keys: secure_reply_no_spam -> secure_reply_within_a_few_minutes_no_spam; details_used_only -> your_details_are_used_only_to_respond_to */

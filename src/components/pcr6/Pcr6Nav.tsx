@@ -67,7 +67,7 @@ export function Pcr6Sidebar({ d, items }: { d: Pcr6Data; items: TocItem[] }) {
         <div className="side-card">
           <div className="side-price"><small>{tr(w, "basic_report_starts_from", "Basic report starts from")}</small><b>{usd(low.ClusterPrice)}</b></div>
           <a className="btn btn-primary" href="#get-report" data-open-popup data-popup-kind="inquiry-before-buying">{tr(w, "inquiry_before_buying", "Inquiry before buying")}</a>
-          <a className="btn btn-outline" href="#pricing">{tr(w, "compare_licenses_title", "Compare Licenses")}</a>
+          <a className="btn btn-outline" href="#pricing">{tr(w, "compare_licenses_2", "Compare Licenses")}</a>
         </div>
       ) : null}
     </aside>
@@ -104,4 +104,9 @@ export function Pcr6Tabs({ tabs, activeTab }: { tabs: Pcr6Tab[]; activeTab: stri
  * for `position: sticky; top: calc(...)` so the tab bar sits exactly under the chip bar. Re-run on resize because the bar wraps differently.
  *
  * Pcr6Tabs: real <Link>s (not buttons) so /toc stays a crawlable URL; `scroll={false}` stops Next jumping to the top on tab switch.
+ */
+
+
+/* NOTE (2026-12-23): PCR static-word keys remapped to the real API keys (same English text). Old key -> new key:
+ *   compare_licenses_title -> compare_licenses_2
  */
