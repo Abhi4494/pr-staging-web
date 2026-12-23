@@ -7289,10 +7289,11 @@ body.mcr6-modal-open {
     background: #fff;
   }
   body:has(.mcr6) .mcr6 {
-    --hdr: 82px;
+    --hdr: 60px; /* 2026-12-23: site header is 60px (slimmed 82 -> 60 on 2026-12-04, header.module.css). Old: 82px -> left ~22px dead gap under the header for the quarter nav / report tabs */
   }
   .mcr6 .toc {
-    top: calc(76px + var(--hdr));
-    max-height: calc(100vh - 92px - var(--hdr));
+    /* 2026-12-23: 16px clear of the header (sample: 60px header, toc top 76px). Old: top: calc(76px + var(--hdr)); max-height: calc(100vh - 92px - var(--hdr)) -> the 76px was the pre-header offset and left a ~76px dead gap. */
+    top: calc(16px + var(--hdr));
+    max-height: calc(100vh - 32px - var(--hdr));
   }
 }
