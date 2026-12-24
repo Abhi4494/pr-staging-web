@@ -268,6 +268,10 @@ export type PriceTrendsStaticKey =
   | "tailored_to_region_and_requirement"
   | "analyst_support_after_delivery"
   | "details_used_only_to_respond"
+  // 2026-12-24: keys the RC popup/forms READ but the RC API does not send yet (same names MCR/PCR already receive) -> English fallback until the backend adds them
+  | "send_request"
+  | "request_callback"
+  | "your_data_is_secure_and_never_sold_or"
   // ── split keys (2026-12-01): text BEFORE / AFTER the product name, sent separately (replace the two "soda_ash" keys)
   | "access_your_free"
   | "price_sample"

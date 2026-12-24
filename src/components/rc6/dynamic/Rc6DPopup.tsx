@@ -25,7 +25,7 @@ type Opened = { title: string; custom: boolean; sub: string; queryType: string; 
 const btnName = (el: HTMLElement) =>
   (el.dataset.btn || el.textContent || "").replace(/\s+/g, " ").replace(/\s*[→›»>]+\s*$/, "").trim();
 
-export default function Rc6DPopup({ productId, productName }: { productId: number; productName: string }) {
+export default function Rc6DPopup({ productId, productName, secureNote, sendText }: { productId: number; productName: string; secureNote?: string; sendText?: string }) {
   const [opened, setOpened] = useState<Opened | null>(null);
   const close = useCallback(() => setOpened(null), []);
 
@@ -61,8 +61,9 @@ export default function Rc6DPopup({ productId, productName }: { productId: numbe
     const o = opened;
     // custom heading -> whole title, no suffix; default -> "<Product>" + "Price Trends"
     const base = downloadFreeSampleConfig(o?.title ?? productName, o?.custom ? "" : "Price Trends");
-    return { ...base, subtitle: o?.sub ?? base.subtitle, queryType: o?.queryType ?? base.queryType, formId: "rc6-price-trend-popup-form" };
-  }, [opened, productName]);
+    return { ...base, subtitle: o?.sub ?? base.subtitle, queryType: o?.queryType ?? base.queryType, formId: "rc6-price-trend-popup-form", ...(secureNote ? { secureNote } : {}), ...(sendText ? { submitText: sendText } : {}) };
+    // 2026-12-24: popup bottom trust line from static_words `your_data_is_secure_and_never_sold_or` (MCR/PCR key name; the RC API does not send it yet -> English fallback, set in Rc6DPage).
+  }, [opened, productName, secureNote, sendText]);
 
   return (
     <PopupModalV2

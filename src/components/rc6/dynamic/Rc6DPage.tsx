@@ -17,7 +17,7 @@ import { getRcDetail } from "@/lib/rc/detail";
 import { fetchPriceTrendProductAuthors, hasPublicProfile, type Author } from "@/lib/author/api";
 import { cleanCmsHtml } from "@/utils/cleanCmsHtml";
 import type { PriceTrendsLangCode } from "@/lib/price-trends/static-translations";
-import { toRcWords, localizeMonths } from "@/lib/rc/tr"; // 2026-12-01: v6 static words (API `static_words`), English fallback per string
+import { toRcWords, localizeMonths, tr } from "@/lib/rc/tr"; // 2026-12-01: v6 static words (API `static_words`), English fallback per string
 
 import Rc6DHero from "@/components/rc6/dynamic/Rc6DHero";
 import Rc6DToc from "@/components/rc6/dynamic/Rc6DToc";
@@ -226,7 +226,7 @@ export default async function Rc6DPage({ slug: SLUG, liveRoutes = false, langCod
         </div>
       </div>
       <Rc6DFinalCta productId={Number(data.ProductID ?? 0)} name={name} w={w} />
-      <Rc6DModals productId={Number(data.ProductID ?? 0)} name={name} />
+      <Rc6DModals productId={Number(data.ProductID ?? 0)} name={name} secureNote={tr(w, "your_data_is_secure_and_never_sold_or", "Your data is secure and never sold or shared.")} sendText={tr(w, "send_request", "Send Request")} />
     </>
   );
 }

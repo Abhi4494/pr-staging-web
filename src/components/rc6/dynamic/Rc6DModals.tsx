@@ -3,7 +3,7 @@
 /** Lead popup, "your requirement" follow-up popup, and the mobile sticky CTA. */
 import Rc6DPopup from "./Rc6DPopup";
 
-export default function Rc6DModals({ productId, name }: { productId: number; name: string }) {
+export default function Rc6DModals({ productId, name, secureNote, sendText }: { productId: number; name: string; secureNote?: string; sendText?: string }) {
   return (
     <>
       
@@ -53,7 +53,7 @@ export default function Rc6DModals({ productId, name }: { productId: number; nam
   </div>
 </div>
 */}
-<Rc6DPopup productId={productId} productName={name} />
+<Rc6DPopup productId={productId} productName={name} secureNote={secureNote} sendText={sendText} />
 
 
 <div className="modal" id="modal-req" role="dialog" aria-modal="true" aria-labelledby="mr-title">

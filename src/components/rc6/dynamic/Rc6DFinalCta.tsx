@@ -19,7 +19,7 @@ export default function Rc6DFinalCta({ productId, name, w }: { productId: number
           <div className="form-wrap">
             <p className="fh">{tr(w, "request_a_callback", "Request a Callback")}</p>
             <p className="fsub">{tr(w, "quick_form_reach_out", "Quick form. We will reach out shortly.")}</p>
-            <Rc6DFinalForm productId={productId} productName={name} consent={tr(w, "details_used_only_to_respond", "Your details are used only to respond to this request.")} />
+            <Rc6DFinalForm productId={productId} productName={name} sendText={tr(w, "request_callback", "Request Callback")} consent={tr(w, "details_used_only_to_respond", "Your details are used only to respond to this request.")} />
           </div>
         </div>
       </div>

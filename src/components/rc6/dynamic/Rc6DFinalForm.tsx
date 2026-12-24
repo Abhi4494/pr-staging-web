@@ -59,7 +59,7 @@ const FIELDS: Field[] = [
   { name: "captchaInput", label: "Captcha", apiField: "CaptchaInput", type: "captchaV2", placeholder: "Enter the code", captcha: "", value: "", required: true, customValidator: (v) => (v.trim() === "" ? "Captcha is required" : null), parentClass: "cap-v2", style: wide },
 ];
 
-export default function Rc6DFinalForm({ productId, productName, consent }: { productId: number; productName: string; consent?: string }) {
+export default function Rc6DFinalForm({ productId, productName, consent, sendText }: { productId: number; productName: string; consent?: string; sendText?: string }) {
   const [done, setDone] = useState<Done | null>(null); // set after a successful submit -> thank-you popup
   const [nonce, setNonce] = useState(0); // remount the form (fresh state + new captcha) after the popup closes
   const [stepOpen, setStepOpen] = useState(false);
@@ -124,7 +124,7 @@ export default function Rc6DFinalForm({ productId, productName, consent }: { pro
         key={nonce}
         fields={FIELDS}
         additionalData={{ formId: "rc6-price-trend-final-form", fw: true, queryType: RC6_FINAL_QUERY_TYPE, hiddenField: true, resourceName: productName, resourceCategory: "Price Trend Product" }}
-        buttonText="Request Callback →"
+        buttonText={`${sendText || "Request Callback"} →`}
         apiEndpoint="/api/submit"
         onSubmit={onSubmit}
         redirectTo={null /* thank-you popup instead of the /thank-you redirect. Old: default redirect */}

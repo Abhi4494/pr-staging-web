@@ -117,7 +117,7 @@ export default function Rc6DHero({ productId, name, modifiedDate, authors = [], 
     <div className="form-card" id="get-report">
       <div className="form-wrap">
         <div className="fc-head"><p className="fc-title">{trAround(w, "access_your_free", "price_sample", name, "Access Your Free", "Price Sample")}</p></div>
-        <Rc6DHeroForm productId={productId} productName={name} consent={tr(w, "secure_reply_within_a_few_minutes_no_spam_by_submitting_you_agree_to_be_contacted", "Secure · Reply within a few minutes · No spam. By submitting you agree to be contacted.")} />
+        <Rc6DHeroForm productId={productId} productName={name} sendText={tr(w, "send_request", "Send Request")} consent={tr(w, "secure_reply_within_a_few_minutes_no_spam_by_submitting_you_agree_to_be_contacted", "Secure · Reply within a few minutes · No spam. By submitting you agree to be contacted.")} />
       </div>
       <div className="success">
         <div className="tick">✓</div>

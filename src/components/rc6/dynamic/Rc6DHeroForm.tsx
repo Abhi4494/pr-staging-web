@@ -51,7 +51,7 @@ const FIELDS: Field[] = [
   { name: "captchaInput", label: "Captcha", apiField: "CaptchaInput", type: "captchaV2", placeholder: "Enter the code", captcha: "", value: "", required: true, customValidator: (v) => (v.trim() === "" ? "Captcha is required" : null), parentClass: "cap-v2", style: { ...wide, containerClass: "field cap-field col-span-full min-w-0" } },
 ];
 
-export default function Rc6DHeroForm({ productId, productName, consent }: { productId: number; productName: string; consent?: string }) {
+export default function Rc6DHeroForm({ productId, productName, consent, sendText }: { productId: number; productName: string; consent?: string; sendText?: string }) {
   const router = useRouter();
   // 2026-12-11: the /thank-you redirect is held back (redirectTo={null}); a post-submit popup (business email if personal + Any Additional
   // Requirements) runs first and then sends the user to /thank-you. See Rc6DPostSubmitPopup.
@@ -69,7 +69,7 @@ export default function Rc6DHeroForm({ productId, productName, consent }: { prod
       <FormProviderV2
         fields={FIELDS}
         additionalData={{ formId: "rc6-price-trend-hero-form", fw: true, queryType: RC6_HERO_QUERY_TYPE, hiddenField: true, resourceName: productName, resourceCategory: "Price Trend Product" }}
-        buttonText="Send Request →"
+        buttonText={`${sendText || "Send Request"} →`}
         apiEndpoint="/api/submit"
         onSubmit={onSubmit}
         redirectTo={null /* post-submit popup first, then goThankYou(). Old: default redirect */}
