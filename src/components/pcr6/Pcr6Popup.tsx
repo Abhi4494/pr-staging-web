@@ -43,15 +43,18 @@ export default function Pcr6Popup({ productId, productName, titleSuffix, w }: { 
 
   // 2026-12-22 (same approach as Rc6DPopup / Mcr6Popup): the preset's English subline is overridden with the API static word; blank/missing key -> the preset's English.
   const sampleSub = tr(w, "download_free_sample_2", "Download Free Sample");
-  const productConfig = useMemo(() => ({ ...requestSampleConfigV2(other?.name || productName, other ? undefined : titleSuffix, { formId: PCR6_HERO_FORM_ID, queryType: PCR6_HERO_QUERY_TYPE }), subtitle: sampleSub }), [productName, titleSuffix, other, sampleSub]);
-  const reportConfig = useMemo(() => ({ ...requestSampleConfigV2(report?.name || productName, undefined, { formId: REPORT_FORM_ID, queryType: REPORT_QUERY_TYPE }), subtitle: sampleSub }), [report, productName, sampleSub]);
+  // 2026-12-24: popup Send button + bottom trust line from static_words (presets are English).
+  const sendText = tr(w, "send_request", "Send Request");
+  const secureText = tr(w, "your_data_is_secure_and_never_sold_or", "Your data is secure and never sold or shared.");
+  const productConfig = useMemo(() => ({ ...requestSampleConfigV2(other?.name || productName, other ? undefined : titleSuffix, { formId: PCR6_HERO_FORM_ID, queryType: PCR6_HERO_QUERY_TYPE }), submitText: sendText, secureNote: secureText, subtitle: sampleSub }), [productName, titleSuffix, other, sampleSub, sendText, secureText]);
+  const reportConfig = useMemo(() => ({ ...requestSampleConfigV2(report?.name || productName, undefined, { formId: REPORT_FORM_ID, queryType: REPORT_QUERY_TYPE }), submitText: sendText, secureNote: secureText, subtitle: sampleSub }), [report, productName, sampleSub, sendText, secureText]);
   // The three legacy kinds, now one PopupModalV2 (was RenderPopUp). Presets keep their own formId/queryType -> Freshworks payload unchanged.
   const legacyConfig = useMemo(() => {
     const t = titleSuffix || "";
     switch (kind) {
-      case "request-customisation": { const c = requestCustomisationConfigV2(productName, t); return { ...c, subtitle: tr(w, "customization_request", c.subtitle) }; }
-      case "ask-an-analyst": { const c = askOurAnalystConfigV2(productName, t); return { ...c, subtitle: tr(w, "ask_an_analyst", c.subtitle) }; }
-      case "inquiry-before-buying": { const c = inquiryBeforeBuyingConfigV2(productName, t); return { ...c, subtitle: tr(w, "inquiry_before_buying_2", c.subtitle) }; }
+      case "request-customisation": { const c = requestCustomisationConfigV2(productName, t); return { ...c, submitText: tr(w, "send_request", c.submitText || "Send Request"), secureNote: tr(w, "your_data_is_secure_and_never_sold_or", c.secureNote || "Your data is secure and never sold or shared."), subtitle: tr(w, "customization_request", c.subtitle) }; }
+      case "ask-an-analyst": { const c = askOurAnalystConfigV2(productName, t); return { ...c, submitText: tr(w, "send_request", c.submitText || "Send Request"), secureNote: tr(w, "your_data_is_secure_and_never_sold_or", c.secureNote || "Your data is secure and never sold or shared."), subtitle: tr(w, "ask_an_analyst", c.subtitle) }; }
+      case "inquiry-before-buying": { const c = inquiryBeforeBuyingConfigV2(productName, t); return { ...c, submitText: tr(w, "send_request", c.submitText || "Send Request"), secureNote: tr(w, "your_data_is_secure_and_never_sold_or", c.secureNote || "Your data is secure and never sold or shared."), subtitle: tr(w, "inquiry_before_buying_2", c.subtitle) }; }
       default: return null;
     }
   }, [kind, productName, titleSuffix, w]);

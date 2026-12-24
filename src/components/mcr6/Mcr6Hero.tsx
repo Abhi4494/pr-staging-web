@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Mcr6HeroForm } from "@/components/mcr6/Mcr6Forms";
 import { lowestPlan, usd } from "@/components/mcr6/pricingUtil";
-import { tr } from "@/lib/mcr/tr";
+import { tr, localizeMonths } from "@/lib/mcr/tr";
 import type { Mcr6Data } from "@/components/mcr6/types";
 
 const Ic = ({ id, className = "ic" }: { id: string; className?: string }) => (
@@ -17,6 +17,14 @@ export default function Mcr6Hero({ d }: { d: Mcr6Data }) {
   const colon = d.h1.indexOf(":");
   const l1 = colon > 0 ? d.h1.slice(0, colon + 1) : d.h1;
   const l2 = colon > 0 ? d.h1.slice(colon + 1).trim() : "";
+  // 2026-12-24: "Access Your Free" + name + sample word. The API has the whole trailing phrase as `manufacturing_plant_project_report_sample`
+  // (English "Manufacturing Plant Project Report Sample"), so it is used when the short product name could be split off the title (EN). On
+  // translated pages the title is a full sentence-name, so: API `sample` if sent, else drop the English "Sample" word rather than show it.
+  const accessFree = tr(w, "access_your_free", "Access Your Free");
+  const stripped = d.productName && d.productName !== d.fullName;
+  const heroTitle = stripped
+    ? `${accessFree} ${d.productName} ${tr(w, "manufacturing_plant_project_report_sample", "Manufacturing Plant Project Report Sample")}`
+    : `${accessFree} ${d.fullName} ${tr(w, "sample", accessFree === "Access Your Free" ? "Sample" : "")}`.trim();
   return (
     <>
       <div className="crumb-bar">
@@ -42,7 +50,7 @@ export default function Mcr6Hero({ d }: { d: Mcr6Data }) {
             </h1>
             <div className="byline">
               {author ? <span className="by-author"><svg className="by-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg><span>{tr(w, "written_by", "Author")} <b>{author.author_name}</b></span></span> : null}
-              {d.lastUpdated ? <span className="upd"><span className="dot" aria-hidden="true"></span><span className="lbl">{tr(w, "last_updated", "Last updated")}</span><time>{d.lastUpdated}</time></span> : null}
+              {d.lastUpdated ? <span className="upd"><span className="dot" aria-hidden="true"></span><span className="lbl">{tr(w, "last_updated", "Last updated")}</span><time>{localizeMonths(w, d.lastUpdated)}</time></span> : null}
             </div>
             <ul className="qa" aria-label="Quick actions">
               <li><a href="#get-report" data-open-popup data-popup-kind="sample"><Ic id="i-download" />{tr(w, "download_free_sample", "Download free sample")}</a></li>
@@ -52,7 +60,7 @@ export default function Mcr6Hero({ d }: { d: Mcr6Data }) {
             <div className="hfacts" role="group" aria-label="Report facts">
               <span className="hf"><Ic id="i-check" />{tr(w, "trusted_by_clients", "Trusted by 200+ clients")}</span>
               <span className="hf"><Ic id="i-download" />{tr(w, "pdf_plus_excel", "PDF + Excel")}</span>
-              <span className="hf"><Ic id="i-users" />{tr(w, "analyst_support_weeks", "10–12 weeks of analyst support")}</span>
+              <span className="hf"><Ic id="i-users" />{tr(w, "analyst_support", "10–12 weeks of analyst support")}</span>
             </div>
             {low ? (
               <div className="hero-price">
@@ -68,7 +76,7 @@ export default function Mcr6Hero({ d }: { d: Mcr6Data }) {
 
           <div className="form-card" id="get-report">
             <div className="form-wrap">
-              <div className="fc-head"><p className="fc-title" id="hero-form-title">{tr(w, "access_your_free", "Access Your Free")} {d.fullName} {tr(w, "sample", "Sample")}</p></div>
+              <div className="fc-head"><p className="fc-title" id="hero-form-title">{heroTitle}</p></div>
               <Mcr6HeroForm reportId={d.id} reportName={d.reportName} w={w} />
             </div>
           </div>

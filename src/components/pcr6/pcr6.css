@@ -7314,3 +7314,73 @@ body.pcr6-modal-open {
     max-height: calc(100vh - 32px - var(--hdr));
   }
 }
+
+/* popup thank-you + business-email step (copied from rc6d.css 2026-12-24: the post-submit popup had no base styles here) */
+.pcr6 .pop-thanks {
+  text-align: center;
+  padding: 18px 4px 6px;
+}
+.pcr6 .pop-thanks .tick {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #d1fae5;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  margin: 0 auto 14px;
+}
+.pcr6 .pop-thanks h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+.pcr6 .pop-thanks p {
+  color: var(--slate);
+  font-size: 0.9rem;
+}
+.pcr6 .pop-thanks .cs-ok {
+  margin-bottom: 10px;
+}
+.pcr6 .pop-thanks .cs-ok b {
+  color: var(--green);
+}
+.pcr6 .pop-thanks .cs-form {
+  text-align: left;
+  margin-top: 8px;
+}
+.pcr6 .pop-thanks .cs-form label {
+  display: block;
+  font-size: 0.7rem;
+  margin-bottom: 4px;
+}
+.pcr6 .pop-thanks .cs-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.pcr6 .pop-thanks .cs-row input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.pcr6 .pop-thanks .cs-row .btn {
+  flex: none;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+}
+.pcr6 .pop-thanks .cs-alert {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 0.8rem;
+  text-align: left;
+}
+
+/* 2026-12-24: the post-submit popup lives INSIDE .hero-grid (z-index:1 => its own stacking context), so its z-index:100 was trapped at level 1 and the
+   sticky report tabs (.rtabs, z-index 50) / sticky CTA drew OVER it. While a modal is open lift the whole hero-grid above them. Old: no rule. */
+.pcr6 .hero:has(.modal.open) .hero-grid {
+  z-index: 200;
+}

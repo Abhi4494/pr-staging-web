@@ -37,10 +37,10 @@ export default function Mcr6Popup({ reportId, reportName, w }: { reportId: strin
   const config = useMemo(() => {
     const sample = requestSampleConfigV2(reportName, undefined, { formId: MCR6_HERO_FORM_ID, queryType: MCR6_HERO_QUERY_TYPE });
     switch (kind) {
-      case "request-customisation": { const c = requestCustomisationConfigV2(reportName); return { ...c, subtitle: tr(w, "customization_request", c.subtitle) }; }
-      case "ask-an-analyst": { const c = askOurAnalystConfigV2(reportName); return { ...c, subtitle: tr(w, "ask_an_analyst", c.subtitle) }; }
-      case "inquiry-before-buying": { const c = inquiryBeforeBuyingConfigV2(reportName); return { ...c, subtitle: tr(w, "inquiry_before_buying_2", c.subtitle) }; }
-      default: return { ...sample, subtitle: tr(w, "download_free_sample_2", sample.subtitle) };
+      case "request-customisation": { const c = requestCustomisationConfigV2(reportName); return { ...c, submitText: tr(w, "send_request", c.submitText || "Send Request"), secureNote: tr(w, "your_data_is_secure_and_never_sold_or", c.secureNote || "Your data is secure and never sold or shared."), subtitle: tr(w, "customization_request", c.subtitle) }; }
+      case "ask-an-analyst": { const c = askOurAnalystConfigV2(reportName); return { ...c, submitText: tr(w, "send_request", c.submitText || "Send Request"), secureNote: tr(w, "your_data_is_secure_and_never_sold_or", c.secureNote || "Your data is secure and never sold or shared."), subtitle: tr(w, "ask_an_analyst", c.subtitle) }; }
+      case "inquiry-before-buying": { const c = inquiryBeforeBuyingConfigV2(reportName); return { ...c, submitText: tr(w, "send_request", c.submitText || "Send Request"), secureNote: tr(w, "your_data_is_secure_and_never_sold_or", c.secureNote || "Your data is secure and never sold or shared."), subtitle: tr(w, "inquiry_before_buying_2", c.subtitle) }; }
+      default: return { ...sample, submitText: tr(w, "send_request", sample.submitText || "Send Request"), secureNote: tr(w, "your_data_is_secure_and_never_sold_or", sample.secureNote || "Your data is secure and never sold or shared."), subtitle: tr(w, "download_free_sample_2", sample.subtitle) };
     }
   }, [reportName, kind, w]);
 

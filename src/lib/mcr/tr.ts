@@ -25,3 +25,21 @@ export function toMcrWords(raw: unknown): McrWords {
 export function trName(words: Parameters<typeof tr>[0], key: string, fallback: string, name: string): string {
   return tr(words, key, fallback).replace(/\[\s*product\s*name\s*\]/gi, name);
 }
+
+/**
+ * Month names (2026-12-24): the API sends `january`..`december` in `static_words` (translated per language). The API pre-formats display dates in
+ * English even on translated pages (e.g. `ModifiedDate` = "December, 2026"), so `localizeMonths()` swaps any English month name in such a string for
+ * the translated one. English pages / missing keys -> unchanged. Display-only: never feed the result into JSON-LD or Date parsing. (Same as src/lib/rc/tr.ts.)
+ */
+const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] as const;
+const MONTH_KEYS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"] as const;
+
+export function localizeMonths<T extends string | null | undefined>(words: Parameters<typeof tr>[0], value: T): T {
+  if (typeof value !== "string" || !value) return value;
+  let out: string = value;
+  EN_MONTHS.forEach((en, i) => {
+    const t = tr(words, MONTH_KEYS[i], en);
+    if (t !== en) out = out.replace(new RegExp(`\\b${en}\\b`, "g"), t);
+  });
+  return out as T;
+}

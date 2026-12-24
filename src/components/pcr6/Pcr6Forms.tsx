@@ -29,7 +29,7 @@ import {
   sanitizeEmailCharacters,
 } from "@/utils/helpers";
 import type { OBJECT } from "@/types";
-import { type PcrWords } from "@/lib/pcr/tr";
+import { tr as trApi, type PcrWords } from "@/lib/pcr/tr";
 // User spec 2026-12-23: form fields / form copy stay ENGLISH on every language. Local stand-in for tr(): always the English text (see note at bottom).
 const tr = (_w: PcrWords, _key: string, fallback: string): string => fallback;
 
@@ -205,7 +205,7 @@ export function Pcr6HeroForm({
           resourceName: reportName,
           resourceCategory: RESOURCE_CATEGORY,
         }}
-        buttonText={tr(w, "send_request", "Send Request") + " →"}
+        buttonText={trApi(w, "send_request", "Send Request") + " →"}
         apiEndpoint="/api/submit"
         onSubmit={onSubmit}
         redirectTo={null}
@@ -220,7 +220,7 @@ export function Pcr6HeroForm({
           <svg className="ic" aria-hidden="true">
             <use href="#i-lock" />
           </svg>
-          {tr(
+          {trApi(
             w,
             "secure_reply_within_a_few_minutes_no_spam",
             "Secure · Reply within a few minutes · No spam. By submitting you agree to be contacted.",
@@ -352,7 +352,7 @@ export function Pcr6FinalForm({
           resourceName: reportName,
           resourceCategory: RESOURCE_CATEGORY,
         }}
-        buttonText={tr(w, "request_callback", "Request Callback") + " →"}
+        buttonText={trApi(w, "request_callback", "Request Callback") + " →"}
         apiEndpoint="/api/submit"
         onSubmit={onSubmit}
         redirectTo={null}
@@ -364,7 +364,7 @@ export function Pcr6FinalForm({
       >
         <FormV2 />
         <p className="consent">
-          {tr(
+          {trApi(
             w,
             "your_details_are_used_only_to_respond_to",
             "Your details are used only to respond to this request.",
@@ -503,3 +503,5 @@ export function Pcr6FinalForm({
 /* NOTE (2026-12-23): key remaps to real API keys: secure_reply_no_spam -> secure_reply_within_a_few_minutes_no_spam; details_used_only -> your_details_are_used_only_to_respond_to */
 
 /* NOTE (2026-12-23): forms stay English by user spec. Old code: import { tr, type PcrWords } from "@/lib/pcr/tr"; — i.e. labels/placeholders/buttons/messages read API static_words. To translate again, restore that import and delete the local tr(). */
+
+/* NOTE (2026-12-24): user asked to translate ONLY the bottom consent line + the Send Request / Request Callback buttons (trApi = real static_words lookup). Labels, placeholders and messages stay English via the local tr() above. */

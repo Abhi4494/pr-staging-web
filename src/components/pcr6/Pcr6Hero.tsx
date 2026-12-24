@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Pcr6HeroForm } from "@/components/pcr6/Pcr6Forms";
 import { lowestPlan, usd } from "@/components/pcr6/pricingUtil";
-import { tr } from "@/lib/pcr/tr";
+import { tr, localizeMonths } from "@/lib/pcr/tr";
 import type { Pcr6Data } from "@/components/pcr6/types";
 
 const Ic = ({ id, className = "ic" }: { id: string; className?: string }) => (
@@ -17,6 +17,8 @@ export default function Pcr6Hero({ d }: { d: Pcr6Data }) {
   const colon = d.h1.indexOf(":");
   const l1 = colon > 0 ? d.h1.slice(0, colon + 1) : d.h1;
   const l2 = colon > 0 ? d.h1.slice(colon + 1).trim() : "";
+  // 2026-12-24: "Access Your Free" + product name + `production_cost_report_sample` (API: "Production Cost Report Sample" / translated). Old: fullName + tr("sample").
+  const heroTitle = `${tr(w, "access_your_free", "Access Your Free")} ${d.productName} ${tr(w, "production_cost_report_sample", "Production Cost Report Sample")}`;
   return (
     <>
       <div className="crumb-bar">
@@ -42,7 +44,7 @@ export default function Pcr6Hero({ d }: { d: Pcr6Data }) {
             </h1>
             <div className="byline">
               {author ? <span className="by-author"><svg className="by-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg><span>{tr(w, "written_by", "Author")} <b>{author.author_name}</b></span></span> : null}
-              {d.lastUpdated ? <span className="upd"><span className="dot" aria-hidden="true"></span><span className="lbl">{tr(w, "last_updated", "Last updated")}</span><time>{d.lastUpdated}</time></span> : null}
+              {d.lastUpdated ? <span className="upd"><span className="dot" aria-hidden="true"></span><span className="lbl">{tr(w, "last_updated", "Last updated")}</span><time>{localizeMonths(w, d.lastUpdated)}</time></span> : null}
             </div>
             <ul className="qa" aria-label="Quick actions">
               <li><a href="#get-report" data-open-popup data-popup-kind="sample"><Ic id="i-download" />{tr(w, "download_free_sample", "Download free sample")}</a></li>
@@ -52,7 +54,7 @@ export default function Pcr6Hero({ d }: { d: Pcr6Data }) {
             <div className="hfacts" role="group" aria-label="Report facts">
               <span className="hf"><Ic id="i-check" />{tr(w, "trusted_by_clients", "Trusted by 200+ clients")}</span>
               <span className="hf"><Ic id="i-download" />{tr(w, "pdf_plus_excel", "PDF + Excel")}</span>
-              <span className="hf"><Ic id="i-users" />{tr(w, "analyst_support_weeks", "10–12 weeks of analyst support")}</span>
+              <span className="hf"><Ic id="i-users" />{tr(w, "analyst_support", "10–12 weeks of analyst support")}</span>
             </div>
             {low ? (
               <div className="hero-price">
@@ -68,7 +70,7 @@ export default function Pcr6Hero({ d }: { d: Pcr6Data }) {
 
           <div className="form-card" id="get-report">
             <div className="form-wrap">
-              <div className="fc-head"><p className="fc-title" id="hero-form-title">{tr(w, "access_your_free", "Access Your Free")} {d.fullName} {tr(w, "sample", "Sample")}</p></div>
+              <div className="fc-head"><p className="fc-title" id="hero-form-title">{heroTitle}</p></div>
               <Pcr6HeroForm reportId={d.id} reportName={d.productName} w={w} />
             </div>
           </div>
