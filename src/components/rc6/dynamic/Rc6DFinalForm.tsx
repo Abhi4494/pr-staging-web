@@ -123,7 +123,7 @@ export default function Rc6DFinalForm({ productId, productName, consent, sendTex
       <FormProviderV2
         key={nonce}
         fields={FIELDS}
-        additionalData={{ formId: "rc6-price-trend-final-form", fw: true, queryType: RC6_FINAL_QUERY_TYPE, hiddenField: true, resourceName: productName, resourceCategory: "Price Trend Product" }}
+        additionalData={{ formId: "rc6-price-trend-final-form", idPrefix: "final-", fw: true, queryType: RC6_FINAL_QUERY_TYPE, hiddenField: true, resourceName: productName, resourceCategory: "Price Trend Product" }}
         buttonText={`${sendText || "Request Callback"} →`}
         apiEndpoint="/api/submit"
         onSubmit={onSubmit}

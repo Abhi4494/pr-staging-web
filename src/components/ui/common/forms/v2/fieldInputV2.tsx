@@ -262,7 +262,7 @@ const FieldInputV2: React.FC<FieldInputProps> = (props) => {
     const htmlType = type === "name" ? "text" : type;
     return (
       <input
-        id={name}
+        id={id ?? name}
         name={name}
         // `showField: false` → swap inner type to "hidden" so the browser
         // skips autofill against it and it stays out of the tab order, even

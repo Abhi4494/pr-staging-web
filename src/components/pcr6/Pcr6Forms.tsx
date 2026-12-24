@@ -345,7 +345,7 @@ export function Pcr6FinalForm({
         key={nonce}
         fields={fields}
         additionalData={{
-          formId: "pcr6-callback-form",
+          formId: "pcr6-callback-form", idPrefix: "final-",
           fw: true,
           queryType: PCR6_FINAL_QUERY_TYPE,
           hiddenField: true,
