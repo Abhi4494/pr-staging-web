@@ -22,6 +22,8 @@ export type Mcr6Data = {
   pricing: CommonPricingPlan[];
   faqs: API_ProductFaqs[];
   w?: McrWords;
+  /** "Why Procurement Resource" counters from the API (fallback = static design values) */
+  whyStats?: { priceTrends: string; costReports: string; plantReports: string };
 };
 
 export type Mcr6Tab = { label: string; href: string; tab: string };

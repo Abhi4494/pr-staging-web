@@ -42,6 +42,7 @@ type Props = {
   faqs?: API_ProductFaqs[] | null;
   lastUpdated?: string | null;
   staticWords?: PCRStaticWords;
+  whyStats?: { priceTrends: string; costReports: string; plantReports: string };
   related?: RelatedItem[] | null;
   children?: Children;
 };
@@ -49,7 +50,7 @@ type Props = {
 const str = (v: unknown) => (typeof v === "string" ? v : v == null ? "" : String(v));
 const num = (v: unknown) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
 
-export default function Pcr6Container({ id, slug, productName, titleSuffix, breadcrumb, overviewHtml, tableHtml, keyQuestionHtml, reportList, pricingData, authors, faqs, lastUpdated, staticWords, related, children }: Props) {
+export default function Pcr6Container({ id, slug, productName, titleSuffix, breadcrumb, overviewHtml, tableHtml, keyQuestionHtml, reportList, pricingData, authors, faqs, lastUpdated, staticWords, whyStats, related, children }: Props) {
   const pathName = usePathname() || "";
   const isRequestSample = pathName.split("/").filter(Boolean).slice(-1)[0] === "request-sample";
 
@@ -86,8 +87,9 @@ export default function Pcr6Container({ id, slug, productName, titleSuffix, brea
       reports,
       related: Array.isArray(related) ? related : [],
       w,
+      whyStats,
     };
-  }, [id, slug, productName, titleSuffix, breadcrumb, lastUpdated, authors, pricing, faqs, reports, related, w]);
+  }, [id, slug, productName, titleSuffix, breadcrumb, lastUpdated, authors, pricing, faqs, reports, related, w, whyStats]);
 
   const items: TocItem[] = [
     ...(!isRequestSample

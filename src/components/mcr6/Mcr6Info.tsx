@@ -113,9 +113,9 @@ export function Mcr6Why({ d }: { d: Mcr6Data }) {
     <section id="why">
       <Head eyebrow={tr(w, "why_us", "Why Us")} title={tr(w, "why_procurement_resource", "Why Procurement Resource?")} lead={trName(w, "beyond_the_plant_cost_of_product_name_you", `Beyond the plant cost of ${d.productName}, you get detailed intelligence on every stage of setting up and running the plant.`, d.productName)} />
       <div className="stats">
-        <div className="stat"><b>1000+</b><small>{tr(w, "price_trends_tracked", "Price trends tracked")}</small></div>
-        <div className="stat"><b>2000+</b><small>{tr(w, "production_cost_reports_2", "Production cost reports")}</small></div>
-        <div className="stat"><b>3000+</b><small>{tr(w, "plant_project_reports", "Plant project reports")}</small></div>
+        <div className="stat"><b>{d.whyStats?.priceTrends ?? "1000+"}</b><small>{tr(w, "price_trends_tracked", "Price trends tracked")}</small></div>
+        <div className="stat"><b>{d.whyStats?.costReports ?? "2000+"}</b><small>{tr(w, "production_cost_reports_2", "Production cost reports")}</small></div>
+        <div className="stat"><b>{d.whyStats?.plantReports ?? "3000+"}</b><small>{tr(w, "plant_project_reports", "Plant project reports")}</small></div>
       </div>
       <div className="cards">
         {cards.map(([ic, t, p], i) => <div className="card" key={i}><div className="ico"><Ic id={ic} /></div><h3 className="font-bold font-body">{t}</h3><p>{p}</p></div>)}
