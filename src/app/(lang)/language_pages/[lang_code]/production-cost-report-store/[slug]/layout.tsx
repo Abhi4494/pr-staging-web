@@ -27,6 +27,7 @@ import PCRPageContainer from "@/components/ui/sections/preseability-report/PCRPa
 import Pcr6Container from "@/components/pcr6/Pcr6Container";
 import Pcr6Shell from "@/components/pcr6/Pcr6Shell";
 import { resolvePcrDesign } from "@/lib/pcr/resolveDesign";
+import { fetchWhyStats } from "@/lib/common/whyStats";
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
 import {
   normalizeLangCode,
@@ -231,6 +232,7 @@ export default async function Layout({
   // Localized UI strings (API `static_words`). null on untranslated products →
   // asStaticWords returns undefined → the shared tree falls back to English.
   const staticWords = asStaticWords(typedResp.staticWords);
+  const whyStats = resolvePcrDesign(resp, slug) === "new" ? await fetchWhyStats() : undefined; // "Why Procurement Resource" counters (v6 only)
 
   // Lang-prefixed request-sample deep-link, threaded to the shared tree so the
   // banner CTA + ExtLinks point at /{lang}/production-cost-report-store/{slug}
@@ -359,6 +361,7 @@ export default async function Layout({
               faqs={typedResp.productFaqs as API_ProductFaqs[] | undefined}
               lastUpdated={(typedResp.lastUpdated as string) || null}
               staticWords={staticWords}
+              whyStats={whyStats}
             >
               {children}
             </Pcr6Container>

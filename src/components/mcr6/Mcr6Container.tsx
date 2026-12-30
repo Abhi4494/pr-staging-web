@@ -47,6 +47,7 @@ type Props = {
   reportFaqs?: API_ProductFaqs[] | null;
   lastUpdated?: string | null;
   staticWords?: StaticWords;
+  whyStats?: { priceTrends: string; costReports: string; plantReports: string };
   /** layout also passes these; the v6 design does not use them */
   latestNews?: unknown;
   requestSampleHref?: string;
@@ -55,7 +56,7 @@ type Props = {
   langCode?: MCRLangCode;
 };
 
-export default function Mcr6Container({ id, reportName, bannerData, tabsData, children, pricingData, slug, authors, reportFaqs, lastUpdated, staticWords, requestSampleHref, isEN = true, langCode }: Props) {
+export default function Mcr6Container({ id, reportName, bannerData, tabsData, children, pricingData, slug, authors, reportFaqs, lastUpdated, staticWords, whyStats, requestSampleHref, isEN = true, langCode }: Props) {
   const pathName = usePathname().replace(/^\/language_pages(?=\/)/, ""); // see note 1 at bottom of file
   const activeTabPath = pathName.split("/").splice(-1)[0];
   const isSummary = activeTabPath === slug;
@@ -127,8 +128,9 @@ export default function Mcr6Container({ id, reportName, bannerData, tabsData, ch
       pricing,
       faqs: Array.isArray(reportFaqs) ? reportFaqs : [],
       w,
+      whyStats,
     };
-  }, [bannerData, id, slug, reportName, lastUpdated, authors, pricing, reportFaqs, w]);
+  }, [bannerData, id, slug, reportName, lastUpdated, authors, pricing, reportFaqs, w, whyStats]);
 
   const ctx: MCRReportContext = {
     id, reportName, reportSummary, setReportSummary, similarReportsloading: false, similarReports, setSimilarReports,

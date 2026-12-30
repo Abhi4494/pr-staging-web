@@ -32,6 +32,8 @@ export type Pcr6Data = {
   reports: Pcr6ProcessReport[];
   related: Pcr6Related[];
   w?: PcrWords;
+  /** "Why Procurement Resource" counters from the API (fallback = static design values) */
+  whyStats?: { priceTrends: string; costReports: string; plantReports: string };
 };
 
 /*
