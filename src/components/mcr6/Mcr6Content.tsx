@@ -1,6 +1,6 @@
 "use client";
 import React, { useMemo } from "react";
-import { ctaSlots, groupToc, keyRowIcon, parseKeyInsights, parseOverview, parseToc } from "@/components/mcr6/cmsParse";
+import { ctaSlots, groupToc, parseKeyInsights, parseOverview, parseToc } from "@/components/mcr6/cmsParse";
 import { tr } from "@/lib/mcr/tr";
 import type { McrWords } from "@/lib/mcr/tr";
 
@@ -77,7 +77,8 @@ export function Mcr6KeyInsights({ tableHtml, reportName, w }: { tableHtml: strin
           <tbody>
             {all.map((r, i) => (
               <tr key={i}>
-                <th scope="row"><span className="pd-ic"><svg className="ic" aria-hidden="true"><use href={`#${keyRowIcon(r.label)}`} /></svg></span><span className="pd-lb">{r.label}</span></th>
+                {/* see note 1 at bottom of file: row icons removed */}
+                <th scope="row"><span className="pd-lb">{r.label}</span></th>
                 <td>
                   {/title/i.test(r.label) ? <span className="pd-name" dangerouslySetInnerHTML={{ __html: r.html }} /> : <span dangerouslySetInnerHTML={{ __html: notes(r.html) }} />}
                   {/custom/i.test(r.label) ? <a className="pd-link" href="#get-report" data-open-popup data-popup-kind="request-customisation">{tr(w, "request_customization", "Request customization")} →</a> : null}
@@ -150,4 +151,10 @@ export function Mcr6Contents({ html, loading, reportName, w }: { html: string | 
  * - NOTE C (2026-12-21): the Overview <h2> is `${reportName} Report Overview`, but reportName (API BreadCrumb) already ends in "Report" for MCR
  *   ("...Manufacturing Plant Project Report"), so it printed "Report Report Overview". When reportName ends in "Report", a leading "Report " is
  *   dropped from the translated "Report Overview" label -> "...Project Report Overview" (the design sample). Other names / languages are unchanged.
+ */
+
+/*
+ * NOTE 1 (2026-12-30): Key Insights table left-column icons removed (user request). Old markup, to restore
+ * (also re-add `keyRowIcon` to the cmsParse import at the top):
+ * <th scope="row"><span className="pd-ic"><svg className="ic" aria-hidden="true"><use href={`#${keyRowIcon(r.label)}`} /></svg></span><span className="pd-lb">{r.label}</span></th>
  */
