@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ctaSlots, detailIcon, emphasise, parseOverview, parseProductScope } from "@/components/pcr6/cmsParse";
+import { ctaSlots, emphasise, parseOverview, parseProductScope } from "@/components/pcr6/cmsParse";
 import { usd } from "@/components/pcr6/pricingUtil";
 import { tr } from "@/lib/pcr/tr";
 import type { PcrWords } from "@/lib/pcr/tr";
@@ -77,7 +77,8 @@ export function Pcr6Details({ tableHtml, d }: { tableHtml: string | null; d: Pcr
           <tbody>
             {all.map((r, i) => (
               <tr key={i} className={r.groups ? "pd-scope" : undefined}>
-                <th scope="row"><span className="pd-ic"><Ic id={detailIcon(r.label)} /></span><span className="pd-lb">{r.label}</span></th>
+                {/* see note at bottom of file: row icons removed */}
+                <th scope="row"><span className="pd-lb">{r.label}</span></th>
                 <td>
                   {r.groups ? (
                     <ol className="st-list">
@@ -202,4 +203,9 @@ export function Pcr6Related({ d }: { d: Pcr6Data }) {
  *   process_lead -> pick_the_manufacturing_route_that_matches_your_plant
  *   download_free_sample_cap -> download_free_sample_2
  *   explore_other_pcr -> explore_other_production_cost_reports
+ */
+/*
+ * NOTE (2026-12-30): Particulars table left-column icons removed (user request). Old markup, to restore
+ * (also re-add `detailIcon` to the cmsParse import at the top):
+ * <th scope="row"><span className="pd-ic"><Ic id={detailIcon(r.label)} /></span><span className="pd-lb">{r.label}</span></th>
  */
