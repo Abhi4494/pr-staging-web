@@ -31,6 +31,7 @@ import MCRReportsContainer from "@/components/ui/sections/mcr-reports-detail/MCR
 import Mcr6Container from "@/components/mcr6/Mcr6Container";
 import Mcr6Shell from "@/components/mcr6/Mcr6Shell";
 import { resolveMcrDesign } from "@/lib/mcr/resolveDesign";
+import { fetchWhyStats } from "@/lib/common/whyStats";
 import { fetchPostPricingDetails } from "@/lib/common/api";
 // "Latest Developments" card is EN-ONLY (2026-07-24) — removed from every
 // localized RD page so the news endpoint is never called on /{lang}/ routes.
@@ -321,6 +322,7 @@ export default async function LocalizedMCRReportDetailLayout({
   // intentionally avoided to keep the heavy static-translations.ts module
   // unloaded (~200 KB saved per server cold-start).
   const staticWords = asStaticWords(data.static_words);
+  const whyStats = resolveMcrDesign(data, slug) === "new" ? await fetchWhyStats() : undefined; // "Why Procurement Resource" counters (v6 only)
 
   const pageData = {
     id,
@@ -562,7 +564,7 @@ export default async function LocalizedMCRReportDetailLayout({
       <ScrollToTop slug={slug} />
       {resolveMcrDesign(data, slug) === "new" ? (
         <Mcr6Shell>
-          <Mcr6Container {...pageData} slug={slug} langCode={langCode ?? undefined}>
+          <Mcr6Container {...pageData} slug={slug} whyStats={whyStats} langCode={langCode ?? undefined}>
             {children}
           </Mcr6Container>
         </Mcr6Shell>

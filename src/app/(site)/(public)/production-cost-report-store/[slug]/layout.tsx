@@ -4,6 +4,7 @@ import PCRPageContainer from "@/components/ui/sections/preseability-report/PCRPa
 import Pcr6Container from "@/components/pcr6/Pcr6Container";
 import Pcr6Shell from "@/components/pcr6/Pcr6Shell";
 import { resolvePcrDesign } from "@/lib/pcr/resolveDesign";
+import { fetchWhyStats } from "@/lib/common/whyStats";
 import { fetchPcrRelated } from "@/lib/pcr/related";
 import { asStaticWords } from "@/lib/pcr/lang";
 import { fetchPostProductsDetail } from "@/lib/pcr/api";
@@ -268,6 +269,7 @@ export default async function Layout({
   // into LayoutPropsProvider below so the client page can hand it to the card.
   // 2026-12-22: which design renders (see resolvePcrDesign). The v6 design has no Latest Developments card -> skip that fetch for it.
   const design = resolvePcrDesign(resp, slug);
+  const whyStats = design === "new" ? await fetchWhyStats() : undefined; // "Why Procurement Resource" counters (v6 only)
   // OLD (preserved per repo rule "never delete old code"):
   //   const latestNews = await fetchServerLatestNewsFirstPage("pcr-product", typedResp.id as string, 4);
   const latestNews =
@@ -400,6 +402,7 @@ export default async function Layout({
               faqs={typedResp.productFaqs as API_ProductFaqs[] | undefined}
               lastUpdated={(typedResp.lastUpdated as string) || null}
               staticWords={asStaticWords(typedResp.staticWords)}
+              whyStats={whyStats}
               related={related.length ? related : relatedFrom(typedResp.relatedProducts)}
             >
               {children}

@@ -4,6 +4,7 @@ import MCRReportsContainer from "@/components/ui/sections/mcr-reports-detail/MCR
 import Mcr6Container from "@/components/mcr6/Mcr6Container";
 import Mcr6Shell from "@/components/mcr6/Mcr6Shell";
 import { resolveMcrDesign } from "@/lib/mcr/resolveDesign";
+import { fetchWhyStats } from "@/lib/common/whyStats";
 import { fetchPostPricingDetails } from "@/lib/common/api";
 // "Latest Developments" card (2026-06-01): SSR first-page (limit 4) fetch for
 // the right-column news card on this MCR report page. owner_type="mrr-report",
@@ -325,6 +326,7 @@ export default async function MCRReportDetailLayout({
   // news fetch is fully fail-soft (resolves to [] on any error/non-200), so it
   // can never reject this Promise.all or break the page.
   const design = resolveMcrDesign(data, slug);
+  const whyStats = design === "new" ? await fetchWhyStats() : undefined; // "Why Procurement Resource" counters (v6 only)
   const [pricingResponse, latestNews] = await Promise.all([
     fetchPostPricingDetails({
       price_type: "MRR",
@@ -570,7 +572,7 @@ export default async function MCRReportDetailLayout({
       <ScrollToTop slug={slug} />
       {design === "new" ? (
         <Mcr6Shell>
-          <Mcr6Container {...pageData} slug={slug} staticWords={asStaticWords((data as Record<string, unknown>).static_words)}>
+          <Mcr6Container {...pageData} slug={slug} whyStats={whyStats} staticWords={asStaticWords((data as Record<string, unknown>).static_words)}>
             {children}
           </Mcr6Container>
         </Mcr6Shell>
