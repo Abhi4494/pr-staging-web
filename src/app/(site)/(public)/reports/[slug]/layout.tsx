@@ -1,4 +1,10 @@
 import MCRReportsContainer from "@/components/ui/sections/mcr-reports-detail/MCRReportsContainerPage";
+// New (v6) report-detail design, switched per report by resolveMcrDesign() (API `is_ui_b`, env fallback MCR_NEW_DESIGN_SLUGS, kill switch
+// MCR_FORCE_LEGACY_DESIGN=1). Both designs share this layout's ISR, metadata and JSON-LD; the old container stays the default. 2026-12-17.
+import Mcr6Container from "@/components/mcr6/Mcr6Container";
+import Mcr6Shell from "@/components/mcr6/Mcr6Shell";
+import { resolveMcrDesign } from "@/lib/mcr/resolveDesign";
+import { fetchWhyStats } from "@/lib/common/whyStats";
 import { fetchPostPricingDetails } from "@/lib/common/api";
 // "Latest Developments" card (2026-06-01): SSR first-page (limit 4) fetch for
 // the right-column news card on this MCR report page. owner_type="mrr-report",
@@ -89,6 +95,7 @@ import { Factory } from "lucide-react";
 // EN page advertises reciprocal hreflang links to its translations.
 // Canonical for EN is left as-is (API returns the correct URL for EN).
 import {
+  asStaticWords,
   buildHreflangAlternates,
   type LanguageVersion,
 } from "@/lib/mcr/lang";
@@ -318,12 +325,15 @@ export default async function MCRReportDetailLayout({
   // on post-summary data (cId / ReportId) and neither blocks the other. The
   // news fetch is fully fail-soft (resolves to [] on any error/non-200), so it
   // can never reject this Promise.all or break the page.
+  const design = resolveMcrDesign(data, slug);
+  const whyStats = design === "new" ? await fetchWhyStats() : undefined; // "Why Procurement Resource" counters (v6 only)
   const [pricingResponse, latestNews] = await Promise.all([
     fetchPostPricingDetails({
       price_type: "MRR",
       ClusterId: cId || "",
     }),
-    fetchServerLatestNewsFirstPage("mrr-report", id, 4),
+    // v6 design has no Latest Developments card -> skip the fetch for it (old design unchanged). OLD: fetchServerLatestNewsFirstPage("mrr-report", id, 4),
+    design === "new" ? Promise.resolve([] as Awaited<ReturnType<typeof fetchServerLatestNewsFirstPage>>) : fetchServerLatestNewsFirstPage("mrr-report", id, 4),
   ]);
   const pricingData = Array.isArray(pricingResponse) ? pricingResponse : [];
 
@@ -560,9 +570,17 @@ export default async function MCRReportDetailLayout({
         }}
       />
       <ScrollToTop slug={slug} />
-      <MCRReportsContainer {...pageData} slug={slug}>
-        {children}
-      </MCRReportsContainer>
+      {design === "new" ? (
+        <Mcr6Shell>
+          <Mcr6Container {...pageData} slug={slug} whyStats={whyStats} staticWords={asStaticWords((data as Record<string, unknown>).static_words)}>
+            {children}
+          </Mcr6Container>
+        </Mcr6Shell>
+      ) : (
+        <MCRReportsContainer {...pageData} slug={slug}>
+          {children}
+        </MCRReportsContainer>
+      )}
     </>
   );
 }

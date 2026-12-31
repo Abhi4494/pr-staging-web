@@ -1,4 +1,5 @@
 import { TestimonialApiData } from "@/components/ui/sections/homepage/TestimonialCarousel";
+import { localizeMonths } from "@/lib/rc/tr";
 import { ClientLogos } from "@/components/ui/sections/pcr/OurClientsPcr";
 import PriceTrendDetailContainer from "@/components/ui/sections/price-trend-products/PriceTrendDetailPageContainer";
 // LCP fix (2026-06-26 — Lever B): the banner heading (H1 = LCP element) is now
@@ -13,7 +14,7 @@ import {
   fetchTestimonials,
 } from "@/lib/common/api";
 import {
-  fetchPostServerPriceTrendsProductDetail,
+  // 2026-11-27: fetchPostServerPriceTrendsProductDetail is now called inside the shared getRcDetail (src/lib/rc/detail.ts).
   // "Latest Developments" card (2026-05-28; repointed to the unified
   // owner-typed endpoint 2026-06-01): server-side first-page fetch for the
   // right-column news list. Lives in the same server-API module as the detail
@@ -59,6 +60,12 @@ import {
 } from "@/lib/price-trends/lang";
 import type { LanguageVersion } from "@/lib/localization/types";
 import { asStaticWords } from "@/lib/mcr/lang";
+// Old/new design switch (2026-11-27) — see dummy/docs/RC_DESIGN_SWITCH.md.
+import { getRcDetail } from "@/lib/rc/detail";
+import { resolveDesign } from "@/lib/rc/resolveDesign";
+import Rc6DPage from "@/components/rc6/dynamic/Rc6DPage";
+// CSS: Rc6DShell imports rc6d.css normally (variant B) -> old pages also download it (small, measured). Fallback = commit 70a219fb (<link> variant).
+import Rc6DShell from "@/components/rc6/dynamic/Rc6DShell";
 
 // export const dynamic = "force-dynamic";
 // export const revalidate = 0;
@@ -115,7 +122,7 @@ export async function generateStaticParams() {
 
 const getPriceTrendDetail = cache(async (slug: string) => {
   const apiBody = { url: slug };
-  const response = await fetchPostServerPriceTrendsProductDetail(apiBody);
+  const response = await getRcDetail(apiBody.url); // Old: fetchPostServerPriceTrendsProductDetail(apiBody) — same call, now shared with the v6 design
   if (typeof response !== "object" || response?.statusCode !== 200) {
     return null;
   }
@@ -367,7 +374,7 @@ const PriceTrendProducts = async ({
     // Threaded into PriceTrendDetailContainer for the "Last Updated" badge
     // (see destructure comment above). Falsy values short-circuit rendering
     // in PriceCarousel — no placeholder, no fallback text.
-    modifiedDate,
+    modifiedDate: localizeMonths(staticWords, modifiedDate), // 2026-12-03: translated month (display only); Old: modifiedDate,
   };
 
   // Crash-hardening (2026-07-29): assert `Array.isArray(data)` before handing
@@ -512,8 +519,7 @@ const PriceTrendProducts = async ({
     productFaqs as API_ProductFaqs[] | null | undefined,
   );
 
-  return (
-    <>
+  const jsonLdNode = (
       <JsonLdHead
         data={{
           "@context": "https://schema.org",
@@ -531,6 +537,24 @@ const PriceTrendProducts = async ({
           ],
         }}
       />
+  );
+
+  // Design switch (2026-11-27; rule changed to the API flag is_ui_b === 1 on 2026-11-27 later): v6 design; else the old layout below,
+  // untouched. Same JSON-LD + metadata for both. Rc6DPage re-uses the cached detail fetch above (no second API call).
+  if (resolveDesign(data) === "new") {
+    return (
+      <>
+        {jsonLdNode}
+        <Rc6DShell>
+          <Rc6DPage slug={slug} liveRoutes />
+        </Rc6DShell>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {jsonLdNode}
       <div>
         <PriceTrendDetailContainer
           {...pageData}

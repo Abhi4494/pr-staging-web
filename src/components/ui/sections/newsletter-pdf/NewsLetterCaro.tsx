@@ -19,8 +19,6 @@ function NewsLetterCaro({ altText, imageUrls }: Props) {
 
   if (!shouldShowCarousel) return null;
 
-  console.log("Rendering Carousel with images:", imageUrls);        
-
   return (
     <div className="lg:sticky top-0 ">
       <Swiper

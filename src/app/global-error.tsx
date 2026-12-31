@@ -36,7 +36,11 @@ export default function GlobalError({
       error.message?.includes("ChunkLoadError") ||
       error.message?.includes("Loading CSS chunk");
 
-    if (isChunkError) {
+    // AUTO-RELOAD DISABLED (2026-12-22): user spec — show the error once, let the
+    // user press Try Again / Go Home; no automatic refresh. Set true to restore.
+    const AUTO_RELOAD_ENABLED = false;
+
+    if (AUTO_RELOAD_ENABLED && isChunkError) {
       // ONE-SHOT RELOAD GUARD (added 2026-07-01).
       //
       // Original behaviour (kept below for reference) reloaded UNCONDITIONALLY:

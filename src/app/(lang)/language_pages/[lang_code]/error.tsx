@@ -33,6 +33,12 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
+    // AUTO-RELOAD DISABLED (2026-12-22): this used to reload the page by itself on
+    // any "Failed to fetch"/chunk error with NO guard, so a flaky network or a
+    // backend blip made the page refresh in a loop ("jerky"). Now the error is
+    // shown once and the user chooses Refresh / Go Home. Set to true to restore.
+    const AUTO_RELOAD_ENABLED = false;
+    
     // If the error is a chunk load failure, a full reload fetches fresh HTML with correct chunk hashes
     const isChunkError =
       error.message?.includes("Loading chunk") ||
@@ -40,7 +46,7 @@ export default function GlobalError({
       error.message?.includes("ChunkLoadError") ||
       error.message?.includes("Loading CSS chunk");
 
-    if (isChunkError) {
+    if (AUTO_RELOAD_ENABLED && isChunkError) {
       window.location.reload();
     }
   }, [error]);

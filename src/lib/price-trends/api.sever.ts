@@ -22,7 +22,18 @@ export const fetchPostServerPriceTrendsProductDetail = cache(
       );
       return response.data;
     } catch (err) {
-      console.error("fetchPostServerPriceTrendsProductDetail failed:", err);
+      // 2026-12-04: a plain backend 404 (slug/translation missing) is an expected
+      // "not found" that the page turns into notFound() — log as a warning, not an error.
+      // Old: console.error("fetchPostServerPriceTrendsProductDetail failed:", err);
+      if ((err as { response?: { status?: number } })?.response?.status === 404) {
+        console.warn(
+          "fetchPostServerPriceTrendsProductDetail: 404 (not found / no translation) for",
+          (body as { url?: string } | undefined)?.url,
+          langCode ?? "en"
+        );
+      } else {
+        console.error("fetchPostServerPriceTrendsProductDetail failed:", err);
+      }
       // OLD (preserved per memory rule): return null;
       // A transient failure (no response / 5xx) used to collapse to null the
       // same as a genuine backend "not found", so a real slug hit by a

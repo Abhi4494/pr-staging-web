@@ -40,6 +40,12 @@ const FormV2: React.FC = (props: Props) => {
     SubmitbuttonClass: "",
   };
 
+  // 2026-12-24: OPT-IN `additionalData.idPrefix`. Input ids / label `for` default to the bare field name, so two forms on one page (the v6 hero form
+  // + the bottom "Request Callback" form) shared ids and a click on a bottom-form label focused the FIRST match = the hero field (scroll-jump).
+  // A caller that renders a 2nd copy of a form sets a prefix; `name` (payload / Freshworks scrape) is untouched. No prefix -> ids unchanged.
+  const idPrefix = typeof additionalData?.idPrefix === "string" ? additionalData.idPrefix : "";
+  const fid = (n: string) => (idPrefix ? `${idPrefix}${n}` : n);
+
   const displayClearBtn = showClearButton && clearBtn;
   const displayApiErrors = showApiError && error;
 
@@ -76,7 +82,7 @@ const FormV2: React.FC = (props: Props) => {
                 return (
                   <FieldInputV2
                     key={field.name}
-                    id={field.name}
+                    id={fid(field.name)}
                     name={field.name}
                     type="hidden"
                     value={formData[field.name] ?? ""}
@@ -114,7 +120,7 @@ const FormV2: React.FC = (props: Props) => {
                       so the label is skipped for hidden fields. */}
                   {!hideContainer && (
                     <label
-                      htmlFor={field.name}
+                      htmlFor={fid(field.name)}
                       className={` ${labelClass || "text-gray-700"}`}
                     >
                       {field.label}
@@ -129,7 +135,7 @@ const FormV2: React.FC = (props: Props) => {
                     className="relative"
                   >
                     <FieldInputV2
-                      id={field.name}
+                      id={fid(field.name)}
                       name={field.name}
                       type={field.type}
                       dropdown={field.dropdown}
@@ -153,7 +159,7 @@ const FormV2: React.FC = (props: Props) => {
                       }
                       aria-describedby={
                         !hideContainer && validationErrors[field.name]
-                          ? `${field.name}-error`
+                          ? `${fid(field.name)}-error`
                           : undefined
                       }
                       parentClass={field.parentClass}

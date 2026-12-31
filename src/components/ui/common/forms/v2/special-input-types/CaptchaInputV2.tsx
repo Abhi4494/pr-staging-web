@@ -99,6 +99,7 @@ function CaptchaInputV2(props: Props) {
     }
 
     // Draw characters
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- kept: rollback palette for the colourful captcha
     const colors = [
       "#1e3a5f",
       "#0d9488",
@@ -115,7 +116,8 @@ function CaptchaInputV2(props: Props) {
     const charSpacing = canvas.width / (maxLength + 1);
 
     for (let i = 0; i < text.length; i++) {
-      ctx.fillStyle = colors[i % colors.length];
+      // 2026-12-16: black characters site-wide (was the colourful `colors` set). Old: ctx.fillStyle = colors[i % colors.length];
+      ctx.fillStyle = "#000000";
       ctx.save();
 
       const x = charSpacing * (i + 1);
